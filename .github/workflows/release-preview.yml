@@ -33,13 +33,17 @@ jobs:
           source = Path('test/unit/asset/asset_tests.cpp').read_text(encoding='utf-8')
           out = Path('build/win32-arm64/probe-sources')
           out.mkdir(exist_ok=True)
-          first = source.index('    SUB_CASE("EVPACK compressed chunk requires decoded read')
-          second = source.index('    SUB_CASE("EVPACK signature policy separates content integrity')
-          end = source.index('\n}\n}  // namespace test_asset_evpack',second)
-          variants = {'all':source,'compressed':source[:second]+source[end:],'signature':source[:first]+source[second:]}
-          variants['fill'] = source.replace('std::vector<std::uint8_t> decoded(64 * 1024, 0x5a);', 'std::vector<std::uint8_t> decoded; decoded.resize(64 * 1024); std::fill(decoded.begin(), decoded.end(), std::uint8_t(0x5a));',1)
-          region = source[second:end].replace('std::make_shared<TestVerifier>()','std::shared_ptr<TestVerifier>(new TestVerifier())').replace('std::make_shared<TestSigner>()','std::shared_ptr<TestSigner>(new TestSigner())').replace('std::make_shared<CountingRangeSource>(signedBytes.value())','std::shared_ptr<CountingRangeSource>(new CountingRangeSource(signedBytes.value()))')
-          variants['shared'] = source[:second]+region+source[end:]
+          first = source.index('    SUB_CASE("EVPACK signature policy separates content integrity')
+          end = source.index('\n}\n}  // namespace test_asset_evpack',first)
+          def body(text):
+              return source[:first]+'    SUB_CASE("EVPACK signature isolated") { '+text+' };'+source[end:]
+          variants = {'all':source,
+              'signer':body('auto signer = std::make_shared<TestSigner>(); REQUIRE(signer != nullptr);'),
+              'verifier':body('auto verifier = std::make_shared<TestVerifier>(); REQUIRE(verifier != nullptr);')}
+          signed_start = source.index('        auto signedInput',first)
+          range_start = source.index('        auto source = std::make_shared<CountingRangeSource>(signedBytes.value())',first)
+          variants['unsigned'] = source[:signed_start]+'    };'+source[end:]
+          variants['no-range'] = source[:range_start]+'    };'+source[end:]
           for name,text in variants.items():
               (out / (name+'.cpp')).write_text(text,encoding='utf-8')
           PYTHON
@@ -54,7 +58,7 @@ jobs:
           if (!$entry) { throw 'Missing asset test compile command' }
           $entry.command | Set-Content -Encoding utf8NoBOM compile-asset.cmd
           $results = @{}
-          foreach ($variant in @('all','compressed','signature','fill','shared')) {
+          foreach ($variant in @('all','signer','verifier','unsigned','no-range')) {
             Copy-Item "probe-sources/$variant.cpp" "$root/test/unit/asset/asset_tests.cpp" -Force
             & "$root/cmake/with-msvc.cmd" --arm64 "$PWD/compile-asset.cmd" *> "probe/$variant.log"
             $results[$variant] = $LASTEXITCODE
