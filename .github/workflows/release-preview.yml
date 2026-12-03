@@ -31,9 +31,10 @@ jobs:
           $root = $PWD.Path
           Set-Location build/win32-arm64
           New-Item -ItemType Directory -Force test/CMakeFiles/unit_test.dir/unit/asset,probe | Out-Null
-          $commands = & ninja -t commands test/CMakeFiles/unit_test.dir/unit/asset/asset_tests.cpp.obj
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $commands[-1] | Set-Content -Encoding utf8NoBOM compile-asset.cmd
+          $commands = Get-Content compile_commands.json -Raw | ConvertFrom-Json
+          $entry = $commands | Where-Object { $_.file -match '[/\\]asset_tests\.cpp$' } | Select-Object -First 1
+          if (!$entry) { throw 'Missing asset test compile command' }
+          $entry.command | Set-Content -Encoding utf8NoBOM compile-asset.cmd
           $results = @{}
           foreach ($origin in @('all','asset_dependency','asset_diff','asset_eva_archive','asset_evpack','asset_runtime_definition')) {
             $env:CL = if ($origin -eq 'all') { '' } else { "/DEVE_TEST_FILTER_ORIGINS /DEVE_TEST_ORIGIN_$origin" }
