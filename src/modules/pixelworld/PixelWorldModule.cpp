@@ -1,11 +1,18 @@
 #include "pixelworld/PixelWorldModule.h"
 
+#include "common/SquirrelBinding.h"
+#include "common/SquirrelOwnership.h"
+#include "pixelworld/PixelMaterialCatalogCodec.h"
+
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <algorithm>
 #include <cstdint>
 #include <functional>
+#include <limits>
+#include <memory>
 #include <string>
+#include <utility>
 
 namespace eve::pixelworld {
 
@@ -26,6 +33,28 @@ void PixelWorldModule::expose(ssq::Table& table) {
     auto world = table.addClass<PixelWorld>(
         "PixelWorld", std::function<PixelWorld*()>([]() -> PixelWorld* { return nullptr; }), true);
     world.addFunc("getMaterial", [](PixelWorld* self, int x, int y) { return self->getMaterial(x, y); });
+    world.addFunc("getMaterialNameAt", &PixelWorld::materialNameAt);
+    world.addFunc("getTemperature",
+                  [](PixelWorld* self, int x, int y) { return int(self->getCell(x, y).temperature); });
+    world.addFunc("isSolidAt",
+                  [](PixelWorld* self, int x, int y) { return self->isSolidMaterial(self->getCell(x, y).material); });
+    world.addFunc("getMaterialColor", [](PixelWorld* self, int id) {
+        const auto material =
+            id < 0 || id > std::numeric_limits<std::uint16_t>::max() ? MaterialId::Air : MaterialId(id);
+        return std::int64_t(self->materialDisplayRgba(material));
+    });
+    world.addFunc("applyTemperature", [vm = table.getHandle()](PixelWorld* self, int x, int y, int radius, int delta) {
+        PixelEditCommand command{};
+        command.kind             = PixelEditKind::HeatCircle;
+        command.sequence         = self->lastEditSequence() + 1;
+        command.centerX          = x;
+        command.centerY          = y;
+        command.radius           = radius;
+        command.temperatureDelta = std::int16_t(std::clamp(delta, -32768, 32767));
+        return eve::script::projectResult(vm, self->applyEdit(command), [](PixelEditReceipt receipt) {
+            return eve::Value(std::int64_t(receipt.cellsHeated));
+        });
+    });
     world.addFunc("setMaterial", [](PixelWorld* self, int x, int y, const std::string& material) {
         self->setMaterial(x, y, material);
     });
@@ -56,6 +85,14 @@ void PixelWorldModule::expose(ssq::Table& table) {
 void PixelWorldModule::expose(ssq::Class& cls) {
     cls.addFunc("newWorld", [](PixelWorldModule* self, int seed) {
         return self->newWorld(std::uint64_t(std::uint32_t(seed)));
+    });
+    cls.addFunc("newWorldFromCatalog", [vm = cls.getHandle()](PixelWorldModule*, int seed, const std::string& json) {
+        auto catalog = decodeMaterialCatalogJson(json);
+        if (!catalog) return eve::script::projectStatusResult(vm, catalog.status());
+        auto pixels = std::make_unique<PixelWorld>(std::uint64_t(std::uint32_t(seed)), std::move(catalog).takeValue());
+        auto instance = eve::script::makeOwnedSquirrelInstance(vm, std::move(pixels));
+        if (!instance) return eve::script::projectStatusResult(vm, instance.status());
+        return eve::script::projectStatusResult(vm, eve::Status::success(), std::move(instance).takeValue());
     });
 }
 

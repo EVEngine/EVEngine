@@ -2638,6 +2638,23 @@ TEST_CASE("graphics.backendParity.pixelWorldCrossChunkIncrementalAtlas") {
     REQUIRE(renderer.uploadCount() == 2);
     REQUIRE(renderer.totalUploadedChunks() == 6);
     REQUIRE(renderer.renderedRevision() == world.revision());
+
+    world.clear();
+    world.setMaterial(4, 4, "fire");
+    REQUIRE(renderer.sync(&world, gfx) == 1);
+    REQUIRE(renderer.uploadCount() == 3);
+    REQUIRE(renderer.renderedRevision() == world.revision());
+
+    eve::pixelworld::PixelWorld other(7);
+    other.setMaterial(70, 4, "stone");
+    REQUIRE(other.revision() == world.revision());
+    REQUIRE(renderer.sync(&other, gfx) == 1);
+    REQUIRE(renderer.uploadCount() == 4);
+    REQUIRE(renderer.renderedRevision() == other.revision());
+
+    other.clear();
+    REQUIRE(renderer.sync(&other, gfx) == 0);
+    REQUIRE(renderer.uploadCount() == 5);
 }
 
 TEST_CASE("graphics.backendParity.draw2dUvRotationAndBlendModes") {
