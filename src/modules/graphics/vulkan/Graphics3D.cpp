@@ -192,7 +192,7 @@ void Graphics::ensureOffscreen3DResources() {
             queryInfo.queryType = vk::QueryType::eTimestamp;
             queryInfo.queryCount = 2;
             offscreen3DTimestampQueryPool = dev->createQueryPool(queryInfo);
-            for (auto& slot : offscreen3DSlots_) slot.timestamps = dev->createQueryPool(queryInfo);
+            for (auto &slot : offscreen3DSlots_) slot.timestamps = dev->createQueryPool(queryInfo);
             offscreen3DTimestampPeriodNs = limits.timestampPeriod;
         }
     }
@@ -202,7 +202,7 @@ void Graphics::destroyOffscreen3DResources() {
     auto &dev = getDevice();
     waitForOffscreen3DWork();
     abort3DFrameToCanvas();
-    for (auto& slot : offscreen3DSlots_) {
+    for (auto &slot : offscreen3DSlots_) {
         if (slot.fence) dev->destroyFence(slot.fence);
         if (slot.timestamps) dev->destroyQueryPool(slot.timestamps);
         slot = Offscreen3DSlot{};
@@ -274,7 +274,7 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
         ensureOffscreen3DResources();
         oc->ensure3D();
         offscreen3DSlot_ = nextOffscreen3DSlot_;
-        auto& work       = offscreen3DSlots_[offscreen3DSlot_];
+        auto &work       = offscreen3DSlots_[offscreen3DSlot_];
         retireOffscreen3DSlot(work, true);
         work.shadowMask   = 0;
         offscreen3DCanvas = oc;
@@ -291,7 +291,7 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
             // Replay pending shadows on this same command buffer so color samples
             // this camera's maps, including headless and repeated previews per frame.
             waitForSharedGpuResources();
-            auto& slot       = currentShadowMap();
+            auto &slot       = currentShadowMap();
             work.shadowSlot  = currentFrameSlot() % shadowMaps.size();
             work.priorShadow = slot.image.currentLayout();
             work.shadowMask  = shadowPendingMask;
@@ -338,12 +338,12 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
         setViewportAndScissor(offscreen3DCommand(), oc->getWidth(), oc->getHeight());
 
         {
-            auto& fslots         = currentMesh3dFrameSlots();
+            auto &fslots         = currentMesh3dFrameSlots();
             fslots.lastDrawCount = fslots.drawIndex;
             fslots.drawIndex     = 0;
             fslots.activePalette = 0;
             ensureMesh3dRing(fslots);
-            auto& cslots         = currentMesh3dClusteredFrameSlots();
+            auto &cslots         = currentMesh3dClusteredFrameSlots();
             cslots.lastDrawCount = cslots.drawIndex;
             cslots.drawIndex     = 0;
             ensureMesh3dClusteredRing(cslots);
@@ -362,7 +362,7 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
 
 void Graphics::end3DFrameToCanvas() {
     if (!offscreen3DPassOpen) return;
-    auto& work = offscreen3DSlots_[offscreen3DSlot_];
+    auto &work = offscreen3DSlots_[offscreen3DSlot_];
     try {
         work.command.endRenderPass();
         offscreen3DCanvas->colorImage().endSampledLayout();
@@ -821,17 +821,17 @@ void Graphics::beginGBufferPass(int w, int h) {
     gbufferTemporalPalettes.clear();
 }
 
-void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
-                               Texture* albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
-                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion& temporal) {
+void Graphics::drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                               Texture *albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
+                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion &temporal) {
     if (!gbufferPassActive) throw Exception("drawMeshGBuffer: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBuffer: null mesh");
     GBufferDraw d{};
     d.mesh = mesh;
     d.albedo = albedo;
-    d.temporal = appendTemporalSurface(temporal, {motionX, motionY},
+    d.temporal                   = appendTemporalSurface(temporal, {motionX, motionY},
                                        mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
-                                       gbufferTemporalPalettes);
+                                                         gbufferTemporalPalettes);
     const uint32_t temporalIndex = uint32_t(gbufferPassDraws.size() + 1);
     d.push.mvp = mvp;
     const glm::mat3 normal = glm::transpose(glm::inverse(glm::mat3(model)));
@@ -858,19 +858,19 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
     gbufferPassDraws.push_back(d);
 }
 
-void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
-                                    Texture* albedo, float tintR, float tintG, float tintB, float motionX,
+void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                                    Texture *albedo, float tintR, float tintG, float tintB, float motionX,
                                     float motionY, float roughness, float metallic, float tintA,
-                                    const TemporalSurfaceMotion& temporal) {
+                                    const TemporalSurfaceMotion &temporal) {
     if (!gbufferPassActive) throw Exception("drawMeshGBufferAlpha: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBufferAlpha: null mesh");
     GBufferDraw d{};
     d.mesh = mesh;
     d.albedo = albedo;
     d.alphaTest = true;
-    d.temporal  = appendTemporalSurface(temporal, {motionX, motionY},
-                                        mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
-                                        gbufferTemporalPalettes);
+    d.temporal                   = appendTemporalSurface(temporal, {motionX, motionY},
+                                       mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                                         gbufferTemporalPalettes);
     const uint32_t temporalIndex = uint32_t(gbufferPassDraws.size() + 1);
     d.push.mvp = mvp;
     const glm::mat3 normal = glm::transpose(glm::inverse(glm::mat3(model)));

@@ -89,7 +89,7 @@
 实施中（2026-12-03）：
 
 - 阶段 1：方向光优先选择后分别应用预算；透视球使用切线保守界，完全离屏光源不再占边缘 cluster。
-- 阶段 2：深度/运动合用的附件改为 RGBA16F，保留 5 个 MRT；速度 GB 改为有符号 UV，CPU 传输改为 half2，两个后端、PBR/普通/蒙皮/实例化/visibility 着色器及捕获格式同步迁移。
+- 阶段 2：深度/运动合用的附件改为 RGBA16F，保留 5 个 MRT；速度 GB 改为有符号 UV，CPU 传输改为逐表面矩阵/骨骼快照，两个后端、PBR/普通/蒙皮/实例化/visibility 着色器及捕获格式同步迁移。
   选择合用附件是为了保留现有线性深度消费者和 MRT 数量；每帧槽增加 4 bytes/pixel，1080p 约 7.91 MiB、1440p 约 14.06 MiB。尚需带宽测量，不能据此宣称 GPU 加速。
 - 阶段 4：每 cluster 的动态 vector 替换为固定候选位图和有界 top-32 排序；输出由调用方复用，Graphics 分别拥有每视图和离屏输出。
   只缓存上传存储，不保留相机/ECS 指针。输出接口所有消费者同步迁移，不保留第二个分配版本。
@@ -109,7 +109,7 @@ GPU 与格式证据（Windows Debug / MSVC，Vulkan SDK 1.4.357.0）：
 - 运动精度用例实际写入 96×96 GPU G-buffer，采样到 HDR Canvas 后读回；按 1920/2560 宽度换算的零速度、正负四分之一像素速度误差均小于 0.01 像素。这是精度检查，不是全分辨率带宽基准。深度样本使用 near=0.1/far=100，距离误差小于 0.0001；此单点检查不代表全深度范围验收。
 - 实体 ID、几何检查与轮廓捕获回归 4/4 通过；帧捕获解码回归 3/3 通过，保留旧 RGBA8 捕获的读取兼容。
 - 深度重建、实例化、透明裁剪、SSR 与 G-buffer 调试视图回归 5/5 通过，R9700 validation 无错误。
-- Vulkan 受影响着色器重新生成并通过原生测试；WebGPU 普通 G-buffer WGSL 经 Tint 验证，PBR WGSL 经官方 Tint 重新生成。WebGPU 后端编译和运行仍未验证。
+- Vulkan 受影响着色器重新生成并通过原生测试；WebGPU 普通 G-buffer WGSL 经 Tint 验证，PBR WGSL 经官方 Tint 重新生成。此处为早期检查点；后续双后端验证见末尾更新。
 - Windows SHARED 图形与 devtools 测试目标已编译链接；完整多平台测试留给最终 CI。
 - 完整 `make check` 通过（`CI_BASE=origin/dev`，`SOURCE_QUALITY_JOBS=2`）。先前与编译并行的一轮在 agent benchmark 夹具的 40 秒超时处失败；降低并发后整套重跑成功，未修改或跳过检查。
 
@@ -117,7 +117,7 @@ GPU 与格式证据（Windows Debug / MSVC，Vulkan SDK 1.4.357.0）：
 
 适用架构规则：输出复用有上述分配/时间测量依据；公共接口声明所有权、线程和成本，所有消费者同步迁移；Graphics 唯一拥有上传容量缓存，不跨帧保留 ECS 地址。未新增模块边界、持久化格式或依赖补丁，未申请规范例外。
 
-未完成：整帧 CPU/GPU 与图像基线、完整阶段 2 验收、阶段 3/5/6、最终 OBJECT/裁剪组合验证与 CI。
+早期检查点待办（后续记录覆盖此状态）：整帧 CPU/GPU 与图像基线、完整阶段 2 验收、阶段 3/5/6、最终 OBJECT/裁剪组合验证与 CI。
 本文件不会将尚未完成的验证作为通过记录；不合并、不发布。
 
 
@@ -149,3 +149,22 @@ GPU 与格式证据（Windows Debug / MSVC，Vulkan SDK 1.4.357.0）：
   - 每 360 次提交的显式队列等待由 360 次降为 0 次；槽复用等待 1080p 为 23–31 次、1440p 为 146–156 次。GPU 时间总量约 8.5–9.8 ms / 12.5–12.8 ms，没有 GPU 算法加速结论。
   - 重复命令：启用 EVENGINE_BUILD_TEST_BENCHMARKS 后过滤 graphics.offscreenQueue.waitPolicyBenchmark。
 - WebGPU 完整构建/运行与阶段 6 仍在进行，尚未达到最终交付门槛。目标提前逐个释放不属于现有公开 Canvas API；验证覆盖 Graphics 所有目标在关闭/销毁时退休，未新增第二个所有权渠道。
+
+
+### 双后端、组合与裁剪验证更新
+
+以下记录覆盖早期检查点的“尚未验证”状态；最终 source gate、PR/CI 状态另行记录。
+
+- 两后端共同执行 `FinalScenePlan`：显式声明 Scene/Motion/Depth 导入，以及 AA、DoF、Bloom、Exposure 的输入输出；TAA 和 Exposure 保留各自唯一历史所有者。Exposure 测光使用 Bloom 之前的结果。旧后处理条件链已替换，未增加第二套可变图像状态。
+- 32 种功能组合的依赖测试通过；真实离屏生产者接入最终链路的 composition test 覆盖 AA/Bloom 开关与无深度 provider 的 DoF 请求，Vulkan/WebGPU 均通过。
+- 本阶段整合的是最终场景后处理依赖链，不是将整个渲染器迁入物理 FrameGraph。离屏 Vulkan fence/命令槽仍由后端管理；没有新增资源别名或提交合并，也没有修改第三方 FrameGraph 实现。
+- WebGPU OBJECT 原生 Dawn 完整测试程序已编译链接；普通、蒙皮、PBR、PBR 蒙皮逐像素运动，以及相机/网格/实体替换、未完成视图、SSR-only 历史生命周期均实机通过。数值探针实际执行逆矩阵与线性深度重建，不仅检查 WGSL 语法。
+- Vulkan SHARED 严格警告构建通过。R9700 最终定向契约 15/15；Intel 精度、旋转/PBR/蒙皮、离屏与组合 5/5；均无 validation error。
+- 深度精度检查扩展为 near=0.1、far=100/1000，每组 6 个深度位置；误差预算为 clip range 的 0.1%。两个 Vulkan GPU 和 Dawn 均通过。96×96 写入/采样/读回的速度检查按 1920/2560 宽度换算，不冒充全分辨率带宽测试。
+- visibility 回归发现录制期间创建 decal 占位纹理更新 bindless descriptor 的 VUID。将占位资源创建移到绑定之前；两项 visibility 图像测试和历史场景复验 3/3 通过且无 VUID。
+- `render-minimal-object` 的 OBJECT minimal+font 组合完成引擎链接、provider present/absent smoke 和 CLI 启动，构成 L1/L2/L3 证据。实际 basic 截图曾验证 L4。纯 minimal 不含 font 的组合存在既有字体符号链接失败，不能宣称该组合通过；本次未引入依赖替代实现。
+- 架构约束：实体拥有 transient history；后端拥有已提交快照；取消操作不提交半帧；异步回调只保留独立完成状态；公共生命周期/成本/线程契约在声明处维护。未新增持久化格式或跨层 include，未使用第三方补丁，未申请规范例外。
+
+图像回归：原生 postFx/postQuality/composite2d3d 已通过；WebGPU Bloom 数值、postQuality、composite2d3d 与 postFx 已通过。最终格式化后的链接与全组复验另行记录。
+
+WebGPU 真实运行暴露并修复了 HDR 纯色/混合管线格式不匹配、延迟光照 UBO 静态/动态 offset 重复相加、延迟重建 Y 坐标不匹配、AO 线性深度误作 NDC、体积着色器非法 swizzle 赋值。最终显示连接已有 ACES/sRGB 管线，删除该管线中重复的曝光/Bloom 实现；显示 Alpha 固定为 1，不把深度当透明度。AO 逆投影新增实际 GPU 数值检查，通过后恢复完整图像测试，未放宽断言或关闭失败效果。

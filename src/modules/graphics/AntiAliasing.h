@@ -104,13 +104,13 @@ public:
     /** @brief Return this frame's Halton projection jitter in NDC units. */
     glm::vec2 prepareTemporalJitter(int width, int height);
     /** @brief Detect camera cuts and invalidate incompatible temporal history. */
-    void setTemporalCamera(const glm::vec3& eye, const glm::vec3& target, float fovYDeg, const glm::vec3& up);
+    void setTemporalCamera(const glm::vec3 &eye, const glm::vec3 &target, float fovYDeg, const glm::vec3 &up);
     /** @brief Discard TAA history after a render-chain discontinuity. */
     void invalidateTemporalHistory();
     /** @brief Set the jittered camera matrix used for depth-based history reprojection. */
     void setTemporalViewProjection(const glm::mat4 &viewProjection, float nearZ, float farZ);
     /** @brief Select the ECS camera's owned continuity marker; render thread, no retained reference. */
-    void selectTemporalCamera(TemporalCameraHistory& camera);
+    void selectTemporalCamera(TemporalCameraHistory &camera);
     /** @brief Prepare per-surface reprojection relative to static-world camera reprojection.
      * @ownership History remains entity-owned; borrowed only for this render-thread call.
      * @param history Transient component; destroyed/reset with the entity.
@@ -120,7 +120,7 @@ public:
      * @return Matrix values and synchronous palette borrow; invalid history explicitly rejects reuse.
      * @cost Copies the surface's bone matrices once per frame, reusing history capacity.
      */
-    TemporalSurfaceMotion prepareTemporalSurfaceMotion(TemporalObjectHistory& history, const glm::mat4& model,
+    TemporalSurfaceMotion prepareTemporalSurfaceMotion(TemporalObjectHistory &history, const glm::mat4 &model,
                                                        uint64_t geometryGeneration, std::span<const float> palette);
     /** @brief Applies to. */
     void applyTo(Graphics *gfx, Texture *source, Canvas *dest);

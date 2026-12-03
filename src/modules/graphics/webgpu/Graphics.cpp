@@ -668,25 +668,26 @@ void Graphics::present() {
     if (sceneView) {
         auto sceneCommands = encoder.Finish();
         queue.Submit(1, &sceneCommands);
-        auto savedSolid = std::move(solidBatches);
-        auto savedTextured = std::move(texturedBatches);
-        auto savedLit = std::move(litBatches);
-        auto savedSpans = std::move(overlaySpans);
+        auto       savedSolid      = std::move(solidBatches);
+        auto       savedTextured   = std::move(texturedBatches);
+        auto       savedLit        = std::move(litBatches);
+        auto       savedSpans      = std::move(overlaySpans);
         const bool savedComposited = sceneColorComposited;
         clear2DBatches();
         const auto restoreOverlays = [&] {
-            solidBatches = std::move(savedSolid);
-            texturedBatches = std::move(savedTextured);
-            litBatches = std::move(savedLit);
-            overlaySpans = std::move(savedSpans);
+            solidBatches         = std::move(savedSolid);
+            texturedBatches      = std::move(savedTextured);
+            litBatches           = std::move(savedLit);
+            overlaySpans         = std::move(savedSpans);
             sceneColorComposited = savedComposited;
         };
-        Texture* source = &sceneColorSlots[currentFrameSlot()].colorTex;
+        Texture* source   = &sceneColorSlots[currentFrameSlot()].colorTex;
         Texture* resolved = nullptr;
         try {
             Texture* motion = renderControl_ && renderControl_->getGBuffer()->isValid()
-                                  ? renderControl_->getGBuffer()->getVelocityTexture() : nullptr;
-            resolved = prepareFinalSceneTexture(source, motion);
+                                  ? renderControl_->getGBuffer()->getVelocityTexture()
+                                  : nullptr;
+            resolved        = prepareFinalSceneTexture(source, motion);
         } catch (...) {
             restoreOverlays();
             throw;
@@ -695,9 +696,13 @@ void Graphics::present() {
         auto* gpu = gpuForTexture(resolved);
         if (!gpu) throw Exception("WebGPU final scene has no GPU output");
         sceneView = gpu->view;
-        sceneTex = gpu->texture;
-        for (auto& batch : texturedBatches)
-            if (batch.texture == source && !batch.shader) batch.texture = resolved;
+        sceneTex  = gpu->texture;
+        for (auto& batch : texturedBatches) {
+            if (batch.texture == source && !batch.shader) {
+                batch.texture      = resolved;
+                batch.sceneResolve = true;
+            }
+        }
         encoder = device.CreateCommandEncoder();
     }
 
@@ -725,9 +730,14 @@ void Graphics::present() {
             if (!fullscreenQuadReady) {
                 // Textured vertex: pos(2) + color(4) + uv(2) = 32 bytes.
                 float verts[32] = {
-                    -1.f, -1.f, 1.f, 1.f, 1.f, 1.f, 0.f, 0.f, 1.f,  -1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0.f,
-                    1.f,  1.f,  1.f, 1.f, 1.f, 1.f, 1.f, 1.f, -1.f, 1.f,  1.f, 1.f, 1.f, 1.f, 0.f, 1.f,
+                    -1.f, -1.f, 1.f, 1.f, 1.f, 1.f, 0.f, 1.f, 1.f,  -1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f,
+                    1.f,  1.f,  1.f, 1.f, 1.f, 1.f, 1.f, 0.f, -1.f, 1.f,  1.f, 1.f, 1.f, 1.f, 0.f, 0.f,
                 };
+                const float encodeSrgb = surfaceFormat == WGPUTextureFormat_BGRA8UnormSrgb ||
+                                                 surfaceFormat == WGPUTextureFormat_RGBA8UnormSrgb
+                                             ? 0.f
+                                             : 1.f;
+                for (int vertex = 0; vertex < 4; ++vertex) verts[vertex * 8 + 5] = encodeSrgb;
                 uint32_t             indices[6] = {0, 1, 2, 2, 3, 0};
                 WGPUBufferDescriptor vbd{};
                 vbd.label        = sv("eve_fullscreen_vb");
@@ -750,7 +760,8 @@ void Graphics::present() {
             sceneGpu.sampler           = createLinearSampler(device);
             wgpu::BindGroup bg         = makeTex2DBindGroup(&sceneGpu, nullptr);
             uint32_t        offsets[1] = {0};
-            pass.SetPipeline(get2DTexturedPipeline(BlendMode::Alpha, false));
+            // Scene alpha stores linear depth; it is not display opacity.
+            pass.SetPipeline(sceneTonemapPipeline);
             pass.SetBindGroup(0, bg, 1, offsets);
             pass.SetVertexBuffer(0, fullscreenQuadVb, 0, 4 * 32);
             pass.SetIndexBuffer(fullscreenQuadIb, wgpu::IndexFormat::Uint32, 0, 24);

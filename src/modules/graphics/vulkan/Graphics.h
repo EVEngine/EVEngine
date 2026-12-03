@@ -1000,15 +1000,15 @@ public:
     /** @brief Begins g buffer pass. */
     void beginGBufferPass(int width, int height) override;
     /** @brief Draws mesh g buffer. */
-    void drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
-                         Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                         Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                          float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                         float tintA = 1.f, const TemporalSurfaceMotion& temporal = {}) override;
+                         float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}) override;
     /** @brief Draws mesh g buffer alpha. */
-    void drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
-                              Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                              Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                               float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                              float tintA = 1.f, const TemporalSurfaceMotion& temporal = {}) override;
+                              float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}) override;
     /** @brief Ends g buffer pass. */
     void endGBufferPass() override;
 
@@ -1233,8 +1233,8 @@ private:
     void          ensureMesh3dRing(Mesh3dFrameSlots &fslots);
     size_t                  uploadSkinPalette(Mesh* mesh, Mesh3dFrameSlots& fslots);
     vk::DescriptorSet skinPassSetFor(GpuTexture *albedo, Mesh3dFrameSlots &fslots);
-    bool                    prepareSkinPass(Mesh* mesh, Texture* albedo, const glm::mat4& mvp, const glm::mat4& model,
-                                            const glm::vec4& clip, vk::DescriptorSet& set, uint32_t& uboOffset,
+    bool                    prepareSkinPass(Mesh *mesh, Texture *albedo, const glm::mat4 &mvp, const glm::mat4 &model,
+                                            const glm::vec4 &clip, vk::DescriptorSet &set, uint32_t &uboOffset,
                                             uint32_t temporalIndex = 0);
     void          ensureMesh3dClusteredRing(Mesh3dClusteredFrameSlots &fslots);
     vkb::BoundSet mesh3dClusteredSetFor(GpuTexture *gpuTex, GpuTexture *normalTex,
@@ -1965,7 +1965,7 @@ private:
     std::vector<float>       gbufferTemporalPalettes;
     vk::DescriptorSetLayout  temporalSurfaceSetLayout{};
     void                     ensureTemporalSurfaceLayout();
-    void                     uploadTemporalSurfaces(GBufferSlot& slot, std::span<const TemporalSurfaceGpu> surfaces,
+    void                     uploadTemporalSurfaces(GBufferSlot &slot, std::span<const TemporalSurfaceGpu> surfaces,
                                                     std::span<const float> palettes);
     struct GBufferInstancedBatch {
         size_t         first = 0;
@@ -2164,8 +2164,8 @@ private:
     std::array<Offscreen3DSlot, kOffscreen3DSlots> offscreen3DSlots_;
     size_t                                         offscreen3DSlot_     = 0;
     size_t                                         nextOffscreen3DSlot_ = 0;
-    vk::CommandBuffer& offscreen3DCommand() { return offscreen3DSlots_[offscreen3DSlot_].command; }
-    void               retireOffscreen3DSlot(const Offscreen3DSlot& slot, bool wait) const;
+    vk::CommandBuffer &offscreen3DCommand() { return offscreen3DSlots_[offscreen3DSlot_].command; }
+    void               retireOffscreen3DSlot(const Offscreen3DSlot &slot, bool wait) const;
     void               waitForOffscreen3DWork();
     vk::QueryPool offscreen3DTimestampQueryPool = nullptr;
     float offscreen3DTimestampPeriodNs = 0.f;

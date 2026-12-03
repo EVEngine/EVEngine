@@ -2,6 +2,7 @@
 
 namespace eve::graphics::shaders {
 
+/** @brief Screen-effect shader source. @lifetime Borrowed immutable source with process lifetime. */
 inline constexpr const char* kScreenEffectCommon = R"wgsl(
 struct FSIn { @location(0) color: vec4f, @location(1) uv: vec2f };
 struct Externals { data: array<vec4f,8> };
@@ -41,6 +42,7 @@ fn history_weights(t:f32)->vec4f{let t2=t*t;let t3=t2*t;return vec4f(-.5*t+t2-.5
 fn history_cubic(uv:vec2f)->vec4f{let size=vec2f(textureDimensions(depthTex));let position=uv*size-.5;let base=floor(position);let f=fract(position);let wx=history_weights(f.x);let wy=history_weights(f.y);var result=vec4f(0);for(var y=0;y<4;y++){for(var x=0;x<4;x++){let suv=(base+vec2f(f32(x-1),f32(y-1))+.5)/size;result+=textureSampleLevel(depthTex,samp,clamp(suv,vec2f(0),vec2f(1)),0)*wx[x]*wy[y];}}return result;}
 )wgsl";
 
+/** @brief Screen-effect shader source. @lifetime Borrowed immutable source with process lifetime. */
 inline constexpr const char* kSsgi = R"wgsl(
 fn gi_depth(uv:vec2f,useDepth:f32)->f32{if useDepth>.5{let levels=floor(floor(p(31))/8);let q=select(uv,vec2f(uv.x*.5,uv.y),levels>.5);return ndc_depth(depth_at(q),p(16),p(17));}return ndc_depth(textureSampleLevel(mainTex,samp,clamp(uv,vec2f(0),vec2f(1)),0).a,p(16),p(17));}
 fn gi_depth_range(uv0:vec2f,requested:i32)->vec2f{let uv=clamp(uv0,vec2f(0),vec2f(1));let levels=i32(floor(floor(p(31))/8));if levels<=0{return vec2f(ndc_depth(depth_at(uv),p(16),p(17)));}let mip=clamp(requested,0,levels-1);let atlas=textureDimensions(depthTex);var width=max(atlas.x/2u,1u);var height=max(atlas.y,1u);var offset=0u;for(var level=0;level<mip;level++){offset+=width;width=max(width/2u,1u);height=max(height/2u,1u);}let pixel=vec2u(clamp(floor(uv*vec2f(f32(width),f32(height))),vec2f(0),vec2f(f32(width-1u),f32(height-1u))));let range=textureLoad(depthTex,vec2i(vec2u(offset+pixel.x,pixel.y)),0).rg;return vec2f(ndc_depth(range.x,p(16),p(17)),ndc_depth(range.y,p(16),p(17)));}
@@ -52,6 +54,7 @@ fn gi_depth_range(uv0:vec2f,requested:i32)->vec2f{let uv=clamp(uv0,vec2f(0),vec2
  if weight<.0001{return vec4f(0);}let coverage=hitCount/max(f32(count),1);let receiverAlbedo=select(color_at(i.uv),textureSampleLevel(albedoTex,albedoSamp,i.uv,0).rgb,p(29)>.5&&p(30)>.5);bounce=bounce/weight*smoothstep(.08,.35,coverage)*intensity*receiverAlbedo*(1-receiverMetal);let alpha=clamp(max(bounce.r,max(bounce.g,bounce.b)),0,1);return vec4f(bounce/max(alpha,.0001),alpha)*i.color;}
 )wgsl";
 
+/** @brief Screen-effect shader source. @lifetime Borrowed immutable source with process lifetime. */
 inline constexpr const char* kSsr = R"wgsl(
 fn ssr_depth_range(uv0:vec2f,requested:i32)->vec2f{let uv=clamp(uv0,vec2f(0),vec2f(1));if p(31)<.5{return vec2f(ndc_depth(depth_at(uv),p(19),p(20)));}let mip=clamp(requested,0,max(i32(floor(p(31)))-1,0));let atlas=textureDimensions(depthTex);var width=max(atlas.x/2u,1u);var height=max(atlas.y,1u);var offset=0u;for(var level=0;level<mip;level++){offset+=width;width=max(width/2u,1u);height=max(height/2u,1u);}let pixel=vec2u(clamp(floor(uv*vec2f(f32(width),f32(height))),vec2f(0),vec2f(f32(width-1u),f32(height-1u))));let range=textureLoad(depthTex,vec2i(vec2u(offset+pixel.x,pixel.y)),0).rg;return vec2f(ndc_depth(range.x,p(19),p(20)),ndc_depth(range.y,p(19),p(20)));}
 fn ssr_depth(uv:vec2f)->f32{return ssr_depth_range(uv,0).r;}

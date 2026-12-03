@@ -346,12 +346,12 @@ void Graphics::recordDeferredFrameGraph() {
                                                  &targets->normalTex, &targets->albedoTex, &targets->depthTex,
                                                  &targets->pbrParamsTex, &targets->emissiveTex);
     }
-    if (auto* targets = currentGBufferSlot()) {
-        auto& surfaces = targets->temporalRecords;
+    if (auto *targets = currentGBufferSlot()) {
+        auto &surfaces = targets->temporalRecords;
         surfaces.clear();
         surfaces.reserve(gbufferPassDraws.size() + 1);
         surfaces.emplace_back();
-        for (const auto& draw : gbufferPassDraws) surfaces.push_back(draw.temporal);
+        for (const auto &draw : gbufferPassDraws) surfaces.push_back(draw.temporal);
         uploadTemporalSurfaces(*targets, surfaces, gbufferTemporalPalettes);
     }
     prepareGBufferInstanceBatches();

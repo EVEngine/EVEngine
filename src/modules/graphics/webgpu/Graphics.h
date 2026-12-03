@@ -702,15 +702,15 @@ public:
     /** @brief Begins g buffer pass. */
     void beginGBufferPass(int width, int height) override;
     /** @brief Draws mesh g buffer. */
-    void drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
-                         Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                         Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                          float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                         float tintA = 1.f, const TemporalSurfaceMotion& temporal = {}) override;
+                         float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}) override;
     /** @brief Draws mesh g buffer alpha. */
-    void drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
-                              Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                              Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                               float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                              float tintA = 1.f, const TemporalSurfaceMotion& temporal = {}) override;
+                              float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}) override;
     /** @brief Ends g buffer pass. */
     void endGBufferPass() override;
     /** @brief Reads g buffer to image data. */
@@ -810,6 +810,7 @@ public:
         Texture *motion = nullptr;
         Texture *extra = nullptr;
         Texture *specular = nullptr;
+        bool      sceneResolve = false;
     };
     struct LitBatch {
         Texture *albedo = nullptr;
@@ -874,7 +875,7 @@ private:
         glm::mat4 model{1.f};
         float nearZ = 0.1f;
         float farZ = 100.f;
-        glm::vec4 tint{1.f};
+        glm::vec4                 tint{1.f};
         float roughness = 0.45f;
         float metallic = 0.f;
         bool alphaTest = false;
@@ -908,7 +909,7 @@ private:
     void createPipelineResources();
     void create2DPipelines();
     void createMesh3DPipelines();
-    wgpu::RenderPipeline get2DColorPipeline(BlendMode blend, bool offscreen);
+    wgpu::RenderPipeline get2DColorPipeline(BlendMode blend, WGPUTextureFormat format);
     wgpu::RenderPipeline get2DTexturedPipeline(BlendMode blend, bool offscreen);
     wgpu::RenderPipeline get2DLitPipeline(BlendMode blend, WGPUTextureFormat format);
     wgpu::RenderPipeline getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided, bool canvasTarget,
@@ -1213,11 +1214,12 @@ private:
     wgpu::RenderPipeline offscreenTexturedMultiplyPipeline;
     wgpu::RenderPipeline offscreenColorOpaquePipeline;
     wgpu::RenderPipeline offscreenTexturedOpaquePipeline;
+    std::array<wgpu::RenderPipeline, 5> hdrColorPipelines;
     wgpu::RenderPipeline hdrOffscreenTexturedPipeline;
     wgpu::RenderPipeline hdrOffscreenTexturedOpaquePipeline;
-    wgpu::RenderPipeline hdrOffscreenTexturedAdditivePipeline;
-    wgpu::RenderPipeline hdrOffscreenTexturedPremultipliedPipeline;
-    wgpu::RenderPipeline hdrOffscreenTexturedMultiplyPipeline;
+    wgpu::RenderPipeline                hdrOffscreenTexturedAdditivePipeline;
+    wgpu::RenderPipeline                hdrOffscreenTexturedPremultipliedPipeline;
+    wgpu::RenderPipeline                hdrOffscreenTexturedMultiplyPipeline;
     wgpu::RenderPipeline offscreenLitPipeline;
     wgpu::RenderPipeline offscreenLitAdditivePipeline;
     wgpu::RenderPipeline offscreenLitPremultipliedPipeline;

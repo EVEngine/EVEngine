@@ -374,7 +374,7 @@ void Graphics::flush2D(wgpu::RenderPassEncoder pass, int viewW, int viewH, WGPUT
         solidUploads.push_back(SolidUpload{sb.blend, offset, bytes});
     }
 
-    auto solidPipe = [&](BlendMode mode) -> wgpu::RenderPipeline { return get2DColorPipeline(mode, offscreen); };
+    auto solidPipe = [&](BlendMode mode) -> wgpu::RenderPipeline { return get2DColorPipeline(mode, format); };
 
     auto drawSolid = [&](uint32_t batchIndex, uint32_t first, uint32_t count) {
         if (batchIndex >= solidUploads.size()) return;
@@ -415,7 +415,13 @@ void Graphics::drawTexturedBatch(wgpu::RenderPassEncoder pass, TexturedBatch& tb
     Batcher ndc = tb.batch;
     ndc.toNDC(viewW, viewH);
     auto verts = ndc.vertices();
-    for (auto& v : verts) v.pos.y = -v.pos.y;
+    const bool  resolveScene = tb.sceneResolve && !offscreen;
+    const float encodeSrgb =
+        format == WGPUTextureFormat_BGRA8UnormSrgb || format == WGPUTextureFormat_RGBA8UnormSrgb ? 0.f : 1.f;
+    for (auto& v : verts) {
+        v.pos.y = -v.pos.y;
+        if (resolveScene) v.color.a = encodeSrgb;
+    }
     if (verts.empty()) return;
 
     std::vector<float> data;
@@ -466,16 +472,19 @@ void Graphics::drawTexturedBatch(wgpu::RenderPassEncoder pass, TexturedBatch& tb
     } else {
         switch (tb.blend) {
             case BlendMode::Additive:
-                pipe = format == WGPUTextureFormat_RGBA16Float ? hdrOffscreenTexturedAdditivePipeline
-                       : (offscreen ? offscreenTexturedAdditivePipeline : texturedAdditivePipeline);
+                pipe = format == WGPUTextureFormat_RGBA16Float
+                           ? hdrOffscreenTexturedAdditivePipeline
+                           : (offscreen ? offscreenTexturedAdditivePipeline : texturedAdditivePipeline);
                 break;
             case BlendMode::Premultiplied:
-                pipe = format == WGPUTextureFormat_RGBA16Float ? hdrOffscreenTexturedPremultipliedPipeline
-                       : (offscreen ? offscreenTexturedPremultipliedPipeline : texturedPremultipliedPipeline);
+                pipe = format == WGPUTextureFormat_RGBA16Float
+                           ? hdrOffscreenTexturedPremultipliedPipeline
+                           : (offscreen ? offscreenTexturedPremultipliedPipeline : texturedPremultipliedPipeline);
                 break;
             case BlendMode::Multiply:
-                pipe = format == WGPUTextureFormat_RGBA16Float ? hdrOffscreenTexturedMultiplyPipeline
-                       : (offscreen ? offscreenTexturedMultiplyPipeline : texturedMultiplyPipeline);
+                pipe = format == WGPUTextureFormat_RGBA16Float
+                           ? hdrOffscreenTexturedMultiplyPipeline
+                           : (offscreen ? offscreenTexturedMultiplyPipeline : texturedMultiplyPipeline);
                 break;
             case BlendMode::Opaque:
                 pipe = format == WGPUTextureFormat_RGBA16Float
@@ -490,6 +499,7 @@ void Graphics::drawTexturedBatch(wgpu::RenderPassEncoder pass, TexturedBatch& tb
                 break;
         }
     }
+    if (resolveScene) pipe = sceneTonemapPipeline;
     if (!pipe) return;
     pass.SetPipeline(pipe);
     pass.SetBindGroup(0, bg, 1, offsets);
@@ -933,7 +943,7 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
     if (!mesh || !mesh->gpuHandle) return;
     GbufferDraw d;
     d.temporal           = appendTemporalSurface(temporal, {motionX, motionY},
-                                                 mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                       mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
                                                  gbufferTemporalPalettes);
     d.mesh               = mesh;
     d.albedo             = albedo;
@@ -972,7 +982,7 @@ void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm:
     if (!mesh || !mesh->gpuHandle) return;
     GbufferDraw d;
     d.temporal           = appendTemporalSurface(temporal, {motionX, motionY},
-                                                 mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                       mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
                                                  gbufferTemporalPalettes);
     d.mesh               = mesh;
     d.albedo             = albedo;

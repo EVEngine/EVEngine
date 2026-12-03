@@ -111,10 +111,10 @@ public:
         }
         const bool consecutive = stamp.owner != 0 && stamp.owner == stamp_.owner && stamp.epoch == stamp_.epoch &&
                                  stamp.frame > 0 && stamp_.frame == stamp.frame - 1;
-        transforms_.previous   = consecutive ? transforms_.current : model;
-        transforms_.current    = model;
-        transforms_.valid      = consecutive;
-        stamp_                 = stamp;
+        transforms_.previous = consecutive ? transforms_.current : model;
+        transforms_.current  = model;
+        transforms_.valid    = consecutive;
+        stamp_               = stamp;
         return transforms_;
     }
 

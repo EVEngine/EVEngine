@@ -400,8 +400,8 @@ glm::vec2 AntiAliasing::prepareTemporalJitter(int width, int height) {
     return temporalJitterNdc_;
 }
 
-void AntiAliasing::setTemporalCamera(const glm::vec3& eye, const glm::vec3& target, float fovYDeg,
-                                     const glm::vec3& up) {
+void AntiAliasing::setTemporalCamera(const glm::vec3 &eye, const glm::vec3 &target, float fovYDeg,
+                                     const glm::vec3 &up) {
     glm::vec3 forward = target - eye;
     const float forwardLength = glm::length(forward);
     if (forwardLength > 1e-5f) forward /= forwardLength;
@@ -440,11 +440,11 @@ void AntiAliasing::setTemporalViewProjection(const glm::mat4 &viewProjection, fl
     temporalFarZ_ = std::max(farZ, temporalNearZ_ + 1e-3f);
 }
 
-void AntiAliasing::selectTemporalCamera(TemporalCameraHistory& camera) {
+void AntiAliasing::selectTemporalCamera(TemporalCameraHistory &camera) {
     if (temporalClock_.selectCamera(camera) == TemporalContinuity::Discontinuous) invalidateTemporalHistory();
 }
 
-TemporalSurfaceMotion AntiAliasing::prepareTemporalSurfaceMotion(TemporalObjectHistory& history, const glm::mat4& model,
+TemporalSurfaceMotion AntiAliasing::prepareTemporalSurfaceMotion(TemporalObjectHistory &history, const glm::mat4 &model,
                                                                  uint64_t               geometryGeneration,
                                                                  std::span<const float> palette) {
     auto motion  = history.sampleSurface(temporalClock_.stamp(), model, previousViewProj_, geometryGeneration, palette);

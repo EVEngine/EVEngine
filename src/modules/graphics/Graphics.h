@@ -1028,11 +1028,11 @@ public:
      * @ownership Mesh and texture are borrowed and must outlive queued GPU work.
      * @thread Render-thread only; material parameters are copied at submission, no callbacks.
      */
-    virtual void drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
-                                 Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    virtual void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                                 Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                                  float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f,
                                  float metallic = 0.f, float tintA = 1.f,
-                                 const TemporalSurfaceMotion& temporal = {}) = 0;
+                                 const TemporalSurfaceMotion &temporal = {}) = 0;
     /**
      * @brief GBuffer fill with alpha-cutout discard (card/billboard geometry such as
      * sprite-stack slices): same outputs as drawMeshGBuffer, but transparent
@@ -1042,11 +1042,11 @@ public:
      * @ownership Mesh and texture are borrowed through GPU completion.
      * @thread Render-thread only; no callbacks.
      */
-    virtual void drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
-                                      Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f,
+    virtual void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                                      Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f,
                                       float tintB = 1.f, float motionX = 0.f, float motionY = 0.f,
                                       float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f,
-                                      const TemporalSurfaceMotion& temporal = {}) = 0;
+                                      const TemporalSurfaceMotion &temporal = {}) = 0;
     /** @brief Ends g buffer pass. */
     virtual void endGBufferPass() = 0;
 

@@ -996,7 +996,7 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
     ensureTemporalSurfaceLayout();
     const std::array             layouts{texSetLayout, temporalSurfaceSetLayout};
     const vk::PushConstantRange  pushRange{vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment, 0,
-                                           sizeof(GBufferPush)};
+                                          sizeof(GBufferPush)};
     vk::PipelineLayoutCreateInfo layoutInfo{};
     layoutInfo.setSetLayouts(layouts).setPushConstantRanges(pushRange);
     gbufferPipelineLayout = device->createPipelineLayout(layoutInfo);

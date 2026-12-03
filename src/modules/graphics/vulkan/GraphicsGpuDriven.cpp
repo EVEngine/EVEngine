@@ -1385,6 +1385,7 @@ void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const gl
     ensureFlatNormalTexture3D();
     ensureFlatHeightTexture3D();
     ensureDefaultEnvCubemap();
+    ensureDecalPlaceholders();
     // Per-frame bindless updates must happen BEFORE the set is bound to the
     // recording command buffer (no UPDATE_AFTER_BIND): updating it afterwards
     // invalidates the command buffer (VUID-vkCmdBindPipeline-commandBuffer-recording).

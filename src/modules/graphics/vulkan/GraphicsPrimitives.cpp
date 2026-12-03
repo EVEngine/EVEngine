@@ -49,9 +49,9 @@ void Graphics::drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) {
         return a.sequence < b.sequence;
     });
 
-    auto& buffers =
+    auto &buffers =
         offscreen ? offscreen3DSlots_[offscreen3DSlot_].primitives : currentFrame2DBuffers().primitive3DBufs;
-    auto& drawIndex =
+    auto &drawIndex =
         offscreen ? offscreen3DSlots_[offscreen3DSlot_].primitiveIndex : currentFrame2DBuffers().primitive3DDrawIndex;
     if (drawIndex == buffers.size()) buffers.emplace_back();
     // Earlier submissions still reference their buffers until this frame's fence.
