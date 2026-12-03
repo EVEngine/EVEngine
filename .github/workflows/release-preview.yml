@@ -33,10 +33,18 @@ jobs:
           source = Path('test/unit/asset/asset_tests.cpp').read_text(encoding='utf-8')
           out = Path('build/win32-arm64/probe-sources')
           out.mkdir(exist_ok=True)
-          package = source.replace('    build.chunks    = {{', '    build.chunks.push_back({', 1).replace('4}},\n                       {id', '4}});\n    build.chunks.push_back({id', 1).replace("{'m', 'a', 't'}}};", "{'m', 'a', 't'}});", 1)
-          def provider(text):
-              return text.replace('        provider.chunks    = {{external,', '        provider.chunks.push_back({external,', 1).replace("{'{', '}'}}};", "{'{', '}'}});", 1)
-          for name,text in {'all':source,'package':package,'provider':provider(source),'both':provider(package)}.items():
+          begin = source.index('TEST_CASE("EVPACK build parse selection and range contract")')
+          registry = source.index('TEST_CASE("EVPACK registry publication and callback contract")')
+          signature = source.index('TEST_CASE("EVPACK compressed content and signature contract")')
+          end = source.index('}  // namespace test_asset_evpack')
+          variants = {'all': source}
+          for name, left, right in [('build',begin,registry),('registry',registry,signature),('signature',signature,end)]:
+              variants[name] = source[:begin] + source[left:right] + source[end:]
+          left = source.index('        provider.chunks')
+          right = source.index('        auto providerBytes',left)
+          provider = source[left:right].replace('provider.chunks    = {{external,','provider.chunks.push_back({external,',1).replace("{'{', '}'}}};", "{'{', '}'}});", 1)
+          variants['provider'] = source[:left]+provider+source[right:]
+          for name,text in variants.items():
               (out / (name+'.cpp')).write_text(text,encoding='utf-8')
           PYTHON
       - name: Compile original and equivalent construction variants
@@ -50,7 +58,7 @@ jobs:
           if (!$entry) { throw 'Missing asset test compile command' }
           $entry.command | Set-Content -Encoding utf8NoBOM compile-asset.cmd
           $results = @{}
-          foreach ($variant in @('all','package','provider','both')) {
+          foreach ($variant in @('all','build','registry','signature','provider')) {
             Copy-Item "probe-sources/$variant.cpp" "$root/test/unit/asset/asset_tests.cpp" -Force
             & "$root/cmake/with-msvc.cmd" --arm64 "$PWD/compile-asset.cmd" *> "probe/$variant.log"
             $results[$variant] = $LASTEXITCODE
