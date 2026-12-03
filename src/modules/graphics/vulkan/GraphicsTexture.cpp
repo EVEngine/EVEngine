@@ -67,36 +67,84 @@ Result<uint64_t> Graphics::textureContentIdentity(const Texture *texture) const 
     return Result<uint64_t>::success(gpu->contentIdentity);
 }
 
+// A completed synchronous transfer owns this slab until its fence has signalled.
+// Reuse within the upload bounds host-visible staging independently of texture size.
+constexpr std::size_t kTextureUploadBatchBytes = 4u * 1024u * 1024u;
+
 template <class TextureImage>
-void recordTextureCopies(vk::CommandBuffer cb, TextureImage &image, vkb::GenericBuffer &staging, uint32_t width,
-                         uint32_t height, uint32_t depth, uint32_t mipLevels, uint32_t layers,
-                         uint32_t bytesPerPixel = 4) {
-    vk::DeviceSize offset = 0;
-    for (uint32_t mip = 0; mip < mipLevels; ++mip) {
-        const uint32_t mipWidth = std::max(width >> mip, 1u);
-        const uint32_t mipHeight = std::max(height >> mip, 1u);
-        const uint32_t mipDepth  = std::max(depth >> mip, 1u);
-        for (uint32_t layer = 0; layer < layers; ++layer) {
-            image.copy(cb, staging.buffer, mip, layer, mipWidth, mipHeight, mipDepth, uint32_t(offset));
-            offset += vk::DeviceSize(mipWidth) * mipHeight * mipDepth * bytesPerPixel;
-        }
-    }
-    image.setLayout(cb, vk::ImageLayout::eShaderReadOnlyOptimal);
+void finishTextureUpload(vk::CommandBuffer cb, TextureImage& image, uint32_t levels, uint32_t layers) {
+    vk::ImageMemoryBarrier barrier{};
+    barrier.srcAccessMask       = vk::AccessFlagBits::eTransferWrite;
+    barrier.dstAccessMask       = vk::AccessFlagBits::eShaderRead;
+    barrier.oldLayout           = vk::ImageLayout::eTransferDstOptimal;
+    barrier.newLayout           = vk::ImageLayout::eShaderReadOnlyOptimal;
+    barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    barrier.image               = image.image();
+    barrier.subresourceRange    = {vk::ImageAspectFlagBits::eColor, 0, levels, 0, layers};
+    cb.pipelineBarrier(vk::PipelineStageFlagBits::eTransfer,
+                       vk::PipelineStageFlagBits::eVertexShader | vk::PipelineStageFlagBits::eFragmentShader |
+                           vk::PipelineStageFlagBits::eComputeShader,
+                       {}, 0, nullptr, 0, nullptr, 1, &barrier);
+    image.setCurrentLayout(vk::ImageLayout::eShaderReadOnlyOptimal);
 }
 
 template <class TextureImage>
-void uploadTextureForAllShaderStages(vkb::Device &device, vk::CommandPool commandPool, vk::Queue graphicsQueue,
-                                     TextureImage &image, uint32_t width, uint32_t height, uint32_t mipLevels,
-                                     uint32_t layers, const std::vector<uint8_t> &bytes, uint32_t bytesPerPixel = 4,
-                                     uint32_t depth = 1) {
-    vkb::GenericBuffer staging(
-        device, vk::BufferUsageFlagBits::eTransferSrc, vk::DeviceSize(bytes.size()),
-        vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent);
-    staging.updateLocal(vkb::FrameSlot::gpuIdle(), bytes.data(), vk::DeviceSize(bytes.size()));
-
-    vkb::executeImmediately(device.instance, commandPool, graphicsQueue, [&](vk::CommandBuffer cb) {
-        recordTextureCopies(cb, image, staging, width, height, depth, mipLevels, layers, bytesPerPixel);
-    });
+void uploadTextureForAllShaderStages(GraphicsMemoryStats& stats, vkb::Device& device, vk::CommandPool commandPool,
+                                     vk::Queue graphicsQueue, TextureImage& image, uint32_t width, uint32_t height,
+                                     uint32_t mipLevels, uint32_t layers, std::span<const uint8_t> bytes,
+                                     uint32_t bytesPerPixel = 4, uint32_t depth = 1) {
+    const std::size_t capacity = std::min(bytes.size(), kTextureUploadBatchBytes);
+    if (!capacity || std::uint64_t(width) * bytesPerPixel > capacity)
+        throw Exception("texture row exceeds upload batch budget");
+    vkb::GenericBuffer staging(device, vk::BufferUsageFlagBits::eTransferSrc, vk::DeviceSize(capacity),
+                               vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent);
+    stats.uploadStagingPeakBytes            = std::max(stats.uploadStagingPeakBytes, std::uint64_t(capacity));
+    std::size_t                      offset = 0;
+    std::size_t                      used   = 0;
+    std::vector<vk::BufferImageCopy> copies;
+    auto                             flush = [&]() {
+        if (copies.empty()) return;
+        vkb::executeImmediately(device.instance, commandPool, graphicsQueue, [&](vk::CommandBuffer cb) {
+            image.setLayout(cb, vk::ImageLayout::eTransferDstOptimal);
+            cb.copyBufferToImage(staging.buffer, image.image(), vk::ImageLayout::eTransferDstOptimal, copies);
+            if (offset == bytes.size()) finishTextureUpload(cb, image, mipLevels, layers);
+        });
+        stats.uploadBytes += used;
+        ++stats.uploadBatches;
+        used = 0;
+        copies.clear();
+    };
+    for (uint32_t mip = 0; mip < mipLevels; ++mip) {
+        const uint32_t    w        = std::max(width >> mip, 1u);
+        const uint32_t    h        = std::max(height >> mip, 1u);
+        const uint32_t    d        = std::max(depth >> mip, 1u);
+        const std::size_t rowBytes = std::size_t(w) * bytesPerPixel;
+        for (uint32_t layer = 0; layer < layers; ++layer) {
+            for (uint32_t z = 0; z < d; ++z) {
+                for (uint32_t y = 0; y < h;) {
+                    if (capacity - used < rowBytes || copies.size() == 256) flush();
+                    const uint32_t    rows = std::min(uint32_t((capacity - used) / rowBytes), h - y);
+                    const std::size_t size = rowBytes * rows;
+                    if (offset > bytes.size() || size > bytes.size() - offset)
+                        throw Exception("texture upload bytes do not cover all subresources");
+                    auto* mapped = static_cast<uint8_t*>(staging.map());
+                    std::memcpy(mapped + used, bytes.data() + offset, size);
+                    staging.unmap();
+                    vk::BufferImageCopy copy{};
+                    copy.bufferOffset     = used;
+                    copy.imageSubresource = {vk::ImageAspectFlagBits::eColor, mip, layer, 1};
+                    copy.imageOffset      = vk::Offset3D{0, int32_t(y), int32_t(z)};
+                    copy.imageExtent      = vk::Extent3D{w, rows, 1};
+                    copies.push_back(copy);
+                    offset += size;
+                    used += size;
+                    y += rows;
+                }
+            }
+        }
+    }
+    flush();
     staging.release();
 }
 
@@ -143,12 +191,12 @@ Texture *Graphics::newTexture(int w, int h, const uint8_t *rgba, const TextureCr
     gpu->image = vkb::TextureImage2D(device, uint32_t(w), uint32_t(h), mipLevels);
     gpu->contentIdentity = nextTextureContentIdentity();
 
-    std::vector<uint8_t> bytes =
-        (mipLevels > 1) ? buildMipChain2D(rgba, uint32_t(w), uint32_t(h), mipLevels)
-                        : std::vector<uint8_t>(rgba, rgba + size_t(w) * size_t(h) * 4);
-    uploadTextureForAllShaderStages(device, uploadPool,
-                                    device.getQueue(vkb::QueueType::graphics), gpu->image,
-                                    uint32_t(w), uint32_t(h), mipLevels, 1, bytes);
+    std::vector<uint8_t> mipBytes;
+    if (mipLevels > 1) mipBytes = buildMipChain2D(rgba, uint32_t(w), uint32_t(h), mipLevels);
+    const std::span<const uint8_t> bytes =
+        mipLevels > 1 ? std::span<const uint8_t>(mipBytes) : std::span<const uint8_t>(rgba, size_t(w) * size_t(h) * 4);
+    uploadTextureForAllShaderStages(memoryStats_, device, uploadPool, device.getQueue(vkb::QueueType::graphics),
+                                    gpu->image, uint32_t(w), uint32_t(h), mipLevels, 1, bytes);
 
     gpu->sampler = createVkSampler(info.sampler, mipLevels);
 
@@ -199,7 +247,6 @@ Result<Texture *> Graphics::newTextureMipChain(uint32_t width, uint32_t height, 
         ownedTextures.reserve(ownedTextures.size() + 1);
         ownedGpuTextures.reserve(ownedGpuTextures.size() + 1);
         auto                 tex = std::make_unique<Texture>();
-        std::vector<uint8_t> bytes(rgba.begin(), rgba.end());
         gpu               = std::make_unique<GpuTexture>();
         gpu->width        = int(width);
         gpu->height       = int(height);
@@ -207,8 +254,8 @@ Result<Texture *> Graphics::newTextureMipChain(uint32_t width, uint32_t height, 
         gpu->samplerState = TextureSampler::linearMipmap();
         gpu->image        = vkb::TextureImage2D(device, width, height, levels);
         gpu->contentIdentity = nextTextureContentIdentity();
-        uploadTextureForAllShaderStages(device, uploadPool, device.getQueue(vkb::QueueType::graphics), gpu->image,
-                                        width, height, levels, 1, bytes);
+        uploadTextureForAllShaderStages(memoryStats_, device, uploadPool, device.getQueue(vkb::QueueType::graphics),
+                                        gpu->image, width, height, levels, 1, rgba);
         gpu->sampler       = createVkSampler(gpu->samplerState, levels);
         auto sets          = vkb::DescriptorSetBuilder().layout(texSetLayout).build(device.instance, descriptorPool);
         gpu->descriptorSet = vkb::BoundSet{sets[0]};
@@ -266,10 +313,9 @@ Result<Texture *> Graphics::newTextureArrayRgba16f(uint32_t width, uint32_t heig
         gpu->width        = int(width);
         gpu->height       = int(height);
         gpu->samplerState = TextureSampler::linear();
-        std::vector<uint8_t> bytes(rgbaHalf.size_bytes());
-        std::memcpy(bytes.data(), rgbaHalf.data(), bytes.size());
-        uploadTextureForAllShaderStages(device, uploadPool, device.getQueue(vkb::QueueType::graphics), gpu->arrayImage,
-                                        width, height, 1, layers, bytes, 8);
+        const std::span<const uint8_t> bytes(reinterpret_cast<const uint8_t*>(rgbaHalf.data()), rgbaHalf.size_bytes());
+        uploadTextureForAllShaderStages(memoryStats_, device, uploadPool, device.getQueue(vkb::QueueType::graphics),
+                                        gpu->arrayImage, width, height, 1, layers, bytes, 8);
         gpu->sampler = createVkSampler(gpu->samplerState, 1);
         tex->width = tex->pixelWidth = int(width);
         tex->height = tex->pixelHeight = int(height);
@@ -322,9 +368,8 @@ Result<Texture *> Graphics::newTexture3DRgba8(uint32_t width, uint32_t height, u
         gpu->height               = int(height);
         gpu->samplerState         = TextureSampler::linear();
         gpu->samplerState.repeatU = gpu->samplerState.repeatV = gpu->samplerState.repeatW = true;
-        std::vector<uint8_t> bytes(rgba.begin(), rgba.end());
-        uploadTextureForAllShaderStages(device, uploadPool, device.getQueue(vkb::QueueType::graphics), gpu->arrayImage,
-                                        width, height, 1, 1, bytes, 4, depth);
+        uploadTextureForAllShaderStages(memoryStats_, device, uploadPool, device.getQueue(vkb::QueueType::graphics),
+                                        gpu->arrayImage, width, height, 1, 1, rgba, 4, depth);
         gpu->sampler = createVkSampler(gpu->samplerState, 1);
         tex->width = tex->pixelWidth = int(width);
         tex->height = tex->pixelHeight = int(height);
@@ -388,9 +433,8 @@ Texture *Graphics::newCubemap(int faceSize, const uint8_t *rgbaFaces,
     std::vector<uint8_t> bytes =
         (mipLevels > 1) ? buildMipChainCube(rgbaFaces, uint32_t(faceSize), mipLevels)
                         : std::vector<uint8_t>(rgbaFaces, rgbaFaces + faceBytes * 6u);
-    uploadTextureForAllShaderStages(device, uploadPool,
-                                    device.getQueue(vkb::QueueType::graphics), gpu->cubeImage,
-                                    uint32_t(faceSize), uint32_t(faceSize), mipLevels, 6, bytes);
+    uploadTextureForAllShaderStages(memoryStats_, device, uploadPool, device.getQueue(vkb::QueueType::graphics),
+                                    gpu->cubeImage, uint32_t(faceSize), uint32_t(faceSize), mipLevels, 6, bytes);
 
     gpu->sampler = createVkSampler(info.sampler, mipLevels);
     // Cubemap sampled via mesh3d descriptor sets — no 2D texSetLayout binding required here.
@@ -948,8 +992,6 @@ eve::Result<void> Graphics::updateTextureRegions(
             "graphics.updateTextureRegions.texture"));
     if (regions.empty()) return eve::Result<void>::success();
 
-    std::vector<std::size_t> packedOffsets;
-    packedOffsets.reserve(regions.size());
     std::size_t packedSize = 0;
     for (const TextureRegionUpload &region : regions) {
         if (region.x < 0 || region.y < 0 || region.width <= 0 || region.height <= 0 ||
@@ -959,69 +1001,92 @@ eve::Result<void> Graphics::updateTextureRegions(
                 "graphics.updateTextureRegions.region"));
         const std::size_t packedRow = std::size_t(region.width) * 4U;
         const std::size_t stride = region.bytesPerRow == 0 ? packedRow : region.bytesPerRow;
+        if (stride < packedRow ||
+            (region.height > 1 && stride > (SIZE_MAX - packedRow) / std::size_t(region.height - 1)) ||
+            std::size_t(region.height) > (SIZE_MAX - packedSize) / packedRow)
+            return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                     "texture region byte size overflows",
+                                                                     "graphics.updateTextureRegions.bytes"));
         const std::size_t requiredBytes = stride * std::size_t(region.height - 1) + packedRow;
         if (stride < packedRow || region.rgba.size() < requiredBytes)
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::InvalidArgument,
                 "source bytes do not cover the texture region",
                 "graphics.updateTextureRegions.bytes"));
-        packedOffsets.push_back(packedSize);
         packedSize += packedRow * std::size_t(region.height);
     }
 
-    std::vector<std::uint8_t> packed(packedSize);
-    for (std::size_t index = 0; index < regions.size(); ++index) {
-        const TextureRegionUpload &region = regions[index];
-        const std::size_t packedRow = std::size_t(region.width) * 4U;
-        const std::size_t stride = region.bytesPerRow == 0 ? packedRow : region.bytesPerRow;
-        for (int row = 0; row < region.height; ++row)
-            std::copy_n(region.rgba.data() + std::size_t(row) * stride, packedRow,
-                        packed.data() + packedOffsets[index] + std::size_t(row) * packedRow);
+    const std::size_t capacity = std::min(packedSize, kTextureUploadBatchBytes);
+    for (const auto& region : regions) {
+        if (std::size_t(region.width) * 4u > capacity)
+            return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                     "texture row exceeds upload batch budget",
+                                                                     "graphics.updateTextureRegions.bytes"));
     }
-    vkb::GenericBuffer staging(
-        device, vk::BufferUsageFlagBits::eTransferSrc, vk::DeviceSize(packed.size()),
-        vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent);
-    staging.updateLocal(vkb::FrameSlot::gpuIdle(), packed.data(), vk::DeviceSize(packed.size()));
-
-    waitForSharedGpuResources();
-    vkb::executeImmediately(device.instance, uploadPool,
-                            device.getQueue(vkb::QueueType::graphics),
-                            [&](vk::CommandBuffer cb) {
-        gpu->image.setLayout(cb, vk::ImageLayout::eTransferDstOptimal);
+    try {
+        vkb::GenericBuffer staging(
+            device, vk::BufferUsageFlagBits::eTransferSrc, vk::DeviceSize(capacity),
+            vk::MemoryPropertyFlagBits::eHostVisible | vk::MemoryPropertyFlagBits::eHostCoherent);
+        memoryStats_.uploadStagingPeakBytes = std::max(memoryStats_.uploadStagingPeakBytes, std::uint64_t(capacity));
+        waitForSharedGpuResources();
+        std::size_t                      used = 0;
         std::vector<vk::BufferImageCopy> copies;
-        copies.reserve(regions.size());
-        for (std::size_t index = 0; index < regions.size(); ++index) {
-            const TextureRegionUpload &source = regions[index];
-            vk::BufferImageCopy copy{};
-            copy.bufferOffset = packedOffsets[index];
-            copy.imageSubresource = {vk::ImageAspectFlagBits::eColor, 0, 0, 1};
-            copy.imageOffset = vk::Offset3D{source.x, source.y, 0};
-            copy.imageExtent = vk::Extent3D{std::uint32_t(source.width),
-                                            std::uint32_t(source.height), 1};
-            copies.push_back(copy);
+        auto                             flush = [&]() {
+            if (copies.empty()) return;
+            vkb::executeImmediately(device.instance, uploadPool, device.getQueue(vkb::QueueType::graphics),
+                                    [&](vk::CommandBuffer cb) {
+                                        gpu->image.setLayout(cb, vk::ImageLayout::eTransferDstOptimal);
+                                        cb.copyBufferToImage(staging.buffer, gpu->image.image(),
+                                                             vk::ImageLayout::eTransferDstOptimal, copies);
+                                        finishTextureUpload(cb, gpu->image, 1, 1);
+                                    });
+            memoryStats_.uploadBytes += used;
+            ++memoryStats_.uploadBatches;
+            used = 0;
+            copies.clear();
+        };
+        for (const auto& region : regions) {
+            const std::size_t rowBytes = std::size_t(region.width) * 4u;
+            const std::size_t stride   = region.bytesPerRow == 0 ? rowBytes : region.bytesPerRow;
+            for (int row = 0; row < region.height;) {
+                if (capacity - used < rowBytes || copies.size() == 256) flush();
+                int       rows = std::min(int((capacity - used) / rowBytes), region.height - row);
+                const int y    = region.y + row;
+                // A Vulkan copy command requires disjoint destinations. Flush earlier
+                // writes before appending an overlapping source region to preserve order.
+                const bool overlap = std::any_of(copies.begin(), copies.end(), [&](const vk::BufferImageCopy& copy) {
+                    return region.x < copy.imageOffset.x + int(copy.imageExtent.width) &&
+                           copy.imageOffset.x < region.x + region.width &&
+                           y < copy.imageOffset.y + int(copy.imageExtent.height) && copy.imageOffset.y < y + rows;
+                });
+                if (overlap) {
+                    flush();
+                    rows = std::min(int(capacity / rowBytes), region.height - row);
+                }
+                auto* mapped = static_cast<std::uint8_t*>(staging.map());
+                for (int i = 0; i < rows; ++i)
+                    std::memcpy(mapped + used + std::size_t(i) * rowBytes,
+                                region.rgba.data() + std::size_t(row + i) * stride, rowBytes);
+                staging.unmap();
+                vk::BufferImageCopy copy{};
+                copy.bufferOffset     = used;
+                copy.imageSubresource = {vk::ImageAspectFlagBits::eColor, 0, 0, 1};
+                copy.imageOffset      = vk::Offset3D{region.x, y, 0};
+                copy.imageExtent      = vk::Extent3D{std::uint32_t(region.width), std::uint32_t(rows), 1};
+                copies.push_back(copy);
+                used += rowBytes * std::size_t(rows);
+                row += rows;
+            }
         }
-        cb.copyBufferToImage(staging.buffer, gpu->image.image(),
-                             vk::ImageLayout::eTransferDstOptimal, copies);
-
-        vk::ImageMemoryBarrier barrier{};
-        barrier.srcAccessMask = vk::AccessFlagBits::eTransferWrite;
-        barrier.dstAccessMask = vk::AccessFlagBits::eShaderRead;
-        barrier.oldLayout = vk::ImageLayout::eTransferDstOptimal;
-        barrier.newLayout = vk::ImageLayout::eShaderReadOnlyOptimal;
-        barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-        barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-        barrier.image = gpu->image.image();
-        barrier.subresourceRange = {vk::ImageAspectFlagBits::eColor, 0, 1, 0, 1};
-        cb.pipelineBarrier(vk::PipelineStageFlagBits::eTransfer,
-                           vk::PipelineStageFlagBits::eVertexShader |
-                               vk::PipelineStageFlagBits::eFragmentShader |
-                               vk::PipelineStageFlagBits::eComputeShader,
-                           {}, 0, nullptr, 0, nullptr, 1, &barrier);
-        gpu->image.setCurrentLayout(vk::ImageLayout::eShaderReadOnlyOptimal);
-    });
-    staging.release();
-    gpu->contentIdentity = nextTextureContentIdentity();
-    return eve::Result<void>::success();
+        flush();
+        staging.release();
+        gpu->contentIdentity = nextTextureContentIdentity();
+        return eve::Result<void>::success();
+    } catch (const std::exception& error) {
+        gpu->contentIdentity = nextTextureContentIdentity();
+        return eve::Result<void>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::Failed, error.what(), "graphics.updateTextureRegions.upload"));
+    }
 }
 
 bool Graphics::replaceTexturePixelsRGBA(Texture *tex, int w, int h, const uint8_t *rgba) {
@@ -1042,12 +1107,12 @@ bool Graphics::replaceTexturePixelsRGBA(Texture *tex, int w, int h, const uint8_
     gpu->samplerState = info.sampler;
     gpu->image = vkb::TextureImage2D(device, uint32_t(w), uint32_t(h), mipLevels);
     gpu->contentIdentity = nextTextureContentIdentity();
-    std::vector<uint8_t> bytes =
-        (mipLevels > 1) ? buildMipChain2D(rgba, uint32_t(w), uint32_t(h), mipLevels)
-                        : std::vector<uint8_t>(rgba, rgba + size_t(w) * size_t(h) * 4);
-    uploadTextureForAllShaderStages(device, uploadPool,
-                                    device.getQueue(vkb::QueueType::graphics), gpu->image,
-                                    uint32_t(w), uint32_t(h), mipLevels, 1, bytes);
+    std::vector<uint8_t> mipBytes;
+    if (mipLevels > 1) mipBytes = buildMipChain2D(rgba, uint32_t(w), uint32_t(h), mipLevels);
+    const std::span<const uint8_t> bytes =
+        mipLevels > 1 ? std::span<const uint8_t>(mipBytes) : std::span<const uint8_t>(rgba, size_t(w) * size_t(h) * 4);
+    uploadTextureForAllShaderStages(memoryStats_, device, uploadPool, device.getQueue(vkb::QueueType::graphics),
+                                    gpu->image, uint32_t(w), uint32_t(h), mipLevels, 1, bytes);
 
     gpu->sampler = createVkSampler(info.sampler, mipLevels);
 

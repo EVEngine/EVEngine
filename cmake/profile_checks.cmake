@@ -44,6 +44,10 @@ if(TARGET EVCrowd)
     add_subdirectory("${CMAKE_SOURCE_DIR}/cmake/crowd_check" "${CMAKE_BINARY_DIR}/profile/crowd")
 endif()
 
+if(TARGET EVNetwork)
+    add_subdirectory("${CMAKE_SOURCE_DIR}/src/modules/network/check" "${CMAKE_BINARY_DIR}/profile/network")
+endif()
+
 if(TARGET eve AND TARGET EVGraphics)
     eve_ensure_graphics_window_fixtures()
     eve_add_test_executable(eve_skin_palette_check
@@ -169,7 +173,7 @@ foreach(_eve_capability_target IN ITEMS
     target_compile_features(${_eve_capability_target} PRIVATE cxx_std_20)
     # The isolated probes own the canonical capability and Result implementation closure.
     # Debug invariants in both use zeroerr; do not pull in another capability registry.
-    target_link_libraries(${_eve_capability_target} PRIVATE zeroerr eve_engine_includes)
+    target_link_libraries(${_eve_capability_target} PRIVATE eve_engine_includes zeroerr)
     if(EVENGINE_MODULE_LINKAGE STREQUAL "SHARED")
         # These isolated executables own their registry sources rather than importing an engine group.
         target_compile_definitions(${_eve_capability_target} PRIVATE
@@ -185,6 +189,9 @@ set(_eve_profile_smoke_dependencies
     eve_capability_absent_check)
 if(TARGET eve_spawn_check)
     list(APPEND _eve_profile_smoke_dependencies eve_spawn_check)
+endif()
+if(TARGET eve_network_check)
+    list(APPEND _eve_profile_smoke_dependencies eve_network_check)
 endif()
 if(TARGET eve_bake_playback_check)
     list(APPEND _eve_profile_smoke_dependencies eve_bake_playback_check eve_bake_measure eve_bake_collapse_inspect)

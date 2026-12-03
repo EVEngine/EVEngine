@@ -153,3 +153,33 @@ GPU 仅持有弱身份，shader 共同拥有图像；释放一个 shader 不影�
 新图像在内部按约 64 MiB 暂存批次提交（单个大图像可超过阈值）。同步 Result 失败保留原 shader，
 脚本无需 begin/end 上传批次。
 
+
+### 按需纹理与内存快照
+
+`graphics.getMemoryStatsJson()` 返回标准 Result 表；成功值为 `eve.memory-snapshot` version 1 JSON，
+单位 bytes。C++ 对应 `getMemoryStats()`（值快照）及 `getMemoryStatsJson()`（`Result<string>`）。
+调用限 graphics 线程，不扫描所有资源、不等待 GPU；采集按需触发，不是每帧后台采样。
+未知可选字段可忽略，读取端应拒绝未知主版本。
+
+快照按 owner 分开报告：延迟文件纹理上传的解码像素、纹理上传 slab、普通 G-buffer/visibility
+逻辑字节，以及 Vulkan VMA 每 heap 的 allocation/block/usage/budget。不得把逻辑值与 heap 值相加，
+也不得当作进程总内存或显卡总使用量。VMA budget 未启用扩展，明确标记为估计；UMA 可重叠。
+WebGPU 未实现的 GPU 计数为 null，availability 为 false，heap 数组为空。
+`fileDecodeBytes`/peak 只统计 graphics 线程当前/最大的延迟上传像素，不包含编码文件、解码器暂存、
+预取 worker 或 reload；`fileDecodeAsyncJobs` 记录执行器接受的任务数（提供者可按契约同步执行，不证明存在 worker 线程）；
+`fileDecodeInlineJobs` 记录未提交执行器、由 graphics 直接同步解码的次数。
+
+普通 deferred 路径保留两份帧资源，但不分配 visibility ID/barycentric。首次 visibility 消费才分配，
+关闭后在下一个安全帧边界等待原使用者退休再释放。普通 G-buffer 的 emissive 等其他目标尚未裁剪。
+文件纹理不再把仅为上传解码的图像长期放入 ResourceManager；预先缓存并编辑的 CPU 图像仍通过
+pin 下的独立快照参与加载/reload。资源缓存与 GPU 纹理各自拥有数据，可按任意顺序释放。
+
+有异步执行器时每个 Graphics 最多允许一个拥有结果的执行器任务（提供者可同步执行）；请求阶段启动首个任务，
+实现阶段等待该任务并预取下一个，最多一个当前上传像素加一个预取像素。没有执行器时在实现阶段
+同步解码，计数可见。销毁/取消会等待已提交任务，不捕获 Graphics 指针。单个超大文件的解码字节
+仍无硬上限，不能将此方案解释成 CPU 字节预算或全局 LRU。需要严格内存上限时使用离线分块资源。
+
+Vulkan 普通纹理上传复用一个最多 4 MiB 的 host-visible slab；mip/层可合并在同一 slab 中。
+超过容量时同步提交并等待完成后复用，形成背压。region 上传不再构建整批 packed CPU 副本，
+源 stride 在拷贝时逐行处理。验证失败不会上传；设备执行失败返回 Result，可能已修改部分区域，
+调用者不能依赖事务原子性。较大上传会增加提交/等待次数，不能仅凭峰值降低推断帧时间更快。
