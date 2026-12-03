@@ -38,6 +38,8 @@ jobs:
           $results = @{}
           foreach ($origin in @('all','asset_dependency','asset_diff','asset_eva_archive','asset_evpack','asset_runtime_definition')) {
             $env:CL = if ($origin -eq 'all') { '' } else { "/DEVE_TEST_FILTER_ORIGINS /DEVE_TEST_ORIGIN_$origin" }
+            $command = if ($origin -eq 'all') { $entry.command } else { $entry.command -replace '/FI[^ ]+', '' }
+            $command | Set-Content -Encoding utf8NoBOM compile-asset.cmd
             & "$root/cmake/with-msvc.cmd" --arm64 "$PWD/compile-asset.cmd" *> "probe/$origin.log"
             $results[$origin] = $LASTEXITCODE
             Write-Output "$origin => $LASTEXITCODE"
