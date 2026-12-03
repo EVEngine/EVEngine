@@ -1,7 +1,7 @@
 # 项目级插件包管理实施记录
 
-日期：2026-11-12  
-设计：[平台插件接入与发布设计](../superpowers/specs/2026-11-12-platform-plugins-steam-toy-design.md)  
+日期：2026-11-12
+设计：[平台插件接入与发布设计](../superpowers/specs/2026-11-12-platform-plugins-steam-toy-design.md)
 状态：P1 历史阶段记录；运行限制已由 [P2 原生运行实施记录](2026-11-12-project-plugin-runtime.md) 接续解除。下文保留当时范围和验证结果。
 
 ## 已实现
