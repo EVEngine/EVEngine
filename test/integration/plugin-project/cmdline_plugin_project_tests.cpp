@@ -158,6 +158,36 @@ TEST_CASE("cmdline.plugin: unavailable optional service does not excuse corrupt 
     CHECK(report.status().diagnostics().front().code() == eve::DiagnosticCode::HashMismatch);
 }
 
+TEST_CASE("cmdline.plugin: installation containment uses a separator boundary and preserves metadata") {
+    Fixture fixture;
+    auto    installed = install(fixture.game, fixture.package, sdk);
+    REQUIRE(installed.ok());
+    const auto destination = fixture.installed();
+    const auto declaration = readText(fixture.game / "eve-project.json");
+    const auto lock        = readText(fixture.game / "eve-plugins.lock");
+
+    auto self = install(fixture.game, destination, sdk);
+    REQUIRE(!self.ok());
+    CHECK(self.status().diagnostics().front().code() == eve::DiagnosticCode::InvalidArgument);
+    CHECK_EQ(self.status().diagnostics().front().message(), "Source must not be inside its installation");
+
+    auto sibling = destination;
+    sibling += "-source";
+    fs::copy(fixture.package, sibling, fs::copy_options::recursive);
+    auto allowed = install(fixture.game, sibling, sdk);
+    REQUIRE(allowed.ok());
+
+    const auto nested = destination / "nested-source";
+    fs::copy(fixture.package, nested, fs::copy_options::recursive);
+    auto rejected = install(fixture.game, nested, sdk);
+    REQUIRE(!rejected.ok());
+    CHECK(rejected.status().diagnostics().front().code() == eve::DiagnosticCode::InvalidArgument);
+    CHECK_EQ(rejected.status().diagnostics().front().message(), "Source must not be inside its installation");
+    CHECK_EQ(declaration, readText(fixture.game / "eve-project.json"));
+    CHECK_EQ(lock, readText(fixture.game / "eve-plugins.lock"));
+    CHECK_EQ(readText(nested / "runtime.bin"), "abc");
+}
+
 TEST_CASE("cmdline.plugin: failed install leaves the previous metadata pair untouched") {
     Fixture fixture;
     auto    initial = install(fixture.game, fixture.package, sdk);

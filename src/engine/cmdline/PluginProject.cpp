@@ -544,7 +544,7 @@ Result<Value> install(const fs::path& projectRoot, const fs::path& packageRoot, 
         auto       package = verify(source, identity);
         directory(root / ".eve" / "plugins");
         const auto destination = root / ".eve" / "plugins" / package.hash;
-        if (source == destination || source.string().starts_with(destination.string() + fs::path::preferred_separator))
+        if (source == destination || source.native().starts_with(destination.native() + fs::path::preferred_separator))
             reject(DiagnosticCode::InvalidArgument, "Source must not be inside its installation", source.string());
         const auto stage = root / ".eve" / "plugin-stage";
         if (present(stage)) {

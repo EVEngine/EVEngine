@@ -99,3 +99,14 @@ PR #833 的 win32 ARM64 Release SDK 在提交 `c9f90d73a` 编译失败：
 这证明链接属性声明问题被修正，不替代真实 MSVC 的完整 SDK 构建。
 同时重新编译真实仓库的项目插件源测试，24 个独立进程、127 条断言经 ASan/UBSan 全部通过；完整 make check 通过。
 Windows 的最终构建结果由推送后的 PR CI 验证。
+
+## 2026-12-04：Windows 原生路径字符类型修复
+
+提交 `4a9c966da` 的 Windows x64/ARM64 SDK 均在 PluginProject.cpp 的安装目录边界检查处报 C2676。
+两条任务使用同一 PR merge revision `e97c7ed9a`，包含该 head；前一轮的友元声明错误未再出现。
+原因是 Windows 的 filesystem::path::preferred_separator 为 wchar_t，而旧代码把它拼接到 path::string() 的 std::string。
+修复使用 source.native()/destination.native()，使路径内容和分隔符始终使用同一种原生字符类型；不改公开 API 或持久格式。
+
+新增安装边界用例，验证拒绝安装目录自身/子目录、允许名称前缀相同的兄弟目录，以及拒绝时保留项目/lock 和源文件。
+真实仓库源测试经 ASan/UBSan，25 个独立进程、138 条断言全部通过；完整 make check 通过。
+Windows 完整 SDK 构建仍由推送后的真实 MSVC CI 验证，本机 macOS 测试不算作 Windows 构建通过。
