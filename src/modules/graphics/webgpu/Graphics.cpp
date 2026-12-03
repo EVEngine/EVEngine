@@ -474,12 +474,6 @@ void Graphics::present() {
     if (sceneColorWidth > 0 && sceneColorHeight > 0) createSceneColorResources(sceneColorWidth, sceneColorHeight);
     const bool aoActive = renderControl_ && renderControl_->isEnabled("ao");
 
-    wgpu::TextureView surfaceView;
-    wgpu::Texture     surfaceTex;
-    if (!acquireSurfaceTexture(surfaceView, surfaceTex)) {
-        return;
-    }
-
     auto& uboArena = currentUboArena();
     uboArena.reset();
     auto& vtxArena = currentVertexArena();
@@ -711,6 +705,12 @@ void Graphics::present() {
         auto* oc = static_cast<OffscreenCanvas*>(activeCanvas);
         flush2DToCanvas(oc);
     }
+
+    // Post-process shader creation can yield to the browser event loop. Canvas
+    // textures expire at that boundary, so acquire only after those passes finish.
+    wgpu::TextureView surfaceView;
+    wgpu::Texture     surfaceTex;
+    if (!acquireSurfaceTexture(surfaceView, surfaceTex)) return;
 
     // 5. Swapchain pass: composite scene color, draw 2D, run the overlay.
     {

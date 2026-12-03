@@ -166,7 +166,6 @@ struct GpuMesh {
     uint32_t vertexStride = 0;
     wgpu::IndexFormat indexFormat = wgpu::IndexFormat::Uint32;
     std::vector<MeshVertex> cpuVertices;
-    std::vector<float>      updateVertices;
     std::vector<uint16_t>   updateIndices16;
 };
 
