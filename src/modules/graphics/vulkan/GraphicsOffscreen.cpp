@@ -359,9 +359,9 @@ struct Graphics::PbrResources {
     std::array<vk::PipelineLayout, 2>                                        layouts{};
     std::map<std::tuple<VkRenderPass, uint32_t, size_t, bool>, vk::Pipeline> pipelines;
     std::map<std::array<uint32_t, 4>, vk::Sampler>                     samplers;
-    std::vector<std::vector<std::unique_ptr<Draw>>>                          frames, gbufferFrames;
+    std::vector<std::vector<std::unique_ptr<Draw>>>                          frames, gbufferFrames, offscreenFrames;
     ~PbrResources() {
-        for (auto* slots : {&frames, &gbufferFrames})
+        for (auto* slots : {&frames, &gbufferFrames, &offscreenFrames})
             for (auto& frame : *slots)
                 for (auto& draw : frame)
                     for (auto pool : draw->pools)
@@ -470,8 +470,8 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
     auto& r      = *pbrResources_;
     auto& fslots = currentMesh3dFrameSlots();
     // All snapshots belong to this fenced frame slot and unique draw index.
-    auto frame = currentFrameSlot();
-    auto& frames = gbuffer ? r.gbufferFrames : r.frames;
+    auto  frame  = offscreen3DCanvas ? offscreen3DSlot_ : currentFrameSlot();
+    auto& frames = gbuffer ? r.gbufferFrames : offscreen3DCanvas ? r.offscreenFrames : r.frames;
     if (frames.size() <= frame) frames.resize(frame + 1);
     auto&      draws = frames[frame];
     const auto index = gbuffer ? gbufferPassDraws.size() : fslots.drawIndex++;

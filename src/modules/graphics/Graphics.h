@@ -1053,12 +1053,30 @@ public:
      * Unsupported if `canvas` is not an offscreen canvas (screen).
      */
     virtual void begin3DFrameToCanvas(Canvas *canvas) = 0;
+    /** @brief Cumulative render-thread diagnostics for offscreen submissions. */
+    struct OffscreenWorkStats {
+        uint64_t submitted = 0;
+        uint64_t completed = 0;
+        uint64_t cpuWaits  = 0;
+        uint64_t cancelled = 0;
+        uint64_t failed    = 0;
+    };
+    /** @brief Return the last observed completion counters without waiting or polling.
+     * @thread Render thread only; values are snapshots, never serialized.
+     */
+    virtual OffscreenWorkStats getOffscreenWorkStats() const { return offscreenWorkStats_; }
     /** @brief Ends 3 d frame to canvas. */
     virtual void end3DFrameToCanvas() = 0;
+    /** @brief Discard an unsubmitted offscreen frame after cancellation or an exception.
+     * @thread Render thread only; no callbacks, GPU waits or resource destruction.
+     * @ownership Drops recording borrows; previously submitted work is unaffected.
+     */
+    virtual void abort3DFrameToCanvas() noexcept = 0;
 
     /**
-     * @brief Return the GPU timestamp duration of the most recently completed
-     * offscreen 3D pass, in milliseconds. Zero means unavailable.
+     * @brief Consume the accumulated GPU duration of newly completed offscreen
+     * passes in milliseconds, without waiting. Zero means none available.
+     * @thread Render thread only; reading consumes this diagnostics interval.
      */
     virtual float getLastOffscreen3DGpuDurationMs() const { return 0.f; }
 
@@ -2281,6 +2299,7 @@ public:
     // &buffers, Texture *texture) = 0;
 
 protected:
+    mutable OffscreenWorkStats offscreenWorkStats_;
     friend class Exposure;
     /** @brief Internal fully overwritten outputs; temporal histories are excluded. */
     enum class FramePostTarget { SpatialAA, Exposure };

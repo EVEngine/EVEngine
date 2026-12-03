@@ -57,6 +57,9 @@
       "RenderSystem3D.gbufferPreservesSignedSubpixelMotion",
       "RenderSystem3D.gbufferPerPixelRotationAndHistoryRejection",
       "RenderSystem3D.temporalSceneRejectsReplacedCameraAndGeometry",
+      "RenderSystem3D.offscreenQueuePreservesSnapshotsAndCancelsFailures",
+      "RenderSystem3D.offscreenTargetDestructionRetiresWork",
+      "RenderSystem3D.finalSceneConsumesQueuedOffscreenWithoutDepthProvider",
       "RenderSystem3D.gpuOpaqueCollectorRunsBeforeCullAndUnregisters",
       "RenderSystem3D.lightingAffectsPixels",
       "RenderSystem3D.parallaxChangesPixels",
@@ -153,6 +156,7 @@
 #include "graphics/RenderControl.h"
 #include "graphics/RenderSystem.h"
 #include "graphics/Shader.h"
+#include "graphics/shaders/ScreenEffectsWgsl.h"
 #include "graphics/Texture.h"
 #include "graphics/Volumetric.h"
 #include "graphics/Water.h"
@@ -899,6 +903,32 @@ TEST_CASE("RenderSystem3D.gbufferPreservesSignedSubpixelMotion") {
             REQUIRE_LT(std::abs(value.r - expectedDepth) * 99.9f, .0001f);
         }
     }
+    // Measure the complete perspective-depth -> linear half -> GPU sample path.
+    // A 0.1% clip-range budget includes D32 reconstruction and FP16 quantization;
+    // it is intentionally a distance budget, not a claim of uniform relative precision.
+    for (float farZ : {100.f, 1000.f}) {
+        constexpr float nearZ = .1f;
+        for (float fraction : {.0001f, .01f, .1f, .5f, .9f, .9999f}) {
+            const double distance = double(nearZ) + double(farZ - nearZ) * fraction;
+            const float  ndc      = float(double(farZ) * (distance - nearZ) / (distance * double(farZ - nearZ)));
+            glm::mat4    projection(1.f);
+            projection[3][2] = ndc - .5f;
+            gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+            gfx->beginGBufferPass(96, 96);
+            gfx->drawMeshGBuffer(mesh, projection, glm::mat4(1.f), nearZ, farZ);
+            gfx->endGBufferPass();
+            gfx->present();
+            gfx->setCanvas(canvas);
+            gfx->drawTexturedRectShaderUV(gfx->getRenderControl()->getGBuffer()->getVelocityTexture(), nullptr, 0, 0,
+                                          96, 96, 0, 0, 1, 1, glm::vec4(1), false, BlendMode::Opaque);
+            gfx->setCanvas();
+            gfx->present();
+            std::unique_ptr<eve::image::ImageData> sampled(canvas->newHDRImageData());
+            REQUIRE(sampled != nullptr);
+            const double reconstructed = nearZ + double(sampled->getPixel(48, 48).r) * (farZ - nearZ);
+            REQUIRE_LT(std::abs(reconstructed - distance), double(farZ - nearZ) * .001);
+        }
+    }
     win->close();
 }
 
@@ -980,6 +1010,33 @@ TEST_CASE("RenderSystem3D.temporalSceneRejectsReplacedCameraAndGeometry") {
     Graphics*            gfx = nullptr;
     openGfxWindow(win, gfx, 96, 96);
     resetScene3D();
+    if (gfx->getBackendName() == "webgpu") {
+        // Exercise the actual screen-space helpers on the GPU, with a perspective
+        // matrix rather than an identity-only inverse or a source-string assertion.
+        auto* probe = gfx->newShaderFromWgsl({}, std::string(shaders::kScreenEffectCommon) + R"wgsl(
+@fragment fn fs_main(i:FSIn)->@location(0) vec4f {
+ let m=invvp();let product=inverse4(m)*m;
+ let error=abs(product[0]-vec4f(1,0,0,0))+abs(product[1]-vec4f(0,1,0,0))+
+           abs(product[2]-vec4f(0,0,1,0))+abs(product[3]-vec4f(0,0,0,1));
+ let linear=.5;let z=ndc_depth(linear,.1,100.0);let reconstructed=.1*100/(100-z*99.9);
+ return vec4f(abs(reconstructed-50.05),max(max(error.x,error.y),max(error.z,error.w)),.5,1);
+})wgsl");
+        REQUIRE(probe != nullptr);
+        probe->declareMatrix("inverseViewProjection");
+        const auto view = glm::lookAtRH(glm::vec3(3, 2, 5), glm::vec3(0), glm::vec3(0, 1, 0));
+        probe->sendMatrix("inverseViewProjection", glm::inverse(perspectiveVulkanRH_ZO(1.f, 1.f, .1f, 100.f) * view));
+        auto* target = gfx->newHDRCanvas(8, 8);
+        auto* source = gfx->newCanvas(8, 8);
+        gfx->setCanvas(target);
+        gfx->drawTexturedRectShader(source->getTexture(), probe, 0, 0, 8, 8, Color(1));
+        gfx->setCanvas();
+        std::unique_ptr<eve::image::ImageData> pixels(target->newHDRImageData());
+        REQUIRE(pixels != nullptr);
+        const auto sample = pixels->getPixel(4, 4);
+        REQUIRE_LT(sample.r, .01f);
+        REQUIRE_LT(sample.g, .001f);
+        REQUIRE_GT(sample.b, .49f);
+    }
     auto* camera = Camera3D::createCamera();
     camera->setEye(0, 0, 5);
     auto* entity = Renderable3D::create();
@@ -1023,6 +1080,142 @@ TEST_CASE("RenderSystem3D.temporalSceneRejectsReplacedCameraAndGeometry") {
     entity->setMesh(gfx->newMeshCube(2));
     REQUIRE_LT(frameValidity(), .01f);
     REQUIRE_GT(frameValidity(), .99f);
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.offscreenQueuePreservesSnapshotsAndCancelsFailures") {
+    eve::window::Window* win = nullptr;
+    Graphics*            gfx = nullptr;
+    openGfxWindow(win, gfx, 64, 64);
+    resetScene3D();
+    auto* camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 5);
+    camera->setAmbient(1, 1, 1);
+    auto* entity = Renderable3D::create();
+    entity->setMesh(gfx->newMeshCube(2));
+    std::array<Canvas*, 3> targets{gfx->newCanvas(32, 32), gfx->newCanvas(48, 48), gfx->newCanvas(64, 64)};
+    Material               material;
+    REQUIRE(material.setPbrSurface(PbrSurface{}).ok());
+    for (bool pbr : {false, true}) {
+        entity->setMaterial(pbr ? &material : nullptr);
+        const auto before = gfx->getOffscreenWorkStats();
+        for (int i = 0; i < 3; ++i) {
+            entity->setTint(i == 0 ? 1.f : 0.f, i == 1 ? 1.f : 0.f, i == 2 ? 1.f : 0.f);
+            if (pbr) material.setTint(i == 0 ? 1.f : 0.f, i == 1 ? 1.f : 0.f, i == 2 ? 1.f : 0.f);
+            RenderSystem3D::renderToCanvas(*gfx, targets[size_t(i)], camera);
+        }
+        const auto submitted = gfx->getOffscreenWorkStats();
+        REQUIRE_EQ(submitted.submitted - before.submitted, 3u);
+        // The first three fresh slots have no predecessor to wait for.
+        if (!pbr) REQUIRE_EQ(submitted.cpuWaits - before.cpuWaits, 0u);
+        for (int i = 0; i < 3; ++i) {
+            const auto color =
+                targets[size_t(i)]->getPixel(targets[size_t(i)]->getWidth() / 2, targets[size_t(i)]->getHeight() / 2);
+            const float channels[]{color.r, color.g, color.b};
+            REQUIRE_GT(channels[i], .15f);
+            REQUIRE_GT(channels[i], channels[(i + 1) % 3] + .1f);
+        }
+    }
+    const auto before = gfx->getOffscreenWorkStats();
+    RenderSystem3D::setDirectionalLight(.4f, 1.f, .3f, 1.f, 1.f, 1.f);
+    const auto token = RenderSystem3D::addCaptureExtraDrawer(
+        0xffffffffu, [](Graphics&, const Camera3D::Data&, const glm::mat4&, float, uint32_t) {
+            throw std::runtime_error("injected capture failure");
+        });
+    bool threw = false;
+    try {
+        RenderSystem3D::renderWithShadowsToCanvas(*gfx, *targets[0], *camera);
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+    RenderSystem3D::removeCaptureExtraDrawer(token);
+    REQUIRE(threw);
+    const auto cancelled = gfx->getOffscreenWorkStats();
+    REQUIRE_EQ(cancelled.submitted, before.submitted);
+    REQUIRE_EQ(cancelled.cancelled, before.cancelled + 1);
+    RenderSystem3D::renderWithShadowsToCanvas(*gfx, *targets[0], *camera);
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().submitted, before.submitted + 1);
+    REQUIRE_GT(targets[0]->getPixel(16, 16).b, .15f);
+    entity->setMaterial(nullptr);
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.finalSceneConsumesQueuedOffscreenWithoutDepthProvider") {
+    eve::window::Window* win = nullptr;
+    Graphics*            gfx = nullptr;
+    openGfxWindow(win, gfx, 64, 64);
+    resetScene3D();
+    auto* camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 5);
+    camera->setAmbient(1, 1, 1);
+    auto* entity = Renderable3D::create();
+    entity->setMesh(gfx->newMeshCube(2));
+    entity->setTint(.25f, .02f, .01f);
+    auto* source  = gfx->newHDRCanvas(64, 64);
+    auto* result  = gfx->newCanvas(64, 64);
+    auto* control = gfx->getRenderControl();
+    REQUIRE(control != nullptr);
+    control->disable("taa");
+    REQUIRE(!control->getGBuffer()->isValid());
+    for (bool spatial : {false, true}) {
+        if (spatial)
+            control->enable("aa");
+        else
+            control->disable("aa");
+        float unbloomed = 0;
+        for (bool bloom : {false, true}) {
+            // Capture sets camera post settings; override only after extraction.
+            RenderSystem3D::renderToCanvas(*gfx, source, camera);
+            gfx->setSceneExposure(1.f);
+            gfx->setSceneAutoExposure(false, -8.f, 8.f);
+            gfx->setSceneDepthOfField(3.f, 4.f, 1.f, .1f, 100.f);
+            gfx->setSceneBloom(bloom ? .8f : 0.f, 0.f);
+            Texture* output = gfx->prepareFinalSceneTexture(source->getTexture(), nullptr);
+            REQUIRE(output != nullptr);
+            gfx->setCanvas(result);
+            gfx->drawTexturedRectShaderUV(output, nullptr, 0, 0, 64, 64, 0, 0, 1, 1, Color(1, 1, 1, 1), false,
+                                          BlendMode::Opaque);
+            gfx->setCanvas();
+            const auto pixel = result->getPixel(32, 32);
+            REQUIRE_GT(pixel.r, .1f);
+            REQUIRE_GT(pixel.r, pixel.g + .05f);
+            if (bloom)
+                REQUIRE_GT(pixel.r, unbloomed + .02f);
+            else
+                unbloomed = pixel.r;
+        }
+    }
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.offscreenTargetDestructionRetiresWork") {
+    eve::window::Window* win = nullptr;
+    Graphics*            gfx = nullptr;
+    openGfxWindow(win, gfx, 32, 32);
+    resetScene3D();
+    const auto before          = gfx->getOffscreenWorkStats();
+    auto*      cancelledTarget = gfx->newCanvas(16, 16);
+    gfx->begin3DFrameToCanvas(cancelledTarget);
+    bool rejected = false;
+    try {
+        gfx->begin3DFrameToCanvas(cancelledTarget);
+    } catch (const std::exception&) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().cancelled, before.cancelled);
+    gfx->abort3DFrameToCanvas();
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().cancelled, before.cancelled + 1);
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().submitted, before.submitted);
+    for (int i = 0; i < 5; ++i) {
+        auto* target = gfx->newCanvas(16 + i, 16 + i);
+        gfx->begin3DFrameToCanvas(target);
+        gfx->end3DFrameToCanvas();
+    }
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().submitted, before.submitted + 5);
+    // Graphics owns these differently sized targets. Shutdown must retire all
+    // queued work before their attachments and descriptors are destroyed.
+
     win->close();
 }
 

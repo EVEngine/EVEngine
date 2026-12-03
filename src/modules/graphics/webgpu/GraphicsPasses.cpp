@@ -122,7 +122,6 @@ void Graphics::createSceneColorResources(int width, int height) {
         slot.colorTex.height      = height;
         slot.colorTex.mipmapCount = 1;
     }
-    sceneColorTexture = &sceneColorSlots[0].colorTex;
     // 3D pipelines that render into the scene target must match its sample
     // count. Invalidate only the affected cached variants; they are rebuilt
     // individually if a later draw actually needs them.
@@ -153,7 +152,6 @@ void Graphics::createSceneColorResources(int width, int height) {
 
 void Graphics::destroySceneColorResources() {
     sceneColorSlots.clear();
-    sceneColorTexture      = nullptr;
     sceneColorHistoryValid = false;
 }
 
@@ -524,7 +522,7 @@ void Graphics::flushMesh3D(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
                     pipe = gs->mesh3dPipeline;
             }
         }
-        if (!pipe) pipe = getMesh3DPipeline(blend, depthWrite, d.doubleSided, canvasTarget);
+        if (!pipe) pipe = getMesh3DPipeline(blend, depthWrite, d.doubleSided, canvasTarget, format);
         const bool useClustered = !canvasTarget && !customShader && !d.doubleSided && mesh3dClusteredActive &&
                                   d.surfaceMode != SurfaceMode::Transparent && mesh3dClusteredPipeline &&
                                   d.clusteredUboOffset && !d.mesh->hasGpuSkinning();

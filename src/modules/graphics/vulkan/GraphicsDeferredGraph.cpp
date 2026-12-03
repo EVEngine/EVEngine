@@ -143,10 +143,6 @@ void Graphics::recordShadowCascadePass(vkb::FrameGraphPassContext &ctx, int casc
 
 void Graphics::recordShadowCascadeDraws(vk::CommandBuffer cb, int cascade, uint32_t size) {
     setViewportAndScissor(cb, size, size);
-    const auto temporalSet  = currentGBufferSlot()->temporalSet;
-    const auto bindTemporal = [&](vk::PipelineLayout layout) {
-        cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, layout, 1, 1, &temporalSet, 0, nullptr);
-    };
     vk::Pipeline boundPipeline{};
     for (const auto &d : shadowCascadeDraws[cascade]) {
         if (!d.mesh || !d.mesh->gpuHandle) continue;
@@ -187,7 +183,6 @@ void Graphics::recordShadowCascadeDraws(vk::CommandBuffer cb, int cascade, uint3
                                  0, sizeof(glm::mat4), &d.mvp);
             }
         }
-        bindTemporal(skinned ? skinPassPipelineLayout : gbufferPipelineLayout);
         drawIndexedMesh(cb, *gpuMesh);
     }
 }

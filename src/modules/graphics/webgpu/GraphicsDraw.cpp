@@ -466,13 +466,16 @@ void Graphics::drawTexturedBatch(wgpu::RenderPassEncoder pass, TexturedBatch& tb
     } else {
         switch (tb.blend) {
             case BlendMode::Additive:
-                pipe = offscreen ? offscreenTexturedAdditivePipeline : texturedAdditivePipeline;
+                pipe = format == WGPUTextureFormat_RGBA16Float ? hdrOffscreenTexturedAdditivePipeline
+                       : (offscreen ? offscreenTexturedAdditivePipeline : texturedAdditivePipeline);
                 break;
             case BlendMode::Premultiplied:
-                pipe = offscreen ? offscreenTexturedPremultipliedPipeline : texturedPremultipliedPipeline;
+                pipe = format == WGPUTextureFormat_RGBA16Float ? hdrOffscreenTexturedPremultipliedPipeline
+                       : (offscreen ? offscreenTexturedPremultipliedPipeline : texturedPremultipliedPipeline);
                 break;
             case BlendMode::Multiply:
-                pipe = offscreen ? offscreenTexturedMultiplyPipeline : texturedMultiplyPipeline;
+                pipe = format == WGPUTextureFormat_RGBA16Float ? hdrOffscreenTexturedMultiplyPipeline
+                       : (offscreen ? offscreenTexturedMultiplyPipeline : texturedMultiplyPipeline);
                 break;
             case BlendMode::Opaque:
                 pipe = format == WGPUTextureFormat_RGBA16Float
@@ -569,6 +572,7 @@ void Graphics::begin3DFrame() {
 
 
 void Graphics::begin3DFrameToCanvas(Canvas* canvas) {
+    if (active3DCanvas) throw Exception("begin3DFrameToCanvas: already open");
     if (!canvas) throw Exception("begin3DFrameToCanvas: null canvas");
     if (!device) throw Exception("begin3DFrameToCanvas: device not initialized");
     auto* offscreen = dynamic_cast<OffscreenCanvas*>(canvas);
@@ -636,7 +640,21 @@ void Graphics::end3DFrameToCanvas() {
         encoder.CopyBufferToBuffer(offscreenTimestampResolveBuffer, 0, timestampSlot->buffer, 0, sizeof(uint64_t) * 2);
     }
     wgpu::CommandBuffer command = encoder.Finish();
+    auto                completion = std::make_unique<std::shared_ptr<OffscreenCompletionState>>(offscreenCompletion_);
     queue.Submit(1, &command);
+    ++offscreenWorkStats_.submitted;
+    WGPUQueueWorkDoneCallbackInfo completed{};
+    completed.mode      = WGPUCallbackMode_AllowProcessEvents;
+    completed.userdata1 = completion.release();
+    completed.callback  = [](WGPUQueueWorkDoneStatus status, WGPUStringView, void* userdata1, void*) {
+        std::unique_ptr<std::shared_ptr<OffscreenCompletionState>> state(
+            static_cast<std::shared_ptr<OffscreenCompletionState>*>(userdata1));
+        if (status == WGPUQueueWorkDoneStatus_Success)
+            ++(*state)->completed;
+        else
+            ++(*state)->failed;
+    };
+    wgpuQueueOnSubmittedWorkDone(queue.Get(), completed);
     if (timestampSlot) {
         timestampSlot->pending = true;
         WGPUBufferMapCallbackInfo callback{};
@@ -664,6 +682,20 @@ void Graphics::end3DFrameToCanvas() {
     frameHad3D             = false;
 }
 
+void Graphics::abort3DFrameToCanvas() noexcept {
+    if (!active3DCanvas) return;
+    active3DCanvas = nullptr;
+    mesh3dDraws.clear();
+    primitive3DDraws.clear();
+    shadowPassDraws.clear();
+    for (auto& draws : shadowCascadeDraws) draws.clear();
+    voxelDraws.clear();
+    frame3DStarted      = false;
+    frameHad3DThisFrame = false;
+    frameHad3D          = false;
+    ++offscreenWorkStats_.cancelled;
+}
+
 void Graphics::setMesh3DViewProj(const glm::mat4& viewProj) { mesh3dViewProj = viewProj; }
 void Graphics::setMesh3DView(const glm::mat4& view) { mesh3dView = view; }
 void Graphics::setMesh3DClip(float nearZ, float farZ) {
@@ -671,7 +703,10 @@ void Graphics::setMesh3DClip(float nearZ, float farZ) {
     mesh3dFar  = farZ;
 }
 
-Texture* Graphics::getSceneColorTexture() { return sceneColorTexture; }
+Texture* Graphics::getSceneColorTexture() {
+    if (sceneColorSlots.empty()) return nullptr;
+    return &sceneColorSlots[frameHad3DThisFrame ? currentFrameSlot() : lastPresentSlot].colorTex;
+}
 
 Texture* Graphics::getSceneLinearDepthTexture() {
     GBuffer* gbuffer = renderControl_ ? renderControl_->getGBuffer() : nullptr;
@@ -1091,7 +1126,7 @@ void Graphics::flush2DToCanvas(OffscreenCanvas* canvas) {
 
 Texture* Graphics::getTexture() {
     if (activeCanvas) return activeCanvas->getTexture();
-    return sceneColorTexture;
+    return getSceneColorTexture();
 }
 
 void Graphics::draw(eve::graphics::Graphics* gfx, const glm::mat4& matrix) const {

@@ -786,12 +786,11 @@ public:
     void begin3DFrameToCanvas(Canvas *canvas) override;
     /** @brief Ends 3 d frame to canvas. */
     void end3DFrameToCanvas() override;
+    void abort3DFrameToCanvas() noexcept override;
     /** @brief Draws primitive scene. */
     void  drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) override;
     /** @brief Returns the last offscreen 3 d gpu duration ms. */
-    float getLastOffscreen3DGpuDurationMs() const override {
-        return lastOffscreen3DGpuDurationMs;
-    }
+    float getLastOffscreen3DGpuDurationMs() const override;
     /** @brief Sets the mesh 3 d view proj. */
     void setMesh3DViewProj(const glm::mat4 &viewProj) override;
     /** @brief Sets the mesh 3 d view. */
@@ -1519,8 +1518,6 @@ private:
     std::array<vk::Pipeline, kPrimitive3DPipelineVariants> primitive3DPipelines{};
     std::array<vk::Pipeline, kPrimitive3DPipelineVariants> offscreenPrimitive3DPipelines{};
     std::array<vk::Pipeline, kPrimitive3DPipelineVariants> hdrOffscreenPrimitive3DPipelines{};
-    std::vector<vkb::HostVertexBuffer>                     offscreenPrimitive3DBufs;
-    std::size_t                                            offscreenPrimitive3DDrawIndex = 0;
     // One UBO (+ per-texture descriptor sets) per draw in the current 3D frame.
     // Avoids vkUpdateDescriptorSets on a set already bound in a recording /
     // executable command buffer (which invalidates the CB).
@@ -2142,11 +2139,34 @@ private:
     vk::UniquePipelineLayout reflectionProbeFilterPipelineLayout;
     ComputePass reflectionProbeFilterPass;
     vk::CommandPool offscreen3DPool = nullptr;
-    vk::CommandBuffer offscreen3DCB = nullptr;
-    vk::Fence offscreen3DFence = nullptr;
+    // Each slot owns every mutable upload read by its pending queue submission.
+    // Images stay Canvas-owned; destruction/readback waits for submitted work.
+    struct Offscreen3DSlot {
+        vk::CommandBuffer                  command;
+        vk::Fence                          fence;
+        vk::QueryPool                      timestamps;
+        mutable bool                       pending = false;
+        Mesh3dFrameSlots                   meshes;
+        Mesh3dClusteredFrameSlots          clusteredMeshes;
+        ClusteredStorage                   clusteredStorage;
+        std::vector<vkb::HostVertexBuffer> primitives;
+        size_t                             primitiveIndex = 0;
+        vk::ImageLayout                    priorColor     = vk::ImageLayout::eUndefined;
+        vk::ImageLayout                    priorDepth     = vk::ImageLayout::eUndefined;
+        vk::ImageLayout                    priorShadow    = vk::ImageLayout::eUndefined;
+        uint32_t                           shadowMask     = 0;
+        size_t                             shadowSlot     = 0;
+    };
+    static constexpr size_t                        kOffscreen3DSlots = 3;
+    std::array<Offscreen3DSlot, kOffscreen3DSlots> offscreen3DSlots_;
+    size_t                                         offscreen3DSlot_     = 0;
+    size_t                                         nextOffscreen3DSlot_ = 0;
+    vk::CommandBuffer& offscreen3DCommand() { return offscreen3DSlots_[offscreen3DSlot_].command; }
+    void               retireOffscreen3DSlot(const Offscreen3DSlot& slot, bool wait) const;
+    void               waitForOffscreen3DWork();
     vk::QueryPool offscreen3DTimestampQueryPool = nullptr;
     float offscreen3DTimestampPeriodNs = 0.f;
-    float lastOffscreen3DGpuDurationMs = 0.f;
+    mutable float      lastOffscreen3DGpuDurationMs  = 0.f;
     bool offscreen3DPassOpen = false;
     bool offscreen3DHDRActive = false;
     OffscreenCanvas *offscreen3DCanvas = nullptr;

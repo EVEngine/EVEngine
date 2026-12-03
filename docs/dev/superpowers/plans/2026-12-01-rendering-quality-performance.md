@@ -133,3 +133,19 @@ GPU 与格式证据（Windows Debug / MSVC，Vulkan SDK 1.4.357.0）：
 - 阶段性完整 make check 通过（SOURCE_QUALITY_JOBS=2，origin/dev）。WebGPU 原生构建仍在固定依赖准备阶段，不能计为后端编译/运行通过。
 - 下一步离屏生命周期：独立槽拥有命令缓冲、fence、普通/clustered/PBR 上传及描述符；仅回收未完成槽或读回/销毁时等待，异常取消不提交半帧。随后迁移帧图链路。
 - 尚未完成整帧 GPU/图像质量对照、离屏/帧图阶段、OBJECT/裁剪构建及最终 CI，不将本检查点视为计划完成。
+
+
+### 阶段 5 实施记录（2026-12-03，仍属同一 PR）
+
+- Vulkan 离屏 3D 改为三个 fence 退休槽，每槽独立拥有命令缓冲、普通/蒙皮/clustered 上传、primitive 顶点、PBR 描述符及时间戳；提交后不立即 CPU 等待。
+- 回收未完成槽、读回、共享阴影资源重用和目标销毁仍等待；不删除必要同步。Canvas 保持资源所有权，队列槽不长期保留目标裸指针。
+- RenderSystem3D 异常退出显式取消未提交录制；两后端提供相同取消接口。WebGPU 完成回调只拥有独立计数状态，不捕获 Graphics 裸指针。
+- 完成时间戳无等待查询；诊断按读取间隔累加已完成工作。公开 submitted/completed/cpuWaits/cancelled/failed 快照。
+- R9700 validation：连续三目标普通/PBR 色彩快照、失败贡献者取消和恢复、不同尺寸目标与关闭退休、两项阴影回归，共 4/4 通过，无 validation error。
+- Intel validation：上述离屏两项与更新后的逐像素 PBR/蒙皮和时域场景，共 4/4 通过，无 validation error。
+- 原生 `/Od` 微基准，validation 关闭、VSync=0，固定单立方体、每轮 3 个目标、预热 12 轮后 120 轮，三次重复。对照使用完全相同命令，在每面提交后显式等待队列完成以模拟旧串行策略；不是旧版本整帧对照。
+  - 1080p CPU p95：串行 0.326–0.346 ms，排队 0.135–0.221 ms；p99：0.407–0.438 ms → 0.275–0.326 ms。
+  - 1440p CPU p95：串行 0.349–0.422 ms，排队 0.210–0.249 ms；p99：0.427–0.567 ms → 0.255–0.340 ms。
+  - 每 360 次提交的显式队列等待由 360 次降为 0 次；槽复用等待 1080p 为 23–31 次、1440p 为 146–156 次。GPU 时间总量约 8.5–9.8 ms / 12.5–12.8 ms，没有 GPU 算法加速结论。
+  - 重复命令：启用 EVENGINE_BUILD_TEST_BENCHMARKS 后过滤 graphics.offscreenQueue.waitPolicyBenchmark。
+- WebGPU 完整构建/运行与阶段 6 仍在进行，尚未达到最终交付门槛。目标提前逐个释放不属于现有公开 Canvas API；验证覆盖 Graphics 所有目标在关闭/销毁时退休，未新增第二个所有权渠道。

@@ -133,9 +133,9 @@ def compile_one(glsl_path: Path, glslc, glslang, tint, scratch: Path):
 
     # 1) GLSL -> SPIR-V
     if glslc:
-        cmd = [glslc, f"-fshader-stage={stage}", "-I", str(glsl_path.parent), "-o", str(spv_path), str(compile_path)]
+        cmd = [glslc, "-DEVE_WEBGPU=1", f"-fshader-stage={stage}", "-I", str(glsl_path.parent), "-o", str(spv_path), str(compile_path)]
     elif glslang:
-        cmd = [glslang, f"-S{stage}", "-V", "-I" + str(glsl_path.parent), "-o", str(spv_path), str(compile_path)]
+        cmd = [glslang, "-DEVE_WEBGPU=1", f"-S{stage}", "-V", "-I" + str(glsl_path.parent), "-o", str(spv_path), str(compile_path)]
     else:
         print(f"[webgpu-shaders] SKIP {glsl_path.name}: no glslc/glslangValidator on PATH")
         return

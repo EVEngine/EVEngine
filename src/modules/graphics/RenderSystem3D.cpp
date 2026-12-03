@@ -2065,6 +2065,14 @@ void RenderSystem3D::renderToCanvasImpl(Graphics& gfx, Canvas* target, Camera3D*
                                         Texture* skyFaceTexture, Mesh* skyQuad, float skyFaceTextureScale,
                                         CanvasShadows shadows, bool includePrimitives) {
     if (!target || !camera) return;
+    struct CancelUnsubmittedCanvasFrame {
+        Graphics& graphics;
+        bool      active = false;
+        ~CancelUnsubmittedCanvasFrame() {
+            if (active) graphics.abort3DFrameToCanvas();
+        }
+    } cancelOnExit{gfx};
+
     auto        cd     = camera->data();
     const float aspect = target->getWidth() > 0 ? float(target->getWidth()) / float(target->getHeight()) : 1.f;
 
@@ -2227,6 +2235,7 @@ void RenderSystem3D::renderToCanvasImpl(Graphics& gfx, Canvas* target, Camera3D*
         // Offscreen backends consume staged shadows before opening color.
         gfx.setMesh3DShadows(shadowUpload);
         gfx.begin3DFrameToCanvas(target);
+        cancelOnExit.active = true;
         gfx.setMesh3DViewProj(projM * viewM);
         gfx.setMesh3DView(viewM);
         gfx.setMesh3DClip(cd->nearZ, cd->farZ);

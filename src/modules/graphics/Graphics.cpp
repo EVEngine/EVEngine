@@ -1,4 +1,5 @@
 #include "graphics/Graphics.h"
+#include "common/Assert.h"
 #include "common/Capability.h"
 #include "common/FrameCapture.h"
 #include "common/Profile.h"
@@ -12,6 +13,7 @@
 #include "graphics/DepthOfFieldFocus.h"
 #include "graphics/DepthPyramid.h"
 #include "graphics/Exposure.h"
+#include "graphics/FinalScenePlan.h"
 #include "graphics/GraphicsCapabilities.h"
 #include "graphics/GraphicsMeshBindings.h"
 #include "graphics/GraphicsRgb.h"
@@ -1724,47 +1726,73 @@ void Graphics::setSceneDepthOfField(float focusDistance, float maximumBlurPixels
 Texture* Graphics::prepareFinalSceneTexture(Texture* scene, Texture* motion) {
     EV_PROFILE_MODULE("graphics", "PostProcess.Prepare");
     if (!scene) return nullptr;
-    Texture*          resolved  = scene;
-    AntiAliasing*     aa        = pipelineAntiAliasing();
-    const bool        temporal  = renderControl_ && renderControl_->isEnabled("taa");
-    const bool        spatial   = !renderControl_ || renderControl_->isEnabled("aa");
-    const std::string requested = renderControl_ ? renderControl_->getPostProcessQuality() : "high";
-    const std::string quality   = requested == "ultra" ? "high" : requested;
-    if (aa->getQuality() != quality) aa->setQuality(quality);
-    if (temporal) {
-        aa->setMode("taa");
-        resolved = aa->resolveTemporal(this, scene, motion);
-    } else if (spatial) {
-        aa->setMode("fxaa");
-        const int width  = std::max(scene->getWidth(), 1);
-        const int height = std::max(scene->getHeight(), 1);
-        spatialAAResolve_ = &prepareFramePostTarget(FramePostTarget::SpatialAA, width, height);
-        aa->applyTo(this, scene, spatialAAResolve_);
-        resolved = spatialAAResolve_->getTexture();
-    }
-    if (!temporal) aa->finishTemporalView();
+    AntiAliasing* aa    = pipelineAntiAliasing();
+    Texture*      depth = nullptr;
     if (getSceneDofMaxBlur() > 0.f && renderControl_) {
         GBuffer* gb = renderControl_->getGBuffer();
-        if (gb && gb->isValid()) {
-            Texture* depth = getBackendName() == "webgpu" ? gb->getDepthTexture() : gb->getHwDepthTexture();
-            if (depth) {
-                resolved =
-                    pipelineDepthOfField()->apply(resolved, depth, getSceneDofFocusDistance(), getSceneDofMaxBlur(),
-                                                  getSceneDofFocusRange(), getSceneDofNearZ(), getSceneDofFarZ());
+        if (gb && gb->isValid()) depth = getBackendName() == "webgpu" ? gb->getDepthTexture() : gb->getHwDepthTexture();
+    }
+    const FinalSceneOptions options{.temporal     = renderControl_ && renderControl_->isEnabled("taa"),
+                                    .spatial      = !renderControl_ || renderControl_->isEnabled("aa"),
+                                    .depthOfField = depth != nullptr,
+                                    .bloom        = getSceneBloomIntensity() > 0.f,
+                                    .autoExposure = getSceneAutoExposure()};
+    const auto              plan      = FinalScenePlan::build(options);
+    const std::string       requested = renderControl_ ? renderControl_->getPostProcessQuality() : "high";
+    const std::string       quality   = requested == "ultra" ? "high" : requested;
+    if (aa->getQuality() != quality) aa->setQuality(quality);
+    // Imported and produced textures live only for this synchronous execution.
+    // The plan declares dependencies, not a second set of backend image states.
+    std::array<Texture*, static_cast<size_t>(FinalSceneResource::Count)> resources{};
+    const auto resource = [&](FinalSceneResource id) -> Texture*& { return resources[static_cast<size_t>(id)]; };
+    resource(FinalSceneResource::Scene)  = scene;
+    resource(FinalSceneResource::Motion) = motion;
+    resource(FinalSceneResource::Depth)  = depth;
+    if (!options.temporal && !options.spatial) aa->finishTemporalView();
+    for (const auto& pass : plan.passes()) {
+        Texture* input  = resource(pass.input);
+        Texture* result = nullptr;
+        EV_ASSERT(input != nullptr, "Final scene pass requires a produced input");
+        switch (pass.operation) {
+            case FinalSceneOperation::TemporalAA:
+                aa->setMode("taa");
+                result = aa->resolveTemporal(this, input, resource(pass.auxiliary));
+                break;
+            case FinalSceneOperation::SpatialAA:
+                aa->setMode("fxaa");
+                spatialAAResolve_ = &prepareFramePostTarget(FramePostTarget::SpatialAA, std::max(input->getWidth(), 1),
+                                                            std::max(input->getHeight(), 1));
+                aa->applyTo(this, input, spatialAAResolve_);
+                result = spatialAAResolve_->getTexture();
+                aa->finishTemporalView();
+                break;
+            case FinalSceneOperation::DepthOfField:
+                result = pipelineDepthOfField()->apply(input, resource(pass.auxiliary), getSceneDofFocusDistance(),
+                                                       getSceneDofMaxBlur(), getSceneDofFocusRange(),
+                                                       getSceneDofNearZ(), getSceneDofFarZ());
+                break;
+            case FinalSceneOperation::Bloom:
+                result = pipelineBloom()->apply(input, getSceneBloomIntensity(), getSceneBloomThreshold());
+                break;
+            case FinalSceneOperation::Exposure: {
+                const RgbF filter = getSceneColorFilter();
+                const RgbF lift   = getSceneLift();
+                const RgbF invG   = getSceneInverseGamma();
+                const RgbF gain   = getSceneGain();
+                result            = pipelineExposure()->apply(
+                    input, getSceneExposure(), options.autoExposure, getSceneAutoExposureMinEV(),
+                    getSceneAutoExposureMaxEV(), glm::vec3(filter.r, filter.g, filter.b),
+                    glm::vec3(lift.r, lift.g, lift.b), glm::vec3(invG.r, invG.g, invG.b),
+                    glm::vec3(gain.r, gain.g, gain.b), getSceneTransitionVignette(),
+                    getSceneTransitionVignetteSmoothness(), getSceneTransitionLensDistortion(),
+                    getSceneTransitionLensScale(), resource(pass.auxiliary));
+                break;
             }
         }
+        if (!result) throw Exception("Final scene pass did not produce its declared output");
+        resource(pass.output) = result;
     }
-    Texture* meterSource = resolved;
-    resolved             = pipelineBloom()->apply(resolved, getSceneBloomIntensity(), getSceneBloomThreshold());
-    const RgbF filter    = getSceneColorFilter();
-    const RgbF lift      = getSceneLift();
-    const RgbF invG      = getSceneInverseGamma();
-    const RgbF gain      = getSceneGain();
-    return pipelineExposure()->apply(
-        resolved, getSceneExposure(), getSceneAutoExposure(), getSceneAutoExposureMinEV(), getSceneAutoExposureMaxEV(),
-        glm::vec3(filter.r, filter.g, filter.b), glm::vec3(lift.r, lift.g, lift.b), glm::vec3(invG.r, invG.g, invG.b),
-        glm::vec3(gain.r, gain.g, gain.b), getSceneTransitionVignette(), getSceneTransitionVignetteSmoothness(),
-        getSceneTransitionLensDistortion(), getSceneTransitionLensScale(), meterSource);
+    return resource(FinalSceneResource::Exposure);
 }
 
 Canvas& Graphics::prepareFramePostTarget(FramePostTarget target, int width, int height) {

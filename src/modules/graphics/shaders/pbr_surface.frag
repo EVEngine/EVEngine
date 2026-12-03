@@ -55,8 +55,9 @@ layout(location=7) in vec2 texcoord10;
 layout(location=8) in vec2 normalBasisUv;
 layout(location=9) in vec3 worldTangent;
 layout(location=10) in vec3 worldBitangent;
-layout(location=11) in float motionHighlight;
-layout(location=12) in vec2 vegetationFactors;
+layout(location=12) in vec3 vegetationAndHighlight;
+#define vegetationFactors vegetationAndHighlight.xy
+#define motionHighlight vegetationAndHighlight.z
 layout(location=13) in vec3 vegetationDetail;
 #ifdef EVE_PBR_GBUFFER
 layout(location=0) out vec4 outNormal;

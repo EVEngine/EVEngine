@@ -324,6 +324,7 @@ Graphics::Graphics() {
 }
 
 Graphics::~Graphics() {
+    abort3DFrameToCanvas();
     retireResourceLifetime();
     detachGraphicsArtifactProvider(this);
     if (!initialized) {
@@ -445,6 +446,11 @@ Graphics::~Graphics() {
     for (auto& m : lit2dSets) m.clear();
     lit2dSets.clear();
     offscreenLit2dSets.clear();
+    for (auto& slot : offscreen3DSlots_) {
+        slot.meshes.sets.clear();
+        slot.meshes.skinSets.clear();
+        slot.clusteredMeshes.sets.clear();
+    }
     destroyBuf(offscreenLighting2dUbo);
     if (offscreenSolidPipeline) device->destroyPipeline(offscreenSolidPipeline);
     if (offscreenSolidAlphaPipeline) device->destroyPipeline(offscreenSolidAlphaPipeline);
@@ -931,13 +937,13 @@ size_t Graphics::currentFrameSlot() const {
 }
 
 vk::CommandBuffer& Graphics::currentPresentCb() {
-    if (offscreen3DPassOpen && offscreen3DCB) return offscreen3DCB;
+    if (offscreen3DPassOpen) return offscreen3DCommand();
     if (swapchainPass) return swapchainPass.commandBuffer();
     return presentRecording.commandBuffer();
 }
 
 vkb::FrameSlot Graphics::frameToken() const {
-    if (offscreen3DPassOpen) return vkb::FrameSlot{0};
+    if (offscreen3DCanvas) return vkb::FrameSlot::gpuIdle();
     if (presentRecording) return presentRecording.slot();
     return vkb::FrameSlot::gpuIdle();
 }
@@ -945,6 +951,7 @@ vkb::FrameSlot Graphics::frameToken() const {
 void Graphics::waitForSharedGpuResources() {
     EV_PROFILE_MODULE("graphics", "GpuResources.WaitAllFrames");
     presentModel.waitForAllFrames();
+    waitForOffscreen3DWork();
 }
 
 void Graphics::invalidateTextureBindings() {
@@ -961,10 +968,12 @@ Graphics::Frame2DBuffers& Graphics::currentFrame2DBuffers() {
 }
 
 Graphics::Mesh3dFrameSlots& Graphics::currentMesh3dFrameSlots() {
+    if (offscreen3DCanvas) return offscreen3DSlots_[offscreen3DSlot_].meshes;
     return currentSlot(mesh3dFrameSlots, frameSlotCount(), currentFrameSlot());
 }
 
 Graphics::Mesh3dClusteredFrameSlots& Graphics::currentMesh3dClusteredFrameSlots() {
+    if (offscreen3DCanvas) return offscreen3DSlots_[offscreen3DSlot_].clusteredMeshes;
     return currentSlot(mesh3dClusteredFrameSlots, frameSlotCount(), currentFrameSlot());
 }
 
@@ -982,6 +991,7 @@ std::unordered_map<Graphics::LitSetKey, vkb::BoundSet, Graphics::LitSetKeyHash>&
 }
 
 Graphics::ClusteredStorage& Graphics::currentClusteredStorage() {
+    if (offscreen3DCanvas) return offscreen3DSlots_[offscreen3DSlot_].clusteredStorage;
     return currentSlot(clusteredStorages, frameSlotCount(), currentFrameSlot());
 }
 

@@ -460,7 +460,6 @@ bool Graphics::copyHDRCanvasToCubemapFace(Canvas *source, Texture *cubemap, int 
         canvas->getHeight() != target->height)
         return false;
     ensureOffscreen3DResources();
-    lastOffscreen3DGpuDurationMs = 0.f;
     vkb::executeImmediately(device.instance, uploadPool,
                             device.getQueue(vkb::QueueType::graphics),
                             [&](vk::CommandBuffer command) {
@@ -510,8 +509,9 @@ bool Graphics::copyHDRCanvasToCubemapFace(Canvas *source, Texture *cubemap, int 
         const vk::Result result = device->getQueryPoolResults(
             offscreen3DTimestampQueryPool, 0, uint32_t(ticks.size()), sizeof(ticks), ticks.data(),
             sizeof(uint64_t), vk::QueryResultFlagBits::e64 | vk::QueryResultFlagBits::eWait);
-        if (result == vk::Result::eSuccess && ticks[1] >= ticks[0])
-            lastOffscreen3DGpuDurationMs =
+        if (result != vk::Result::eSuccess) throw Exception("Offscreen copy/filter timestamp failed: %d", int(result));
+        if (ticks[1] >= ticks[0])
+            lastOffscreen3DGpuDurationMs +=
                 float(double(ticks[1] - ticks[0]) * double(offscreen3DTimestampPeriodNs) * 1.0e-6);
     }
     return true;
@@ -534,7 +534,6 @@ bool Graphics::copyHDRCanvasesToCubemap(Canvas *const *sources, int faceCount,
     }
 
     ensureOffscreen3DResources();
-    lastOffscreen3DGpuDurationMs = 0.f;
     vkb::executeImmediately(device.instance, uploadPool,
                             device.getQueue(vkb::QueueType::graphics),
                             [&](vk::CommandBuffer command) {
@@ -596,8 +595,9 @@ bool Graphics::copyHDRCanvasesToCubemap(Canvas *const *sources, int faceCount,
         const vk::Result result = device->getQueryPoolResults(
             offscreen3DTimestampQueryPool, 0, uint32_t(ticks.size()), sizeof(ticks), ticks.data(),
             sizeof(uint64_t), vk::QueryResultFlagBits::e64 | vk::QueryResultFlagBits::eWait);
-        if (result == vk::Result::eSuccess && ticks[1] >= ticks[0])
-            lastOffscreen3DGpuDurationMs =
+        if (result != vk::Result::eSuccess) throw Exception("Offscreen copy/filter timestamp failed: %d", int(result));
+        if (ticks[1] >= ticks[0])
+            lastOffscreen3DGpuDurationMs +=
                 float(double(ticks[1] - ticks[0]) * double(offscreen3DTimestampPeriodNs) * 1.0e-6);
     }
     return true;
@@ -614,7 +614,6 @@ bool Graphics::filterHDRReflectionCubemap(Texture *cubemap, int sampleCount) {
     if (!target->isCube || !target->isHDR || !target->hdrCube.valid() || target->mipLevels < 2) return false;
     sampleCount = std::clamp(sampleCount, 8, 512);
     ensureOffscreen3DResources();
-    lastOffscreen3DGpuDurationMs = 0.f;
 
     if (!reflectionProbeFilterPass.pipeline()) {
         std::array<vk::DescriptorSetLayoutBinding, 2> bindings{
@@ -725,8 +724,9 @@ bool Graphics::filterHDRReflectionCubemap(Texture *cubemap, int sampleCount) {
         const vk::Result result = device->getQueryPoolResults(
             offscreen3DTimestampQueryPool, 0, uint32_t(ticks.size()), sizeof(ticks), ticks.data(),
             sizeof(uint64_t), vk::QueryResultFlagBits::e64 | vk::QueryResultFlagBits::eWait);
-        if (result == vk::Result::eSuccess && ticks[1] >= ticks[0])
-            lastOffscreen3DGpuDurationMs =
+        if (result != vk::Result::eSuccess) throw Exception("Offscreen copy/filter timestamp failed: %d", int(result));
+        if (ticks[1] >= ticks[0])
+            lastOffscreen3DGpuDurationMs +=
                 float(double(ticks[1] - ticks[0]) * double(offscreen3DTimestampPeriodNs) * 1.0e-6);
     }
     return true;

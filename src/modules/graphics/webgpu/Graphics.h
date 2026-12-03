@@ -515,6 +515,13 @@ public:
     void begin3DFrameToCanvas(Canvas *canvas) override;
     /** @brief Ends 3 d frame to canvas. */
     void end3DFrameToCanvas() override;
+    void               abort3DFrameToCanvas() noexcept override;
+    OffscreenWorkStats getOffscreenWorkStats() const override {
+        auto stats      = offscreenWorkStats_;
+        stats.completed = offscreenCompletion_->completed.load();
+        stats.failed    = offscreenCompletion_->failed.load();
+        return stats;
+    }
     /** @brief Draws primitive scene. */
     void  drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) override;
     /** @brief Returns the last offscreen 3 d gpu duration ms. */
@@ -904,7 +911,8 @@ private:
     wgpu::RenderPipeline get2DColorPipeline(BlendMode blend, bool offscreen);
     wgpu::RenderPipeline get2DTexturedPipeline(BlendMode blend, bool offscreen);
     wgpu::RenderPipeline get2DLitPipeline(BlendMode blend, WGPUTextureFormat format);
-    wgpu::RenderPipeline getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided, bool canvasTarget);
+    wgpu::RenderPipeline getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided, bool canvasTarget,
+                                           WGPUTextureFormat format);
     void createMesh3DClusteredPipeline();
     void createShadowPipelines();
     void createGbufferPipelines();
@@ -1180,7 +1188,7 @@ private:
     wgpu::RenderPipeline mesh3dTransparentPipeline;
     static constexpr size_t kMeshPipelineVariants = 20;
     std::array<wgpu::RenderPipeline, kMeshPipelineVariants> mesh3dPipelines;
-    std::array<wgpu::RenderPipeline, kMeshPipelineVariants> mesh3dCanvasPipelines;
+    std::array<std::array<wgpu::RenderPipeline, kMeshPipelineVariants>, 2> mesh3dCanvasPipelines;
     wgpu::RenderPipeline mesh3dShadowPipeline;
     wgpu::RenderPipeline mesh3dShadowSingleSidedPipeline;
     wgpu::RenderPipeline mesh3dShadowAlphaPipeline;
@@ -1207,6 +1215,9 @@ private:
     wgpu::RenderPipeline offscreenTexturedOpaquePipeline;
     wgpu::RenderPipeline hdrOffscreenTexturedPipeline;
     wgpu::RenderPipeline hdrOffscreenTexturedOpaquePipeline;
+    wgpu::RenderPipeline hdrOffscreenTexturedAdditivePipeline;
+    wgpu::RenderPipeline hdrOffscreenTexturedPremultipliedPipeline;
+    wgpu::RenderPipeline hdrOffscreenTexturedMultiplyPipeline;
     wgpu::RenderPipeline offscreenLitPipeline;
     wgpu::RenderPipeline offscreenLitAdditivePipeline;
     wgpu::RenderPipeline offscreenLitPremultipliedPipeline;
@@ -1247,6 +1258,11 @@ private:
     bool sceneColorPassOpen = false;
     // Non-null between begin3DFrameToCanvas and the frame's present: the 3D
     // scene pass renders into this canvas instead of the scene color target.
+    struct OffscreenCompletionState {
+        std::atomic<uint64_t> completed{0}, failed{0};
+    };
+    // Queue callbacks own this state independently of Graphics destruction.
+    std::shared_ptr<OffscreenCompletionState> offscreenCompletion_ = std::make_shared<OffscreenCompletionState>();
     OffscreenCanvas *active3DCanvas = nullptr;
     bool offscreenTimestampSupported = false;
     wgpu::QuerySet offscreenTimestampQuerySet;
@@ -1285,7 +1301,6 @@ private:
     };
     std::vector<Primitive3DDraw>                            primitive3DDraws;
     std::unordered_map<std::uint64_t, wgpu::RenderPipeline> primitive3DPipelines;
-    Texture *sceneColorTexture = nullptr;
     Texture *mesh3dNormalTexture = nullptr;
     Texture *mesh3dHeightTexture = nullptr;
     Texture *mesh3dEnvTexture = nullptr;

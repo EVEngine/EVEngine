@@ -59,6 +59,11 @@ public:
     virtual void begin3DFrameToCanvas(Canvas *canvas) = 0;
     /** @brief Ends 3 d frame to canvas. */
     virtual void end3DFrameToCanvas() = 0;
+    /** @brief Discard an unsubmitted offscreen frame after cancellation or an exception.
+     * @thread Render thread only; no callbacks, GPU waits or resource destruction.
+     * @ownership Drops recording borrows; previously submitted work is unaffected.
+     */
+    virtual void abort3DFrameToCanvas() noexcept = 0;
 
     /**
      * @brief Submits an owning frame-local primitive canvas into the active 3D pass.

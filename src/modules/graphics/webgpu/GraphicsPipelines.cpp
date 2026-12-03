@@ -538,6 +538,12 @@ void Graphics::create2DPipelines() {
         make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Alpha);
     hdrOffscreenTexturedOpaquePipeline =
         make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Opaque);
+    hdrOffscreenTexturedAdditivePipeline =
+        make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Additive);
+    hdrOffscreenTexturedPremultipliedPipeline =
+        make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Premultiplied);
+    hdrOffscreenTexturedMultiplyPipeline =
+        make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Multiply);
     offscreenLitPipeline =
         make2DLitPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA8Unorm, BlendMode::Alpha);
     offscreenLitAdditivePipeline =
@@ -619,10 +625,12 @@ void Graphics::createMesh3DPipelines() {
     mesh3dPipelineLayout = makeMesh3DPipelineLayout();
 }
 
-wgpu::RenderPipeline Graphics::getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided,
-                                                 bool canvasTarget) {
+wgpu::RenderPipeline Graphics::getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided, bool canvasTarget,
+                                                 WGPUTextureFormat format) {
     const size_t          index    = meshPipelineIndex(blend, depthWrite, doubleSided);
-    wgpu::RenderPipeline& pipeline = canvasTarget ? mesh3dCanvasPipelines[index] : mesh3dPipelines[index];
+    wgpu::RenderPipeline& pipeline =
+        canvasTarget ? mesh3dCanvasPipelines[format == WGPUTextureFormat_RGBA16Float ? 1u : 0u][index]
+                     : mesh3dPipelines[index];
     if (pipeline) return pipeline;
 
     WGPUVertexAttribute attrs[6] = {};
@@ -640,7 +648,7 @@ wgpu::RenderPipeline Graphics::getMesh3DPipeline(BlendMode blend, bool depthWrit
 
     WGPUBlendState       blendDesc = blendState(blend);
     WGPUColorTargetState target{};
-    target.format    = sceneColorFormat;
+    target.format    = format;
     target.blend     = blend == BlendMode::Opaque ? nullptr : &blendDesc;
     target.writeMask = WGPUColorWriteMask_All;
 

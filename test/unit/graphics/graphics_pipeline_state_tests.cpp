@@ -4249,3 +4249,42 @@ TEST_CASE("graphics.temporalHistory.paletteOwnershipAndGeometryReplacement") {
     REQUIRE(!history.sampleSurface(clock.stamp(), moved, identity, 0, palette).valid);
 }
 }  // namespace test_temporal_history
+
+#include "graphics/FinalScenePlan.h"
+namespace test_final_scene_plan {
+TEST_CASE("graphics.finalScenePlan.allFeatureCombinationsHaveProducedInputsAndPreBloomMeter") {
+    using namespace eve::graphics;
+    for (unsigned mask = 0; mask < 32; ++mask) {
+        const FinalSceneOptions options{bool(mask & 1), bool(mask & 2), bool(mask & 4), bool(mask & 8),
+                                        bool(mask & 16)};
+        const auto              plan = FinalScenePlan::build(options);
+        std::array<bool, static_cast<size_t>(FinalSceneResource::Count)> produced{};
+        produced[static_cast<size_t>(FinalSceneResource::Scene)]  = true;
+        produced[static_cast<size_t>(FinalSceneResource::Motion)] = true;
+        produced[static_cast<size_t>(FinalSceneResource::Depth)]  = options.depthOfField;
+        unsigned           aaCount                                = 0;
+        FinalSceneResource beforeBloom                            = FinalSceneResource::Scene;
+        for (const auto& pass : plan.passes()) {
+            REQUIRE(produced[static_cast<size_t>(pass.input)]);
+            REQUIRE(produced[static_cast<size_t>(pass.auxiliary)]);
+            REQUIRE(!produced[static_cast<size_t>(pass.output)]);
+            CHECK(pass.input != pass.output);
+            produced[static_cast<size_t>(pass.output)] = true;
+            if (pass.operation == FinalSceneOperation::TemporalAA || pass.operation == FinalSceneOperation::SpatialAA) {
+                ++aaCount;
+                CHECK_EQ(pass.operation,
+                         options.temporal ? FinalSceneOperation::TemporalAA : FinalSceneOperation::SpatialAA);
+            }
+            if (pass.operation == FinalSceneOperation::Bloom) beforeBloom = pass.input;
+            if (pass.operation == FinalSceneOperation::Exposure) {
+                CHECK_EQ(pass.auxiliary, options.bloom ? beforeBloom : pass.input);
+                CHECK(pass.auxiliary != FinalSceneResource::Bloomed);
+                CHECK_EQ(pass.history, options.autoExposure ? FinalSceneHistory::Exposure : FinalSceneHistory::None);
+            }
+        }
+        CHECK_EQ(aaCount, options.temporal || options.spatial ? 1u : 0u);
+        REQUIRE(produced[static_cast<size_t>(FinalSceneResource::Exposure)]);
+        CHECK_EQ(plan.passes().back().operation, FinalSceneOperation::Exposure);
+    }
+}
+}  // namespace test_final_scene_plan

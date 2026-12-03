@@ -87,6 +87,7 @@ Graphics::Graphics() {
 }
 
 Graphics::~Graphics() {
+    abort3DFrameToCanvas();
     destroyDeferredLightingResources();
     retireResourceLifetime();
     detachGraphicsArtifactProvider(this);
@@ -660,6 +661,44 @@ void Graphics::present() {
             encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor*>(&rp));
         flushDecalPass(pass);
         pass.End();
+    }
+
+    // Complete the scene producer before the shared final-scene chain submits
+    // its Canvas passes. Queue ordering supplies the dependency without a CPU wait.
+    if (sceneView) {
+        auto sceneCommands = encoder.Finish();
+        queue.Submit(1, &sceneCommands);
+        auto savedSolid = std::move(solidBatches);
+        auto savedTextured = std::move(texturedBatches);
+        auto savedLit = std::move(litBatches);
+        auto savedSpans = std::move(overlaySpans);
+        const bool savedComposited = sceneColorComposited;
+        clear2DBatches();
+        const auto restoreOverlays = [&] {
+            solidBatches = std::move(savedSolid);
+            texturedBatches = std::move(savedTextured);
+            litBatches = std::move(savedLit);
+            overlaySpans = std::move(savedSpans);
+            sceneColorComposited = savedComposited;
+        };
+        Texture* source = &sceneColorSlots[currentFrameSlot()].colorTex;
+        Texture* resolved = nullptr;
+        try {
+            Texture* motion = renderControl_ && renderControl_->getGBuffer()->isValid()
+                                  ? renderControl_->getGBuffer()->getVelocityTexture() : nullptr;
+            resolved = prepareFinalSceneTexture(source, motion);
+        } catch (...) {
+            restoreOverlays();
+            throw;
+        }
+        restoreOverlays();
+        auto* gpu = gpuForTexture(resolved);
+        if (!gpu) throw Exception("WebGPU final scene has no GPU output");
+        sceneView = gpu->view;
+        sceneTex = gpu->texture;
+        for (auto& batch : texturedBatches)
+            if (batch.texture == source && !batch.shader) batch.texture = resolved;
+        encoder = device.CreateCommandEncoder();
     }
 
     // 4. Active canvas: flush 2D batches into the offscreen target instead.

@@ -46,13 +46,13 @@ fn exposure_luma(c:vec3f)->f32{return max(dot(max(c,vec3f(0)),vec3f(.2126,.7152,
 )wgsl";
 
 /** @lifetime Shader source has static storage for the process lifetime. */
-inline constexpr const char *kExposureAdapt = R"wgsl(
-@fragment fn fs_main(i:FSIn)->@location(0) vec4f{let target=max(tex(vec2f(.5)).r,.00001);let previous=max(aux_load(vec2f(.5)).r,.00001);let speed=select(max(p(2),0),max(p(1),0),target>previous);let blend=select(1-exp(-speed*max(p(0),0)),1.0,p(3)>.5);let exposure=mix(previous,target,clamp(blend,0,1));return vec4f(exposure,log2(exposure),0,1);}
+inline constexpr const char* kExposureAdapt = R"wgsl(
+@fragment fn fs_main(i:FSIn)->@location(0) vec4f{let targetExposure=max(tex(vec2f(.5)).r,.00001);let previous=max(aux_load(vec2f(.5)).r,.00001);let speed=select(max(p(2),0),max(p(1),0),targetExposure>previous);let blend=select(1-exp(-speed*max(p(0),0)),1.0,p(3)>.5);let exposure=mix(previous,targetExposure,clamp(blend,0,1));return vec4f(exposure,log2(exposure),0,1);}
 )wgsl";
 
 /** @lifetime Shader source has static storage for the process lifetime. */
-inline constexpr const char *kExposureApply = R"wgsl(
-@fragment fn fs_main(i:FSIn)->@location(0) vec4f{let centered=i.uv-vec2f(.5);var sampleUv=i.uv;let lensIntensity=clamp(p(6),0,1)*100;if(lensIntensity>.0001){sampleUv=centered/clamp(p(17),.01,5)+vec2f(.5);let ruv=sampleUv-vec2f(.5);let ru=length(ruv);let theta=radians(min(160.0,1.6*max(lensIntensity,1.0)));let sigma=2*tan(theta*.5);let factor=tan(ru*theta)/(max(ru,.000001)*sigma);sampleUv+=ruv*(factor-1);}sampleUv=clamp(sampleUv,vec2f(.001),vec2f(.999));let hdr=tex(sampleUv);let lift=vec3f(p(7),p(8),p(9));let invGamma=max(vec3f(p(10),p(11),p(12)),vec3f(.001));let gain=vec3f(p(13),p(14),p(15));let pre=hdr.rgb*gain+lift;let graded=sign(pre)*pow(abs(pre),invGamma);let automatic=select(1.0,aux_load(vec2f(.5)).r,p(1)>.5);let colorFilter=max(vec3f(p(2),p(3),p(4)),vec3f(0));var vd=abs(sampleUv-vec2f(.5))*clamp(p(5),0,1)*3;vd.x*=f32(textureDimensions(MainTex).x)/f32(textureDimensions(MainTex).y);let vignette=pow(clamp(1-dot(vd,vd),0,1),clamp(p(16),.01,1)*5);return vec4f(graded*max(p(0),0)*automatic*colorFilter*vignette,hdr.a);}
+inline constexpr const char* kExposureApply = R"wgsl(
+@fragment fn fs_main(i:FSIn)->@location(0) vec4f{let centered=i.uv-vec2f(.5);var sampleUv=i.uv;let lensIntensity=clamp(p(6),0,1)*100;if(lensIntensity>.0001){sampleUv=centered/clamp(p(17),.01,5)+vec2f(.5);let ruv=sampleUv-vec2f(.5);let ru=length(ruv);let theta=radians(min(160.0,1.6*max(lensIntensity,1.0)));let sigma=2*tan(theta*.5);let factor=tan(ru*theta)/(max(ru,.000001)*sigma);sampleUv+=ruv*(factor-1);}sampleUv=clamp(sampleUv,vec2f(.001),vec2f(.999));let hdr=tex(sampleUv);let lift=vec3f(p(7),p(8),p(9));let invGamma=max(vec3f(p(10),p(11),p(12)),vec3f(.001));let gain=vec3f(p(13),p(14),p(15));let pre=hdr.rgb*gain+lift;let graded=sign(pre)*pow(abs(pre),invGamma);let automatic=select(1.0,aux_load(vec2f(.5)).r,p(1)>.5);let colorFilter=max(vec3f(p(2),p(3),p(4)),vec3f(0));var vd=abs(sampleUv-vec2f(.5))*clamp(p(5),0,1)*3;vd.x*=f32(textureDimensions(mainTex).x)/f32(textureDimensions(mainTex).y);let vignette=pow(clamp(1-dot(vd,vd),0,1),clamp(p(16),.01,1)*5);return vec4f(graded*max(p(0),0)*automatic*colorFilter*vignette,hdr.a);}
 )wgsl";
 
 /** @lifetime Shader source has static storage for the process lifetime. */
@@ -116,9 +116,9 @@ inline constexpr const char *kSsaa = R"wgsl(
  return vec4f(sum/max(ws,.0001)*i.color.rgb,1);}
 )wgsl";
 
-inline constexpr const char *kOutline = R"wgsl(
+inline constexpr const char* kOutline = R"wgsl(
 fn aux(uv:vec2f)->vec3f{let n=aux_load(uv).xyz*2-1;return select(vec3f(0,0,1),normalize(n),length(n)>.001);}
-fn viewz(z:f32)->f32{let n=max(p(10),.0001);let f=max(p(11),n+.001);return n*f/max(f-z*(f-n),.000001);}
+fn viewz(z:f32)->f32{let n=max(p(10),.0001);let f=max(p(11),n+.001);return mix(n,f,clamp(z,0,1));}
 @fragment fn fs_main(i:FSIn)->@location(0) vec4f{let color=vec3f(p(5),p(6),p(7));let z=tex(i.uv).r;if z>=.9999{return vec4f(color,0);}let t=vec2f(max(p(8),.00001),max(p(9),.00001))*max(p(0),.5);let nc=aux(i.uv);let dc=viewz(z);var de=0.0;var ne=0.0;
  let offsets=array<vec2f,8>(vec2f(1,0),vec2f(-1,0),vec2f(0,1),vec2f(0,-1),vec2f(.707,.707),vec2f(-.707,-.707),vec2f(-.707,.707),vec2f(.707,-.707));
  for(var q=0;q<8;q++){let uv=i.uv+offsets[q]*t;let cut=max(p(1),0)+dc*max(p(2),0);let dd=abs(dc-viewz(tex(uv).r));let soft=clamp(p(4),0,1);de=max(de,smoothstep(cut*(1-soft),cut,dd));ne=max(ne,1-clamp(dot(nc,aux(uv)),-1,1));}
@@ -126,8 +126,8 @@ fn viewz(z:f32)->f32{let n=max(p(10),.0001);let f=max(p(11),n+.001);return n*f/m
 )wgsl";
 
 /** @lifetime Shader source has static storage for the process lifetime. */
-inline constexpr const char *kDofGaussian = R"wgsl(
-fn viewz(z:f32)->f32{let n=max(p(7),.0001);let f=max(p(8),n+.001);return n*f/max(f-z*(f-n),.000001);}
+inline constexpr const char* kDofGaussian = R"wgsl(
+fn viewz(z:f32)->f32{let n=max(p(7),.0001);let f=max(p(8),n+.001);return mix(n,f,clamp(z,0,1));}
 fn coc(viewZ:f32)->f32{let focus=max(p(4),0);let range=max(p(5),.001);let maxBlur=max(p(6),0);var t=clamp(abs(viewZ-focus)/range,0,1);t=t*t*(3-2*t);return t*maxBlur;}
 @fragment fn fs_main(i:FSIn)->@location(0) vec4f{
  let maxBlur=max(p(6),0);if maxBlur<=.0001{return tex(i.uv)*i.color;}

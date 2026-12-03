@@ -73,8 +73,9 @@ layout(location=7) out vec2 texcoord10;
 layout(location=8) out vec2 normalBasisUv;
 layout(location=9) out vec3 worldTangent;
 layout(location=10) out vec3 worldBitangent;
-layout(location=11) out float motionHighlight;
-layout(location=12) out vec2 vegetationFactors;
+layout(location=12) out vec3 vegetationAndHighlight;
+#define vegetationFactors vegetationAndHighlight.xy
+#define motionHighlight vegetationAndHighlight.z
 layout(location=13) out vec3 vegetationDetail;
 vec2 materialUv(int slot, vec2 source) {
  vec2 t=texcoord;
@@ -201,6 +202,9 @@ void main() {
   worldBitangent=mat3(u.model*pose)*b;
  }
  gl_Position=u.mvp*p;
+#ifdef EVE_WEBGPU
+ gl_Position.y=-gl_Position.y;
+#endif
 #ifdef EVE_PBR_GBUFFER
  uint temporalIndex=uint(u.lights[0].posRadius.z);
  vec4 previousPosition=temporalPreviousPosition(temporalIndex,vec4(position,1),joints,weights,uint(u.misc.w));
