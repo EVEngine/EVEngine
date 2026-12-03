@@ -85,3 +85,17 @@ Windows x64/Linux 构建与运行、Release SDK、macOS 签名/正式 app bundle
 SteamPipe exporter/VDF、独立上传命令、后台启动项与 Auto-Cloud 指引、完整两层发布回执仍属于 P4；
 没有执行上传、设置分支或上线。动态 Steam API 尚未纳入宿主离线生成的 Binding Contract 索引。
 Toy 迁移与通用协议冻结仍按后续里程碑进行，本次不宣称整个设计或 Steam 发布支持已完成。
+
+## 2026-12-03：Windows SDK 友元声明链接属性修复
+
+PR #833 的 win32 ARM64 Release SDK 在提交 `c9f90d73a` 编译失败：
+`PluginProject.h` 中 prepareRuntimePlugins 的首次 friend 声明没有导出宏，后续命名空间声明却带 dllexport，
+触发 MSVC C2375（different linkage），并引起 Package.cpp 的连锁错误。
+修复给 friend 声明补上同一个 EVENGINE_API_FOUNDATION，与仓库 ResourceAccount.h 的现有模式一致；
+没有放宽 RuntimePluginPlan 的私有构造、改变布局或另建构造入口。
+
+本机以实际 common/Export.h 加最小声明探针，使用 Clang Windows MSVC ABI 前端验证 ARM64/x64，
+分别覆盖 OBJECT、Foundation export、Foundation import 和 plugin import：旧声明 8 组全部失败，修复后 8 组全部通过。
+这证明链接属性声明问题被修正，不替代真实 MSVC 的完整 SDK 构建。
+同时重新编译真实仓库的项目插件源测试，24 个独立进程、127 条断言经 ASan/UBSan 全部通过；完整 make check 通过。
+Windows 的最终构建结果由推送后的 PR CI 验证。

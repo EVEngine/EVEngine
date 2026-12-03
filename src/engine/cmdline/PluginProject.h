@@ -66,10 +66,11 @@ public:
 
 private:
     RuntimePluginPlan() = default;
-    friend Result<RuntimePluginPlan> prepareRuntimePlugins(const std::filesystem::path&, const std::filesystem::path&);
-    SdkIdentity                      sdk_;
-    std::filesystem::path            runtime_;
-    std::vector<RuntimePlugin>       plugins_;
+    friend EVENGINE_API_FOUNDATION Result<RuntimePluginPlan> prepareRuntimePlugins(const std::filesystem::path&,
+                                                                                   const std::filesystem::path&);
+    SdkIdentity                                              sdk_;
+    std::filesystem::path                                    runtime_;
+    std::vector<RuntimePlugin>                               plugins_;
 };
 
 /** @brief Verify all selected project plugins before any native code executes.
