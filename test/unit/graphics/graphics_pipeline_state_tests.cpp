@@ -117,8 +117,9 @@ ClusteredLightGpu point(float x, float y, float z, float radius) {
 }
 
 TEST_CASE("graphics.clusteredLighting.emptyFrameStillPublishesFixedGridAndDirectionalFallback") {
-    const auto upload =
-        buildClusteredLighting({}, {}, glm::mat4(1.f), 0.1f, 100.f, 0, 0, 1.f, glm::vec4(0.1f, 0.2f, 0.3f, 0.f));
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, {}, {}, glm::mat4(1.f), 0.1f, 100.f, 0, 0, 1.f,
+                                          glm::vec4(0.1f, 0.2f, 0.3f, 0.f));
     REQUIRE(upload.active);
     CHECK_EQ(upload.lights.size(), 0u);
     CHECK_EQ(upload.clusterTable.size(), std::size_t(ClusteredLightConfig::kClusterCount));
@@ -134,7 +135,8 @@ TEST_CASE("graphics.clusteredLighting.pointsPopulateFixedGridAndDirectionalInput
     ClusteredLightGpu sun = point(0.f, 1.f, 0.f, 0.f);
     sun.color             = {0.2f, 0.3f, 0.4f, 1.f};
     const auto view       = glm::lookAtRH(glm::vec3(0.f, 0.f, 3.f), glm::vec3(0.f), glm::vec3(0.f, 1.f, 0.f));
-    const auto upload     = buildClusteredLighting(points, {sun}, view, 0.1f, 100.f, 320, 240, 1.f, glm::vec4(0.1f));
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, points, {sun}, view, 0.1f, 100.f, 320, 240, 1.f, glm::vec4(0.1f));
     REQUIRE(upload.active);
     CHECK_EQ(upload.lights.size(), 32u);
     CHECK_EQ(upload.clusterTable.size(), std::size_t(ClusteredLightConfig::kClusterCount));
@@ -149,7 +151,8 @@ TEST_CASE("graphics.clusteredLighting.pointsPopulateFixedGridAndDirectionalInput
 TEST_CASE("graphics.clusteredLighting.frameAndClusterBudgetsCountDiscardedReferences") {
     std::vector<ClusteredLightGpu> points(300, point(0.f, 0.f, 0.f, 4.f));
     const auto view   = glm::lookAtRH(glm::vec3(0.f, 0.f, 3.f), glm::vec3(0.f), glm::vec3(0.f, 1.f, 0.f));
-    const auto upload = buildClusteredLighting(points, {}, view, 0.1f, 100.f, 1920, 1080, 1.f, glm::vec4(0.f));
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, points, {}, view, 0.1f, 100.f, 1920, 1080, 1.f, glm::vec4(0.f));
     REQUIRE(upload.active);
     CHECK_EQ(upload.lights.size(), std::size_t(ClusteredLightConfig::kMaxLights));
     CHECK_EQ(upload.truncatedLightCount, 44u);
@@ -158,6 +161,87 @@ TEST_CASE("graphics.clusteredLighting.frameAndClusterBudgetsCountDiscardedRefere
     for (const auto& entry : upload.clusterTable)
         CHECK_LE(entry.count, uint32_t(ClusteredLightConfig::kMaxLightsPerCluster));
 }
+
+TEST_CASE("graphics.clusteredLighting.projectedSphereSamplesNeverLoseTheirLight") {
+    constexpr float nearZ = 0.1f;
+    constexpr float farZ  = 30.f;
+    constexpr float fov   = 1.57079632679f;
+    // Large, off-axis, near-plane-crossing, and camera-containing spheres.
+    for (const auto sphere :
+         {glm::vec4(0, 0, -5, 3), glm::vec4(3, 1, -5, 2), glm::vec4(-0.4f, 0.2f, -0.3f, 0.5f), glm::vec4(0, 0, 0, 2)}) {
+        eve::graphics::ClusteredLightingUpload upload;
+        eve::graphics::buildClusteredLighting(upload, {point(sphere.x, sphere.y, sphere.z, sphere.w)}, {}, glm::mat4(1),
+                                              nearZ, farZ, 160, 160, fov, glm::vec4(0));
+        for (int latitude = 0; latitude <= 24; ++latitude) {
+            const float phi = float(latitude) * 3.14159265359f / 24.f;
+            for (int longitude = 0; longitude < 48; ++longitude) {
+                const float     theta = float(longitude) * 6.28318530718f / 48.f;
+                const glm::vec3 sample =
+                    glm::vec3(sphere) + sphere.w * glm::vec3(std::sin(phi) * std::cos(theta), std::cos(phi),
+                                                             std::sin(phi) * std::sin(theta));
+                const float depth = -sample.z;
+                if (depth < nearZ || depth >= farZ) continue;
+                const float u = (sample.x / depth + 1.f) * 0.5f;
+                const float v = (1.f - sample.y / depth) * 0.5f;
+                if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+                const int   x     = int(u * ClusteredLightConfig::kTilesX);
+                const int   y     = int(v * ClusteredLightConfig::kTilesY);
+                const int   z     = int((depth - nearZ) / (farZ - nearZ) * ClusteredLightConfig::kSlices);
+                const auto& entry = upload.clusterTable[size_t(
+                    (z * ClusteredLightConfig::kTilesY + y) * ClusteredLightConfig::kTilesX + x)];
+                REQUIRE_EQ(entry.count, 1u);
+                CHECK_EQ(upload.lightIndices[entry.offset], 0u);
+            }
+        }
+    }
+}
+
+TEST_CASE("graphics.clusteredLighting.offscreenSphereDoesNotConsumeEdgeClusterBudget") {
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, {point(100, 0, -5, 1)}, {}, glm::mat4(1), 0.1f, 30.f, 160, 160,
+                                          1.57079632679f, glm::vec4(0));
+    for (const auto& entry : upload.clusterTable) REQUIRE_EQ(entry.count, 0u);
+}
+
+TEST_CASE("graphics.clusteredLighting.overflowKeepsBrightestAndStableEqualIntensityOrder") {
+    std::vector<ClusteredLightGpu> points(40, point(0.f, 0.f, -5.f, 2.f));
+    points.back().color = glm::vec4(4.f);
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, points, {}, glm::mat4(1), 0.1f, 30.f, 160, 160, 1.57079632679f,
+                                          glm::vec4(0));
+    REQUIRE_GT(upload.overflowClusterCount, 0u);
+    for (const auto& entry : upload.clusterTable) {
+        if (entry.count == 0) continue;
+        REQUIRE_EQ(entry.count, 32u);
+        REQUIRE_EQ(upload.lightIndices[entry.offset], 39u);
+        for (uint32_t i = 1; i < entry.count; ++i) REQUIRE_EQ(upload.lightIndices[entry.offset + i], i - 1u);
+    }
+    CHECK_EQ(upload.droppedLightReferenceCount, upload.overflowClusterCount * 8u);
+}
+TEST_CASE("graphics.clusteredLighting.reusedOutputResetsStateWithoutGrowingCapacity") {
+    std::vector<ClusteredLightGpu> points(260, point(0, 0, -5, 8));
+    ClusteredLightingUpload        upload;
+    buildClusteredLighting(upload, points, {point(0, 1, 0, 0)}, glm::mat4(1), .1f, 30.f, 160, 160, 1.f, glm::vec4(1));
+    REQUIRE_GT(upload.overflowClusterCount, 0u);
+    const auto* lights  = upload.lights.data();
+    const auto* table   = upload.clusterTable.data();
+    const auto* indices = upload.lightIndices.data();
+    for (int i = 0; i < 4; ++i) {
+        buildClusteredLighting(upload, {}, {}, glm::mat4(1), .2f, 60.f, 80, 80, 1.f, glm::vec4(0));
+        REQUIRE_EQ(upload.truncatedLightCount, 0u);
+        REQUIRE_EQ(upload.overflowClusterCount, 0u);
+        REQUIRE_EQ(upload.droppedLightReferenceCount, 0u);
+        REQUIRE_EQ(upload.primaryDir.w, 0.f);
+        REQUIRE_EQ(upload.gridInfo.w, 0.f);
+        REQUIRE_EQ(upload.lightIndices.size(), 1u);
+        for (const auto& entry : upload.clusterTable) REQUIRE_EQ(entry.count, 0u);
+        buildClusteredLighting(upload, points, {}, glm::mat4(1), .1f, 30.f, 160, 160, 1.f, glm::vec4(0));
+        REQUIRE_EQ(upload.lights.data(), lights);
+        REQUIRE_EQ(upload.clusterTable.data(), table);
+        REQUIRE_EQ(upload.lightIndices.data(), indices);
+    }
+}
+
 }  // namespace test_clustered_lighting
 #endif
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_CubemapPrefilter)

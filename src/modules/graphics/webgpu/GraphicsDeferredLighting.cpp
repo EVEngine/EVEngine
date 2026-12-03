@@ -136,9 +136,10 @@ void Graphics::ensureDeferredLightingClusteredUpload() {
         d.color     = mesh3dLighting.lights[0].color;
         dirs.push_back(d);
     }
-    ClusteredLightingUpload empty =
-        buildClusteredLighting({}, dirs, mesh3dView, mesh3dNear, mesh3dFar, std::max(1, sceneColorWidth),
-                               std::max(1, sceneColorHeight), /*fovYRad*/ 1.f, mesh3dLighting.ambient);
+    eve::graphics::ClusteredLightingUpload empty;
+    eve::graphics::buildClusteredLighting(empty, {}, dirs, mesh3dView, mesh3dNear, mesh3dFar,
+                                          std::max(1, sceneColorWidth), std::max(1, sceneColorHeight), /*fovYRad*/ 1.f,
+                                          mesh3dLighting.ambient);
     empty.active = true;
     setMesh3DClusteredLighting(empty);
 }

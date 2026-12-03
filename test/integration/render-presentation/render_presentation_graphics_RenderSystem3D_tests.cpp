@@ -46,6 +46,7 @@
       "GraphicsSmoke.textureMipmapsAndAnisotropy",
       "Lighting3D.metallicIncreasesSpecularHighlight",
       "Lighting3D.pointLightBrightensNearbyFace",
+      "Lighting3D.localLightBudgetPreservesDirectionalLight",
       "Mesh.newMeshFromAssimpCube",
       "Mesh.newMeshSphere",
       "RenderSystem3D.dynamicVertexRingTracksLatestUpdate",
@@ -53,6 +54,7 @@
       "RenderSystem3D.forwardContributorRunsInMainPassAndUnregisters",
       "RenderSystem3D.reflectionLightingPreservesOpaqueScene",
       "RenderSystem3D.gbufferPreservesMeshVertexColors",
+      "RenderSystem3D.gbufferPreservesSignedSubpixelMotion",
       "RenderSystem3D.gpuOpaqueCollectorRunsBeforeCullAndUnregisters",
       "RenderSystem3D.lightingAffectsPixels",
       "RenderSystem3D.parallaxChangesPixels",
@@ -851,6 +853,51 @@ TEST_CASE("RenderSystem3D.gbufferPreservesMeshVertexColors") {
     win->close();
 }
 
+TEST_CASE("RenderSystem3D.gbufferPreservesSignedSubpixelMotion") {
+    REQUIRE(eve::image::Image::create() != nullptr);
+    eve::window::Window* win = nullptr;
+    Graphics*            gfx = nullptr;
+    openGfxWindow(win, gfx, 96, 96);
+    resetScene3D();
+    const float    positions[] = {-1.f, -1.f, .5f, 1.f, -1.f, .5f, 0.f, 1.f, .5f};
+    const float    normals[]   = {0.f, 0.f, 1.f, 0.f, 0.f, 1.f, 0.f, 0.f, 1.f};
+    const float    uv[]        = {0.f, 0.f, 1.f, 0.f, .5f, 1.f};
+    const uint32_t indices[]   = {0, 2, 1};
+    auto*          mesh        = gfx->newMeshFromArrays(positions, normals, uv, 3, indices, 3);
+    REQUIRE(mesh != nullptr);
+    auto* canvas = gfx->newHDRCanvas(96, 96);
+    REQUIRE(canvas != nullptr);
+    // A quarter pixel at 1080p and 1440p must survive both CPU packing and GPU storage.
+    // The error budget is 0.01 pixel, measured after an actual GPU sample into an HDR canvas.
+    for (float width : {1920.f, 2560.f}) {
+        for (float direction : {0.f, -1.f, 1.f}) {
+            const float motion = direction * .25f / width;
+            gfx->clear(Color(0.f, 0.f, 0.f, 1.f), std::nullopt, std::nullopt);
+            gfx->beginGBufferPass(96, 96);
+            gfx->drawMeshGBuffer(mesh, glm::mat4(1.f), glm::mat4(1.f), .1f, 100.f, nullptr, 1.f, 1.f, 1.f, motion,
+                                 -motion);
+            gfx->endGBufferPass();
+            gfx->present();
+            auto* velocity = gfx->getRenderControl()->getGBuffer()->getVelocityTexture();
+            REQUIRE(velocity != nullptr);
+            gfx->setCanvas(canvas);
+            gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+            gfx->drawTexturedRectShaderUV(velocity, nullptr, 0.f, 0.f, 96.f, 96.f, 0.f, 0.f, 1.f, 1.f, glm::vec4(1.f),
+                                          false, BlendMode::Opaque);
+            gfx->setCanvas();
+            gfx->present();
+            std::unique_ptr<eve::image::ImageData> sampled(canvas->newHDRImageData());
+            REQUIRE(sampled != nullptr);
+            const auto value = sampled->getPixel(48, 48);
+            REQUIRE_LT(std::abs(value.g - motion) * width, .01f);
+            REQUIRE_LT(std::abs(value.b + motion) * width, .01f);
+            const float expectedDepth = ((.1f * 100.f / (100.f - .5f * 99.9f)) - .1f) / 99.9f;
+            REQUIRE_LT(std::abs(value.r - expectedDepth) * 99.9f, .0001f);
+        }
+    }
+    win->close();
+}
+
 TEST_CASE("RenderSystem3D.forwardContributorRunsInMainPassAndUnregisters") {
     eve::window::Window *win = nullptr;
     Graphics            *gfx = nullptr;
@@ -1169,6 +1216,45 @@ TEST_CASE("Lighting3D.pointLightBrightensNearbyFace") {
     REQUIRE(L_near > L_far + 0.05f);
 
     light->setEnabled(false);
+    win->close();
+}
+
+TEST_CASE("Lighting3D.localLightBudgetPreservesDirectionalLight") {
+    eve::window::Window* win = nullptr;
+    Graphics*            gfx = nullptr;
+    openGfxWindow(win, gfx);
+    resetScene3D();
+    auto* cam         = Camera3D::createCamera();
+    cam->data()->eyeZ = 3.f;
+    cam->setAmbient(0.f, 0.f, 0.f);
+    auto* ent                    = Renderable3D::create();
+    ent->meshRenderer()->mesh    = loadUvCube(gfx);
+    ent->meshRenderer()->texture = makeSolidGray(gfx, 220);
+    auto* sun                    = Light3D::createLight("dir");
+    sun->setDirection(0.f, 0.f, 1.f);
+    sun->setColor(1.f, 1.f, 1.f, 1.f);
+    gfx->setScreenReadbackEnabled(true);
+    // Keep both measurements on the same clustered path. All local lights are
+    // far outside the visible object, so adding them must not change its light.
+    for (int i = 0; i < 257; ++i) {
+        auto* light = Light3D::createLight("point");
+        light->setPosition(1000.f + float(i), 0.f, 0.f);
+        light->setRadius(1.f);
+        light->setColor(1.f, 1.f, 1.f, 2.f);
+    }
+    for (int i = 0; i < 3; ++i) {
+        RenderSystem3D::render(*gfx);
+        RenderSystem::render(*gfx);
+    }
+    const int   cx = gfx->getWidth() / 2, cy = gfx->getHeight() / 2;
+    const float lit = luma(gfx->getPixel(cx, cy));
+    sun->setColor(0.f, 0.f, 0.f, 0.f);
+    for (int i = 0; i < 3; ++i) {
+        RenderSystem3D::render(*gfx);
+        RenderSystem::render(*gfx);
+    }
+    const float dark = luma(gfx->getPixel(cx, cy));
+    REQUIRE_GT(lit, dark + 0.08f);
     win->close();
 }
 

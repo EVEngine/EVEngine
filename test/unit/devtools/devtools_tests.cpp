@@ -926,6 +926,13 @@ TEST_CASE("devtools.FrameCaptureImage HDR: native storage publication pixel stri
     REQUIRE(first.ok());
     CHECK_EQ(first.value().stored[0], 4.0);
     CHECK_EQ(first.value().decoded[1], .5);
+    auto motion       = buffer;
+    motion.attachment = eve::FrameAttachment::Velocity;
+    motion.encoding   = "r-linear01-gb-signed-uv-motion";
+    auto velocity     = eve::frameCapturePixel(motion, 0, 0);
+    REQUIRE(velocity.ok());
+    REQUIRE_EQ(velocity.value().decoded[1], .5);
+    REQUIRE_EQ(velocity.value().labels[1], "motionUvX");
     auto second = eve::frameCapturePixel(buffer, 1, 0);
     REQUIRE(second.ok());
     CHECK_EQ(second.value().decoded[0], -2.0);

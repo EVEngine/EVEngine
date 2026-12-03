@@ -2337,6 +2337,11 @@ protected:
     std::vector<std::pair<WindowDestroyedCallback, void *>> windowDestroyedCallbacks_;
     Shader *currentShader = nullptr;
     Font *currentFont = nullptr;
+    friend class RenderSystem3D;
+    // Render-thread-only reusable clustered outputs, retained to peak concurrent view count.
+    // No cameras/entities are retained; every build resets the complete logical contents.
+    std::vector<std::unique_ptr<ClusteredLightingUpload>>   clusteredViewUploads_;
+    std::unique_ptr<ClusteredLightingUpload>                clusteredCanvasUpload_;
     std::unique_ptr<RenderControl> renderControl_;
     std::shared_ptr<PrimitiveScene>                         primitiveScene_;
     std::unique_ptr<AmbientOcclusion> pipelineAO_;

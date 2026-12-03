@@ -1664,15 +1664,14 @@ fn fs_main(in: FSIn) -> GBufOut {
     let ndc = clamp(in.position.z, 0.0, 1.0);
     let eyeZ = nearZ * farZ / max(farZ - ndc * (farZ - nearZ), 1e-6);
     let linear = clamp((eyeZ - nearZ) / (farZ - nearZ), 0.0, 1.0);
-    let packedMotion = u32(pc.clip.w + 0.5);
-    let motion = (vec2f(f32(packedMotion & 4095u), f32((packedMotion >> 12u) & 4095u)) - 2047.0) / 2047.0;
+    let motion = unpack2x16float(bitcast<u32>(pc.clip.w));
     let packedTint = bitcast<u32>(pc.clip.z);
     // Phase B packing: tint RGB6 | rough7 | metal7 (matches Vulkan drawMeshGBuffer).
     let roughness = f32((packedTint >> 18u) & 127u) / 127.0;
     let metallic = f32((packedTint >> 25u) & 127u) / 127.0;
     let pbrLegacy = (u32(roughness * 7.0 + 0.5) & 7u) | ((u32(metallic * 7.0 + 0.5) & 7u) << 3u);
     out.normal = vec4f(in.vNormal * 0.5 + 0.5, f32(pbrLegacy) / 255.0);
-    out.depthColor = vec4f(linear, clamp(motion * 0.5 + 0.5, vec2f(0.0), vec2f(1.0)), 1.0);
+    out.depthColor = vec4f(linear, motion, 1.0);
     let tint = vec3f(f32(packedTint & 63u), f32((packedTint >> 6u) & 63u),
                      /** @brief F 32. */
                      f32((packedTint >> 12u) & 63u)) / 63.0;
@@ -1721,14 +1720,13 @@ fn fs_main(in: FSIn) -> GBufOut {
     let ndc = clamp(in.position.z, 0.0, 1.0);
     let eyeZ = nearZ * farZ / max(farZ - ndc * (farZ - nearZ), 1e-6);
     let linear = clamp((eyeZ - nearZ) / (farZ - nearZ), 0.0, 1.0);
-    let packedMotion = u32(pc.clip.w + 0.5);
-    let motion = (vec2f(f32(packedMotion & 4095u), f32((packedMotion >> 12u) & 4095u)) - 2047.0) / 2047.0;
+    let motion = unpack2x16float(bitcast<u32>(pc.clip.w));
     let packedTint = bitcast<u32>(pc.clip.z);
     let roughness = f32((packedTint >> 18u) & 127u) / 127.0;
     let metallic = f32((packedTint >> 25u) & 127u) / 127.0;
     let pbrLegacy = (u32(roughness * 7.0 + 0.5) & 7u) | ((u32(metallic * 7.0 + 0.5) & 7u) << 3u);
     out.normal = vec4f(in.vNormal * 0.5 + 0.5, f32(pbrLegacy) / 255.0);
-    out.depthColor = vec4f(linear, clamp(motion * 0.5 + 0.5, vec2f(0.0), vec2f(1.0)), 1.0);
+    out.depthColor = vec4f(linear, motion, 1.0);
     let tint = vec3f(f32(packedTint & 63u), f32((packedTint >> 6u) & 63u),
                      /** @brief F 32. */
                      f32((packedTint >> 12u) & 63u)) / 63.0;

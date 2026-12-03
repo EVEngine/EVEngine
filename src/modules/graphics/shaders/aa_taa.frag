@@ -115,7 +115,7 @@ void main() {
         if (candidate.r < nearestMotion.r) nearestMotion = candidate;
       }
     }
-    objectMotion = (nearestMotion.gb - 0.5) * 2.0;
+    objectMotion = nearestMotion.gb;
     historyUV += objectMotion;
   }
   bool historyInBounds = all(greaterThanEqual(historyUV, vec2(0.0))) &&

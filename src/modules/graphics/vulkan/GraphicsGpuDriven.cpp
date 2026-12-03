@@ -86,7 +86,7 @@ void Graphics::createGpuDrivenVisResources(int width, int height) {
     gbufferVisRenderPass =
         device.createRenderPass()
             .addSampledColorAttachment(colorFmt)
-            .addSampledColorAttachment(colorFmt)
+            .addSampledColorAttachment(vk::Format::eR16G16B16A16Sfloat)
             .addSampledColorAttachment(colorFmt)
             .addSampledColorAttachment(visIDFmt)
             .addSampledColorAttachment(visBaryFmt)
@@ -97,8 +97,7 @@ void Graphics::createGpuDrivenVisResources(int width, int height) {
                             .addAttachmentRef(2, vk::ImageLayout::eColorAttachmentOptimal)
                             .addAttachmentRef(3, vk::ImageLayout::eColorAttachmentOptimal)
                             .addAttachmentRef(4, vk::ImageLayout::eColorAttachmentOptimal)
-                            .setDepthStencilAttachment(
-                                5, vk::ImageLayout::eDepthStencilAttachmentOptimal))
+                            .setDepthStencilAttachment(5, vk::ImageLayout::eDepthStencilAttachmentOptimal))
             .addExternalShaderReadDependencies()
             .build();
     for (auto &slot : gbufferSlots) {

@@ -223,7 +223,10 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
         fragmentState.entryPoint = "main";
         std::array<wgpu::ColorTargetState, 5> targets;
         targets.fill(target);
-        if (gbuffer) targets[4].format = wgpu::TextureFormat::RGBA16Float;
+        if (gbuffer) {
+            targets[1].format = wgpu::TextureFormat::RGBA16Float;
+            targets[4].format = wgpu::TextureFormat::RGBA16Float;
+        }
         fragmentState.targetCount = gbuffer ? 5u : 1u;
         fragmentState.targets     = targets.data();
         wgpu::DepthStencilState depth{};

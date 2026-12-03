@@ -5,13 +5,17 @@
   "version": 1,
   "role": "tests",
   "default": "render-window",
-  "module": "graphics"
+  "module": "graphics",
+  "cases": {"performance": ["graphics.clusteredLighting.cpuBuildBenchmark"]}
 }
 */
 // clang-format on
 
 // Opt-in long-duration GPU resource stability workloads. Short integration
 // frame-slot tests do not reproduce reference-count overflow or pool exhaustion.
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
 #include <glm/glm.hpp>
 #include "graphics/ClusteredLight.h"
 #include "graphics/Color.h"
@@ -22,6 +26,31 @@
 #include "zeroerr/unittest.h"
 
 namespace test_graphics_lighting_stability {
+TEST_CASE("graphics.clusteredLighting.cpuBuildBenchmark") {
+    using namespace eve::graphics;
+    for (int count : {0, 32, 256}) {
+        std::vector<ClusteredLightGpu> lights(size_t(count), ClusteredLightGpu{});
+        for (int i = 0; i < count; ++i) {
+            lights[size_t(i)].posRadius = {float(i % 8) - 4, float(i % 4) - 2, -5.f, 3.f};
+            lights[size_t(i)].color     = glm::vec4(float(i % 7 + 1));
+        }
+        ClusteredLightingUpload upload;
+        std::vector<double>     timings;
+        timings.reserve(300);
+        for (int frame = -20; frame < 300; ++frame) {
+            const auto begin = std::chrono::steady_clock::now();
+            buildClusteredLighting(upload, lights, {}, glm::mat4(1), .1f, 100.f, 1920, 1080, 1.f, glm::vec4(0));
+            const auto end = std::chrono::steady_clock::now();
+            if (frame >= 0) timings.push_back(std::chrono::duration<double, std::micro>(end - begin).count());
+        }
+        REQUIRE_EQ(upload.lights.size(), size_t(count));
+        REQUIRE_EQ(upload.clusterTable.size(), size_t(ClusteredLightConfig::kClusterCount));
+        std::sort(timings.begin(), timings.end());
+        std::printf("clustered CPU lights=%d frames=300 warmup=20 size=1920x1080 p50_us=%.2f p95_us=%.2f p99_us=%.2f\n",
+                    count, timings[150], timings[285], timings[297]);
+    }
+}
+
 TEST_CASE("graphics.deferredLighting.reusesCompletedFrameResources") {
     auto* window   = eve::window::Window::create();
     auto* graphics = eve::graphics::Graphics::create();
@@ -69,8 +98,8 @@ TEST_CASE("graphics.clusteredLighting.reusesUnchangedStorageBindings") {
     REQUIRE(window->setWindowSettings(settings));
     auto* mesh = graphics->newMeshSphere(8, 4);
     REQUIRE(mesh != nullptr);
-    const auto lighting =
-        eve::graphics::buildClusteredLighting({}, {}, glm::mat4(1), 0.1f, 100.f, 64, 48, 1.f, glm::vec4(0.2f));
+    eve::graphics::ClusteredLightingUpload lighting;
+    eve::graphics::buildClusteredLighting(lighting, {}, {}, glm::mat4(1), 0.1f, 100.f, 64, 48, 1.f, glm::vec4(0.2f));
     // Re-uploading stable lighting must not allocate a fresh descriptor set
     // each frame and exhaust the shared descriptor pool.
     for (int frame = 0; frame < 1000; ++frame) {

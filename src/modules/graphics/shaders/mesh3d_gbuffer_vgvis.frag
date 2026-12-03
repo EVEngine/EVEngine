@@ -55,7 +55,7 @@ void main() {
     float farZ = max(ubo.clipInfo.y, nearZ + 1e-4);
     float zEye = (nearZ * farZ) / max(farZ - z * (farZ - nearZ), 1e-6);
     float linear01 = clamp((zEye - nearZ) / (farZ - nearZ), 0.0, 1.0);
-    outDepth = vec4(linear01, 0.5, 0.5, 1.0);
+    outDepth = vec4(linear01, 0.0, 0.0, 1.0);
     // Flat placeholder albedo; the resolve does the actual (flat) shading.
     outAlbedo = vec4(vec3(0.8), linear01);
 

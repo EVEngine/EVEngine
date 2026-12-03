@@ -322,8 +322,9 @@ image::ImageData* Graphics::renderEntityIdMask(const std::vector<eve::graphics::
         gd.push.modelR2 = glm::vec4(d.model[0][2], d.model[1][2], d.model[2][2], d.model[3][2]);
         const uint32_t packed =
             u8(d.idColor.r) | (u8(d.idColor.g) << 8) | (u8(d.idColor.b) << 16) | (u8(d.idColor.a) << 24);
-        // Negative motion selects exact RGBA8 IDs instead of RGB6 material tint packing.
-        gd.push.clip = glm::vec4(0.1f, 100.f, glm::uintBitsToFloat(packed), -1.f);
+        // A separate mode flag keeps signed half-float motion independent of entity IDs.
+        gd.push.modelR2.w = -1.f;
+        gd.push.clip      = glm::vec4(0.1f, 100.f, glm::uintBitsToFloat(packed), 0.f);
         idDraws.push_back(gd);
     }
     if (idDraws.empty()) return nullptr;
@@ -415,7 +416,7 @@ image::ImageData *Graphics::readGBufferToImageData(const std::string &attachment
     if (!slot) return nullptr;
     vkb::ColorTarget *src = nullptr;
     if (attachment == "depth")
-        src = &slot->depthColor;  // RGBA8 linear depth
+        src = &slot->depthColor;  // RGBA16F linear depth and signed motion
     else if (attachment == "normal")
         src = &slot->normal;
     else if (attachment == "albedo")
@@ -431,7 +432,7 @@ image::ImageData *Graphics::readGBufferToImageData(const std::string &attachment
     const uint32_t h = uint32_t(gbufferHeight);
     if (w == 0 || h == 0) return nullptr;
 
-    const bool           hdr      = attachment == "emissive";
+    const bool           hdr      = attachment == "emissive" || attachment == "depth";
     const vk::DeviceSize byteSize = vk::DeviceSize(w) * vk::DeviceSize(h) * (hdr ? 8 : 4);
     if (gbufferPending) recordDeferredFrameGraph();
     vkb::GenericBuffer staging(device, vk::BufferUsageFlagBits::eTransferDst, byteSize,

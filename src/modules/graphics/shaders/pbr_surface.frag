@@ -273,7 +273,7 @@ void main() {
  float depth=clamp((eyeZ-nearZ)/(farZ-nearZ),0,1);
  uint legacy=(uint(roughness*7+.5)&7u)|((uint(metallic*7+.5)&7u)<<3);
  outNormal=vec4(n*.5+.5,float(legacy)/255);
- outDepth=vec4(depth,clamp(clip.zw*.5+.5,0,1),1);
+ outDepth=vec4(depth,clip.zw,1);
  outAlbedo=vec4(base.rgb,depth);
  outPbrParams=vec4(metallic,roughness,ao,specWeight);
  outEmissive=vec4(emission,0);

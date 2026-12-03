@@ -2811,8 +2811,9 @@ TEST_CASE("graphics.lighting.boundedFrameSlotSubmission") {
     SUB_CASE("unchanged clustered lighting submissions") {
         auto *mesh = graphics->newMeshSphere(8, 4);
         REQUIRE(mesh != nullptr);
-        const auto lighting =
-            eve::graphics::buildClusteredLighting({}, {}, glm::mat4(1), 0.1f, 100.f, 64, 48, 1.f, glm::vec4(0.2f));
+        eve::graphics::ClusteredLightingUpload lighting;
+        eve::graphics::buildClusteredLighting(lighting, {}, {}, glm::mat4(1), 0.1f, 100.f, 64, 48, 1.f,
+                                              glm::vec4(0.2f));
         graphics->setBackgroundColorRGBA(0.f, 0.f, 0.f, 1.f);
         for (int frame = 0; frame < 8; ++frame) {
             // Read back only the final submitted frame, rather than synchronizing every frame.

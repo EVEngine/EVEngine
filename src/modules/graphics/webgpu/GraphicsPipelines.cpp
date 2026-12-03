@@ -816,6 +816,7 @@ void Graphics::createGbufferPipelines() {
     }
 
     WGPURenderPipelineDescriptor pd{};
+    targets[1].format             = WGPUTextureFormat_RGBA16Float;
     targets[4].format             = WGPUTextureFormat_RGBA16Float;
     pd.label                      = sv("eve_gbuffer");
     pd.layout                     = gbufferPipelineLayout.Get();

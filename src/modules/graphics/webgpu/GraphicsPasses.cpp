@@ -1,3 +1,4 @@
+#include <glm/gtc/packing.hpp>
 #include "common/FrameCapture.h"
 #include "graphics/AntiAliasing.h"
 #include "graphics/Batcher.h"
@@ -257,7 +258,9 @@ void Graphics::createGbufferResources(int width, int height) {
         GbufferSlot& slot   = gbufferSlots.back();
         slot.normal         = device.CreateTexture(reinterpret_cast<const wgpu::TextureDescriptor*>(&td));
         slot.normalView     = slot.normal.CreateView();
-        slot.depthColor     = device.CreateTexture(reinterpret_cast<const wgpu::TextureDescriptor*>(&td));
+        auto motionDesc     = td;
+        motionDesc.format   = WGPUTextureFormat_RGBA16Float;
+        slot.depthColor     = device.CreateTexture(reinterpret_cast<const wgpu::TextureDescriptor*>(&motionDesc));
         slot.depthColorView = slot.depthColor.CreateView();
         slot.albedo         = device.CreateTexture(reinterpret_cast<const wgpu::TextureDescriptor*>(&td));
         slot.albedoView     = slot.albedo.CreateView();
@@ -279,7 +282,13 @@ void Graphics::createGbufferResources(int width, int height) {
         slot.normalGpu.sampler     = createLinearSampler(device);
         slot.depthColorGpu.texture = slot.depthColor;
         slot.depthColorGpu.view    = slot.depthColorView;
-        slot.depthColorGpu.sampler = createLinearSampler(device);
+        wgpu::SamplerDescriptor motionSampler{};
+        motionSampler.minFilter    = wgpu::FilterMode::Nearest;
+        motionSampler.magFilter    = wgpu::FilterMode::Nearest;
+        motionSampler.mipmapFilter = wgpu::MipmapFilterMode::Nearest;
+        motionSampler.addressModeU = wgpu::AddressMode::ClampToEdge;
+        motionSampler.addressModeV = wgpu::AddressMode::ClampToEdge;
+        slot.depthColorGpu.sampler = device.CreateSampler(&motionSampler);
         slot.albedoGpu.texture     = slot.albedo;
         slot.albedoGpu.view        = slot.albedoView;
         slot.albedoGpu.sampler     = createLinearSampler(device);
@@ -690,11 +699,8 @@ void Graphics::flushGbufferPass(wgpu::RenderPassEncoder pass) {
         const uint32_t metal7 = uint32_t(std::lround(std::clamp(d.metallic, 0.f, 1.f) * 127.f));
         const uint32_t packedTint =
             u6(d.tint.r) | (u6(d.tint.g) << 6) | (u6(d.tint.b) << 12) | (rough7 << 18) | (metal7 << 25);
-        auto motion12 = [](float value) {
-            return uint32_t(std::lround(std::clamp(value, -1.f, 1.f) * 2047.f)) + 2047u;
-        };
-        const uint32_t packedMotion = motion12(d.motion.x) | (motion12(d.motion.y) << 12);
-        ubo.clip                    = glm::vec4(d.nearZ, d.farZ, std::bit_cast<float>(packedTint), float(packedMotion));
+        const uint32_t packedMotion = glm::packHalf2x16(glm::clamp(d.motion, -1.f, 1.f));
+        ubo.clip = glm::vec4(d.nearZ, d.farZ, std::bit_cast<float>(packedTint), std::bit_cast<float>(packedMotion));
         if (d.mesh->hasGpuSkinning()) ubo.skinInfo.x = static_cast<float>(d.mesh->getSkinPaletteCount());
         ubo.skinInfo.y        = static_cast<float>(d.skinInfluenceLimit);
         const auto skinBuffer = uploadSkinPalette(d.mesh);
@@ -820,7 +826,7 @@ bool Graphics::flushGBufferPassInto(wgpu::CommandEncoder& encoder, bool runAo) {
         colorAtts[i].clearValue = {0.f, 0.f, 0.f, 1.f};
     }
     // Match Vulkan GBuffer clears: depthColor=1, pbrParams=(0,1,1,1).
-    colorAtts[1].clearValue = {1.f, 1.f, 1.f, 1.f};
+    colorAtts[1].clearValue = {1.f, 0.f, 0.f, 0.f};
     colorAtts[3].clearValue = {0.f, 1.f, 1.f, 1.f};
     colorAtts[0].view       = slot.normalView.Get();
     colorAtts[1].view       = slot.depthColorView.Get();
@@ -903,7 +909,7 @@ void Graphics::submitPendingDeferredPasses() {
             color.storeOp    = WGPUStoreOp_Store;
             color.clearValue = {0.f, 0.f, 0.f, 0.f};
         }
-        colors[1].clearValue = {1.f, 1.f, 1.f, 1.f};
+        colors[1].clearValue = {1.f, 0.f, 0.f, 0.f};
         colors[3].clearValue = {0.f, 1.f, 1.f, 1.f};  // metal=0, rough/ao/spec=1
         colors[0].view       = slot.normalView.Get();
         colors[1].view       = slot.depthColorView.Get();

@@ -83,7 +83,7 @@ inline constexpr const char *kNfaa = R"wgsl(
 )wgsl";
 
 /** @lifetime Shader source has static storage for the process lifetime. */
-inline constexpr const char *kTaa = R"wgsl(
+inline constexpr const char* kTaa = R"wgsl(
 fn taa_reprojection()->mat4x4f{return mat4x4f(
  vec4f(p(7),p(8),p(9),p(10)),vec4f(p(11),p(12),p(13),p(14)),
  vec4f(p(15),p(16),p(17),p(18)),vec4f(p(19),p(20),p(21),p(22)));}
@@ -94,7 +94,7 @@ fn taa_reprojection()->mat4x4f{return mat4x4f(
  let mean=sum/9;let sigma=sqrt(max(sumSq/9-mean*mean,vec3f(0)));lo=max(lo,mean-sigma*1.25);hi=min(hi,mean+sigma*1.25);
  var historyUV=i.uv+vec2f(p(5),p(6));
  if p(25)>.5&&linearDepth>.00001&&linearDepth<.9999{let n=max(p(23),.0001);let f=max(p(24),n+.001);let vd=mix(n,f,linearDepth);let z=(f-n*f/max(vd,n))/(f-n);let pc=taa_reprojection()*vec4f(i.uv*2-1,z,1);if abs(pc.w)>.000001{historyUV=pc.xy/pc.w*.5+.5;}}
- var objectMotion=vec2f(0);if p(26)>.5&&linearDepth>.00001&&linearDepth<.9999{var nearest=motion_load(i.uv);for(var my=-1;my<=1;my++){for(var mx=-1;mx<=1;mx++){let candidate=motion_load(i.uv+vec2f(f32(mx)*t.x,f32(my)*t.y));if candidate.r<nearest.r{nearest=candidate;}}}objectMotion=(nearest.gb-vec2f(.5))*2;historyUV+=objectMotion;}
+ var objectMotion=vec2f(0);if p(26)>.5&&linearDepth>.00001&&linearDepth<.9999{var nearest=motion_load(i.uv);for(var my=-1;my<=1;my++){for(var mx=-1;mx<=1;mx++){let candidate=motion_load(i.uv+vec2f(f32(mx)*t.x,f32(my)*t.y));if candidate.r<nearest.r{nearest=candidate;}}}objectMotion=nearest.gb;historyUV+=objectMotion;}
  let inBounds=all(historyUV>=vec2f(0))&&all(historyUV<=vec2f(1));let hs=aux_cubic(clamp(historyUV,vec2f(0),vec2f(1)));let history=hs.rgb;let historyY=hdr_ycocg(history);let clippedY=mix(historyY,clamp(historyY,lo,hi),clamp(p(3),0,1));let clipped=hdr_rgb(clippedY);
  let encodedDelta=abs(currentY-clippedY);let delta=max(encodedDelta.x,max(encodedDelta.y,encodedDelta.z));let colorReject=smoothstep(.03,.15,delta);let dt=.006+linearDepth*.02;let depthReject=smoothstep(dt,dt*4,abs(linearDepth-hs.a));let velocityReactive=smoothstep(.002,.04,length(objectMotion));var surfaceReactive=0.0;if p(26)>.5&&linearDepth>.00001&&linearDepth<.9999{surfaceReactive=smoothstep(.01,.08,abs(linearDepth-motion_load(i.uv).r));}var reject=max(max(colorReject,depthReject),max(velocityReactive*.65,surfaceReactive));if !inBounds{reject=1;}
  let currentWeight=mix(clamp(p(2),0,1),1.0,reject);

@@ -7,6 +7,7 @@
 #include "font/FontData.h"
 #include "graphics/ArtifactProvider.h"
 #include "graphics/Bloom.h"
+#include "graphics/ClusteredLight.h"
 #include "graphics/DepthOfField.h"
 #include "graphics/DepthOfFieldFocus.h"
 #include "graphics/DepthPyramid.h"

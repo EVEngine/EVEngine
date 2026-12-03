@@ -947,7 +947,7 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
     gbufferSlots.resize(kAsyncResourceCopies);
     for (auto &slot : gbufferSlots) {
         slot.normal = device.createColorTarget(w, h, colorFmt);
-        slot.depthColor = device.createColorTarget(w, h, colorFmt);
+        slot.depthColor = device.createColorTarget(w, h, vk::Format::eR16G16B16A16Sfloat);
         slot.albedo = device.createColorTarget(w, h, colorFmt);
         slot.pbrParams  = device.createColorTarget(w, h, colorFmt);
         slot.emissive   = device.createColorTarget(w, h, vk::Format::eR16G16B16A16Sfloat);
@@ -959,7 +959,7 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
     auto gbufferPass =
         device.createRenderPass()
             .addSampledColorAttachment(colorFmt)
-            .addSampledColorAttachment(colorFmt)
+            .addSampledColorAttachment(vk::Format::eR16G16B16A16Sfloat)
             .addSampledColorAttachment(colorFmt)
             .addSampledColorAttachment(colorFmt)
             .addSampledColorAttachment(vk::Format::eR16G16B16A16Sfloat)

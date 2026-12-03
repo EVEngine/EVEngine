@@ -41,7 +41,7 @@ rc.compile();
 gfx.render3D();
 local gb = rc.getGBuffer();
 if (gb.isValid()) {
-    local depth = gb.getDepthTexture();     // RGBA8，R = 线性深度 0..1（Canvas / 体积雾）
+    local depth = gb.getDepthTexture();     // RGBA16F，R = 线性深度 0..1（Canvas / 体积雾）
     local hwDepth = gb.getHwDepthTexture(); // D32，.r = Vulkan NDC z（3D AO / GI）
     local nrm = gb.getNormalTexture();      // RGB = 法线*0.5+0.5
 }
@@ -51,6 +51,10 @@ GBuffer 对启用完整 PBR 的材质复用前向材质求值：底色与自发�
 每张贴图独立使用 UV 集、偏移、缩放、旋转及采样器；法线贴图、蒙皮与 alpha cutoff 同样生效。
 `pbrParams` 的 RGBA 分别为金属度（贴图 B × 因子）、粗糙度（贴图 G × 因子）、
 AO（贴图 R 与强度混合）和镜面强度（贴图 A × 因子）。`albedo.a` 仍保存线性深度。
+`depth` 与 `velocity` 是同一个 RGBA16F 附件：R 保存线性 0..1 深度，GB 保存带符号的 UV 运动
+（前一帧 UV 减当前 UV，Y 向下，不含相机重投影），零速度精确为 0；清屏值为 `(1,0,0,0)`。
+表面选择使用最近点采样。每像素较原 RGBA8 增加 4 字节，其他附件不扩大；1080p 每帧槽增加约 7.91 MiB。
+原生 frame capture 保留浮点通道；`readGBufferToImageData("depth")` 仍输出 RGBA8 灰度调试图。
 `emissive` 使用 RGBA16F 保存线性 HDR 自发光；RGBA8 截图读回将其钳制到 0..1。
 原生 frame capture 则保留每像素 8 字节的 `RGBA16_SFLOAT` 数据，像素查询返回未钳制的浮点值，
 `hdrExposure` 预览按曝光映射显示；捕获预算与快照校验按实际格式计算。

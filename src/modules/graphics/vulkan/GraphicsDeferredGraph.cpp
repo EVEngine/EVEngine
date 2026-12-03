@@ -84,8 +84,10 @@ void Graphics::buildDeferredFrameGraphs() {
                               vk::ImageUsageFlagBits::eTransferSrc;
             colorDesc.afterLayout = vk::ImageLayout::eShaderReadOnlyOptimal;
             auto normalH = graph->importTexture("gbNormal", slot.normal.image(), slot.normal.imageView(), colorDesc);
+            auto motionDesc   = colorDesc;
+            motionDesc.format = vk::Format::eR16G16B16A16Sfloat;
             auto depthColorH =
-                graph->importTexture("gbDepthColor", slot.depthColor.image(), slot.depthColor.imageView(), colorDesc);
+                graph->importTexture("gbDepthColor", slot.depthColor.image(), slot.depthColor.imageView(), motionDesc);
             auto albedoH = graph->importTexture("gbAlbedo", slot.albedo.image(), slot.albedo.imageView(), colorDesc);
             auto pbrParamsH =
                 graph->importTexture("gbPbrParams", slot.pbrParams.image(), slot.pbrParams.imageView(), colorDesc);
@@ -103,7 +105,7 @@ void Graphics::buildDeferredFrameGraphs() {
 
             std::array<vk::ClearValue, 6> clears{};
             clears[0].color        = vk::ClearColorValue(std::array<float, 4>{0, 0, 0, 0});
-            clears[1].color        = vk::ClearColorValue(std::array<float, 4>{1, 1, 1, 1});
+            clears[1].color        = vk::ClearColorValue(std::array<float, 4>{1, 0, 0, 0});
             clears[2].color        = vk::ClearColorValue(std::array<float, 4>{0, 0, 0, 0});
             clears[3].color        = vk::ClearColorValue(std::array<float, 4>{0, 1, 1, 1});
             clears[4].color        = vk::ClearColorValue(std::array<float, 4>{0, 0, 0, 0});
