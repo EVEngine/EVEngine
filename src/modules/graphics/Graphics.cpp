@@ -1474,6 +1474,9 @@ void Graphics::expose(ssq::Class& cls) {
     cls.addFunc("getFont", &Graphics::getFont);
     cls.addFunc("drawText", &Graphics::drawTextRGBA);
     cls.addFunc("print", &Graphics::printRGBA);
+    cls.addFunc("getMemoryStatsJson", [vm = cls.getHandle()](Graphics* self) {
+        return eve::script::projectResult(vm, self->getMemoryStatsJson(), [](std::string json) { return json; });
+    });
     cls.addFunc("loadTexture", [](Graphics* self, const std::string& filename) {
         auto loaded = self->loadTexture(filename);
         if (!loaded.ok()) throw eve::Exception("%s", loaded.status().describe().c_str());
@@ -1981,10 +1984,6 @@ eve::Result<void> Graphics::updateTextureFromImageData(Texture* texture, image::
     return eve::Result<void>::success();
 }
 
-void Graphics::requestFileImageDecode(const std::string& key) {
-    auto queued = eve::ResourceManager::getInstance().request(key);
-    if (!queued.ok()) throw eve::Exception("%s", queued.status().describe().c_str());
-}
 
 bool Graphics::fileTextureSourceExists(const std::string& filename) const {
     auto* fs = eve::filesystem::Filesystem::create();
@@ -1993,14 +1992,6 @@ bool Graphics::fileTextureSourceExists(const std::string& filename) const {
     return fs->getInfo(filename, info);
 }
 
-void Graphics::dropDeferredFileTexture(Texture* texture) {
-    if (!texture) return;
-    deferredFileTextures_.erase(
-        std::remove_if(deferredFileTextures_.begin(), deferredFileTextures_.end(),
-                       [texture](const DeferredFileTexture& item) { return item.texture == texture; }),
-        deferredFileTextures_.end());
-    texture->clearDeferredFilePixels();
-}
 
 bool Graphics::uploadDeferredFileTexture(Texture* texture, image::ImageData* data) {
     if (!texture || !data) return false;

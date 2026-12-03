@@ -402,6 +402,13 @@ Result<void> Graphics::setMesh3DPbrSurface(const PbrSurface* surface) {
     }
     auto result = validatePbrSurface(*surface);
     if (!result) return result;
+    // Scene material binding precedes begin3DFrame on the first render.
+    try {
+        ensureFileTexturesReady();
+    } catch (const std::exception& error) {
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, error.what(), {}, {}, "graphics.pbr.file-textures"));
+    }
     for (const auto& binding : surface->textures)
         if (binding.texture && !binding.texture->gpuHandle)
             return Result<void>::failure(
