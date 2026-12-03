@@ -999,15 +999,15 @@ public:
     /** @brief Begins g buffer pass. */
     void beginGBufferPass(int width, int height) override;
     /** @brief Draws mesh g buffer. */
-    void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
-                         Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    void drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
+                         Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                          float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                         float tintA = 1.f) override;
+                         float tintA = 1.f, const TemporalSurfaceMotion& temporal = {}) override;
     /** @brief Draws mesh g buffer alpha. */
-    void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
-                              Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    void drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
+                              Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                               float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                              float tintA = 1.f) override;
+                              float tintA = 1.f, const TemporalSurfaceMotion& temporal = {}) override;
     /** @brief Ends g buffer pass. */
     void endGBufferPass() override;
 
@@ -1232,9 +1232,9 @@ private:
     void          ensureMesh3dRing(Mesh3dFrameSlots &fslots);
     size_t                  uploadSkinPalette(Mesh* mesh, Mesh3dFrameSlots& fslots);
     vk::DescriptorSet skinPassSetFor(GpuTexture *albedo, Mesh3dFrameSlots &fslots);
-    bool prepareSkinPass(Mesh *mesh, Texture *albedo, const glm::mat4 &mvp,
-                         const glm::mat4 &model, const glm::vec4 &clip,
-                         vk::DescriptorSet &set, uint32_t &uboOffset);
+    bool                    prepareSkinPass(Mesh* mesh, Texture* albedo, const glm::mat4& mvp, const glm::mat4& model,
+                                            const glm::vec4& clip, vk::DescriptorSet& set, uint32_t& uboOffset,
+                                            uint32_t temporalIndex = 0);
     void          ensureMesh3dClusteredRing(Mesh3dClusteredFrameSlots &fslots);
     vkb::BoundSet mesh3dClusteredSetFor(GpuTexture *gpuTex, GpuTexture *normalTex,
                                         GpuTexture *envTex, GpuTexture *heightTex,
@@ -1900,6 +1900,7 @@ private:
         Mesh *mesh = nullptr;
         Texture *albedo = nullptr;
         GBufferPush push{};
+        TemporalSurfaceGpu temporal{};
         // Immutable frame-slot resources prepared on the render thread; workers only bind them.
         vk::Pipeline                   pbrPipeline{};
         vk::PipelineLayout             pbrLayout{};
@@ -1913,6 +1914,10 @@ private:
         uint32_t skinUboOffset = 0;
     };
     struct GBufferSlot {
+        std::vector<TemporalSurfaceGpu> temporalRecords;
+        vkb::GenericBuffer              temporalBuffer, temporalPaletteBuffer;
+        vk::DescriptorPool              temporalPool{};
+        vk::DescriptorSet               temporalSet{};
         vkb::GenericBuffer instanceBuffer;
         size_t             instanceCapacity = 0;
         vkb::ColorTarget normal;
@@ -1957,6 +1962,11 @@ private:
     bool gbufferPassActive = false;
     bool gbufferPending = false;
     std::vector<GBufferDraw> gbufferPassDraws;
+    std::vector<float>       gbufferTemporalPalettes;
+    vk::DescriptorSetLayout  temporalSurfaceSetLayout{};
+    void                     ensureTemporalSurfaceLayout();
+    void                     uploadTemporalSurfaces(GBufferSlot& slot, std::span<const TemporalSurfaceGpu> surfaces,
+                                                    std::span<const float> palettes);
     struct GBufferInstancedBatch {
         size_t         first = 0;
         uint32_t       count = 0;

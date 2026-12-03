@@ -889,13 +889,17 @@ void Graphics::beginGBufferPass(int width, int height) {
     gbufferPassActive  = true;
     gbufferPassPending = true;
     gbufferPassDraws.clear();
+    gbufferTemporalPalettes.clear();
 }
 
 void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
                                Texture* albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
-                               float roughness, float metallic, float tintA) {
+                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion& temporal) {
     if (!mesh || !mesh->gpuHandle) return;
     GbufferDraw d;
+    d.temporal           = appendTemporalSurface(temporal, {motionX, motionY},
+                                                 mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                                 gbufferTemporalPalettes);
     d.mesh               = mesh;
     d.albedo             = albedo;
     d.mvp                = mvp;
@@ -903,7 +907,6 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
     d.nearZ              = nearZ;
     d.farZ               = farZ;
     d.tint               = glm::vec4(tintR, tintG, tintB, 1.f);
-    d.motion             = glm::vec2(motionX, motionY);
     d.roughness          = roughness;
     d.metallic           = metallic;
     d.skinInfluenceLimit = mesh3dSkinInfluenceLimit;
@@ -913,7 +916,7 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
         pbr.model              = model;
         pbr.tint               = Color(tintR, tintG, tintB, tintA);
         pbr.pbrSurface         = mesh3dPbrSurface;
-        pbr.gbufferClip        = glm::vec4(nearZ, farZ, motionX, motionY);
+        pbr.gbufferClip        = glm::vec4(nearZ, farZ, float(gbufferPassDraws.size() + 1), 0.f);
         pbr.gbufferMvp         = mvp;
         pbr.view               = mesh3dView;
         pbr.cameraPos          = mesh3dCameraPos;
@@ -929,9 +932,13 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
 
 void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
                                     Texture* albedo, float tintR, float tintG, float tintB, float motionX,
-                                    float motionY, float roughness, float metallic, float tintA) {
+                                    float motionY, float roughness, float metallic, float tintA,
+                                    const TemporalSurfaceMotion& temporal) {
     if (!mesh || !mesh->gpuHandle) return;
     GbufferDraw d;
+    d.temporal           = appendTemporalSurface(temporal, {motionX, motionY},
+                                                 mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                                 gbufferTemporalPalettes);
     d.mesh               = mesh;
     d.albedo             = albedo;
     d.mvp                = mvp;
@@ -939,7 +946,6 @@ void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm:
     d.nearZ              = nearZ;
     d.farZ               = farZ;
     d.tint               = glm::vec4(tintR, tintG, tintB, 1.f);
-    d.motion             = glm::vec2(motionX, motionY);
     d.roughness          = roughness;
     d.metallic           = metallic;
     d.alphaTest          = true;
@@ -950,7 +956,7 @@ void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm:
         pbr.model              = model;
         pbr.tint               = Color(tintR, tintG, tintB, tintA);
         pbr.pbrSurface         = mesh3dPbrSurface;
-        pbr.gbufferClip        = glm::vec4(nearZ, farZ, motionX, motionY);
+        pbr.gbufferClip        = glm::vec4(nearZ, farZ, float(gbufferPassDraws.size() + 1), 0.f);
         pbr.gbufferMvp         = mvp;
         pbr.view               = mesh3dView;
         pbr.cameraPos          = mesh3dCameraPos;

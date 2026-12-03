@@ -246,11 +246,27 @@ wgpu::PipelineLayout Graphics::makeShadowPipelineLayout() {
     return device.CreatePipelineLayout(&d);
 }
 
+void Graphics::ensureTemporalSurfaceLayout() {
+    if (temporalSurfaceSetLayout) return;
+    wgpu::BindGroupLayoutEntry entries[2]{};
+    for (uint32_t i = 0; i < 2; ++i) {
+        entries[i].binding     = i;
+        entries[i].visibility  = wgpu::ShaderStage::Vertex;
+        entries[i].buffer.type = wgpu::BufferBindingType::ReadOnlyStorage;
+    }
+    wgpu::BindGroupLayoutDescriptor descriptor{};
+    descriptor.entryCount    = 2;
+    descriptor.entries       = entries;
+    temporalSurfaceSetLayout = device.CreateBindGroupLayout(&descriptor);
+}
+
 wgpu::PipelineLayout Graphics::makeGbufferPipelineLayout() {
+    ensureTemporalSurfaceLayout();
+    const wgpu::BindGroupLayout    layouts[]{gbufferSetLayout, temporalSurfaceSetLayout};
     wgpu::PipelineLayoutDescriptor d{};
     d.label                = "eve_gbuffer_layout";
-    d.bindGroupLayoutCount = 1;
-    d.bindGroupLayouts     = &gbufferSetLayout;
+    d.bindGroupLayoutCount = 2;
+    d.bindGroupLayouts     = layouts;
     return device.CreatePipelineLayout(&d);
 }
 

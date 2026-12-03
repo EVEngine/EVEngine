@@ -143,6 +143,10 @@ void Graphics::recordShadowCascadePass(vkb::FrameGraphPassContext &ctx, int casc
 
 void Graphics::recordShadowCascadeDraws(vk::CommandBuffer cb, int cascade, uint32_t size) {
     setViewportAndScissor(cb, size, size);
+    const auto temporalSet  = currentGBufferSlot()->temporalSet;
+    const auto bindTemporal = [&](vk::PipelineLayout layout) {
+        cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, layout, 1, 1, &temporalSet, 0, nullptr);
+    };
     vk::Pipeline boundPipeline{};
     for (const auto &d : shadowCascadeDraws[cascade]) {
         if (!d.mesh || !d.mesh->gpuHandle) continue;
@@ -183,6 +187,7 @@ void Graphics::recordShadowCascadeDraws(vk::CommandBuffer cb, int cascade, uint3
                                  0, sizeof(glm::mat4), &d.mvp);
             }
         }
+        bindTemporal(skinned ? skinPassPipelineLayout : gbufferPipelineLayout);
         drawIndexedMesh(cb, *gpuMesh);
     }
 }
@@ -198,6 +203,10 @@ void Graphics::recordGBufferPassDraws(vkb::FrameGraphPassContext &ctx) {
     const uint32_t     w      = extent.width ? extent.width : uint32_t(gbufferWidth);
     const uint32_t     h      = extent.height ? extent.height : uint32_t(gbufferHeight);
     setViewportAndScissor(cb, w, h);
+    const auto temporalSet  = currentGBufferSlot()->temporalSet;
+    const auto bindTemporal = [&](vk::PipelineLayout layout) {
+        cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, layout, 1, 1, &temporalSet, 0, nullptr);
+    };
     vk::Pipeline boundPipeline{};
     size_t       batchIndex = 0;
     for (size_t drawIndex = 0; drawIndex < gbufferPassDraws.size();) {
@@ -213,6 +222,7 @@ void Graphics::recordGBufferPassDraws(vkb::FrameGraphPassContext &ctx) {
             auto*    gpuTex = static_cast<GpuTexture*>(alb->gpuHandle);
             cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, gbufferPipelineLayout, 0, 1,
                                   gpuTex->descriptorSet.ptr(), 0, nullptr);
+            bindTemporal(gbufferPipelineLayout);
             cb.bindVertexBuffers(1, 1, &batch.buffer, &batch.offset);
             drawIndexedMesh(cb, *gpuMesh, batch.count);
             drawIndex += batch.count;
@@ -224,6 +234,7 @@ void Graphics::recordGBufferPassDraws(vkb::FrameGraphPassContext &ctx) {
             cb.bindPipeline(vk::PipelineBindPoint::eGraphics, d.pbrPipeline);
             boundPipeline = d.pbrPipeline;
             cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, d.pbrLayout, 0, 1, &d.pbrSet, 0, nullptr);
+            bindTemporal(d.pbrLayout);
             std::array<vk::Buffer, 11> uvBuffers;
             uvBuffers.fill(d.pbrUv);
             cb.bindVertexBuffers(1, uvBuffers, d.pbrUvOffsets);
@@ -248,6 +259,7 @@ void Graphics::recordGBufferPassDraws(vkb::FrameGraphPassContext &ctx) {
             cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, gbufferPipelineLayout, 0, 1,
                                   gpuTex->descriptorSet.ptr(), 0, nullptr);
         }
+        bindTemporal(skinned ? skinPassPipelineLayout : gbufferPipelineLayout);
         if (!skinned)
             cb.pushConstants(gbufferPipelineLayout,
                              vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment, 0,
@@ -338,6 +350,14 @@ void Graphics::recordDeferredFrameGraph() {
         renderControl_->getGBuffer()->setTargets(gbufferWidth, gbufferHeight, &targets->depthColorTex,
                                                  &targets->normalTex, &targets->albedoTex, &targets->depthTex,
                                                  &targets->pbrParamsTex, &targets->emissiveTex);
+    }
+    if (auto* targets = currentGBufferSlot()) {
+        auto& surfaces = targets->temporalRecords;
+        surfaces.clear();
+        surfaces.reserve(gbufferPassDraws.size() + 1);
+        surfaces.emplace_back();
+        for (const auto& draw : gbufferPassDraws) surfaces.push_back(draw.temporal);
+        uploadTemporalSurfaces(*targets, surfaces, gbufferTemporalPalettes);
     }
     prepareGBufferInstanceBatches();
     // Record the selected deferred plan (G-buffer, plus shadow layers only

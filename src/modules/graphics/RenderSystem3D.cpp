@@ -798,7 +798,7 @@ struct CulledItem {
     Shader*                     shader   = nullptr;  // effective mesh shader (material or legacy)
     glm::mat4                   model{1.f};
     glm::vec3                   worldC{0.f};           // world-space bounding-sphere center
-    glm::vec2                   temporalMotion{0.f};   // object-only previous-UV correction
+    TemporalSurfaceMotion       temporalMotion{};
     bool                        receiveShadow = true;
     bool                        shadowsOnly = false;
     bool                        shadowDoubleSided = true;
@@ -1020,12 +1020,15 @@ void RenderSystem3D::render(Graphics& gfx) {
     };
     glm::vec2     temporalJitter(0.f);
     AntiAliasing* temporalAA = nullptr;
-    if (defaultCam && rc->isEnabled("taa")) {
+    if (defaultCam &&
+        (rc->isEnabled("taa") || rc->isEnabled("ssr") || rc->isEnabled("rtgi") || rc->isEnabled("reflectionChain"))) {
         auto cd    = defaultCam->data();
         temporalAA = gfx.pipelineAntiAliasing();
+        temporalAA->selectTemporalCamera(*defaultCam->temporalHistory());
         temporalAA->setTemporalCamera(glm::vec3(cd->eyeX, cd->eyeY, cd->eyeZ),
-                                      glm::vec3(cd->targetX, cd->targetY, cd->targetZ), cd->fovYDeg);
-        temporalJitter = temporalAA->prepareTemporalJitter(gfx.getWidth(), gfx.getHeight());
+                                      glm::vec3(cd->targetX, cd->targetY, cd->targetZ), cd->fovYDeg,
+                                      glm::vec3(cd->upX, cd->upY, cd->upZ));
+        if (rc->isEnabled("taa")) temporalJitter = temporalAA->prepareTemporalJitter(gfx.getWidth(), gfx.getHeight());
     }
     if (defaultCam) {
         cams.push_back(buildCameraView(defaultCam->data().operator->(), packed, useClustered, aspect, clusteredPoints,
@@ -1050,9 +1053,12 @@ void RenderSystem3D::render(Graphics& gfx) {
     std::vector<CulledItem> items;
     items.reserve(1024);
     if (haveManager) {
-        auto view = ecs::View<Renderable3D, Renderable3D::Transform3D, Renderable3D::MeshRenderer>();
+        // Render extraction reads Transform3D/MeshRenderer and updates only the
+        // entity-owned transient history. No structural mutations or events.
+        auto view =
+            ecs::View<Renderable3D, Renderable3D::Transform3D, Renderable3D::MeshRenderer, TemporalObjectHistory>();
         for (auto it = view.begin(); it != view.end(); ++it) {
-            auto [xf, mr] = *it;
+            auto [xf, mr, temporalHistory] = *it;
             if (!mr->visible) continue;
             if (mr->instances) {
                 auto valid = detail::validateInstancedRenderable(*mr);
@@ -1097,8 +1103,10 @@ void RenderSystem3D::render(Graphics& gfx) {
                 item.lodWeight = std::clamp(lodWeight, 0.f, 1.f);
                 item.lodFadeReverse = lodFadeReverse;
                 item.speedTreeFade = mr->lodFadeMode == 1 && item.lodWeight < 0.9999f && !item.shader;
-                if (temporalAA && (!lodState || lodState->motionVectorMode == 1))
-                    item.temporalMotion = temporalAA->prepareTemporalObjectMotion(mr, model);
+                item.temporalMotion.enabled = temporalAA != nullptr;
+                if (temporalAA && camIdx == 0 && (!lodState || lodState->motionVectorMode == 1))
+                    item.temporalMotion = temporalAA->prepareTemporalSurfaceMotion(
+                        *temporalHistory, model, drawMesh->geometryGeneration(), drawMesh->skinPalette());
                 item.distSq                = distSq;
                 const glm::vec4 viewCenter = cv.view * glm::vec4(xf->x, xf->y, xf->z, 1.f);
                 item.projectedDepth = -viewCenter.z;
@@ -1283,12 +1291,10 @@ void RenderSystem3D::render(Graphics& gfx) {
             eve::debug::rtDraw("drawMeshGBuffer", "gbuffer");
             if (item.surfaceMode == SurfaceMode::Masked)
                 gfx.drawMeshGBufferAlpha(item.mesh, cv.viewProj * item.model, item.model, cv.data->nearZ, cv.data->farZ,
-                                         alb, tr, tg, tb, item.temporalMotion.x, item.temporalMotion.y, roughness,
-                                         metallic, tintA);
+                                         alb, tr, tg, tb, 0.f, 0.f, roughness, metallic, tintA, item.temporalMotion);
             else
                 gfx.drawMeshGBuffer(item.mesh, cv.viewProj * item.model, item.model, cv.data->nearZ, cv.data->farZ, alb,
-                                    tr, tg, tb, item.temporalMotion.x, item.temporalMotion.y, roughness, metallic,
-                                    tintA);
+                                    tr, tg, tb, 0.f, 0.f, roughness, metallic, tintA, item.temporalMotion);
         }
         auto resetGBufferMaterial = gfx.setMesh3DPbrSurface(nullptr);
         if (!resetGBufferMaterial) throw Exception("%s", resetGBufferMaterial.error()->message().c_str());

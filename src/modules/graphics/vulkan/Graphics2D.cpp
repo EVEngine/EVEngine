@@ -323,6 +323,7 @@ image::ImageData* Graphics::renderEntityIdMask(const std::vector<eve::graphics::
         const uint32_t packed =
             u8(d.idColor.r) | (u8(d.idColor.g) << 8) | (u8(d.idColor.b) << 16) | (u8(d.idColor.a) << 24);
         // A separate mode flag keeps signed half-float motion independent of entity IDs.
+        gd.push.modelR0.w = 0.f;
         gd.push.modelR2.w = -1.f;
         gd.push.clip      = glm::vec4(0.1f, 100.f, glm::uintBitsToFloat(packed), 0.f);
         idDraws.push_back(gd);
@@ -360,6 +361,8 @@ image::ImageData* Graphics::renderEntityIdMask(const std::vector<eve::graphics::
                                 cb.beginRenderPass(rpBegin, vk::SubpassContents::eInline);
                                 setViewportAndScissor(cb, w, h);
                                 cb.bindPipeline(vk::PipelineBindPoint::eGraphics, gbufferPipeline);
+                                cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, gbufferPipelineLayout, 1, 1,
+                                                      &slot->temporalSet, 0, nullptr);
                                 for (const auto &d : idDraws) {
                                     auto *gpuMesh = static_cast<GpuMesh *>(d.mesh->gpuHandle);
                                     if (!gpuMesh) continue;

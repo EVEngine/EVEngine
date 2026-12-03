@@ -151,7 +151,7 @@ void main() {
   vec4 previousClip = reprojection() * vec4(fragUV * 2.0 - 1.0, ndcZ, 1.0);
   vec2 historyUV = previousClip.xy / max(abs(previousClip.w), 1e-6) * 0.5 + 0.5;
   historyUV += motionDepth.gb;
-  bool valid = all(greaterThanEqual(historyUV, vec2(0.0))) &&
+  bool valid = motionDepth.a > 0.5 && all(greaterThanEqual(historyUV, vec2(0.0))) &&
                all(lessThanEqual(historyUV, vec2(1.0))) && previousClip.w > 0.0;
   vec4 history = temporalDecodeInput(
       sampleHistoryCatmullRom(clamp(historyUV, vec2(0.0), vec2(1.0))));

@@ -66,8 +66,9 @@ public:
      */
     Texture* getEmissiveTexture() const { return emissive_; }
     /**
-     * @brief Signed rigid-object velocity in depth texture G/B (0 = zero motion).
+     * @brief Signed per-pixel rigid/skinned surface velocity in depth texture G/B (0 = zero motion).
      * Motion is previous UV minus current UV, excluding camera reprojection; +Y points down.
+     * A is 1 for usable surface history and 0 when history must be rejected.
      * R stores linear depth over the camera clip range; clear is (1, 0, 0, 0).
      * Read on the render thread; use point sampling for surface selection.
      * @lifetime The returned borrowed texture remains valid while this GBuffer owns its attachments.

@@ -695,15 +695,15 @@ public:
     /** @brief Begins g buffer pass. */
     void beginGBufferPass(int width, int height) override;
     /** @brief Draws mesh g buffer. */
-    void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
-                         Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    void drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
+                         Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                          float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                         float tintA = 1.f) override;
+                         float tintA = 1.f, const TemporalSurfaceMotion& temporal = {}) override;
     /** @brief Draws mesh g buffer alpha. */
-    void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
-                              Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+    void drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
+                              Texture* albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                               float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                              float tintA = 1.f) override;
+                              float tintA = 1.f, const TemporalSurfaceMotion& temporal = {}) override;
     /** @brief Ends g buffer pass. */
     void endGBufferPass() override;
     /** @brief Reads g buffer to image data. */
@@ -859,6 +859,7 @@ private:
         int skinInfluenceLimit = 4;
     };
     struct GbufferDraw {
+        TemporalSurfaceGpu        temporal{};
         std::optional<Mesh3dDraw> pbrDraw;
         Mesh *mesh = nullptr;
         Texture *albedo = nullptr;
@@ -867,7 +868,6 @@ private:
         float nearZ = 0.1f;
         float farZ = 100.f;
         glm::vec4 tint{1.f};
-        glm::vec2 motion{0.f};
         float roughness = 0.45f;
         float metallic = 0.f;
         bool alphaTest = false;
@@ -1337,6 +1337,9 @@ private:
     bool gbufferPassActive = false;
     bool gbufferPassPending = false;
     std::vector<GbufferDraw> gbufferPassDraws;
+    std::vector<float>       gbufferTemporalPalettes;
+    wgpu::BindGroupLayout    temporalSurfaceSetLayout;
+    void                     ensureTemporalSurfaceLayout();
 
     // Voxel state.
     std::vector<VoxelDraw> voxelDraws;
@@ -1371,6 +1374,9 @@ private:
 
     // GBuffer targets (Phase B: 5 color + depth).
     struct GbufferSlot {
+        std::vector<TemporalSurfaceGpu> temporalRecords;
+        wgpu::Buffer                    temporalBuffer, temporalPaletteBuffer;
+        wgpu::BindGroup                 temporalBindGroup;
         wgpu::Texture normal;
         wgpu::TextureView normalView;
         wgpu::Texture depthColor;

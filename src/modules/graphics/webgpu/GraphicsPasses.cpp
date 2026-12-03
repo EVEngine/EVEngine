@@ -680,7 +680,41 @@ void Graphics::flushGbufferPass(wgpu::RenderPassEncoder pass) {
     if (!mesh3dGbufferPipeline) createGbufferPipelines();
     auto& uboArena = currentUboArena();
     ensureUboArena(uboArena, uboArena.used + gbufferPassDraws.size() * 4096);
+    auto& slot     = gbufferSlots[lastGbufferSlot];
+    auto& surfaces = slot.temporalRecords;
+    surfaces.clear();
+    surfaces.emplace_back();
+    surfaces.reserve(gbufferPassDraws.size() + 1);
+    for (const auto& draw : gbufferPassDraws) surfaces.push_back(draw.temporal);
+    const auto upload = [&](wgpu::Buffer& buffer, const void* data, size_t bytes) {
+        if (!buffer || buffer.GetSize() < bytes) {
+            wgpu::BufferDescriptor descriptor{};
+            descriptor.size  = bytes;
+            descriptor.usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopyDst;
+            buffer           = device.CreateBuffer(&descriptor);
+        }
+        queue.WriteBuffer(buffer, 0, data, bytes);
+    };
+    upload(slot.temporalBuffer, surfaces.data(), surfaces.size() * sizeof(TemporalSurfaceGpu));
+    const glm::mat4 identity(1.f);
+    upload(slot.temporalPaletteBuffer,
+           gbufferTemporalPalettes.empty() ? &identity[0][0] : gbufferTemporalPalettes.data(),
+           gbufferTemporalPalettes.empty() ? sizeof(identity) : gbufferTemporalPalettes.size() * sizeof(float));
+    wgpu::BindGroupEntry temporalEntries[2]{};
+    temporalEntries[0].binding = 0;
+    temporalEntries[0].buffer  = slot.temporalBuffer;
+    temporalEntries[0].size    = slot.temporalBuffer.GetSize();
+    temporalEntries[1].binding = 1;
+    temporalEntries[1].buffer  = slot.temporalPaletteBuffer;
+    temporalEntries[1].size    = slot.temporalPaletteBuffer.GetSize();
+    wgpu::BindGroupDescriptor temporalDescriptor{};
+    temporalDescriptor.layout     = temporalSurfaceSetLayout;
+    temporalDescriptor.entryCount = 2;
+    temporalDescriptor.entries    = temporalEntries;
+    slot.temporalBindGroup        = device.CreateBindGroup(&temporalDescriptor);
+    uint32_t temporalIndex        = 0;
     for (auto& d : gbufferPassDraws) {
+        ++temporalIndex;
         auto* gpuMesh = static_cast<GpuMesh*>(d.mesh->gpuHandle);
         if (!gpuMesh || !gpuMesh->vertexBuffer) continue;
 
@@ -699,9 +733,9 @@ void Graphics::flushGbufferPass(wgpu::RenderPassEncoder pass) {
         const uint32_t metal7 = uint32_t(std::lround(std::clamp(d.metallic, 0.f, 1.f) * 127.f));
         const uint32_t packedTint =
             u6(d.tint.r) | (u6(d.tint.g) << 6) | (u6(d.tint.b) << 12) | (rough7 << 18) | (metal7 << 25);
-        const uint32_t packedMotion = glm::packHalf2x16(glm::clamp(d.motion, -1.f, 1.f));
-        ubo.clip = glm::vec4(d.nearZ, d.farZ, std::bit_cast<float>(packedTint), std::bit_cast<float>(packedMotion));
+        ubo.clip = glm::vec4(d.nearZ, d.farZ, std::bit_cast<float>(packedTint), 0.f);
         if (d.mesh->hasGpuSkinning()) ubo.skinInfo.x = static_cast<float>(d.mesh->getSkinPaletteCount());
+        ubo.skinInfo.z        = float(temporalIndex);
         ubo.skinInfo.y        = static_cast<float>(d.skinInfluenceLimit);
         const auto skinBuffer = uploadSkinPalette(d.mesh);
 
@@ -727,6 +761,7 @@ void Graphics::flushGbufferPass(wgpu::RenderPassEncoder pass) {
         wgpu::BindGroup bg         = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor*>(&bgd));
         uint32_t        offsets[1] = {offset};
         pass.SetBindGroup(0, bg, 1, offsets);
+        pass.SetBindGroup(1, slot.temporalBindGroup);
 
         if (gpuMesh->indexBuffer) {
             pass.SetVertexBuffer(0, gpuMesh->vertexBuffer, 0, uint64_t(gpuMesh->vertexCount) * gpuMesh->vertexStride);

@@ -1742,6 +1742,7 @@ Texture* Graphics::prepareFinalSceneTexture(Texture* scene, Texture* motion) {
         aa->applyTo(this, scene, spatialAAResolve_);
         resolved = spatialAAResolve_->getTexture();
     }
+    if (!temporal) aa->finishTemporalView();
     if (getSceneDofMaxBlur() > 0.f && renderControl_) {
         GBuffer* gb = renderControl_->getGBuffer();
         if (gb && gb->isValid()) {

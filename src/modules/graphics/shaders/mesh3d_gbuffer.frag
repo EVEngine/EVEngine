@@ -1,4 +1,6 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
+#include "temporal_surface_fragment.glsl"
 
 layout(location = 0) in vec3 vWorldNormal;
 layout(location = 2) in vec2 vUV;
@@ -36,14 +38,14 @@ void main() {
         outEmissive = vec4(0.0);
         return;
     }
-    vec2 motion = unpackHalf2x16(floatBitsToUint(pc.clip.w));
+    vec3 motion = temporalSurfaceVelocity();
     uint packedTint = floatBitsToUint(pc.clip.z);
     // Phase B packing: tint RGB6 | rough7 | metal7 (see drawMeshGBuffer).
     float roughness = float((packedTint >> 18) & 127u) / 127.0;
     float metallic = float((packedTint >> 25) & 127u) / 127.0;
     uint pbrLegacy = (uint(roughness * 7.0 + 0.5) & 7u) | ((uint(metallic * 7.0 + 0.5) & 7u) << 3);
     outNormal = vec4(n * 0.5 + 0.5, float(pbrLegacy) / 255.0);
-    outDepth = vec4(linear01, motion, 1.0);
+    outDepth = vec4(linear01, motion);
     vec3 albedo = texture(MainTex, vUV).rgb;
     vec3 tint = vec3(float(packedTint & 63u), float((packedTint >> 6) & 63u),
                      float((packedTint >> 12) & 63u)) / 63.0;

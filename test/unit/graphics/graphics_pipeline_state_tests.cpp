@@ -4149,3 +4149,103 @@ TEST_CASE("graphics.inspectionSamples.endpointsAndLooping") {
     REQUIRE(slow.ok());
     ASSERT(slow.value().size() == 1);
 }
+
+#include "graphics/RenderSystem3D.h"
+#include "graphics/TemporalHistory.h"
+namespace test_temporal_history {
+TEST_CASE("graphics.temporalHistory.consecutiveFramesPartsAndInvalidation") {
+    using namespace eve::graphics;
+    TemporalHistoryClock  clock;
+    TemporalObjectHistory object;
+    glm::mat4             first(1.f), next(1.f);
+    next[3].x = 2.f;
+    REQUIRE(!object.sample(clock.stamp(), first).valid);
+    clock.advance();
+    auto sample = object.sample(clock.stamp(), next);
+    REQUIRE(sample.valid);
+    CHECK_EQ(sample.previous[3].x, 0.f);
+    CHECK_EQ(sample.current[3].x, 2.f);
+    // A second model part must not replace the previous frame with this frame.
+    CHECK_EQ(object.sample(clock.stamp(), next).previous[3].x, 0.f);
+    clock.invalidate();
+    REQUIRE(!object.sample(clock.stamp(), next).valid);
+    clock.advance();
+    REQUIRE(object.sample(clock.stamp(), next).valid);
+    clock.advance();
+    clock.advance();
+    REQUIRE(!object.sample(clock.stamp(), next).valid);
+}
+TEST_CASE("graphics.temporalHistory.ownerAndCameraReplacementRejectHistory") {
+    using namespace eve::graphics;
+    TemporalHistoryClock  first, replacement;
+    TemporalObjectHistory object;
+    TemporalCameraHistory camera, other;
+    REQUIRE(first.selectCamera(camera) == TemporalContinuity::Discontinuous);
+    REQUIRE(!object.sample(first.stamp(), glm::mat4(1.f)).valid);
+    first.advance();
+    REQUIRE(first.selectCamera(camera) == TemporalContinuity::Continuous);
+    REQUIRE(object.sample(first.stamp(), glm::mat4(1.f)).valid);
+    REQUIRE(first.selectCamera(other) == TemporalContinuity::Discontinuous);
+    first.advance();
+    REQUIRE(first.selectCamera(camera) == TemporalContinuity::Discontinuous);
+    REQUIRE(replacement.selectCamera(camera) == TemporalContinuity::Discontinuous);
+    REQUIRE(!object.sample(replacement.stamp(), glm::mat4(1.f)).valid);
+    TemporalObjectHistory clone(object);
+    REQUIRE(!clone.sample(replacement.stamp(), glm::mat4(1.f)).valid);
+    TemporalCameraHistory cameraClone(camera);
+    REQUIRE(replacement.selectCamera(cameraClone) == TemporalContinuity::Discontinuous);
+}
+TEST_CASE("graphics.temporalHistory.entityGenerationAndWorldDestructionDiscardSamples") {
+    using namespace eve::graphics;
+    TemporalHistoryClock clock;
+    {
+        ecs::Table world;
+        auto*      entity = Renderable3D::create(world);
+        const auto old    = ecs::handle_of(entity);
+        REQUIRE(!entity->temporalHistory()->sample(clock.stamp(), glm::mat4(1.f)).valid);
+        clock.advance();
+        REQUIRE(entity->temporalHistory()->sample(clock.stamp(), glm::mat4(1.f)).valid);
+        ecs::DestroyEntity(entity);
+        REQUIRE(ecs::try_get(old) == nullptr);
+        auto* replacement = Renderable3D::create(world);
+        REQUIRE(!replacement->temporalHistory()->sample(clock.stamp(), glm::mat4(1.f)).valid);
+    }
+    ecs::Table restored;
+    auto*      entity = Renderable3D::create(restored);
+    REQUIRE(!entity->temporalHistory()->sample(clock.stamp(), glm::mat4(1.f)).valid);
+}
+TEST_CASE("graphics.temporalHistory.paletteOwnershipAndGeometryReplacement") {
+    using namespace eve::graphics;
+    TemporalHistoryClock  clock;
+    TemporalObjectHistory history;
+    glm::mat4             identity(1.f), moved(1.f);
+    moved[3].x = 3.f;
+    std::vector<float> palette(&identity[0][0], &identity[0][0] + 16);
+    REQUIRE(!history.sampleSurface(clock.stamp(), identity, identity, 7, palette).valid);
+    clock.advance();
+    palette[12] = 5.f;
+    auto motion = history.sampleSurface(clock.stamp(), moved, identity, 7, palette);
+    REQUIRE(motion.valid);
+    CHECK_EQ(motion.previousMvp[3].x, 0.f);
+    CHECK_EQ(motion.staticPreviousMvp[3].x, 3.f);
+    CHECK_EQ(motion.previousPalette[12], 0.f);
+    std::vector<float> uploaded;
+    auto               gpu = appendTemporalSurface(motion, {}, 1, uploaded);
+    CHECK_EQ(gpu.info.z, 1.f);
+    CHECK_EQ(uploaded[12], 0.f);
+    // Backend copy survives component replacement; no deferred palette pointer.
+    history = TemporalObjectHistory{};
+    CHECK_EQ(uploaded[12], 0.f);
+    REQUIRE(!history.sampleSurface(clock.stamp(), moved, identity, 7, palette).valid);
+    clock.advance();
+    REQUIRE(!history.sampleSurface(clock.stamp(), moved, identity, 8, palette).valid);
+    clock.advance();
+    palette.resize(32, 0.f);
+    auto changed = history.sampleSurface(clock.stamp(), moved, identity, 8, palette);
+    REQUIRE(!changed.valid);
+    CHECK_EQ(appendTemporalSurface(changed, {}, 2, uploaded).info.z, -1.f);
+    clock.advance();
+    REQUIRE(history.sampleSurface(clock.stamp(), moved, identity, 8, palette).valid);
+    REQUIRE(!history.sampleSurface(clock.stamp(), moved, identity, 0, palette).valid);
+}
+}  // namespace test_temporal_history

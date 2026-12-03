@@ -4,15 +4,17 @@
 #include "common/Exception.h"
 #include "graphics/Canvas.h"
 #include "graphics/Exposure.h"
+#include "graphics/GlobalIllumination.h"
 #include "graphics/Graphics.h"
+#include "graphics/ScreenSpaceReflection.h"
 #include "graphics/Shader.h"
 #include "graphics/Texture.h"
+#include "graphics/shaders/PostProcessWgsl.h"
 #include "graphics/shaders/aa_fxaa_frag_spv.inc"
 #include "graphics/shaders/aa_nfaa_frag_spv.inc"
 #include "graphics/shaders/aa_smaa_frag_spv.inc"
 #include "graphics/shaders/aa_ssaa_frag_spv.inc"
 #include "graphics/shaders/aa_taa_frag_spv.inc"
-#include "graphics/shaders/PostProcessWgsl.h"
 
 #include <algorithm>
 #include <cmath>
@@ -237,6 +239,8 @@ void AntiAliasing::setMode(const std::string &mode) {
 
 void AntiAliasing::resetHistory() {
     taaHistoryValid_ = false;
+    temporalViewValid_ = false;
+    temporalClock_.invalidate();
 }
 
 void AntiAliasing::ensureHistoryCanvases(int width, int height) {
@@ -365,13 +369,18 @@ Texture *AntiAliasing::getTemporalReadTexture() const {
 
 void AntiAliasing::endTemporalFrame() {
     taaHistoryValid_ = true;
+    finishTemporalView();
+    ++temporalFrameIndex_;
+    swapHistoryBuffers();
+}
+
+void AntiAliasing::finishTemporalView() {
+    if (!temporalViewPending_) return;
+    temporalViewPending_ = false;
     previousJitterNdc_ = temporalJitterNdc_;
     previousViewProj_ = temporalViewProj_;
     temporalViewValid_ = true;
-    temporalObjectHistory_ = std::move(temporalObjectPending_);
-    temporalObjectPending_.clear();
-    ++temporalFrameIndex_;
-    swapHistoryBuffers();
+    temporalClock_.advance();
 }
 
 glm::vec2 AntiAliasing::prepareTemporalJitter(int width, int height) {
@@ -391,21 +400,21 @@ glm::vec2 AntiAliasing::prepareTemporalJitter(int width, int height) {
     return temporalJitterNdc_;
 }
 
-void AntiAliasing::setTemporalCamera(const glm::vec3 &eye, const glm::vec3 &target,
-                                     float fovYDeg) {
+void AntiAliasing::setTemporalCamera(const glm::vec3& eye, const glm::vec3& target, float fovYDeg,
+                                     const glm::vec3& up) {
     glm::vec3 forward = target - eye;
     const float forwardLength = glm::length(forward);
     if (forwardLength > 1e-5f) forward /= forwardLength;
+    const glm::vec3 normalizedUp = glm::length(up) > 1e-5f ? glm::normalize(up) : glm::vec3(0, 1, 0);
     if (temporalCameraValid_) {
         const float positionCut = std::max(1.f, forwardLength * 0.25f);
-        const bool cut = glm::length(eye - temporalEye_) > positionCut ||
-                         glm::dot(forward, temporalForward_) < 0.94f ||
-                         std::fabs(fovYDeg - temporalFovY_) > 5.f;
+        const bool cut = glm::length(eye - temporalEye_) > positionCut || glm::dot(forward, temporalForward_) < 0.94f ||
+                         glm::dot(normalizedUp, temporalUp_) < 0.94f || std::fabs(fovYDeg - temporalFovY_) > 5.f;
         if (cut) {
-            resetHistory();
-            if (gfx_) gfx_->pipelineExposure()->invalidateHistory();
+            invalidateTemporalHistory();
         }
     }
+    temporalUp_          = normalizedUp;
     temporalEye_ = eye;
     temporalForward_ = forward;
     temporalFovY_ = fovYDeg;
@@ -414,31 +423,33 @@ void AntiAliasing::setTemporalCamera(const glm::vec3 &eye, const glm::vec3 &targ
 
 void AntiAliasing::invalidateTemporalHistory() {
     resetHistory();
-    if (gfx_) gfx_->pipelineExposure()->invalidateHistory();
+    if (gfx_) {
+        gfx_->pipelineExposure()->invalidateHistory();
+        gfx_->pipelineScreenSpaceReflection()->invalidateHistory();
+        gfx_->pipelineGlobalIllumination()->invalidateHistory();
+    }
 }
 
 void AntiAliasing::setTemporalViewProjection(const glm::mat4 &viewProjection, float nearZ,
                                              float farZ) {
+    if (temporalViewPending_ || (temporalViewValid_ && (nearZ != temporalNearZ_ || farZ != temporalFarZ_)))
+        invalidateTemporalHistory();
+    temporalViewPending_ = true;
     temporalViewProj_ = viewProjection;
     temporalNearZ_ = std::max(nearZ, 1e-4f);
     temporalFarZ_ = std::max(farZ, temporalNearZ_ + 1e-3f);
 }
 
-glm::vec2 AntiAliasing::prepareTemporalObjectMotion(const void *objectKey,
-                                                    const glm::mat4 &model) {
-    if (!objectKey) return glm::vec2(0.f);
-    temporalObjectPending_[objectKey] = model;
-    const auto previous = temporalObjectHistory_.find(objectKey);
-    if (!taaHistoryValid_ || !temporalViewValid_ || previous == temporalObjectHistory_.end())
-        return glm::vec2(0.f);
-    const glm::vec4 origin(0.f, 0.f, 0.f, 1.f);
-    const glm::vec4 staticPrevious = previousViewProj_ * model * origin;
-    const glm::vec4 actualPrevious = previousViewProj_ * previous->second * origin;
-    if (std::fabs(staticPrevious.w) < 1e-6f || std::fabs(actualPrevious.w) < 1e-6f)
-        return glm::vec2(0.f);
-    const glm::vec2 staticUv = glm::vec2(staticPrevious) / staticPrevious.w * 0.5f + 0.5f;
-    const glm::vec2 actualUv = glm::vec2(actualPrevious) / actualPrevious.w * 0.5f + 0.5f;
-    return glm::clamp(actualUv - staticUv, glm::vec2(-1.f), glm::vec2(1.f));
+void AntiAliasing::selectTemporalCamera(TemporalCameraHistory& camera) {
+    if (temporalClock_.selectCamera(camera) == TemporalContinuity::Discontinuous) invalidateTemporalHistory();
+}
+
+TemporalSurfaceMotion AntiAliasing::prepareTemporalSurfaceMotion(TemporalObjectHistory& history, const glm::mat4& model,
+                                                                 uint64_t               geometryGeneration,
+                                                                 std::span<const float> palette) {
+    auto motion  = history.sampleSurface(temporalClock_.stamp(), model, previousViewProj_, geometryGeneration, palette);
+    motion.valid = motion.valid && temporalViewValid_;
+    return motion;
 }
 
 void AntiAliasing::applyTemporal(Graphics *gfx, Texture *source, Texture *motion) {

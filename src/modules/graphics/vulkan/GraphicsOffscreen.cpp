@@ -10,6 +10,7 @@
 #include "graphics/PbrGpuUniform.h"
 #include "graphics/shaders/pbr_gbuffer_frag_spv.inc"
 #include "graphics/shaders/pbr_gbuffer_separated_frag_spv.inc"
+#include "graphics/shaders/pbr_gbuffer_vert_spv.inc"
 #include "graphics/shaders/pbr_surface_frag_spv.inc"
 #include "graphics/shaders/pbr_surface_separated_frag_spv.inc"
 #include "graphics/shaders/pbr_surface_vert_spv.inc"
@@ -295,11 +296,12 @@ Result<PbrSamplerBinding> planPbrSamplerBinding(size_t uniqueOrdinarySamplers, c
 vk::Pipeline createPbrPipeline(vkb::Device& device, vk::PipelineLayout layout, const vkb::BuiltRenderPass& pass,
                                vk::SampleCountFlagBits samples, BlendMode blend, bool depthWrite, PbrCullMode cullMode,
                                bool alphaToCoverage, bool separatedSamplers, bool gbuffer) {
-    ShaderModulePair shaders(device, embeddedSpirv(pbr_surface_vert_spv),
-                             gbuffer ? (separatedSamplers ? embeddedSpirv(pbr_gbuffer_separated_frag_spv)
-                                                          : embeddedSpirv(pbr_gbuffer_frag_spv))
-                                     : (separatedSamplers ? embeddedSpirv(pbr_surface_separated_frag_spv)
-                                                          : embeddedSpirv(pbr_surface_frag_spv)));
+    ShaderModulePair shaders(
+        device, gbuffer ? embeddedSpirv(pbr_gbuffer_vert_spv) : embeddedSpirv(pbr_surface_vert_spv),
+        gbuffer
+            ? (separatedSamplers ? embeddedSpirv(pbr_gbuffer_separated_frag_spv) : embeddedSpirv(pbr_gbuffer_frag_spv))
+            : (separatedSamplers ? embeddedSpirv(pbr_surface_separated_frag_spv)
+                                 : embeddedSpirv(pbr_surface_frag_spv)));
     auto             input = vkb::VertexInputStateBuilder();
     input.addInputBinding<MeshVertex>();
     // The dedicated PBR shader reserves locations 5..15 for its eleven material
@@ -857,7 +859,11 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
         info.bindingCount  = uint32_t(bindings.size());
         info.pBindings     = bindings.data();
         r.setLayouts[mode] = device->createDescriptorSetLayout(info);
-        r.layouts[mode]    = createPipelineLayout(device, r.setLayouts[mode]);
+        ensureTemporalSurfaceLayout();
+        const std::array             layouts{r.setLayouts[mode], temporalSurfaceSetLayout};
+        vk::PipelineLayoutCreateInfo layoutInfo{};
+        layoutInfo.setSetLayouts(layouts);
+        r.layouts[mode] = device->createPipelineLayout(layoutInfo);
     }
     if (!draw.pools[mode]) {
         std::vector<vk::DescriptorPoolSize> sizes{{vk::DescriptorType::eUniformBuffer, 2},
@@ -1087,7 +1093,8 @@ vk::DescriptorSet Graphics::skinPassSetFor(GpuTexture* albedo, Mesh3dFrameSlots&
 }
 
 bool Graphics::prepareSkinPass(Mesh* mesh, Texture* albedo, const glm::mat4& mvp, const glm::mat4& model,
-                               const glm::vec4& clip, vk::DescriptorSet& set, uint32_t& uboOffset) {
+                               const glm::vec4& clip, vk::DescriptorSet& set, uint32_t& uboOffset,
+                               uint32_t temporalIndex) {
     if (!mesh || !mesh->hasGpuSkinning()) return false;
     auto& fslots = currentMesh3dFrameSlots();
     // A 3D frame can inherit an already-open present command buffer (for
@@ -1106,6 +1113,7 @@ bool Graphics::prepareSkinPass(Mesh* mesh, Texture* albedo, const glm::mat4& mvp
     ubo.clip       = clip;
     ubo.skinInfo.x = static_cast<float>(mesh->getSkinPaletteCount());
     ubo.skinInfo.y = static_cast<float>(mesh3dSkinInfluenceLimit);
+    ubo.skinInfo.z = float(temporalIndex);
     uploadSkinPalette(mesh, fslots);
     const size_t slot = fslots.drawIndex++;
     ensureMesh3dStrides();

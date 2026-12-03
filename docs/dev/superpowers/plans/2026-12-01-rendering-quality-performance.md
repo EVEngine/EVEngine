@@ -119,3 +119,17 @@ GPU 与格式证据（Windows Debug / MSVC，Vulkan SDK 1.4.357.0）：
 
 未完成：整帧 CPU/GPU 与图像基线、完整阶段 2 验收、阶段 3/5/6、最终 OBJECT/裁剪组合验证与 CI。
 本文件不会将尚未完成的验证作为通过记录；不合并、不发布。
+
+
+### 阶段 3 实施记录（2026-12-03，仍属同一 PR）
+
+- 用实体拥有的 transient history component 替代跨帧裸指针映射；Mesh 复用现有全局 geometry generation，无第二套实体身份。
+- 普通、实例化、PBR、GPU 蒙皮 G-buffer 输出逐像素前后帧投影差；骨骼历史在提交时复制为后端所有的数据，帧槽复用上传容量。
+- RGBA16F 的 A 通道声明历史有效性；首次出现、换网格/LOD、骨骼数量变化、相机替换、相机切变、未完成视图与不可重投影的路径拒绝历史。
+- TAA/SSR/GI 消费有效性；SSR/GI 不再依赖启用 TAA 才产生物体运动。程序化顶点形变、visibility-only 路径目前明确拒绝历史，不伪装成静止。
+- R9700 validation：4 个历史逻辑用例通过；GPU 旋转/蒙皮/PBR 的逐像素运动和拒绝标记通过（60 断言）；完整场景相机/网格/实体替换、未完成视图及 SSR-only 组合通过（25 断言）。未报告 validation error。
+- Intel validation：普通/蒙皮逐像素旋转及显式亚像素精度 2/2 通过；PBR/异常视图新增分支尚待集显复验。
+- 原有 PBR 帧捕获和实例化等价回归 2/2 通过。运行时 WGSL 普通顶点/两种片元/TAA/SSR 均通过 Tint；PBR 两阶段从规范 GLSL 生成，生成器契约 3/3 通过。
+- 阶段性完整 make check 通过（SOURCE_QUALITY_JOBS=2，origin/dev）。WebGPU 原生构建仍在固定依赖准备阶段，不能计为后端编译/运行通过。
+- 下一步离屏生命周期：独立槽拥有命令缓冲、fence、普通/clustered/PBR 上传及描述符；仅回收未完成槽或读回/销毁时等待，异常取消不提交半帧。随后迁移帧图链路。
+- 尚未完成整帧 GPU/图像质量对照、离屏/帧图阶段、OBJECT/裁剪构建及最终 CI，不将本检查点视为计划完成。

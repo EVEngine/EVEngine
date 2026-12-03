@@ -1,4 +1,3 @@
-#include <glm/gtc/packing.hpp>
 // Vulkan backend implementation — 3D frame, shadow and G-buffer passes.
 //
 // Re-split from the merged dev single-TU Graphics.cpp (pure move;
@@ -815,19 +814,24 @@ void Graphics::beginGBufferPass(int w, int h) {
     createGBufferResources(w, h);
     gbufferPassActive = true;
     gbufferPassDraws.clear();
+    gbufferTemporalPalettes.clear();
 }
 
-void Graphics::drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
-                               Texture *albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
-                               float roughness, float metallic, float tintA) {
+void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
+                               Texture* albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
+                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion& temporal) {
     if (!gbufferPassActive) throw Exception("drawMeshGBuffer: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBuffer: null mesh");
     GBufferDraw d{};
     d.mesh = mesh;
     d.albedo = albedo;
+    d.temporal = appendTemporalSurface(temporal, {motionX, motionY},
+                                       mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                       gbufferTemporalPalettes);
+    const uint32_t temporalIndex = uint32_t(gbufferPassDraws.size() + 1);
     d.push.mvp = mvp;
     const glm::mat3 normal = glm::transpose(glm::inverse(glm::mat3(model)));
-    d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], 0.f);
+    d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], std::bit_cast<float>(temporalIndex));
     d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], 0.f);
     d.push.modelR2         = glm::vec4(normal[0][2], normal[1][2], normal[2][2], 0.f);
     auto u6 = [](float x) -> uint32_t {
@@ -835,34 +839,38 @@ void Graphics::drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4
     };
     // Phase B: tint RGB6 | rough7 | metal7. Payload exceeds the 24-bit exact
     // integer range of float, so bit-cast through the push constant (shader
-    // reads floatBitsToUint). Motion stores two signed half floats in a separate bit-cast payload.
+    // reads floatBitsToUint). Motion is a separate per-surface storage record.
     const uint32_t rough7     = uint32_t(std::lround(std::clamp(roughness, 0.f, 1.f) * 127.f));
     const uint32_t metal7     = uint32_t(std::lround(std::clamp(metallic, 0.f, 1.f) * 127.f));
     const uint32_t packedTint = u6(tintR) | (u6(tintG) << 6) | (u6(tintB) << 12) | (rough7 << 18) | (metal7 << 25);
-    const uint32_t packedMotion = glm::packHalf2x16(glm::clamp(glm::vec2(motionX, motionY), -1.f, 1.f));
-    d.push.clip = glm::vec4(nearZ, farZ, std::bit_cast<float>(packedTint), std::bit_cast<float>(packedMotion));
+    d.push.clip               = glm::vec4(nearZ, farZ, std::bit_cast<float>(packedTint), 0.f);
     if (pbrSurface_) {
-        d.pbrClip    = {nearZ, farZ, motionX, motionY};
+        d.pbrClip    = {nearZ, farZ, float(temporalIndex), 0.f};
         d.pbrFactors = {metallic, roughness};
         drawPbrMesh(mesh, model, Color(tintR, tintG, tintB, tintA), &d);
     } else {
-        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset);
+        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset, temporalIndex);
     }
     gbufferPassDraws.push_back(d);
 }
 
-void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
-                                    Texture *albedo, float tintR, float tintG, float tintB, float motionX,
-                                    float motionY, float roughness, float metallic, float tintA) {
+void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
+                                    Texture* albedo, float tintR, float tintG, float tintB, float motionX,
+                                    float motionY, float roughness, float metallic, float tintA,
+                                    const TemporalSurfaceMotion& temporal) {
     if (!gbufferPassActive) throw Exception("drawMeshGBufferAlpha: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBufferAlpha: null mesh");
     GBufferDraw d{};
     d.mesh = mesh;
     d.albedo = albedo;
     d.alphaTest = true;
+    d.temporal  = appendTemporalSurface(temporal, {motionX, motionY},
+                                        mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                        gbufferTemporalPalettes);
+    const uint32_t temporalIndex = uint32_t(gbufferPassDraws.size() + 1);
     d.push.mvp = mvp;
     const glm::mat3 normal = glm::transpose(glm::inverse(glm::mat3(model)));
-    d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], 0.f);
+    d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], std::bit_cast<float>(temporalIndex));
     d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], 0.f);
     d.push.modelR2         = glm::vec4(normal[0][2], normal[1][2], normal[2][2], 0.f);
     auto u6 = [](float x) -> uint32_t {
@@ -871,14 +879,13 @@ void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm:
     const uint32_t rough7     = uint32_t(std::lround(std::clamp(roughness, 0.f, 1.f) * 127.f));
     const uint32_t metal7     = uint32_t(std::lround(std::clamp(metallic, 0.f, 1.f) * 127.f));
     const uint32_t packedTint = u6(tintR) | (u6(tintG) << 6) | (u6(tintB) << 12) | (rough7 << 18) | (metal7 << 25);
-    const uint32_t packedMotion = glm::packHalf2x16(glm::clamp(glm::vec2(motionX, motionY), -1.f, 1.f));
-    d.push.clip = glm::vec4(nearZ, farZ, std::bit_cast<float>(packedTint), std::bit_cast<float>(packedMotion));
+    d.push.clip               = glm::vec4(nearZ, farZ, std::bit_cast<float>(packedTint), 0.f);
     if (pbrSurface_) {
-        d.pbrClip    = {nearZ, farZ, motionX, motionY};
+        d.pbrClip    = {nearZ, farZ, float(temporalIndex), 0.f};
         d.pbrFactors = {metallic, roughness};
         drawPbrMesh(mesh, model, Color(tintR, tintG, tintB, tintA), &d);
     } else {
-        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset);
+        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset, temporalIndex);
     }
     gbufferPassDraws.push_back(d);
 }

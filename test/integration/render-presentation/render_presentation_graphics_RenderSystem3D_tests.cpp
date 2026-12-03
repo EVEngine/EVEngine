@@ -55,6 +55,8 @@
       "RenderSystem3D.reflectionLightingPreservesOpaqueScene",
       "RenderSystem3D.gbufferPreservesMeshVertexColors",
       "RenderSystem3D.gbufferPreservesSignedSubpixelMotion",
+      "RenderSystem3D.gbufferPerPixelRotationAndHistoryRejection",
+      "RenderSystem3D.temporalSceneRejectsReplacedCameraAndGeometry",
       "RenderSystem3D.gpuOpaqueCollectorRunsBeforeCullAndUnregisters",
       "RenderSystem3D.lightingAffectsPixels",
       "RenderSystem3D.parallaxChangesPixels",
@@ -546,8 +548,10 @@ TEST_CASE("Camera.panAndZoomAffectOffscreenPixels") {
 #include <fstream>
 #include <glm/gtc/matrix_transform.hpp>
 #include "Fixtures.h"
+#include "graphics/AntiAliasing.h"
 #include "graphics/ClipSpace.h"
 #include "graphics/GlobalIllumination.h"
+#include "graphics/PbrSurface.h"
 #include "graphics/RenderSystem3D.h"
 #include "graphics/ScreenSpaceReflection.h"
 #include "medialoader/model/ModelLoader.h"
@@ -895,6 +899,130 @@ TEST_CASE("RenderSystem3D.gbufferPreservesSignedSubpixelMotion") {
             REQUIRE_LT(std::abs(value.r - expectedDepth) * 99.9f, .0001f);
         }
     }
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.gbufferPerPixelRotationAndHistoryRejection") {
+    REQUIRE(eve::image::Image::create() != nullptr);
+    eve::window::Window* win = nullptr;
+    Graphics*            gfx = nullptr;
+    openGfxWindow(win, gfx, 96, 96);
+    resetScene3D();
+    const float    positions[] = {-1.f, -1.f, .5f, 1.f, -1.f, .5f, 1.f, 1.f, .5f, -1.f, 1.f, .5f};
+    const float    normals[]   = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1};
+    const float    uv[]        = {0, 0, 1, 0, 1, 1, 0, 1};
+    const uint32_t indices[]   = {0, 2, 1, 0, 3, 2};
+    auto*          mesh        = gfx->newMeshFromArrays(positions, normals, uv, 4, indices, 6);
+    auto*          canvas      = gfx->newHDRCanvas(96, 96);
+    REQUIRE(mesh != nullptr);
+    REQUIRE(canvas != nullptr);
+    for (int variant = 0; variant < 4; ++variant) {
+        const bool skinned = (variant & 1) != 0;
+        mesh               = gfx->newMeshFromArrays(positions, normals, uv, 4, indices, 6);
+        PbrSurface material;
+        REQUIRE(gfx->setMesh3DPbrSurface(variant >= 2 ? &material : nullptr).ok());
+        const glm::mat4 identity(1.f);
+        if (skinned) {
+            const uint16_t joints[16]{};
+            const float    weights[]{1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};
+            REQUIRE(gfx->setMeshSkinningData(mesh, joints, weights, 4));
+            REQUIRE(mesh->setSkinPalette(&identity[0][0], 1).ok());
+        }
+        for (bool valid : {true, false}) {
+            TemporalSurfaceMotion motion;
+            motion.enabled = true;
+            motion.valid   = valid;
+            // Previous pose rotated around the stationary origin. Opposite pixels
+            // must carry opposite velocities; a centroid delta cannot represent it.
+            motion.previousMvp           = glm::rotate(glm::mat4(1.f), .2f, glm::vec3(0, 0, 1));
+            motion.staticPreviousMvp     = glm::mat4(1.f);
+            const glm::mat4 previousPose = motion.previousMvp;
+            if (skinned) {
+                motion.previousMvp     = glm::mat4(1.f);
+                motion.previousPalette = {&previousPose[0][0], 16};
+            }
+            gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+            gfx->beginGBufferPass(96, 96);
+            gfx->drawMeshGBuffer(mesh, glm::mat4(1.f), glm::mat4(1.f), .1f, 100.f, nullptr, 1, 1, 1, 0, 0, .45f, 0, 1,
+                                 motion);
+            gfx->endGBufferPass();
+            gfx->present();
+            auto* velocity = gfx->getRenderControl()->getGBuffer()->getVelocityTexture();
+            REQUIRE(velocity != nullptr);
+            gfx->setCanvas(canvas);
+            gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+            gfx->drawTexturedRectShaderUV(velocity, nullptr, 0, 0, 96, 96, 0, 0, 1, 1, glm::vec4(1), false,
+                                          BlendMode::Opaque);
+            gfx->setCanvas();
+            gfx->present();
+            std::unique_ptr<eve::image::ImageData> sampled(canvas->newHDRImageData());
+            REQUIRE(sampled != nullptr);
+            for (int x : {24, 71}) {
+                auto value = sampled->getPixel(x, 48);
+                if (!valid) {
+                    REQUIRE_LT(value.a, .01f);
+                    continue;
+                }
+                REQUIRE_GT(value.a, .99f);
+                const glm::vec4 position((float(x) + .5f) / 48.f - 1.f, 48.5f / 48.f - 1.f, .5f, 1.f);
+                const auto      previous = previousPose * position;
+                REQUIRE_LT(std::abs(value.g - (previous.x - position.x) * .5f), .001f);
+                REQUIRE_LT(std::abs(value.b - (previous.y - position.y) * .5f), .001f);
+            }
+        }
+    }
+    REQUIRE(gfx->setMesh3DPbrSurface(nullptr).ok());
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.temporalSceneRejectsReplacedCameraAndGeometry") {
+    eve::window::Window* win = nullptr;
+    Graphics*            gfx = nullptr;
+    openGfxWindow(win, gfx, 96, 96);
+    resetScene3D();
+    auto* camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 5);
+    auto* entity = Renderable3D::create();
+    entity->setMesh(gfx->newMeshCube(2));
+    auto* control = gfx->getRenderControl();
+    control->enable("taa");
+    control->compile();
+    const auto frameValidity = [&]() {
+        gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+        gfx->render3D();
+        std::unique_ptr<eve::image::ImageData> image(gfx->readGBufferToImageData("depth"));
+        REQUIRE(image != nullptr);
+        const auto valid = image->getPixel(48, 48).a;
+        gfx->present();
+        return valid;
+    };
+    REQUIRE_LT(frameValidity(), .01f);
+    frameValidity();
+    REQUIRE_GT(frameValidity(), .99f);
+    entity->setMesh(gfx->newMeshCube(2));
+    REQUIRE_LT(frameValidity(), .01f);
+    REQUIRE_GT(frameValidity(), .99f);
+    ecs::DestroyEntity(camera);
+    camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 5);
+    REQUIRE_LT(frameValidity(), .01f);
+    REQUIRE_GT(frameValidity(), .99f);
+    auto* aa = gfx->pipelineAntiAliasing();
+    aa->setTemporalViewProjection(glm::mat4(1.f), .1f, 100.f);
+    REQUIRE_LT(frameValidity(), .01f);
+    REQUIRE_GT(frameValidity(), .99f);
+    // Reflection-only temporal consumers need the same object history without TAA.
+    control->disable("taa");
+    control->enable("ssr");
+    control->compile();
+    frameValidity();
+    frameValidity();
+    REQUIRE_GT(frameValidity(), .99f);
+    ecs::DestroyEntity(entity);
+    entity = Renderable3D::create();
+    entity->setMesh(gfx->newMeshCube(2));
+    REQUIRE_LT(frameValidity(), .01f);
+    REQUIRE_GT(frameValidity(), .99f);
     win->close();
 }
 

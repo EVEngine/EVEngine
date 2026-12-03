@@ -1,10 +1,10 @@
 #pragma once
 #include "common/Export.h"
+#include "graphics/TemporalHistory.h"
 
 
 #include <cstdint>
 #include <string>
-#include <unordered_map>
 
 #include <glm/vec2.hpp>
 #include <glm/vec3.hpp>
@@ -97,16 +97,31 @@ public:
     Texture *getTemporalReadTexture() const;
     /** @brief Mark the prepared write target valid and rotate temporal buffers. */
     void endTemporalFrame();
+    /** @brief Commit motion snapshots for a completed view without resolving TAA.
+     * @thread Render thread only; called once after the view's temporal consumers.
+     */
+    void finishTemporalView();
     /** @brief Return this frame's Halton projection jitter in NDC units. */
     glm::vec2 prepareTemporalJitter(int width, int height);
     /** @brief Detect camera cuts and invalidate incompatible temporal history. */
-    void setTemporalCamera(const glm::vec3 &eye, const glm::vec3 &target, float fovYDeg);
+    void setTemporalCamera(const glm::vec3& eye, const glm::vec3& target, float fovYDeg, const glm::vec3& up);
     /** @brief Discard TAA history after a render-chain discontinuity. */
     void invalidateTemporalHistory();
     /** @brief Set the jittered camera matrix used for depth-based history reprojection. */
     void setTemporalViewProjection(const glm::mat4 &viewProjection, float nearZ, float farZ);
-    /** @brief Per-object UV correction relative to static-world camera reprojection. */
-    glm::vec2 prepareTemporalObjectMotion(const void *objectKey, const glm::mat4 &model);
+    /** @brief Select the ECS camera's owned continuity marker; render thread, no retained reference. */
+    void selectTemporalCamera(TemporalCameraHistory& camera);
+    /** @brief Prepare per-surface reprojection relative to static-world camera reprojection.
+     * @ownership History remains entity-owned; borrowed only for this render-thread call.
+     * @param history Transient component; destroyed/reset with the entity.
+     * @param model Current model transform, copied into history.
+     * @param geometryGeneration Mesh upload generation, rejecting replacement/LOD discontinuities.
+     * @param palette Current skin matrices, copied into entity-owned history.
+     * @return Matrix values and synchronous palette borrow; invalid history explicitly rejects reuse.
+     * @cost Copies the surface's bone matrices once per frame, reusing history capacity.
+     */
+    TemporalSurfaceMotion prepareTemporalSurfaceMotion(TemporalObjectHistory& history, const glm::mat4& model,
+                                                       uint64_t geometryGeneration, std::span<const float> palette);
     /** @brief Applies to. */
     void applyTo(Graphics *gfx, Texture *source, Canvas *dest);
 
@@ -163,6 +178,7 @@ private:
     glm::vec2 temporalJitterNdc_{0.f};
     glm::vec2 previousJitterNdc_{0.f};
     glm::vec3 temporalEye_{0.f};
+    glm::vec3            temporalUp_{0.f, 1.f, 0.f};
     glm::vec3 temporalForward_{0.f, 0.f, -1.f};
     float temporalFovY_ = 0.f;
     bool temporalCameraValid_ = false;
@@ -171,8 +187,8 @@ private:
     float temporalNearZ_ = 0.1f;
     float temporalFarZ_ = 100.f;
     bool temporalViewValid_ = false;
-    std::unordered_map<const void *, glm::mat4> temporalObjectHistory_;
-    std::unordered_map<const void *, glm::mat4> temporalObjectPending_;
+    bool                 temporalViewPending_ = false;
+    TemporalHistoryClock temporalClock_;
 };
 
 }  // namespace eve::graphics

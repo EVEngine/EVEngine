@@ -1,4 +1,6 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
+#include "temporal_surface_vertex.glsl"
 
 layout(location = 0) in vec3 inPos;
 layout(location = 1) in vec3 inNormal;
@@ -22,6 +24,7 @@ layout(location = 3) out vec4 vColor;
 void main() {
     vec4 hp = pc.mvp * vec4(inPos, 1.0);
     gl_Position = hp;
+    writeTemporalSurface(floatBitsToUint(pc.modelR0.w), vec4(inPos,1), vec4(inPos,1));
 
     // The inverse-transpose is computed once per draw on the CPU.
     mat3 nrmMat = mat3(pc.modelR0.x, pc.modelR1.x, pc.modelR2.x, pc.modelR0.y, pc.modelR1.y,

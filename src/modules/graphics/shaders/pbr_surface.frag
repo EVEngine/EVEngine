@@ -1,4 +1,9 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
+#ifdef EVE_PBR_GBUFFER
+#define TEMPORAL_LOCATION_BASE 14
+#include "temporal_surface_fragment.glsl"
+#endif
 struct UvInfo { float rotation; uint offset; float present; float srgb; };
 struct Light { vec4 posRadius; vec4 color; vec4 spot; };
 layout(set=0,binding=0,std140) uniform Params {
@@ -273,7 +278,7 @@ void main() {
  float depth=clamp((eyeZ-nearZ)/(farZ-nearZ),0,1);
  uint legacy=(uint(roughness*7+.5)&7u)|((uint(metallic*7+.5)&7u)<<3);
  outNormal=vec4(n*.5+.5,float(legacy)/255);
- outDepth=vec4(depth,clip.zw,1);
+ outDepth=vec4(depth,temporalSurfaceVelocity());
  outAlbedo=vec4(base.rgb,depth);
  outPbrParams=vec4(metallic,roughness,ao,specWeight);
  outEmissive=vec4(emission,0);

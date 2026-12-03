@@ -418,6 +418,8 @@ Graphics::~Graphics() {
     skinPassPipelineLayout = nullptr;
     skinPassSetLayoutUnique.reset();
     skinPassSetLayout = nullptr;
+    if (temporalSurfaceSetLayout) device->destroyDescriptorSetLayout(temporalSurfaceSetLayout);
+    temporalSurfaceSetLayout = nullptr;
     destroyDecalResources();
     destroySceneColorResources();
     destroyUiColorResources();
