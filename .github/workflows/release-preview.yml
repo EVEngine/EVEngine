@@ -1,74 +1,58 @@
-name: Release preview
-
+name: Windows tar path probe
 on:
-  pull_request:
-    branches: [dev]
-    paths:
-      - '.github/workflows/release*.yml'
-      - '.github/workflows/sdk-release.yml'
-      - '.github/workflows/webgpu-sdk.yml'
-      - '.github/workflows/arm64-sdk.yml'
-      - '.github/actions/setup-webgpu-browser/**'
-      - '.github/scripts/*sdk*'
-      - '.github/scripts/consumer-test.sh'
-      - 'scripts/*sdk*'
-      - 'scripts/tests/test_sdk*'
-      - 'scripts/tests/test_webgpu_sdk*'
-      - 'cmake/install_sdk.cmake'
   workflow_dispatch:
-
-concurrency:
-  group: release-preview-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
-
 jobs:
-  candidate:
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.version.outputs.tag }}
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Read candidate version without changing sources or tags
-        id: version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Compile and run native tar path probe
         run: |
-          python3 - <<'PY'
-          import os, re
-          from pathlib import Path
-          source = Path("CMakeLists.txt").read_text(encoding="utf-8")
-          version = ".".join(re.search(r'set\(EVENGINE_' + part + r'_VERSION "(\d+)"\)', source).group(1) for part in ("MAJOR", "MINOR", "PATCH"))
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"tag=v{version}\n")
-          PY
-
-  validation:
-    uses: ./.github/workflows/release-ci.yml
-    with:
-      ref: ${{ github.sha }}
-    secrets: inherit
-
-  sdks:
-    needs: candidate
-    uses: ./.github/workflows/sdk-release.yml
-    permissions:
-      contents: write
-      id-token: write
-    with:
-      ref: ${{ github.sha }}
-      tag: ${{ needs.candidate.outputs.tag }}
-      publish: false
-    secrets: inherit
-
-  ready:
-    name: Release preview ready
-    if: always()
-    needs: [validation, sdks]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require full validation and nine SDK consumer gates
-        env:
-          VALIDATION: ${{ needs.validation.result }}
-          SDKS: ${{ needs.sdks.result }}
-        run: test "$VALIDATION" = success && test "$SDKS" = success
+          mkdir -p build/tar-path-source
+          cat > build/tar-path-source/CMakeLists.txt <<'CMAKE'
+          cmake_minimum_required(VERSION 3.21)
+          project(TarPathProbe LANGUAGES CXX)
+          add_executable(tar_path_probe main.cpp)
+          target_compile_features(tar_path_probe PRIVATE cxx_std_20)
+          CMAKE
+          cat > build/tar-path-source/main.cpp <<'CPP'
+          #include <cstdlib>
+          #include <filesystem>
+          #include <fstream>
+          #include <iostream>
+          #include <string>
+          namespace fs = std::filesystem;
+          int main() {
+              std::string path = std::getenv("PATH");
+              _putenv_s("PATH", (std::string("C:\\Program Files\\Git\\usr\\bin;") + path).c_str());
+              auto root = fs::temp_directory_path() / "eve_tar_path_probe";
+              fs::create_directories(root / "source/jdk/bin");
+              std::ofstream(root / "source/jdk/bin/java.exe") << "fixture";
+              auto archive = root / "jdk.tar.gz";
+              auto create = "tar -czf - -C \"" + (root / "source").string() + "\" jdk > \"" + archive.string() + "\"";
+              int created = std::system(create.c_str());
+              std::cout << "create=" << created << std::endl;
+              if (created) return 1;
+              for (bool normalized : {false, true}) {
+                  auto destination = root.string() + (normalized ? "/normalized/.jdk-extract" : "/mixed/.jdk-extract");
+                  fs::create_directories(destination);
+                  auto directory = normalized ? fs::path(destination).generic_string() : destination;
+                  auto command = "tar -xzf - -C \"" + directory + "\" < \"" + archive.string() + "\"";
+                  std::cout << command << std::endl;
+                  int result = std::system(command.c_str());
+                  std::cout << "normalized=" << normalized << " result=" << result << std::endl;
+                  if (normalized && (result || !fs::is_regular_file(fs::path(destination) / "jdk/bin/java.exe"))) return 2;
+              }
+              fs::remove_all(root);
+              return 0;
+          }
+          CPP
+          cmake/with-msvc.cmd cmake -G Ninja -S build/tar-path-source -B build/tar-path-probe
+          cmake/with-msvc.cmd cmake --build build/tar-path-probe
+          build/tar-path-probe/tar_path_probe.exe
