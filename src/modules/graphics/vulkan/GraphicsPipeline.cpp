@@ -657,6 +657,7 @@ void Graphics::destroyShadowResources() {
 void Graphics::destroyGBufferResources() {
     resetDeferredFrameGraphs();
     destroyPbrGBufferResources();
+    destroyGpuDrivenVisResources();
     gbufferPassActive = false;
     gbufferPending = false;
     gbufferPassDraws.clear();
@@ -941,8 +942,6 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
     const uint32_t h = uint32_t(gbufH);
     const vk::Format colorFmt = pickGBufferColorFormat(device);
     const vk::Format depthFmt = vk::Format::eD32Sfloat;
-    const vk::Format visIDFmt = vk::Format::eR32G32Uint;
-    const vk::Format visBaryFmt = vk::Format::eR16G16Sfloat;
 
     gbufferSlots.resize(kAsyncResourceCopies);
     for (auto &slot : gbufferSlots) {
@@ -951,8 +950,6 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
         slot.albedo = device.createColorTarget(w, h, colorFmt);
         slot.pbrParams  = device.createColorTarget(w, h, colorFmt);
         slot.emissive   = device.createColorTarget(w, h, vk::Format::eR16G16B16A16Sfloat);
-        slot.visID = device.createColorTarget(w, h, visIDFmt);
-        slot.visBary = device.createColorTarget(w, h, visBaryFmt);
         slot.depth = device.createDepthTarget(w, h, depthFmt, true);
     }
 
@@ -1121,11 +1118,8 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
         makeSampleTex(slot.albedoGpu, slot.albedoTex, slot.albedo.imageView());
         makeSampleTex(slot.pbrParamsGpu, slot.pbrParamsTex, slot.pbrParams.imageView());
         makeSampleTex(slot.emissiveGpu, slot.emissiveTex, slot.emissive.imageView());
-        makeSampleTex(slot.visIDGpu, slot.visIDTex, slot.visID.imageView());
-        makeSampleTex(slot.visBaryGpu, slot.visBaryTex, slot.visBary.imageView());
         makeSampleTex(slot.depthGpu, slot.depthTex, slot.depth.imageView());
     }
-    createGpuDrivenVisResources(gbufW, gbufH);
 }
 
 void Graphics::ensureDecalUnitBox() {
