@@ -92,7 +92,8 @@ void installFixture(bool macBundle, bool malformed) {
         auto       home   = source / "jdk-17-fixture";
         if (macBundle) home /= "Contents/Home";
         write(home / "bin" / java, "fixture Java executable\n");
-        const auto command = "tar -czf - -C \"" + source.string() + "\" jdk-17-fixture > \"" + archive.string() + "\"";
+        const auto command =
+            "tar -czf - -C \"" + source.generic_string() + "\" jdk-17-fixture > \"" + archive.string() + "\"";
         REQUIRE(std::system(command.c_str()) == 0);
     }
     auto url = fs::absolute(archive).generic_string();
