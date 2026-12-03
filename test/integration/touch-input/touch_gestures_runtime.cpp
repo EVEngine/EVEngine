@@ -34,11 +34,12 @@ TEST_CASE("touch.runtime.sdlControlsAndFocusLoss") {
 TEST_CASE("touch.runtime.squirrelBindings") {
     ssq::VM vm(2048, ssq::Libs::ALL);
     auto    eve = vm.addTable("eve");
-    auto    cls = eve.addClass<eve::touch::sdl::Touch>("Touch");
-    eve::touch::Touch::expose(cls);
-    eve.addFunc("injectTap", [](eve::touch::sdl::Touch* t) {
-        t->onEvent(SDL_FINGERDOWN, {10, 500, 300, 0, 0, 1});
-        t->onEvent(SDL_FINGERUP, {10, 500, 300, 0, 0, 0});
+    // Use the production factory's public Touch type tag, which bound methods require.
+    eve::touch::Touch::expose(eve);
+    eve.addFunc("injectTap", [](eve::touch::Touch* t) {
+        auto& backend = dynamic_cast<eve::touch::sdl::Touch&>(*t);
+        backend.onEvent(SDL_FINGERDOWN, {10, 500, 300, 0, 0, 1});
+        backend.onEvent(SDL_FINGERUP, {10, 500, 300, 0, 0, 0});
     });
     vm.run(vm.compileSource(R"(
         local t=eve.Touch();
