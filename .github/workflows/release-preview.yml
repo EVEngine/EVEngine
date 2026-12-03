@@ -25,7 +25,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: make configure/win32-arm64 CMAKE_EXTRA_ARGS="-DEVENGINE_THIRD_PARTY_MODE=PREBUILT -DEVENGINE_COMPILER_CACHE=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
-      - name: Compile original and each origin independently
+      - name: Prepare equivalent chunk construction variants
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          source = Path('test/unit/asset/asset_tests.cpp').read_text(encoding='utf-8')
+          out = Path('build/win32-arm64/probe-sources')
+          out.mkdir(exist_ok=True)
+          package = source.replace('    build.chunks    = {{', '    build.chunks.push_back({', 1).replace('4}},\n                       {id', '4}});\n    build.chunks.push_back({id', 1).replace("{'m', 'a', 't'}}};", "{'m', 'a', 't'}});", 1)
+          def provider(text):
+              return text.replace('        provider.chunks    = {{external,', '        provider.chunks.push_back({external,', 1).replace("{'{', '}'}}};", "{'{', '}'}});", 1)
+          for name,text in {'all':source,'package':package,'provider':provider(source),'both':provider(package)}.items():
+              (out / (name+'.cpp')).write_text(text,encoding='utf-8')
+          PYTHON
+      - name: Compile original and equivalent construction variants
         shell: pwsh
         run: |
           $root = $PWD.Path
@@ -36,14 +50,12 @@ jobs:
           if (!$entry) { throw 'Missing asset test compile command' }
           $entry.command | Set-Content -Encoding utf8NoBOM compile-asset.cmd
           $results = @{}
-          foreach ($origin in @('all','asset_dependency','asset_diff','asset_eva_archive','asset_evpack','asset_runtime_definition')) {
-            $env:CL = if ($origin -eq 'all') { '' } else { "/DEVE_TEST_FILTER_ORIGINS /DEVE_TEST_ORIGIN_$origin" }
-            $command = if ($origin -eq 'all') { $entry.command } else { $entry.command -replace '/FI[^ ]+', '' }
-            $command | Set-Content -Encoding utf8NoBOM compile-asset.cmd
-            & "$root/cmake/with-msvc.cmd" --arm64 "$PWD/compile-asset.cmd" *> "probe/$origin.log"
-            $results[$origin] = $LASTEXITCODE
-            Write-Output "$origin => $LASTEXITCODE"
-            Get-Content "probe/$origin.log" -Tail 12
+          foreach ($variant in @('all','package','provider','both')) {
+            Copy-Item "probe-sources/$variant.cpp" "$root/test/unit/asset/asset_tests.cpp" -Force
+            & "$root/cmake/with-msvc.cmd" --arm64 "$PWD/compile-asset.cmd" *> "probe/$variant.log"
+            $results[$variant] = $LASTEXITCODE
+            Write-Output "$variant => $LASTEXITCODE"
+            Get-Content "probe/$variant.log" -Tail 12
           }
           $results | ConvertTo-Json | Set-Content probe/results.json
           exit 0
