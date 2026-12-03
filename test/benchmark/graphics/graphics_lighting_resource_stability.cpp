@@ -236,6 +236,7 @@ TEST_CASE("graphics.rendering.fixedMotionFrameBaseline") {
         light->setColor(i % 2 ? .15f : 1.f, .3f, i % 2 ? 1.f : .15f, .6f);
     }
     auto* control = gfx->getRenderControl();
+    REQUIRE(control->setLightingMode("forwardPlus").ok());
     for (const char* feature : {"shadow", "ao", "gi", "ssr", "rtgi", "reflectionChain"}) control->disable(feature);
     control->enable("taa");
     control->enable("gbuffer");
