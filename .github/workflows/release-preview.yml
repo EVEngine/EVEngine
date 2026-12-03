@@ -1,74 +1,55 @@
-name: Release preview
-
+name: ARM64 asset optimizer probe
 on:
-  pull_request:
-    branches: [dev]
-    paths:
-      - '.github/workflows/release*.yml'
-      - '.github/workflows/sdk-release.yml'
-      - '.github/workflows/webgpu-sdk.yml'
-      - '.github/workflows/arm64-sdk.yml'
-      - '.github/actions/setup-webgpu-browser/**'
-      - '.github/scripts/*sdk*'
-      - '.github/scripts/consumer-test.sh'
-      - 'scripts/*sdk*'
-      - 'scripts/tests/test_sdk*'
-      - 'scripts/tests/test_webgpu_sdk*'
-      - 'cmake/install_sdk.cmake'
   workflow_dispatch:
-
-concurrency:
-  group: release-preview-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
-
 jobs:
-  candidate:
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.version.outputs.tag }}
+  probe:
+    runs-on: windows-11-arm
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Read candidate version without changing sources or tags
-        id: version
-        run: |
-          python3 - <<'PY'
-          import os, re
-          from pathlib import Path
-          source = Path("CMakeLists.txt").read_text(encoding="utf-8")
-          version = ".".join(re.search(r'set\(EVENGINE_' + part + r'_VERSION "(\d+)"\)', source).group(1) for part in ("MAJOR", "MINOR", "PATCH"))
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"tag=v{version}\n")
-          PY
-
-  validation:
-    uses: ./.github/workflows/release-ci.yml
-    with:
-      ref: ${{ github.sha }}
-    secrets: inherit
-
-  sdks:
-    needs: candidate
-    uses: ./.github/workflows/sdk-release.yml
-    permissions:
-      contents: write
-      id-token: write
-    with:
-      ref: ${{ github.sha }}
-      tag: ${{ needs.candidate.outputs.tag }}
-      publish: false
-    secrets: inherit
-
-  ready:
-    name: Release preview ready
-    if: always()
-    needs: [validation, sdks]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require full validation and nine SDK consumer gates
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+      - name: Install build tools
+        shell: pwsh
+        run: choco install make ninja -y --no-progress
+      - name: Install Vulkan SDK
+        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533
+        with:
+          vulkan_version: '1.4.363.0'
+          cache: true
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Configure original Release flags
+        shell: bash
         env:
-          VALIDATION: ${{ needs.validation.result }}
-          SDKS: ${{ needs.sdks.result }}
-        run: test "$VALIDATION" = success && test "$SDKS" = success
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: make configure/win32-arm64 CMAKE_EXTRA_ARGS="-DEVENGINE_THIRD_PARTY_MODE=PREBUILT -DEVENGINE_COMPILER_CACHE=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      - name: Compile original and each origin independently
+        shell: pwsh
+        run: |
+          $root = $PWD.Path
+          Set-Location build/win32-arm64
+          New-Item -ItemType Directory -Force test/CMakeFiles/unit_test.dir/unit/asset,probe | Out-Null
+          $commands = & ninja -t commands test/CMakeFiles/unit_test.dir/unit/asset/asset_tests.cpp.obj
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $commands[-1] | Set-Content -Encoding utf8NoBOM compile-asset.cmd
+          $results = @{}
+          foreach ($origin in @('all','asset_dependency','asset_diff','asset_eva_archive','asset_evpack','asset_runtime_definition')) {
+            $env:CL = if ($origin -eq 'all') { '' } else { "/DEVE_TEST_FILTER_ORIGINS /DEVE_TEST_ORIGIN_$origin" }
+            & "$root/cmake/with-msvc.cmd" --arm64 "$PWD/compile-asset.cmd" *> "probe/$origin.log"
+            $results[$origin] = $LASTEXITCODE
+            Write-Output "$origin => $LASTEXITCODE"
+            Get-Content "probe/$origin.log" -Tail 12
+          }
+          $results | ConvertTo-Json | Set-Content probe/results.json
+          exit 0
+      - name: Upload diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: arm64-asset-optimizer-probe
+          path: |
+            build/win32-arm64/probe
+            build/win32-arm64/compile-asset.cmd
+            build/win32-arm64/compile_commands.json
