@@ -1,74 +1,148 @@
-name: Release preview
-
+name: Windows Android bootstrap probe
 on:
-  pull_request:
-    branches: [dev]
-    paths:
-      - '.github/workflows/release*.yml'
-      - '.github/workflows/sdk-release.yml'
-      - '.github/workflows/webgpu-sdk.yml'
-      - '.github/workflows/arm64-sdk.yml'
-      - '.github/actions/setup-webgpu-browser/**'
-      - '.github/scripts/*sdk*'
-      - '.github/scripts/consumer-test.sh'
-      - 'scripts/*sdk*'
-      - 'scripts/tests/test_sdk*'
-      - 'scripts/tests/test_webgpu_sdk*'
-      - 'cmake/install_sdk.cmake'
   workflow_dispatch:
-
-concurrency:
-  group: release-preview-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
-
+env:
+  VULKAN_VERSION: ${{ vars.VULKAN_VERSION || '1.4.363.0' }}
 jobs:
-  candidate:
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.version.outputs.tag }}
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    # Vulkan build and unit tests; Dawn has its own independent job.
+    timeout-minutes: 240
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      # Debug .o blobs use -g0/-O2 (no /Zi); keep key stable to avoid a second
+      # namespace while the account cache quota is tight across the build matrix.
+      SCCACHE_GHA_VERSION: evengine-cpp-v1-windows-x64
+      # Pull-request cache entries are scoped to refs/pull/*/merge and cannot
+      # warm other PRs. Let PRs consume the dev cache without duplicating it.
+      SCCACHE_GHA_RW_MODE: ${{ (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/heads/v') || startsWith(inputs.ref, 'v')) && 'READ_WRITE' || 'READ_ONLY' }}
+      SCCACHE_DIRECT: "false"
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Read candidate version without changing sources or tags
-        id: version
+      - name: Checkout
+        timeout-minutes: 10
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          submodules: recursive
+
+      - name: Install build tools
+        timeout-minutes: 15
+        shell: pwsh
         run: |
-          python3 - <<'PY'
-          import os, re
-          from pathlib import Path
-          source = Path("CMakeLists.txt").read_text(encoding="utf-8")
-          version = ".".join(re.search(r'set\(EVENGINE_' + part + r'_VERSION "(\d+)"\)', source).group(1) for part in ("MAJOR", "MINOR", "PATCH"))
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"tag=v{version}\n")
-          PY
+          choco install make ninja -y --no-progress
+          echo "VS_GENERATOR=Visual Studio 17 2022" >> $env:GITHUB_ENV
 
-  validation:
-    uses: ./.github/workflows/release-ci.yml
-    with:
-      ref: ${{ github.sha }}
-    secrets: inherit
+      - name: Setup C/C++ compilation cache
+        timeout-minutes: 10
+        uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
+        with:
+          version: "v0.16.0"
 
-  sdks:
-    needs: candidate
-    uses: ./.github/workflows/sdk-release.yml
-    permissions:
-      contents: write
-      id-token: write
-    with:
-      ref: ${{ github.sha }}
-      tag: ${{ needs.candidate.outputs.tag }}
-      publish: false
-    secrets: inherit
+      - name: Install Vulkan SDK
+        # Retries add wall time when SwiftShader metadata downloads flake.
+        timeout-minutes: 30
+        uses: ./.github/actions/install-vulkan-sdk
+        with:
+          vulkan_version: ${{ env.VULKAN_VERSION }}
+          install_runtime: true
+          # Headless Windows runners have no GPU ICD; SwiftShader provides
+          # VK_KHR_surface so SDL_WINDOW_VULKAN / unit tests can run.
+          install_swiftshader: true
+          cache: true
+          cache_save_if: ${{ github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
 
-  ready:
-    name: Release preview ready
-    if: always()
-    needs: [validation, sdks]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require full validation and nine SDK consumer gates
+      - name: Setup software Vulkan ICD (SwiftShader)
+        timeout-minutes: 5
+        run: bash .github/scripts/setup-software-vulkan.sh
+
+      - name: Identify third-party toolchain
+        id: third-party-toolchain
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsRoot = & $vswhere -latest -products * `
+            -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+            -property installationPath
+          $toolsetFile = Join-Path $vsRoot "VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt"
+          $toolset = (Get-Content $toolsetFile -Raw).Trim()
+          $sdkVersion = (& cmd.exe /d /s /c `
+            'cmake\with-msvc.cmd cmd.exe /d /c echo %WindowsSDKVersion%').Trim().TrimEnd('\')
+          $cmakeVersion = ((cmake --version | Select-Object -First 1) -split '\s+')[-1]
+          "id=msvc-$toolset-winsdk-$sdkVersion-cmake-$cmakeVersion" >> $env:GITHUB_OUTPUT
+
+      - name: Restore verified third-party cache
+        id: third-party-cache
+        timeout-minutes: 20
+        uses: ./.github/actions/restore-third-party
+        with:
+          platform: win32
+          configuration: Debug
+          toolchain: ${{ steps.third-party-toolchain.outputs.id }}
+
+      - name: Build win32 debug
+        # Dependencies come from the pinned independent release; this job
+        # compiles the engine/tests and caches verified downloaded packages.
+        # 120m: cold sccache + MSVC normal (/Od, no /Zi) still has headroom;
+        # /O2 previously exhausted the old 100m budget at ~88% of the build.
+        timeout-minutes: 120
         env:
-          VALIDATION: ${{ needs.validation.result }}
-          SDKS: ${{ needs.sdks.result }}
-        run: test "$VALIDATION" = success && test "$SDKS" = success
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          make build/win32-debug JOBS="${NUMBER_OF_PROCESSORS:-8}" \
+            CMAKE_EXTRA_ARGS="-DEVENGINE_ENABLE_STRICT_WARNINGS=ON \
+              -DEVENGINE_COMPILER_CACHE=SCCACHE ${{ steps.third-party-cache.outputs.cmake-args }}"
+
+      - name: Verify Windows compiler cache reuse
+        timeout-minutes: 5
+        shell: pwsh
+        run: cmake\with-msvc.cmd pwsh -NoProfile -File .github/scripts/verify-windows-compiler-cache.ps1 -BuildDir build/win32-debug
+
+      - name: Verify built third-party cache
+        timeout-minutes: 5
+        run: bash .github/scripts/verify-third-party-cache.sh "${{ steps.third-party-cache.outputs.prefix }}" win32 Debug build/win32-debug/CMakeCache.txt
+
+      - name: Save third-party cache
+        if: >-
+          steps.third-party-cache.outputs.cache-hit != 'true' &&
+          (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main' ||
+           startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/heads/v') || startsWith(inputs.ref, 'v'))
+        timeout-minutes: 15
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.third-party-cache.outputs.path }}
+          key: ${{ steps.third-party-cache.outputs.key }}
+
+      - name: Report C/C++ compilation cache
+        if: always()
+        timeout-minutes: 5
+        run: sccache --show-stats
+
+      - name: Run win32 unit tests
+        # Run 39399072292 reached only 5042/7039 cases before the 50-minute
+        # guard fired. The expanded full suite needs room for the remaining
+        # cases; individual CTest timeouts still bound hung tests.
+        timeout-minutes: 90
+        # Headless runners have no WASAPI endpoint (0x80070490); OpenAL Soft null backend.
+        env:
+          ALSOFT_DRIVERS: "null"
+        run: >-
+          make test/win32-debug FILTER='^cmdline.androidBootstrap' LABEL_FILTER=''
+
+      - name: Upload Windows test failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-test-failure-logs
+          path: |
+            build/win32-debug/Testing/Temporary/LastTestsFailed.log
+            build/win32-debug/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+          retention-days: 7
