@@ -1,0 +1,7 @@
+{
+  "schema": "eve.plugin.config-contract",
+  "version": 1,
+  "configSchema": "eve.hello-plugin.config",
+  "configVersion": 1,
+  "fields": {}
+}
