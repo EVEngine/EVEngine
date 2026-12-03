@@ -831,6 +831,8 @@ bool Graphics::releaseTexture(Texture *texture) {
     // In-flight frames may still sample the image / sampler; drain first.
     waitForSharedGpuResources();
     unregisterBindlessTexture(gpu);
+    invalidateTextureBindings();
+    if (gpu->descriptorSet) device->freeDescriptorSets(descriptorPool, {gpu->descriptorSet.handle});
     if ((*gpuIt)->sampler && !(*gpuIt)->sharedSampler) device->destroySampler((*gpuIt)->sampler);
     texture->gpuHandle = nullptr;
     ownedGpuTextures.erase(gpuIt);

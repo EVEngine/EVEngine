@@ -1,4 +1,6 @@
 #include "graphics/VirtualTextureBlend.h"
+#include <cstring>
+#include "graphics/TexturePagePackage.h"
 
 #include <utility>
 
@@ -67,11 +69,21 @@ eve::Result<std::unique_ptr<VirtualTextureBlend>> VirtualTextureBlend::create(co
     if (config.residentPageCapacity == 0)
         return eve::Result<std::unique_ptr<VirtualTextureBlend>>::failure(
             invalid("virtual texture resident page capacity must be positive"));
-    return eve::Result<std::unique_ptr<VirtualTextureBlend>>::success(
-        std::unique_ptr<VirtualTextureBlend>(new VirtualTextureBlend(config)));
+    auto result = std::unique_ptr<VirtualTextureBlend>(new VirtualTextureBlend(config));
+    if (!config.diskPackage.empty()) {
+        auto package = TexturePagePackage::open(config.diskPackage);
+        if (!package.ok()) return eve::Result<std::unique_ptr<VirtualTextureBlend>>::failure(package.status());
+        result->diskPackage_       = std::move(package).takeValue();
+        result->config_.width      = result->diskPackage_->width();
+        result->config_.height     = result->diskPackage_->height();
+        result->config_.tileSize   = result->diskPackage_->tileSize();
+        result->config_.borderSize = result->diskPackage_->borderSize();
+    }
+    return eve::Result<std::unique_ptr<VirtualTextureBlend>>::success(std::move(result));
 }
 
 eve::Result<std::uint32_t> VirtualTextureBlend::addLayer(const VirtualTextureBlendLayer& layer) {
+    if (diskPackage_) return eve::Result<std::uint32_t>::failure(invalid("Disk package cannot accept dynamic layers"));
     if (!layer.albedo) return eve::Result<std::uint32_t>::failure(invalid("virtual texture layer requires albedo"));
     if (layer.albedo->getWidth() <= 0 || layer.albedo->getHeight() <= 0 || layer.albedo->getFormat() != "RGBA8")
         return eve::Result<std::uint32_t>::failure(invalid("layer albedo must be non-empty RGBA8"));
@@ -125,7 +137,7 @@ eve::Result<std::shared_ptr<const image::ImageData>> VirtualTextureBlend::reques
 }
 
 eve::Result<std::shared_ptr<const image::ImageData>> VirtualTextureBlend::requestPage(PageKey key) {
-    if (layers_.empty())
+    if (layers_.empty() && !diskPackage_)
         return eve::Result<std::shared_ptr<const image::ImageData>>::failure(
             invalid("virtual texture has no material layers"));
     if (key.mip < 0 || key.mip > 30 || key.x < 0 || key.y < 0 || key.x >= pageCountX(key.mip) ||
@@ -140,7 +152,22 @@ eve::Result<std::shared_ptr<const image::ImageData>> VirtualTextureBlend::reques
     }
 
     ++misses_;
-    auto page = composePage(key);
+    std::shared_ptr<const image::ImageData> page;
+    if (diskPackage_ && key.attribute == Attribute::Albedo) {
+        auto bytes = diskPackage_->readPage(key.mip, key.x, key.y);
+        if (!bytes.ok()) return eve::Result<std::shared_ptr<const image::ImageData>>::failure(bytes.status());
+        const int extent = config_.tileSize + 2 * config_.borderSize;
+        auto      pixels = std::make_shared<image::ImageData>(extent, extent, "RGBA8");
+        std::memcpy(pixels->getData(), bytes.value().data(), bytes.value().size());
+        page = std::move(pixels);
+    } else if (diskPackage_) {
+        const int extent = config_.tileSize + 2 * config_.borderSize;
+        auto      pixels = std::make_shared<image::ImageData>(extent, extent, "RGBA8");
+        for (int y = 0; y < extent; ++y)
+            for (int x = 0; x < extent; ++x) pixels->setPixel(x, y, Color{0.5f, 0.5f, 1.f, 1.f});
+        page = std::move(pixels);
+    } else
+        page = composePage(key);
     if (cache_.size() == config_.residentPageCapacity) {
         cache_.erase(lru_.back());
         lru_.pop_back();
@@ -223,7 +250,7 @@ eve::Result<std::unique_ptr<image::ImageData>> VirtualTextureBlend::bakeNormal()
 }
 
 eve::Result<std::unique_ptr<image::ImageData>> VirtualTextureBlend::bakeAttribute(Attribute attribute) {
-    if (layers_.empty())
+    if (layers_.empty() && !diskPackage_)
         return eve::Result<std::unique_ptr<image::ImageData>>::failure(
             invalid("virtual texture has no material layers"));
     auto output = std::make_unique<image::ImageData>(config_.width, config_.height, "RGBA8");
@@ -243,7 +270,7 @@ eve::Result<std::unique_ptr<image::ImageData>> VirtualTextureBlend::bakeAttribut
 
 eve::Result<VirtualTextureResidentSet> VirtualTextureBlend::buildResidentSet(
     const std::vector<VirtualTexturePageId>& residentPages) {
-    if (layers_.empty())
+    if (layers_.empty() && !diskPackage_)
         return eve::Result<VirtualTextureResidentSet>::failure(invalid("virtual texture has no material layers"));
     if (residentPages.size() > config_.residentPageCapacity)
         return eve::Result<VirtualTextureResidentSet>::failure(
@@ -274,9 +301,19 @@ eve::Result<VirtualTextureResidentSet> VirtualTextureBlend::buildResidentSet(
     output.borderFraction = float(config_.borderSize) / float(extent);
     output.residentPages  = residentPages.size();
 
-    auto albedoFallback = bakeAlbedo();
+    auto prepareSubstitute = [&](Attribute attribute) -> eve::Result<std::unique_ptr<image::ImageData>> {
+        if (!diskPackage_) return bakeAttribute(attribute);
+        int mip = 0;
+        while ((std::max(config_.width, config_.height) >> mip) > 1) ++mip;
+        auto page = requestPage({0, 0, mip, attribute});
+        if (!page.ok()) return eve::Result<std::unique_ptr<image::ImageData>>::failure(page.status());
+        auto output = std::make_unique<image::ImageData>(1, 1, "RGBA8");
+        output->setPixel(0, 0, page.value()->getPixel(config_.borderSize, config_.borderSize));
+        return eve::Result<std::unique_ptr<image::ImageData>>::success(std::move(output));
+    };
+    auto albedoFallback = prepareSubstitute(Attribute::Albedo);
     if (!albedoFallback.ok()) return eve::Result<VirtualTextureResidentSet>::failure(albedoFallback.status());
-    auto normalFallback = bakeNormal();
+    auto normalFallback = prepareSubstitute(Attribute::Normal);
     if (!normalFallback.ok()) return eve::Result<VirtualTextureResidentSet>::failure(normalFallback.status());
 
     auto writeFallback = [&](image::ImageData& atlas, const image::ImageData& source) {

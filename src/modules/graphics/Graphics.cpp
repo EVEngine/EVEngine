@@ -207,6 +207,21 @@ Module_IMPL(Graphics, new eve::graphics::webgpu::Graphics());
 Module_IMPL(Graphics, new vulkan::Graphics());
 #endif
 
+void Graphics::retireStreamTextures() {
+    for (auto it = streamTextureRetirements_.begin(); it != streamTextureRetirements_.end();) {
+        if (!it->owner.expired()) {
+            ++it;
+            continue;
+        }
+        if (releaseTexture(it->texture)) {
+            delete it->texture;
+            it = streamTextureRetirements_.erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
 void Graphics::render3D() {
     ++mesh3dDrawEpoch_;
     pushValidationScope();
@@ -657,6 +672,29 @@ void Graphics::expose(ssq::Table& table) {
     material.addFunc("getNormalTexture", &Material::getNormalTexture);
     material.addFunc("setHeightTexture", &Material::setHeightTexture);
     material.addFunc("getHeightTexture", &Material::getHeightTexture);
+    material.addFunc("enableDiskVirtualTexture", [vm = table.getHandle()](Material* self, const std::string& path,
+                                                                          int capacity, int batch, int readMiB,
+                                                                          int gpuMiB) {
+        if (path.empty() || capacity <= 0 || batch <= 0 || readMiB <= 0 || gpuMiB <= 0 || readMiB > 2048 ||
+            gpuMiB > 2048)
+            return eve::script::projectResult(
+                vm, Result<void>::failure(Diagnostic::error(
+                        DiagnosticCode::InvalidArgument,
+                        "Disk residency/batch and MiB budgets must be positive; budgets must be at most 2048 MiB")));
+        VirtualTextureStreamingConfig config{};
+        config.blend.diskPackage          = path;
+        config.blend.residentPageCapacity = static_cast<std::size_t>(capacity);
+        config.maxDecodesPerUpdate        = static_cast<std::size_t>(batch);
+        config.diskReadBudgetBytes        = static_cast<std::size_t>(readMiB) * 1024u * 1024u;
+        config.diskGpuBudgetBytes         = static_cast<std::size_t>(gpuMiB) * 1024u * 1024u;
+        return eve::script::projectResult(vm, self->enableVirtualTexture(config));
+    });
+    material.addFunc("requestVirtualTexturePage", [vm = table.getHandle()](Material* self, int x, int y) {
+        return eve::script::projectResult(vm, self->requestVirtualTexturePage(x, y));
+    });
+    material.addFunc("prepareDiskVirtualTexture", [vm = table.getHandle()](Material* self) {
+        return eve::script::projectResult(vm, self->prepareDiskVirtualTexture(*Graphics::create()));
+    });
     material.addFunc("enableVirtualTexture",
                      [](Material* self, int width, int height, int tileSize, int borderSize, int residentCapacity,
                         int maxDecodesPerUpdate) {
