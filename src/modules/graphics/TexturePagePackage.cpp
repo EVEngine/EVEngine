@@ -1,11 +1,11 @@
 #include "graphics/TexturePagePackage.h"
-#include <Poco/SHA2Engine.h>
 #include <algorithm>
 #include <map>
 #include <mutex>
 #include <stdexcept>
 #include <tuple>
 #include "common/Value.h"
+#include "data/HashFunction.h"
 #include "filesystem/File.h"
 #include "filesystem/Filesystem.h"
 
@@ -148,9 +148,17 @@ Result<std::vector<std::uint8_t>> TexturePagePackage::readPage(int mip, int x, i
                 static_cast<std::int64_t>(bytes.size()))
             return Result<std::vector<std::uint8_t>>::failure(
                 Diagnostic::error(DiagnosticCode::Failed, "Page read failed"));
-        Poco::SHA2Engine hash;
-        hash.update(bytes.data(), bytes.size());
-        if (Poco::DigestEngine::digestToHex(hash.digest()) != p.hash)
+        data::HashFunction::Value digest{};
+        data::HashFunction::getHashFunction("sha256")->hash("sha256", reinterpret_cast<const char*>(bytes.data()),
+                                                            bytes.size(), digest);
+        constexpr char hexDigits[] = "0123456789abcdef";
+        std::string    hash(digest.size * 2, '0');
+        for (std::size_t i = 0; i < digest.size; ++i) {
+            const auto byte = static_cast<unsigned char>(digest.data[i]);
+            hash[i * 2]     = hexDigits[byte >> 4];
+            hash[i * 2 + 1] = hexDigits[byte & 15];
+        }
+        if (hash != p.hash)
             return Result<std::vector<std::uint8_t>>::failure(
                 Diagnostic::error(DiagnosticCode::HashMismatch, "Page checksum mismatch"));
         return Result<std::vector<std::uint8_t>>::success(std::move(bytes));
