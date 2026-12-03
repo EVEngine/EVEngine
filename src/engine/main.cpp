@@ -1,3 +1,4 @@
+#include "CrashReporter.h"
 #include "common/config.h"
 #include "common/CrashHandler.h"
 #include "common/CrashLog.h"
@@ -6,7 +7,9 @@
 #include <CLI11.hpp>
 #include <rang.hpp>
 #include <chrono>
+#include <csignal>
 #include <cstdio>
+#include <cstdlib>
 #include <ctime>
 #include <iostream>
 #include <string>
@@ -45,6 +48,8 @@ public:
 
 int main(int argc, char **argv)
 {
+    if (const auto helperStatus = eve::crash_reporter::runHelper(argc, argv)) return *helperStatus;
+
     // Make script print() / cout diagnostics visible immediately when stdout is
     // redirected (CI logs, pipes): the C runtime fully buffers stdout when it
     // is not a console, so a startup marker from eve_init could otherwise stay
@@ -64,12 +69,19 @@ int main(int argc, char **argv)
 
 #if defined(EVENGINE_WINDOWS) || defined(_WIN32)
     eve::installCrashHandler();
-    // Diagnostic hook: EVE_TEST_CRASH=1 forces an access violation right after
-    // startup so the crash handler output can be verified.
+#endif
+    if (eve::crash_reporter::initialize(argc, argv) == eve::crash_reporter::Capture::Unavailable) {
+        eve::recordLogEvent("warn", "Native crash reporting unavailable");
+    }
+#if !defined(__EMSCRIPTEN__)
     const char *testCrash = std::getenv("EVE_TEST_CRASH");
     if (testCrash && testCrash[0] != '\0' && testCrash[0] != '0') {
-        std::fprintf(stderr, "[crash] EVE_TEST_CRASH: forcing an access violation\n");
+        std::fprintf(stderr, "[crash] EVE_TEST_CRASH: forcing a native crash\n");
+#if defined(EVENGINE_WINDOWS) || defined(_WIN32)
         *static_cast<volatile int *>(nullptr) = 0;
+#else
+        std::raise(SIGABRT);
+#endif
     }
 #endif
     const auto tMain = std::chrono::steady_clock::now();
