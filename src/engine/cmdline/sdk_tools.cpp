@@ -657,7 +657,7 @@ bool jdkHomeExists(const std::string& home) {
     archive.read(reinterpret_cast<char*>(magic), sizeof(magic));
     archive.close();
     const bool gzip      = magic[0] == 0x1f && magic[1] == 0x8b;
-    const bool extracted = gzip ? runShell("tar -xzf \"" + zipPath + "\" -C \"" + extractDir + "\"") == 0
+    const bool extracted = gzip ? runShell("tar -xzf - -C \"" + extractDir + "\" < \"" + zipPath + "\"") == 0
                                 : extractZip(zipPath, extractDir);
     if (!extracted) {
         return eve::Result<void>::failure(
