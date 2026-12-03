@@ -652,7 +652,14 @@ bool jdkHomeExists(const std::string& home) {
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "cannot create extraction directory: " + ec.message(), extractDir, {}, "cmdline.sdk"));
     }
-    if (!extractZip(zipPath, extractDir)) {
+    std::ifstream archive(zipPath, std::ios::binary);
+    unsigned char magic[2]{};
+    archive.read(reinterpret_cast<char*>(magic), sizeof(magic));
+    archive.close();
+    const bool gzip      = magic[0] == 0x1f && magic[1] == 0x8b;
+    const bool extracted = gzip ? runShell("tar -xzf \"" + zipPath + "\" -C \"" + extractDir + "\"") == 0
+                                : extractZip(zipPath, extractDir);
+    if (!extracted) {
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::ParseError, "downloaded archive is empty, truncated, or unsupported", zipPath, {}, "cmdline.sdk"));
     }
@@ -687,7 +694,13 @@ bool moveOrCopy(const std::filesystem::path& from, const std::filesystem::path& 
     std::error_code ec;
     std::filesystem::path jdkDir;
     for (const auto& entry : std::filesystem::directory_iterator(tmp, ec)) {
-        if (entry.is_directory()) {
+        if (!entry.is_directory()) continue;
+        const auto home = entry.path() / "Contents" / "Home";
+        if (jdkHomeExists(home.string())) {
+            jdkDir = home;
+            break;
+        }
+        if (jdkHomeExists(entry.path().string())) {
             jdkDir = entry.path();
             break;
         }
