@@ -60,6 +60,13 @@ Result<void> Graphics::setMesh3DPbrSurface(const PbrSurface* surface) {
     }
     auto valid = validatePbrSurface(*surface);
     if (!valid) return valid;
+    // Scene material binding precedes begin3DFrame on the first render.
+    try {
+        ensureFileTexturesReady();
+    } catch (const std::exception& error) {
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, error.what(), {}, {}, "graphics.pbr.file-textures"));
+    }
     const auto requireGpu = [&](Texture* texture, const char* role) -> Result<void> {
         if (!texture) return Result<void>::success();
         const auto ownedTexture =

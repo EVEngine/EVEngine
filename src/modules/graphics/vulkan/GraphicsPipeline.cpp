@@ -61,6 +61,8 @@
 #include "graphics/shaders/mesh3d_frag_spv.inc"
 #include "graphics/shaders/mesh3d_gbuffer_alpha_frag_spv.inc"
 #include "graphics/shaders/mesh3d_gbuffer_frag_spv.inc"
+#include "graphics/shaders/mesh3d_gbuffer_instanced_frag_spv.inc"
+#include "graphics/shaders/mesh3d_gbuffer_instanced_vert_spv.inc"
 #include "graphics/shaders/mesh3d_gbuffer_skin_alpha_frag_spv.inc"
 #include "graphics/shaders/mesh3d_gbuffer_skin_frag_spv.inc"
 #include "graphics/shaders/mesh3d_gbuffer_skin_vert_spv.inc"
@@ -655,6 +657,7 @@ void Graphics::destroyShadowResources() {
 void Graphics::destroyGBufferResources() {
     resetDeferredFrameGraphs();
     destroyPbrGBufferResources();
+    destroyGpuDrivenVisResources();
     gbufferPassActive = false;
     gbufferPending = false;
     gbufferPassDraws.clear();
@@ -687,6 +690,7 @@ void Graphics::destroyGBufferResources() {
     gbufferSlots.clear();
     post2Sets.clear();
     destroyPipeline(device, gbufferPipeline);
+    destroyPipeline(device, gbufferInstancedPipeline);
     destroyPipeline(device, gbufferAlphaPipeline);
     destroyPipeline(device, gbufferSkinPipeline);
     destroyPipeline(device, gbufferSkinAlphaPipeline);
@@ -938,8 +942,6 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
     const uint32_t h = uint32_t(gbufH);
     const vk::Format colorFmt = pickGBufferColorFormat(device);
     const vk::Format depthFmt = vk::Format::eD32Sfloat;
-    const vk::Format visIDFmt = vk::Format::eR32G32Uint;
-    const vk::Format visBaryFmt = vk::Format::eR16G16Sfloat;
 
     gbufferSlots.resize(kAsyncResourceCopies);
     for (auto &slot : gbufferSlots) {
@@ -948,8 +950,6 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
         slot.albedo = device.createColorTarget(w, h, colorFmt);
         slot.pbrParams  = device.createColorTarget(w, h, colorFmt);
         slot.emissive   = device.createColorTarget(w, h, vk::Format::eR16G16B16A16Sfloat);
-        slot.visID = device.createColorTarget(w, h, visIDFmt);
-        slot.visBary = device.createColorTarget(w, h, visBaryFmt);
         slot.depth = device.createDepthTarget(w, h, depthFmt, true);
     }
 
@@ -995,6 +995,17 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
             .push<GBufferPush>(vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment)
             .build();
 
+    // All mesh G-buffer shaders emit zero emissive. Preserve the attachment's
+    // black clear without redundant per-fragment writes when the enabled
+    // device feature permits different attachment masks.
+    std::array<vk::PipelineColorBlendAttachmentState, 5> gbufferBlendAttachments{};
+    const size_t writableTargets = device.physical_device.features.independentBlend ? 4u : 5u;
+    for (size_t i = 0; i < writableTargets; ++i)
+        gbufferBlendAttachments[i].colorWriteMask = vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG |
+                                                    vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
+    vk::PipelineColorBlendStateCreateInfo gbufferBlend{};
+    gbufferBlend.setAttachments(gbufferBlendAttachments);
+
     std::vector<uint32_t> vert(mesh3d_gbuffer_vert_spv,
                                mesh3d_gbuffer_vert_spv + mesh3d_gbuffer_vert_spv_count);
     std::vector<uint32_t> frag(mesh3d_gbuffer_frag_spv,
@@ -1010,10 +1021,30 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
             .setDynamicStatesViewportScissor()
             .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f, vk::CullModeFlagBits::eNone,
                            vk::FrontFace::eClockwise)
-            .setColorAttachmentCount(5)
+            .setColorBlending(gbufferBlend)
             .build(gbufferPass);
     device->destroyShaderModule(vertModule);
     device->destroyShaderModule(fragModule);
+
+    auto instancedVert =
+        vkb::PipelineBuilder::createShaderModule(device.instance, embeddedSpirv(mesh3d_gbuffer_instanced_vert_spv));
+    auto instancedFrag =
+        vkb::PipelineBuilder::createShaderModule(device.instance, embeddedSpirv(mesh3d_gbuffer_instanced_frag_spv));
+    gbufferInstancedPipeline = device.createPipeline()
+                                   .useClassicPipeline(instancedVert, instancedFrag)
+                                   .setPipelineLayout(gbufferPipelineLayout)
+                                   .setVertexInputState(vkb::VertexInputStateBuilder()
+                                                            .addInputBinding<MeshVertex>()
+                                                            .addInputBinding<GBufferPush>()
+                                                            .addAttributeDescription<MeshVertex>(1)
+                                                            .addAttributeDescription<GBufferPush>(2))
+                                   .setDynamicStatesViewportScissor()
+                                   .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f,
+                                                  vk::CullModeFlagBits::eNone, vk::FrontFace::eClockwise)
+                                   .setColorBlending(gbufferBlend)
+                                   .build(gbufferPass);
+    device->destroyShaderModule(instancedVert);
+    device->destroyShaderModule(instancedFrag);
 
     // Alpha-cutout variant for billboard/card geometry (sprite-stack slices):
     // same layout/push constants, fragment discards transparent texels.
@@ -1033,7 +1064,7 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
             .setDynamicStatesViewportScissor()
             .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f, vk::CullModeFlagBits::eNone,
                            vk::FrontFace::eClockwise)
-            .setColorAttachmentCount(5)
+            .setColorBlending(gbufferBlend)
             .build(gbufferPass);
     device->destroyShaderModule(alphaVertModule);
     device->destroyShaderModule(alphaFragModule);
@@ -1049,7 +1080,7 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
             .setDynamicStatesViewportScissor()
             .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f, vk::CullModeFlagBits::eNone,
                            vk::FrontFace::eClockwise)
-            .setColorAttachmentCount(5)
+            .setColorBlending(gbufferBlend)
             .build(gbufferPass);
     auto skinAlphaFrag = embeddedSpirv(mesh3d_gbuffer_skin_alpha_frag_spv);
     gbufferSkinAlphaPipeline =
@@ -1061,7 +1092,7 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
             .setDynamicStatesViewportScissor()
             .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f, vk::CullModeFlagBits::eNone,
                            vk::FrontFace::eClockwise)
-            .setColorAttachmentCount(5)
+            .setColorBlending(gbufferBlend)
             .build(gbufferPass);
 
     auto makeSampleTex = [&](GpuTexture &gpu, Texture &tex, vk::ImageView view) {
@@ -1087,11 +1118,8 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
         makeSampleTex(slot.albedoGpu, slot.albedoTex, slot.albedo.imageView());
         makeSampleTex(slot.pbrParamsGpu, slot.pbrParamsTex, slot.pbrParams.imageView());
         makeSampleTex(slot.emissiveGpu, slot.emissiveTex, slot.emissive.imageView());
-        makeSampleTex(slot.visIDGpu, slot.visIDTex, slot.visID.imageView());
-        makeSampleTex(slot.visBaryGpu, slot.visBaryTex, slot.visBary.imageView());
         makeSampleTex(slot.depthGpu, slot.depthTex, slot.depth.imageView());
     }
-    createGpuDrivenVisResources(gbufW, gbufH);
 }
 
 void Graphics::ensureDecalUnitBox() {

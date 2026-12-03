@@ -314,6 +314,31 @@ void VmaAllocatorOwner::create(const vkb::Instance& instance, const vkb::Physica
 
 std::string Graphics::getBackendName() const { return "vulkan"; }
 
+GraphicsMemoryStats Graphics::getMemoryStats() const {
+    auto stats                     = eve::graphics::Graphics::getMemoryStats();
+    stats.uploadCountersAvailable  = true;
+    stats.gbufferCountersAvailable = true;
+    stats.gbufferBytes    = std::uint64_t(gbufferWidth) * std::uint64_t(gbufferHeight) * 28u * gbufferSlots.size();
+    stats.visibilityBytes = gbufferVisRenderPass
+                                ? std::uint64_t(gbufferWidth) * std::uint64_t(gbufferHeight) * 12u * gbufferSlots.size()
+                                : 0;
+#if defined(VKB_ENABLE_VMA)
+    if (device.vma_allocator) {
+        const VkPhysicalDeviceMemoryProperties* properties = nullptr;
+        vmaGetMemoryProperties(device.vma_allocator, &properties);
+        VmaBudget budgets[VK_MAX_MEMORY_HEAPS]{};
+        vmaGetHeapBudgets(device.vma_allocator, budgets);
+        stats.heapCount = properties->memoryHeapCount;
+        for (std::uint32_t index = 0; index < stats.heapCount; ++index) {
+            stats.heaps[index] = {budgets[index].statistics.allocationBytes, budgets[index].statistics.blockBytes,
+                                  budgets[index].usage, budgets[index].budget};
+        }
+    }
+#endif
+    return stats;
+}
+
+
 bool Graphics::supportsRuntimeGlslCompilation() const { return glslRuntimeCompilationAvailable(); }
 
 Graphics::Graphics() {
@@ -557,6 +582,7 @@ void Graphics::createInstanceAndDevice(const std::vector<const char*>& extNames,
             } else {
                 maxSamplerAnisotropy = 1.f;
             }
+            if (supported.independentBlend) phys.features.independentBlend = VK_TRUE;
             // Probe Vulkan 1.2 GPU-driven capabilities (bindless tables + GPU
             // cull chain). The vendored headers omit `computeShader` / draw
             // features from VkPhysicalDeviceFeatures; compute is core and
@@ -1034,6 +1060,7 @@ void Graphics::dropPendingOffscreenPasses() {
     for (auto& d : shadowCascadeDraws) d.clear();
     gbufferPending = false;
     gbufferPassDraws.clear();
+    gbufferInstancedBatches.clear();
     decalPending = false;
     decalPassDraws.clear();
 }
@@ -1089,6 +1116,10 @@ bool Graphics::rebuildSwapchainIfNeeded() {
 
 bool Graphics::beginPresentCommandBuffer() {
     pollFrameCapture();
+    if (!presentRecording && gbufferVisRenderPass && !gpuDrivenResolveWanted()) {
+        waitForSharedGpuResources();
+        destroyGpuDrivenVisResources();
+    }
     for (int attempt = 0; attempt < 3; ++attempt) {
         if (!rebuildSwapchainIfNeeded()) return false;
         {
