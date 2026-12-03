@@ -385,6 +385,8 @@ public:
 
     /** @brief Returns the backend name. */
     std::string getBackendName() const override;
+    /** @brief Graphics-thread snapshot; heap budgets are allocator estimates. */
+    GraphicsMemoryStats getMemoryStats() const override;
     /** @brief Supports runtime glsl compilation. */
     bool        supportsRuntimeGlslCompilation() const override;
 
@@ -1785,6 +1787,7 @@ private:
     void initGpuDrivenResources();
     /** @brief GBuffer vis render pass + vis pipelines (called by createGBufferResources). */
     void createGpuDrivenVisResources(int width, int height);
+    void destroyGpuDrivenVisResources();
 
     // ---- GPU-driven (stage 2): HZB + GPU cull ----
     struct GpuDrivenCullSlot {

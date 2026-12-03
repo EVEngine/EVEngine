@@ -21,6 +21,7 @@
 #include "graphics/Canvas.h"
 #include "graphics/Color.h"
 #include "graphics/GpuDrivenApi.h"
+#include "graphics/GraphicsMemory.h"
 #include "graphics/GraphicsRgb.h"
 #include "graphics/ICanvasFactory.h"
 #include "graphics/ICanvasTarget.h"
@@ -223,6 +224,17 @@ public:
 
     /** @brief Renderer backend id used by sibling modules (e.g. Gpgpu). */
     virtual std::string getBackendName() const = 0;
+    /** @brief Snapshot bounded graphics counters, with unavailable heap data explicitly absent.
+     * @ownership Returns owning values. @thread Graphics thread only; no callbacks.
+     * @cost Constant-size counters plus at most 16 allocator heaps; no resource scan or GPU wait.
+     */
+    virtual GraphicsMemoryStats getMemoryStats() const;
+    /** @brief Serialize the memory snapshot as eve.memory-snapshot version 1 JSON, in bytes.
+     * @thread Graphics thread only; no callbacks. @ownership Returns an owning string.
+     * @cost Serializes at most 16 heaps per requested diagnostic capture; does not enable ongoing capture.
+     */
+    [[nodiscard]] Result<std::string> getMemoryStatsJson() const;
+
 
     /**
      * @brief Whether this backend and build can compile GLSL to SPIR-V at runtime.
@@ -662,10 +674,12 @@ public:
      * @brief Validate then upload multiple independent mip-zero RGBA8 regions as one batch.
      * @param texture Borrowed single-mip texture owned by this Graphics backend.
      * @param regions Borrowed descriptors and source spans, consumed synchronously.
-     * @return Success after every region is accepted and uploaded, otherwise no upload occurs.
+     * @return Success after upload; invalid input causes no mutation. GPU failure may leave a partially updated
+     * texture.
      * @ownership Graphics retains neither the texture nor region/source spans.
      * @lifetime All arguments need remain valid only through this render-thread call.
-     * @remarks Vulkan guarantees one staging allocation and queue submission for the batch.
+     * @remarks Vulkan reuses one staging allocation of at most 4 MiB with synchronous queue submissions.
+     * @cost Proportional to source pixels; large uploads wait once per bounded staging chunk.
      */
     [[nodiscard]] virtual eve::Result<void> updateTextureRegions(Texture*                             texture,
                                                                  std::span<const TextureRegionUpload> regions) = 0;
@@ -685,7 +699,7 @@ public:
      * @ownership Graphics owns the returned facade; releaseTexture transfers it to the caller.
      * @lifetime Until explicit release or graphics shutdown. Store the resource instead of loading per frame.
      * @thread Graphics thread, no callbacks. Legacy pointer/exception projection of the resource provider.
-     * @cost Cache miss requests decode; GPU realization occurs at the first consuming draw.
+     * @cost Cache miss queues a path and may submit one decode; first consumption joins and uploads sequentially.
      * Cache hit performs path lookup only. Reload is explicit through reloadTextureFromFile. */
     Texture *newTextureFromFile(const std::string &filename) override;
     /** @brief Load a ready cached texture through the same file-resource owner as the legacy facade.
@@ -2294,8 +2308,16 @@ protected:
         Texture *texture = nullptr;
     };
 
-    /** @brief Request file image decode. */
-    void requestFileImageDecode(const std::string &key);
+    /** @brief Decode one upload-only file without entering the shared CPU image cache.
+     * @ownership Returns unique pixels; the caller releases them after upload.
+     * @thread Graphics thread; no callbacks. Throws on read/decode failure.
+     * @cost Joins an admitted decode, copies ready cached pixels, or reads/decodes one full image per miss/reload.
+     */
+    std::unique_ptr<image::ImageData> decodeFileTexture(const std::string& key);
+    /** @brief Start at most one owning decode job; no cache insertion or borrowed payload.
+     * @thread Graphics thread; submitted work captures only the path, never this Graphics.
+     */
+    void requestFileImageDecode(const std::string& key);
     /** @brief File texture source exists. */
     bool fileTextureSourceExists(const std::string &filename) const;
     /** @brief Drop deferred file texture. */
@@ -2312,6 +2334,9 @@ protected:
 
     std::vector<DeferredFileTexture> deferredFileTextures_;
     bool realizingFileTextures_ = false;
+    struct FileTextureDecodeJob;
+    std::shared_ptr<FileTextureDecodeJob> fileTextureDecodeJob_;
+    GraphicsMemoryStats                   memoryStats_{};
 
     int width = 0;
     int height = 0;
