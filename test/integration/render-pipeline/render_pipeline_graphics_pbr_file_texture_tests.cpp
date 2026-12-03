@@ -39,9 +39,8 @@ TEST_CASE("graphics.pbr.fileTextureBecomesResidentBeforeFirstFrame") {
     std::unique_ptr<eve::filesystem::FileData> encoded(
         pixels.encode(medialoader::FormatHandler::ENCODED_PNG, filename, true));
     REQUIRE(encoded != nullptr);
-    auto requested = gfx->requestFileTexture(filename);
-    REQUIRE(requested.ok());
-    auto* texture = &requested.value().get();
+    auto* texture = gfx->newTextureFromFile(filename);
+    REQUIRE(texture != nullptr);
     REQUIRE(texture->hasDeferredFilePixels());
     REQUIRE(texture->gpuHandle == nullptr);
 
