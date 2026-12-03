@@ -110,3 +110,18 @@ Windows 的最终构建结果由推送后的 PR CI 验证。
 新增安装边界用例，验证拒绝安装目录自身/子目录、允许名称前缀相同的兄弟目录，以及拒绝时保留项目/lock 和源文件。
 真实仓库源测试经 ASan/UBSan，25 个独立进程、138 条断言全部通过；完整 make check 通过。
 Windows 完整 SDK 构建仍由推送后的真实 MSVC CI 验证，本机 macOS 测试不算作 Windows 构建通过。
+
+## 2026-12-04：Linux GCC 借用参数与整数类型修复
+
+确认 PR head `26aba136a` 的两条 Windows SDK 已通过；当前普通 Linux/ASan 构建在 CI 和 Release preview 中出现相同的两类编译失败：
+GCC 13.3 将 required 的临时 std::string 字段名/诊断路径视作潜在返回引用来源，触发 dangling-reference；
+测试里的 4294967295LL 在 Linux LP64 下不等同于 std::int64_t，导致 Value 构造重载歧义。
+
+在本机缓存的 Linux GCC 13.4 容器中逐一复现旧代码的两类错误。
+required 实际只返回输入 Value 的子节点，现将同步使用的 key/path 表达为按值 string_view，明确返回借用不来自这些临时文本。
+没有关闭告警、复制整棵 Value 或更改公开 API。测试常量改为显式 std::int64_t，未扩展公共 Value 构造重载。
+
+修复后的实际 PluginProject.cpp 经 -O2 -Werror=dangling-reference 编译检查通过，原失败的集成测试文件编译通过。
+容器只读挂载仓库源码、不联网；使用真实 common/zeroerr/插件源码编译后，25 个独立进程、138 条断言在 Linux GCC ASan/UBSan 下通过。
+执行设置与现有 ci.yml 相同：ASAN_OPTIONS=detect_leaks=0:halt_on_error=1、UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1；
+不将结果算作 LeakSanitizer 验证。完整 make check 也通过；完整 Linux 引擎构建结果仍以修复后的 CI 为准。

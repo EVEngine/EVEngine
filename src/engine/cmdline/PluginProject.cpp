@@ -42,9 +42,12 @@ void fields(const Value& value, std::initializer_list<std::string_view> allowed,
     }
 }
 
-const Value& required(const Value& value, const std::string& key, const std::string& path) {
-    const auto* member = value.find(key);
-    if (!member) reject(DiagnosticCode::InvalidArgument, "Required field is missing", path + "." + key);
+// Only value owns the returned member; key/path are transient text inputs.
+const Value& required(const Value& value, std::string_view key, std::string_view path) {
+    const auto* member = value.find(std::string(key));
+    if (!member)
+        reject(DiagnosticCode::InvalidArgument, "Required field is missing",
+               std::string(path) + "." + std::string(key));
     return *member;
 }
 

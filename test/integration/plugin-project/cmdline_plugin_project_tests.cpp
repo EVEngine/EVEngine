@@ -17,6 +17,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <functional>
@@ -95,9 +96,10 @@ public:
                    {"configVersion", 1},
                    {"fields",
                     Value::object(
-                        {{"application",
-                          Value::object(
-                              {{"type", "integer"}, {"required", true}, {"minimum", 1}, {"maximum", 4294967295LL}})},
+                        {{"application", Value::object({{"type", "integer"},
+                                                        {"required", true},
+                                                        {"minimum", 1},
+                                                        {"maximum", std::int64_t{4294967295}}})},
                          {"availability", Value::object({{"type", "string"},
                                                          {"required", true},
                                                          {"choices", Value::array({"optional", "required"})}})}})}})},
