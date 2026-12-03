@@ -3,6 +3,7 @@
 import os
 import json
 import re
+import shlex
 import shutil
 from pathlib import Path
 import subprocess
@@ -55,7 +56,7 @@ class ThirdPartyCacheTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         step = workflow.split("      - name: Build Windows OBJECT Debug Spawn profile\n", 1)[1]
         script = textwrap.dedent(step.split("        run: |\n", 1)[1].split("      - name:", 1)[0])
-        selection = script.split("export PROFILE_CMAKE_COMMAND=", 1)[0]
+        selection = script.split("cmake/with-msvc.cmd make.exe profile/configure", 1)[0]
         selection = selection.replace("${{ steps.third-party-cache.outputs.prefix }}",
                                       "build/third-party-binary/win32-debug")
         scripts = self.root / ".github/scripts"
@@ -63,6 +64,11 @@ class ThirdPartyCacheTests(unittest.TestCase):
         shutil.copyfile(VERIFY, scripts / VERIFY.name)
         (self.root / "cmake").mkdir()
         shutil.copyfile(ROOT / "cmake/third_party_pin.cmake", self.root / "cmake/third_party_pin.cmake")
+        compiler = self.root / "cmake/msvc-cl.cmd"
+        compiler.write_text("compiler fixture", encoding="utf-8")
+        linker = self.root / "MSVC tools/Hostx64/x64/link.exe"
+        linker.parent.mkdir(parents=True)
+        linker.write_text("linker fixture", encoding="utf-8")
         cache = self.root / "build/win32-debug/CMakeCache.txt"
         cache.parent.mkdir(parents=True)
         pin = (ROOT / "cmake/third_party_pin.cmake").read_text(encoding="utf-8").split('"')[1]
@@ -73,17 +79,44 @@ class ThirdPartyCacheTests(unittest.TestCase):
                 (prefix / "lib").mkdir()
                 stamp = prefix / "third-party-version.txt"
                 stamp.write_text(f"platform=win32\nbuild_type=Debug\naggregate={pin}\ndirty=0\n", encoding="utf-8")
-                cache.write_text(f"EVENGINE_TP_INSTALL_PREFIX:INTERNAL={prefix.as_posix()}\r\n", encoding="utf-8")
+                cache.write_text(
+                    f"EVENGINE_TP_INSTALL_PREFIX:INTERNAL={prefix.as_posix()}\r\n"
+                    f"CMAKE_LINKER:FILEPATH={linker.as_posix()}\r\n", encoding="utf-8")
                 # Only path spelling is mocked; the real verifier checks the selected install.
-                probe = 'cygpath() { printf "%s\\n" "$2"; }\n' + selection + '\nprintf "SELECTED=%s\\n" "$prefix"\n'
+                probe = ('cygpath() { printf "%s\\n" "$2"; }\n' + selection
+                         + '\nprintf "SELECTED=%s\\nCOMMAND=%s\\n" "$prefix" "$PROFILE_CMAKE_COMMAND"\n')
                 result = subprocess.run([self.bash, "-euc", probe], cwd=self.root,
                                         capture_output=True, text=True, encoding="utf-8", check=False)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn(f"SELECTED={prefix.as_posix()}", result.stdout)
+                configured_command = result.stdout.split("COMMAND=", 1)[1].strip()
+                # Exercise the real Make recipe's outer quoting before Python's
+                # command parser: MSVC paths contain spaces on hosted runners.
+                recipe = subprocess.run(
+                    ["make", "--no-print-directory", "-n", "profile/configure"], cwd=ROOT,
+                    env={**os.environ, "PROFILE_CMAKE_COMMAND": configured_command},
+                    capture_output=True, text=True, encoding="utf-8", check=False)
+                self.assertEqual(recipe.returncode, 0, recipe.stderr)
+                captured = subprocess.run(
+                    [self.bash, "-euc", 'python3() { printf "%s\\0" "$@"; }\n' + recipe.stdout],
+                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False)
+                self.assertEqual(captured.returncode, 0, captured.stderr)
+                arguments = captured.stdout.split("\0")
+                command = shlex.split(arguments[arguments.index("--cmake-command") + 1])
+                self.assertIn(f"-DCMAKE_C_COMPILER={compiler.resolve().as_posix()}", command)
+                self.assertIn(f"-DCMAKE_CXX_COMPILER={compiler.resolve().as_posix()}", command)
+                self.assertIn(f"-DCMAKE_LINKER={linker.as_posix()}", command)
+                self.assertIn(f"-DEVENGINE_THIRD_PARTY_BINARY_DIR={prefix.as_posix()}", command)
                 stamp.write_text(f"platform=win32\nbuild_type=Release\naggregate={pin}\ndirty=0\n", encoding="utf-8")
                 rejected = subprocess.run([self.bash, "-euc", probe], cwd=self.root,
                                           capture_output=True, text=True, encoding="utf-8", check=False)
                 self.assertNotEqual(rejected.returncode, 0, "Release ABI must not satisfy Debug profile")
+                stamp.write_text(f"platform=win32\nbuild_type=Debug\naggregate={pin}\ndirty=0\n", encoding="utf-8")
+                linker.unlink()
+                missing_linker = subprocess.run([self.bash, "-euc", probe], cwd=self.root,
+                                               capture_output=True, text=True, encoding="utf-8", check=False)
+                self.assertNotEqual(missing_linker.returncode, 0, "Missing MSVC linker must fail closed")
+                linker.write_text("linker fixture", encoding="utf-8")
 
     def test_key_changes_for_each_abi_and_recipe_input(self):
         baseline = self.identity()

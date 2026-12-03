@@ -377,8 +377,16 @@ jobs:
           test -n "$prefix"
           prefix="$(cygpath -am "$prefix")"
           bash .github/scripts/verify-third-party-cache.sh "$prefix" win32 Debug
+          # Match the host's compiler from the first configure. Changing it
+          # after project() resets discovery and can select Git's link.exe.
+          compiler="$(cygpath -am "$PWD/cmake/msvc-cl.cmd")"
+          linker="$(sed -n 's/^CMAKE_LINKER:[^=]*=//p' build/win32-debug/CMakeCache.txt | tr -d '\r')"
+          test -f "$compiler"
+          test -f "$linker"
+          linker="$(cygpath -am "$linker")"
           export PROFILE_CMAKE_COMMAND="cmake.exe -DEVENGINE_MODULE_LINKAGE=OBJECT -DEVENGINE_ENABLE_STRICT_WARNINGS=ON -DEVENGINE_COMPILER_CACHE=SCCACHE \
-            \"-DEVENGINE_THIRD_PARTY_BINARY_DIR=$prefix\" -DEVENGINE_DOWNLOAD_CLASSIC_SCENES=OFF -DEVENGINE_DOWNLOAD_SPINE_MODELS=OFF -DEVENGINE_DOWNLOAD_SKINNED_CHARACTER=OFF"
+            '-DCMAKE_C_COMPILER=$compiler' '-DCMAKE_CXX_COMPILER=$compiler' '-DCMAKE_LINKER=$linker' \
+            '-DEVENGINE_THIRD_PARTY_BINARY_DIR=$prefix' -DEVENGINE_DOWNLOAD_CLASSIC_SCENES=OFF -DEVENGINE_DOWNLOAD_SPINE_MODELS=OFF -DEVENGINE_DOWNLOAD_SKINNED_CHARACTER=OFF"
           cmake/with-msvc.cmd make.exe profile/configure
           grep -q '^EVENGINE_MODULE_LINKAGE:STRING=OBJECT' "$PROFILE_BUILD_ROOT/$PROFILE/CMakeCache.txt"
           cmake/with-msvc.cmd make.exe profile/build
