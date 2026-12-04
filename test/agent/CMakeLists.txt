@@ -97,7 +97,7 @@ if(EVE_AGENT_SCRIPT)
 endif()
 if(EVE_AGENT_COMPOSITION)
     add_library(agent_domains STATIC
-        "${EVE_ROOT}/src/modules/grid/GridProjection.cpp"
+        "${EVE_ROOT}/src/engine/common/grid/GridProjection.cpp"
         "${EVE_ROOT}/src/modules/ui/Layout.cpp"
         "${EVE_ROOT}/src/modules/ui/Theme.cpp"
         "${EVE_THIRD_PARTY_SOURCE}/imgui/imgui.cpp"

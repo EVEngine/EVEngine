@@ -1,7 +1,8 @@
 #include "map/TileProjection.h"
 
-#include "grid/GridConfig.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridConfig.h"
+#include "common/grid/GridProjection.h"
+
 
 namespace eve::map {
 namespace {
@@ -39,7 +40,9 @@ grid::GridConfig toGridConfig(const TileLayer::Config &cfg) {
 }  // namespace
 
 void tileToWorld(const TileLayer::Config &cfg, int tx, int ty, float &wx, float &wy) {
-    grid::cellToWorld(toGridConfig(cfg), tx, ty, wx, wy);
+    const auto [projectedX, projectedY] = grid::cellToWorld(toGridConfig(cfg), tx, ty);
+    wx                                  = projectedX;
+    wy                                  = projectedY;
 }
 
 float tileToDepthY(const TileLayer::Config &cfg, int tx, int ty) {
@@ -47,7 +50,9 @@ float tileToDepthY(const TileLayer::Config &cfg, int tx, int ty) {
 }
 
 void worldToTile(const TileLayer::Config &cfg, float wx, float wy, int &tx, int &ty) {
-    grid::worldToCell(toGridConfig(cfg), wx, wy, tx, ty, cfg.mapW, cfg.mapH);
+    const auto [projectedX, projectedY] = grid::worldToCell(toGridConfig(cfg), wx, wy, cfg.mapW, cfg.mapH);
+    tx                                  = projectedX;
+    ty                                  = projectedY;
 }
 
 }  // namespace eve::map

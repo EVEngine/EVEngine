@@ -79,7 +79,6 @@ DOC_ALIASES = {
     "card": "cardgame",
     "data": "data",          # class DataModule
     "tensor": "tensor",      # class TF
-    "grid": "grid",
 }
 
 ADDFUNC_RE = re.compile(r'\badd(?:Func|Var)\(\s*"([^"]+)"')

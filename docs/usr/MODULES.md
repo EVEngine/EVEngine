@@ -149,7 +149,6 @@
 - [线程与异步](modules/thread.md)：使用线程池执行原生安全任务，通过 Channel/Event 把结果送回主线程。
 - [风格化渲染](modules/stylize.md)：卡通 / 水彩 / 水墨 / 像素后处理与网格着色。
 - [虚拟几何](modules/virtualgeometry.md)：GPU 簇裁剪 + LOD 的大场景几何管线。
-- [统一网格](modules/grid.md)：格子 ↔ 世界坐标换算与拓扑（纯 C++，被 map/building 消费）。
 - [原生插件](modules/plugins.md)：从动态库加载用 EVEngine SDK 编译的原生模块。
 - [内置演示](modules/demo.md)：查询或运行随宿主编译的演示能力，用于验证引擎安装。
 

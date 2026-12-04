@@ -1,9 +1,9 @@
 #include "building/PlacementSession.h"
 #include "building/BuildingDef.h"
 #include "building/Ghost.h"
-#include "building/PlacementWorld.h"
 #include "building/PlacementSystem.h"
-#include "grid/GridConfig.h"
+#include "building/PlacementWorld.h"
+#include "common/grid/GridConfig.h"
 
 #include <algorithm>
 #include <cmath>

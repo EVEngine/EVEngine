@@ -106,7 +106,6 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Threads — Chinese](../../usr/modules/thread.md): safe worker tasks and main-thread delivery.
 - [Stylized rendering — Chinese](../../usr/modules/stylize.md): cartoon, watercolor, ink and pixel effects.
 - [Virtual geometry — Chinese](../../usr/modules/virtualgeometry.md): GPU cluster culling and LOD.
-- [Grid — Chinese](../../usr/modules/grid.md): native coordinate/topology services used by map and building.
 - [Native plugins — Chinese](../../usr/modules/plugins.md): SDK-built dynamic modules.
 - [Built-in demo — Chinese](../../usr/modules/demo.md): runtime installation checks.
 
