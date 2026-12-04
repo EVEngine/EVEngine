@@ -5,42 +5,42 @@
 `dynamic` 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。
 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。
 
-## 接收者见绑定源码
+## VoxelCatalogEditor
 
-- `deleteSelectedModel()` → `dynamic`；[绑定实现 L74](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L74)。
-- `getJoinPartnerCount()` → `dynamic`；[绑定实现 L145](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L145)。
-- `getJoinPartnerId(index: int)` → `dynamic`；[绑定实现 L148](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L148)。
-- `getModelCount()` → `dynamic`；[绑定实现 L88](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L88)。
-- `getModelFill(index: int)` → `dynamic`；[绑定实现 L97](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L97)。
-- `getModelId(index: int)` → `dynamic`；[绑定实现 L91](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L91)。
-- `getModelName(index: int)` → `dynamic`；[绑定实现 L94](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L94)。
-- `getModelSelected(index: int)` → `dynamic`；[绑定实现 L100](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L100)。
-- `getModelSizeX()` → `dynamic`；[绑定实现 L115](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L115)。
-- `getModelSizeY()` → `dynamic`；[绑定实现 L118](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L118)。
-- `getModelSizeZ()` → `dynamic`；[绑定实现 L121](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L121)。
-- `getScreenVoxelCount()` → `dynamic`；[绑定实现 L124](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L124)。
-- `getScreenVoxelH(index: int)` → `dynamic`；[绑定实现 L136](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L136)。
-- `getScreenVoxelW(index: int)` → `dynamic`；[绑定实现 L133](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L133)。
-- `getScreenVoxelX(index: int)` → `dynamic`；[绑定实现 L127](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L127)。
-- `getScreenVoxelY(index: int)` → `dynamic`；[绑定实现 L130](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L130)。
-- `getSelectedFace()` → `dynamic`；[绑定实现 L85](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L85)。
-- `getSelectedId()` → `dynamic`；[绑定实现 L79](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L79)。
-- `getSelectedSocketKind()` → `dynamic`；[绑定实现 L142](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L142)。
-- `getSelectedSocketTag()` → `dynamic`；[绑定实现 L139](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L139)。
-- `getTool()` → `dynamic`；[绑定实现 L82](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L82)。
-- `getVoxelCount()` → `dynamic`；[绑定实现 L103](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L103)。
-- `getVoxelX(index: int)` → `dynamic`；[绑定实现 L106](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L106)。
-- `getVoxelY(index: int)` → `dynamic`；[绑定实现 L109](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L109)。
-- `getVoxelZ(index: int)` → `dynamic`；[绑定实现 L112](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L112)。
-- `orbit(yaw: float, pitch: float)` → `dynamic`；[绑定实现 L46](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L46)。
-- `pointerDown(x: float, y: float)` → `dynamic`；[绑定实现 L49](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L49)。
-- `pointerWorldRay(ox: float, oy: float, oz: float, dx: float, dy: float, dz: float)` → `dynamic`；[绑定实现 L52](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L52)。
-- `selectFace(face: int)` → `dynamic`；[绑定实现 L66](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L66)。
-- `selectModel(id: string)` → `dynamic`；[绑定实现 L36](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L36)。
-- `setSelectedSocket(tag: string, kind: string)` → `dynamic`；[绑定实现 L61](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L61)。
-- `setTool(tool: string)` → `dynamic`；[绑定实现 L39](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L39)。
-- `setViewport(width: float, height: float)` → `dynamic`；[绑定实现 L42](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L42)。
-- `setVoxel(x: int, y: int, z: int, occupied: bool)` → `dynamic`；[绑定实现 L57](../../../../src/modules/voxel/editor/VoxelCatalogEditorScriptBindings.cpp#L57)。
+- `deleteSelectedModel()` → `dynamic`；[绑定实现 L527](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L527)。
+- `getJoinPartnerCount()` → `dynamic`；[绑定实现 L587](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L587)。
+- `getJoinPartnerId(index: int)` → `dynamic`；[绑定实现 L589](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L589)。
+- `getModelCount()` → `dynamic`；[绑定实现 L539](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L539)。
+- `getModelFill(index: int)` → `dynamic`；[绑定实现 L547](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L547)。
+- `getModelId(index: int)` → `dynamic`；[绑定实现 L541](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L541)。
+- `getModelName(index: int)` → `dynamic`；[绑定实现 L544](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L544)。
+- `getModelSelected(index: int)` → `dynamic`；[绑定实现 L550](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L550)。
+- `getModelSizeX()` → `dynamic`；[绑定实现 L561](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L561)。
+- `getModelSizeY()` → `dynamic`；[绑定实现 L563](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L563)。
+- `getModelSizeZ()` → `dynamic`；[绑定实现 L565](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L565)。
+- `getScreenVoxelCount()` → `dynamic`；[绑定实现 L567](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L567)。
+- `getScreenVoxelH(index: int)` → `dynamic`；[绑定实现 L578](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L578)。
+- `getScreenVoxelW(index: int)` → `dynamic`；[绑定实现 L575](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L575)。
+- `getScreenVoxelX(index: int)` → `dynamic`；[绑定实现 L569](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L569)。
+- `getScreenVoxelY(index: int)` → `dynamic`；[绑定实现 L572](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L572)。
+- `getSelectedFace()` → `dynamic`；[绑定实现 L537](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L537)。
+- `getSelectedId()` → `dynamic`；[绑定实现 L532](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L532)。
+- `getSelectedSocketKind()` → `dynamic`；[绑定实现 L584](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L584)。
+- `getSelectedSocketTag()` → `dynamic`；[绑定实现 L581](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L581)。
+- `getTool()` → `dynamic`；[绑定实现 L535](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L535)。
+- `getVoxelCount()` → `dynamic`；[绑定实现 L553](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L553)。
+- `getVoxelX(index: int)` → `dynamic`；[绑定实现 L555](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L555)。
+- `getVoxelY(index: int)` → `dynamic`；[绑定实现 L557](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L557)。
+- `getVoxelZ(index: int)` → `dynamic`；[绑定实现 L559](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L559)。
+- `orbit(yaw: float, pitch: float)` → `dynamic`；[绑定实现 L499](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L499)。
+- `pointerDown(x: float, y: float)` → `dynamic`；[绑定实现 L502](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L502)。
+- `pointerWorldRay(ox: float, oy: float, oz: float, dx: float, dy: float, dz: float)` → `dynamic`；[绑定实现 L505](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L505)。
+- `selectFace(face: int)` → `dynamic`；[绑定实现 L519](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L519)。
+- `selectModel(id: string)` → `dynamic`；[绑定实现 L489](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L489)。
+- `setSelectedSocket(tag: string, kind: string)` → `dynamic`；[绑定实现 L514](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L514)。
+- `setTool(tool: string)` → `dynamic`；[绑定实现 L492](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L492)。
+- `setViewport(width: float, height: float)` → `dynamic`；[绑定实现 L495](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L495)。
+- `setVoxel(x: int, y: int, z: int, occupied: bool)` → `dynamic`；[绑定实现 L510](../../../../src/modules/voxel/editor/VoxelCatalogEditor.cpp#L510)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

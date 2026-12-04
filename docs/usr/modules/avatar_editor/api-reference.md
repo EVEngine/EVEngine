@@ -5,55 +5,55 @@
 `dynamic` 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。
 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。
 
-## 接收者见绑定源码
+## AvatarDocumentEditor
 
-- `createExpression(id: string, name: string)` → `dynamic`；[绑定实现 L77](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L77)。
-- `createLayer(id: string, name: string)` → `dynamic`；[绑定实现 L59](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L59)。
-- `createParameter(id: string, name: string)` → `dynamic`；[绑定实现 L68](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L68)。
-- `deleteSelectedExpression()` → `dynamic`；[绑定实现 L82](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L82)。
-- `deleteSelectedLayer()` → `dynamic`；[绑定实现 L64](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L64)。
-- `deleteSelectedParameter()` → `dynamic`；[绑定实现 L73](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L73)。
-- `getExpressionChannelCount(index: int)` → `dynamic`；[绑定实现 L183](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L183)。
-- `getExpressionChannelName(expression: int, channel: int)` → `dynamic`；[绑定实现 L186](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L186)。
-- `getExpressionCount()` → `dynamic`；[绑定实现 L171](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L171)。
-- `getExpressionId(index: int)` → `dynamic`；[绑定实现 L174](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L174)。
-- `getExpressionName(index: int)` → `dynamic`；[绑定实现 L177](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L177)。
-- `getExpressionSelected(index: int)` → `dynamic`；[绑定实现 L180](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L180)。
-- `getKind()` → `dynamic`；[绑定实现 L90](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L90)。
-- `getLayerCount()` → `dynamic`；[绑定实现 L99](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L99)。
-- `getLayerId(index: int)` → `dynamic`；[绑定实现 L102](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L102)。
-- `getLayerName(index: int)` → `dynamic`；[绑定实现 L105](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L105)。
-- `getLayerSelected(index: int)` → `dynamic`；[绑定实现 L114](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L114)。
-- `getLayerVisible(index: int)` → `dynamic`；[绑定实现 L108](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L108)。
-- `getLayerZ(index: int)` → `dynamic`；[绑定实现 L111](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L111)。
-- `getParameterCount()` → `dynamic`；[绑定实现 L150](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L150)。
-- `getParameterId(index: int)` → `dynamic`；[绑定实现 L153](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L153)。
-- `getParameterMaximum(index: int)` → `dynamic`；[绑定实现 L165](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L165)。
-- `getParameterMinimum(index: int)` → `dynamic`；[绑定实现 L162](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L162)。
-- `getParameterName(index: int)` → `dynamic`；[绑定实现 L156](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L156)。
-- `getParameterSelected(index: int)` → `dynamic`；[绑定实现 L168](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L168)。
-- `getParameterValue(index: int)` → `dynamic`；[绑定实现 L159](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L159)。
-- `getPreviewA(index: int)` → `dynamic`；[绑定实现 L141](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L141)。
-- `getPreviewB(index: int)` → `dynamic`；[绑定实现 L138](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L138)。
-- `getPreviewG(index: int)` → `dynamic`；[绑定实现 L135](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L135)。
-- `getPreviewH(index: int)` → `dynamic`；[绑定实现 L129](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L129)。
-- `getPreviewLayerCount()` → `dynamic`；[绑定实现 L117](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L117)。
-- `getPreviewName(index: int)` → `dynamic`；[绑定实现 L147](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L147)。
-- `getPreviewR(index: int)` → `dynamic`；[绑定实现 L132](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L132)。
-- `getPreviewRevision()` → `dynamic`；[绑定实现 L87](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L87)。
-- `getPreviewSelected(index: int)` → `dynamic`；[绑定实现 L144](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L144)。
-- `getPreviewW(index: int)` → `dynamic`；[绑定实现 L126](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L126)。
-- `getPreviewX(index: int)` → `dynamic`；[绑定实现 L120](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L120)。
-- `getPreviewY(index: int)` → `dynamic`；[绑定实现 L123](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L123)。
-- `getSelectedId()` → `dynamic`；[绑定实现 L93](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L93)。
-- `getSelectedType()` → `dynamic`；[绑定实现 L96](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L96)。
-- `pointerDown(x: float, y: float)` → `dynamic`；[绑定实现 L45](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L45)。
-- `selectExpression(id: string)` → `dynamic`；[绑定实现 L41](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L41)。
-- `selectLayer(id: string)` → `dynamic`；[绑定实现 L35](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L35)。
-- `selectParameter(id: string)` → `dynamic`；[绑定实现 L38](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L38)。
-- `setLayerVisible(visible: bool)` → `dynamic`；[绑定实现 L48](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L48)。
-- `setLayerZ(zIndex: int)` → `dynamic`；[绑定实现 L52](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L52)。
-- `setParameterValue(value: float)` → `dynamic`；[绑定实现 L55](../../../../src/modules/avatar/editor/AvatarDocumentEditorScriptBindings.cpp#L55)。
+- `createExpression(id: string, name: string)` → `dynamic`；[绑定实现 L545](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L545)。
+- `createLayer(id: string, name: string)` → `dynamic`；[绑定实现 L527](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L527)。
+- `createParameter(id: string, name: string)` → `dynamic`；[绑定实现 L536](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L536)。
+- `deleteSelectedExpression()` → `dynamic`；[绑定实现 L550](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L550)。
+- `deleteSelectedLayer()` → `dynamic`；[绑定实现 L532](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L532)。
+- `deleteSelectedParameter()` → `dynamic`；[绑定实现 L541](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L541)。
+- `getExpressionChannelCount(index: int)` → `dynamic`；[绑定实现 L647](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L647)。
+- `getExpressionChannelName(expression: int, channel: int)` → `dynamic`；[绑定实现 L650](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L650)。
+- `getExpressionCount()` → `dynamic`；[绑定实现 L636](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L636)。
+- `getExpressionId(index: int)` → `dynamic`；[绑定实现 L638](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L638)。
+- `getExpressionName(index: int)` → `dynamic`；[绑定实现 L641](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L641)。
+- `getExpressionSelected(index: int)` → `dynamic`；[绑定实现 L644](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L644)。
+- `getKind()` → `dynamic`；[绑定实现 L558](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L558)。
+- `getLayerCount()` → `dynamic`；[绑定实现 L566](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L566)。
+- `getLayerId(index: int)` → `dynamic`；[绑定实现 L568](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L568)。
+- `getLayerName(index: int)` → `dynamic`；[绑定实现 L571](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L571)。
+- `getLayerSelected(index: int)` → `dynamic`；[绑定实现 L580](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L580)。
+- `getLayerVisible(index: int)` → `dynamic`；[绑定实现 L574](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L574)。
+- `getLayerZ(index: int)` → `dynamic`；[绑定实现 L577](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L577)。
+- `getParameterCount()` → `dynamic`；[绑定实现 L616](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L616)。
+- `getParameterId(index: int)` → `dynamic`；[绑定实现 L618](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L618)。
+- `getParameterMaximum(index: int)` → `dynamic`；[绑定实现 L630](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L630)。
+- `getParameterMinimum(index: int)` → `dynamic`；[绑定实现 L627](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L627)。
+- `getParameterName(index: int)` → `dynamic`；[绑定实现 L621](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L621)。
+- `getParameterSelected(index: int)` → `dynamic`；[绑定实现 L633](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L633)。
+- `getParameterValue(index: int)` → `dynamic`；[绑定实现 L624](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L624)。
+- `getPreviewA(index: int)` → `dynamic`；[绑定实现 L607](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L607)。
+- `getPreviewB(index: int)` → `dynamic`；[绑定实现 L604](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L604)。
+- `getPreviewG(index: int)` → `dynamic`；[绑定实现 L601](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L601)。
+- `getPreviewH(index: int)` → `dynamic`；[绑定实现 L595](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L595)。
+- `getPreviewLayerCount()` → `dynamic`；[绑定实现 L583](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L583)。
+- `getPreviewName(index: int)` → `dynamic`；[绑定实现 L613](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L613)。
+- `getPreviewR(index: int)` → `dynamic`；[绑定实现 L598](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L598)。
+- `getPreviewRevision()` → `dynamic`；[绑定实现 L555](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L555)。
+- `getPreviewSelected(index: int)` → `dynamic`；[绑定实现 L610](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L610)。
+- `getPreviewW(index: int)` → `dynamic`；[绑定实现 L592](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L592)。
+- `getPreviewX(index: int)` → `dynamic`；[绑定实现 L586](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L586)。
+- `getPreviewY(index: int)` → `dynamic`；[绑定实现 L589](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L589)。
+- `getSelectedId()` → `dynamic`；[绑定实现 L560](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L560)。
+- `getSelectedType()` → `dynamic`；[绑定实现 L563](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L563)。
+- `pointerDown(x: float, y: float)` → `dynamic`；[绑定实现 L513](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L513)。
+- `selectExpression(id: string)` → `dynamic`；[绑定实现 L509](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L509)。
+- `selectLayer(id: string)` → `dynamic`；[绑定实现 L503](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L503)。
+- `selectParameter(id: string)` → `dynamic`；[绑定实现 L506](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L506)。
+- `setLayerVisible(visible: bool)` → `dynamic`；[绑定实现 L516](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L516)。
+- `setLayerZ(zIndex: int)` → `dynamic`；[绑定实现 L520](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L520)。
+- `setParameterValue(value: float)` → `dynamic`；[绑定实现 L523](../../../../src/modules/avatar/editor/AvatarDocumentEditor.cpp#L523)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

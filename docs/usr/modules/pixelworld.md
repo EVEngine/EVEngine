@@ -29,6 +29,8 @@ eve_update = function(dt) {
 状态、物理/热参数、`displayRgba`、标签、二元反应和相变规则；读取会拒绝未知/缺失字段、
 错误类型、窄整数溢出、超预算数组和悬空材料引用，并返回 canonical JSON 与确定性
 fingerprint。颜色和标签由 Catalog 唯一拥有，渲染器不再维护硬编码颜色副本。
+运行时把材料参数存为按 ID 索引的紧凑数组，并只为声明过反应的材料对分配规则索引；
+目录索引的内存随材料数和反应规则数线性增长。
 
 每 Tick 的 CPU 参考顺序固定为：材料运动、定点热传导、相变、邻域化学反应、
 气体/能量上升。热传导先从同一 pre-phase 状态计算 owning delta，再按坐标排序
@@ -120,7 +122,9 @@ simulation-thread 操作。它只扫描显式的 inclusive 有限区域，保留
 
 ## 绑定与行为说明
 
-- 模块：`newWorld()`。
+- 模块：`newWorld(seed)` 创建内置材料世界。`newWorldFromCatalog(seed, json)` 返回标准脚本 Result，成功时 `value` 是由脚本 VM 拥有的新世界。加载会同步解析并验证整份 Catalog，建议在初始化时调用；失败返回 schema 或绑定诊断。
+- 材料探针：`getMaterialNameAt(x, y)`、`getTemperature(x, y)`、`isSolidAt(x, y)` 分别读取材料名、摄氏温度和固态标记。`getMaterialColor(id)` 返回 Catalog 的 `0xRRGGBBAA`，无效 ID 使用空气色。
+- 温度编辑：`applyTemperature(x, y, radius, delta)` 自动分配下一 edit sequence，通过 canonical `HeatCircle` 写入，支持正负温差。返回标准脚本 Result，成功的 `value` 为温度发生变化的非空气像素数。工作量与笔刷包围盒面积成正比。
 - 世界写入与推进：兼容 facade `setMaterial()`、`paintCircle()`、`step()`、`clear()`；
   C++ 新代码使用带结构化失败的 `setMaterialChecked()`、`paintCircleChecked()` 和 `advance()`。
 - 世界查询：`getMaterial()`、`getSeed()`、`getRevision()`、`getTick()`、`getChunkCount()`、`getActiveChunkCount()`。

@@ -152,6 +152,8 @@ EOF
 # across runs (a fresh user still downloads once, exactly like a real machine).
 export EVE_SDK_INSTALL_ROOT="${EVE_SDK_INSTALL_ROOT:-$WORK/eve-sdk-root}"
 export ANDROID_HOME="${ANDROID_HOME:-$WORK/android-sdk}"
+# Exercise the installed toolchain, not the runner's unrelated Java/Gradle.
+unset JAVA_HOME GRADLE_HOME
 "$EVE" get android || fail "eve get android failed"
 "$EVE" build android "$GAME" -o "$WORK/apk-out" || fail "eve build android failed"
 

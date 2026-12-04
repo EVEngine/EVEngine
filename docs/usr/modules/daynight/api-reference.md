@@ -7,9 +7,9 @@
 
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L878](../../../../src/modules/daynight/DayNight.cpp#L878)。
-- `getSkyB()` → `float`；[绑定实现 L905](../../../../src/modules/daynight/DayNight.cpp#L905)。
-- `getSkyG()` → `float`；[绑定实现 L904](../../../../src/modules/daynight/DayNight.cpp#L904)。
+- `getName()` → `string`；[绑定实现 L876](../../../../src/modules/daynight/DayNight.cpp#L876)。
+- `getSkyB()` → `float`；[绑定实现 L903](../../../../src/modules/daynight/DayNight.cpp#L903)。
+- `getSkyG()` → `float`；[绑定实现 L902](../../../../src/modules/daynight/DayNight.cpp#L902)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，
