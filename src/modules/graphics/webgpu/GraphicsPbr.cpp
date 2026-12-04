@@ -277,6 +277,10 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
     if (gbuffer) {
         uniform.mvp                 = draw.gbufferMvp;
         uniform.lights[0].posRadius = *draw.gbufferClip;
+    } else {
+        // Match the ordinary Mesh3D shaders' Vulkan-to-WebGPU clip-Y conversion.
+        // The generated PBR vertex stage writes u.mvp directly, without that conversion.
+        for (int column = 0; column < 4; ++column) uniform.mvp[column][1] = -uniform.mvp[column][1];
     }
     const auto vertexCount = std::size_t(mesh.vertexCount);
     std::vector<float> uv(vertexCount * 22u, 0.f);

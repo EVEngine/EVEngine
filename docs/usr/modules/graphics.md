@@ -659,6 +659,11 @@ visibility-request v2 支持对象局部区域 target（v1 字符串 target 仍�
 区域用实际目标 depth 还原局部表面点筛选，多个区域复用对象 full pass。
 参见 [区域协议与验证](../../dev/2026-10-11-scene-regions-validation.md)。
 
+## 场景植被
+
+场景植被共享风、人物拨开与回弹见[植被运行时](graphics/vegetation-runtime.md)，
+对应可运行示例为 `examples/vegetation-interaction`。
+
 ## 投影轮廓重叠
 
 作者文档 v4 支持 projected_overlap(subject, reference, minimum, maximum)，可附 reference 的 local_box region。测量两个对象独立真实投影 mask 的交集/reference 像素数；前后顺序及第三者遮挡不改变该构图指标。visibility-evidence v3 的 projectedOverlaps 返回交集像素、双方像素数及比例；任一 mask 少于 4 像素不可测。关系通过原有 relations/relation_begin/relation_check/relation_commit 正式路径使用，提交重新测量并一次撤销。详见 [契约与验证](../../dev/2026-10-12-scene-projected-overlap-validation.md)。

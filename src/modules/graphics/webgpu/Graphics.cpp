@@ -19,6 +19,7 @@
 #include "graphics/shaders/ReflectionProbeWgsl.h"
 #include "graphics/webgpu/BindGroupLayoutBuilder.h"
 #include "graphics/webgpu/Canvas.h"
+#include "graphics/webgpu/FullscreenQuad.h"
 #include "graphics/webgpu/InitFlow.h"
 #include "graphics/webgpu/PipelineBuilder.h"
 #include "graphics/webgpu/wgsl_shaders.h"
@@ -729,10 +730,8 @@ void Graphics::present() {
         if (sceneView && !sceneColorComposited) {
             if (!fullscreenQuadReady) {
                 // Textured vertex: pos(2) + color(4) + uv(2) = 32 bytes.
-                float verts[32] = {
-                    -1.f, -1.f, 1.f, 1.f, 1.f, 1.f, 0.f, 1.f, 1.f,  -1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f,
-                    1.f,  1.f,  1.f, 1.f, 1.f, 1.f, 1.f, 0.f, -1.f, 1.f,  1.f, 1.f, 1.f, 1.f, 0.f, 0.f,
-                };
+                float verts[32];
+                std::copy_n(detail::fullscreenQuadVertices, 32, verts);
                 const float encodeSrgb = surfaceFormat == WGPUTextureFormat_BGRA8UnormSrgb ||
                                                  surfaceFormat == WGPUTextureFormat_RGBA8UnormSrgb
                                              ? 0.f
