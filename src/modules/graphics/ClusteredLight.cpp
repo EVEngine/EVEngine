@@ -1,17 +1,19 @@
+// eve-hot-path
 #include "graphics/ClusteredLight.h"
 
 #include <algorithm>
+#include <array>
+#include <bit>
 #include <cmath>
 #include <vector>
 
 namespace eve::graphics {
 
-ClusteredLightingUpload buildClusteredLighting(const std::vector<ClusteredLightGpu> &points,
-                                               const std::vector<ClusteredLightGpu> &dirs,
-                                               const glm::mat4 &view, float nearZ, float farZ,
-                                               int screenW, int screenH, float fovYRad,
-                                               const glm::vec4 &ambient) {
-    ClusteredLightingUpload out{};
+void buildClusteredLighting(ClusteredLightingUpload& out, const std::vector<ClusteredLightGpu>& points,
+                            const std::vector<ClusteredLightGpu>& dirs, const glm::mat4& view, float nearZ, float farZ,
+                            int screenW, int screenH, float fovYRad, const glm::vec4& ambient) {
+    out.overflowClusterCount       = 0;
+    out.droppedLightReferenceCount = 0;
     out.ambient = ambient;
     out.view = view;
     out.clipInfo = glm::vec4(nearZ, farZ, float(std::max(screenW, 1)), float(std::max(screenH, 1)));
@@ -36,8 +38,10 @@ ClusteredLightingUpload buildClusteredLighting(const std::vector<ClusteredLightG
 
     const int C = ClusteredLightConfig::kClusterCount;
     out.clusterTable.assign(size_t(C), ClusterTableEntry{});
-    auto perCluster = std::vector<std::vector<uint32_t>>(size_t(C));
-    for (auto &v : perCluster) v.reserve(4);
+    // The frame-wide light budget bounds candidate membership. A dense bitset
+    // avoids thousands of independently allocated small vectors per view.
+    constexpr size_t wordsPerCluster = (ClusteredLightConfig::kMaxLights + 63) / 64;
+    std::array<std::array<uint64_t, wordsPerCluster>, ClusteredLightConfig::kClusterCount> candidates{};
 
     const float nx = nearZ;
     const float fx = std::max(farZ, nearZ + 1e-3f);
@@ -64,61 +68,77 @@ ClusteredLightingUpload buildClusteredLighting(const std::vector<ClusteredLightG
             int(std::floor((zMax - nx) / (fx - nx) * float(ClusteredLightConfig::kSlices))), 0,
             ClusteredLightConfig::kSlices - 1);
 
-        const float depth = std::max(zCenter, nx);
-        const float halfH = depth * tanHalfFov;
-        const float halfW = halfH * aspect;
-
-        auto toTileX = [&](float x) {
-            float u = (x + halfW) / std::max(2.f * halfW, 1e-3f);
-            return std::clamp(int(std::floor(u * float(ClusteredLightConfig::kTilesX))), 0,
-                              ClusteredLightConfig::kTilesX - 1);
+        // Tangents to the sphere in each axial plane bound its perspective
+        // projection. Projecting the center +/- radius at center depth misses
+        // the silhouette of nearby lights. A sphere crossing the eye plane
+        // conservatively covers the screen; its Z range is still clipped above.
+        auto projectedBounds = [&](float coordinate, float scale) {
+            if (zCenter <= radius) return glm::vec2(-1.f, 1.f);
+            const double z = zCenter, r = radius, p = coordinate;
+            const double tangent     = r * std::sqrt(p * p + z * z - r * r);
+            const double denominator = (z * z - r * r) * double(scale);
+            return glm::vec2(float((p * z - tangent) / denominator), float((p * z + tangent) / denominator));
         };
-        auto toTileY = [&](float y) {
-            float v = 1.f - (y + halfH) / std::max(2.f * halfH, 1e-3f);
-            return std::clamp(int(std::floor(v * float(ClusteredLightConfig::kTilesY))), 0,
-                              ClusteredLightConfig::kTilesY - 1);
+        const auto xBounds = projectedBounds(viewPos.x, tanHalfFov * aspect);
+        const auto yBounds = projectedBounds(viewPos.y, tanHalfFov);
+        if (xBounds.y < -1.f || xBounds.x > 1.f || yBounds.y < -1.f || yBounds.x > 1.f) continue;
+        auto toTile = [](float unit, int count) {
+            return std::clamp(int(std::floor(std::clamp(unit, 0.f, 1.f) * float(count))), 0, count - 1);
         };
-
-        const int tx0 = toTileX(viewPos.x - radius);
-        const int tx1 = toTileX(viewPos.x + radius);
-        const int tyA = toTileY(viewPos.y - radius);
-        const int tyB = toTileY(viewPos.y + radius);
-        const int ty0 = std::min(tyA, tyB);
-        const int ty1 = std::max(tyA, tyB);
+        const int tx0 = toTile(xBounds.x * 0.5f + 0.5f, ClusteredLightConfig::kTilesX);
+        const int tx1 = toTile(xBounds.y * 0.5f + 0.5f, ClusteredLightConfig::kTilesX);
+        const int ty0 = toTile(0.5f - yBounds.y * 0.5f, ClusteredLightConfig::kTilesY);
+        const int ty1 = toTile(0.5f - yBounds.x * 0.5f, ClusteredLightConfig::kTilesY);
 
         for (int sz = slice0; sz <= slice1; ++sz) {
             for (int ty = ty0; ty <= ty1; ++ty) {
                 for (int tx = tx0; tx <= tx1; ++tx) {
                     const int cid =
                         (sz * ClusteredLightConfig::kTilesY + ty) * ClusteredLightConfig::kTilesX + tx;
-                    perCluster[size_t(cid)].push_back(li);
+                    candidates[size_t(cid)][li / 64u] |= uint64_t(1) << (li % 64u);
                 }
             }
         }
     }
 
     out.lightIndices.clear();
-    out.lightIndices.reserve(size_t(C) * 4);
+    size_t referenceCount = 0;
+    for (const auto& cluster : candidates) {
+        uint32_t count = 0;
+        for (const auto word : cluster) count += uint32_t(std::popcount(word));
+        referenceCount += std::min(count, uint32_t(ClusteredLightConfig::kMaxLightsPerCluster));
+    }
+    out.lightIndices.reserve(std::max(referenceCount, size_t(1)));
+    std::array<float, ClusteredLightConfig::kMaxLights> intensities{};
+    for (size_t i = 0; i < out.lights.size(); ++i) intensities[i] = glm::length(glm::vec3(out.lights[i].color));
     for (int ci = 0; ci < C; ++ci) {
-        auto &list = perCluster[size_t(ci)];
-        if (list.size() > size_t(ClusteredLightConfig::kMaxLightsPerCluster)) {
+        std::array<uint32_t, ClusteredLightConfig::kMaxLights> list;
+        size_t                                                 count = 0;
+        for (size_t wordIndex = 0; wordIndex < wordsPerCluster; ++wordIndex) {
+            auto word = candidates[size_t(ci)][wordIndex];
+            while (word != 0) {
+                list[count++] = uint32_t(wordIndex * 64) + uint32_t(std::countr_zero(word));
+                word &= word - 1;
+            }
+        }
+        if (count > size_t(ClusteredLightConfig::kMaxLightsPerCluster)) {
             ++out.overflowClusterCount;
-            out.droppedLightReferenceCount +=
-                uint32_t(list.size() - size_t(ClusteredLightConfig::kMaxLightsPerCluster));
-            std::stable_sort(list.begin(), list.end(), [&](uint32_t a, uint32_t b) {
-                const float ia = glm::length(glm::vec3(out.lights[a].color));
-                const float ib = glm::length(glm::vec3(out.lights[b].color));
-                return ia > ib;
-            });
-            list.resize(size_t(ClusteredLightConfig::kMaxLightsPerCluster));
+            out.droppedLightReferenceCount += uint32_t(count - size_t(ClusteredLightConfig::kMaxLightsPerCluster));
+            // Explicit index tie-break preserves the prior stable ordering
+            // without stable_sort's temporary heap allocation.
+            std::partial_sort(list.begin(), list.begin() + ClusteredLightConfig::kMaxLightsPerCluster,
+                              list.begin() + count, [&](uint32_t a, uint32_t b) {
+                                  if (intensities[a] != intensities[b]) return intensities[a] > intensities[b];
+                                  return a < b;
+                              });
+            count = size_t(ClusteredLightConfig::kMaxLightsPerCluster);
         }
         out.clusterTable[size_t(ci)].offset = uint32_t(out.lightIndices.size());
-        out.clusterTable[size_t(ci)].count = uint32_t(list.size());
-        out.lightIndices.insert(out.lightIndices.end(), list.begin(), list.end());
+        out.clusterTable[size_t(ci)].count  = uint32_t(count);
+        out.lightIndices.insert(out.lightIndices.end(), list.begin(), list.begin() + count);
     }
     if (out.lightIndices.empty()) out.lightIndices.push_back(0);
     out.active = true;
-    return out;
 }
 
 }  // namespace eve::graphics

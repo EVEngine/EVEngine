@@ -46,6 +46,7 @@
       "GraphicsSmoke.textureMipmapsAndAnisotropy",
       "Lighting3D.metallicIncreasesSpecularHighlight",
       "Lighting3D.pointLightBrightensNearbyFace",
+      "Lighting3D.localLightBudgetPreservesDirectionalLight",
       "Mesh.newMeshFromAssimpCube",
       "Mesh.newMeshSphere",
       "RenderSystem3D.dynamicVertexRingTracksLatestUpdate",
@@ -53,6 +54,12 @@
       "RenderSystem3D.forwardContributorRunsInMainPassAndUnregisters",
       "RenderSystem3D.reflectionLightingPreservesOpaqueScene",
       "RenderSystem3D.gbufferPreservesMeshVertexColors",
+      "RenderSystem3D.gbufferPreservesSignedSubpixelMotion",
+      "RenderSystem3D.gbufferPerPixelRotationAndHistoryRejection",
+      "RenderSystem3D.temporalSceneRejectsReplacedCameraAndGeometry",
+      "RenderSystem3D.offscreenQueuePreservesSnapshotsAndCancelsFailures",
+      "RenderSystem3D.offscreenTargetDestructionRetiresWork",
+      "RenderSystem3D.finalSceneConsumesQueuedOffscreenWithoutDepthProvider",
       "RenderSystem3D.gpuOpaqueCollectorRunsBeforeCullAndUnregisters",
       "RenderSystem3D.lightingAffectsPixels",
       "RenderSystem3D.parallaxChangesPixels",
@@ -152,6 +159,8 @@
 #include "graphics/Texture.h"
 #include "graphics/Volumetric.h"
 #include "graphics/Water.h"
+#include "graphics/shaders/AmbientOcclusionWgsl.h"
+#include "graphics/shaders/ScreenEffectsWgsl.h"
 #include "image/Image.h"
 #include "image/ImageData.h"
 #include "medialoader/image/FormatHandler.h"
@@ -544,8 +553,10 @@ TEST_CASE("Camera.panAndZoomAffectOffscreenPixels") {
 #include <fstream>
 #include <glm/gtc/matrix_transform.hpp>
 #include "Fixtures.h"
+#include "graphics/AntiAliasing.h"
 #include "graphics/ClipSpace.h"
 #include "graphics/GlobalIllumination.h"
+#include "graphics/PbrSurface.h"
 #include "graphics/RenderSystem3D.h"
 #include "graphics/ScreenSpaceReflection.h"
 #include "medialoader/model/ModelLoader.h"
@@ -848,6 +859,394 @@ TEST_CASE("RenderSystem3D.gbufferPreservesMeshVertexColors") {
     REQUIRE_GT(pixels[center + 1], 150);
     REQUIRE_LT(pixels[center], 30);
     REQUIRE_LT(pixels[center + 2], 45);
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.gbufferPreservesSignedSubpixelMotion") {
+    REQUIRE(eve::image::Image::create() != nullptr);
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx, 96, 96);
+    resetScene3D();
+    const float    positions[] = {-1.f, -1.f, .5f, 1.f, -1.f, .5f, 0.f, 1.f, .5f};
+    const float    normals[]   = {0.f, 0.f, 1.f, 0.f, 0.f, 1.f, 0.f, 0.f, 1.f};
+    const float    uv[]        = {0.f, 0.f, 1.f, 0.f, .5f, 1.f};
+    const uint32_t indices[]   = {0, 2, 1};
+    auto          *mesh        = gfx->newMeshFromArrays(positions, normals, uv, 3, indices, 3);
+    REQUIRE(mesh != nullptr);
+    auto *canvas = gfx->newHDRCanvas(96, 96);
+    REQUIRE(canvas != nullptr);
+    // A quarter pixel at 1080p and 1440p must survive both CPU packing and GPU storage.
+    // The error budget is 0.01 pixel, measured after an actual GPU sample into an HDR canvas.
+    for (float width : {1920.f, 2560.f}) {
+        for (float direction : {0.f, -1.f, 1.f}) {
+            const float motion = direction * .25f / width;
+            gfx->clear(Color(0.f, 0.f, 0.f, 1.f), std::nullopt, std::nullopt);
+            gfx->beginGBufferPass(96, 96);
+            gfx->drawMeshGBuffer(mesh, glm::mat4(1.f), glm::mat4(1.f), .1f, 100.f, nullptr, 1.f, 1.f, 1.f, motion,
+                                 -motion);
+            gfx->endGBufferPass();
+            gfx->present();
+            auto *velocity = gfx->getRenderControl()->getGBuffer()->getVelocityTexture();
+            REQUIRE(velocity != nullptr);
+            gfx->setCanvas(canvas);
+            gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+            gfx->drawTexturedRectShaderUV(velocity, nullptr, 0.f, 0.f, 96.f, 96.f, 0.f, 0.f, 1.f, 1.f, glm::vec4(1.f),
+                                          false, BlendMode::Opaque);
+            gfx->setCanvas();
+            gfx->present();
+            std::unique_ptr<eve::image::ImageData> sampled(canvas->newHDRImageData());
+            REQUIRE(sampled != nullptr);
+            const auto value = sampled->getPixel(48, 48);
+            REQUIRE_LT(std::abs(value.g - motion) * width, .01f);
+            REQUIRE_LT(std::abs(value.b + motion) * width, .01f);
+            const float expectedDepth = ((.1f * 100.f / (100.f - .5f * 99.9f)) - .1f) / 99.9f;
+            REQUIRE_LT(std::abs(value.r - expectedDepth) * 99.9f, .0001f);
+        }
+    }
+    // Measure the complete perspective-depth -> linear half -> GPU sample path.
+    // A 0.1% clip-range budget includes D32 reconstruction and FP16 quantization;
+    // it is intentionally a distance budget, not a claim of uniform relative precision.
+    for (float farZ : {100.f, 1000.f}) {
+        constexpr float nearZ = .1f;
+        for (float fraction : {.0001f, .01f, .1f, .5f, .9f, .9999f}) {
+            const double distance = double(nearZ) + double(farZ - nearZ) * fraction;
+            const float  ndc      = float(double(farZ) * (distance - nearZ) / (distance * double(farZ - nearZ)));
+            glm::mat4    projection(1.f);
+            projection[3][2] = ndc - .5f;
+            gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+            gfx->beginGBufferPass(96, 96);
+            gfx->drawMeshGBuffer(mesh, projection, glm::mat4(1.f), nearZ, farZ);
+            gfx->endGBufferPass();
+            gfx->present();
+            gfx->setCanvas(canvas);
+            gfx->drawTexturedRectShaderUV(gfx->getRenderControl()->getGBuffer()->getVelocityTexture(), nullptr, 0, 0,
+                                          96, 96, 0, 0, 1, 1, glm::vec4(1), false, BlendMode::Opaque);
+            gfx->setCanvas();
+            gfx->present();
+            std::unique_ptr<eve::image::ImageData> sampled(canvas->newHDRImageData());
+            REQUIRE(sampled != nullptr);
+            const double reconstructed = nearZ + double(sampled->getPixel(48, 48).r) * (farZ - nearZ);
+            REQUIRE_LT(std::abs(reconstructed - distance), double(farZ - nearZ) * .001);
+        }
+    }
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.gbufferPerPixelRotationAndHistoryRejection") {
+    REQUIRE(eve::image::Image::create() != nullptr);
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx, 96, 96);
+    resetScene3D();
+    const float    positions[] = {-1.f, -1.f, .5f, 1.f, -1.f, .5f, 1.f, 1.f, .5f, -1.f, 1.f, .5f};
+    const float    normals[]   = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1};
+    const float    uv[]        = {0, 0, 1, 0, 1, 1, 0, 1};
+    const uint32_t indices[]   = {0, 2, 1, 0, 3, 2};
+    auto          *mesh        = gfx->newMeshFromArrays(positions, normals, uv, 4, indices, 6);
+    auto          *canvas      = gfx->newHDRCanvas(96, 96);
+    REQUIRE(mesh != nullptr);
+    REQUIRE(canvas != nullptr);
+    for (int variant = 0; variant < 4; ++variant) {
+        const bool skinned = (variant & 1) != 0;
+        mesh               = gfx->newMeshFromArrays(positions, normals, uv, 4, indices, 6);
+        PbrSurface material;
+        REQUIRE(gfx->setMesh3DPbrSurface(variant >= 2 ? &material : nullptr).ok());
+        const glm::mat4 identity(1.f);
+        if (skinned) {
+            const uint16_t joints[16]{};
+            const float    weights[]{1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};
+            REQUIRE(gfx->setMeshSkinningData(mesh, joints, weights, 4));
+            REQUIRE(mesh->setSkinPalette(&identity[0][0], 1).ok());
+        }
+        for (bool valid : {true, false}) {
+            TemporalSurfaceMotion motion;
+            motion.enabled = true;
+            motion.valid   = valid;
+            // Previous pose rotated around the stationary origin. Opposite pixels
+            // must carry opposite velocities; a centroid delta cannot represent it.
+            motion.previousMvp           = glm::rotate(glm::mat4(1.f), .2f, glm::vec3(0, 0, 1));
+            motion.staticPreviousMvp     = glm::mat4(1.f);
+            const glm::mat4 previousPose = motion.previousMvp;
+            if (skinned) {
+                motion.previousMvp     = glm::mat4(1.f);
+                motion.previousPalette = {&previousPose[0][0], 16};
+            }
+            gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+            gfx->beginGBufferPass(96, 96);
+            gfx->drawMeshGBuffer(mesh, glm::mat4(1.f), glm::mat4(1.f), .1f, 100.f, nullptr, 1, 1, 1, 0, 0, .45f, 0, 1,
+                                 motion);
+            gfx->endGBufferPass();
+            gfx->present();
+            auto *velocity = gfx->getRenderControl()->getGBuffer()->getVelocityTexture();
+            REQUIRE(velocity != nullptr);
+            gfx->setCanvas(canvas);
+            gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+            gfx->drawTexturedRectShaderUV(velocity, nullptr, 0, 0, 96, 96, 0, 0, 1, 1, glm::vec4(1), false,
+                                          BlendMode::Opaque);
+            gfx->setCanvas();
+            gfx->present();
+            std::unique_ptr<eve::image::ImageData> sampled(canvas->newHDRImageData());
+            REQUIRE(sampled != nullptr);
+            for (int x : {24, 71}) {
+                auto value = sampled->getPixel(x, 48);
+                if (!valid) {
+                    REQUIRE_LT(value.a, .01f);
+                    continue;
+                }
+                REQUIRE_GT(value.a, .99f);
+                const glm::vec4 position((float(x) + .5f) / 48.f - 1.f, 48.5f / 48.f - 1.f, .5f, 1.f);
+                const auto      previous = previousPose * position;
+                REQUIRE_LT(std::abs(value.g - (previous.x - position.x) * .5f), .001f);
+                REQUIRE_LT(std::abs(value.b - (previous.y - position.y) * .5f), .001f);
+            }
+        }
+    }
+    REQUIRE(gfx->setMesh3DPbrSurface(nullptr).ok());
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.temporalSceneRejectsReplacedCameraAndGeometry") {
+    REQUIRE(eve::image::Image::create() != nullptr);
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx, 96, 96);
+    resetScene3D();
+    if (gfx->getBackendName() == "webgpu") {
+        // Exercise the actual screen-space helpers on the GPU, with a perspective
+        // matrix rather than an identity-only inverse or a source-string assertion.
+        auto *probe = gfx->newShaderFromWgsl({}, std::string(shaders::kScreenEffectCommon) + R"wgsl(
+@fragment fn fs_main(i:FSIn)->@location(0) vec4f {
+ let m=invvp();let product=inverse4(m)*m;
+ let error=abs(product[0]-vec4f(1,0,0,0))+abs(product[1]-vec4f(0,1,0,0))+
+           abs(product[2]-vec4f(0,0,1,0))+abs(product[3]-vec4f(0,0,0,1));
+ let linear=.5;let z=ndc_depth(linear,.1,100.0);let reconstructed=.1*100/(100-z*99.9);
+ return vec4f(abs(reconstructed-50.05),max(max(error.x,error.y),max(error.z,error.w)),.5,1);
+})wgsl");
+        REQUIRE(probe != nullptr);
+        probe->declareMatrix("inverseViewProjection");
+        const auto view = glm::lookAtRH(glm::vec3(3, 2, 5), glm::vec3(0), glm::vec3(0, 1, 0));
+        probe->sendMatrix("inverseViewProjection", glm::inverse(perspectiveVulkanRH_ZO(1.f, 1.f, .1f, 100.f) * view));
+        auto *target = gfx->newHDRCanvas(8, 8);
+        auto *source = gfx->newCanvas(8, 8);
+        gfx->setCanvas(target);
+        gfx->drawTexturedRectShader(source->getTexture(), probe, 0, 0, 8, 8, Color(1));
+        gfx->setCanvas();
+        std::unique_ptr<eve::image::ImageData> pixels(target->newHDRImageData());
+        REQUIRE(pixels != nullptr);
+        const auto sample = pixels->getPixel(4, 4);
+        REQUIRE_LT(sample.r, .01f);
+        REQUIRE_LT(sample.g, .001f);
+        REQUIRE_GT(sample.b, .49f);
+        auto *aoProbe = gfx->newShaderFromWgsl({}, std::string(shaders::kAoCommon) + R"wgsl(
+@fragment fn fs_main(i:FSIn)->@location(0) vec4f {
+ let position=world(inv_vp(),vec2f(.25,.75),.5);
+ return vec4f(abs(position-vec3f(p(18),p(19),p(20))),.5);
+})wgsl");
+        REQUIRE(aoProbe != nullptr);
+        aoProbe->declareMatrix("inverseViewProjection");
+        const auto inverse = glm::inverse(perspectiveVulkanRH_ZO(1.f, 1.f, .1f, 100.f) * view);
+        aoProbe->sendMatrix("inverseViewProjection", inverse);
+        for (const char *name : {"near", "far", "expectedX", "expectedY", "expectedZ"}) aoProbe->declareFloat(name);
+        aoProbe->sendFloat("near", .1f);
+        aoProbe->sendFloat("far", 100.f);
+        const float ndc         = 100.f / 99.9f - 10.f / (99.9f * 50.05f);
+        const auto  homogeneous = inverse * glm::vec4(-.5f, .5f, ndc, 1.f);
+        const auto  expected    = glm::vec3(homogeneous) / homogeneous.w;
+        aoProbe->sendFloat("expectedX", expected.x);
+        aoProbe->sendFloat("expectedY", expected.y);
+        aoProbe->sendFloat("expectedZ", expected.z);
+        gfx->setCanvas(target);
+        gfx->drawTexturedRectShaderUV(source->getTexture(), aoProbe, 0, 0, 8, 8, 0, 0, 1, 1, Color(1), false,
+                                      BlendMode::Opaque);
+        gfx->setCanvas();
+        pixels.reset(target->newHDRImageData());
+        REQUIRE(pixels != nullptr);
+        const auto aoSample = pixels->getPixel(4, 4);
+        REQUIRE_LT(aoSample.r, .05f);
+        REQUIRE_LT(aoSample.g, .05f);
+        REQUIRE_LT(aoSample.b, .05f);
+        REQUIRE_GT(aoSample.a, .49f);
+    }
+    auto *camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 5);
+    auto *entity = Renderable3D::create();
+    entity->setMesh(gfx->newMeshCube(2));
+    auto *control = gfx->getRenderControl();
+    control->enable("taa");
+    control->compile();
+    const auto frameValidity = [&]() {
+        gfx->clear(Color(0.f), std::nullopt, std::nullopt);
+        gfx->render3D();
+        std::unique_ptr<eve::image::ImageData> image(gfx->readGBufferToImageData("depth"));
+        REQUIRE(image != nullptr);
+        const auto valid = image->getPixel(48, 48).a;
+        gfx->present();
+        return valid;
+    };
+    REQUIRE_LT(frameValidity(), .01f);
+    frameValidity();
+    REQUIRE_GT(frameValidity(), .99f);
+    entity->setMesh(gfx->newMeshCube(2));
+    REQUIRE_LT(frameValidity(), .01f);
+    REQUIRE_GT(frameValidity(), .99f);
+    ecs::DestroyEntity(camera);
+    camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 5);
+    REQUIRE_LT(frameValidity(), .01f);
+    REQUIRE_GT(frameValidity(), .99f);
+    auto *aa = gfx->pipelineAntiAliasing();
+    aa->setTemporalViewProjection(glm::mat4(1.f), .1f, 100.f);
+    REQUIRE_LT(frameValidity(), .01f);
+    REQUIRE_GT(frameValidity(), .99f);
+    // Reflection-only temporal consumers need the same object history without TAA.
+    control->disable("taa");
+    control->enable("ssr");
+    control->compile();
+    frameValidity();
+    frameValidity();
+    REQUIRE_GT(frameValidity(), .99f);
+    ecs::DestroyEntity(entity);
+    entity = Renderable3D::create();
+    entity->setMesh(gfx->newMeshCube(2));
+    REQUIRE_LT(frameValidity(), .01f);
+    REQUIRE_GT(frameValidity(), .99f);
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.offscreenQueuePreservesSnapshotsAndCancelsFailures") {
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx, 64, 64);
+    resetScene3D();
+    auto *camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 5);
+    camera->setAmbient(1, 1, 1);
+    auto *entity = Renderable3D::create();
+    entity->setMesh(gfx->newMeshCube(2));
+    std::array<Canvas *, 3> targets{gfx->newCanvas(32, 32), gfx->newCanvas(48, 48), gfx->newCanvas(64, 64)};
+    Material                material;
+    REQUIRE(material.setPbrSurface(PbrSurface{}).ok());
+    for (bool pbr : {false, true}) {
+        entity->setMaterial(pbr ? &material : nullptr);
+        const auto before = gfx->getOffscreenWorkStats();
+        for (int i = 0; i < 3; ++i) {
+            entity->setTint(i == 0 ? 1.f : 0.f, i == 1 ? 1.f : 0.f, i == 2 ? 1.f : 0.f);
+            if (pbr) material.setTint(i == 0 ? 1.f : 0.f, i == 1 ? 1.f : 0.f, i == 2 ? 1.f : 0.f);
+            RenderSystem3D::renderToCanvas(*gfx, targets[size_t(i)], camera);
+        }
+        const auto submitted = gfx->getOffscreenWorkStats();
+        REQUIRE_EQ(submitted.submitted - before.submitted, 3u);
+        // The first three fresh slots have no predecessor to wait for.
+        if (!pbr) REQUIRE_EQ(submitted.cpuWaits - before.cpuWaits, 0u);
+        for (int i = 0; i < 3; ++i) {
+            const auto color =
+                targets[size_t(i)]->getPixel(targets[size_t(i)]->getWidth() / 2, targets[size_t(i)]->getHeight() / 2);
+            const float channels[]{color.r, color.g, color.b};
+            REQUIRE_GT(channels[i], .15f);
+            REQUIRE_GT(channels[i], channels[(i + 1) % 3] + .1f);
+        }
+    }
+    const auto before = gfx->getOffscreenWorkStats();
+    RenderSystem3D::setDirectionalLight(.4f, 1.f, .3f, 1.f, 1.f, 1.f);
+    const auto token = RenderSystem3D::addCaptureExtraDrawer(
+        0xffffffffu, [](Graphics &, const Camera3D::Data &, const glm::mat4 &, float, uint32_t) {
+            throw std::runtime_error("injected capture failure");
+        });
+    bool threw = false;
+    try {
+        RenderSystem3D::renderWithShadowsToCanvas(*gfx, *targets[0], *camera);
+    } catch (const std::runtime_error &) {
+        threw = true;
+    }
+    RenderSystem3D::removeCaptureExtraDrawer(token);
+    REQUIRE(threw);
+    const auto cancelled = gfx->getOffscreenWorkStats();
+    REQUIRE_EQ(cancelled.submitted, before.submitted);
+    REQUIRE_EQ(cancelled.cancelled, before.cancelled + 1);
+    RenderSystem3D::renderWithShadowsToCanvas(*gfx, *targets[0], *camera);
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().submitted, before.submitted + 1);
+    REQUIRE_GT(targets[0]->getPixel(16, 16).b, .15f);
+    entity->setMaterial(nullptr);
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.finalSceneConsumesQueuedOffscreenWithoutDepthProvider") {
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx, 64, 64);
+    resetScene3D();
+    auto *camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 5);
+    camera->setAmbient(1, 1, 1);
+    auto *entity = Renderable3D::create();
+    entity->setMesh(gfx->newMeshCube(2));
+    entity->setTint(.25f, .02f, .01f);
+    auto *source  = gfx->newHDRCanvas(64, 64);
+    auto *result  = gfx->newCanvas(64, 64);
+    auto *control = gfx->getRenderControl();
+    REQUIRE(control != nullptr);
+    control->disable("taa");
+    REQUIRE(!control->getGBuffer()->isValid());
+    for (bool spatial : {false, true}) {
+        if (spatial)
+            control->enable("aa");
+        else
+            control->disable("aa");
+        float unbloomed = 0;
+        for (bool bloom : {false, true}) {
+            // Capture sets camera post settings; override only after extraction.
+            RenderSystem3D::renderToCanvas(*gfx, source, camera);
+            gfx->setSceneExposure(1.f);
+            gfx->setSceneAutoExposure(false, -8.f, 8.f);
+            gfx->setSceneDepthOfField(3.f, 4.f, 1.f, .1f, 100.f);
+            gfx->setSceneBloom(bloom ? .8f : 0.f, 0.f);
+            Texture *output = gfx->prepareFinalSceneTexture(source->getTexture(), nullptr);
+            REQUIRE(output != nullptr);
+            gfx->setCanvas(result);
+            gfx->drawTexturedRectShaderUV(output, nullptr, 0, 0, 64, 64, 0, 0, 1, 1, Color(1, 1, 1, 1), false,
+                                          BlendMode::Opaque);
+            gfx->setCanvas();
+            const auto pixel = result->getPixel(32, 32);
+            REQUIRE_GT(pixel.r, .1f);
+            REQUIRE_GT(pixel.r, pixel.g + .05f);
+            if (bloom)
+                REQUIRE_GT(pixel.r, unbloomed + .02f);
+            else
+                unbloomed = pixel.r;
+        }
+    }
+    win->close();
+}
+
+TEST_CASE("RenderSystem3D.offscreenTargetDestructionRetiresWork") {
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx, 32, 32);
+    resetScene3D();
+    const auto before          = gfx->getOffscreenWorkStats();
+    auto      *cancelledTarget = gfx->newCanvas(16, 16);
+    gfx->begin3DFrameToCanvas(cancelledTarget);
+    bool rejected = false;
+    try {
+        gfx->begin3DFrameToCanvas(cancelledTarget);
+    } catch (const std::exception &) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().cancelled, before.cancelled);
+    gfx->abort3DFrameToCanvas();
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().cancelled, before.cancelled + 1);
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().submitted, before.submitted);
+    for (int i = 0; i < 5; ++i) {
+        auto *target = gfx->newCanvas(16 + i, 16 + i);
+        gfx->begin3DFrameToCanvas(target);
+        gfx->end3DFrameToCanvas();
+    }
+    REQUIRE_EQ(gfx->getOffscreenWorkStats().submitted, before.submitted + 5);
+    // Graphics owns these differently sized targets. Shutdown must retire all
+    // queued work before their attachments and descriptors are destroyed.
+
     win->close();
 }
 
@@ -1169,6 +1568,45 @@ TEST_CASE("Lighting3D.pointLightBrightensNearbyFace") {
     REQUIRE(L_near > L_far + 0.05f);
 
     light->setEnabled(false);
+    win->close();
+}
+
+TEST_CASE("Lighting3D.localLightBudgetPreservesDirectionalLight") {
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx);
+    resetScene3D();
+    auto *cam         = Camera3D::createCamera();
+    cam->data()->eyeZ = 3.f;
+    cam->setAmbient(0.f, 0.f, 0.f);
+    auto *ent                    = Renderable3D::create();
+    ent->meshRenderer()->mesh    = loadUvCube(gfx);
+    ent->meshRenderer()->texture = makeSolidGray(gfx, 220);
+    auto *sun                    = Light3D::createLight("dir");
+    sun->setDirection(0.f, 0.f, 1.f);
+    sun->setColor(1.f, 1.f, 1.f, 1.f);
+    gfx->setScreenReadbackEnabled(true);
+    // Keep both measurements on the same clustered path. All local lights are
+    // far outside the visible object, so adding them must not change its light.
+    for (int i = 0; i < 257; ++i) {
+        auto *light = Light3D::createLight("point");
+        light->setPosition(1000.f + float(i), 0.f, 0.f);
+        light->setRadius(1.f);
+        light->setColor(1.f, 1.f, 1.f, 2.f);
+    }
+    for (int i = 0; i < 3; ++i) {
+        RenderSystem3D::render(*gfx);
+        RenderSystem::render(*gfx);
+    }
+    const int   cx = gfx->getWidth() / 2, cy = gfx->getHeight() / 2;
+    const float lit = luma(gfx->getPixel(cx, cy));
+    sun->setColor(0.f, 0.f, 0.f, 0.f);
+    for (int i = 0; i < 3; ++i) {
+        RenderSystem3D::render(*gfx);
+        RenderSystem::render(*gfx);
+    }
+    const float dark = luma(gfx->getPixel(cx, cy));
+    REQUIRE_GT(lit, dark + 0.08f);
     win->close();
 }
 

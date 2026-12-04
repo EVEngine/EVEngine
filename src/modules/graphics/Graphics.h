@@ -1,6 +1,7 @@
 #pragma once
 #include "common/BorrowedRef.h"
 #include "common/Export.h"
+#include "graphics/TemporalHistory.h"
 
 
 #include <cstdint>
@@ -1023,25 +1024,29 @@ public:
     virtual void beginGBufferPass(int width, int height) = 0;
     /** @brief Queue a GBuffer surface using the currently bound PBR material when present.
      * @param tintA Base-color alpha multiplier for bound PBR materials; legacy RGB packing is unchanged.
+     * @param temporal Motion matrices and previous palette copied before returning.
      * @ownership Mesh and texture are borrowed and must outlive queued GPU work.
      * @thread Render-thread only; material parameters are copied at submission, no callbacks.
      */
     virtual void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                  Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                                  float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f,
-                                 float metallic = 0.f, float tintA = 1.f) = 0;
+                                 float metallic = 0.f, float tintA = 1.f,
+                                 const TemporalSurfaceMotion &temporal = {}) = 0;
     /**
      * @brief GBuffer fill with alpha-cutout discard (card/billboard geometry such as
      * sprite-stack slices): same outputs as drawMeshGBuffer, but transparent
      * texels are discarded so depth/normal follow the silhouette. Bound PBR
      * uses the material cutoff and tintA on Vulkan and WebGPU.
+     * @param temporal Motion matrices and previous palette copied before returning.
      * @ownership Mesh and texture are borrowed through GPU completion.
      * @thread Render-thread only; no callbacks.
      */
     virtual void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                       Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f,
                                       float tintB = 1.f, float motionX = 0.f, float motionY = 0.f,
-                                      float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f) = 0;
+                                      float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f,
+                                      const TemporalSurfaceMotion &temporal = {}) = 0;
     /** @brief Ends g buffer pass. */
     virtual void endGBufferPass() = 0;
 
@@ -1062,12 +1067,30 @@ public:
      * Unsupported if `canvas` is not an offscreen canvas (screen).
      */
     virtual void begin3DFrameToCanvas(Canvas *canvas) = 0;
+    /** @brief Cumulative render-thread diagnostics for offscreen submissions. */
+    struct OffscreenWorkStats {
+        uint64_t submitted = 0;
+        uint64_t completed = 0;
+        uint64_t cpuWaits  = 0;
+        uint64_t cancelled = 0;
+        uint64_t failed    = 0;
+    };
+    /** @brief Return the last observed completion counters without waiting or polling.
+     * @thread Render thread only; values are snapshots, never serialized.
+     */
+    virtual OffscreenWorkStats getOffscreenWorkStats() const { return offscreenWorkStats_; }
     /** @brief Ends 3 d frame to canvas. */
     virtual void end3DFrameToCanvas() = 0;
+    /** @brief Discard an unsubmitted offscreen frame after cancellation or an exception.
+     * @thread Render thread only; no callbacks, GPU waits or resource destruction.
+     * @ownership Drops recording borrows; previously submitted work is unaffected.
+     */
+    virtual void abort3DFrameToCanvas() noexcept = 0;
 
     /**
-     * @brief Return the GPU timestamp duration of the most recently completed
-     * offscreen 3D pass, in milliseconds. Zero means unavailable.
+     * @brief Consume the accumulated GPU duration of newly completed offscreen
+     * passes in milliseconds, without waiting. Zero means none available.
+     * @thread Render thread only; reading consumes this diagnostics interval.
      */
     virtual float getLastOffscreen3DGpuDurationMs() const { return 0.f; }
 
@@ -2290,6 +2313,7 @@ public:
     // &buffers, Texture *texture) = 0;
 
 protected:
+    mutable OffscreenWorkStats offscreenWorkStats_;
     friend class Exposure;
     /** @brief Internal fully overwritten outputs; temporal histories are excluded. */
     enum class FramePostTarget { SpatialAA, Exposure };
@@ -2362,6 +2386,11 @@ protected:
     std::vector<std::pair<WindowDestroyedCallback, void *>> windowDestroyedCallbacks_;
     Shader *currentShader = nullptr;
     Font *currentFont = nullptr;
+    friend class RenderSystem3D;
+    // Render-thread-only reusable clustered outputs, retained to peak concurrent view count.
+    // No cameras/entities are retained; every build resets the complete logical contents.
+    std::vector<std::unique_ptr<ClusteredLightingUpload>>   clusteredViewUploads_;
+    std::unique_ptr<ClusteredLightingUpload>                clusteredCanvasUpload_;
     std::unique_ptr<RenderControl> renderControl_;
     std::shared_ptr<PrimitiveScene>                         primitiveScene_;
     std::unique_ptr<AmbientOcclusion> pipelineAO_;
