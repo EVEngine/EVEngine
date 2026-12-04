@@ -91,54 +91,50 @@ def main() -> int:
                 text = text[:a] + re.sub(r"[^\n]", " ", text[a:b]) + text[b:]
             return text
 
-        for i, (_, _, label) in evpack:
-            print("CASE", i, label, flush=True)
-            result = compile_variant("case-" + str(i), ["asset_evpack"], selected_case(i))
-            if result["c1001"]:
-                a, b, _ = cases[i]
-                for j, (x, y, label) in enumerate(subcases):
-                    if a < x < y < b:
-                        print("SUBCASE", j, label, flush=True)
-                        compile_variant("subcase-" + str(j), ["asset_evpack"], selected_case(i, j))
+        case_index = next(i for i, c in evpack if "compressed content and signature contract" in c[2])
+        subcase_index = next(i for i, c in enumerate(subcases) if "signature policy separates" in c[2])
+        sub_start, sub_end, _ = subcases[subcase_index]
+        body_start = masked.index("{", sub_start)
+        body_end = sub_end - 1
+        isolated = selected_case(case_index, subcase_index)
+        ends = []
+        depth = []
+        for pos in range(body_start + 1, body_end):
+            if masked[pos] in "({[":
+                depth.append(masked[pos])
+            elif masked[pos] in ")}]":
+                depth.pop()
+            elif masked[pos] == ";" and not depth:
+                ends.append(pos + 1)
+        previous = body_start + 1
+        for i, end in enumerate(ends):
+            print("PREFIX", i + 1, original_text[previous:end].strip()[:240], flush=True)
+            prefix = isolated[:end] + re.sub(r"[^\n]", " ", isolated[end:body_end]) + isolated[body_end:]
+            compile_variant("prefix-" + str(i + 1), ["asset_evpack"], prefix)
+            previous = end
 
-        # Construction-only experiments preserve values, ordering and all assertions.
-        old = 'build.variants  = {desktop("high"), desktop("medium")};'
-        assert original_text.count(old) == 1
-        variants = original_text.replace(old, 'build.variants.push_back(desktop("high"));\n    build.variants.push_back(desktop("medium"));')
-        if compile_variant("variant-append", ["asset_evpack"], variants)["exit"] == 0:
-            compile_variant("variant-append-full", None, variants)
-        match = re.search(r"build\.chunks\s*=\s*\{", masked)
-        assert match is not None
-        start = match.end()
-        depth = 1
-        end = start
-        while depth:
-            if masked[end] == "{":
-                depth += 1
-            elif masked[end] == "}":
-                depth -= 1
-            end += 1
-        elements = []
-        item = start
-        depth = 0
-        for pos in range(start, end - 1):
-            if masked[pos] in "{([":
-                depth += 1
-            elif masked[pos] in "})]":
-                depth -= 1
-            elif masked[pos] == "," and depth == 0:
-                elements.append(original_text[item:pos].strip())
-                item = pos + 1
-        elements.append(original_text[item:end - 1].strip())
-        assert len(elements) == 2 and original_text[end] == ";"
-        chunks = original_text[:match.start()] + "\n    ".join("build.chunks.push_back(" + e + ");" for e in elements) + original_text[end + 1:]
-        if compile_variant("chunk-append", ["asset_evpack"], chunks)["exit"] == 0:
-            compile_variant("chunk-append-full", None, chunks)
-        pattern = r"return Result<std::vector<std::uint8_t>>::success\(\{(bytes\.begin\(\).*?)\}\);"
-        range_copy, count = re.subn(pattern, lambda m: "std::vector<std::uint8_t> copied(" + m[1] + ");\n        return Result<std::vector<std::uint8_t>>::success(std::move(copied));", original_text, flags=re.DOTALL)
+        verifier = "std::make_shared<TestVerifier>()"
+        signer = "std::make_shared<TestSigner>()"
+        ranged = "std::make_shared<CountingRangeSource>(signedBytes.value())"
+        assert original_text.count(verifier) == original_text.count(signer) == original_text.count(ranged) == 1
+        candidates = {
+            "verifier-owned": original_text.replace(verifier, "std::shared_ptr<TestVerifier>(std::make_unique<TestVerifier>())"),
+            "signer-owned": original_text.replace(signer, "std::shared_ptr<TestSigner>(std::make_unique<TestSigner>())"),
+            "range-owned": original_text.replace(ranged, "std::shared_ptr<CountingRangeSource>(std::make_unique<CountingRangeSource>(signedBytes.value()))"),
+            "trust-named": original_text.replace("EvpackTrust trust{EvpackSignaturePolicy::RequireTrustedSignature, " + verifier + "};", "auto verifier = " + verifier + ";\n        EvpackTrust trust{EvpackSignaturePolicy::RequireTrustedSignature, std::move(verifier)};"),
+            "signature-named": original_text.replace("REQUIRE(trusted.value().signature().has_value());", "const auto& signature = trusted.value().signature();\n        REQUIRE(signature.has_value());").replace("CHECK_EQ(trusted.value().signature()->algorithm,", "CHECK_EQ(signature->algorithm,"),
+            "range-copy-named": re.sub(r"auto source\s*=\s*std::make_shared<CountingRangeSource>\(signedBytes.value\(\)\);", "auto copiedBytes = signedBytes.value();\n        auto source = std::make_shared<CountingRangeSource>(std::move(copiedBytes));", original_text),
+        }
+        pattern = r"!std::all_of\(signature\.keyId\.begin\(\), signature\.keyId\.end\(\),\s*\[\]\(std::uint8_t value\) \{ return value == 0x2a; \}\)"
+        candidates["verifier-key-loop"], count = re.subn(pattern, "![&signature]() { for (std::uint8_t value : signature.keyId) { if (value != 0x2a) return false; } return true; }()", original_text)
         assert count == 1
-        if compile_variant("named-range-copy", ["asset_evpack"], range_copy)["exit"] == 0:
-            compile_variant("named-range-copy-full", None, range_copy)
+        old_loop = "for (std::size_t i = 0; i < 64; ++i) signature.bytes[i] = digest[i % 32] ^ 0x5a;"
+        assert original_text.count(old_loop) == 1
+        candidates["signer-two-halves"] = original_text.replace(old_loop, "for (std::size_t i = 0; i < 32; ++i) { signature.bytes[i] = digest[i] ^ 0x5a; signature.bytes[i + 32] = digest[i] ^ 0x5a; }")
+        for name, text in candidates.items():
+            assert text != original_text, name
+            if compile_variant(name, ["asset_evpack"], text)["exit"] == 0:
+                compile_variant(name + "-full", None, text)
         compile_variant("baseline-repeat")
     summary = {"schema": "evengine.pr791-arm64-compiler-diagnosis", "version": 1, "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "processor": os.environ.get("PROCESSOR_ARCHITECTURE"), "results": results}
     (output / "results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
