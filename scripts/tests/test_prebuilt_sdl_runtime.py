@@ -14,6 +14,7 @@ class PrebuiltSdlRuntimeTests(unittest.TestCase):
     def configure(self, prefix, linkage="SHARED", build_type="Debug"):
         script = prefix / "validate.cmake"
         script.write_text(
+            'cmake_minimum_required(VERSION 3.21)\n'
             'set(WIN32 TRUE)\n'
             f'set(EVENGINE_MODULE_LINKAGE "{linkage}")\n'
             f'set(CMAKE_BUILD_TYPE "{build_type}")\n'
@@ -62,6 +63,7 @@ class PrebuiltSdlRuntimeTests(unittest.TestCase):
                         (prefix / f"lib/SDL2-static{suffix}.lib").touch()
                     script = prefix / "link.cmake"
                     script.write_text(
+                        'cmake_minimum_required(VERSION 3.21)\n'
                         'set(WIN32 TRUE)\nset(BUILD_PLATFORM webgpu)\n'
                         f'set(CMAKE_BUILD_TYPE {build_type})\n'
                         f'set(EVENGINE_MODULE_LINKAGE {linkage})\n'
