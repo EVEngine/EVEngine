@@ -363,7 +363,9 @@ public:
         EvpackSignature signature;
         signature.algorithm = "test-digest";
         signature.keyId.fill(0x2a);
-        for (std::size_t i = 0; i < 64; ++i) signature.bytes[i] = digest[i % 32] ^ 0x5a;
+        std::transform(digest.begin(), digest.end(), signature.bytes.begin(),
+                       [](std::uint8_t value) { return static_cast<std::uint8_t>(value ^ 0x5a); });
+        std::copy_n(signature.bytes.begin(), digest.size(), signature.bytes.begin() + digest.size());
         return Result<EvpackSignature>::success(std::move(signature));
     }
 };
