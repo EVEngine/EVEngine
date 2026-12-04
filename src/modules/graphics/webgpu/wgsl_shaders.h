@@ -667,9 +667,9 @@ fn cloudShadowFactor(worldPos: vec3f) -> f32 {
 fn sampleShadowCascade(worldPos: vec3f, cascade: i32, bias: f32) -> f32 {
     let lightClip = shadow.lightVP[cascade] * vec4f(worldPos, 1.0);
     let ndc = lightClip.xyz / max(lightClip.w, 1e-6);
-    // Shadow-map vertices mirror clip Y for WebGPU. Undo that mirror when
-    // projecting the shared Vulkan-convention light matrix for sampling.
-    let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+    // Texture UV has a top-left origin, compensating the raster vertex Y flip.
+    // Sampling therefore uses the shared Vulkan-convention light coordinates.
+    let uv = ndc.xy * 0.5 + 0.5;
     let depth = ndc.z;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || depth < 0.0 || depth > 1.0) {
         return 1.0;
@@ -870,7 +870,7 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
                         if (si >= 0 && si <= 3) {
                             let lc = shadow.localVP[si] * vec4f(in.vWorldPos, 1.0);
                             let ndc = lc.xyz / max(lc.w, 1e-4);
-                            let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+                            let uv = ndc.xy * 0.5 + 0.5;
                             let zref = ndc.z - shadow.localBias[si];
                             var vis = 1.0;
                             if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0 && lc.w > 0.0) {
@@ -1183,9 +1183,9 @@ fn shadeLight(n: vec3f, v: vec3f, albedo: vec3f, metallic: f32, rough: f32, l: v
 fn sampleShadowCascade(worldPos: vec3f, cascade: i32, bias: f32) -> f32 {
     let lightClip = shadow.lightVP[cascade] * vec4f(worldPos, 1.0);
     let ndc = lightClip.xyz / max(lightClip.w, 1e-6);
-    // Shadow-map vertices mirror clip Y for WebGPU. Undo that mirror when
-    // projecting the shared Vulkan-convention light matrix for sampling.
-    let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+    // Texture UV has a top-left origin, compensating the raster vertex Y flip.
+    // Sampling therefore uses the shared Vulkan-convention light coordinates.
+    let uv = ndc.xy * 0.5 + 0.5;
     let depth = ndc.z;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || depth < 0.0 || depth > 1.0) {
         return 1.0;
@@ -1309,6 +1309,8 @@ fn applyClusteredNormalMap(nInput: vec3f, mapSample: vec3f, dp1: vec3f, dp2: vec
 fn fs_main(in: FSIn) -> @location(0) vec4f {
     let uvDx = dpdx(in.vUV);
     let uvDy = dpdy(in.vUV);
+    let worldDx = dpdx(in.vWorldPos);
+    let worldDy = dpdy(in.vWorldPos);
     var nGeom = normalize(in.vNormal);
     let v = normalize(in.vCameraPos - in.vWorldPos);
     if (dot(nGeom, v) < 0.0) { nGeom = -nGeom; }
@@ -1342,7 +1344,7 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
     }
     var n = nGeom;
     if (length(nSmp - vec3f(0.5, 0.5, 1.0)) > 0.04) {
-        n = applyClusteredNormalMap(n, nSmp, dpdx(in.vWorldPos), dpdy(in.vWorldPos), uvDx, uvDy);
+        n = applyClusteredNormalMap(n, nSmp, worldDx, worldDy, uvDx, uvDy);
     }
     var emissive = vec3f(0.0);
     let decalPos = clamp(vec2<i32>(in.fragCoord.xy), vec2<i32>(0),
@@ -1392,7 +1394,7 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
                     if (si >= 0 && si <= 3) {
                         let lc = shadow.localVP[si] * vec4f(in.vWorldPos, 1.0);
                         let ndc = lc.xyz / max(lc.w, 1e-4);
-                        let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+                        let uv = ndc.xy * 0.5 + 0.5;
                         let zref = ndc.z - shadow.localBias[si];
                         var vis = 1.0;
                         if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0 && lc.w > 0.0) {
@@ -1556,7 +1558,10 @@ fn fs_main(@location(0) uv: vec2f, @builtin(position) fragCoord: vec4f) {
 
 // ---- GBuffer pass (normal / linear-depth / albedo) -------------------------
 /** @brief Immutable shader source. @borrowed Static storage; valid for the process lifetime. */
-inline const char* kMesh3DGbufferVertWgsl = R"wgsl(
+inline const char *kMesh3DGbufferVertWgsl = R"wgsl(
+struct TemporalSurface { previousMvp: mat4x4f, staticPreviousMvp: mat4x4f, info: vec4f, };
+@group(1) @binding(0) var<storage, read> temporalSurfaces: array<TemporalSurface>;
+@group(1) @binding(1) var<storage, read> previousBones: array<mat4x4f>;
 @group(0) @binding(3) var<storage, read> skinBones: array<mat4x4f>;
 
 /** @brief VSIn public API. */
@@ -1580,6 +1585,8 @@ struct VSOut {
     @location(0) vNormal: vec3f,
     @location(1) vNdcZ: f32,
     @location(2) vUV: vec2f,
+    @location(5) previousClip: vec4f,
+    @location(6) staticClip: vec4f,
 };
 @group(0) @binding(0) var<uniform> pc: Push;
 /** @brief Inverse gbuffer model. */
@@ -1603,6 +1610,8 @@ fn vs_main(in: VSIn) -> VSOut {
     var out: VSOut;
     var localPos = vec4f(in.pos, 1.0);
     var localNormal = in.normal;
+    var previousPosition = localPos;
+    let temporal = temporalSurfaces[u32(pc.skinInfo.z)];
     if (pc.skinInfo.x > 0.5) {
         var weights = in.weights;
         if (pc.skinInfo.y < 3.5) { weights.z = 0.0; weights.w = 0.0; }
@@ -1613,8 +1622,26 @@ fn vs_main(in: VSIn) -> VSOut {
                  + weights.y * skinBones[in.joints.y]
                  + weights.z * skinBones[in.joints.z]
                  + weights.w * skinBones[in.joints.w];
+        if (temporal.info.z > 0.5) {
+            var previousPose = mat4x4f();
+            var total = 0.0;
+            for(var i = 0u; i < 4u; i++) {
+                if(weights[i] > 0.0 && in.joints[i] < u32(pc.skinInfo.x)) {
+                    previousPose += weights[i] * previousBones[u32(temporal.info.w) + in.joints[i]];
+                    total += weights[i];
+                }
+            }
+            if(total > 0.0) { previousPosition = (previousPose * (1.0 / total)) * previousPosition; }
+        }
         localPos = skin * localPos;
         localNormal = mat3x3f(skin[0].xyz, skin[1].xyz, skin[2].xyz) * localNormal;
+    }
+    out.previousClip = vec4f(temporal.info.xy * 2.0, temporal.info.z, 1.0);
+    out.staticClip = vec4f(0.0, 0.0, 0.0, 1.0);
+    if(temporal.info.z > 0.5) {
+        out.previousClip = temporal.previousMvp * previousPosition;
+        out.staticClip = temporal.staticPreviousMvp * localPos;
+        out.previousClip.z = 1.0;
     }
     out.pos = pc.mvp * localPos;
     // WebGPU NDC is Y-up; mirror the Vulkan-convention clip Y.
@@ -1628,13 +1655,15 @@ fn vs_main(in: VSIn) -> VSOut {
 )wgsl";
 
 /** @brief Immutable GBuffer fill WGSL. @borrowed Static storage; valid for the process lifetime. */
-inline const char* kMesh3DGbufferFragWgsl = R"wgsl(
+inline const char *kMesh3DGbufferFragWgsl = R"wgsl(
 /** @brief FSIn public API. */
 struct FSIn {
     @builtin(position) position: vec4f,
     @location(0) vNormal: vec3f,
     @location(1) vNdcZ: f32,
     @location(2) vUV: vec2f,
+    @location(5) previousClip: vec4f,
+    @location(6) staticClip: vec4f,
 };
 /** @brief Push public API. */
 struct Push {
@@ -1664,15 +1693,18 @@ fn fs_main(in: FSIn) -> GBufOut {
     let ndc = clamp(in.position.z, 0.0, 1.0);
     let eyeZ = nearZ * farZ / max(farZ - ndc * (farZ - nearZ), 1e-6);
     let linear = clamp((eyeZ - nearZ) / (farZ - nearZ), 0.0, 1.0);
-    let packedMotion = u32(pc.clip.w + 0.5);
-    let motion = (vec2f(f32(packedMotion & 4095u), f32((packedMotion >> 12u) & 4095u)) - 2047.0) / 2047.0;
+    var motion = vec3f(0.0);
+    if(in.previousClip.z >= 0.0 && in.previousClip.w > 1e-6 && in.staticClip.w > 1e-6) {
+        let velocity = (in.previousClip.xy / in.previousClip.w - in.staticClip.xy / in.staticClip.w) * 0.5;
+        if(all(abs(velocity) <= vec2f(1.0))) { motion = vec3f(velocity, 1.0); }
+    }
     let packedTint = bitcast<u32>(pc.clip.z);
     // Phase B packing: tint RGB6 | rough7 | metal7 (matches Vulkan drawMeshGBuffer).
     let roughness = f32((packedTint >> 18u) & 127u) / 127.0;
     let metallic = f32((packedTint >> 25u) & 127u) / 127.0;
     let pbrLegacy = (u32(roughness * 7.0 + 0.5) & 7u) | ((u32(metallic * 7.0 + 0.5) & 7u) << 3u);
     out.normal = vec4f(in.vNormal * 0.5 + 0.5, f32(pbrLegacy) / 255.0);
-    out.depthColor = vec4f(linear, clamp(motion * 0.5 + 0.5, vec2f(0.0), vec2f(1.0)), 1.0);
+    out.depthColor = vec4f(linear, motion);
     let tint = vec3f(f32(packedTint & 63u), f32((packedTint >> 6u) & 63u),
                      /** @brief F 32. */
                      f32((packedTint >> 12u) & 63u)) / 63.0;
@@ -1684,13 +1716,15 @@ fn fs_main(in: FSIn) -> GBufOut {
 )wgsl";
 
 /** @brief Immutable GBuffer alpha-cutout WGSL. @borrowed Static storage; valid for the process lifetime. */
-inline const char* kMesh3DGbufferAlphaFragWgsl = R"wgsl(
+inline const char *kMesh3DGbufferAlphaFragWgsl = R"wgsl(
 /** @brief FSIn public API. */
 struct FSIn {
     @builtin(position) position: vec4f,
     @location(0) vNormal: vec3f,
     @location(1) vNdcZ: f32,
     @location(2) vUV: vec2f,
+    @location(5) previousClip: vec4f,
+    @location(6) staticClip: vec4f,
 };
 /** @brief Push public API. */
 struct Push {
@@ -1721,14 +1755,17 @@ fn fs_main(in: FSIn) -> GBufOut {
     let ndc = clamp(in.position.z, 0.0, 1.0);
     let eyeZ = nearZ * farZ / max(farZ - ndc * (farZ - nearZ), 1e-6);
     let linear = clamp((eyeZ - nearZ) / (farZ - nearZ), 0.0, 1.0);
-    let packedMotion = u32(pc.clip.w + 0.5);
-    let motion = (vec2f(f32(packedMotion & 4095u), f32((packedMotion >> 12u) & 4095u)) - 2047.0) / 2047.0;
+    var motion = vec3f(0.0);
+    if(in.previousClip.z >= 0.0 && in.previousClip.w > 1e-6 && in.staticClip.w > 1e-6) {
+        let velocity = (in.previousClip.xy / in.previousClip.w - in.staticClip.xy / in.staticClip.w) * 0.5;
+        if(all(abs(velocity) <= vec2f(1.0))) { motion = vec3f(velocity, 1.0); }
+    }
     let packedTint = bitcast<u32>(pc.clip.z);
     let roughness = f32((packedTint >> 18u) & 127u) / 127.0;
     let metallic = f32((packedTint >> 25u) & 127u) / 127.0;
     let pbrLegacy = (u32(roughness * 7.0 + 0.5) & 7u) | ((u32(metallic * 7.0 + 0.5) & 7u) << 3u);
     out.normal = vec4f(in.vNormal * 0.5 + 0.5, f32(pbrLegacy) / 255.0);
-    out.depthColor = vec4f(linear, clamp(motion * 0.5 + 0.5, vec2f(0.0), vec2f(1.0)), 1.0);
+    out.depthColor = vec4f(linear, motion);
     let tint = vec3f(f32(packedTint & 63u), f32((packedTint >> 6u) & 63u),
                      /** @brief F 32. */
                      f32((packedTint >> 12u) & 63u)) / 63.0;
@@ -2194,7 +2231,7 @@ fn vs_main(@builtin(vertex_index) vid: u32) -> VSOut {
  * PBR + CSM + clustered points; mirrors Vulkan deferred_lighting.frag).
  * @borrowed Static storage; valid for the process lifetime.
  */
-inline const char* kDeferredLightingFragWgsl = R"wgsl(
+inline const char *kDeferredLightingFragWgsl = R"wgsl(
 /** @brief Light3D public API. */
 struct Light3D {
     posRadius: vec4f,
@@ -2294,7 +2331,7 @@ fn shadeLight(n: vec3f, v: vec3f, l: vec3f, rad: vec3f, albedo: vec3f, metallic:
 fn sampleShadowCascade(worldPos: vec3f, cascade: i32, biasAmt: f32) -> f32 {
     let lightClip = shadow.lightVP[cascade] * vec4f(worldPos, 1.0);
     let ndc = lightClip.xyz / max(lightClip.w, 1e-6);
-    let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+    let uv = ndc.xy * 0.5 + 0.5;
     let depth = ndc.z;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || depth < 0.0 || depth > 1.0) {
         return 1.0;
@@ -2359,9 +2396,9 @@ fn fs_main(in: FSIn) -> FSOut {
     if (hwZ >= 0.9999) {
         discard;
     }
-    // WebGPU fragCoord origin is top-left (Y down); NDC is Y-up. GBuffer fill
-    // also mirrors clip Y, so reconstruct with the same WebGPU NDC.
-    let clip = vec4f(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, hwZ, 1.0);
+    // invViewProj is the shared Vulkan-convention matrix. Undo rasterization
+    // using Y-down coordinates; the vertex shader's WebGPU Y flip is not in it.
+    let clip = vec4f(uv * 2.0 - 1.0, hwZ, 1.0);
     let worldH = ubo.invViewProj * clip;
     let worldPos = worldH.xyz / max(worldH.w, 1e-6);
 
@@ -2411,7 +2448,7 @@ fn fs_main(in: FSIn) -> FSOut {
                     if (si >= 0 && si <= 3) {
                         let lc = shadow.localVP[si] * vec4f(worldPos, 1.0);
                         let ndc = lc.xyz / max(lc.w, 1e-4);
-                        let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+                        let uv = ndc.xy * 0.5 + 0.5;
                         let zref = ndc.z - shadow.localBias[si];
                         var vis = 1.0;
                         if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0 && lc.w > 0.0) {

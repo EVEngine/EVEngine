@@ -49,12 +49,14 @@ void Graphics::drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) {
         return a.sequence < b.sequence;
     });
 
-    auto &buffers   = offscreen ? offscreenPrimitive3DBufs : currentFrame2DBuffers().primitive3DBufs;
-    auto &drawIndex = offscreen ? offscreenPrimitive3DDrawIndex : currentFrame2DBuffers().primitive3DDrawIndex;
+    auto &buffers =
+        offscreen ? offscreen3DSlots_[offscreen3DSlot_].primitives : currentFrame2DBuffers().primitive3DBufs;
+    auto &drawIndex =
+        offscreen ? offscreen3DSlots_[offscreen3DSlot_].primitiveIndex : currentFrame2DBuffers().primitive3DDrawIndex;
     if (drawIndex == buffers.size()) buffers.emplace_back();
     // Earlier submissions still reference their buffers until this frame's fence.
     auto                   &buffer = buffers[drawIndex++];
-    const vk::CommandBuffer cb     = offscreen ? offscreen3DCB : currentPresentCb();
+    const vk::CommandBuffer cb     = offscreen ? offscreen3DCommand() : currentPresentCb();
     const uint32_t          targetWidth =
         offscreen ? static_cast<uint32_t>(offscreen3DCanvas->getWidth()) : swapchain.extent.width;
     const uint32_t targetHeight =

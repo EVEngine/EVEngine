@@ -2,6 +2,8 @@
 
 #include "common/Export.h"
 #include "common/Module.h"
+#include "touch/Controls.h"
+#include "touch/Gestures.h"
 
 #include <vector>
 #include <limits>
@@ -41,11 +43,34 @@ public:
 
 	/** @brief Number of currently active touches. */
 	int getTouchCount() const { return int(getTouches().size()); }
-	/** @brief X position of the touch at dense index, or NaN if out of range. */
-	double getTouchX(int index) const;
-	/** @brief Y position of the touch at dense index, or NaN if out of range. */
-	double getTouchY(int index) const;
+        /** @brief X pixel position at dense index; throws Exception if out of range. */
+        double getTouchX(int index) const;
+        /** @brief Y pixel position at dense index; throws Exception if out of range. */
+        double getTouchY(int index) const;
 
+        /** @brief Borrow recognizer on owner thread; valid until this module is destroyed. No callbacks. */
+        GestureRecognizer& gestures() { return gestures_; }
+        /** @brief Sample platform input time and publish owning gesture events for this frame; owner thread only. */
+        void updateGestures();
+        /** @brief Borrow this frame's event snapshot until next updateGestures; main thread only. */
+        const std::vector<GestureEvent>& getGestures() const { return gestureFrame_; }
+        /** @brief Cancel contacts and control capture on focus loss; no callbacks. */
+        void cancelGestures();
+        /** @brief Borrow the module-owned primary screen joystick until module destruction; owner thread only. */
+        TouchJoystick& joystick() { return joystick_; }
+        /** @brief Borrow the module-owned primary screen button until module destruction; owner thread only. */
+        TouchButton& button() { return button_; }
+        /** @brief Route a pixel-space sample through enabled controls, then gestures; main thread only. */
+        [[nodiscard]] TouchAdmission submitContact(const ContactSample& sample);
+        /** @brief Enable or disable primary screen controls; changing mode cancels all active captures. */
+        void enableControls(bool enabled);
+
+    private:
+        GestureRecognizer         gestures_;
+        std::vector<GestureEvent> gestureFrame_;
+        TouchJoystick             joystick_;
+        TouchButton               button_;
+        bool                      controlsEnabled_ = false;
 };  // Touch
 
 } // eve::touch

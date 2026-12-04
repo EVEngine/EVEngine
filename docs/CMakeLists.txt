@@ -14,7 +14,7 @@ endif()
 if(NOT DEFINED EVENGINE_MAJOR_VERSION)
     set(EVENGINE_MAJOR_VERSION "0")
     set(EVENGINE_MINOR_VERSION "7")
-    set(EVENGINE_PATCH_VERSION "0")
+    set(EVENGINE_PATCH_VERSION "1")
 endif()
 
 get_filename_component(DOC_SOURCE_ROOT "${DOC_SOURCE_ROOT}" ABSOLUTE)
@@ -59,6 +59,16 @@ file(MAKE_DIRECTORY
     "${_doc_pages_dir}/docs/usr/modules"
     "${_doc_pages_dir}/docs/dev")
 
+# Source files and examples are referenced from Markdown but are not published
+# as raw files alongside the generated HTML.
+function(_doc_link_repository_files variable)
+    set(_doc_content "${${variable}}")
+    string(REGEX REPLACE "]\\((\\.\\./)+(src|examples|test|tools|scripts|cmake)/"
+        "](https://github.com/EVEngine/EVEngine/blob/dev/\\2/"
+        _doc_content "${_doc_content}")
+    set(${variable} "${_doc_content}" PARENT_SCOPE)
+endfunction()
+
 # User guide root: EVEngine 用户指南 -> language tutorial / module handbook /
 # trimming / conventions.
 file(READ "${DOC_TOP_DIR}/usr/README.md" _doc_usr_readme ENCODING UTF-8)
@@ -66,12 +76,18 @@ string(REPLACE "](../en/usr/README.md)" "](@ref usr_guide_en)"
     _doc_usr_readme "${_doc_usr_readme}")
 file(WRITE "${_doc_pages_dir}/docs/usr/README.md"
     "\\page usr_guide EVEngine 用户指南\n\n"
+    "\\subpage usr_game_development\n\n"
     "\\subpage usr_evescript\n\n"
     "\\subpage usr_modules\n\n"
     "\\subpage usr_save\n\n"
     "\\subpage usr_trimming\n\n"
     "\\subpage usr_conventions\n\n"
     "${_doc_usr_readme}")
+
+file(READ "${DOC_TOP_DIR}/usr/GAME_DEVELOPMENT.md" _doc_game_development ENCODING UTF-8)
+_doc_link_repository_files(_doc_game_development)
+file(WRITE "${_doc_pages_dir}/docs/usr/GAME_DEVELOPMENT.md"
+    "\\page usr_game_development 完整游戏开发教程\n\n${_doc_game_development}")
 
 # EveScript language and migration tutorial.
 file(READ "${DOC_TOP_DIR}/usr/EVESCRIPT.md" _doc_evescript ENCODING UTF-8)
@@ -153,6 +169,32 @@ set(_doc_module_pages
     "voxel.md|mod_voxel|体素（Voxel）"
     "weather.md|mod_weather|天气模块"
     "window.md|mod_window|窗口模块")
+# Keep established page IDs and titles. Discover additional chapters and topics
+# from the guide tree so new Markdown pages reach the published site.
+set(_doc_registered_modules "")
+foreach(_doc_spec IN LISTS _doc_module_pages)
+    string(REGEX REPLACE "\\|.*$" "" _doc_name "${_doc_spec}")
+    list(APPEND _doc_registered_modules "${_doc_name}")
+endforeach()
+file(GLOB_RECURSE _doc_module_sources
+    RELATIVE "${DOC_TOP_DIR}/usr/modules" "${DOC_TOP_DIR}/usr/modules/*.md")
+foreach(_doc_name IN LISTS _doc_module_sources)
+    if(_doc_name IN_LIST _doc_registered_modules)
+        continue()
+    endif()
+    string(REGEX REPLACE "\\.md$" "" _doc_slug "${_doc_name}")
+    string(REGEX REPLACE "[^A-Za-z0-9_]" "_" _doc_slug "${_doc_slug}")
+    file(STRINGS "${DOC_TOP_DIR}/usr/modules/${_doc_name}" _doc_title
+        ENCODING UTF-8 REGEX "^# " LIMIT_COUNT 1)
+    if(_doc_title)
+        string(REGEX REPLACE "^# " "" _doc_title "${_doc_title}")
+    else()
+        set(_doc_title "${_doc_name}")
+    endif()
+    string(REPLACE ";" "\\;" _doc_title "${_doc_title}")
+    list(APPEND _doc_module_pages "${_doc_name}|mod_${_doc_slug}|${_doc_title}")
+endforeach()
+
 foreach(_doc_spec IN LISTS _doc_module_pages)
     string(REPLACE "|" ";" _doc_parts "${_doc_spec}")
     list(GET _doc_parts 0 _doc_name)
@@ -160,6 +202,9 @@ foreach(_doc_spec IN LISTS _doc_module_pages)
     list(GET _doc_parts 2 _doc_title)
     file(READ "${DOC_TOP_DIR}/usr/modules/${_doc_name}" _doc_content
         ENCODING UTF-8)
+    _doc_link_repository_files(_doc_content)
+    get_filename_component(_doc_relative_dir "${_doc_name}" DIRECTORY)
+    file(MAKE_DIRECTORY "${_doc_pages_dir}/docs/usr/modules/${_doc_relative_dir}")
     file(WRITE "${_doc_pages_dir}/docs/usr/modules/${_doc_name}"
         "\\page ${_doc_id} ${_doc_title}\n\n${_doc_content}")
 endforeach()
@@ -180,6 +225,8 @@ set(_doc_english_pages
     "usr/modules/window.md|mod_window_en|Window"
     "usr/modules/keyboard.md|mod_keyboard_en|Keyboard"
     "usr/modules/mouse.md|mod_mouse_en|Mouse"
+    "usr/modules/animation.md|mod_animation_en|Animation"
+    "usr/modules/physics.md|mod_physics_en|Physics"
     "usr/modules/filesystem.md|mod_filesystem_en|Files and Hot Reload"
     "usr/modules/entity.md|mod_entity_en|Script ECS"
     "usr/modules/graphics.md|mod_graphics_en|Graphics: Getting Started"
@@ -250,6 +297,48 @@ file(APPEND "${_doc_pages_dir}/docs/en/dev/README.md"
     "\n\n${_doc_developer_subpages}")
 
 # ---------------------------------------------------------------------------
+# Doxygen's implicit Markdown references can resolve to file-reference pages
+# instead of the explicit page ID. Use the wrapper ID for published guides.
+# Repository links preserve GitHub heading anchors and point to guides that
+# do not have a wrapper.
+file(GLOB_RECURSE _doc_wrappers "${_doc_pages_dir}/docs/*.md")
+foreach(_doc_wrapper IN LISTS _doc_wrappers)
+    file(READ "${_doc_wrapper}" _doc_content ENCODING UTF-8)
+    get_filename_component(_doc_wrapper_dir "${_doc_wrapper}" DIRECTORY)
+    file(RELATIVE_PATH _doc_source_dir "${_doc_pages_dir}" "${_doc_wrapper_dir}")
+    string(REGEX MATCHALL "\\([^ ()\n]+\\.md(#[^ ()\n]*)?\\)" _doc_links "${_doc_content}")
+    list(REMOVE_DUPLICATES _doc_links)
+    foreach(_doc_link IN LISTS _doc_links)
+        string(REGEX REPLACE "^\\(([^#)]+)(#[^)]*)?\\)$" "\\1" _doc_target "${_doc_link}")
+        if(IS_ABSOLUTE "${_doc_target}" OR _doc_target MATCHES "^[A-Za-z][A-Za-z0-9+.-]*:")
+            continue()
+        endif()
+        get_filename_component(_doc_target_path
+            "${DOC_SOURCE_ROOT}/${_doc_source_dir}/${_doc_target}" ABSOLUTE)
+        if(NOT EXISTS "${_doc_target_path}")
+            continue()
+        endif()
+        file(RELATIVE_PATH _doc_repo_path "${DOC_SOURCE_ROOT}" "${_doc_target_path}")
+        if(_doc_repo_path MATCHES "^\\.\\./")
+            continue()
+        endif()
+        set(_doc_target_wrapper "${_doc_pages_dir}/${_doc_repo_path}")
+        if(EXISTS "${_doc_target_wrapper}" AND NOT _doc_link MATCHES "#")
+            file(STRINGS "${_doc_target_wrapper}" _doc_target_header LIMIT_COUNT 1)
+            if(_doc_target_header MATCHES "^\\\\page ([A-Za-z0-9_]+) ")
+                string(REPLACE "]${_doc_link}" "](@ref ${CMAKE_MATCH_1})"
+                    _doc_content "${_doc_content}")
+                continue()
+            endif()
+        endif()
+        string(REGEX MATCH "#[^)]*" _doc_fragment "${_doc_link}")
+        string(REPLACE "]${_doc_link}"
+            "](https://github.com/EVEngine/EVEngine/blob/dev/${_doc_repo_path}${_doc_fragment})"
+            _doc_content "${_doc_content}")
+    endforeach()
+    file(WRITE "${_doc_wrapper}" "${_doc_content}")
+endforeach()
+
 # Static sidebar navigation (plain HTML, no JavaScript).
 #
 # The doxygen treeview is rendered by JavaScript, which can be unavailable in
@@ -257,7 +346,7 @@ file(APPEND "${_doc_pages_dir}/docs/en/dev/README.md"
 # so "home / user guide / module handbook" is always visible and clickable.
 # ---------------------------------------------------------------------------
 set(_doc_sidebar_groups
-    "usr_env|运行环境与输入|mod_window,mod_event,mod_rx,mod_timer,mod_system,mod_keyboard,mod_mouse,mod_touch,mod_joystick"
+    "usr_env|运行环境与输入|mod_window,mod_event,mod_rx,mod_timer,mod_os,mod_keyboard,mod_mouse,mod_touch,mod_joystick"
     "usr_assets|资源与 I/O|mod_filesystem,mod_data,mod_image,mod_font,mod_i18n,mod_sound,mod_audio,mod_model3d,mod_network"
     "usr_gameplay|游戏玩法|mod_entity,mod_physics,mod_map,mod_particles,mod_animation,mod_climbing,mod_rpg,mod_inventory,mod_cardgame,mod_building,mod_procgen"
     "usr_scene|表现与场景|mod_graphics,mod_voxel,mod_spritestack,mod_daynight,mod_weather,mod_ui,mod_scene"
@@ -274,6 +363,7 @@ endforeach()
 set(_doc_sidebar_html
     "<a href=\"index.html\">首页</a>"
     "<a href=\"usr_guide.html\">用户指南</a>"
+    "<a href=\"usr_game_development.html\">完整游戏开发教程</a>"
     "<a href=\"usr_guide_en.html\">English user guide</a>"
     "<a href=\"dev_guide_en.html\">English developer guide</a>"
     "<details open><summary>模块使用手册</summary>")

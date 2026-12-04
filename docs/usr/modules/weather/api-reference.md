@@ -7,19 +7,19 @@
 
 ## 接收者见绑定源码
 
-- `getFogColorB()` → `float`；[绑定实现 L800](../../../../src/modules/weather/Weather.cpp#L800)。
-- `getFogColorG()` → `float`；[绑定实现 L799](../../../../src/modules/weather/Weather.cpp#L799)。
-- `getFogColorR()` → `float`；[绑定实现 L798](../../../../src/modules/weather/Weather.cpp#L798)。
-- `getFogDensity()` → `float`；[绑定实现 L802](../../../../src/modules/weather/Weather.cpp#L802)。
-- `getName()` → `string`；[绑定实现 L746](../../../../src/modules/weather/Weather.cpp#L746)。
-- `getPreset()` → `string`；[绑定实现 L750](../../../../src/modules/weather/Weather.cpp#L750)。
-- `getSkyColorB()` → `float`；[绑定实现 L794](../../../../src/modules/weather/Weather.cpp#L794)。
-- `getSkyColorG()` → `float`；[绑定实现 L793](../../../../src/modules/weather/Weather.cpp#L793)。
-- `getSkyColorR()` → `float`；[绑定实现 L792](../../../../src/modules/weather/Weather.cpp#L792)。
-- `getSunIntensity()` → `float`；[绑定实现 L796](../../../../src/modules/weather/Weather.cpp#L796)。
-- `getWindDirection()` → `float`；[绑定实现 L756](../../../../src/modules/weather/Weather.cpp#L756)。
-- `init(gfx: Graphics)` → `void`；[绑定实现 L747](../../../../src/modules/weather/Weather.cpp#L747)。
-- `isLightningEnabled()` → `bool`；[绑定实现 L788](../../../../src/modules/weather/Weather.cpp#L788)。
+- `getFogColorB()` → `float`；[绑定实现 L702](../../../../src/modules/weather/Weather.cpp#L702)。
+- `getFogColorG()` → `float`；[绑定实现 L701](../../../../src/modules/weather/Weather.cpp#L701)。
+- `getFogColorR()` → `float`；[绑定实现 L700](../../../../src/modules/weather/Weather.cpp#L700)。
+- `getFogDensity()` → `float`；[绑定实现 L704](../../../../src/modules/weather/Weather.cpp#L704)。
+- `getName()` → `string`；[绑定实现 L648](../../../../src/modules/weather/Weather.cpp#L648)。
+- `getPreset()` → `string`；[绑定实现 L652](../../../../src/modules/weather/Weather.cpp#L652)。
+- `getSkyColorB()` → `float`；[绑定实现 L696](../../../../src/modules/weather/Weather.cpp#L696)。
+- `getSkyColorG()` → `float`；[绑定实现 L695](../../../../src/modules/weather/Weather.cpp#L695)。
+- `getSkyColorR()` → `float`；[绑定实现 L694](../../../../src/modules/weather/Weather.cpp#L694)。
+- `getSunIntensity()` → `float`；[绑定实现 L698](../../../../src/modules/weather/Weather.cpp#L698)。
+- `getWindDirection()` → `float`；[绑定实现 L658](../../../../src/modules/weather/Weather.cpp#L658)。
+- `init(gfx: Graphics)` → `void`；[绑定实现 L649](../../../../src/modules/weather/Weather.cpp#L649)。
+- `isLightningEnabled()` → `bool`；[绑定实现 L690](../../../../src/modules/weather/Weather.cpp#L690)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

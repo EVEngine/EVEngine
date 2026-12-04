@@ -20,7 +20,8 @@ It covers local embeddings, the HNSW index, natural-text MCP setup and spatial e
 | --- | --- | --- |
 | Windows | `eve-sdk-win32-<version>.zip` | Windows 10/11 x64 |
 | Linux | `eve-sdk-linux-<version>.zip` | Ubuntu 20.04+ or equivalent, with a Vulkan driver |
-| macOS | `eve-sdk-macosx-<version>.zip` | macOS 12+, Apple Silicon / Intel; bundled MoltenVK |
+| macOS ARM64 | `eve-sdk-macosx-arm64-<version>.zip` | macOS 13.3+, Apple Silicon, bundled MoltenVK |
+| macOS x86_64 | `eve-sdk-macosx-x86_64-<version>.zip` | macOS 13.3+, Intel, bundled MoltenVK |
 | Android | `eve-sdk-android-<version>.zip` | Assemble an arm64 APK on a development machine |
 | iOS | `eve-sdk-ios-<version>.zip` | Assemble an arm64 app on macOS |
 

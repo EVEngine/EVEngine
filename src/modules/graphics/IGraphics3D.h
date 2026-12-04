@@ -1,4 +1,5 @@
 #pragma once
+#include "graphics/TemporalHistory.h"
 
 // Narrow 3D-rendering interface of the Graphics backend.
 // Consumers (voxel, model3d render paths, scene preview) depend on this
@@ -58,6 +59,11 @@ public:
     virtual void begin3DFrameToCanvas(Canvas *canvas) = 0;
     /** @brief Ends 3 d frame to canvas. */
     virtual void end3DFrameToCanvas() = 0;
+    /** @brief Discard an unsubmitted offscreen frame after cancellation or an exception.
+     * @thread Render thread only; no callbacks, GPU waits or resource destruction.
+     * @ownership Drops recording borrows; previously submitted work is unaffected.
+     */
+    virtual void abort3DFrameToCanvas() noexcept = 0;
 
     /**
      * @brief Submits an owning frame-local primitive canvas into the active 3D pass.
@@ -147,21 +153,25 @@ public:
     virtual void beginGBufferPass(int width, int height) = 0;
     /** @brief Queue a GBuffer surface using the currently bound PBR material when present.
      * @param tintA Base-color alpha multiplier for bound PBR materials; legacy RGB packing is unchanged.
+     * @param temporal Motion matrices and previous palette copied before returning; render-thread only.
      * @ownership Mesh and texture are borrowed and must outlive queued GPU work.
      * @thread Render-thread only; material parameters are copied at submission, no callbacks.
      */
     virtual void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                  Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                                  float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f,
-                                 float metallic = 0.f, float tintA = 1.f) = 0;
+                                 float metallic = 0.f, float tintA = 1.f,
+                                 const TemporalSurfaceMotion &temporal = {}) = 0;
     /** @brief Queue a masked GBuffer surface; bound PBR uses the material cutoff and tintA.
+     * @param temporal Motion matrices and previous palette copied before returning; render-thread only.
      * @ownership Mesh and texture are borrowed through GPU completion.
      * @thread Render-thread only; no callbacks.
      */
     virtual void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                       Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f,
                                       float tintB = 1.f, float motionX = 0.f, float motionY = 0.f,
-                                      float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f) = 0;
+                                      float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f,
+                                      const TemporalSurfaceMotion &temporal = {}) = 0;
     /** @brief Ends g buffer pass. */
     virtual void endGBufferPass() = 0;
 
