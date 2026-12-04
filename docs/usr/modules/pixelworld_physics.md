@@ -43,3 +43,26 @@ non-solid materials, enforce candidate-cell budgets and use deterministic cell t
 Sweep tests straight faces and rounded cell corners, so diagonal corner motion does not inherit
 the false positives of a merely expanded AABB. These queries return owning value receipts and
 retain no PixelWorld or Physics pointer across calls.
+
+## Scripted collapse
+
+Instantiate `eve.PixelFragmentSession()` after loading `pixelworldPhysics`.
+Call `detach(physicsWorld, pixelWorld, minX, minY, maxX, maxY, supportY)` after
+terrain edits. It returns a standard Result whose value counts newly created
+bodies. Bounds are inclusive, each side is limited to 128 cells, and components
+smaller than four cells remain terrain. The session caps active debris
+at 32 bodies and 4096 solid cells. Components outside its budget or rejected by
+Box2D are put back in their original terrain cells.
+
+Update the terrain cache before advancing Box2D and call
+`settle(physicsWorld, pixelWorld)` afterward. Its Result value reports the
+number of bodies rasterized. Occupied target cells leave the fragment active
+for a later attempt. `renderCells(physicsWorld)` returns flat world-space
+`[x, y, materialId, ...]` triples. Each call scans the active fragment bitmaps
+and allocates an owning script array.
+
+Use the session on the simulation thread with the same world pair while
+fragments are active. Its bitmaps belong to the session and its bodies belong
+to the Physics world. Call `clear(physicsWorld)` and check the Result before
+resetting the experiment or releasing the session while its Physics world is
+live. The Physics world destroys its owned bodies on teardown.

@@ -13,7 +13,7 @@ local materials = [
     ["stone", "5", 1], ["fire", "6", 5], ["acid", "7", 12], ["gunpowder", "8", 11],
     ["lava", "9", 9], ["ice", "0", 8], ["steam", "", 6], ["smoke", "", 10]
 ];
-local scenes = ["Reservoir", "Furnace", "Impact", "Empty"];
+local scenes = ["Reservoir", "Furnace", "Impact", "Empty", "Spillway"];
 local tools = ["Paint", "Erase", "Heat", "Chill", "Blast", "Launch"];
 local toolHints = ["Drag to deposit cells", "Drag to remove cells", "Click or drag to heat",
                    "Click or drag to cool", "Click to blast terrain", "Drag toward the target"];
@@ -38,21 +38,36 @@ persist aim = null;
 persist bodies = [];
 persist flashes = [];
 persist showDiagnostics = false;
+persist fragments = null;
+persist spillway = null;
+persist waterEnabled = true;
+persist fallingCount = 0;
+persist collapsePending = false;
+
+local function checked(result) {
+    if (!result.ok) throw result.status.summary;
+    return result.value;
+}
 
 function resetScene() {
+    if (fragments != null) checked(fragments.clear(physicsWorld));
     foreach (entry in bodies) physicsWorld.destroyBody(entry.body);
     bodies.clear();
     flashes.clear();
     aim = null;
     stroke = null;
     accumulator = 0.0;
-    loadScene(world, preset, WORLD_W, WORLD_H);
+    spillway = loadScene(world, preset, WORLD_W, WORLD_H);
+    waterEnabled = true;
+    fallingCount = 0;
+    collapsePending = false;
 }
 
 eve_init = function() {
     gfx.setBackgroundColor(0.043, 0.066, 0.086, 1.0);
     local data = font.newFontDataFromFile("assets/DejaVuSans-Bold.ttf", 22);
     face = gfx.newFont(data, " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/-");
+    if (fragments == null) fragments = eve.PixelFragmentSession();
     if (world == null) {
         world = pixelworld.newWorld(1337);
         physicsWorld = physics.newWorld(0.0, 112.0, true);
@@ -79,10 +94,17 @@ function boundedRadius(x, y, wanted) {
     return min(wanted, min(min(x - 3, y - 3), min(WORLD_W - 4 - x, WORLD_H - 4 - y)));
 }
 
+function requestCollapse(x, y, reach) {
+    if (spillway == null) return;
+    local r = spillway.region;
+    if (x + reach >= r[0] && x - reach <= r[2] && y + reach >= r[1] && y - reach <= r[3])
+        collapsePending = true;
+}
+
 function blast(x, y) {
     local reach = boundedRadius(x, y, radius + 6);
     if (reach < 1) return;
-    world.explode(x, y, reach, 350, 380);
+    if (world.explode(x, y, reach, 350, 380) > 0) requestCollapse(x, y, reach);
     if (flashes.len() >= 16) flashes.remove(0);
     flashes.append({ x = x, y = y, radius = reach, life = 15 });
     foreach (entry in bodies) {
@@ -102,7 +124,8 @@ function dab(x, y, mode) {
         local result = world.applyTemperature(x, y, reach, mode == 2 ? 95 : -45);
         if (!result.ok) throw result.status.summary;
     } else {
-        world.paintCircle(x, y, reach, mode == 1 ? "air" : mode == 6 ? "fire" : materials[selected][0]);
+        local changed = world.paintCircle(x, y, reach, mode == 1 ? "air" : mode == 6 ? "fire" : materials[selected][0]);
+        if (changed > 0) requestCollapse(x, y, reach);
     }
 }
 
@@ -140,9 +163,21 @@ function launch(origin, target) {
 }
 
 function tick() {
+    if (spillway != null) {
+        if (collapsePending) {
+            local r = spillway.region;
+            fallingCount += checked(fragments.detach(physicsWorld, world, r[0], r[1], r[2], r[3], spillway.supportY));
+            collapsePending = false;
+        }
+        if (waterEnabled && world.getTick() % 3 == 0 && world.getMaterial(spillway.sourceX, spillway.sourceY) == 0)
+            world.setMaterial(spillway.sourceX, spillway.sourceY, "water");
+        for (local x = spillway.drainX; x < spillway.drainX + 6; x++)
+            if (world.getMaterial(x, spillway.drainY) == 3) world.setMaterial(x, spillway.drainY, "air");
+    }
     world.step();
     terrainCollision.sync(physicsWorld, world, 4096);
     physicsWorld.update(STEP);
+    if (fallingCount > 0) fallingCount -= checked(fragments.settle(physicsWorld, world));
     for (local i = bodies.len() - 1; i >= 0; i--) {
         local entry = bodies[i];
         entry.life--;
@@ -159,7 +194,7 @@ function tick() {
 
 function panelClick(x, y) {
     for (local i = 0; i < scenes.len(); i++) {
-        if (bounds(x, y, 288 + i * 112, 25, 104, 34)) {
+        if (bounds(x, y, 288 + i * 92, 25, 86, 34)) {
             preset = i;
             resetScene();
             return;
@@ -177,6 +212,7 @@ function panelClick(x, y) {
         if (bounds(x, y, PANEL_X + (i % 2) * 104, 374 + (i / 2) * 34, 98, 28)) toolMode = i;
     if (bounds(x, y, PANEL_X, 501, 42, 28)) radius = max(1, radius - 1);
     if (bounds(x, y, PANEL_X + 160, 501, 42, 28)) radius = min(18, radius + 1);
+    if (spillway != null && bounds(x, y, PANEL_X, 640, 202, 28)) waterEnabled = !waterEnabled;
     if (bounds(x, y, PANEL_X, 568, 202, 28)) resetScene();
     if (bounds(x, y, PANEL_X, 604, 202, 28) && has_module("pixelworldEditor")) {
         ensure_module("ui");
@@ -203,6 +239,11 @@ eve_update = function(dt) {
     local captured = has_module("ui") && ui.wantCaptureMouse();
     local cell = captured ? null : mouseCell();
     if (!captured && pressed && cell == null) panelClick(mouse.getX(), mouse.getY());
+    local moveSource = key_just_pressed("w");
+    if (moveSource && spillway != null && cell != null && world.getMaterial(cell[0], cell[1]) == 0) {
+        spillway.sourceX = cell[0];
+        spillway.sourceY = cell[1];
+    }
     local quickBlast = key_just_pressed("e");
     if (cell != null && (quickBlast || (pressed && toolMode == 4))) blast(cell[0], cell[1]);
     if (pressed && cell != null && toolMode == 5) aim = cell;
@@ -264,6 +305,27 @@ eve_render = function() {
     gfx.drawTexturedRect(atlasRenderer.getTexture(), VIEW_X, VIEW_Y,
                          WORLD_W * SCALE, WORLD_H * SCALE, 1.0, 1.0, 1.0, 1.0);
 
+    if (spillway != null) {
+        if (waterEnabled) rect(screenX(spillway.sourceX) - 4, screenY(spillway.sourceY) - 4, 8, 8, accent);
+        if (world.isSolidAt(spillway.cutX, spillway.cutY))
+            ring(screenX(spillway.cutX), screenY(spillway.cutY), 16, [1.0, 0.60, 0.28], 0.9);
+        if (fallingCount > 0) {
+            local cells = fragments.renderCells(physicsWorld);
+            local colors = {};
+            for (local i = 0; i < cells.len(); i += 3) {
+                local material = cells[i + 2];
+                if (!(material in colors)) {
+                    local rgba = world.getMaterialColor(material);
+                    colors[material] <- [((rgba >> 24) & 255) / 255.0, ((rgba >> 16) & 255) / 255.0,
+                                         ((rgba >> 8) & 255) / 255.0];
+                }
+                rect(VIEW_X + (cells[i] - 0.5) * SCALE, VIEW_Y + (cells[i + 1] - 0.5) * SCALE,
+                     SCALE, SCALE, colors[material]);
+            }
+        }
+        button(waterEnabled ? "Water source on" : "Water source off", PANEL_X, 640, 202, 28, waterEnabled);
+    }
+
     foreach (entry in bodies) {
         local x = VIEW_X + entry.body.getX() * SCALE;
         local y = VIEW_Y + entry.body.getY() * SCALE;
@@ -288,7 +350,7 @@ eve_render = function() {
 
     text("PixelWorld Lab", 24, 18, 1.24);
     text("176 x 120 cells   /   60 Hz", 27, 53, 0.53, muted);
-    foreach (i, label in scenes) button(label, 288 + i * 112, 25, 104, 34, i == preset);
+    foreach (i, label in scenes) button(label, 288 + i * 92, 25, 86, 34, i == preset);
     button(paused ? "Run" : "Pause", 752, 25, 72, 34, paused);
     button("Step", 832, 25, 72, 34);
     text("MATERIALS", PANEL_X, 91, 0.68, muted);
@@ -308,9 +370,9 @@ eve_render = function() {
     if (has_module("pixelworldEditor")) button("Material catalog", PANEL_X, 604, 202, 28);
     local inspect = cell == null ? "" : "   /   " + world.getMaterialNameAt(cell[0], cell[1]) +
                                       "   " + world.getTemperature(cell[0], cell[1]) + " C";
-    text("Tick " + world.getTick() + "   /   Bodies " + bodies.len() + inspect, 24, 700, 0.62, accent);
-    text("Drag to paint   /   Right erase   /   E blast", 533, 700, 0.55, muted);
+    text("Tick " + world.getTick() + "   /   Bodies " + (bodies.len() + fallingCount) + inspect, 24, 700, 0.62, accent);
+    text(spillway == null ? "Drag to paint   /   Right erase   /   E blast" : "E blast the marked pier   /   W move source", 533, 700, 0.55, muted);
     if (showDiagnostics)
-        text("Active chunks " + world.getActiveChunkCount() + " / " + world.getChunkCount(), PANEL_X, 653, 0.54, muted);
+        text("Active chunks " + world.getActiveChunkCount() + " / " + world.getChunkCount(), PANEL_X, 680, 0.54, muted);
     if (has_module("ui")) ui.beginFrameAndRender();
 };

@@ -45,6 +45,24 @@ local function impact(world) {
     fill(world, 116, 32, 48, 3, "stone");
 }
 
+local function spillway(world) {
+    // The central pier supports a timber deck above a shallow channel.
+    fill(world, 63, 37, 53, 5, "wood");
+    fill(world, 87, 42, 5, 49, "wood");
+    fill(world, 20, 82, 20, 35, "stone");
+    fill(world, 40, 96, 27, 21, "stone");
+    fill(world, 67, 91, 48, 26, "stone");
+    fill(world, 115, 100, 41, 17, "stone");
+    fill(world, 156, 85, 5, 32, "stone");
+    fill(world, 40, 91, 27, 5, "water");
+    return {
+        region = [63, 33, 115, 90], supportY = 90,
+        sourceX = 45, sourceY = 86,
+        drainX = 147, drainY = 99,
+        cutX = 89, cutY = 84
+    };
+}
+
 export function loadScene(world, preset, width, height) {
     world.clear();
     // A protected three-cell rim keeps even an empty experiment bounded.
@@ -55,4 +73,5 @@ export function loadScene(world, preset, width, height) {
     if (preset == 0) reservoir(world);
     if (preset == 1) furnace(world);
     if (preset == 2) impact(world);
+    return preset == 4 ? spillway(world) : null;
 }
