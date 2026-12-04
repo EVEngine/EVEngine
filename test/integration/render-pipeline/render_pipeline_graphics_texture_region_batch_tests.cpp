@@ -126,7 +126,7 @@ TEST_CASE("graphics.memory.ordinaryGBufferDoesNotAllocateVisibility") {
         REQUIRE(image != nullptr);
         const auto stats = gfx->getMemoryStats();
         if (stats.gbufferCountersAvailable) {
-            CHECK(stats.gbufferBytes == std::uint64_t(size) * size * 28u * 2u);
+            CHECK(stats.gbufferBytes == std::uint64_t(size) * size * 32u * 2u);
             CHECK(stats.visibilityBytes == 0);
         }
     }

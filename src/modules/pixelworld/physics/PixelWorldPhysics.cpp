@@ -547,8 +547,11 @@ eve::Result<TerrainCollisionSyncReceipt> PixelTerrainCollisionCache::sync(
         }
     };
 
+    // Each grid edge contributes at most two vertices, including open contour ends.
+    constexpr std::uint32_t chunkSide              = eve::pixelworld::kPixelChunkSize;
+    constexpr std::uint32_t maximumContourVertices = 8 * chunkSide * chunkSide;
     for (const auto& coord : rebuildCoords) {
-        auto extracted = extractTerrainContours(pixelWorld, coord.first, coord.second);
+        auto extracted = extractTerrainContours(pixelWorld, coord.first, coord.second, maximumContourVertices);
         if (!extracted.ok()) {
             destroyStaged();
             return eve::Result<TerrainCollisionSyncReceipt>::failure(extracted.status());

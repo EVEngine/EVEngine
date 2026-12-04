@@ -1,3 +1,4 @@
+#include <glm/gtc/packing.hpp>
 #include "common/FrameCapture.h"
 #include "graphics/AntiAliasing.h"
 #include "graphics/Batcher.h"
@@ -121,7 +122,6 @@ void Graphics::createSceneColorResources(int width, int height) {
         slot.colorTex.height      = height;
         slot.colorTex.mipmapCount = 1;
     }
-    sceneColorTexture = &sceneColorSlots[0].colorTex;
     // 3D pipelines that render into the scene target must match its sample
     // count. Invalidate only the affected cached variants; they are rebuilt
     // individually if a later draw actually needs them.
@@ -152,7 +152,6 @@ void Graphics::createSceneColorResources(int width, int height) {
 
 void Graphics::destroySceneColorResources() {
     sceneColorSlots.clear();
-    sceneColorTexture      = nullptr;
     sceneColorHistoryValid = false;
 }
 
@@ -257,7 +256,9 @@ void Graphics::createGbufferResources(int width, int height) {
         GbufferSlot& slot   = gbufferSlots.back();
         slot.normal         = device.CreateTexture(reinterpret_cast<const wgpu::TextureDescriptor*>(&td));
         slot.normalView     = slot.normal.CreateView();
-        slot.depthColor     = device.CreateTexture(reinterpret_cast<const wgpu::TextureDescriptor*>(&td));
+        auto motionDesc     = td;
+        motionDesc.format   = WGPUTextureFormat_RGBA16Float;
+        slot.depthColor     = device.CreateTexture(reinterpret_cast<const wgpu::TextureDescriptor*>(&motionDesc));
         slot.depthColorView = slot.depthColor.CreateView();
         slot.albedo         = device.CreateTexture(reinterpret_cast<const wgpu::TextureDescriptor*>(&td));
         slot.albedoView     = slot.albedo.CreateView();
@@ -279,7 +280,13 @@ void Graphics::createGbufferResources(int width, int height) {
         slot.normalGpu.sampler     = createLinearSampler(device);
         slot.depthColorGpu.texture = slot.depthColor;
         slot.depthColorGpu.view    = slot.depthColorView;
-        slot.depthColorGpu.sampler = createLinearSampler(device);
+        wgpu::SamplerDescriptor motionSampler{};
+        motionSampler.minFilter    = wgpu::FilterMode::Nearest;
+        motionSampler.magFilter    = wgpu::FilterMode::Nearest;
+        motionSampler.mipmapFilter = wgpu::MipmapFilterMode::Nearest;
+        motionSampler.addressModeU = wgpu::AddressMode::ClampToEdge;
+        motionSampler.addressModeV = wgpu::AddressMode::ClampToEdge;
+        slot.depthColorGpu.sampler = device.CreateSampler(&motionSampler);
         slot.albedoGpu.texture     = slot.albedo;
         slot.albedoGpu.view        = slot.albedoView;
         slot.albedoGpu.sampler     = createLinearSampler(device);
@@ -515,7 +522,7 @@ void Graphics::flushMesh3D(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
                     pipe = gs->mesh3dPipeline;
             }
         }
-        if (!pipe) pipe = getMesh3DPipeline(blend, depthWrite, d.doubleSided, canvasTarget);
+        if (!pipe) pipe = getMesh3DPipeline(blend, depthWrite, d.doubleSided, canvasTarget, format);
         const bool useClustered = !canvasTarget && !customShader && !d.doubleSided && mesh3dClusteredActive &&
                                   d.surfaceMode != SurfaceMode::Transparent && mesh3dClusteredPipeline &&
                                   d.clusteredUboOffset && !d.mesh->hasGpuSkinning();
@@ -671,7 +678,41 @@ void Graphics::flushGbufferPass(wgpu::RenderPassEncoder pass) {
     if (!mesh3dGbufferPipeline) createGbufferPipelines();
     auto& uboArena = currentUboArena();
     ensureUboArena(uboArena, uboArena.used + gbufferPassDraws.size() * 4096);
+    auto& slot     = gbufferSlots[lastGbufferSlot];
+    auto& surfaces = slot.temporalRecords;
+    surfaces.clear();
+    surfaces.emplace_back();
+    surfaces.reserve(gbufferPassDraws.size() + 1);
+    for (const auto& draw : gbufferPassDraws) surfaces.push_back(draw.temporal);
+    const auto upload = [&](wgpu::Buffer& buffer, const void* data, size_t bytes) {
+        if (!buffer || buffer.GetSize() < bytes) {
+            wgpu::BufferDescriptor descriptor{};
+            descriptor.size  = bytes;
+            descriptor.usage = wgpu::BufferUsage::Storage | wgpu::BufferUsage::CopyDst;
+            buffer           = device.CreateBuffer(&descriptor);
+        }
+        queue.WriteBuffer(buffer, 0, data, bytes);
+    };
+    upload(slot.temporalBuffer, surfaces.data(), surfaces.size() * sizeof(TemporalSurfaceGpu));
+    const glm::mat4 identity(1.f);
+    upload(slot.temporalPaletteBuffer,
+           gbufferTemporalPalettes.empty() ? &identity[0][0] : gbufferTemporalPalettes.data(),
+           gbufferTemporalPalettes.empty() ? sizeof(identity) : gbufferTemporalPalettes.size() * sizeof(float));
+    wgpu::BindGroupEntry temporalEntries[2]{};
+    temporalEntries[0].binding = 0;
+    temporalEntries[0].buffer  = slot.temporalBuffer;
+    temporalEntries[0].size    = slot.temporalBuffer.GetSize();
+    temporalEntries[1].binding = 1;
+    temporalEntries[1].buffer  = slot.temporalPaletteBuffer;
+    temporalEntries[1].size    = slot.temporalPaletteBuffer.GetSize();
+    wgpu::BindGroupDescriptor temporalDescriptor{};
+    temporalDescriptor.layout     = temporalSurfaceSetLayout;
+    temporalDescriptor.entryCount = 2;
+    temporalDescriptor.entries    = temporalEntries;
+    slot.temporalBindGroup        = device.CreateBindGroup(&temporalDescriptor);
+    uint32_t temporalIndex        = 0;
     for (auto& d : gbufferPassDraws) {
+        ++temporalIndex;
         auto* gpuMesh = static_cast<GpuMesh*>(d.mesh->gpuHandle);
         if (!gpuMesh || !gpuMesh->vertexBuffer) continue;
 
@@ -690,12 +731,9 @@ void Graphics::flushGbufferPass(wgpu::RenderPassEncoder pass) {
         const uint32_t metal7 = uint32_t(std::lround(std::clamp(d.metallic, 0.f, 1.f) * 127.f));
         const uint32_t packedTint =
             u6(d.tint.r) | (u6(d.tint.g) << 6) | (u6(d.tint.b) << 12) | (rough7 << 18) | (metal7 << 25);
-        auto motion12 = [](float value) {
-            return uint32_t(std::lround(std::clamp(value, -1.f, 1.f) * 2047.f)) + 2047u;
-        };
-        const uint32_t packedMotion = motion12(d.motion.x) | (motion12(d.motion.y) << 12);
-        ubo.clip                    = glm::vec4(d.nearZ, d.farZ, std::bit_cast<float>(packedTint), float(packedMotion));
+        ubo.clip = glm::vec4(d.nearZ, d.farZ, std::bit_cast<float>(packedTint), 0.f);
         if (d.mesh->hasGpuSkinning()) ubo.skinInfo.x = static_cast<float>(d.mesh->getSkinPaletteCount());
+        ubo.skinInfo.z        = float(temporalIndex);
         ubo.skinInfo.y        = static_cast<float>(d.skinInfluenceLimit);
         const auto skinBuffer = uploadSkinPalette(d.mesh);
 
@@ -721,6 +759,7 @@ void Graphics::flushGbufferPass(wgpu::RenderPassEncoder pass) {
         wgpu::BindGroup bg         = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor*>(&bgd));
         uint32_t        offsets[1] = {offset};
         pass.SetBindGroup(0, bg, 1, offsets);
+        pass.SetBindGroup(1, slot.temporalBindGroup);
 
         if (gpuMesh->indexBuffer) {
             pass.SetVertexBuffer(0, gpuMesh->vertexBuffer, 0, uint64_t(gpuMesh->vertexCount) * gpuMesh->vertexStride);
@@ -820,7 +859,7 @@ bool Graphics::flushGBufferPassInto(wgpu::CommandEncoder& encoder, bool runAo) {
         colorAtts[i].clearValue = {0.f, 0.f, 0.f, 1.f};
     }
     // Match Vulkan GBuffer clears: depthColor=1, pbrParams=(0,1,1,1).
-    colorAtts[1].clearValue = {1.f, 1.f, 1.f, 1.f};
+    colorAtts[1].clearValue = {1.f, 0.f, 0.f, 0.f};
     colorAtts[3].clearValue = {0.f, 1.f, 1.f, 1.f};
     colorAtts[0].view       = slot.normalView.Get();
     colorAtts[1].view       = slot.depthColorView.Get();
@@ -903,7 +942,7 @@ void Graphics::submitPendingDeferredPasses() {
             color.storeOp    = WGPUStoreOp_Store;
             color.clearValue = {0.f, 0.f, 0.f, 0.f};
         }
-        colors[1].clearValue = {1.f, 1.f, 1.f, 1.f};
+        colors[1].clearValue = {1.f, 0.f, 0.f, 0.f};
         colors[3].clearValue = {0.f, 1.f, 1.f, 1.f};  // metal=0, rough/ao/spec=1
         colors[0].view       = slot.normalView.Get();
         colors[1].view       = slot.depthColorView.Get();

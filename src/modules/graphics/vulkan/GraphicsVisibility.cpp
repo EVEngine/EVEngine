@@ -32,7 +32,7 @@ Result<eve::graphics::VisibilityPixels> Graphics::captureVisibilityPixels(
     } cleanup{*this, scratch};
     const auto format  = pickGBufferColorFormat(device);
     scratch.normal     = device.createColorTarget(maskW, maskH, format);
-    scratch.depthColor = device.createColorTarget(maskW, maskH, format);
+    scratch.depthColor = device.createColorTarget(maskW, maskH, vk::Format::eR16G16B16A16Sfloat);
     scratch.albedo     = device.createColorTarget(maskW, maskH, format);
     scratch.pbrParams  = device.createColorTarget(maskW, maskH, format);
     scratch.emissive   = device.createColorTarget(maskW, maskH, vk::Format::eR16G16B16A16Sfloat);

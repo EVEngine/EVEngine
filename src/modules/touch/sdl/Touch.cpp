@@ -4,6 +4,7 @@
 #include "touch/sdl/EventSinkOwner.h"
 
 #include <SDL2/SDL_events.h>
+#include <SDL2/SDL_timer.h>
 
 #include <algorithm>
 
@@ -28,6 +29,18 @@ const TouchInfo &Touch::getTouch(int64_t id) const {
 }
 
 void Touch::onEvent(uint32_t eventtype, const TouchInfo &info) {
+    const auto phase = eventtype == SDL_FINGERDOWN ? ContactPhase::Down
+                       : eventtype == SDL_FINGERUP ? ContactPhase::Up
+                                                   : ContactPhase::Move;
+    if (eventtype == SDL_FINGERDOWN || eventtype == SDL_FINGERUP || eventtype == SDL_FINGERMOTION) {
+        const auto status = submitContact(
+            {phase,
+             info.id,
+             {info.x, info.y},
+             static_cast<double>(SDL_GetPerformanceCounter()) / static_cast<double>(SDL_GetPerformanceFrequency())});
+        // SDL can send unmatched motion/up after focus recovery; raw contact cache remains authoritative.
+        if (status != TouchAdmission::Accepted && status != TouchAdmission::UnknownContact) cancelGestures();
+    }
     auto compare = [&](const TouchInfo &touch) -> bool { return touch.id == info.id; };
 
     switch (eventtype) {

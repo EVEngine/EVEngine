@@ -35,6 +35,7 @@ struct PixelWorldAtlasRenderer::Impl {
     int height = 0;
     std::vector<std::uint8_t> rgba;
     graphics::Texture* texture = nullptr;
+    pixelworld::PixelWorldLink sourceWorld{};
     std::uint64_t renderedRevision = 0;
     std::uint64_t totalUploadedChunks = 0;
     std::uint64_t uploadCount = 0;
@@ -60,16 +61,13 @@ int PixelWorldAtlasRenderer::sync(pixelworld::PixelWorld* world, graphics::Graph
     if (!world || !graphics) throw eve::Exception("PixelWorldAtlasRenderer::sync requires world and graphics");
 
     const std::uint64_t worldRevision = world->revision();
-    const bool rolledBack = impl_->initialized && worldRevision < impl_->renderedRevision;
-    if (rolledBack) {
-        std::fill(impl_->rgba.begin(), impl_->rgba.end(), std::uint8_t(0));
-        impl_->renderedRevision = 0;
-    }
+    const auto          sourceWorld   = world->worldLink();
+    const bool          resetAtlas =
+        impl_->initialized && (sourceWorld != impl_->sourceWorld || worldRevision < impl_->renderedRevision);
+    if (resetAtlas) std::fill(impl_->rgba.begin(), impl_->rgba.end(), std::uint8_t(0));
 
-    auto chunks = world->snapshotChangedChunks(impl_->initialized && !rolledBack
-                                                   ? impl_->renderedRevision
-                                                   : 0);
-    if (impl_->initialized && !rolledBack && chunks.empty()) {
+    auto chunks = world->snapshotChangedChunks(impl_->initialized && !resetAtlas ? impl_->renderedRevision : 0);
+    if (impl_->initialized && !resetAtlas && chunks.empty()) {
         impl_->renderedRevision = worldRevision;
         return 0;
     }
@@ -116,7 +114,7 @@ int PixelWorldAtlasRenderer::sync(pixelworld::PixelWorld* world, graphics::Graph
     if (creatingTexture) {
         impl_->texture = graphics->newTexture(impl_->width, impl_->height, impl_->rgba.data(), false, false);
         graphics->setTextureSampler(impl_->texture, "nearest", "none", 1.0F, 0.0F);
-    } else if (rolledBack) {
+    } else if (resetAtlas) {
         graphics->updateTextureRegion(impl_->texture, 0, 0, impl_->width, impl_->height,
                                       impl_->rgba).expect("PixelWorld atlas reset upload failed");
     } else if (!dirtyRects.empty()) {
@@ -134,9 +132,10 @@ int PixelWorldAtlasRenderer::sync(pixelworld::PixelWorld* world, graphics::Graph
             .expect("PixelWorld dirty chunk upload failed");
     }
     impl_->initialized = true;
+    impl_->sourceWorld      = sourceWorld;
     impl_->renderedRevision = worldRevision;
     impl_->totalUploadedChunks += dirtyRects.size();
-    if (creatingTexture || rolledBack || !dirtyRects.empty()) ++impl_->uploadCount;
+    if (creatingTexture || resetAtlas || !dirtyRects.empty()) ++impl_->uploadCount;
     return int(dirtyRects.size());
 }
 
