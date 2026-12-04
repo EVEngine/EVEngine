@@ -123,19 +123,19 @@ eve::Result<std::vector<TerrainCollisionContour>> extractTerrainContours(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "maximumVertices must be at least two",
                                    "maximumVertices", {}, "pixelworld_physics"));
     constexpr int size = eve::pixelworld::kPixelChunkSize;
+    constexpr auto     minCoordinate = std::numeric_limits<int>::min();
+    constexpr auto     maxCoordinate = std::numeric_limits<int>::max();
     const std::int64_t wideOriginX = std::int64_t(chunkX) * size;
     const std::int64_t wideOriginY = std::int64_t(chunkY) * size;
-    if (wideOriginX < std::numeric_limits<int>::min() ||
-        wideOriginX + size > std::numeric_limits<int>::max() ||
-        wideOriginY < std::numeric_limits<int>::min() ||
-        wideOriginY + size > std::numeric_limits<int>::max())
+    if (wideOriginX < minCoordinate || wideOriginX + size - 1 > maxCoordinate || wideOriginY < minCoordinate ||
+        wideOriginY + size - 1 > maxCoordinate)
         return eve::Result<std::vector<TerrainCollisionContour>>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "Chunk coordinates exceed world coordinate range", "chunk", {},
             "pixelworld_physics"));
-    const int originX = int(wideOriginX), originY = int(wideOriginY);
     const auto solid = [&](int localX, int localY) {
-        return pixelWorld.isSolidMaterial(
-            pixelWorld.getCell(originX + localX, originY + localY).material);
+        const auto x = wideOriginX + localX, y = wideOriginY + localY;
+        return x >= minCoordinate && x <= maxCoordinate && y >= minCoordinate && y <= maxCoordinate &&
+               pixelWorld.isSolidMaterial(pixelWorld.getCell(int(x), int(y)).material);
     };
     std::vector<GridEdge> edges;
     edges.reserve(size * 4);
@@ -271,6 +271,8 @@ eve::Result<PixelTerrainContact> probeTerrainCircle(
                 const float left = centerX - float(x), right = float(x + 1) - centerX;
                 const float top = centerY - float(y), bottom = float(y + 1) - centerY;
                 const float nearest = std::min({left, right, top, bottom});
+                best.normalX        = 0.f;
+                best.normalY        = 0.f;
                 if (nearest == left) best.normalX = -1.f;
                 else if (nearest == right) best.normalX = 1.f;
                 else if (nearest == top) best.normalY = -1.f;
@@ -469,11 +471,23 @@ eve::Result<FragmentSettleReceipt> PixelFragmentBody::settleIfSleeping(
             {FragmentSettleDisposition::StillAwake, fragment_.id, 0, 0});
 
     constexpr double halfPi = 1.57079632679489661923;
-    const int turns = int(std::llround(double(body->getAngle()) / halfPi));
+    const double     angle  = body->getAngle();
+    if (!std::isfinite(angle))
+        return eve::Result<FragmentSettleReceipt>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                                  "fragment body angle must be finite",
+                                                                                  "angle", {}, "pixelworld_physics"));
+    const int    turns            = int(std::fmod(std::round(angle / halfPi), 4.0));
     auto candidate = rotated(fragment_, turns);
-    const int originX = int(std::lround(double(body->getX()) - double(candidate.width) * 0.5));
-    const int originY = int(std::lround(double(body->getY()) - double(candidate.height) * 0.5));
-    auto rasterized = pixelWorld.rasterizeFragment(candidate, originX, originY);
+    const double originX          = std::round(double(body->getX()) - double(candidate.width) * 0.5);
+    const double originY          = std::round(double(body->getY()) - double(candidate.height) * 0.5);
+    const auto   isCellCoordinate = [](double value) {
+        return value >= std::numeric_limits<int>::min() && value <= std::numeric_limits<int>::max();
+    };
+    if (!isCellCoordinate(originX) || !isCellCoordinate(originY))
+        return eve::Result<FragmentSettleReceipt>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::InvalidArgument, "fragment body position exceeds world coordinates", "position", {},
+            "pixelworld_physics"));
+    auto rasterized = pixelWorld.rasterizeFragment(candidate, int(originX), int(originY));
     if (!rasterized.ok()) return eve::Result<FragmentSettleReceipt>::failure(rasterized.status());
     body->destroy();
     physicsReleased_ = true;
@@ -533,37 +547,30 @@ eve::Result<TerrainCollisionSyncReceipt> PixelTerrainCollisionCache::sync(
         }
     }
 
-    struct Candidate {
-        Impl::Coord coord;
-        eve::physics::PhysicsLink link;
-        std::uint32_t fixtures = 0;
-    };
-    std::vector<Candidate> staged;
-    staged.reserve(rebuildCoords.size());
-    const auto destroyStaged = [&] {
-        for (const Candidate& candidate : staged) {
-            auto resolved = candidate.link.resolve(physicsWorld);
-            if (resolved.ok()) resolved.value()->destroy();
+    struct StagedBodies {
+        eve::physics::World&                             world;
+        std::map<Impl::Coord, eve::physics::PhysicsLink> bodies;
+
+        ~StagedBodies() {
+            for (const auto& [coord, link] : bodies) {
+                (void)coord;
+                auto resolved = link.resolve(world);
+                if (resolved.ok()) resolved.value()->destroy();
+            }
         }
-    };
+    } staged{physicsWorld, {}};
+    TerrainCollisionSyncReceipt receipt;
 
     for (const auto& coord : rebuildCoords) {
         auto extracted = extractTerrainContours(pixelWorld, coord.first, coord.second);
-        if (!extracted.ok()) {
-            destroyStaged();
-            return eve::Result<TerrainCollisionSyncReceipt>::failure(extracted.status());
-        }
+        if (!extracted.ok()) return eve::Result<TerrainCollisionSyncReceipt>::failure(extracted.status());
         auto contours = std::move(extracted).takeValue();
         if (contours.size() > maximumFixturesPerChunk) {
-            destroyStaged();
             return eve::Result<TerrainCollisionSyncReceipt>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::PreconditionViolation, "terrain Chunk contours exceed maximumFixturesPerChunk",
                 "chunk", {}, "pixelworld_physics"));
         }
-        if (contours.empty()) {
-            staged.push_back({coord, {}, 0});
-            continue;
-        }
+        if (contours.empty()) continue;
         eve::physics::Body* body = nullptr;
         try {
             body = physicsWorld.newBody(
@@ -574,23 +581,20 @@ eve::Result<TerrainCollisionSyncReceipt> PixelTerrainCollisionCache::sync(
             auto link = eve::physics::PhysicsLink::fromBody(*body);
             if (!link.ok()) {
                 body->destroy();
-                destroyStaged();
                 return eve::Result<TerrainCollisionSyncReceipt>::failure(link.status());
             }
-            staged.push_back({coord, std::move(link).takeValue(),
-                              std::uint32_t(contours.size())});
+            staged.bodies.emplace(coord, std::move(link).takeValue());
+            receipt.fixturesCreated += std::uint32_t(contours.size());
         } catch (const std::exception& error) {
             if (body && body->isValid()) body->destroy();
-            destroyStaged();
             return eve::Result<TerrainCollisionSyncReceipt>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::Failed, std::string("failed to stage terrain collision body: ") + error.what(),
                 "physics", {}, "pixelworld_physics"));
         }
     }
 
-    TerrainCollisionSyncReceipt receipt;
     receipt.sourceRevision = pixelWorld.revision();
-    receipt.chunksRebuilt = std::uint32_t(staged.size());
+    receipt.chunksRebuilt  = std::uint32_t(rebuildCoords.size());
     if (!samePhysicsWorld) {
         impl_->bodies.clear();
     } else if (!samePixelWorld) {
@@ -602,19 +606,16 @@ eve::Result<TerrainCollisionSyncReceipt> PixelTerrainCollisionCache::sync(
         }
         impl_->bodies.clear();
     }
-    for (const Candidate& candidate : staged) {
-        const auto old = impl_->bodies.find(candidate.coord);
+    for (const auto& coord : rebuildCoords) {
+        const auto old = impl_->bodies.find(coord);
         if (old != impl_->bodies.end()) {
             auto resolved = old->second.resolve(physicsWorld);
             if (resolved.ok()) resolved.value()->destroy();
             impl_->bodies.erase(old);
             ++receipt.bodiesRemoved;
         }
-        if (candidate.fixtures != 0) {
-            impl_->bodies.emplace(candidate.coord, candidate.link);
-            receipt.fixturesCreated += candidate.fixtures;
-        }
     }
+    impl_->bodies.merge(staged.bodies);
     impl_->pixelWorld = pixelWorld.worldLink();
     impl_->physicsWorld = physicsWorld.runtimeHandle();
     impl_->physicsLifetime = physicsWorld.lifetimeToken();

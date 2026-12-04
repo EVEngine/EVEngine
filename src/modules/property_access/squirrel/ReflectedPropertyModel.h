@@ -45,7 +45,12 @@ public:
     const PropertySchema &schema() const override { return schema_; }
     /** @brief Reads . */
     std::optional<eve::Value> read(const std::string &path) const override;
-    /** @brief Writes . */
+    /**
+     * @brief Write through the reflected authority, preserving existing container identities.
+     * Array/table elements are validated and converted before any mutation; unsupported
+     * input leaves values, revision and notifications unchanged. Runtime write failures
+     * may occur after earlier element writes and are reported as rejected writes.
+     */
     [[nodiscard]] Result<void> write(const std::string &path, const eve::Value &value) override;
     /** @brief Revision. */
     std::uint64_t             revision() const override { return revision_; }
@@ -54,7 +59,11 @@ public:
 
     /** @brief Rebuild reflection metadata after a script reload. */
     void rebuildSchema();
-    /** @brief Pull live values and notify observers for changed properties. */
+    /**
+     * @brief Pull live values and notify observers for changed properties.
+     * @reentrancy Callbacks may rebuild the schema or destroy this model; refresh
+     * snapshots property paths and stops if the model is destroyed during notification.
+     */
     void refresh();
 
 private:

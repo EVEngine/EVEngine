@@ -1,4 +1,5 @@
 #include "procgen/biome/editor/BiomeRulesEditorScriptBindings.h"
+#include <limits>
 #include <memory>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <string>
@@ -140,9 +141,14 @@ void exposeBiomeRulesEditorScriptBindings(ssq::Table& table, ssq::Class& moduleC
         return bind.checked(self, "biome editor must not be null",
                             [&] { return self->editor().removeExclusion(spatialAsset); });
     });
-    biomeEditor.addFunc("setSeed", [bind](ScriptBiomeRulesEditor* self, int seed) {
-        return bind.checked(self, "biome editor must not be null",
-                            [&] { return self->editor().setSeed(static_cast<std::uint32_t>(seed)); });
+    biomeEditor.addFunc("setSeed", [bind](ScriptBiomeRulesEditor* self, std::int64_t seed) {
+        return bind.checked(self, "biome editor must not be null", [&] {
+            if (seed < 0 || seed > std::numeric_limits<std::uint32_t>::max())
+                return eve::editing::failed<void>(biome_editing::EditorStatus::Rejected,
+                                                  biome_editing::RuleId("editor.biome.seed"),
+                                                  "Biome seed must be in the uint32 range");
+            return self->editor().setSeed(static_cast<std::uint32_t>(seed));
+        });
     });
     biomeEditor.addFunc("setSpacing", [bind](ScriptBiomeRulesEditor* self, float spacing) {
         return bind.checked(self, "biome editor must not be null", [&] { return self->editor().setSpacing(spacing); });
@@ -151,8 +157,9 @@ void exposeBiomeRulesEditorScriptBindings(ssq::Table& table, ssq::Class& moduleC
     biomeEditor.addFunc("getPreviewRevision", [](ScriptBiomeRulesEditor* self) {
         return self ? static_cast<int>(self->editor().previewRevision()) : 0;
     });
-    biomeEditor.addFunc(
-        "getSeed", [](ScriptBiomeRulesEditor* self) { return self ? static_cast<int>(self->editor().seed()) : 0; });
+    biomeEditor.addFunc("getSeed", [](ScriptBiomeRulesEditor* self) {
+        return self ? static_cast<std::int64_t>(self->editor().seed()) : std::int64_t{0};
+    });
     biomeEditor.addFunc("getSpacing",
                         [](ScriptBiomeRulesEditor* self) { return self ? self->editor().spacing() : 0.0f; });
     biomeEditor.addFunc("getSelectedId", [](ScriptBiomeRulesEditor* self) {

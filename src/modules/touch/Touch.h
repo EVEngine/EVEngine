@@ -41,10 +41,10 @@ public:
 
 	/** @brief Number of currently active touches. */
 	int getTouchCount() const { return int(getTouches().size()); }
-	/** @brief X position of the touch at dense index, or NaN if out of range. */
-	double getTouchX(int index) const;
-	/** @brief Y position of the touch at dense index, or NaN if out of range. */
-	double getTouchY(int index) const;
+        /** @brief X position of the touch at dense index. @throws eve::Exception if out of range. */
+        double getTouchX(int index) const;
+        /** @brief Y position of the touch at dense index. @throws eve::Exception if out of range. */
+        double getTouchY(int index) const;
 
 };  // Touch
 

@@ -1,10 +1,12 @@
 #include "gpuagents/editing/GpuAgentsDocument.h"
 
+#include "editing/EditingValueRead.h"
 #include "gpuagents/EffectBackend.h"
 #include "gpuagents/GpuAgentWorld.h"
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <utility>
 
 namespace eve::gpuagents_editing {
@@ -55,16 +57,13 @@ std::vector<EditorDiagnostic> validateSettings(const GpuAgentsSettings& s) {
         out.push_back(diagnostic("editor.gpuagents.kind", DiagnosticSeverity::Error,
                                  "kind must be Fish, LifeNetwork, Bird, or Petal"));
     }
-    if (s.maxAgents <= 0 || s.maxAgents > 100000) {
-        out.push_back(
-            diagnostic("editor.gpuagents.capacity", DiagnosticSeverity::Error, "maxAgents must be in (0, 100000]"));
-    }
-    if (!(s.fixedDt > 0.0) || s.fixedDt > 0.2) {
-        out.push_back(diagnostic("editor.gpuagents.fixedDt", DiagnosticSeverity::Error, "fixedDt must be in (0, 0.2]"));
-    }
-    if (!(s.agentRadius > 0.0) || !(s.worldSize > 0.0) || s.fieldResolution < 2) {
-        out.push_back(diagnostic("editor.gpuagents.range", DiagnosticSeverity::Error,
-                                 "agentRadius/worldSize/fieldResolution out of range"));
+    const auto values = settingsValue(s);
+    for (const auto& descriptor : gpuAgentsEffectSchema().properties) {
+        auto checked = validatePropertyValue(descriptor, *field(values, descriptor.path.value()));
+        if (!checked.ok()) {
+            out.push_back(diagnostic("editor.gpuagents.range", DiagnosticSeverity::Error,
+                                     "Invalid GPU Agents property: " + descriptor.path.value()));
+        }
     }
     if (s.lifeFieldSampler.empty() || s.surfaceDataSampler.empty()) {
         out.push_back(diagnostic("editor.gpuagents.samplers", DiagnosticSeverity::Error,
@@ -76,11 +75,15 @@ std::vector<EditorDiagnostic> validateSettings(const GpuAgentsSettings& s) {
 Result<GpuAgentsSettings> parse(const EditorValue& value) {
     GpuAgentsSettings s;
     bool              complete = true;
-    const auto        number   = [&](const char* key, double& destination) {
-        const auto* entry = field(value, key);
-        const auto* v     = entry ? entry->getIf<double>() : nullptr;
-        if (v) destination = *v;
-        return v != nullptr;
+    const auto        readNumber = [](const EditorValue* entry, double& destination) {
+        if (!entry) return false;
+        auto number = editing::numericValue(*entry);
+        if (!number.ok()) return false;
+        destination = number.value();
+        return true;
+    };
+    const auto number = [&](const char* key, double& destination) {
+        return readNumber(field(value, key), destination);
     };
     const auto integer = [&](const char* key, std::int64_t& destination) {
         const auto* entry = field(value, key);
@@ -117,15 +120,9 @@ Result<GpuAgentsSettings> parse(const EditorValue& value) {
     const auto* originValue = field(value, "origin");
     const auto* origin      = originValue ? originValue->getIf<EditorValue::Array>() : nullptr;
     if (origin && origin->size() == 3) {
-        const auto* x = (*origin)[0].getIf<double>();
-        const auto* y = (*origin)[1].getIf<double>();
-        const auto* z = (*origin)[2].getIf<double>();
-        if (x && y && z) {
-            s.originX = *x;
-            s.originY = *y;
-            s.originZ = *z;
-        } else
-            complete = false;
+        complete &= readNumber(&(*origin)[0], s.originX);
+        complete &= readNumber(&(*origin)[1], s.originY);
+        complete &= readNumber(&(*origin)[2], s.originZ);
     } else
         complete = false;
     const auto* lifeSampler = field(value, "lifeFieldSampler");
@@ -151,7 +148,7 @@ Result<GpuAgentsSettings> parse(const EditorValue& value) {
         return eve::editing::failed<GpuAgentsSettings>(EditorStatus::Rejected, RuleId("editor.gpuagents.invalid"),
                                                        "GPU Agents settings are invalid");
     }
-    return eve::editing::applied<GpuAgentsSettings>(s);
+    return eve::editing::applied<GpuAgentsSettings>(std::move(s));
 }
 
 editing::PropertyDescriptor descriptor(const char* path, editing::PropertyType type, EditorValue defaultValue,
@@ -201,7 +198,8 @@ PropertySchema gpuAgentsEffectSchema() {
         descriptor("trailFollow", editing::PropertyType::Float, d.trailFollow, "life", 0, 20, true),
         descriptor("fieldResolution", editing::PropertyType::Int, d.fieldResolution, "life", 2, 1024, true),
         descriptor("worldSize", editing::PropertyType::Float, d.worldSize, "life", 0.01, 10000, true),
-        descriptor("origin", editing::PropertyType::Vec3, EditorValue::Array{d.originX, d.originY, d.originZ}, "life"),
+        descriptor("origin", editing::PropertyType::Vec3, EditorValue::Array{d.originX, d.originY, d.originZ}, "life",
+                     -std::numeric_limits<float>::max(), std::numeric_limits<float>::max(), true),
         descriptor("minSurfaceNormalZ", editing::PropertyType::Float, d.minSurfaceNormalZ, "life", 0, 1, true),
         descriptor("lifeFieldSampler", editing::PropertyType::String, d.lifeFieldSampler, "material"),
         descriptor("surfaceDataSampler", editing::PropertyType::String, d.surfaceDataSampler, "material"),
@@ -282,8 +280,9 @@ eve::Result<eve::Revision> GpuAgentsDocumentTarget::currentRevision(const Select
 PropertySchema GpuAgentsDocumentTarget::schema(const SelectionSnapshot&) const { return gpuAgentsEffectSchema(); }
 
 PropertyReadResult GpuAgentsDocumentTarget::read(const SelectionSnapshot& s, const PropertyPath& p) const {
-    if (!matches(s) || !schema(s).find(p)) return {};
-    const auto* v = field(settingsValue(settings_), p.value());
+    if (!matches(s)) return {};
+    const auto  values = settingsValue(settings_);
+    const auto* v      = field(values, p.value());
     return v ? PropertyReadResult{editing::PropertyReadState::Value, *v, {}} : PropertyReadResult{};
 }
 
@@ -328,7 +327,7 @@ Result<void> GpuAgentsDocumentTarget::applyDomainOperation(const DomainOperation
     }
     auto parsed = parse(operation.payload);
     if (!parsed.ok()) return Result<void>::failure(parsed.status());
-    settings_ = parsed.value();
+    settings_ = std::move(parsed).takeValue();
     bumpRevision();
     return eve::editing::applied();
 }
@@ -340,7 +339,7 @@ EditorValue GpuAgentsDocumentTarget::snapshotValue() const { return settingsValu
 Result<void> GpuAgentsDocumentTarget::loadSnapshot(const EditorValue& snapshot) {
     auto parsed = parse(snapshot);
     if (!parsed.ok()) return Result<void>::failure(parsed.status());
-    settings_ = parsed.value();
+    settings_ = std::move(parsed).takeValue();
     bumpRevision();
     return eve::editing::applied();
 }
@@ -352,22 +351,16 @@ Result<void> GpuAgentsRuntimeApplier::apply(const GpuAgentsDocumentTarget& targe
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.gpuagents.runtime"),
                                           "EffectBackend is required");
     }
-    const auto diagnostics = target.validate();
-    if (std::any_of(diagnostics.begin(), diagnostics.end(),
-                    [](const auto& d) { return d.severity() == DiagnosticSeverity::Error; })) {
-        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.gpuagents.runtime-invalid"),
-                                          "Cannot apply invalid GPU Agents settings");
-    }
     const auto profile = toEffectProfile(target.settings());
-    auto       cfg     = backend->configure(profile, target.targetId().value());
-    if (!cfg.ok()) return Result<void>::failure(cfg.status());
-    if (world && target.settings().kind == "LifeNetwork") {
-        world->surface().initFlat(
-            {static_cast<float>(target.settings().originX), static_cast<float>(target.settings().originY),
-             static_cast<float>(target.settings().originZ)},
-            static_cast<float>(target.settings().worldSize), static_cast<int>(target.settings().fieldResolution),
-            static_cast<float>(target.settings().originY));
+    const bool              publishSurface = world && profile.kind == gpuagents::EffectKind::LifeNetwork;
+    gpuagents::SurfaceField candidate;
+    if (publishSurface) {
+        const auto& life = profile.life;
+        candidate.initFlat(life.origin, life.worldSize, life.fieldResolution, life.origin.y);
     }
+    auto cfg = backend->configure(profile, target.targetId().value());
+    if (!cfg.ok()) return Result<void>::failure(cfg.status());
+    if (publishSurface) world->surface() = std::move(candidate);
     return eve::editing::applied();
 }
 

@@ -54,9 +54,11 @@ Result<void> PcgInteriorWeatherVolume::configureSphere(float centerX, float cent
 
 bool PcgInteriorWeatherVolume::contains(float x, float y, float z) const noexcept {
     if (!finite3(x, y, z)) return false;
-    const float dx = x - centerX_, dy = y - centerY_, dz = z - centerZ_;
+    const double dx = static_cast<double>(x) - centerX_;
+    const double dy = static_cast<double>(y) - centerY_;
+    const double dz = static_cast<double>(z) - centerZ_;
     if (shape_ == PcgInteriorWeatherShape::Sphere)
-        return dx * dx + dy * dy + dz * dz <= extentX_ * extentX_;
+        return dx * dx + dy * dy + dz * dz <= static_cast<double>(extentX_) * extentX_;
     return std::fabs(dx) <= extentX_ && std::fabs(dy) <= extentY_ &&
            std::fabs(dz) <= extentZ_;
 }

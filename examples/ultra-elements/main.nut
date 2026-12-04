@@ -26,7 +26,6 @@ persist uiBuilt = false
 persist paramKeys = null
 persist dummy = null
 persist casterOrb = null
-persist keyEdge = null
 persist labTime = 0.0
 
 function isVolumeHdActive() {
@@ -239,7 +238,6 @@ eve_init <- function() {
     particlesMod = eve.Particles();
     // Root slot from config.modules (includes weather).
     local weatherMod = weather;
-    keyEdge = {};
     presenter = presenterMod.create(gfx, particlesMod, weatherMod);
     presenter.setScreen(config.width.tofloat(), config.height.tofloat());
     runtime = runtimeMod.create(presenter);
@@ -284,10 +282,7 @@ eve_update <- function(dt) {
     lastSpace = space;
     local keys = ["Q", "E", "F", "R", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "H"];
     foreach (name in keys) {
-        local down = keyboard.isDown(name);
-        local was = (name in keyEdge) ? keyEdge[name] : false;
-        keyEdge[name] <- down;
-        if (!(down && !was)) continue;
+        if (!key_just_pressed(name)) continue;
         if (name == "Q") stepSpell(-1);
         else if (name == "E") stepSpell(1);
         else if (name == "F") { autoCast = !autoCast; rebuildParamUI(); }

@@ -9,6 +9,7 @@ class Solver3D;
 
 /**
  * @brief Script-facing 3D skeleton + pose state.
+ * Bone IDs follow creation order and remain stable for the lifetime of the skeleton.
  * Local angles are yaw/pitch in the parent bone frame.
  * @note Public headers intentionally hide the underlying ik.hpp types (Pimpl).
  */

@@ -6,7 +6,6 @@
 persist layer = null
 persist seed = 42
 persist algo = "dungeon.bsp"
-persist status = ""
 persist texRecipe = "tex.soil"
 persist texSeed = 1
 persist tex = null
@@ -55,7 +54,7 @@ function regenerateMap() {
 
     local paramsResult = procgen.newParams();
     if (!paramsResult.ok) {
-        status = "MAP PARAMS FAIL: " + paramsResult.status.summary;
+        print("procgen map params: " + paramsResult.status.summary + "\n");
         return;
     }
     local p = paramsResult.value;
@@ -76,7 +75,7 @@ function regenerateMap() {
 
     local outputResult = procgen.newOutput();
     if (!outputResult.ok) {
-        status = "OUTPUT FAIL: " + outputResult.status.summary;
+        print("procgen output: " + outputResult.status.summary + "\n");
         return;
     }
     local out = outputResult.value;
@@ -86,34 +85,15 @@ function regenerateMap() {
 
     local outputWriteResult = procgen.generateTo(algo, p, out);
     if (!outputWriteResult.ok) {
-        status = "MAP FAIL: " + outputWriteResult.status.summary;
+        print("procgen map " + algo + ": " + outputWriteResult.status.summary + "\n");
         return;
     }
-
-    local gridResult = procgen.generate(algo, p);
-    if (!gridResult.ok) {
-        status = "MAP GRID FAIL: " + gridResult.status.summary;
-        return;
-    }
-    local grid = gridResult.value;
-    local objInfo = "";
-    if (grid != null) {
-        local n = grid.getObjectCount();
-        local i = 0;
-        while (i < n) {
-            if (i > 0) objInfo += "  ";
-            objInfo += grid.getObjectType(i) + "@(" + grid.getObjectX(i).tointeger() + "," +
-                       grid.getObjectY(i).tointeger() + ")";
-            i += 1;
-        }
-    }
-    status = algo + " seed=" + seed + " | " + texRecipe + " tseed=" + texSeed + "  " + objInfo;
 }
 
 function regenerateTexture() {
     local paramsResult = procgen.newParams();
     if (!paramsResult.ok) {
-        status = "TEX PARAMS FAIL: " + paramsResult.status.summary;
+        print("procgen texture params: " + paramsResult.status.summary + "\n");
         return;
     }
     local p = paramsResult.value;
@@ -127,20 +107,18 @@ function regenerateTexture() {
     if (showNormal) {
         local imageResult = procgen.generateNormalImage(texRecipe, p);
         if (!imageResult.ok) {
-            status = "TEX FAIL: " + imageResult.status.summary;
+            print("procgen normal " + texRecipe + ": " + imageResult.status.summary + "\n");
             return;
         }
         tex = gfx.newTexture(imageResult.value, true, true);
     } else {
         local textureResult = procgen.generateTexture(texRecipe, p, gfx);
         if (!textureResult.ok) {
-            status = "TEX FAIL: " + textureResult.status.summary;
+            print("procgen texture " + texRecipe + ": " + textureResult.status.summary + "\n");
             return;
         }
         tex = textureResult.value;
     }
-    status = algo + " seed=" + seed + " | " + texRecipe + (showNormal ? " [normal]" : "") +
-             " tseed=" + texSeed;
 }
 
 if (layer == null) {

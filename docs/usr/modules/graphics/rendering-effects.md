@@ -144,6 +144,11 @@ hair.setHair(true)   // Material/标志会带上双面、透明排序等发卡�
   调整云层；线性深度输入通过 `renderClouds` 或 `renderCloudsTo` 渲染，
   `getCloudShader` 可用于高级参数检查与调试。
 
+原生自定义体素生成器在 render thread 通过 `Volumetric::publishFroxelAtlas`
+提交已打包的 RGBA8 atlas。目标对象拥有发布版本，构造时绑定的 Graphics 拥有纹理。
+`getFroxelAtlas` 借出供读取和合成的纹理。成功提交会推进同一目标的发布版本，配置变化会使旧布局失效。
+`CollapseDust::updateFog` 校验该版本和相机后才向脚本返回 Ready。
+
 发光体代理：`eve.createEmissiveLight2D` / `eve.createEmissiveLight3D` 创建
 `volumetricOnly` 点光——只进体积通道、跳过表面光照；表面自发光仍用 PBR `emissive` + bloom。
 

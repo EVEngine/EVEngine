@@ -1,9 +1,12 @@
 #include "statepatch/StatePatch.h"
 
 #include "common/Capability.h"
+#include "common/Exception.h"
 #include "common/Json.h"
-#include "common/StateAccess.h"
 #include "common/SquirrelBinding.h"
+#include "common/SquirrelOwnership.h"
+#include "common/StateAccess.h"
+#include "common/Value.h"
 #include "statepatch/StateAccessAdapter.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
@@ -12,11 +15,21 @@
 #include <exception>
 #include <functional>
 #include <iomanip>
+#include <iterator>
 #include <limits>
 #include <sstream>
+#include <type_traits>
 
 namespace eve::statepatch {
 namespace {
+
+template <class Value>
+ssq::Object scriptSnapshot(HSQUIRRELVM vm, const Value* value) {
+    if (!value) return ssq::Object(vm);
+    auto owned = eve::script::makeOwnedSquirrelInstance<Value>(vm, std::make_unique<Value>(*value));
+    if (!owned) throw eve::Exception("%s", owned.status().describe().c_str());
+    return std::move(owned).takeValue();
+}
 
 /** @brief Script-owned handle proxy; the state store remains module-owned. */
 struct ScriptStateStore {
@@ -63,7 +76,13 @@ std::string quote(const std::string& value) {
 std::string canonicalJson(const eve::json::Value& value) {
     if (value.isNull()) return "null";
     if (value.isBool()) return value.asBool() ? "true" : "false";
-    if (value.isNumber()) return value.asString();
+    if (value.isNumber()) {
+        if (value.isInt64()) return std::to_string(value.asInt64());
+        auto number = eve::Value(value.asDouble()).toJson().expect("parsed JSON number must serialize");
+        // Keep the Store's existing equivalence between integral spellings such as 1 and 1.0.
+        if (number.ends_with(".0")) number.resize(number.size() - 2);
+        return number;
+    }
     if (value.isString()) return quote(value.asString());
     if (value.isArray()) {
         std::string out = "[";
@@ -226,6 +245,7 @@ eve::Result<PatchCommitInfo> Store::commit(PatchBatch* batch) {
     batch->result_.revisionBefore = revision_;
     batch->result_.revisionAfter  = revision_;
     Values staged                 = values_;
+    decltype(dirty_) touched;
     for (size_t i = 0; i < batch->operations_.size(); ++i) {
         const auto& operation = batch->operations_[i];
         auto        fail      = [&](const std::string& code, const std::string& message) {
@@ -244,6 +264,7 @@ eve::Result<PatchCommitInfo> Store::commit(PatchBatch* batch) {
             fail("conflict", "current value does not match expected JSON");
             continue;
         }
+        touched.emplace(operation.subject, operation.key);
         if (operation.remove) {
             if (exists) {
                 staged[operation.subject].erase(operation.key);
@@ -255,20 +276,9 @@ eve::Result<PatchCommitInfo> Store::commit(PatchBatch* batch) {
     }
     if (!batch->result_.errors.empty()) return patchCommitFailure(batch->result_);
 
-    struct Pending {
-        std::string subject;
-        std::string key;
-        std::string oldJson;
-        std::string newJson;
-        bool        removed;
-    };
-    std::vector<Pending>                          changes;
-    std::set<std::pair<std::string, std::string>> keys;
-    for (const auto& [subject, entries] : values_)
-        for (const auto& [key, value] : entries) keys.emplace(subject, key);
-    for (const auto& [subject, entries] : staged)
-        for (const auto& [key, value] : entries) keys.emplace(subject, key);
-    for (const auto& [subject, key] : keys) {
+    std::vector<ChangeEvent> changes;
+    for (auto entry = touched.begin(); entry != touched.end();) {
+        const auto& [subject, key] = *entry;
         const auto oldSubject = values_.find(subject);
         const auto newSubject = staged.find(subject);
         const auto oldValue =
@@ -277,8 +287,13 @@ eve::Result<PatchCommitInfo> Store::commit(PatchBatch* batch) {
             newSubject == staged.end() ? std::map<std::string, Value>::const_iterator{} : newSubject->second.find(key);
         const bool had = oldSubject != values_.end() && oldValue != oldSubject->second.end();
         const bool has = newSubject != staged.end() && newValue != newSubject->second.end();
-        if (had != has || (had && oldValue->second.json != newValue->second.json))
-            changes.push_back({subject, key, had ? oldValue->second.json : "", has ? newValue->second.json : "", !has});
+        if (had == has && (!had || oldValue->second.json == newValue->second.json)) {
+            entry = touched.erase(entry);
+            continue;
+        }
+        changes.push_back(
+            {0, 0, subject, key, had ? oldValue->second.json : "", has ? newValue->second.json : "", !has});
+        ++entry;
     }
     if (!changes.empty()) {
         if (revision_ == std::numeric_limits<uint64_t>::max() ||
@@ -286,14 +301,20 @@ eve::Result<PatchCommitInfo> Store::commit(PatchBatch* batch) {
             batch->result_.errors.push_back({-1, {}, {}, "revision_exhausted", "revision or event sequence exhausted"});
             return patchCommitFailure(batch->result_);
         }
-        ++revision_;
-        for (const auto& change : changes) {
-            if (!change.removed) staged[change.subject][change.key].revision = revision_;
-            dirty_.emplace(change.subject, change.key);
-            events_.push_back({nextSequence_++, revision_, change.subject, change.key, change.oldJson, change.newJson,
-                               change.removed});
+        const auto nextRevision = revision_ + 1;
+        auto       sequence     = nextSequence_;
+        for (auto& change : changes) {
+            if (!change.removed) staged.at(change.subject).at(change.key).revision = nextRevision;
+            change.sequence = sequence++;
+            change.revision = nextRevision;
         }
-        values_ = std::move(staged);
+        // The batched append preserves the usual vector growth and is the last operation that can allocate.
+        static_assert(std::is_nothrow_move_constructible_v<ChangeEvent>);
+        events_.insert(events_.end(), std::make_move_iterator(changes.begin()), std::make_move_iterator(changes.end()));
+        dirty_.merge(touched);
+        values_.swap(staged);
+        revision_     = nextRevision;
+        nextSequence_ = sequence;
     }
     batch->result_.success       = true;
     batch->result_.changedCount  = static_cast<int>(changes.size());
@@ -533,7 +554,9 @@ void Store::swapTransactionState(Store& other) noexcept {
 }
 
 bool Store::transactionStateEquals(const Store& other) const {
-    if (snapshotJson() != other.snapshotJson() || events_.size() != other.events_.size()) return false;
+    if (revision_ != other.revision_ || nextSequence_ != other.nextSequence_ || dirty_ != other.dirty_ ||
+        values_ != other.values_ || events_.size() != other.events_.size())
+        return false;
     for (size_t i = 0; i < events_.size(); ++i) {
         const auto& left  = events_[i];
         const auto& right = other.events_[i];
@@ -601,6 +624,7 @@ eve::Result<void> StoreTransactionParticipant::commit(const transaction::Transac
             eve::DiagnosticCode::Conflict, "state patch store changed after prepare", "statepatch.store"));
 
     store_.swapTransactionState(*prepared_);
+    before_.reset();
     phase_ = Phase::Committed;
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
@@ -629,21 +653,20 @@ eve::Result<void> StoreTransactionParticipant::compensate(const transaction::Tra
 }
 
 StatePatch::~StatePatch() {
-    for (auto& [store, adapter] : worldAdapters_) {
-        (void)store;
-        if (!adapter) continue;
-        eve::cap::removeListener<eve::IStateQuery>(static_cast<eve::IStateQuery*>(adapter.get()));
-        eve::cap::removeListener<eve::IStateMutation>(static_cast<eve::IStateMutation*>(adapter.get()));
-    }
-    worldAdapters_.clear();
+    while (!worldAdapters_.empty()) detachWorldAdapter(*worldAdapters_.begin()->first);
 }
 
 void StatePatch::attachWorldAdapter(Store& store) {
     if (worldAdapters_.contains(&store)) return;
-    auto adapter = std::make_unique<StatePatchStateAdapter>(store);
-    eve::cap::addListener<eve::IStateQuery>(static_cast<eve::IStateQuery*>(adapter.get()));
-    eve::cap::addListener<eve::IStateMutation>(static_cast<eve::IStateMutation*>(adapter.get()));
-    worldAdapters_.emplace(&store, std::move(adapter));
+    const auto owner   = worldAdapters_.emplace(&store, std::make_unique<StatePatchStateAdapter>(store)).first;
+    auto*      adapter = owner->second.get();
+    try {
+        eve::cap::addListener<eve::IStateQuery>(static_cast<eve::IStateQuery*>(adapter));
+        eve::cap::addListener<eve::IStateMutation>(static_cast<eve::IStateMutation*>(adapter));
+    } catch (...) {
+        detachWorldAdapter(store);
+        throw;
+    }
 }
 
 void StatePatch::detachWorldAdapter(Store& store) {
@@ -659,8 +682,18 @@ eve::Result<StateStoreHandleRef> StatePatch::newStore() {
     auto created = module->stores_.emplace(std::make_unique<Store>());
     if (!created) return created;
     auto ref = std::move(created).takeValue();
-    auto store = module->stores_.resolve(ref);
-    if (store.isBound()) module->attachWorldAdapter(*store);
+    auto store = module->stores_.pin(ref);
+    if (!store) {
+        module->stores_.erase(ref).ignore("rollback unpinned StatePatch store");
+        return eve::Result<StateStoreHandleRef>::failure(store.status());
+    }
+    try {
+        module->attachWorldAdapter(*store.value().get());
+    } catch (const std::exception& error) {
+        module->stores_.erase(ref).ignore("rollback unregistered StatePatch store");
+        return eve::Result<StateStoreHandleRef>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::Failed, error.what(), "store", {}, "statepatch"));
+    }
     return eve::Result<StateStoreHandleRef>::success(ref, eve::Status::success(eve::StatusCode::Applied));
 }
 
@@ -705,9 +738,12 @@ eve::Result<void> StatePatch::release(StateStoreHandleRef reference) {
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle,
                                                                  "StatePatch module is no longer loaded", "store", {},
                                                                  "statepatch.squirrel"));
-    auto store = module->stores_.resolve(reference);
-    if (store.isBound()) module->detachWorldAdapter(*store);
-    return module->stores_.erase(reference);
+    auto store = module->stores_.pin(reference);
+    if (!store) return eve::Result<void>::failure(store.status());
+    // Invalidate the handle first. The pin retains the store until both listeners are detached.
+    auto removed = module->stores_.erase(reference);
+    if (removed.ok()) module->detachWorldAdapter(*store.value().get());
+    return removed;
 }
 
 bool StatePatch::isStale(StateStoreHandleRef reference) noexcept {
@@ -734,9 +770,10 @@ void StatePatch::expose(ssq::Table& table) {
     result.addFunc("getRevisionBefore", [](PatchResult* r) { return r ? static_cast<int64_t>(r->revisionBefore) : 0; });
     result.addFunc("getRevisionAfter", [](PatchResult* r) { return r ? static_cast<int64_t>(r->revisionAfter) : 0; });
     result.addFunc("errorCount", [](PatchResult* r) { return r ? static_cast<int>(r->errors.size()) : 0; });
-    result.addFunc("errorAt", [](PatchResult* r, int index) -> PatchError* {
-        return r && index >= 0 && static_cast<size_t>(index) < r->errors.size() ? &r->errors[static_cast<size_t>(index)]
-                                                                                : nullptr;
+    result.addFunc("errorAt", [vm](PatchResult* r, int index) -> ssq::Object {
+        return scriptSnapshot(vm, r && index >= 0 && static_cast<size_t>(index) < r->errors.size()
+                                      ? &r->errors[static_cast<size_t>(index)]
+                                      : nullptr);
     });
 
     auto event =
@@ -757,7 +794,7 @@ void StatePatch::expose(ssq::Table& table) {
     batch.addFunc("clear", &PatchBatch::clear);
     batch.addFunc("size", &PatchBatch::size);
     batch.addFunc("result",
-                  [](PatchBatch* b) -> PatchResult* { return b ? const_cast<PatchResult*>(&b->result()) : nullptr; });
+                  [vm](PatchBatch* b) -> ssq::Object { return scriptSnapshot(vm, b ? &b->result() : nullptr); });
 
     auto ownedBatch = table.addClass<ScriptStateBatch>(
         "StateBatchProxy", std::function<ScriptStateBatch*()>([] { return nullptr; }), true);
@@ -839,9 +876,9 @@ void StatePatch::expose(ssq::Table& table) {
         auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
         return view.isBound() ? view->size() : 0;
     });
-    ownedBatch.addFunc("result", [](ScriptStateBatch* value) -> PatchResult* {
+    ownedBatch.addFunc("result", [vm](ScriptStateBatch* value) -> ssq::Object {
         auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
-        return view.isBound() ? const_cast<PatchResult*>(&view->result()) : nullptr;
+        return scriptSnapshot(vm, view.isBound() ? &view->result() : nullptr);
     });
 
     auto store = table.addClass<Store>("StateStore", std::function<Store*()>([] { return nullptr; }), false);
@@ -877,8 +914,8 @@ void StatePatch::expose(ssq::Table& table) {
     store.addFunc("dirtyKeyAt", &Store::dirtyKeyAt);
     store.addFunc("clearDirty", &Store::clearDirty);
     store.addFunc("eventCount", &Store::eventCount);
-    store.addFunc("eventAt", [](Store* s, int index) -> ChangeEvent* {
-        return s ? const_cast<ChangeEvent*>(s->eventAt(index)) : nullptr;
+    store.addFunc("eventAt", [vm](Store* s, int index) -> ssq::Object {
+        return scriptSnapshot(vm, s ? s->eventAt(index) : nullptr);
     });
     store.addFunc("clearEvents", &Store::clearEvents);
     store.addFunc("snapshotJson", &Store::snapshotJson);
@@ -981,9 +1018,9 @@ void StatePatch::expose(ssq::Table& table) {
         auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
         return view.isBound() ? view->eventCount() : 0;
     });
-    ownedStore.addFunc("eventAt", [](ScriptStateStore* value, int index) -> ChangeEvent* {
+    ownedStore.addFunc("eventAt", [vm](ScriptStateStore* value, int index) -> ssq::Object {
         auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
-        return view.isBound() ? const_cast<ChangeEvent*>(view->eventAt(index)) : nullptr;
+        return scriptSnapshot(vm, view.isBound() ? view->eventAt(index) : nullptr);
     });
     ownedStore.addFunc("clearEvents", [](ScriptStateStore* value) {
         auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();

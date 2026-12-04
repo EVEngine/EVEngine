@@ -82,7 +82,7 @@ owner 失败无部分发布。
 | MVCC / CAS | 提交时 dry-run：**read_set 全部字段**（含纯读依赖与 MCP readSet 声明）的当前版本必须等于读到时的版本，否则 `Conflict(version-mismatch)`（附 current/expected 与 retryHint）；`write` 以本事务首次 read 的版本为前置条件 | §6：`commit(baseRevision, readSet, commands, preconditions=[FieldVersion(...)])` |
 | Phantom | 范围谓词记录 base_revision；base 之后落入范围内的新对象使旧事务 `Conflict(phantom)` | §6 |
 | 领域约束 | `ConstraintRegistry`：唯一性覆盖世界已有 + 事务内 pending create 之间 + write_set key 更新；引用覆盖 create/write 正向与 delete 反向；owner 验证可注入失败 | §7 |
-| 原子性 | `commit` = dry-run 全通过 → 原子应用（creates→writes→deletes）→ revision 一次性 +1 → 字段版本统一更新 → tombstone；owner 失败时**世界零变化**（无部分发布） | §6 / §7 |
+| 原子性 | `commit` = dry-run 全通过 → 候选状态构造（creates→writes→deletes）后一次发布→ revision 一次性 +1 → 字段版本统一更新 → tombstone；owner 失败时**世界零变化**（无部分发布） | §6 / §7 |
 | 隐藏写者检测 | 运行时直写（`World.set_field`）同样递增字段版本 → 事务 CAS 自然失败，无法绕过冲突检测 | §6 |
 | 条件 undo | `undo()` 生成**带当前前置条件的新事务**：逆向 write 写回事务应用前的旧值；撤销 create（删除存活实体）；按删除前快照重建已删实体（restore）；undo 本身也可能冲突 | §6：undo 不是整世界回滚 |
 | 审计 | `AuditLog`（committed/conflict/owner-rejected/aborted 条目，含 at_revision） | §13.8 |
@@ -91,8 +91,8 @@ owner 失败无部分发布。
 **已知简化（诚实边界）**：
 - phantom 检测用 `field_version(pid,"position") > base_rev` 推断"创建于 base 之后"；
   无 position 字段的实体跳过 phantom 检查；
-- `Transaction._apply` 直接访问 `World` 内部结构（原型单线程模拟多 Agent，应用阶段
-  无其他事务插入，结果等价原子）；C++ 侧应由世界 owner 安全点 / ECS 批处理协调；
+- `Transaction._apply` 在局部候选中完成值转换与修改，再发布到 `World`（原型单线程模拟多 Agent，
+  验证与发布之间不支持并发事务插入）；C++ 侧应由世界 owner 安全点 / ECS 批处理协调；
 - restore 数据可能撞 unique 约束（属设计语义：undo 也可能被约束拒绝）；
 - 直接 `Transaction.commit()` 遇 Conflict 不自动写审计（MCP 路径才补审计条目）。
 

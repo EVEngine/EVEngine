@@ -17,6 +17,12 @@ biome_editing::Result<T> editorError(biome_editing::EditorStatus status, std::st
     return eve::editing::failed<T>(status, biome_editing::RuleId(std::move(rule)), std::move(message));
 }
 
+eve::Diagnostic previewWarning(const eve::Status& status) {
+    return eve::Diagnostic::warning(eve::DiagnosticCode::Failed,
+                                    "Biome edit applied; the previous preview is still shown: " + status.describe(),
+                                    "preview", {}, "editor.biome");
+}
+
 }  // namespace
 
 BiomeRulesEditor::SpatialResolver::SpatialResolver(procgen::SpatialData* forest, procgen::SpatialData* clearing)
@@ -127,12 +133,17 @@ biome_editing::Result<void> BiomeRulesEditor::commit(biome_editing::Result<biome
     }
     auto committed = transactions_.commit();
     if (!committed.ok()) return biome_editing::Result<void>::failure(committed.status());
-    return refreshPreview();
+    repairSelection();
+    auto previewed = refreshPreview();
+    if (!previewed) return eve::editing::applied<void>({previewWarning(previewed.status())});
+    return eve::editing::applied<void>();
 }
 
 biome_editing::Result<void> BiomeRulesEditor::refreshPreview() {
-    auto published = runtime_.publish(target_, resolver_);
-    if (!published.ok()) return biome_editing::Result<void>::failure(published.status());
+    if (runtime_.revision() != target_.revision()) {
+        auto published = runtime_.publish(target_, resolver_);
+        if (!published.ok()) return biome_editing::Result<void>::failure(published.status());
+    }
     auto region = runtime_.bindRegion(biome_editing::ObjectId("preview"), "asset://preview/forest.spatial", seed_);
     if (!region.ok()) return biome_editing::Result<void>::failure(region.status());
     auto generated = runtime_.previewRegion(region.value(), resolver_, spacing_, 0.0f);
@@ -212,17 +223,9 @@ biome_editing::Result<void> BiomeRulesEditor::setLayerDensity(double density) {
     if (selectedType_ != "biome.layer")
         return editorError(biome_editing::EditorStatus::Rejected, "editor.biome.selection",
                            "A layer must be selected to change density");
-    const auto previous = points_;
-    const auto revision = previewRevision_;
-    auto       applied =
-        commit(target_.makeSet(selection(), biome_editing::PropertyPath("layer.density"),
-                               biome_editing::EditorValue(density), biome_editing::PropertySetMode::Absolute),
-               "Set layer density");
-    if (!applied.ok()) {
-        points_          = previous;
-        previewRevision_ = revision;
-    }
-    return applied;
+    return commit(target_.makeSet(selection(), biome_editing::PropertyPath("layer.density"),
+                                  biome_editing::EditorValue(density), biome_editing::PropertySetMode::Absolute),
+                  "Set layer density");
 }
 
 biome_editing::Result<void> BiomeRulesEditor::setLayerPriority(int priority) {
@@ -251,19 +254,18 @@ biome_editing::Result<void> BiomeRulesEditor::createLayer(std::string id, std::s
     layer.spatialAsset = "asset://preview/forest.spatial";
     layer.density      = 1.0f;
     auto created       = commit(target_.makeCreateLayer(layer), "Create layer");
-    if (!created.ok()) return created;
-    return selectLayer(layer.id.value());
+    if (created.ok()) {
+        selectedId_   = layer.id.value();
+        selectedType_ = "biome.layer";
+    }
+    return created;
 }
 
 biome_editing::Result<void> BiomeRulesEditor::deleteSelectedLayer() {
     if (selectedType_ != "biome.layer")
         return editorError(biome_editing::EditorStatus::Rejected, "editor.biome.selection",
                            "A layer must be selected to delete it");
-    auto deleted = commit(target_.makeDeleteLayer(biome_editing::ObjectId(selectedId_)), "Delete layer");
-    if (!deleted.ok()) return deleted;
-    if (!target_.layers().empty()) return selectLayer(target_.layers().front().id.value());
-    selectedId_.clear();
-    return eve::editing::applied<void>();
+    return commit(target_.makeDeleteLayer(biome_editing::ObjectId(selectedId_)), "Delete layer");
 }
 
 biome_editing::Result<void> BiomeRulesEditor::createAsset(std::string id, std::string asset) {
@@ -275,8 +277,11 @@ biome_editing::Result<void> BiomeRulesEditor::createAsset(std::string id, std::s
     value.id     = biome_editing::ObjectId(std::move(id));
     value.asset  = std::move(asset);
     auto created = commit(target_.makeCreateAsset(layer->id, value), "Create asset");
-    if (!created.ok()) return created;
-    return selectAsset(value.id.value());
+    if (created.ok()) {
+        selectedId_   = value.id.value();
+        selectedType_ = "biome.asset";
+    }
+    return created;
 }
 
 biome_editing::Result<void> BiomeRulesEditor::deleteSelectedAsset() {
@@ -287,16 +292,11 @@ biome_editing::Result<void> BiomeRulesEditor::deleteSelectedAsset() {
 }
 
 biome_editing::Result<void> BiomeRulesEditor::addExclusion(std::string spatialAsset) {
+    auto spatial = resolver_.resolve(spatialAsset);
+    if (!spatial.ok()) return biome_editing::Result<void>::failure(spatial.status());
     auto next = target_.exclusions();
     next.push_back(std::move(spatialAsset));
-    const auto previous = points_;
-    const auto revision = previewRevision_;
-    auto       applied  = commit(target_.makeSetExclusions(std::move(next)), "Add exclusion");
-    if (!applied.ok()) {
-        points_          = previous;
-        previewRevision_ = revision;
-    }
-    return applied;
+    return commit(target_.makeSetExclusions(std::move(next)), "Add exclusion");
 }
 
 biome_editing::Result<void> BiomeRulesEditor::removeExclusion(std::string spatialAsset) {
@@ -306,32 +306,56 @@ biome_editing::Result<void> BiomeRulesEditor::removeExclusion(std::string spatia
 }
 
 biome_editing::Result<void> BiomeRulesEditor::setSeed(std::uint32_t seed) {
+    const auto previous = seed_;
     seed_ = seed;
-    return refreshPreview();
+    auto previewed      = refreshPreview();
+    if (!previewed.ok()) seed_ = previous;
+    return previewed;
 }
 
 biome_editing::Result<void> BiomeRulesEditor::setSpacing(float spacing) {
     if (!std::isfinite(spacing) || spacing <= 0.0f)
         return editorError(biome_editing::EditorStatus::Rejected, "editor.biome.spacing",
                            "Biome preview spacing must be positive");
+    const auto previous = spacing_;
     spacing_ = spacing;
-    return refreshPreview();
+    auto previewed      = refreshPreview();
+    if (!previewed.ok()) spacing_ = previous;
+    return previewed;
 }
 
 biome_editing::Result<editor::TransactionReceipt> BiomeRulesEditor::undo() {
-    auto result = transactions_.undo();
-    if (!result.ok()) return result;
-    auto previewed = refreshPreview();
-    if (!previewed.ok()) return biome_editing::Result<editor::TransactionReceipt>::failure(previewed.status());
-    return result;
+    return finishHistory(transactions_.undo());
 }
 
 biome_editing::Result<editor::TransactionReceipt> BiomeRulesEditor::redo() {
-    auto result = transactions_.redo();
+    return finishHistory(transactions_.redo());
+}
+
+biome_editing::Result<editor::TransactionReceipt> BiomeRulesEditor::finishHistory(
+    biome_editing::Result<editor::TransactionReceipt> result) {
     if (!result.ok()) return result;
+    repairSelection();
     auto previewed = refreshPreview();
-    if (!previewed.ok()) return biome_editing::Result<editor::TransactionReceipt>::failure(previewed.status());
+    if (!previewed) {
+        auto diagnostics = result.diagnostics();
+        diagnostics.push_back(previewWarning(previewed.status()));
+        const auto code = result.code();
+        return biome_editing::Result<editor::TransactionReceipt>::success(std::move(result).takeValue(),
+                                                                          eve::Status(code, std::move(diagnostics)));
+    }
     return result;
+}
+
+void BiomeRulesEditor::repairSelection() {
+    for (const auto& layer : target_.layers()) {
+        if (selectedType_ == "biome.layer" && selectedId_ == layer.id.value()) return;
+        if (selectedType_ != "biome.asset") continue;
+        for (const auto& asset : layer.assets)
+            if (selectedId_ == asset.id.value()) return;
+    }
+    selectedType_ = "biome.layer";
+    selectedId_   = target_.layers().empty() ? std::string{} : target_.layers().front().id.value();
 }
 
 const biome_editing::BiomeLayerValue* BiomeRulesEditor::selectedLayer() const {

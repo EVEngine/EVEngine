@@ -5,7 +5,6 @@ dofile("house-native.nut");
 
 actors <- [];
 terrain <- [];
-houseParts <- [];
 
 layers <- [];
 camera <- null;

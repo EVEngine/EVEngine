@@ -380,6 +380,7 @@ TEST_CASE("common.diagnosticStorage.spec.detailOwnershipAndMoves") {
 #include <zeroerr/assert.h>
 #include <zeroerr/unittest.h>
 #include <atomic>
+#include <stdexcept>
 #include <thread>
 #include <type_traits>
 #include <utility>
@@ -495,6 +496,30 @@ TEST_CASE("common.stringMap.spec.crossLibraryStorageAndTransfer") {
 
 
 // common_subscription.cpp
+TEST_CASE("common.observer.spec.callbackCopyFailureDoesNotStopDispatch") {
+    struct ThrowOnCopy {
+        bool& blocked;
+        explicit ThrowOnCopy(bool& shouldBlock) : blocked(shouldBlock) {}
+        ThrowOnCopy(const ThrowOnCopy& other) : blocked(other.blocked) {
+            if (blocked) throw std::runtime_error("copy blocked");
+        }
+        void operator()(const int&) const {}
+    };
+
+    eve::Observer<int> observer;
+    bool               blocked   = false;
+    auto               throwing  = observer.subscribe(ThrowOnCopy(blocked));
+    int                delivered = 0;
+    auto               healthy   = observer.subscribe([&](const int& value) { delivered = value; });
+    REQUIRE(!throwing.disposed());
+    REQUIRE(!healthy.disposed());
+    blocked      = true;
+    int failures = 0;
+    REQUIRE_EQ(observer.notifyChecked([&]() noexcept { ++failures; }, 42), std::size_t{1});
+    REQUIRE_EQ(failures, 1);
+    REQUIRE_EQ(delivered, 42);
+}
+
 TEST_CASE("common.observer.spec.moveCancellationAndReentrancy") {
     SUB_CASE("subscription -> is move only and cancellation is idempotent") {
         static_assert(!std::is_copy_constructible_v<eve::Subscription>);
@@ -1473,6 +1498,28 @@ TEST_CASE("common.value.spec.jsonKindsAndCanonicalWire") {
         REQUIRE(parsed.ok());
         CHECK(parsed.value() == value);
     };
+    SUB_CASE("member lookups and owning JSON preserve embedded NUL bytes") {
+        const std::string fullKey("x\0suffix", 8);
+        const auto        document =
+            eve::json::Document::parse(R"({"x":2,"x\u0000suffix":3,"":null,"map":{"x":4,"x\u0000suffix":5}})");
+        REQUIRE(document.valid());
+        const auto root = document.root();
+        REQUIRE(root.has(fullKey));
+        REQUIRE_EQ(root.get(fullKey).asInt(), 3);
+        REQUIRE_EQ(root.get(fullKey.c_str()).asInt(), 2);
+        REQUIRE(root.has(std::string_view{}));
+        REQUIRE(root.get(std::string_view{}).isNull());
+        REQUIRE(!root.has(nullptr));
+        REQUIRE(!root.get(nullptr));
+        REQUIRE_EQ(root.getIntMap("map").at(fullKey), 5);
+        REQUIRE_EQ(root.getStringMap("map").at(fullKey), "5");
+
+        auto owned = Value::fromJson(R"({"x":2,"x\u0000suffix":3})");
+        REQUIRE(owned.ok());
+        const auto encoded = owned.value().toJson();
+        REQUIRE(encoded.ok());
+        REQUIRE_EQ(encoded.value(), R"({"x":2,"x\u0000suffix":3})");
+    };
     SUB_CASE("object order and numeric kinds -> are deterministic") {
         auto parsed = Value::fromJson(R"({"z":9223372036854775807,"a":1.0,"negativeZero":-0.0})");
         REQUIRE(parsed.ok());
@@ -2215,6 +2262,33 @@ TEST_CASE("common.json.spec.arraysObjectsAndOrder") {
     };
 }
 
+TEST_CASE("common.json.spec.copyOwnedParsedSubtreeKeepsKinds") {
+    auto owned = [&] {
+        const auto parsed = Document::parse(R"({"tree":{"int":2,"double":2.0,"wide":0.12345678912345,"null":null}})");
+        REQUIRE(parsed.valid());
+        return copyOwnedValue(parsed.root().get("tree"));
+    }();
+    REQUIRE(owned.ok());
+    const auto& value = owned.value();
+    REQUIRE(value.find("int")->isInt64());
+    REQUIRE_EQ(value.find("int")->asInt(), 2);
+    REQUIRE(value.find("double")->isDouble());
+    REQUIRE_EQ(value.find("wide")->asDouble(), 0.12345678912345);
+    REQUIRE(value.find("null")->isNull());
+    auto missing = copyOwnedValue(Value{});
+    REQUIRE(!missing.ok());
+    REQUIRE_EQ(missing.diagnostics().size(), 1u);
+    REQUIRE_EQ(missing.diagnostics().front().code(), eve::DiagnosticCode::ParseError);
+    const auto duplicate = Document::parse(R"({"int":2,"int":9223372036854775808})");
+    REQUIRE(!duplicate.valid());
+    const auto wide = Document::parse(R"({"int":9223372036854775808})");
+    REQUIRE(wide.valid());
+    auto overflow = copyOwnedValue(wide.root());
+    REQUIRE(!overflow.ok());
+    REQUIRE_EQ(overflow.diagnostics().size(), 1u);
+    REQUIRE_EQ(overflow.diagnostics().front().code(), eve::DiagnosticCode::ParseError);
+}
+
 TEST_CASE("common.json.spec.syntaxDepthAndOwnership") {
     SUB_CASE("top-level array -> indexed root values") {
         Document doc = Document::parse(R"([{"id": "a"}, {"id": "b"}])");
@@ -2454,6 +2528,80 @@ TEST_CASE("common.result.spec.moveCompositionAndConstConversion") {
     };
 }
 
+TEST_CASE("common.result.spec.payloadConstructionFailureDoesNotCreateObservationDuty") {
+    struct Payload {
+        int* moves;
+        int  failAt;
+        Payload(int& count, int failure) : moves(&count), failAt(failure) {}
+        Payload(Payload&& other) : moves(other.moves), failAt(other.failAt) {
+            if (++*moves == failAt) throw std::runtime_error("payload move");
+        }
+    };
+    for (int failAt : {1, 2}) {
+        int  moves  = 0;
+        bool caught = false;
+        try {
+            auto result = Result<Payload>::success(Payload(moves, failAt));
+            result.ignore("failure injection must throw before returning a Result");
+        } catch (const std::runtime_error& error) {
+            caught = std::string_view(error.what()) == "payload move";
+        }
+        REQUIRE(caught);
+        CHECK_EQ(moves, failAt);
+    }
+}
+
+TEST_CASE("common.result.spec.throwingPayloadMovesPreserveStatusAndUsableDestination") {
+    struct Payload {
+        bool* fail;
+        explicit Payload(bool& failing) : fail(&failing) {}
+        Payload(Payload&& other) : fail(other.fail) {
+            if (*fail) throw std::runtime_error("payload move");
+        }
+        Payload(const Payload& other) : fail(other.fail) {
+            if (*fail) throw std::runtime_error("payload copy");
+        }
+    };
+    auto exercise = [&](auto& target) {
+        bool fail   = false;
+        auto source = Result<Payload>::success(
+            Payload(fail), Status(StatusCode::Applied, {Diagnostic::warning(DiagnosticCode::Failed, "retained")}));
+        fail        = true;
+        bool caught = false;
+        try {
+            using Target = std::remove_reference_t<decltype(target)>;
+            Target moved(std::move(source));
+            moved.ignore("injected move must fail");
+        } catch (const std::runtime_error&) {
+            caught = true;
+        }
+        REQUIRE(caught);
+        CHECK(source.code() == StatusCode::Applied);
+        REQUIRE(source.diagnostics().size() == 1);
+        CHECK(source.diagnostics().front().message() == "retained");
+        target.ignore("replace prior checked failure");
+        caught = false;
+        try {
+            target = std::move(source);
+        } catch (const std::runtime_error&) {
+            caught = true;
+        }
+        REQUIRE(caught);
+        CHECK(!target.hasValue());
+        CHECK(target.code() == StatusCode::Failed);
+        CHECK(source.code() == StatusCode::Applied);
+        REQUIRE(source.diagnostics().size() == 1);
+        CHECK(source.diagnostics().front().message() == "retained");
+        auto chained = std::move(target).andThen([](const Payload&) { return Result<int>::success(1); });
+        CHECK(!chained.ok());
+        CHECK(chained.code() == StatusCode::Failed);
+    };
+    auto target = Result<Payload>::failure(Status(StatusCode::Cancelled, {}));
+    exercise(target);
+    auto constTarget = Result<const Payload>::failure(Status(StatusCode::Cancelled, {}));
+    exercise(constTarget);
+}
+
 TEST_CASE("common.result.spec.voidAndDiagnosticStorage") {
     SUB_CASE("void success and failure -> status and boolean outcome") {
         auto result = Result<void>::success(Status::success(StatusCode::Applied));
@@ -2486,11 +2634,16 @@ TEST_CASE("common.result.spec.voidAndDiagnosticStorage") {
 
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_runtime_handle)
 #include <cstdint>
+#include <functional>
 #include <limits>
+#include <memory>
 #include <type_traits>
 #include <unordered_set>
+#include <utility>
 #include "PrivateTestScope.h"
+#include "common/LifetimeWitness.h"
 #include "common/RuntimeHandle.h"
+#include "common/RuntimeRegistry.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 // runtime_handle.cpp
@@ -2511,6 +2664,154 @@ static_assert(std::is_constructible_v<UiHandle, std::uint32_t, std::uint32_t>);
 static_assert(!std::is_constructible_v<UiHandle, std::uint64_t>);
 
 }  // namespace
+
+TEST_CASE("common.lifetimeWitness.ownerIdentityRemainsDistinctAfterTeardown") {
+    eve::LifetimeOwner         first, second;
+    const auto                 witness = first.witness();
+    const auto                 copy    = first.witness();
+    const auto                 other   = second.witness();
+    const eve::LifetimeWitness empty;
+    REQUIRE(witness.isAlive());
+    REQUIRE(witness.hasSameOwner(copy));
+    REQUIRE(!witness.hasSameOwner(other));
+    REQUIRE(!witness.hasSameOwner(empty));
+    REQUIRE(!empty.hasSameOwner(empty));
+    first.reset();
+    second.reset();
+    REQUIRE(!witness.isAlive());
+    REQUIRE(!other.isAlive());
+    REQUIRE(copy.hasSameOwner(witness));
+    REQUIRE(!witness.hasSameOwner(other));
+    REQUIRE(!empty.hasSameOwner(witness));
+}
+
+TEST_CASE("common.runtimeRegistry.spec.retiredPinsAreHiddenFromBothViews") {
+    eve::script::RuntimeObjectRegistry<int, UiTag> registry;
+    for (const bool clear : {false, true}) {
+        auto created = registry.emplace(std::make_unique<int>(42));
+        REQUIRE(created.ok());
+        const auto ref    = created.value();
+        auto       pinned = registry.pin(ref);
+        REQUIRE(pinned.ok());
+        auto pin = std::move(pinned).takeValue();
+        if (clear) {
+            registry.clear();
+            registry.clear();
+        } else {
+            REQUIRE(registry.erase(ref).ok());
+        }
+        REQUIRE(registry.isStale(ref));
+        REQUIRE(!registry.resolve(ref).isBound());
+        REQUIRE(!registry.pin(ref).ok());
+        REQUIRE_EQ(*pin, 42);
+        int visible = 0;
+        registry.forEachLive([&](std::uint32_t, int&) { ++visible; });
+        std::as_const(registry).forEachLive([&](std::uint32_t, const int&) { ++visible; });
+        REQUIRE_EQ(visible, 0);
+    }
+}
+
+TEST_CASE("common.runtimeRegistry.spec.commitsRetirementBeforeObjectDestruction") {
+    struct Item {
+        std::function<void()> onDestroy;
+        ~Item() {
+            if (onDestroy) onDestroy();
+        }
+    };
+    using Registry = eve::script::RuntimeObjectRegistry<Item, UiTag>;
+    for (const bool clear : {false, true}) {
+        Registry      registry;
+        Registry::Ref first;
+        Registry::Ref other;
+        Registry::Ref replacement;
+        bool          firstRetiredInside = false;
+        bool          otherRetiredInside = false;
+        auto          watched            = std::make_unique<Item>();
+        watched->onDestroy               = [&] {
+            firstRetiredInside = registry.isStale(first);
+            otherRetiredInside = registry.isStale(other);
+            auto created       = registry.emplace(std::make_unique<Item>());
+            if (created.ok()) replacement = created.value();
+        };
+        auto watchedRef = registry.emplace(std::move(watched));
+        REQUIRE(watchedRef.ok());
+        first         = watchedRef.value();
+        auto otherRef = registry.emplace(std::make_unique<Item>());
+        REQUIRE(otherRef.ok());
+        other = otherRef.value();
+
+        if (clear)
+            registry.clear();
+        else
+            REQUIRE(registry.erase(first).ok());
+
+        REQUIRE(firstRetiredInside);
+        REQUIRE_EQ(otherRetiredInside, clear);
+        REQUIRE(registry.isStale(first));
+        REQUIRE(registry.resolve(replacement).isBound());
+        REQUIRE_EQ(registry.isStale(other), clear);
+    }
+}
+
+TEST_CASE("common.runtimeRegistry.spec.ownerShutdownClosesBeforeDestructorsReenter") {
+    struct Item {
+        std::function<void()> onDestroy;
+        ~Item() {
+            if (onDestroy) onDestroy();
+        }
+    };
+    using Registry = eve::script::RuntimeObjectRegistry<Item, UiTag>;
+    for (const bool replaceOwner : {false, true}) {
+        Registry::Ref                        pinnedRef;
+        eve::script::RuntimePin<Item, UiTag> pin;
+        int                                  destructed        = 0;
+        bool                                 admissionRejected = false;
+        bool                                 eraseRejected     = false;
+        bool                                 pinRejected       = false;
+        bool                                 stale             = false;
+        int                                  visible           = 0;
+        auto                                 registry          = std::make_unique<Registry>();
+        auto*                                owner             = registry.get();
+        auto                                 parent            = std::make_unique<Item>();
+        parent->onDestroy                                      = [&] {
+            admissionRejected = !owner->emplace(std::make_unique<Item>()).ok();
+            eraseRejected     = !owner->erase(pinnedRef).ok();
+            pinRejected       = !owner->pin(pinnedRef).ok();
+            stale             = owner->isStale(pinnedRef) && !owner->resolve(pinnedRef).isBound();
+            owner->forEachLive([&](std::uint32_t, Item&) { ++visible; });
+            owner->clear();
+            pin = {};
+        };
+        REQUIRE(owner->emplace(std::move(parent)).ok());
+        auto child       = std::make_unique<Item>();
+        child->onDestroy = [&] { ++destructed; };
+        auto added       = owner->emplace(std::move(child));
+        REQUIRE(added.ok());
+        pinnedRef   = added.value();
+        auto pinned = owner->pin(pinnedRef);
+        REQUIRE(pinned.ok());
+        pin = std::move(pinned).takeValue();
+
+        if (replaceOwner) {
+            Registry replacement;
+            auto     candidate = replacement.emplace(std::make_unique<Item>());
+            REQUIRE(candidate.ok());
+            *owner = std::move(replacement);
+            REQUIRE(owner->resolve(candidate.value()).isBound());
+            REQUIRE(owner->isStale(pinnedRef));
+        } else {
+            registry.reset();
+        }
+
+        REQUIRE(admissionRejected);
+        REQUIRE(eraseRejected);
+        REQUIRE(pinRejected);
+        REQUIRE(stale);
+        REQUIRE_EQ(visible, 0);
+        REQUIRE(!pin.isBound());
+        REQUIRE_EQ(destructed, 1);
+    }
+}
 
 TEST_CASE("common.runtimeHandle.spec.invalidGenerationAndTypeIsolation") {
     SUB_CASE("runtime -> handle invalid and packed boundary") {

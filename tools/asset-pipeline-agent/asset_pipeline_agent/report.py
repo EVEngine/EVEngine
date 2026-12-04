@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, field, asdict
 from typing import List, Optional
 
@@ -43,6 +44,14 @@ class AssetRequest:
 
     def validate(self) -> List[str]:
         errs: List[str] = []
+        for name in ("purpose", "description", "style", "license", "up_axis", "output_format", "callback"):
+            if not isinstance(getattr(self, name), str):
+                errs.append(f"{name} must be a string")
+        if not isinstance(self.tags, list) or any(not isinstance(tag, str) for tag in self.tags):
+            errs.append("tags must be a list of strings")
+        if type(self.min_triangles) is not int or type(self.max_triangles) is not int:
+            errs.append("triangle budgets must be integers")
+            return errs
         if self.license not in ALLOWED_LICENSES:
             errs.append(f"license '{self.license}' 不在合规白名单 {list(ALLOWED_LICENSES)} 内")
         if self.output_format not in ENGINE_FORMATS:
@@ -53,6 +62,14 @@ class AssetRequest:
             errs.append("max_triangles 不能小于 min_triangles")
         if self.max_triangles <= 0:
             errs.append("max_triangles 必须为正")
+        if self.min_triangles < 0:
+            errs.append("min_triangles must be nonnegative")
+        try:
+            valid_scale = type(self.scale) in (float, int) and math.isfinite(self.scale) and self.scale > 0
+        except OverflowError:
+            valid_scale = False
+        if not valid_scale:
+            errs.append("scale must be positive and finite")
         return errs
 
     def to_dict(self) -> dict:

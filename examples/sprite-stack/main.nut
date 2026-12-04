@@ -47,15 +47,20 @@ function rebuild() {
 gfx.setBackgroundColor(0.055, 0.075, 0.095, 1.0);
 rebuild();
 
+function updateSpacing() {
+    stack.setThickness(spacing);
+    foreach (copy in copies) copy.setThickness(spacing * 0.55);
+}
+
 function eve_update(dt) {
-    if (keyboard.isDown("a") || keyboard.isDown("A")) angle -= dt * 75.0;
-    if (keyboard.isDown("d") || keyboard.isDown("D")) angle += dt * 75.0;
+    if (keyboard.isDown("a")) angle -= dt * 75.0;
+    if (keyboard.isDown("d")) angle += dt * 75.0;
     if (key_just_pressed("1")) { kind = "cylinder"; rebuild(); }
     if (key_just_pressed("2")) { kind = "sphere"; rebuild(); }
     if (key_just_pressed("3")) { kind = "cone"; rebuild(); }
     if (key_just_pressed("4")) { kind = "box"; rebuild(); }
-    if (key_just_pressed("q") || key_just_pressed("Q")) { spacing = max(1.0, spacing - 1.0); rebuild(); }
-    if (key_just_pressed("e") || key_just_pressed("E")) { spacing = min(10.0, spacing + 1.0); rebuild(); }
+    if (key_just_pressed("q")) { spacing = max(1.0, spacing - 1.0); updateSpacing(); }
+    if (key_just_pressed("e")) { spacing = min(10.0, spacing + 1.0); updateSpacing(); }
     stack.setRotation(angle);
     foreach (copy in copies) copy.setRotation(-angle * 0.7);
 }

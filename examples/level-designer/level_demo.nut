@@ -14,7 +14,7 @@ function levelDemoPiece(name,recipe,x,y,z,width,height,depth,motion="static") {
     return id;
 }
 function levelBuildDemo() {
-    levelNewDocument();
+    if (!levelNewDocument()) return;
     local ground=terrainSnapHeight(0.0,0.0), heightmap=level.terrain.heightmap;
     // A gently feathered clearing retains the surrounding procedural landscape.
     for(local z=0;z<level.terrain.height;++z) for(local x=0;x<level.terrain.width;++x) {

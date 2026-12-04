@@ -103,7 +103,12 @@ struct EditorTargetCoordinator::Impl {
         std::uint64_t generation = 0;
     };
     std::map<EditorSession*, SessionBinding> sessions;
-    std::vector<std::pair<CommandId, std::string>> registeredCommands;
+    struct Registration {
+        CommandId     id;
+        std::string   owner;
+        std::uint64_t generation;
+    };
+    std::vector<Registration>                      registeredCommands;
     std::uint64_t nextTargetGeneration = 1;
     std::shared_ptr<void>                          lifetime             = std::make_shared<int>(0);
 };
@@ -117,12 +122,14 @@ EditorTargetCoordinator::~EditorTargetCoordinator() {
         if (session) session->coordinatorDestroyed(*this);
         impl_->sessions.erase(impl_->sessions.begin());
     }
-    for (const auto& [id, owner] : impl_->registeredCommands)
-        (void)impl_->commands->unregisterCommand(id, owner);
+    for (const auto& [id, owner, generation] : impl_->registeredCommands)
+        impl_->commands->unregisterCommand(id, owner, generation)
+            .ignore("retire an owned command on coordinator teardown");
 }
 
 eve::editing::Result<void> EditorTargetCoordinator::registerPlannedCommand(
-    eve::editing::EditingCommandDescriptor descriptor, eve::editing::EditingCommandPlanner planner) {
+    eve::editing::EditingCommandDescriptor descriptor, eve::editing::EditingCommandPlanner planner,
+    std::uint64_t* issuedGeneration) {
     const CommandId commandId = descriptor.id;
     const std::string ownerModule = descriptor.ownerModule;
     CommandDescriptor hostDescriptor;
@@ -135,28 +142,53 @@ eve::editing::Result<void> EditorTargetCoordinator::registerPlannedCommand(
     hostDescriptor.payloadSchema     = std::move(descriptor.payloadSchema);
     hostDescriptor.panelCapability   = std::move(descriptor.panelCapability);
     hostDescriptor.panelContext      = std::move(descriptor.panelContext);
-    auto registered = impl_->commands->registerPlannedCommand(
-        std::move(hostDescriptor),
-        [state = impl_.get(), planner = std::move(planner)](const CommandRequest& request) {
-            Impl::TargetEntry* selected = state->entry(request.context.target);
-            if (!selected || !selected->target)
-                return eve::editing::failed<CommandPlan>(EditorStatus::NotFound, RuleId("editor.target.not-found"),
-                                                                          "Editing target is not registered");
-            Result<CommandPlan> result = planner(*selected->target, request);
-            if (result.ok()) result.value().targetGeneration = selected->generation;
-            return result;
-        },
-        [state = impl_.get()](const CommandRequest&, const CommandPlan& plan) { return state->execute(plan); });
-    if (!registered.ok()) return Result<void>::failure(registered.status());
-    impl_->registeredCommands.emplace_back(commandId, ownerModule);
-    return eve::editing::applied<void>(registered.diagnostics());
+    impl_->registeredCommands.push_back({commandId, ownerModule, 0});
+    try {
+        auto registered = impl_->commands->registerPlannedCommand(
+            std::move(hostDescriptor),
+            [state = impl_.get(), planner = std::move(planner)](const CommandRequest& request) {
+                Impl::TargetEntry* selected = state->entry(request.context.target);
+                if (!selected || !selected->target)
+                    return eve::editing::failed<CommandPlan>(EditorStatus::NotFound, RuleId("editor.target.not-found"),
+                                                             "Editing target is not registered");
+                Result<CommandPlan> result = planner(*selected->target, request);
+                if (result.ok()) result.value().targetGeneration = selected->generation;
+                return result;
+            },
+            [state = impl_.get()](const CommandRequest&, const CommandPlan& plan) { return state->execute(plan); });
+        if (!registered.ok()) {
+            impl_->registeredCommands.pop_back();
+            return Result<void>::failure(registered.status());
+        }
+        const auto generation                       = impl_->commands->registrationGeneration(commandId).value();
+        impl_->registeredCommands.back().generation = generation;
+        if (issuedGeneration) *issuedGeneration = generation;
+        return eve::editing::applied<void>();
+    } catch (...) {
+        impl_->registeredCommands.pop_back();
+        throw;
+    }
+}
+
+eve::editing::Result<void> EditorTargetCoordinator::unregisterPlannedCommand(
+    const eve::editing::CommandId& id, const std::string& ownerModule,
+    std::optional<std::uint64_t> expectedGeneration) {
+    if (!expectedGeneration) expectedGeneration = impl_->commands->registrationGeneration(id);
+    if (!expectedGeneration) return Result<void>::success(eve::Status::success(EditorStatus::NoOp));
+    auto&      commands = impl_->registeredCommands;
+    const auto found    = std::find_if(commands.begin(), commands.end(), [&](const auto& command) {
+        return command.id == id && command.owner == ownerModule && command.generation == *expectedGeneration;
+    });
+    if (found == commands.end()) return Result<void>::success(eve::Status::success(EditorStatus::NoOp));
+    commands.erase(found);
+    return impl_->commands->unregisterCommand(id, ownerModule, expectedGeneration);
 }
 
 eve::editing::Result<std::size_t> EditorTargetCoordinator::unregisterOwner(
     const std::string& ownerModule) {
     const std::size_t removed = impl_->commands->unregisterOwner(ownerModule);
     std::erase_if(impl_->registeredCommands,
-                  [&](const auto& registration) { return registration.second == ownerModule; });
+                  [&](const auto& registration) { return registration.owner == ownerModule; });
     return eve::editing::applied<std::size_t>(removed);
 }
 
@@ -208,8 +240,11 @@ Result<void> EditorTargetCoordinator::unregisterTarget(const TargetId& target) {
         std::vector<EditorSession*> sessions;
         for (const auto& [session, binding] : impl_->sessions)
             if (binding.target == target && binding.generation == selected->generation) sessions.push_back(session);
-        for (EditorSession* session : sessions)
-            if (session) session->invalidateTrackedTarget(*this, target, selected->generation);
+        for (EditorSession* session : sessions) {
+            if (!session) continue;
+            auto unbound = session->invalidateTrackedTarget(*this, target, selected->generation);
+            if (!unbound.ok()) return unbound;
+        }
         impl_->targets.erase(target);
         return eve::editing::applied<void>();
     }
@@ -221,7 +256,8 @@ Result<void> EditorTargetCoordinator::bind(EditorSession& session, const TargetI
     if (!selected || !selected->target)
         return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.target.not-found"),
                                           "Editing target is not registered: " + target.value());
-    session.bindTrackedTarget(*selected->target, selected->lifetime, *this, selected->generation);
+    auto bound = session.bindTrackedTarget(*selected->target, selected->lifetime, *this, selected->generation);
+    if (!bound.ok()) return bound;
     impl_->sessions[&session] = {target, selected->generation};
     return eve::editing::applied<void>();
 }

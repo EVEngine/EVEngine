@@ -71,7 +71,7 @@ def test_end_to_end_client_via_server(stub_server):
             Image.fromarray(np.ones((16, 16, 3), dtype=np.uint8) * i * 50
                             ).save(os.path.join(frames, f"frame_{i:06d}.png"))
         out = os.path.join(root, "normals")
-        n, _, _ = run_client(stub_server, frames, out, fps=15)
-        assert n == 3
+        n, width, height = run_client(stub_server, frames, out, fps=15)
+        assert (n, width, height) == (3, 16, 16)
         assert sorted(os.listdir(out)) == [
             "frame_000001.png", "frame_000002.png", "frame_000003.png"]

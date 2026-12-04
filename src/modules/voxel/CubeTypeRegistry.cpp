@@ -2,7 +2,11 @@
 
 #include "common/Json.h"
 
+#include <algorithm>
+#include <array>
 #include <cstring>
+#include <iterator>
+#include <utility>
 
 namespace eve::voxel {
 
@@ -56,15 +60,19 @@ uint8_t CubeTypeRegistry::add(const CubeType &type) {
     if (int(types_.size()) + variants > 256) return 0;
 
     const uint8_t baseId = uint8_t(types_.size());
+    std::array<CubeType, 4> staged;
     for (int o = 0; o < variants; ++o) {
-        CubeType v = type;
+        auto &v = staged[static_cast<std::size_t>(o)];
+        v       = type;
         v.id = uint8_t(baseId + o);
         if (type.directional && o > 0) {
             rotateFaceTex(type.faceTex, o, v.faceTex);
         }
-        types_.push_back(v);
     }
-    byName_[type.name] = baseId;
+    const auto needed = types_.size() + static_cast<std::size_t>(variants);
+    if (needed > types_.capacity()) types_.reserve(std::max(needed, std::min(types_.capacity() * 2, std::size_t{256})));
+    byName_.emplace(staged.front().name, baseId);
+    std::move(staged.begin(), staged.begin() + variants, std::back_inserter(types_));
     return baseId;
 }
 
@@ -77,20 +85,21 @@ int CubeTypeRegistry::loadFromJson(const std::string &json, std::string *error) 
     }
 
     const Value root = doc.root();
+    if (error) error->clear();
+    const auto load = [&](Value value) {
+        const auto type = parseCubeType(value);
+        if (type.name.empty()) return false;
+        if (add(type) != 0) return true;
+        if (error) *error = "cube type registry has insufficient variant slots";
+        return false;
+    };
     int n = 0;
     if (root.isArray()) {
         for (size_t i = 0; i < root.size(); ++i) {
-            CubeType t = parseCubeType(root.at(i));
-            if (t.name.empty()) continue;
-            add(t);
-            ++n;
+            if (load(root.at(i))) ++n;
         }
     } else if (root.isObject()) {
-        CubeType t = parseCubeType(root);
-        if (!t.name.empty()) {
-            add(t);
-            ++n;
-        }
+        if (load(root)) ++n;
     }
     return n;
 }

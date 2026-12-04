@@ -2570,11 +2570,22 @@ TEST_CASE("definitions.scriptRegisterReplaceEnumerateAndRestore") {
     vm.run(vm.compileSource(R"(
         result <- "fail";
         local module = eve.Definitions();
+        local rejected = false;
+        try { eve.DefinitionRegistry(); } catch (error) { rejected = true; }
+        if (!rejected) throw "DefinitionRegistry must be created through the owning factory";
         local registry = module.newRegistry();
         local inserted = registry.insert("general", "g-1", 1, "{\"rank\":2}");
+        local original = registry.at(0);
+        local originalEvent = registry.eventAt(0);
         local replaced = registry.replace("general", "g-1", 2, "{\"rank\":3}");
         if (inserted.ok && replaced.ok) {
             local snapshot = registry.snapshotJson();
+            registry.clearEvents();
+            registry = null;
+            collectgarbage();
+            if (original.getVersion() != 1 || original.getJson() != "{\"rank\":2}" ||
+                originalEvent.getSequence() != 1 || originalEvent.getGeneration() != 1)
+                throw "enumerated definition or event did not retain its copied value";
             local copy = module.newRegistry();
             local restored = copy.restoreJson(snapshot);
             local resolved = copy.resolve("general", "g-1");
@@ -2582,11 +2593,16 @@ TEST_CASE("definitions.scriptRegisterReplaceEnumerateAndRestore") {
             if (restored.ok && copy.countType("general") == 1 && resolved.ok &&
                 resolved.value.version == 2 && resolvedHandle.ok &&
                 resolvedHandle.value.version == 2 && resolvedHandle.value.generation == 2 &&
-                copy.eventAt(1).getName() == "definition_reloaded")
-                result = copy.atType("general", 0).getJson();
+                copy.eventAt(1).getName() == "definition_reloaded" &&
+                copy.at(-1) == null && copy.atType("missing", 0) == null && copy.eventAt(2) == null) {
+                local owned = copy.atType("general", 0);
+                copy = null;
+                collectgarbage();
+                result = owned.getJson();
+            }
         }
     )"));
-    CHECK_EQ(vm.find("result").toString(), std::string("{\"rank\":3}"));
+    REQUIRE_EQ(vm.find("result").toString(), std::string("{\"rank\":3}"));
 }
 }  // namespace test_definitions
 
@@ -2636,6 +2652,11 @@ TEST_CASE("dialogueAuthoring.scriptComposesInspectorAndAppliesDocument") {
         applied <- flow.applyDocumentChecked(doc).ok;
         copy <- flow.getDocument("quest.editor");
         copiedText <- copy.getField("line", "text");
+        local cycle = {};
+        cycle.self <- cycle;
+        rejectedCycle <- !flow.startChecked("quest.editor", cycle).ok;
+        startedAfterRejection <- flow.startChecked("quest.editor", {}).ok;
+        rejectedActiveReplacement <- !flow.applyDocumentChecked(doc).ok;
     )"));
 
     CHECK(vm.find("added").toBool());
@@ -2646,6 +2667,9 @@ TEST_CASE("dialogueAuthoring.scriptComposesInspectorAndAppliesDocument") {
     CHECK(vm.find("valid").toBool());
     CHECK(vm.find("applied").toBool());
     CHECK_EQ(vm.find("copiedText").toString(), std::string("Composable editor"));
+    CHECK(vm.find("rejectedCycle").toBool());
+    CHECK(vm.find("startedAfterRejection").toBool());
+    CHECK(vm.find("rejectedActiveReplacement").toBool());
 }
 
 // dialogue_compiler.cpp
@@ -3211,10 +3235,12 @@ TEST_CASE("editor.script.composes_voxel_target_volume_tool_and_transaction") {
         dirtyX <- target.getDirtyMinX();
         dirtyY <- target.getDirtyMinY();
         dirtyZ <- target.getDirtyMinZ();
+        target = null;
+        collectgarbage();
         undone <- session.undo();
         restored <- world.getVoxel(3, 5, -2);
         redone <- session.redo();
-        replayed <- target.readInt3(3, 5, -2);
+        replayed <- world.getVoxel(3, 5, -2);
         beforeSameWrite <- world.getRevision();
         world.setVoxel(3, 5, -2, 7);
         afterSameWrite <- world.getRevision();
@@ -3229,10 +3255,10 @@ TEST_CASE("editor.script.composes_voxel_target_volume_tool_and_transaction") {
     CHECK_EQ(vm.find("dirtyX").toInt(), 3);
     CHECK_EQ(vm.find("dirtyY").toInt(), 5);
     CHECK_EQ(vm.find("dirtyZ").toInt(), -2);
-    CHECK(vm.find("undone").toBool());
-    CHECK_EQ(vm.find("restored").toInt(), 0);
-    CHECK(vm.find("redone").toBool());
-    CHECK_EQ(vm.find("replayed").toInt(), 7);
+    REQUIRE(vm.find("undone").toBool());
+    REQUIRE_EQ(vm.find("restored").toInt(), 0);
+    REQUIRE(vm.find("redone").toBool());
+    REQUIRE_EQ(vm.find("replayed").toInt(), 7);
     CHECK_EQ(vm.find("afterSameWrite").toInt(), vm.find("beforeSameWrite").toInt());
 }
 }  // namespace test_editor_voxel_catalog_script
@@ -3275,13 +3301,24 @@ TEST_CASE("effects.script.containerLifecycle") {
                                        "production-policy", "refresh");
         }
         local same = sameResult.ok ? sameResult.value : "";
-        if (effectsResult.ok && idResult.ok && tagResult.ok && payloadResult.ok && sameResult.ok && same == id &&
-            effect != null && effect.getType() == "policy.production" &&
-            effect.getSource() == "leader:8" && effect.hasTag("economic") &&
-            effect.getPayload().getJson("rate") == "1.25" &&
-            effects.eventAt(1).getKind() == "refreshed") {
-            result = "ok";
-        }
+        if (!effectsResult.ok || !idResult.ok || !tagResult.ok || !payloadResult.ok || !sameResult.ok || same != id ||
+            effect == null || effect.getType() != "policy.production" ||
+            effect.getSource() != "leader:8" || !effect.hasTag("economic"))
+            throw "mutable effect projection failed";
+        local payload = effect.getPayload();
+        local event = effects.eventAt(1);
+        if (!effects.update(0.25).ok || effect.getRemaining() != 1.75 || event.getKind() != "refreshed" ||
+            payload.getJson("rate") != "1.25")
+            throw "live or recorded effect projection changed unexpectedly";
+        effects.clear();
+        local fresh = effects.apply("base:4", "replacement", "", 0, 2.0, "", "stack");
+        if (!fresh.ok || fresh.value != id || effect.addTag("stale").ok || payload.setJson("stale", "true").ok ||
+            effects.find(fresh.value).getPayload().has("stale") || event.getKind() != "refreshed")
+            throw "clear aliased a stale effect or retired an event snapshot";
+        local freshPayload = effects.effectAt(0).getPayload();
+        if (!effects.release().ok || freshPayload.setJson("stale", "true").ok || event.getKind() != "refreshed")
+            throw "released container left a live child or retired an event snapshot";
+        result = "ok";
     )"));
     CHECK_EQ(vm.find("result").toString(), std::string("ok"));
 }
@@ -3326,8 +3363,21 @@ TEST_CASE("game_event.script.emitQueryCursorAndSnapshot") {
         local cursor = stream.newConsumer(1);
         if (seq.ok && seq.value == 1 && stream.querySubject("general-4") == 1 && cursor.read(8) == 1) {
             local copy = module.newLog();
-            if (copy.restore(stream.snapshotJson()).ok && copy.find(1).getType() == "promoted")
-                result = cursor.batchAt(0).getCorrelation();
+            local snapshot = stream.snapshotJson();
+            if (copy.restore(snapshot).ok && copy.find(1).getType() == "promoted") {
+                local records = [stream.at(0), stream.find(1), stream.queryAt(0), cursor.batchAt(0)];
+                stream.clear();
+                if (stream.size() != 0 || cursor.batchCount() != 0) throw "stream clear failed";
+                foreach (record in records)
+                    if (record.getType() != "promoted" || record.getCorrelation() != "career-4")
+                        throw "event snapshot was retired when the stream cleared";
+                cursor.seek(1);
+                if (!stream.restore(snapshot).ok || cursor.batchCount() != 0 || cursor.position() != 1)
+                    throw "restore did not preserve the existing cursor";
+                if (cursor.read(1) != 1 || cursor.batchAt(0).getType() != "promoted")
+                    throw "existing cursor could not read the restored stream";
+                result = records[3].getCorrelation();
+            }
         }
     )"));
     CHECK_EQ(vm.find("result").toString(), std::string("career-4"));

@@ -14,9 +14,11 @@
 #include "zeroerr/unittest.h"
 
 #include "attributes/AttributeSet.h"
+#include "attributes/AttributeSetResourceAccount.h"
 #include "common/Capability.h"
 #include "common/StateAccess.h"
 
+#include <array>
 #include <cmath>
 #include <limits>
 #include <string>
@@ -201,4 +203,62 @@ TEST_CASE("attributes.spec.capability_lifecycle") {
     }
     REQUIRE_EQ(countQueries(), 0);
 }
+
+TEST_CASE("attributes.spec.stateBatchKeepsListenerOrderAndRetainsOldStateOnOverflow") {
+    const auto   firstIndex = eve::cap::listenerCount<eve::IStateMutation>();
+    AttributeSet first("unit.attributes");
+    AttributeSet second("unit.attributes");
+    auto* const  listener = eve::cap::listenerAt<eve::IStateMutation>(firstIndex);
+    REQUIRE(listener != nullptr);
+    const eve::MutationContext context{"attribute-transaction", {}, {}};
+    const std::array           initial{
+        eve::StateMutation{"unit.attributes", "health", eve::Value(1.0)},
+        eve::StateMutation{"unit.attributes", "health", eve::Value(1.0)},
+    };
+    auto applied = listener->apply(initial, context);
+    REQUIRE(applied.ok());
+    CHECK_EQ(applied.value().changedCount, std::size_t{1});
+    CHECK_EQ(first.getBase("health"), 1.0);
+    CHECK(!second.has("health"));
+    REQUIRE(eve::cap::listenerAt<eve::IStateMutation>(firstIndex) == listener);
+
+    first.setBase("limit", std::numeric_limits<double>::max());
+    const std::array overflowing{
+        eve::StateMutation{"unit.attributes", "health", eve::Value(2.0)},
+        eve::StateMutation{"unit.attributes", "limit", eve::Value(std::numeric_limits<double>::max()),
+                           eve::MutationKind::AddNumber},
+    };
+    auto rejected = listener->apply(overflowing, context);
+    REQUIRE(!rejected.ok());
+    CHECK_EQ(first.getBase("health"), 1.0);
+    CHECK_EQ(first.getBase("limit"), std::numeric_limits<double>::max());
+    CHECK(eve::cap::listenerAt<eve::IStateMutation>(firstIndex) == listener);
+}
+
+TEST_CASE("attributes.spec.resourceCreditCannotPublishAnInexactBalance") {
+    using eve::resource::CostSpec;
+    using eve::resource::ResourceCost;
+    AttributeSet     set("unit.resources");
+    constexpr double maxExactBalance = 9007199254740991.0;
+    set.setBase("a", 2.0);
+    set.setBase("z", maxExactBalance - 1.0);
+    eve::attributes::AttributeSetResourceAccount account(set);
+
+    auto smaller = ResourceCost::create("a", 1);
+    auto larger  = ResourceCost::create("z", 3);
+    REQUIRE(smaller.ok());
+    REQUIRE(larger.ok());
+    auto batch = CostSpec::create({smaller.value(), larger.value()});
+    REQUIRE(batch.ok());
+    REQUIRE(!account.credit(batch.value()).ok());
+    CHECK_EQ(set.getBase("a"), 2.0);
+    CHECK_EQ(set.getBase("z"), maxExactBalance - 1.0);
+
+    auto finalUnit = CostSpec::single("z", 1);
+    REQUIRE(finalUnit.ok());
+    REQUIRE(account.credit(finalUnit.value()).ok());
+    CHECK_EQ(set.getBase("z"), maxExactBalance);
+    REQUIRE(account.canAfford(finalUnit.value()).ok());
+}
+
 }  // namespace

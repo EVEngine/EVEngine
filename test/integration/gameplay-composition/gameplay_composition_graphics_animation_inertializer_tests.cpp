@@ -14,7 +14,8 @@
     "animation_tensor",
     "attributes",
     "audio_editing",
-    "card"
+    "card",
+    "demo"
   ],
   "origins": [
     "action_editor_adapter.cpp",
@@ -45,7 +46,8 @@
     ],
     "script-binding": [
       "audio.pcgZone.squirrelContract",
-      "audio.fade.squirrelContract"
+      "audio.fade.squirrelContract",
+      "demo.generatedPcmCanBeCollectedDuringSourceLifetime"
     ]
   }
 }
@@ -202,6 +204,8 @@ TEST_CASE("actionGameEvent.validatesAndAppendsToPersistentLog") {
                 eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle, "entity is stale", "entity"));
         });
     sink.setEnabled(true);
+    sink.setEnabled(true);
+    REQUIRE(sink.enabled());
     REQUIRE(registry.value().dispatch(event, context).ok());
     REQUIRE(sink.lastSequence().has_value());
     const auto* stored = log.find(*sink.lastSequence());
@@ -215,6 +219,8 @@ TEST_CASE("actionGameEvent.validatesAndAppendsToPersistentLog") {
     CHECK_EQ(stored->payload, std::string("{\"power\":7}"));
 
     sink.setEnabled(false);
+    sink.setEnabled(false);
+    REQUIRE(!sink.enabled());
     CHECK(!registry.value().dispatch(event, context).ok());
     CHECK_EQ(log.size(), 1);
 }
@@ -3516,6 +3522,7 @@ TEST_CASE("animClip.reloadUnknownOrBrokenPathIsNoop") {
 // Contract section: animation smr neural retarget
 #include "PrivateTestScope.h"
 
+#include <initializer_list>
 #include "animation/AnimSmr.h"
 #include "animation/AnimSmrNeural.h"
 #include "animation/tensor/AnimationTensor.h"
@@ -3567,6 +3574,149 @@ TEST_CASE("animation.smr.neural.tensorBackendRewritesClip") {
     CHECK(neural.getNeuralInferenceCount() >= 1);
     CHECK(neural.getInteractionCorrectionCount() >= 1);
     CHECK(out->getRotationKeyCount(target.findBone("LeftElbow")) >= 1);
+}
+
+TEST_CASE("animation.smr.neural.rotationPublicationPreservesOtherChannelsAndRejectsBadOnnx") {
+    REQUIRE(AnimationTensor::create() != nullptr);
+    auto* provider = eve::cap::query<ISmrNeuralRetarget>();
+    REQUIRE(provider != nullptr);
+    AnimSkeleton skeleton;
+    const int    root = skeleton.addBone("Hips");
+    AnimClip     source("source");
+    source.addRotationKey(root, 0.f, 0.f, 0.f, 0.f, 1.f);
+    AnimClip target("target");
+    target.addPositionKey(root, 0.f, 2.f, 3.f, 4.f);
+    target.addScaleKey(root, 0.f, 1.2f, 1.4f, 1.6f);
+    target.addRotationKey(root, 0.f, 0.f, 0.f, 0.f, 1.f);
+    target.addEvent(0.f, "footstep", "left");
+    target.addSyncMarker(0.f, "start");
+    AnimRetargetProfile profile;
+    profile.setNeuralRetargetEnabled(true);
+    SmrNeuralRequest request{&source, &target, &skeleton, &skeleton, &profile};
+
+    // Declare the runner's inputs even though the Constant graph does not consume them.
+    const auto appendNumber = [](std::string& bytes, std::size_t value) {
+        while (value >= 128) {
+            bytes.push_back(static_cast<char>((value & 127) | 128));
+            value >>= 7;
+        }
+        bytes.push_back(static_cast<char>(value));
+    };
+    const auto number = [&](std::string& bytes, int tag, std::size_t value) {
+        appendNumber(bytes, static_cast<std::size_t>(tag) << 3);
+        appendNumber(bytes, value);
+    };
+    const auto field = [&](std::string& bytes, int tag, std::string_view value) {
+        appendNumber(bytes, (static_cast<std::size_t>(tag) << 3) | 2);
+        appendNumber(bytes, value.size());
+        bytes.append(value);
+    };
+    const auto addInput = [&](std::string& graph, std::string_view name, std::initializer_list<int> dimensions) {
+        std::string shape, tensor, type, input;
+        for (const auto size : dimensions) {
+            std::string dimension;
+            if (size == 0)
+                field(dimension, 2, "dynamic");
+            else
+                number(dimension, 1, static_cast<std::size_t>(size));
+            field(shape, 1, dimension);
+        }
+        number(tensor, 1, 1);  // TensorProto.FLOAT
+        field(tensor, 2, shape);
+        field(type, 1, tensor);
+        field(input, 1, name);
+        field(input, 2, type);
+        field(graph, 11, input);
+    };
+    const auto makeModel = [&](std::initializer_list<int> dimensions, int dtype, const auto& values) {
+        std::string tensor, attribute, node, graph, output, opset, model;
+        for (const auto size : dimensions) number(tensor, 1, static_cast<std::size_t>(size));
+        number(tensor, 2, static_cast<std::size_t>(dtype));
+        field(tensor, 9, {reinterpret_cast<const char*>(values.data()), sizeof(values)});
+        field(attribute, 1, "value");
+        field(attribute, 5, tensor);
+        number(attribute, 20, 4);  // AttributeProto.TENSOR
+        field(node, 2, "target_rot6d");
+        field(node, 4, "Constant");
+        field(node, 5, attribute);
+        field(graph, 1, node);
+        addInput(graph, "source_rot6d", {1, 1, 1, 6});
+        addInput(graph, "source_geom", {1, 0, 7});
+        addInput(graph, "target_geom", {1, 0, 7});
+        addInput(graph, "source_dmi", {1, 1, 0, 10});
+        field(output, 1, "target_rot6d");
+        field(graph, 12, output);
+        number(opset, 2, 14);
+        number(model, 1, 7);
+        field(model, 8, opset);
+        field(model, 7, graph);
+        return model;
+    };
+    const std::array<float, 6> rotation{0.f, 1.f, 0.f, -1.f, 0.f, 0.f};
+    auto                       invalidRotation = rotation;
+    invalidRotation[0]                         = std::numeric_limits<float>::quiet_NaN();
+    const auto validModel                      = makeModel({1, 1, 1, 6}, 1, rotation);
+    const auto wrongShape                      = makeModel({1, 1, 6}, 1, rotation);
+    const auto wrongType = makeModel({1, 1, 1, 6}, 6, std::array<std::int32_t, 6>{0, 1, 0, -1, 0, 0});
+    const auto notFinite = makeModel({1, 1, 1, 6}, 1, invalidRotation);
+    const auto runModel  = [&](const char* path, std::string_view bytes, const char* backend) {
+        struct RemoveModel {
+            const char* path;
+            ~RemoveModel() { std::remove(path); }
+        } cleanup{path};
+        {
+            std::ofstream file(path, std::ios::binary);
+            REQUIRE(file.write(bytes.data(), static_cast<std::streamsize>(bytes.size())).good());
+        }
+        profile.setNeuralBackend(backend);
+        profile.setNeuralModelPath(path);
+        return provider->retarget(request);
+    };
+    const auto unchanged = [&]() {
+        REQUIRE_EQ(target.getRotationKeyW(root, 0), 1.f);
+        REQUIRE_EQ(target.getPositionKeyX(root, 0), 2.f);
+        REQUIRE_EQ(target.getScaleKeyX(root, 0), 1.2f);
+        REQUIRE_EQ(target.getEventPayload(0), std::string("left"));
+        REQUIRE_EQ(target.getSyncMarkerName(0), std::string("start"));
+    };
+    auto shape = runModel("smr-shape.onnx", wrongShape, "onnx");
+    REQUIRE(!shape.ok());
+    REQUIRE(shape.error() != nullptr);
+    REQUIRE_EQ(shape.error()->path(), std::string("target_rot6d"));
+    unchanged();
+    auto type = runModel("smr-type.onnx", wrongType, "onnx");
+    REQUIRE(!type.ok());
+    REQUIRE(type.error() != nullptr);
+    REQUIRE_EQ(type.error()->path(), std::string("target_rot6d"));
+    unchanged();
+    auto finite = runModel("smr-finite.onnx", notFinite, "onnx");
+    REQUIRE(!finite.ok());
+    REQUIRE(finite.error() != nullptr);
+    REQUIRE_EQ(finite.error()->path(), std::string("target_rot6d"));
+    unchanged();
+
+    auto good = runModel("smr-good.onnx", validModel, "onnx");
+    REQUIRE(good.ok());
+    REQUIRE_EQ(good.value().backend, std::string("onnx"));
+    REQUIRE(std::abs(target.getRotationKeyZ(root, 0)) > 0.5f);
+    REQUIRE_EQ(target.getPositionKeyX(root, 0), 2.f);
+    REQUIRE_EQ(target.getScaleKeyX(root, 0), 1.2f);
+    REQUIRE_EQ(target.getEventCount(), 1);
+    REQUIRE_EQ(target.getEventName(0), std::string("footstep"));
+    REQUIRE_EQ(target.getSyncMarkerCount(), 1);
+    REQUIRE_EQ(target.getSyncMarkerName(0), std::string("start"));
+
+    auto fallback = runModel("smr-auto.onnx", wrongShape, "auto");
+    REQUIRE(fallback.ok());
+    REQUIRE_EQ(fallback.value().backend, std::string("tensor-meshret"));
+    REQUIRE_EQ(target.getPositionKeyX(root, 0), 2.f);
+    REQUIRE_EQ(target.getScaleKeyX(root, 0), 1.2f);
+
+    source.setDuration(std::numeric_limits<float>::max());
+    auto huge = provider->retarget(request);
+    REQUIRE(!huge.ok());
+    REQUIRE_EQ(huge.error()->path(), std::string("sourceClip"));
+    REQUIRE_EQ(target.getEventCount(), 1);
 }
 
 TEST_CASE("animation.smr.neural.fallsBackToClassicalWhenDisabled") {
@@ -4735,5 +4885,58 @@ TEST_CASE("audio.fade.squirrelContract") {
         assert(src.advanceFade(1.0).ok);
         assert(!src.isFading() && src.getVolume()==0.0);
     )"));
+}
+
+TEST_CASE("audio.staticSourceRetainsNoDecodedPcm") {
+    auto* audio = tryCreateAudio();
+    REQUIRE(audio != nullptr);
+    auto pcm    = std::make_unique<eve::sound::SoundData>(std::vector<uint8_t>(176400, 0), 44100, 16, 2);
+    auto source = std::unique_ptr<eve::audio::Source>(audio->newSource(pcm.get()));
+    pcm.reset();
+    REQUIRE_EQ(source->getChannelCount(), 2);
+    REQUIRE_EQ(source->getDuration(), 1.0);
+    source->setLooping(true);
+    source->play();
+    REQUIRE(source->isPlaying());
+    source->stop();
+}
+
+TEST_CASE("demo.generatedPcmCanBeCollectedDuringSourceLifetime") {
+    auto* audio = tryCreateAudio();
+    REQUIRE(audio != nullptr);
+    std::unique_ptr<eve::audio::Source> retained;
+    ssq::VM                             vm(2048, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.addFunc("retainSource", [&](eve::sound::SoundData* pcm) { retained.reset(audio->newSource(pcm)); });
+    vm.run(vm.compileSource(R"(
+        demoPcm <- eve.Demo().newSound("music");
+        pcmWeak <- demoPcm.weakref();
+        retainSource(demoPcm);
+    )"));
+    {
+        const auto instance = vm.find("demoPcm");
+        const auto handle   = vm.getHandle();
+        sq_pushobject(handle, instance.getRaw());
+        const auto releaseHook = sq_getreleasehook(handle, -1);
+        sq_pop(handle, 1);
+        REQUIRE(releaseHook != nullptr);
+    }
+    vm.run(vm.compileSource(R"(
+        local garbage = [demoPcm];
+        garbage.push(garbage);
+        demoPcm = null;
+        garbage = null;
+        collectgarbage();
+        collected <- pcmWeak == null;
+    )"));
+    REQUIRE(vm.find("collected").toBool());
+    REQUIRE(retained != nullptr);
+    REQUIRE_EQ(retained->getChannelCount(), 1);
+    REQUIRE_EQ(retained->getDuration(), 4.0);
+    retained->setLooping(true);
+    retained->play();
+    REQUIRE(retained->isPlaying());
+    retained->stop();
+    eve::ModuleManager::detach(nullptr);
 }
 }  // namespace test_audio

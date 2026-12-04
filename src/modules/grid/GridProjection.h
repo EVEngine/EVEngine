@@ -27,9 +27,14 @@ EVENGINE_API_FOUNDATION void cellToWorld(const GridConfig &cfg, int cx, int cy, 
 EVENGINE_API_FOUNDATION float cellToDepthY(const GridConfig &cfg, int cx, int cy);
 
 /**
- * @brief Maps planar coordinates to the nearest cell.
+ * @brief Floors rectangular/isometric coordinates, or picks the nearest staggered/hex cell center.
  * Staggered/hex layouts use a bounded nearest-neighbor search; mapW/mapH
  * bound the search range (Tiled-compatible pick semantics).
+ * @throws eve::Exception for non-finite inputs, non-positive effective cell pitches,
+ * unsupported layouts or coordinates outside the representable output range.
+ * @post On failure cx and cy are unchanged, including in Release builds.
+ * @thread Stateless; caller synchronizes access to cfg and output references.
+ * @reentrancy No callbacks.
  */
 EVENGINE_API_FOUNDATION void worldToCell(const GridConfig &cfg, float px, float py, int &cx, int &cy, int mapW = 1,
                                          int mapH = 1);

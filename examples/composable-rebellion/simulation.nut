@@ -25,6 +25,15 @@ decision_result_ok <- function(result, operation) {
     return true;
 };
 
+function requireRebellionResult(result) {
+    if (!result.ok) throw result.status.summary;
+    return result.value;
+}
+
+function requireRebellionEdit(result) {
+    if (!requireRebellionResult(result)) throw "Ownership batch edit was rejected";
+}
+
 reset_demo <- function() {
     demoSocial.clear();
     demoTags.clear();
@@ -45,17 +54,17 @@ reset_demo <- function() {
         rebelled = false
         generalStats = demoAttributes.newSet("general.arden")
         baseStats = demoAttributes.newSet("base.north")
-        commandQueue = commandQueueResult.ok ? commandQueueResult.value : null
-        statusEffects = statusEffectsResult.ok ? statusEffectsResult.value : null
+        commandQueue = requireRebellionResult(commandQueueResult)
+        statusEffects = requireRebellionResult(statusEffectsResult)
         events = demoGameEvent.newLog()
         transactions = demoTransaction.newLedger()
-        authoritativeState = authoritativeStateResult.ok ? authoritativeStateResult.value : null
+        authoritativeState = requireRebellionResult(authoritativeStateResult)
         definitions = demoDefinitions.newRegistry()
-        authority = authorityResult.ok ? authorityResult.value : null
-        production = productionResult.ok ? productionResult.value : null
+        authority = requireRebellionResult(authorityResult)
+        production = requireRebellionResult(productionResult)
         policies = demoPolicyRegistry.newRegistry()
-        sensing = sensingResult.ok ? sensingResult.value : null
-        decisions = decisionsResult.ok ? decisionsResult.value : null
+        sensing = requireRebellionResult(sensingResult)
+        decisions = requireRebellionResult(decisionsResult)
     };
 
     demoState.generalStats.setBase("administration", 80.0);
@@ -74,43 +83,34 @@ reset_demo <- function() {
     demoTags.add(demoState.general, "commander");
     demoTags.addCapability(demoState.general, "govern_base");
     demoTags.addCapability(demoState.general, "command_army");
-    demoState.authority.grant(
-        demoState.general, demoState.baseId, "govern_base", "rank.general", 10, 0.0);
-    demoState.authority.grant(
-        demoState.general, demoState.armyId, "command_army", "rank.general", 10, 0.0);
-    demoState.policies.insert(
+    requireRebellionResult(demoState.authority.grant(
+        demoState.general, demoState.baseId, "govern_base", "rank.general", 10, 0.0));
+    requireRebellionResult(demoState.authority.grant(
+        demoState.general, demoState.armyId, "command_army", "rank.general", 10, 0.0));
+    requireRebellionResult(demoState.policies.insert(
         "administration", "governor_bonus", 1, 100, true,
-        "script", "administration.governor", "{\"owner\":\"simulation.nut\"}");
-    demoState.policies.insert(
-        "administration", "no_bonus", 1, 0, true, "builtin", "", "{}");
+        "script", "administration.governor", "{\"owner\":\"simulation.nut\"}"));
+    requireRebellionResult(demoState.policies.insert(
+        "administration", "no_bonus", 1, 0, true, "builtin", "", "{}"));
 
     // The game mirrors only the facts its AI query needs; sensing assigns no value.
-    if (demoState.sensing == null) return;
-    if (!demoState.sensing.upsert(demoState.armyId, 0.0, 0.0, demoState.ruler,
-                                  "unit,army", "faction.crown").ok) return;
-    if (!demoState.sensing.upsert("army.raiders", 30.0, 0.0, demoState.rebelFaction,
-                                  "unit,army", "faction.crown").ok) return;
-    if (!demoState.sensing.upsert("base.raiders", 20.0, 0.0, demoState.rebelFaction,
-                                  "building,base", "faction.crown").ok) return;
-    if (!decision_result_ok(demoState.decisions.setState("defense.ai", "patrol"), "setState")) return;
-    if (!decision_result_ok(demoState.decisions.addTransition(
-            "defense.ai", "patrol", "enemy_seen", "engage"), "addTransition")) return;
-    if (!decision_result_ok(demoState.decisions.newGrid(
-            "threat", 8, 8, 10.0, 0.0, 0.0), "newGrid")) return;
-    if (!decision_result_ok(demoState.decisions.setCell("threat", 3, 0, 0.8), "setCell")) return;
+    requireRebellionResult(demoState.sensing.upsert(demoState.armyId, 0.0, 0.0, demoState.ruler,
+                                                   "unit,army", "faction.crown"));
+    requireRebellionResult(demoState.sensing.upsert("army.raiders", 30.0, 0.0, demoState.rebelFaction,
+                                                   "unit,army", "faction.crown"));
+    requireRebellionResult(demoState.sensing.upsert("base.raiders", 20.0, 0.0, demoState.rebelFaction,
+                                                   "building,base", "faction.crown"));
+    requireRebellionResult(demoState.decisions.setState("defense.ai", "patrol"));
+    requireRebellionResult(demoState.decisions.addTransition("defense.ai", "patrol", "enemy_seen", "engage"));
+    requireRebellionResult(demoState.decisions.newGrid("threat", 8, 8, 10.0, 0.0, 0.0));
+    requireRebellionResult(demoState.decisions.setCell("threat", 3, 0, 0.8));
+    requireRebellionResult(demoState.definitions.insert(
+        "rank", "rank.general", 1, "{\"authority\":[\"govern_base\",\"command_army\"],\"commandCapacity\":8}"));
 
-    demoState.definitions.insert(
-        "rank", "rank.general", 1,
-        "{\"authority\":[\"govern_base\",\"command_army\"],\"commandCapacity\":8}");
-
-    local initialOwnersResult = demoState.authoritativeState.newBatch();
-    local initialOwners = initialOwnersResult.ok ? initialOwnersResult.value : null;
-    if (initialOwners != null) {
-        initialOwners.set(demoState.general, "owner", "\"faction.crown\"");
-        initialOwners.set(demoState.baseId, "owner", "\"faction.crown\"");
-        initialOwners.set(demoState.armyId, "owner", "\"faction.crown\"");
-        demoState.authoritativeState.commit(initialOwners);
-    }
+    local initialOwners = requireRebellionResult(demoState.authoritativeState.newBatch());
+    foreach (subject in [demoState.general, demoState.baseId, demoState.armyId])
+        requireRebellionEdit(initialOwners.set(subject, "owner", "\"faction.crown\""));
+    requireRebellionResult(demoState.authoritativeState.commit(initialOwners));
 };
 
 run_ai_preview <- function() {
@@ -146,15 +146,13 @@ refresh_governor_bonus <- function() {
 };
 
 run_mixed_production <- function() {
-    demoState.production.setSlotCount(demoState.baseId, 2);
-    demoState.production.enqueue(
-        demoState.baseId, "build_unit", "tank.medium",
-        "{\"spawn\":\"north_gate\"}", 10.0, 10);
-    demoState.production.enqueue(
-        demoState.baseId, "issue_decree", "decree.tax_reform",
-        "{\"district\":\"north\"}", 10.0, 10);
+    requireRebellionResult(demoState.production.setSlotCount(demoState.baseId, 2));
+    requireRebellionResult(demoState.production.enqueue(
+        demoState.baseId, "build_unit", "tank.medium", "{\"spawn\":\"north_gate\"}", 10.0, 10));
+    requireRebellionResult(demoState.production.enqueue(
+        demoState.baseId, "issue_decree", "decree.tax_reform", "{\"district\":\"north\"}", 10.0, 10));
     local speed = demoState.baseStats.getFinal("production_speed", 1.0);
-    return demoState.production.advance(1, 10.0 * speed).ok;
+    requireRebellionResult(demoState.production.advance(1, 10.0 * speed));
 };
 
 apply_unpaid_salary <- function() {
@@ -200,31 +198,29 @@ evaluate_rebellion <- function() {
     if (!plan.validate().ok) return false;
 
     // The state patch is the atomic source of truth; Social is a query projection.
-    local ownershipResult = demoState.authoritativeState.newBatch();
-    local ownership = ownershipResult.ok ? ownershipResult.value : null;
-    if (ownership == null) return false;
-    ownership.setExpected(
-        demoState.general, "owner", "\"faction.frontier\"", "\"faction.crown\"");
-    ownership.setExpected(
-        demoState.baseId, "owner", "\"faction.frontier\"", "\"faction.crown\"");
-    ownership.setExpected(
-        demoState.armyId, "owner", "\"faction.frontier\"", "\"faction.crown\"");
-    if (!demoState.authoritativeState.commit(ownership).ok) {
-        plan.fail("ownership_conflict");
-        return false;
+    local ownership = requireRebellionResult(demoState.authoritativeState.newBatch());
+    local subjects = [demoState.general, demoState.baseId, demoState.armyId];
+    foreach (subject in subjects)
+        requireRebellionEdit(ownership.setExpected(subject, "owner", "\"faction.frontier\"", "\"faction.crown\""));
+    local committed = demoState.authoritativeState.commit(ownership);
+    if (!committed.ok) {
+        requireRebellionResult(plan.fail("ownership_conflict"));
+        throw committed.status.summary;
     }
 
-    demoSocial.setOwner(demoState.general, demoState.rebelFaction);
-    demoSocial.setOwner(demoState.baseId, demoState.rebelFaction);
-    demoSocial.setOwner(demoState.armyId, demoState.rebelFaction);
-    demoSocial.setRelation(demoState.rebelFaction, demoState.ruler, "hostility", 1.0);
-    demoState.commandQueue.append("secure_assets", 100, 0.0);
+    requireRebellionResult(plan.commit());
+    foreach (subject in subjects) {
+        if (!demoSocial.setOwner(subject, demoState.rebelFaction))
+            throw "Social ownership projection failed: " + subject;
+    }
+    if (!demoSocial.setRelation(demoState.rebelFaction, demoState.ruler, "hostility", 1.0))
+        throw "Social hostility projection failed";
+    requireRebellionResult(demoState.commandQueue.append("secure_assets", 100, 0.0));
     demoTags.add(demoState.rebelFaction, "faction");
-    demoState.events.append(
+    requireRebellionResult(demoState.events.append(
         "00000000-0000-4000-8000-000000000001", "rebellion_started",
         demoState.general, demoState.rebelFaction, "", "rebellion.north", 1, 1,
-        "{\"formerFaction\":\"faction.crown\"}");
-    if (!plan.commit().ok) return false;
+        "{\"formerFaction\":\"faction.crown\"}"));
     demoState.rebelled = true;
     return true;
 };
@@ -232,8 +228,8 @@ evaluate_rebellion <- function() {
 run_rebellion_scenario <- function() {
     reset_demo();
     refresh_governor_bonus();
-    if (!run_mixed_production()) return false;
-    run_ai_preview();
+    run_mixed_production();
+    if (!run_ai_preview()) return false;
     if (!apply_unpaid_salary()) return false;
     return evaluate_rebellion();
 };

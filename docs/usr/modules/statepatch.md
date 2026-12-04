@@ -82,5 +82,13 @@ if (!restored.ok) print(restored.status.summary + "\n");
 
 - Store 由 StatePatch 模块拥有；Batch 由 Store 拥有，二者都不是脚本自行删除的裸指针。
 - `Effect` 等其他领域对象不会自动镜像到 Store；每个事实仍应只有一个权威 owner。
-- `queryAt`、`eventAt`、`result` 返回的对象只用于即时观察，不跨恢复、释放或下一次结构修改保存。
+- `queryAt` 返回字符串。下一次查询会覆盖索引对应的查询结果。
+- 脚本 `eventAt`、`result` 和 `errorAt` 返回独立的只读快照。清空、恢复、后续提交或释放源对象后仍可读取已取得的快照；索引越界返回 `null`。原生 C++ 查询仍借用 Store 或 Batch 持有的记录。
 - 快照包含 schema/version；只把 `snapshotJson()` 产物交给 `restoreJson()`，不要手工拼接持久化格式。
+
+## 持久状态的数值累加
+
+`IStateMutation` 的 `AddNumber` 在两个操作数都是 `Int64` 时执行精确整数加法，缺失的原值视为整数零。
+任一操作数为 `Double` 时使用双精度加法。整数溢出、非数值或非有限结果会拒绝整批变更。
+
+规范化保留 JSON 整数的精确 `Int64` 值，以及有限双精度数的往返精度。恢复读取旧快照中实际保存的值。

@@ -42,16 +42,10 @@ def weighted_random_group(obj, seed: int, group_name: str, weight_min: float = 0
         group = obj.vertex_groups.new(name=group_name)
     rng = random.Random(seed)
     data = obj.data
-    try:
-        bpy.ops.object.mode_set(mode="OBJECT")
-        for v in data.vertices:
-            w = rng.uniform(weight_min, weight_max)
-            group.add([v.index], w, "REPLACE")
-    except RuntimeError:
-        # Some Blender builds require EDIT mode for weight painting.
-        for v in data.vertices:
-            w = rng.uniform(weight_min, weight_max)
-            group.add([v.index], w, "REPLACE")
+    select_only(obj)
+    for v in data.vertices:
+        w = rng.uniform(weight_min, weight_max)
+        group.add([v.index], w, "REPLACE")
 
 
 def smooth_group(obj, group_name: str, iterations: int = 3) -> None:
@@ -84,7 +78,7 @@ def smooth_group(obj, group_name: str, iterations: int = 3) -> None:
             total = 0.0
             cnt = 0
             for nb in n:
-                total += weights.get(nb, group.weight(nb))
+                total += weights[nb]
                 cnt += 1
             new_weights[vid] = total / cnt if cnt else val
         weights = new_weights
@@ -149,19 +143,9 @@ def displace_vertex_weights(obj, seed: int, strength: float, group_name: str,
 
 
 def apply_modifiers(obj) -> None:
-    deps = bpy.context.evaluated_depsgraph_get()
+    select_only(obj)
     for modifier in list(obj.modifiers):
-        try:
-            bpy.ops.object.modifier_apply(modifier=modifier.name)
-        except RuntimeError:
-            # Apply through evaluated geometry if direct apply fails.
-            if hasattr(obj, "evaluated_get"):
-                ev = obj.evaluated_get(deps)
-                if ev.data and ev.data.name:
-                    new_data = ev.data.copy()
-                    obj.data.user_clear()
-                    obj.data = new_data
-                    obj.modifiers.clear()
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
 
 
 def triangulate(obj) -> None:

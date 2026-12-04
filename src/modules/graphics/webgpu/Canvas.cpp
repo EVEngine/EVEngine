@@ -68,19 +68,10 @@ void OffscreenCanvas::clear(std::optional<Color> color, std::optional<int> /*ste
     clearColor = color ? *color : Color(0.f, 0.f, 0.f, 1.f);
 }
 
-Color OffscreenCanvas::getPixel(int x, int y) {
-    if (hdr) throw Exception("HDR Canvas pixel readback requires an explicit tone-map pass");
-    return gfx->getPixelImpl(this, x, y);
-}
+Color OffscreenCanvas::getPixel(int x, int y) { return gfx->getPixelImpl(this, x, y); }
 
-image::ImageData *OffscreenCanvas::newImageData() {
-    if (hdr) throw Exception("HDR Canvas pixel readback requires an explicit tone-map pass");
-    return gfx->newImageDataImpl(this);
-}
+image::ImageData *OffscreenCanvas::newImageData() { return gfx->newImageDataImpl(this); }
 
-image::ImageData *OffscreenCanvas::newHDRImageData() {
-    if (!hdr) return nullptr;
-    return gfx->newHDRImageDataImpl(this);
-}
+image::ImageData *OffscreenCanvas::newHDRImageData() { return gfx->newHDRImageDataImpl(this); }
 
 }  // namespace eve::graphics::webgpu

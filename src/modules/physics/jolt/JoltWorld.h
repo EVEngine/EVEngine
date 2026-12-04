@@ -132,5 +132,10 @@ public:
     eve::Result<ClothContact3D> pointProbeFiltered(float x, float y, float z, float radius, uint64_t categoryBits,
                                                    uint64_t maskBits) const override;
     eve::Result<BodyContacts3D> queryBodyContactsOwned(PhysicsBodyHandle body, int maxPoints) const override;
+
+private:
+    eve::Result<CapsuleMove3D> solveCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius,
+                                            float dx, float dy, float dz, QueryFilter3D filter,
+                                            CapsuleMovePolicy3D policy, float& groundDot);
 };
 }  // namespace eve::physics::jolt

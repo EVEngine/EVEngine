@@ -11,6 +11,7 @@
 // clang-format on
 
 #include "StatePatchTestSupport.h"
+#include "common/Value.h"
 #include "statepatch/StatePatch.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
@@ -132,6 +133,40 @@ TEST_CASE("statepatch.query.lexical_order_dirty_markers_and_event_sequence") {
     CHECK_EQ(store.eventAt(0)->sequence, uint64_t{4});
 }
 
+TEST_CASE("statepatch.commit.exhausted_sequence_keeps_existing_values_and_events") {
+    Store store;
+    REQUIRE(
+        store
+            .restoreJson(R"({"version":1,"revision":"0","nextSequence":"18446744073709551614","values":[],"dirty":[]})")
+            .ok());
+    {
+        auto seed = batchFor(store);
+        REQUIRE(seed.view->set("actor", "health", "5"));
+        REQUIRE(store.commit(seed.view.get()).ok());
+    }
+    REQUIRE_EQ(store.eventCount(), 1);
+    const auto before = store.snapshotJson();
+    auto       batch  = batchFor(store);
+    REQUIRE(batch.view->set("actor", "health", "3"));
+    REQUIRE(batch.view->set("other", "active", "true"));
+    const auto failed = store.commit(batch.view.get());
+    REQUIRE(!failed.ok());
+    REQUIRE_EQ(batch.view->result().errors.size(), std::size_t{1});
+    CHECK_EQ(batch.view->result().errors.front().code, std::string("revision_exhausted"));
+    REQUIRE_EQ(store.snapshotJson(), before);
+    REQUIRE_EQ(store.eventCount(), 1);
+    CHECK_EQ(store.eventAt(0)->newJson, std::string("5"));
+
+    batch.view->clear();
+    REQUIRE(batch.view->set("actor", "health", "3"));
+    REQUIRE(batch.view->setExpected("actor", "health", "5", "3"));
+    const auto noOp = store.commit(batch.view.get());
+    REQUIRE(noOp.ok());
+    REQUIRE_EQ(noOp.code(), eve::StatusCode::NoOp);
+    CHECK_EQ(store.snapshotJson(), before);
+    CHECK_EQ(store.eventCount(), 1);
+}
+
 TEST_CASE("statepatch.remove.records_old_value_and_removes_value_revision") {
     Store store;
     auto  seed = batchFor(store);
@@ -148,6 +183,30 @@ TEST_CASE("statepatch.remove.records_old_value_and_removes_value_revision") {
     CHECK(store.eventAt(0)->removed);
     CHECK_EQ(store.eventAt(0)->oldJson, std::string("{\"x\":1}"));
     CHECK_EQ(store.eventAt(0)->newJson, std::string(""));
+}
+
+TEST_CASE("statepatch.snapshot.preserves_full_double_precision") {
+    using namespace eve;
+    using namespace eve::statepatch;
+    constexpr double expected = 1.23456789012345;
+    Store            store;
+    auto             batch = eve::test_support::openStatePatchBatch(store);
+    REQUIRE(batch.view.isBound());
+    REQUIRE(batch.view->set("actor", "value", "1.23456789012345"));
+    REQUIRE(batch.view->set("actor", "whole", "1.0"));
+    REQUIRE(store.commit(batch.view.get()).ok());
+
+    const auto committed = Value::fromJson(store.get("actor", "value"));
+    REQUIRE(committed.ok());
+    REQUIRE_EQ(committed.value().asDouble(), expected);
+    REQUIRE_EQ(store.get("actor", "whole"), "1");
+
+    Store restored;
+    REQUIRE(restored.restoreJson(store.snapshotJson()).ok());
+    const auto decoded = Value::fromJson(restored.get("actor", "value"));
+    REQUIRE(decoded.ok());
+    REQUIRE_EQ(decoded.value().asDouble(), expected);
+    REQUIRE_EQ(restored.snapshotJson(), store.snapshotJson());
 }
 
 TEST_CASE("statepatch.snapshot.round_trip_preserves_values_and_rejects_partial_restore") {

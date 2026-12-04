@@ -14,16 +14,14 @@ persist mode = "follow"
 persist spin = true
 persist uiReady = false
 persist animT = 0.0
-persist statusWas = ""
-persist spinWas = false
 persist fpYaw = 0.0
 persist fpPitch = 0.0
 
 local MODES = ["follow", "orbit", "topdown", "firstperson", "cinematic"];
 
-function makeSphere(r, g, b, metallic, roughness) {
+function makeSphere(mesh, r, g, b, metallic, roughness) {
     local ent = eve.Renderable3D();
-    ent.setMesh(gfx.newMeshSphere(32, 16));
+    ent.setMesh(mesh);
     ent.setTint(r, g, b, 1.0);
     ent.setMetallic(metallic);
     ent.setRoughness(roughness);
@@ -33,8 +31,9 @@ function makeSphere(r, g, b, metallic, roughness) {
 }
 
 function buildScene() {
+    local mesh = gfx.newMeshSphere(32, 16);
     // 地面
-    local ground = makeSphere(0.35, 0.4, 0.45, 0.05, 0.9);
+    local ground = makeSphere(mesh, 0.35, 0.4, 0.45, 0.05, 0.9);
     ground.setScale(1.0, 0.15, 1.0);
     ground.setPosition(0.0, -1.6, 0.0);
     markers.push(ground);
@@ -43,7 +42,7 @@ function buildScene() {
     local markerColors = [[0.9, 0.35, 0.3], [0.3, 0.7, 0.9], [0.9, 0.75, 0.3]];
     for (local i = 0; i < 3; i++) {
         local a = i * (6.2832 / 3.0);
-        local m = makeSphere(markerColors[i][0], markerColors[i][1], markerColors[i][2], 0.1, 0.4);
+        local m = makeSphere(mesh, markerColors[i][0], markerColors[i][1], markerColors[i][2], 0.1, 0.4);
         m.setScale(0.8, 2.4, 0.8);
         m.setPosition(cos(a) * 6.0, 0.6, sin(a) * 6.0);
         markers.push(m);
@@ -51,7 +50,7 @@ function buildScene() {
 
     // "核心玩家"：一个会移动的球，供 follow / firstperson 追踪
     for (local i = 0; i < 5; i++) {
-        local p = makeSphere(0.25 + i * 0.1, 0.9, 0.4, 0.3, 0.5);
+        local p = makeSphere(mesh, 0.25 + i * 0.1, 0.9, 0.4, 0.3, 0.5);
         p.setScale(0.55, 0.55, 0.55);
         players.push(p);
     }
@@ -108,7 +107,6 @@ function setupCameraController() {
     ctrl.addTimelineEvent(3.0, "camera.beat", "orbit");
     ctrl.addTimelineCut(6.0, "cinematic", 0.8);
 
-    ctrl.snap();
 }
 
 function buildPanel() {
@@ -133,9 +131,9 @@ function buildPanel() {
     uiReady = true;
 }
 
-function setMode(m) {
+function setMode(m, blend = 0.35) {
+    if (!ctrl.activateRig(m, blend)) throw "Camera rig was not registered: " + m;
     mode = m;
-    ctrl.activateRig(m, 0.35);
     if (m == "cinematic") {
         ctrl.seekTimeline(0.0, false);
         ctrl.playTimeline(true);
@@ -143,8 +141,7 @@ function setMode(m) {
         ctrl.pauseTimeline();
         ctrl.stopSequence();
         ctrl.setTarget(0.0, 1.0, 0.0);
-        if (m == "orbit") { ctrl.setRadius(10.0); ctrl.setElevation(30.0); ctrl.setOrbitSpeed(20.0); }
-        else if (m == "topdown") { ctrl.setRadius(12.0); }
+        if (m == "orbit") ctrl.setOrbitSpeed(spin ? 20.0 : 0.0);
     }
     if (uiReady) {
         ui.select("cam");
@@ -158,6 +155,8 @@ eve_init = function() {
     buildScene();
     setupCameraController();
     if (!uiReady) buildPanel();
+    setMode(mode, 0.0);
+    ctrl.snap();
 };
 
 eve_update = function(dt) {
@@ -180,10 +179,7 @@ eve_update = function(dt) {
     }
 
     // 空格切换自动盘旋（orbit）
-    local space = keyboard.isDown("Space");
-    local spinPressed = space && !spinWas;
-    spinWas = space;
-    if (spinPressed) {
+    if (key_just_pressed("space")) {
         spin = !spin;
         ctrl.setOrbitSpeed(spin ? 20.0 : 0.0);
     }
@@ -209,19 +205,18 @@ eve_update = function(dt) {
     // UI 交互
     local clicked = ui.consumeClick();
     while (clicked != "") {
-        ui.select("cam");
-        if (clicked == "cam/m_follow") setMode("follow");
-        else if (clicked == "cam/m_orbit") setMode("orbit");
-        else if (clicked == "cam/m_topdown") setMode("topdown");
-        else if (clicked == "cam/m_firstperson") setMode("firstperson");
-        else if (clicked == "cam/m_cinematic") setMode("cinematic");
+        foreach (behavior in MODES) {
+            if (clicked == "cam/m_" + behavior) {
+                setMode(behavior);
+                break;
+            }
+        }
         clicked = ui.consumeClick();
     }
 
     // 数字键 1-5 直接切换模式
-    local keyModes = [["1", "follow"], ["2", "orbit"], ["3", "topdown"], ["4", "firstperson"], ["5", "cinematic"]];
-    foreach (pair in keyModes) {
-        if (keyboard.isDown(pair[0])) { setMode(pair[1]); }
+    foreach (i, behavior in MODES) {
+        if (key_just_pressed((i + 1).tostring())) setMode(behavior);
     }
 };
 

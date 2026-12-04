@@ -83,16 +83,21 @@ Result<void> DeformMeshPresentation::rebuild(DeformPlayback& player) {
         auto p = impl_->sampled[index];
         return glm::dvec3(p.x, p.y, p.z);
     };
-    bool representable = true;
+    bool       positionsRepresentable = true;
+    bool       normalsRepresentable   = true;
+    const auto fitsFloat              = [](double value) {
+        return std::isfinite(value) && std::abs(value) <= std::numeric_limits<float>::max();
+    };
     auto write         = [&](std::size_t index, glm::dvec3 p, glm::dvec3 n) {
         for (int axis = 0; axis < 3; ++axis) {
-            if (!std::isfinite(p[axis]) || std::abs(p[axis]) > std::numeric_limits<float>::max() ||
-                !std::isfinite(n[axis])) {
-                representable = false;
-                continue;
-            }
-            impl_->positions[index * 3 + axis] = static_cast<float>(p[axis]);
-            impl_->normals[index * 3 + axis]   = static_cast<float>(n[axis]);
+            if (fitsFloat(p[axis]))
+                impl_->positions[index * 3 + axis] = static_cast<float>(p[axis]);
+            else
+                positionsRepresentable = false;
+            if (fitsFloat(n[axis]))
+                impl_->normals[index * 3 + axis] = static_cast<float>(n[axis]);
+            else
+                normalsRepresentable = false;
         }
     };
     if (impl_->topology.primitive() == DeformPrimitive::Triangles) {
@@ -130,11 +135,8 @@ Result<void> DeformMeshPresentation::rebuild(DeformPlayback& player) {
             write(base + 17, b, axis);
         }
     }
-    if (!representable) return Result<void>::failure(invalid("deformation mesh position overflow"));
-    for (float value : impl_->positions)
-        if (!std::isfinite(value)) return Result<void>::failure(invalid("deformation mesh position overflow"));
-    for (float value : impl_->normals)
-        if (!std::isfinite(value)) return Result<void>::failure(invalid("deformation mesh normal overflow"));
+    if (!positionsRepresentable) return Result<void>::failure(invalid("deformation mesh position overflow"));
+    if (!normalsRepresentable) return Result<void>::failure(invalid("deformation mesh normal overflow"));
     return Result<void>::success();
 }
 Result<graphics::Mesh*> DeformMeshPresentation::createMesh(DeformPlayback& player, graphics::Graphics& graphics) {

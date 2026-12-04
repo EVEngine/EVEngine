@@ -10,8 +10,7 @@ persist cowA = null
 persist cowB = null
 persist bootstrapped = false
 persist logLines = []
-persist harvested = false
-persist breedTried = false
+persist bredOnce = false
 persist hudFont = null
 persist statusLines = []
 persist tex = null
@@ -27,9 +26,14 @@ function pushLog(text) {
     print("[growth] " + text + "\n");
 }
 
+function checked(result) {
+    if (!result.ok) throw result.status.summary;
+    return result.value;
+}
+
 function loadTextures() {
     if (tex != null) return;
-    tex = {};
+    local loaded = {};
     local files = {
         bg = "assets/bg/farm.png",
         plot = "assets/sprites/plot.png",
@@ -47,7 +51,8 @@ function loadTextures() {
         sign = "assets/sprites/sign.png"
     };
     foreach (name, path in files)
-        tex[name] <- gfx.newTextureFromFile(path);
+        loaded[name] <- gfx.newTextureFromFile(path);
+    tex = loaded;
 }
 
 function spawnFloater(kind, x, y) {
@@ -116,21 +121,20 @@ function ensureSetup() {
     cowA = growth.spawnAnimal("animal.cow");
     cowB = growth.spawnAnimal("animal.cow");
     if (!crop || !cowA || !cowB) throw "failed to create organisms";
-    crop.waterBy(1000.0);
-    crop.fertilize(1000.0);
-    cowA.waterBy(1000.0); cowA.feed(1000.0);
-    cowB.waterBy(1000.0); cowB.feed(1000.0);
     pushLog("planted wheat + two cows");
     bootstrapped = true;
 }
 
 function care() {
-    if (crop && !crop.isDead()) {
-        crop.waterBy(200.0);
-        crop.fertilize(50.0);
+    if (!crop.isDead()) {
+        if (crop.waterPermille() < 900.0) checked(crop.waterBy(1000.0));
+        if (crop.fertilityPermille() < 900.0) checked(crop.fertilize(1000.0));
     }
-    if (cowA && !cowA.isDead()) { cowA.waterBy(120.0); cowA.feed(120.0); }
-    if (cowB && !cowB.isDead()) { cowB.waterBy(120.0); cowB.feed(120.0); }
+    foreach (cow in [cowA, cowB]) {
+        if (cow.isDead()) continue;
+        if (cow.waterPermille() < 900.0) checked(cow.waterBy(1000.0));
+        if (cow.foodPermille() < 900.0) checked(cow.feed(1000.0));
+    }
 }
 
 function meterText(v) {
@@ -166,14 +170,13 @@ function refreshStatus() {
 }
 
 function updateFloaters(dt) {
-    local next = [];
-    foreach (f in floaters) {
+    for (local i = floaters.len() - 1; i >= 0; --i) {
+        local f = floaters[i];
         f.life -= dt;
         f.y += f.vy * dt;
         f.vy += 18.0 * dt;
-        if (f.life > 0.0) next.push(f);
+        if (f.life <= 0.0) floaters.remove(i);
     }
-    floaters = next;
 }
 
 eve_update = function(dt) {
@@ -182,25 +185,20 @@ eve_update = function(dt) {
     local step = growth.stepSeconds(dt);
     if (!step.ok) throw step.status.summary;
 
-    if (crop && crop.isMature() && !harvested) {
-        local harvestResult = crop.harvest();
-        if (harvestResult.ok && harvestResult.value.len() > 0) {
-            local line = harvestResult.value[0];
+    if (!crop.isDead() && crop.isMature() && !crop.isHarvested()) {
+        foreach (line in checked(crop.harvest())) {
             pushLog("harvest " + line.itemId + " x" + line.count);
             wheatCount += line.count;
             spawnFloater("wheat", 250.0, 360.0);
             spawnFloater("wheat", 280.0, 340.0);
             spawnFloater("wheat", 220.0, 350.0);
-            harvested = true;
         }
     }
 
-    if (!breedTried && cowA && cowB && cowA.isMature() && cowB.isMature()) {
-        local bred = growth.tryBreed(cowA, cowB);
-        if (bred.ok) {
-            pushLog("breeding started");
-            breedTried = true;
-        }
+    if (!bredOnce && !cowA.isDead() && !cowB.isDead() && cowA.isMature() && cowB.isMature()) {
+        checked(growth.tryBreed(cowA, cowB));
+        pushLog("breeding started");
+        bredOnce = true;
     }
 
     local n = growth.eventCount();
@@ -212,7 +210,7 @@ eve_update = function(dt) {
             local detail = growth.eventDetail(i);
             pushLog(kind + " " + growth.eventSpeciesId(i) +
                     (detail.len() > 0 ? (" " + detail) : ""));
-            if (kind == "produced" && detail.find("milk") != null) {
+            if (kind == "produced" && detail == "item.milk") {
                 milkCount += 1;
                 spawnFloater("milk", 620.0, 420.0);
             }

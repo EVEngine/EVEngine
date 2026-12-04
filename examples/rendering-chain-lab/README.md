@@ -32,10 +32,9 @@ Windows 下引擎可执行文件为 `build/win32-debug/src/engine/eve.exe`。脚
   `setBloom(0.18, 1.15)` 并 `setActive(true)`；`gfx.setDirectionalLight` 提供主光，两个
   `eve.Light3D` 暖 / 冷点光源补光，`gfx.setBackgroundColor` 定下暗色基调。
 - 渲染链开关：`configureEffects()` 取 `gfx.getRenderControl()`，先执行
-  `rc.setPostProcessQuality("high")`，再对 `gi`、`rtgi`、`aa`、`taa`、`ssr`、`reflectionChain`
-  逐个 `enable` / `disable`，最后 `rc.compile()`。
-- 反射链是一键式的：开启 `reflectionChain` 会同时打开 `aa`、`taa`、`rtgi` 并关闭 `msaa`，
-  三者共用同一套后处理质量档位。
+  `rc.setPostProcessQuality("high")`，配置 `gi` 和 `reflectionChain` 后调用 `rc.compile()`。
+- 开启 `reflectionChain` 会同时打开 `aa`、`taa`、`rtgi`、`ssr` 并关闭 `msaa`。
+  BASELINE 关闭反射链、`aa` 和 `gi`。
 - 回调结构：`eve_init` 建场景与 HUD，`eve_update(dt)` 推进动画并处理按键，`eve_render` 依次
   调用 `gfx.clear()`、`gfx.render3D()`、`ui.beginFrameAndRender()`。
 

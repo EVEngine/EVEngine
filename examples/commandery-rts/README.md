@@ -3,8 +3,7 @@
 A playable RTS + general/administration composition demo. Domain rules (governors,
 salaries, rebellion, victory) live in this script. Units and shells are script ECS
 entities (`Unit` / `Shell` + `eve.System`); engine modules still only store and
-query generic facts (`Orders`, `Production`, `Authority`, `Social`, `Decision`,
-`Sensing`).
+query generic facts (`Orders`, `Production`, `Authority`, `Social`, `Decision`).
 
 Run from a current-source debug build:
 
@@ -42,7 +41,9 @@ Controls:
   soldier's repair skill. Only that unit changes: it slowly heals the nearest
   friendly tank within 72 px and cannot fire until toggled off. Other infantry
   keep their own repair state.
-- `1` / `2`: train infantry / build a tank (refunds if enqueue fails).
+- `1` / `2`: train infantry / build a tank (pay only after the task is accepted).
+  Each completed task deploys independently, including when it finishes before
+  an earlier task in another production slot.
 - `G`: appoint or dismiss the northern governor.
 - `P`: pay salary (loyalty up). `U`: withhold salary (loyalty down; rebellion if
   loyalty < 25, ambition > 70 and officer support is high).

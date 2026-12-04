@@ -9,6 +9,7 @@
 #include "editor/EditorTransactions.h"
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
 #include <utility>
@@ -82,12 +83,28 @@ public:
     /**
      * @brief Bind a caller-managed editable target available to every tool callback.
      * @param target Borrowed target; the caller must clear the binding before destroying it.
+     *               When switching from owned to borrowed, the caller must independently retain its owner.
+     * @throws std::runtime_error If identity lookup or pending preview rollback fails; the previous binding is
+     * retained.
      * @thread Owner-thread only. Tool callbacks are never invoked by this function.
      */
     void bindTarget(IEditableTarget& target);
     /** @brief Compatibility-only nullable pointer facade over bindTarget() and clearTarget(). */
     void bindTarget(IEditableTarget* target);
-    /** @brief Clear the active target and invalidate retained plans derived from it. */
+    /**
+     * @brief Share ownership of an editable target, or clear the binding for an empty owner.
+     * @param target Target owner retained until rebinding, clearing, or session destruction.
+     * @ownership Shared with the caller; the target must own any backing data it borrows.
+     * @lifetime Transactions and retained plans are cleared before the previous owner is released.
+     * @return Failure if identity lookup or previous preview rollback fails; its binding, owner and plans remain
+     * intact.
+     * @thread Owner-thread only. Pending command rollback may invoke native command code.
+     * @cost Constant-time ownership transfer plus destruction of the previous binding's retained history.
+     */
+    [[nodiscard]] Result<void> bindOwnedTarget(std::shared_ptr<IEditableTarget> target);
+    /** @brief Clear the active target and invalidate retained plans derived from it.
+     * @throws std::runtime_error If preview rollback fails; the previous binding is retained.
+     */
     void clearTarget();
     /** @brief Return the live borrowed target, or null after an explicit or tracked unbind. */
     IEditableTarget* target() const;
@@ -120,6 +137,14 @@ public:
     const SessionId& sessionId() const { return sessionId_; }
     /** @brief Capture target revision and host identity for delayed command work. */
     EditorContextSnapshot contextSnapshot() const;
+    /**
+     * @brief Identify the current binding in this editor session.
+     * @return Process-unique binding epoch, or zero for a never-bound session or a forced detach at exhaustion.
+     * @details The epoch changes on successful release or rebind, even for the same target.
+     * Resolve target() before use since a tracked target can expire independently of the epoch.
+     * @thread Editor session owner thread.
+     */
+    [[nodiscard]] std::uint64_t targetBindingEpoch() const noexcept { return targetBindingEpoch_; }
     /**
      * @brief Execute a registered V2 command in this session.
      * @param id Stable registered command
@@ -201,12 +226,12 @@ public:
 
 private:
     friend class EditorTargetCoordinator;
-    void bindTrackedTarget(IEditableTarget& target, std::weak_ptr<void> lifetime, EditorTargetCoordinator& coordinator,
-                           std::uint64_t generation);
-    void invalidateTrackedTarget(EditorTargetCoordinator& coordinator, const TargetId& target,
-                                 std::uint64_t generation);
+    [[nodiscard]] Result<void> bindTrackedTarget(IEditableTarget& target, std::weak_ptr<void> lifetime,
+                                                 EditorTargetCoordinator& coordinator, std::uint64_t generation);
+    [[nodiscard]] Result<void> invalidateTrackedTarget(EditorTargetCoordinator& coordinator, const TargetId& target,
+                                                       std::uint64_t generation);
     void coordinatorDestroyed(EditorTargetCoordinator& coordinator) noexcept;
-    void releaseTargetBinding();
+    [[nodiscard]] Result<void> releaseTargetBinding();
     void deactivateCurrent();
 
     std::vector<IEditorTool*> tools_;
@@ -214,10 +239,13 @@ private:
     int                       capturedPointerId_ = -1;
     EditorContext             context_;
     IEditableTarget*          target_ = nullptr;
+    // Declared before transactions_: even failed destructor rollback must destroy commands before their owner.
+    std::shared_ptr<IEditableTarget> targetOwner_;
     std::weak_ptr<void>       targetLifetime_;
     bool                      targetLifetimeTracked_ = false;
     TargetId                  boundTargetId_;
     std::uint64_t             targetGeneration_           = 0;
+    std::uint64_t                    targetBindingEpoch_         = 0;
     std::uint64_t             nextDirectTargetGeneration_ = 1;
     EditorTargetCoordinator*  targetCoordinator_          = nullptr;
     EditorTransactions        transactions_;

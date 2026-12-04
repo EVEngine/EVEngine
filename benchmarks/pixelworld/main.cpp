@@ -2,11 +2,11 @@
 
 #include <algorithm>
 #include <atomic>
+#include <charconv>
 #include <chrono>
-#include <cstddef>
 #include <condition_variable>
+#include <cstddef>
 #include <cstdint>
-#include <cstdlib>
 #include <functional>
 #include <iostream>
 #include <mutex>
@@ -23,16 +23,7 @@ public:
         : workerCount_(std::max<std::size_t>(1, workerCount)) {
         workers_.reserve(workerCount_);
         for (std::size_t index = 0; index < workerCount_; ++index)
-            workers_.emplace_back([this] { workerLoop(); });
-    }
-
-    ~BenchmarkScheduler() override {
-        {
-            std::lock_guard lock(mutex_);
-            stopping_ = true;
-            ++generation_;
-        }
-        wake_.notify_all();
+            workers_.emplace_back([this](std::stop_token stop) { workerLoop(stop); });
     }
 
     void parallelFor(std::size_t workItems,
@@ -55,17 +46,15 @@ public:
     [[nodiscard]] std::size_t workerCount() const noexcept override { return workerCount_; }
 
 private:
-    void workerLoop() {
+    void workerLoop(std::stop_token stop) {
         std::size_t observedGeneration = 0;
         for (;;) {
             const std::function<void(std::size_t)>* body = nullptr;
             std::size_t workItems = 0;
             {
                 std::unique_lock lock(mutex_);
-                wake_.wait(lock, [this, &observedGeneration] {
-                    return stopping_ || generation_ != observedGeneration;
-                });
-                if (stopping_) return;
+                if (!wake_.wait(lock, stop, [this, &observedGeneration] { return generation_ != observedGeneration; }))
+                    return;
                 observedGeneration = generation_;
                 body = body_;
                 workItems = workItems_;
@@ -82,24 +71,23 @@ private:
         }
     }
 
-    std::size_t workerCount_ = 1;
-    std::vector<std::jthread> workers_;
+    std::size_t                             workerCount_ = 1;
     std::mutex mutex_;
-    std::condition_variable wake_;
+    std::condition_variable_any             wake_;
     std::condition_variable complete_;
     const std::function<void(std::size_t)>* body_ = nullptr;
     std::atomic<std::size_t> next_ = 0;
     std::size_t workItems_ = 0;
     std::size_t remaining_ = 0;
     std::size_t generation_ = 0;
-    bool stopping_ = false;
+    // Join before destroying the synchronization state, including a partially started pool.
+    std::vector<std::jthread> workers_;
 };
 
-std::size_t parsePositive(char* text, std::size_t fallback) {
-    if (text == nullptr) return fallback;
-    char* end = nullptr;
-    const unsigned long long value = std::strtoull(text, &end, 10);
-    return end != text && *end == '\0' && value > 0 ? std::size_t(value) : fallback;
+bool parsePositive(std::string_view text, std::size_t& value) {
+    const auto end    = text.data() + text.size();
+    const auto parsed = std::from_chars(text.data(), end, value);
+    return parsed.ec == std::errc{} && parsed.ptr == end && value != 0;
 }
 
 std::uint64_t hashSnapshot(std::span<const std::byte> bytes) noexcept {
@@ -121,12 +109,21 @@ std::string_view benchmarkMaterial(std::string_view workload, int x, int y) noex
 
 int main(int argc, char** argv) {
     using namespace eve::pixelworld;
-    const std::size_t workers = parsePositive(argc > 1 ? argv[1] : nullptr, 4);
-    const std::size_t samples = parsePositive(argc > 2 ? argv[2] : nullptr, 10);
+    std::size_t workers = 4;
+    std::size_t samples = 10;
+    if ((argc > 1 && !parsePositive(argv[1], workers)) || (argc > 2 && !parsePositive(argv[2], samples))) {
+        std::cerr << "workers and samples must be positive integers\n";
+        return 2;
+    }
     const std::string_view workload = argc > 3 ? std::string_view(argv[3]) : "sand";
     const bool mixedReaction = workload == "mixed-reaction";
     const bool reactionOnly = workload == "reaction-only";
     const bool thermalOnly = workload == "thermal-only";
+    if (argc > 4 || (!mixedReaction && !reactionOnly && !thermalOnly && workload != "sand")) {
+        std::cerr
+            << "usage: pixelworld_benchmark [workers] [samples] [sand|mixed-reaction|reaction-only|thermal-only]\n";
+        return 2;
+    }
     BenchmarkScheduler scheduler(workers);
     std::vector<double> milliseconds;
     milliseconds.reserve(samples);

@@ -131,17 +131,20 @@ bool getAttrNumber(HSQUIRRELVM vm, SQInteger tableIdx, const char* key, double& 
     sq_push(vm, tableIdx);
     sq_pushstring(vm, key, static_cast<SQInteger>(std::strlen(key)));
     bool found = false;
-    if (SQ_SUCCEEDED(sq_get(vm, -2)) && sq_gettype(vm, -1) == OT_INTEGER) {
-        SQInteger value = 0;
-        if (SQ_SUCCEEDED(sq_getinteger(vm, -1, &value))) {
-            out = static_cast<double>(value);
-            found = true;
-        }
-    } else if (SQ_SUCCEEDED(sq_get(vm, -2)) && sq_gettype(vm, -1) == OT_FLOAT) {
-        SQFloat value = 0;
-        if (SQ_SUCCEEDED(sq_getfloat(vm, -1, &value))) {
-            out = static_cast<double>(value);
-            found = true;
+    if (SQ_SUCCEEDED(sq_get(vm, -2))) {
+        const auto type = sq_gettype(vm, -1);
+        if (type == OT_INTEGER) {
+            SQInteger value = 0;
+            if (SQ_SUCCEEDED(sq_getinteger(vm, -1, &value))) {
+                out   = static_cast<double>(value);
+                found = true;
+            }
+        } else if (type == OT_FLOAT) {
+            SQFloat value = 0;
+            if (SQ_SUCCEEDED(sq_getfloat(vm, -1, &value))) {
+                out   = static_cast<double>(value);
+                found = true;
+            }
         }
     }
     sq_settop(vm, top);

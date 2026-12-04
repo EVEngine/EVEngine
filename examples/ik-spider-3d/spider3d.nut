@@ -94,6 +94,8 @@ function s3Make(ikMod, cx, cz) {
         waypointY = 0.12,
         waypointZ = cz - 0.6,
         waypointTimer = 0.0,
+        waypointSeed = 20261106,
+        nextGroup = 0,
         age = 0.0,
         steps = 0,
         arena = 5.0,
@@ -125,12 +127,17 @@ function s3Make(ikMod, cx, cz) {
     return sp;
 }
 
+function s3WaypointRandom(sp) {
+    sp.waypointSeed = (sp.waypointSeed * 16807) % 2147483647;
+    return sp.waypointSeed.tofloat() / 2147483647.0;
+}
+
 function s3PickWaypoint(sp) {
     local tries = 0;
     local margin = 1.1;
     while (tries < 14) {
-        local nx = (math.random() * 2.0 - 1.0) * (sp.arena - margin);
-        local nz = (math.random() * 2.0 - 1.0) * (sp.arena - margin);
+        local nx = (s3WaypointRandom(sp) * 2.0 - 1.0) * (sp.arena - margin);
+        local nz = (s3WaypointRandom(sp) * 2.0 - 1.0) * (sp.arena - margin);
         if (s3Len2(nx - sp.x, nz - sp.z) > 1.6) {
             sp.waypointX = nx;
             sp.waypointZ = nz;
@@ -169,29 +176,19 @@ function s3BeginStep(sp, leg) {
 
 function s3UpdateGait(sp, dt) {
     local groupNeed = [false, false];
+    local feetPlanted = true;
     for (local i = 0; i < sp.legs.len(); i++) {
         local leg = sp.legs[i];
-        if (leg.stepping) continue;
+        if (leg.stepping) { feetPlanted = false; continue; }
         local ideal = s3IdealPlant(sp, leg);
         if (s3Len2(leg.plantX - ideal.x, leg.plantZ - ideal.z) > sp.stepTrigger)
             groupNeed[i % 2] = true;
     }
 
-    local otherBusy = [false, false];
-    for (local i = 0; i < sp.legs.len(); i++) {
-        if (sp.legs[i].stepping) otherBusy[1 - (i % 2)] = true;
-    }
-
-    for (local g = 0; g < 2; g++) {
-        if (!groupNeed[g] || otherBusy[g]) continue;
-        for (local i = 0; i < sp.legs.len(); i++) {
-            if ((i % 2) != g) continue;
-            local leg = sp.legs[i];
-            if (leg.stepping) continue;
-            local ideal = s3IdealPlant(sp, leg);
-            if (s3Len2(leg.plantX - ideal.x, leg.plantZ - ideal.z) > sp.stepTrigger * 0.55)
-                s3BeginStep(sp, leg);
-        }
+    local group = groupNeed[sp.nextGroup] ? sp.nextGroup : 1 - sp.nextGroup;
+    if (feetPlanted && groupNeed[group]) {
+        for (local i = group; i < sp.legs.len(); i += 2) s3BeginStep(sp, sp.legs[i]);
+        sp.nextGroup = 1 - group;
     }
 
     for (local i = 0; i < sp.legs.len(); i++) {
@@ -408,10 +405,10 @@ function s3BuildArena(sp) {
     }
 }
 
-function s3BuildVisuals(sp) {
-    sp.meshSphere = gfx.newMeshSphere(24, 16);
-    sp.meshCylinder = gfx.newMeshCylinder(20, 1, true);
-    sp.meshCube = gfx.newMeshCube(1.0);
+function s3BuildVisuals(sp, previous) {
+    sp.meshSphere = previous == null ? gfx.newMeshSphere(24, 16) : previous.meshSphere;
+    sp.meshCylinder = previous == null ? gfx.newMeshCylinder(20, 1, true) : previous.meshCylinder;
+    sp.meshCube = previous == null ? gfx.newMeshCube(1.0) : previous.meshCube;
 
     s3BuildArena(sp);
 

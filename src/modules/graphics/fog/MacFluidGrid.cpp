@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 #include <glm/common.hpp>
 #include <glm/geometric.hpp>
@@ -77,9 +78,7 @@ Result<void> MacFluidGrid::pushDensity(FogDensityField& field) const {
             DiagnosticCode::Conflict, "density field resolution mismatch", "pushDensity", {},
             "graphics.fog"));
     }
-    for (int z = 0; z < depth_; ++z)
-        for (int y = 0; y < height_; ++y)
-            for (int x = 0; x < width_; ++x) field.setDensity(x, y, z, densityAt(x, y, z));
+    if (!density_.empty()) field.replaceDensity(density_);
     return Result<void>::success();
 }
 
@@ -100,18 +99,21 @@ void MacFluidGrid::setDensity(int x, int y, int z, float density) {
 }
 
 float MacFluidGrid::uAt(int i, int y, int z) const noexcept {
+    if (u_.empty()) return 0.f;
     i = std::clamp(i, 0, width_);
     y = std::clamp(y, 0, height_ - 1);
     z = std::clamp(z, 0, depth_ - 1);
     return u_[uIndex(i, y, z)];
 }
 float MacFluidGrid::vAt(int x, int j, int z) const noexcept {
+    if (v_.empty()) return 0.f;
     x = std::clamp(x, 0, width_ - 1);
     j = std::clamp(j, 0, height_);
     z = std::clamp(z, 0, depth_ - 1);
     return v_[vIndex(x, j, z)];
 }
 float MacFluidGrid::wAt(int x, int y, int k) const noexcept {
+    if (w_.empty()) return 0.f;
     x = std::clamp(x, 0, width_ - 1);
     y = std::clamp(y, 0, height_ - 1);
     k = std::clamp(k, 0, depth_);
@@ -119,8 +121,11 @@ float MacFluidGrid::wAt(int x, int y, int k) const noexcept {
 }
 
 glm::vec3 MacFluidGrid::velocityAtCell(int x, int y, int z) const noexcept {
-    return {0.5f * (uAt(x, y, z) + uAt(x + 1, y, z)), 0.5f * (vAt(x, y, z) + vAt(x, y + 1, z)),
-            0.5f * (wAt(x, y, z) + wAt(x, y, z + 1))};
+    const int right = x < width_ ? x + 1 : width_;
+    const int up    = y < height_ ? y + 1 : height_;
+    const int front = z < depth_ ? z + 1 : depth_;
+    return {0.5f * (uAt(x, y, z) + uAt(right, y, z)), 0.5f * (vAt(x, y, z) + vAt(x, up, z)),
+            0.5f * (wAt(x, y, z) + wAt(x, y, front))};
 }
 
 FogCflReport MacFluidGrid::diagnoseCfl() const noexcept {
@@ -138,6 +143,7 @@ FogCflReport MacFluidGrid::diagnoseCfl() const noexcept {
 }
 
 glm::vec3 MacFluidGrid::sampleVelocity(const glm::vec3& localCell) const noexcept {
+    if (std::isnan(localCell.x) || std::isnan(localCell.y) || std::isnan(localCell.z)) return {};
     const float x = std::clamp(localCell.x, 0.f, static_cast<float>(width_ - 1));
     const float y = std::clamp(localCell.y, 0.f, static_cast<float>(height_ - 1));
     const float z = std::clamp(localCell.z, 0.f, static_cast<float>(depth_ - 1));
@@ -148,6 +154,7 @@ glm::vec3 MacFluidGrid::sampleVelocity(const glm::vec3& localCell) const noexcep
 }
 
 float MacFluidGrid::sampleDensityLocal(const glm::vec3& localCell) const noexcept {
+    if (std::isnan(localCell.x) || std::isnan(localCell.y) || std::isnan(localCell.z)) return 0.f;
     const float x = std::clamp(localCell.x, 0.f, static_cast<float>(width_ - 1));
     const float y = std::clamp(localCell.y, 0.f, static_cast<float>(height_ - 1));
     const float z = std::clamp(localCell.z, 0.f, static_cast<float>(depth_ - 1));
@@ -375,17 +382,29 @@ Result<FogCflReport> MacFluidGrid::step(float dt, SceneWind& wind, FogInteractor
         return Result<FogCflReport>::failure(Diagnostic::error(
             DiagnosticCode::Failed, "MAC grid is not configured", "step", {}, "graphics.fog"));
     }
-    if (!std::isfinite(dt) || dt < 0.f) {
-        return Result<FogCflReport>::failure(Diagnostic::error(
-            DiagnosticCode::InvalidArgument, "dt must be finite and >= 0", "dt", {}, "graphics.fog"));
+    if (!std::isfinite(dt) || dt < 0.f || !std::isfinite(simTime + dt)) {
+        return Result<FogCflReport>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                               "simulation time and duration must remain finite", "dt",
+                                                               {}, "graphics.fog"));
     }
 
+    const float  accumulated = std::min(accumulator_ + dt, kMaxAccumulated);
+    const double tolerance   = std::min(1e-8, static_cast<double>(fixedDt_) * 0.5);
+    const double steps       = std::floor((static_cast<double>(accumulated) + tolerance) / fixedDt_);
+    if (steps >= 0x1p64 || (steps > 0 && accumulated - fixedDt_ == accumulated)) {
+        return Result<FogCflReport>::failure(Diagnostic::error(
+            DiagnosticCode::InvalidArgument, "fixed substeps cannot advance the accumulated duration", "fixedDt"));
+    }
+    const auto count = static_cast<std::uint64_t>(steps);
+    if (count > std::numeric_limits<std::uint64_t>::max() - stepCount_) {
+        return Result<FogCflReport>::failure(Diagnostic::error(
+            DiagnosticCode::InvalidArgument, "fixed substep count is outside the remaining counter range", "fixedDt"));
+    }
     auto windTick = wind.tick(dt);
     if (!windTick.ok()) return Result<FogCflReport>::failure(windTick.status());
 
-    accumulator_ = std::min(accumulator_ + dt, kMaxAccumulated);
     float time = simTime;
-    while (accumulator_ + 1e-8f >= fixedDt_) {
+    for (std::uint64_t i = 0; i < count; ++i) {
         if (interactor) {
             auto applied = interactor->applyToGrid(*this, fixedDt_);
             if (!applied.ok()) return Result<FogCflReport>::failure(applied.status());
@@ -394,10 +413,10 @@ Result<FogCflReport> MacFluidGrid::step(float dt, SceneWind& wind, FogInteractor
         advectVelocity(fixedDt_);
         projectPressure();
         advectDensity(fixedDt_, interactor);
-        accumulator_ -= fixedDt_;
         time += fixedDt_;
         ++stepCount_;
     }
+    accumulator_ = static_cast<float>(static_cast<double>(accumulated) - steps * fixedDt_);
     return Result<FogCflReport>::success(diagnoseCfl());
 }
 

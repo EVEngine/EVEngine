@@ -11,6 +11,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const net = require('net');
+const { waitForPort } = require('../lib/debugTransport');
 const path = require('path');
 const { spawn } = require('child_process');
 
@@ -20,26 +21,6 @@ const { resolveEvePath, findWorkspaceEvePath, findProjectRoot } = require('../li
 const { LspClient } = require('../lib/lspClient');
 const { pathToFileURL } = require('url');
 
-function waitForPort(host, port, timeoutMs) {
-  const start = Date.now();
-  return new Promise((resolve, reject) => {
-    const tryOnce = () => {
-      const socket = net.connect({ host, port }, () => {
-        socket.end();
-        resolve();
-      });
-      socket.on('error', () => {
-        socket.destroy();
-        if (Date.now() - start > timeoutMs) {
-          reject(new Error(`Timed out waiting for DAP on ${host}:${port}`));
-          return;
-        }
-        setTimeout(tryOnce, 50);
-      });
-    };
-    tryOnce();
-  });
-}
 
 function findFreePort() {
   return new Promise((resolve, reject) => {
@@ -64,7 +45,7 @@ class DapClient {
     this.port = port;
     /** @type {net.Socket | null} */
     this.sock = null;
-    this.buf = '';
+    this.buf = Buffer.alloc(0);
     this.seq = 1;
     /** @type {object[]} */
     this.events = [];
@@ -75,7 +56,7 @@ class DapClient {
       this.sock = net.connect({ host: '127.0.0.1', port: this.port }, resolve);
       this.sock.on('error', reject);
       this.sock.on('data', (d) => {
-        this.buf += d.toString('utf8');
+        this.buf = Buffer.concat([this.buf, d]);
       });
     });
   }
@@ -107,7 +88,7 @@ class DapClient {
   tryParse() {
     const idx = this.buf.indexOf('\r\n\r\n');
     if (idx < 0) return null;
-    const header = this.buf.slice(0, idx);
+    const header = this.buf.slice(0, idx).toString('utf8');
     const m = /Content-Length:\s*(\d+)/i.exec(header);
     if (!m) {
       this.buf = this.buf.slice(idx + 4);
@@ -116,7 +97,7 @@ class DapClient {
     const len = Number(m[1]);
     const start = idx + 4;
     if (this.buf.length < start + len) return null;
-    const json = this.buf.slice(start, start + len);
+    const json = this.buf.slice(start, start + len).toString('utf8');
     this.buf = this.buf.slice(start + len);
     return JSON.parse(json);
   }
@@ -412,10 +393,8 @@ async function testPackageJsonErrorSlice() {
   );
   const cmds = (pkg.contributes.commands || []).map((c) => c.command);
   assert.ok(cmds.includes('eve-debug.showErrorSlice'), 'showErrorSlice command');
-  assert.ok(
-    pkg.activationEvents.includes('onCommand:eve-debug.showErrorSlice'),
-    'activates on showErrorSlice'
-  );
+  // VS Code >=1.74 (the declared minimum) activates contributed commands automatically.
+  // https://code.visualstudio.com/api/references/activation-events#onCommand
   const palette = (pkg.contributes.menus || {}).commandPalette || [];
   const item = palette.find((m) => m.command === 'eve-debug.showErrorSlice');
   assert.ok(item, 'commandPalette menu entry');
@@ -436,10 +415,8 @@ async function testPackageJsonLanguage() {
   const grammar = (pkg.contributes.grammars || []).find((item) => item.language === 'nut');
   assert.ok(grammar && grammar.path.includes('evescript.tmLanguage.json'), 'TextMate grammar');
   assert.ok(pkg.contributes.configuration, 'eve.executable settings');
-  assert.ok(
-    pkg.activationEvents.includes('onLanguage:nut'),
-    'activates on EveScript files'
-  );
+  // Contributed languages also activate automatically since the declared minimum 1.74.
+  // https://code.visualstudio.com/api/references/activation-events#onLanguage
   console.log('  package.json language contribution ok');
 }
 

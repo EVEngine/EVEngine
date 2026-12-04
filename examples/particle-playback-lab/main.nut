@@ -29,10 +29,7 @@ eve_init = function() {
 
     if (burstFx == null) {
         burstFx = particles.newEffectFromFile("impact.effect.json");
-        if (burstFx == null) {
-            print("particle effect load failed: " + particles.getLastEffectError() + "\n");
-            return;
-        }
+        if (burstFx == null) throw "particle effect load failed: " + particles.getLastEffectError();
         burstFx.setPosition(480.0, 320.0);
         burstFx.setFloatParameter("intensity", 1.15);
         burstFx.start();

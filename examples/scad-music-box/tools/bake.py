@@ -8,7 +8,6 @@ the SCAD modules match the committed OBJ batches.
 from __future__ import annotations
 
 import argparse
-import math
 import shutil
 import subprocess
 import sys
@@ -20,31 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import utf8_stdio  # noqa: E402
+from scad_mesh import read_vertices, write_obj  # noqa: E402
 
 PARTS = ("shell", "lid", "bed", "barrel", "cylinder", "comb", "governor", "dancer")
-
-
-def write_obj(path: Path, vertices):
-    with path.open("w", encoding="utf-8") as out:
-        out.write("# Generated from musicbox.scad; metres, Y-up\ns off\n")
-        for v in vertices:
-            out.write("v %.7g %.7g %.7g\n" % v)
-        for i in range(0, len(vertices), 3):
-            a, b, c = vertices[i : i + 3]
-            u = [b[j] - a[j] for j in range(3)]
-            v = [c[j] - a[j] for j in range(3)]
-            normal = (
-                u[1] * v[2] - u[2] * v[1],
-                u[2] * v[0] - u[0] * v[2],
-                u[0] * v[1] - u[1] * v[0],
-            )
-            length = math.sqrt(sum(n * n for n in normal))
-            if length <= 1e-12:
-                raise ValueError(f"{path}: degenerate triangle {i // 3}")
-            out.write("vn %.9g %.9g %.9g\n" % tuple(n / length for n in normal))
-        for i in range(0, len(vertices), 3):
-            n = i // 3 + 1
-            out.write(f"f {i + 1}//{n} {i + 2}//{n} {i + 3}//{n}\n")
 
 
 def bake_openscad(openscad: str, parts):
@@ -67,15 +44,8 @@ def bake_openscad(openscad: str, parts):
                 check=True,
                 timeout=240,
             )
-            vertices = []
-            for line in stl.read_text(encoding="utf-8").splitlines():
-                fields = line.split()
-                if fields and fields[0] == "vertex":
-                    x, y, z = map(float, fields[1:])
-                    vertices.append((x / 1000, z / 1000, -y / 1000))
-            if not vertices or len(vertices) % 3:
-                raise ValueError(f"{part}: invalid triangle stream")
-            write_obj(ROOT / "assets" / f"{part}.obj", vertices)
+            vertices = read_vertices(stl)
+            write_obj(ROOT / "assets" / f"{part}.obj", vertices, "musicbox.scad")
             print(f"{part}: {len(vertices) // 3} triangles (OpenSCAD)", flush=True)
 
 
@@ -121,15 +91,13 @@ def main(argv: list[str] | None = None) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import design  # noqa: WPS433
 
+    if (not args.from_design_only or args.eve) and not args.openscad:
+        parser.error("Install OpenSCAD or pass --openscad / --from-design-only; --eve requires OpenSCAD")
     design.main()
     parts = tuple(args.part) if args.part else PARTS
     if not args.from_design_only:
-        if not args.openscad:
-            parser.error("Install OpenSCAD or pass --openscad / --from-design-only")
         bake_openscad(str(Path(args.openscad).resolve()), parts)
     if args.eve:
-        if not args.openscad:
-            parser.error("--eve requires OpenSCAD")
         bake_eva(str(Path(args.eve).resolve()), str(Path(args.openscad).resolve()))
     return 0
 

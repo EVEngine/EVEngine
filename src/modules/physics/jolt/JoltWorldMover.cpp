@@ -18,6 +18,13 @@ eve::Result<void> WorldBackend::setMoverUp(float x, float y, float z) {
 eve::Result<CapsuleMove3D> WorldBackend::moveCapsuleOwned(float ax, float ay, float az, float bx, float by, float bz,
                                                           float radius, float dx, float dy, float dz,
                                                           QueryFilter3D filter, CapsuleMovePolicy3D policy) {
+    float groundDot = -1.f;
+    return solveCapsule(ax, ay, az, bx, by, bz, radius, dx, dy, dz, filter, policy, groundDot);
+}
+
+eve::Result<CapsuleMove3D> WorldBackend::solveCapsule(float ax, float ay, float az, float bx, float by, float bz,
+                                                      float radius, float dx, float dy, float dz, QueryFilter3D filter,
+                                                      CapsuleMovePolicy3D policy, float& groundDot) {
     if (!isValid()) return rejected<CapsuleMove3D>("World expired", eve::DiagnosticCode::StaleHandle);
     auto cooked = capsuleVolume(ax, ay, az, bx, by, bz, radius);
     if (!cooked) return eve::Result<CapsuleMove3D>::failure(cooked.status());
@@ -33,7 +40,8 @@ eve::Result<CapsuleMove3D> WorldBackend::moveCapsuleOwned(float ax, float ay, fl
     CapsuleMove3D result;
     result.world         = owner->runtimeHandle();
     JPH::Vec3 bestNormal = JPH::Vec3::sZero();
-    float     bestDot = 0.f, groundDot = -1.f;
+    float     bestDot    = 0.f;
+    groundDot            = -1.f;
     auto      record = [&](JPH::Vec3Arg normal) {
         ++result.planeCount;
         result.constrained = true;
@@ -98,15 +106,15 @@ eve::Result<CapsuleMove3D> WorldBackend::moveCapsuleOwned(float ax, float ay, fl
     result.normalY         = bestNormal.GetY();
     result.normalZ         = bestNormal.GetZ();
     result.grounded        = groundDot >= std::cos(policy.maxSlopeRadians);
-    owner->moverGroundDot_ = groundDot;
     return eve::Result<CapsuleMove3D>::success(result);
 }
 eve::Result<bool> WorldBackend::moveCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius,
                                             float dx, float dy, float dz) {
-    auto moved = moveCapsuleOwned(
+    float groundDot = -1.f;
+    auto  moved     = solveCapsule(
         ax, ay, az, bx, by, bz, radius, dx, dy, dz,
         {owner->queryCategoryBits_, owner->queryMaskBits_, owner->queryIgnoredBodyId_, owner->queryIgnoredShapeId_},
-        {moverUp.x, moverUp.y, moverUp.z, std::acos(owner->moverSlopeCos_)});
+        {moverUp.x, moverUp.y, moverUp.z, std::acos(owner->moverSlopeCos_)}, groundDot);
     if (!moved) return eve::Result<bool>::failure(moved.status());
     const auto& r           = moved.value();
     owner->moverDeltaX_     = r.deltaX;
@@ -118,6 +126,7 @@ eve::Result<bool> WorldBackend::moveCapsule(float ax, float ay, float az, float 
     owner->moverPlaneCount_ = r.planeCount;
     owner->moverIterations_ = r.iterations;
     owner->moverGrounded_   = r.grounded;
+    owner->moverGroundDot_  = groundDot;
     return eve::Result<bool>::success(r.constrained);
 }
 }  // namespace eve::physics::jolt

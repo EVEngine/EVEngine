@@ -31,8 +31,10 @@ if (mouse.isDown(1)) fireAt(mx, my);
 ### 第一人称视角（相对模式）
 
 ```squirrel
-mouse.setRelativeMode(true);   // 光标锁定并隐藏，只报告相对移动
-mouse.setRelativeMode(false);  // 恢复绝对坐标
+local enabled = mouse.setRelativeMode(true);   // 光标锁定并隐藏，只报告相对移动
+if (!enabled.ok) print(enabled.diagnostics[0].message + "\n");
+local disabled = mouse.setRelativeMode(false); // 恢复绝对坐标
+if (!disabled.ok) print(disabled.diagnostics[0].message + "\n");
 ```
 
 相对模式下不要用 `setPosition` 回中再对 `getX()` 求差：Windows 上 warp 会注入反向位移，视角会先转再弹回。
@@ -43,7 +45,7 @@ mouse.setRelativeMode(false);  // 恢复绝对坐标
 
 - 把按钮编号与键盘名混用：鼠标按钮使用整数编号。
 - UI 已捕获鼠标仍触发游戏点击：先检查 `ui.wantCaptureMouse()`。
-- 相对模式请求失败：SDL 在无聚焦窗口等情况下可能拒绝，`setRelativeMode()` 返回 `false`，调用方应检查返回值。
+- SDL 在无聚焦窗口等情况下可能拒绝相对模式请求。`setRelativeMode()` 的结果用 `ok` 表示是否成功，用 `diagnostics` 报告失败原因。
 
 ## 使用要点
 
@@ -56,3 +58,15 @@ mouse.setRelativeMode(false);  // 恢复绝对坐标
 ### 滚轮快照
 
 `getWheelX()` / `getWheelY()` 返回最近一次完成的事件泵累计滚轮增量（浮点返回值，已统一 flipped 方向；SDL 2.0.18 及以上保留精细滚动，旧版只有整数滚轮事件）。同帧多次读取不消费输入；下一次无滚轮事件的泵完成后归零。仅在事件线程的更新阶段读取，UI 捕获的事件不进入游戏输入快照。
+
+### 原生自定义光标
+
+在平台事件线程调用 `Mouse::newCursor(image, hotx, hoty)`，传入 RGBA8 图像和图内热点。图像只借用到调用返回。调用方持有返回的光标，销毁它以前先移除当前绑定，且要在 Mouse 模块销毁前释放。创建成本随图像像素数增长，建议复用已创建的光标。缺少 Image 模块、输入无效或 SDL 拒绝创建时会抛出异常。
+
+## module-interface: mouse
+
+- 能力输入与输出：使用已有平台事件和 SDL 窗口接口。原生颜色光标可选使用低层 Image 模块。没有新增 capability。
+- 数据与 Link：绑定中的光标由 Mouse 借用，系统光标由 Mouse 缓存拥有，颜色光标由调用方拥有。光标不持有 ImageData。
+- 事件：滚轮读取已完成的事件泵快照，光标创建和替换同步完成，无新增回调。
+- 脚本：`eve.Mouse()` 的输入绑定保持现有接口，颜色光标工厂是原生入口。
+- 工具协议：没有 MCP 接口或持久化格式。

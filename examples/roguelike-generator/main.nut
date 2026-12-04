@@ -11,9 +11,9 @@
 //
 // Controls:
 //   R / Space  regenerate with a fresh random seed   S       set seed
-//   1..4       room count preset                      5..8     corridor style
+//   1..4       room count preset                      5..7     corridor style
 //   P          cycle floor pattern                    D       cycle decor set
-//   V          toggle 2D / 2.5D view                  1..0     wall height
+//   V          toggle 2D / 2.5D view                  [ / ]    wall height
 //   T          toggle the CC0 tileset preview panel
 //
 // Art: dungeon tileset is CC0 by "Buch" (OpenGameArt). The generated Grid2D
@@ -35,7 +35,6 @@ persist tileTex = null
 persist groundTex = null
 persist dungeonLayer = null
 persist decorLayer = null
-persist prevKeys = {}
 persist info = ""
 persist objInfo = ""
 
@@ -45,16 +44,7 @@ persist MAP_H = 22
 persist BASE_X = 300.0
 persist BASE_Y = 112.0
 
-function pressed(name) {
-    local slot = "key_" + name;
-    local down = keyboard.isDown(name);
-    local was = (slot in prevKeys) ? prevKeys[slot] : false;
-    prevKeys[slot] <- down;
-    return down && !was;
-}
-
-function colors() {
-    return {
+local palette = {
         bg      = [0.07, 0.09, 0.12, 1.0],
         floor   = [ [0.30,0.27,0.23], [0.34,0.31,0.26], [0.28,0.30,0.26], [0.36,0.33,0.28] ],
         wall    = [0.16,0.17,0.19],
@@ -64,8 +54,7 @@ function colors() {
         stairs  = [0.95,0.60,0.20],
         pillar  = [0.55,0.52,0.48],
         chest   = [0.80,0.65,0.30],
-    };
-}
+};
 
 function groundAtlasGid(col, row) {
     return row * 8 + col + 1;
@@ -231,16 +220,16 @@ function cellColor(x, y) {
     local c = gen.getCell(x, y);
     local d = gen.getDetail(x, y);
     if (c == 1) {            // wall
-        if (d > 0) return colors().wallOpen;
-        return colors().wall;
+        if (d > 0) return palette.wallOpen;
+        return palette.wall;
     }
     if (c == 2 || c == 3) {  // floor / corridor
         if (d >= 100) {
             local k = d - 100;
-            return colors().decor[k % colors().decor.len()];
+            return palette.decor[k % palette.decor.len()];
         }
-        local v = (d > 0) ? (d - 1) % colors().floor.len() : 0;
-        return colors().floor[v];
+        local v = (d > 0) ? (d - 1) % palette.floor.len() : 0;
+        return palette.floor[v];
     }
     return null;
 }
@@ -258,7 +247,7 @@ function render25D() {
 
             if (c == 1) {  // wall -> extruded column
                 for (local h = 0; h < wallHeight.tointeger(); h++) {
-                    local col = (d > 0) ? colors().wallOpen : colors().wall;
+                    local col = (d > 0) ? palette.wallOpen : palette.wall;
                     local f = 1.0 - h * 0.10;
                     gfx.drawSolidRect(px, py - h * 3.0, TILE, TILE,
                                       col[0] * f, col[1] * f, col[2] * f, 1.0);
@@ -277,10 +266,10 @@ function drawMarkers() {
         local t = gen.getObjectType(i);
         local x = gen.getObjectX(i).tointeger();
         local y = gen.getObjectY(i).tointeger();
-        local col = colors().chest;
-        if (t == "spawn") col = colors().spawn;
-        else if (t == "stairs") col = colors().stairs;
-        else if (t == "column") col = colors().pillar;
+        local col = palette.chest;
+        if (t == "spawn") col = palette.spawn;
+        else if (t == "stairs") col = palette.stairs;
+        else if (t == "column") col = palette.pillar;
         else if (t == "light") col = [1.0, 0.78, 0.28];
         else if (t == "banner") col = [0.22, 0.45, 0.70];
         else if (t == "bed") col = [0.72, 0.40, 0.30];
@@ -296,10 +285,10 @@ function drawMarkers() {
 function drawLegend() {
     // Status bar.
     gfx.drawSolidRect(4.0, 4.0, config.width - 8.0, 26.0, 0.12, 0.14, 0.18, 0.95);
-    gfx.drawSolidRect(8.0, 8.0, 8.0, 8.0, colors().floor[0][0], colors().floor[0][1], colors().floor[0][2], 1.0);
-    gfx.drawSolidRect(8.0, 18.0, 8.0, 8.0, colors().wall[0], colors().wall[1], colors().wall[2], 1.0);
-    gfx.drawSolidRect(20.0, 8.0, 8.0, 8.0, colors().spawn[0], colors().spawn[1], colors().spawn[2], 1.0);
-    gfx.drawSolidRect(20.0, 18.0, 8.0, 8.0, colors().stairs[0], colors().stairs[1], colors().stairs[2], 1.0);
+    gfx.drawSolidRect(8.0, 8.0, 8.0, 8.0, palette.floor[0][0], palette.floor[0][1], palette.floor[0][2], 1.0);
+    gfx.drawSolidRect(8.0, 18.0, 8.0, 8.0, palette.wall[0], palette.wall[1], palette.wall[2], 1.0);
+    gfx.drawSolidRect(20.0, 8.0, 8.0, 8.0, palette.spawn[0], palette.spawn[1], palette.spawn[2], 1.0);
+    gfx.drawSolidRect(20.0, 18.0, 8.0, 8.0, palette.stairs[0], palette.stairs[1], palette.stairs[2], 1.0);
 }
 
 function drawTilesPanel() {
@@ -334,36 +323,39 @@ if (decorLayer != null) {
 }
 if (gen == null) regenerate(false);
 else syncTileLayers();
-gfx.setBackgroundColor(colors().bg[0], colors().bg[1], colors().bg[2], 1.0);
+gfx.setBackgroundColor(palette.bg[0], palette.bg[1], palette.bg[2], 1.0);
 
 function eve_update(dt) {
-    if (pressed("r") || pressed("R") || pressed("space")) { regenerate(true); }
-    if (pressed("s") || pressed("S")) { seed = (seed * 1664525 + 1013904223) & 0x7FFFFFFF; regenerate(false); }
-    if (pressed("1")) { roomCount = 6;  regenerate(false); }
-    if (pressed("2")) { roomCount = 12; regenerate(false); }
-    if (pressed("3")) { roomCount = 18; regenerate(false); }
-    if (pressed("4")) { roomCount = 26; regenerate(false); }
-    if (pressed("5")) { corridorStyle = "l";         regenerate(false); }
-    if (pressed("6")) { corridorStyle = "straight";  regenerate(false); }
-    if (pressed("7")) { corridorStyle = "diagonal";  regenerate(false); }
-    if (pressed("p") || pressed("P")) {
+    // Sample both keys each frame so one held key cannot hide the other edge.
+    local regenerateKey = key_just_pressed("r");
+    local regenerateSpace = key_just_pressed("space");
+    if (regenerateKey || regenerateSpace) { regenerate(true); }
+    if (key_just_pressed("s")) { seed = (seed * 1664525 + 1013904223) & 0x7FFFFFFF; regenerate(false); }
+    if (key_just_pressed("1")) { roomCount = 6;  regenerate(false); }
+    if (key_just_pressed("2")) { roomCount = 12; regenerate(false); }
+    if (key_just_pressed("3")) { roomCount = 18; regenerate(false); }
+    if (key_just_pressed("4")) { roomCount = 26; regenerate(false); }
+    if (key_just_pressed("5")) { corridorStyle = "l";         regenerate(false); }
+    if (key_just_pressed("6")) { corridorStyle = "straight";  regenerate(false); }
+    if (key_just_pressed("7")) { corridorStyle = "diagonal";  regenerate(false); }
+    if (key_just_pressed("p")) {
         local pats = ["brick", "checker", "plank", "cobble", "plain"];
         local idx = 0;
         for (local i = 0; i < pats.len(); i++) if (pats[i] == floorPattern) idx = (i + 1) % pats.len();
         floorPattern = pats[idx];
         regenerate(false);
     }
-    if (pressed("d") || pressed("D")) {
+    if (key_just_pressed("d")) {
         local sets = ["none", "pillars", "treasure", "nature", "mixed"];
         local idx = 0;
         for (local i = 0; i < sets.len(); i++) if (sets[i] == decorSet) idx = (i + 1) % sets.len();
         decorSet = sets[idx];
         regenerate(false);
     }
-    if (pressed("v") || pressed("V")) view3D = !view3D;
-    if (pressed("t") || pressed("T")) showTiles = !showTiles;
-    if (pressed("upbracket")) { wallHeight = (wallHeight + 1.0 < 12.0) ? wallHeight + 1.0 : 12.0; }
-    if (pressed("rightbracket")) { wallHeight = (wallHeight - 1.0 > 1.0) ? wallHeight - 1.0 : 1.0; }
+    if (key_just_pressed("v")) view3D = !view3D;
+    if (key_just_pressed("t")) showTiles = !showTiles;
+    if (key_just_pressed("]")) { wallHeight = (wallHeight + 1.0 < 12.0) ? wallHeight + 1.0 : 12.0; }
+    if (key_just_pressed("[")) { wallHeight = (wallHeight - 1.0 > 1.0) ? wallHeight - 1.0 : 1.0; }
 }
 
 function eve_render() {

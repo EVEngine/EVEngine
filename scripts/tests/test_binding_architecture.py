@@ -90,6 +90,14 @@ class BindingArchitectureTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Expected one implementation"):
             self.attach(self.extract())
 
+    def test_owner_source_uses_the_validated_anchor(self):
+        self.add("src/modules/scene/SceneHost.h",
+                 "// class SceneHost is documented here\nclass SceneHost {};\nstruct SceneNode { bool visible = true; };")
+        contracts = self.extract()
+        self.attach(contracts)
+        mapped = next(item for item in contracts if item.method == "setVisible")
+        self.assertEqual(mapped.architecture["ownerSource"], "src/modules/scene/SceneHost.h:2")
+
     def test_commented_test_is_rejected(self):
         self.add("test/scene.cpp", '// TEST_CASE("Scene.visibility") {}')
         with self.assertRaisesRegex(ValueError, "Missing test"):

@@ -9,15 +9,7 @@ local scale = 1.0
 local safeMargin = 24.0
 local resolution = 0
 local hudWindow = eve.Window()
-local previousKeys = {}
 local previousMouse = false
-
-function pressed(key) {
-    local down = keyboard.isDown(key)
-    local before = key in previousKeys ? previousKeys[key] : false
-    previousKeys[key] <- down
-    return down && !before
-}
 
 local notice = "Click the scene to damage; Q or skill button to cast; R to heal"
 
@@ -131,12 +123,19 @@ eve_update <- function(dt) {
         if (click == "skills/dash/activate") notice = "DASH / input received"
         click = ui.consumeClick()
     }
+    local pulseKey = key_just_pressed("Q")
+    local dashKey = key_just_pressed("E")
+    local healKey = key_just_pressed("R")
+    local scaleKey = key_just_pressed("F1")
+    local marginKey = key_just_pressed("F2")
+    local resolutionKey = key_just_pressed("V")
     if (!ui.wantCaptureKeyboard()) {
-        if (pressed("Q")) cast()
-        if (pressed("R")) hudState.hp = 1.0
-        if (pressed("F1")) { scale = scale > 1.0 ? 1.0 : 1.25; configureAll() }
-        if (pressed("F2")) { safeMargin = safeMargin > 24.0 ? 24.0 : 90.0; configureAll() }
-        if (pressed("V")) {
+        if (pulseKey) cast()
+        if (dashKey) notice = "DASH / input received"
+        if (healKey) hudState.hp = 1.0
+        if (scaleKey) { scale = scale > 1.0 ? 1.0 : 1.25; configureAll() }
+        if (marginKey) { safeMargin = safeMargin > 24.0 ? 24.0 : 90.0; configureAll() }
+        if (resolutionKey) {
             resolution = (resolution + 1) % 3
             if (resolution == 0) hudWindow.setSize(1280, 720)
             else if (resolution == 1) hudWindow.setSize(1280, 800)

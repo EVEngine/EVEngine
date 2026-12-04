@@ -1,8 +1,8 @@
 #include "npc_ai/editing/BehaviorGraph.h"
 
 #include <algorithm>
-#include <functional>
 #include <set>
+#include <utility>
 
 namespace eve::npc_ai_editing {
 namespace {
@@ -35,11 +35,19 @@ BehaviorCompileResult BehaviorGraphDomain::compile(const GraphDocumentData& grap
         result.diagnostics.push_back(
             diagnostic("editor.behavior.domain", "Graph domain must be behavior")); return result;
     }
+    if (graph.schemaVersion != 1) {
+        result.diagnostics.push_back(
+            diagnostic("editor.behavior.schema-version", "Unsupported behavior graph schema version"));
+        return result;
+    }
     std::map<GraphNodeId, const GraphNodeRecord*> nodes;
-    std::map<GraphPinId, GraphNodeId> pins;
+    std::map<GraphPinId, const GraphPinRecord*>   pins;
     std::vector<GraphNodeId> roots;
     static const std::set<std::string> supported{"root", "sequence", "selector", "condition", "action"};
     for (const auto& node : graph.nodes) {
+        if (node.id.empty())
+            result.diagnostics.push_back(
+                diagnostic("editor.behavior.invalid-node", "Behavior node ids must not be empty"));
         if (!nodes.emplace(node.id, &node).second)
             result.diagnostics.push_back(
                 diagnostic("editor.behavior.duplicate-node", "Behavior node ids must be unique"));
@@ -47,7 +55,14 @@ BehaviorCompileResult BehaviorGraphDomain::compile(const GraphDocumentData& grap
             result.diagnostics.push_back(diagnostic("editor.behavior.unsupported-node",
                                                     "Unsupported behavior node type: " + node.type));
         if (node.type == "root") roots.push_back(node.id);
-        for (const auto& pin : node.pins) pins.emplace(pin.id, node.id);
+        for (const auto& pin : node.pins) {
+            if (pin.id.empty() || pin.node != node.id)
+                result.diagnostics.push_back(diagnostic("editor.behavior.invalid-pin",
+                                                        "Behavior pins require an id and their enclosing node owner"));
+            if (!pins.emplace(pin.id, &pin).second)
+                result.diagnostics.push_back(
+                    diagnostic("editor.behavior.duplicate-pin", "Behavior pin ids must be unique"));
+        }
     }
     if (roots.size() != 1)
         result.diagnostics.push_back(
@@ -60,7 +75,14 @@ BehaviorCompileResult BehaviorGraphDomain::compile(const GraphDocumentData& grap
             result.diagnostics.push_back(diagnostic("editor.behavior.dangling-edge",
                                                     "Behavior edge references a missing pin")); continue;
         }
-        children[from->second].push_back(to->second); ++parents[to->second];
+        const auto decision = canConnect(*from->second, *to->second);
+        if (!decision.allowed) {
+            result.diagnostics.insert(result.diagnostics.end(), decision.diagnostics.begin(),
+                                      decision.diagnostics.end());
+            continue;
+        }
+        children[from->second->node].push_back(to->second->node);
+        ++parents[to->second->node];
     }
     for (const auto& [node, count] : parents) if (count > 1)
         result.diagnostics.push_back(diagnostic("editor.behavior.multiple-parents",
@@ -69,17 +91,36 @@ BehaviorCompileResult BehaviorGraphDomain::compile(const GraphDocumentData& grap
         result.diagnostics.push_back(
             diagnostic("editor.behavior.root-parent", "Behavior root cannot have a parent"));
     std::set<GraphNodeId> visiting, visited;
-    std::function<void(const GraphNodeId&)> visit = [&](const GraphNodeId& id) {
-        if (visiting.contains(id)) {
-            result.diagnostics.push_back(
-                diagnostic("editor.behavior.cycle", "Behavior graph contains a cycle")); return;
-        }
-        if (visited.contains(id)) return;
-        visiting.insert(id);
-        for (const auto& child : children[id]) visit(child);
-        visiting.erase(id); visited.insert(id);
+    struct VisitFrame {
+        GraphNodeId id;
+        std::size_t nextChild = 0;
     };
-    if (!roots.empty()) visit(roots.front());
+    std::vector<VisitFrame>  pending;
+    std::vector<GraphNodeId> preorder;
+    if (!roots.empty()) {
+        visiting.insert(roots.front());
+        pending.push_back({roots.front()});
+        preorder.push_back(roots.front());
+    }
+    while (!pending.empty()) {
+        auto&       frame       = pending.back();
+        const auto& descendants = children[frame.id];
+        if (frame.nextChild == descendants.size()) {
+            visiting.erase(frame.id);
+            visited.insert(frame.id);
+            pending.pop_back();
+            continue;
+        }
+        const auto& child = descendants[frame.nextChild++];
+        if (visiting.contains(child)) {
+            result.diagnostics.push_back(diagnostic("editor.behavior.cycle", "Behavior graph contains a cycle"));
+            continue;
+        }
+        if (visited.contains(child)) continue;
+        visiting.insert(child);
+        pending.push_back({child});
+        preorder.push_back(child);
+    }
     for (const auto& [id, node] : nodes) {
         if (!visited.contains(id)) result.diagnostics.push_back(diagnostic(
             "editor.behavior.unreachable-node",
@@ -96,12 +137,13 @@ BehaviorCompileResult BehaviorGraphDomain::compile(const GraphDocumentData& grap
             return diagnostic.severity() == DiagnosticSeverity::Error;
         })) return result;
     result.root = roots.front();
-    std::function<void(const GraphNodeId&)> emit = [&](const GraphNodeId& id) {
+    result.instructions.reserve(preorder.size());
+    for (const auto& id : preorder) {
         const auto* node = nodes.at(id);
         result.instructions.push_back({id, node->type, node->properties, children[id]});
-        for (const auto& child : children[id]) emit(child);
-    };
-    emit(result.root); result.status = EditorStatus::Applied; return result;
+    }
+    result.status = EditorStatus::Applied;
+    return result;
 }
 
 }  // namespace eve::npc_ai_editing

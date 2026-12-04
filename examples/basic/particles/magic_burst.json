@@ -4,7 +4,7 @@
   "y": 300,
   "emissionRate": 200,
   "emitterLife": 0.3,
-  "particleLifetime": [0.5, 1.2],
+  "particleLife": [0.5, 1.2],
   "direction": -1.5708,
   "spread": 6.283,
   "speed": [40, 160],

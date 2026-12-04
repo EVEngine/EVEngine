@@ -169,6 +169,16 @@ set(_eve_profile_smoke_dependencies
     eve_public_header_checks
     eve_capability_present_check
     eve_capability_absent_check)
+if(EVENGINE_PROFILE STREQUAL "web")
+    eve_add_test_executable(eve_web_platform_check
+        "${CMAKE_SOURCE_DIR}/test/profile/web_platform.cpp"
+        "${CMAKE_SOURCE_DIR}/platform/webgpu/webplatform.cpp")
+    target_compile_features(eve_web_platform_check PRIVATE cxx_std_20)
+    target_include_directories(eve_web_platform_check PRIVATE "${CMAKE_SOURCE_DIR}/platform")
+    set_target_properties(eve_web_platform_check PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/profile")
+    list(APPEND _eve_profile_smoke_dependencies eve_web_platform_check)
+endif()
 if(TARGET eve_network_check)
     list(APPEND _eve_profile_smoke_dependencies eve_network_check)
 endif()

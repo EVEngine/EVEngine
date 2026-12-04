@@ -6,9 +6,8 @@ persist accumulator = 0.0;
 persist brushMaterial = "sand";
 persist brushRadius = 4;
 persist atlasRenderer = null;
-persist physicsWorld = null;
-persist terrainCollision = null;
 persist showDiagnostics = true;
+local cursorCell = null;
 
 const WORLD_W = 160;
 const WORLD_H = 96;
@@ -44,6 +43,13 @@ function selectBrush(key, material) {
     if (key_just_pressed(key)) brushMaterial = material;
 }
 
+function readCursorCell() {
+    local x = mouse.getX().tofloat();
+    local y = mouse.getY().tofloat();
+    if (x < 0.0 || x >= WORLD_W * SCALE || y < 0.0 || y >= WORLD_H * SCALE) return null;
+    return [(x / SCALE).tointeger(), (y / SCALE).tointeger()];
+}
+
 function updateBrush() {
     selectBrush("1", "sand");
     selectBrush("2", "water");
@@ -55,12 +61,12 @@ function updateBrush() {
     selectBrush("8", "gunpowder");
     selectBrush("9", "lava");
     if (key_just_pressed("minus")) brushRadius = max(1, brushRadius - 1);
-    if (key_just_pressed("plus") || key_just_pressed("equals"))
+    if (key_just_pressed("plus", "equals"))
         brushRadius = min(12, brushRadius + 1);
 
-    local cellX = (mouse.getX().tofloat() / SCALE).tointeger();
-    local cellY = (mouse.getY().tofloat() / SCALE).tointeger();
-    if (cellX < 0 || cellX >= WORLD_W || cellY < 0 || cellY >= WORLD_H) return;
+    if (cursorCell == null || ui.wantCaptureMouse()) return;
+    local cellX = cursorCell[0];
+    local cellY = cursorCell[1];
     if (mouse.isDown(1)) world.paintCircle(cellX, cellY, brushRadius, brushMaterial);
     if (mouse.isDown(2)) world.paintCircle(cellX, cellY, brushRadius + 2, "air");
     if (mouse.isDown(3)) world.paintCircle(cellX, cellY, brushRadius, "fire");
@@ -74,28 +80,23 @@ eve_init = function() {
     }
     if (atlasRenderer == null)
         atlasRenderer = pixelworldGraphics.newRenderer(0, 0, WORLD_W, WORLD_H);
-    if (physicsWorld == null) physicsWorld = physics.newWorld(0.0, 0.0, true);
-    if (terrainCollision == null) terrainCollision = pixelworldPhysics.newTerrainCache();
-    terrainCollision.sync(physicsWorld, world, 256);
-    pixelworldEditor.openCatalog();
+    if (has_module("pixelworldEditor")) pixelworldEditor.openCatalog();
+    else print("pixelworld: material catalog requires the editor module\n");
 };
 
 eve_update = function(dt) {
+    cursorCell = readCursorCell();
     updateBrush();
     accumulator += dt;
     while (accumulator >= STEP) {
         world.step();
-        terrainCollision.sync(physicsWorld, world, 256);
-        physicsWorld.update(STEP);
         accumulator -= STEP;
     }
     if (key_just_pressed("r")) buildScene();
     if (key_just_pressed("f")) world.paintCircle(96, 54, 5, "fire");
     if (key_just_pressed("o")) world.paintCircle(62, 8, 8, "oil");
-    if (key_just_pressed("e")) {
-        local x = (mouse.getX().tofloat() / SCALE).tointeger();
-        local y = (mouse.getY().tofloat() / SCALE).tointeger();
-        world.explode(x, y, 10, 190, 420);
+    if (key_just_pressed("e") && cursorCell != null && !ui.wantCaptureMouse()) {
+        world.explode(cursorCell[0], cursorCell[1], 10, 190, 420);
     }
     if (key_just_pressed("d")) showDiagnostics = !showDiagnostics;
 };
@@ -108,12 +109,9 @@ eve_render = function() {
                          1.0, 1.0, 1.0, 1.0);
     if (showDiagnostics) atlasRenderer.drawDiagnostics(world, gfx, SCALE);
 
-    local cursorCellX = (mouse.getX().tofloat() / SCALE).tointeger();
-    local cursorCellY = (mouse.getY().tofloat() / SCALE).tointeger();
-    if (cursorCellX > 0 && cursorCellX < WORLD_W - 1 &&
-        cursorCellY > 0 && cursorCellY < WORLD_H - 1) {
-        local cursorX = cursorCellX * SCALE;
-        local cursorY = cursorCellY * SCALE;
+    if (cursorCell != null && !ui.wantCaptureMouse()) {
+        local cursorX = cursorCell[0] * SCALE;
+        local cursorY = cursorCell[1] * SCALE;
         local cursorSize = (brushRadius * 2 + 1) * SCALE;
         gfx.drawSolidRect(cursorX - brushRadius * SCALE, cursorY - brushRadius * SCALE,
                           cursorSize, 1.0, 1.0, 1.0, 1.0, 0.8);

@@ -99,6 +99,11 @@ public:
     [[nodiscard]] eve::Result<eve::definition::ReloadOutcome> reload(eve::definition::ReloadPolicy policy);
 
 private:
+    static eve::Result<EffectRuntimeState> parseState(const eve::definitions::Definition& definition,
+                                                      const eve::DefinitionRef&           reference);
+    static eve::Result<EffectRuntimeState> resolveState(eve::definitions::DefinitionRegistry&    registry,
+                                                        const eve::DefinitionRef&                reference,
+                                                        const eve::definition::DefinitionHandle& handle);
     EffectDefinitionRuntime(eve::definitions::DefinitionRegistry&                registry,
                             eve::definition::RuntimeInstance<EffectRuntimeState> runtime, std::string subject,
                             std::string source, eve::definition::ReloadPolicy policy)

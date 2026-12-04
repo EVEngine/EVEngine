@@ -236,9 +236,10 @@ SpriteSheet *Animation::newSpriteSheetFromAtlasJson(graphics::Graphics *gfx,
     std::unique_ptr<filesystem::FileData> file(fs->read(jsonPath));
     std::string text(static_cast<const char *>(file->getData()), size_t(file->getSize()));
     auto *dm = data::DataModule::create();
-    std::string error;
-    std::unique_ptr<data::JsonDocument> doc(dm->decodeJson(text, &error));
-    if (!doc || !doc->isObject()) throw Exception("Atlas JSON: %s", error.c_str());
+    auto                                  decoded = dm->decodeJson(text);
+    if (!decoded.ok()) throw Exception("Atlas JSON: %s", decoded.status().primaryDiagnostic()->message().c_str());
+    auto doc = std::move(decoded).takeValue();
+    if (!doc->isObject()) throw Exception("Atlas JSON: root must be an object");
     auto root = doc->object();
     if (!root->has("frames")) throw Exception("Atlas JSON: missing frames");
     auto frames = root->getObject("frames");

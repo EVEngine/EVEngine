@@ -23,6 +23,7 @@
 #include <functional>
 #include <limits>
 #include <map>
+#include <memory>
 #include <optional>
 #include <ostream>
 #include <span>
@@ -499,6 +500,8 @@ private:
  *
  * Missing relations must not be invented by sensing: callers that request
  * domain != Any without a relation receive Unsupported.
+ * Faction names are borrowed from the current query snapshot for the duration
+ * of the call. The callback may update world facts or install the next relation.
  */
 using FactionRelationFn =
     std::function<Result<TargetDomain>(std::string_view originFaction, std::string_view candidateFaction)>;
@@ -517,19 +520,31 @@ class EVENGINE_API_PLATFORM SensingWorldCandidateProvider final : public ISensin
 public:
     /** @brief Binds a non-owning SensingWorld; capability registration remains explicit. */
     explicit SensingWorldCandidateProvider(SensingWorld& world) noexcept : world_(&world) {}
+    /** @brief Copies the borrowed world and independently copies the callable state. */
+    SensingWorldCandidateProvider(const SensingWorldCandidateProvider& other);
+    /** @brief Replaces the borrowed world and independently copies the callable state. */
+    SensingWorldCandidateProvider& operator=(const SensingWorldCandidateProvider& other);
     /** @brief Sensing world candidate provider. */
     ~SensingWorldCandidateProvider() override = default;
 
-    /** @brief Installs optional faction→domain projection used when domain != Any. */
-    void setFactionRelation(FactionRelationFn relation) { relation_ = std::move(relation); }
+    /**
+     * @brief Installs an optional faction-to-domain projection.
+     * @param relation Callable owned by the provider. An empty callable clears the projection.
+     * @cost One callable owner allocation per installation; queries share that owner.
+     */
+    void setFactionRelation(FactionRelationFn relation);
 
     /** @copydoc ISensingCandidateProvider::query */
-    /** @brief Queries . */
+    /**
+     * @brief Queries a synchronous snapshot of world candidates.
+     * @remarks All callbacks in this query see the captured facts and use the
+     *          same relation instance. Mutations and replacement affect later queries.
+     */
     [[nodiscard]] Result<std::vector<TargetCandidate>> query(const TargetingQuery& query) const override;
 
 private:
     SensingWorld*     world_ = nullptr;
-    FactionRelationFn relation_;
+    std::shared_ptr<FactionRelationFn> relation_;
 };
 
 /**

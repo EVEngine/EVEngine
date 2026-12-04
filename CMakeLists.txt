@@ -64,6 +64,7 @@ else()
     set(_eve_compiler_cache_status "disabled")
 endif()
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/msvc_utf8.cmake")
 project(EVEngine)
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/native_arm64.cmake")
@@ -71,21 +72,6 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/native_macos_x86_64.cmake")
 
 if(_eve_ccache_enabled)
     eve_finish_ccache_hardlink()
-endif()
-
-if(WIN32 AND MSVC AND CMAKE_GENERATOR MATCHES "Ninja" AND NOT _eve_ccache_enabled)
-    # sccache (and any other launcher) CreateProcess()es cl.exe with a pipe;
-    # localized cl then writes ACP /showIncludes (GBK) while Ninja's
-    # msvc_deps_prefix is UTF-8, so every header leaks into the build log.
-    # Route compiles through cmake/msvc-cl.cmd so cl inherits CP65001.
-    set(_eve_msvc_cl_wrap "${CMAKE_SOURCE_DIR}/cmake/msvc-cl.cmd")
-    foreach(_eve_lang IN ITEMS C CXX)
-        get_filename_component(_eve_comp_name "${CMAKE_${_eve_lang}_COMPILER}" NAME)
-        if(_eve_comp_name MATCHES "^cl(\\.exe)?$")
-            set(CMAKE_${_eve_lang}_COMPILER "${_eve_msvc_cl_wrap}"
-                CACHE FILEPATH "MSVC cl UTF-8 /showIncludes wrapper" FORCE)
-        endif()
-    endforeach()
 endif()
 
 if(_eve_sccache_enabled AND MSVC)

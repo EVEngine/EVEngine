@@ -208,11 +208,6 @@ if(NOT _has_voxel_editor_bridge)
   list(APPEND EVENGINE_EXCLUDED_MODULE_FILES VoxelPaletteTarget.cpp VoxelPaletteRuntime.cpp VoxelWorldTarget.cpp)
 endif()
 
-eve_module_enabled(hd2d _has_hd2d_editor_bridge)
-if(NOT _has_hd2d_editor_bridge)
-  list(APPEND EVENGINE_EXCLUDED_MODULE_FILES Hd2dTarget.cpp Hd2dRuntime.cpp)
-endif()
-
 # Schema-driven definition forms consume reflected SchemaDefinition metadata;
 # raw DefinitionDocument editing remains available without the schema module.
 eve_module_enabled(schema _has_schema_editor_bridge)
@@ -295,6 +290,11 @@ if(TARGET EVAnimation_editor AND _has_animation_editor_bridge)
   # Runtime clip/skeleton import is an optional bridge. Web authoring profiles
   # retain the standalone clip editor without pulling Assimp/model3d into WASM.
   target_compile_definitions(EVAnimation_editor PRIVATE EVE_ANIMATION_EDITOR_RUNTIME=1)
+endif()
+
+if(TARGET EVHd2d_editing AND TARGET EVHd2D)
+  # Keep the document and scrub service available to authoring-only profiles.
+  target_compile_definitions(EVHd2d_editing PRIVATE EVE_HD2D_EDITOR_RUNTIME=1)
 endif()
 
 if(TARGET EVSpriteStack AND _has_spritestack_model_bridge AND _has_model3d_for_spritestack)
@@ -387,6 +387,7 @@ endif()
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/filesystem/BuildSettings.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/graphics/BuildSettings.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/mouse/BuildSettings.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/network/BuildSettings.cmake")
 
 eve_module_enabled(ik _has_ik)

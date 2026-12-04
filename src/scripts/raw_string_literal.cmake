@@ -11,7 +11,8 @@
 function(eve_raw_string_literal out_var content)
     set(_delim "eve")
     # Bounded scan (CMake while() triggers CMP0130 diagnostics on some versions).
-    foreach(_eve_delim_attempt RANGE 0 32)
+    # C++ permits at most 16 delimiter characters, including the "eve" prefix.
+    foreach(_eve_delim_attempt RANGE 0 13)
         string(FIND "${content}" ")${_delim}\"" _pos)
         if(_pos EQUAL -1)
             break()
@@ -19,7 +20,7 @@ function(eve_raw_string_literal out_var content)
         string(APPEND _delim "x")
     endforeach()
     string(LENGTH "${_delim}" _eve_delim_len)
-    if(_eve_delim_len GREATER 32)
+    if(_eve_delim_len GREATER 16)
         message(FATAL_ERROR
             "eve_raw_string_literal: no raw-string delimiter fits the embedded source")
     endif()

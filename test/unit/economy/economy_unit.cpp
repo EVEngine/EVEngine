@@ -468,6 +468,25 @@ TEST_CASE("economy.market.regionalAndNationalConfigRegisterAndQuote") {
     CHECK_EQ(sell.value(), 95);  // 100 * 9500 / 10000
 }
 
+TEST_CASE("economy.market.batchFailureKeepsRegistryAndRejectsOverflowingQuotes") {
+    CleanEconomy clean;
+    REQUIRE(MarketRegistry::loadFromJson(R"({"id":"original","scope":"regional","regionId":"old"})").ok());
+    auto invalid = MarketRegistry::loadFromJson(R"([
+        {"id":"original","scope":"regional","regionId":"changed"},
+        {"id":"new","scope":"regional","regionId":"present","schemaVersion":4294967297}
+    ])");
+    REQUIRE(!invalid.ok());
+    CHECK_EQ(MarketRegistry::count(), 1);
+    CHECK_EQ(MarketRegistry::find("original")->regionId, "old");
+    CHECK(!MarketRegistry::loadFromJson(R"({"id":"new","scope":"regional","regionId":"present",
+        "listings":[{"resourceType":"iron","basePrice":1.25}]})")
+               .ok());
+    REQUIRE(MarketRegistry::loadFromJson(R"({"id":"original","scope":"regional","regionId":"old",
+        "listings":[{"resourceType":"iron","basePrice":2147483647,"buyPremiumBps":10000}]})")
+                .ok());
+    CHECK(!MarketRegistry::quoteBuyPrice("original", "iron").ok());
+}
+
 TEST_CASE("economy.market.jsonLoadRejectsInvalidScopeBindings") {
     CleanEconomy clean;
 

@@ -6,11 +6,16 @@ if("rigUi" in getroottable() && rigUi.rig!=null) {
 }
 if(!("rigUi" in getroottable())) rigUi <- { rig=null, skeleton=null, pose=null, clip=null, player=null, camera=null,
     model=null, texture=null, parts=[], skins=[], selected=0, playing=false, baked=false,
-    down=false, dragging=false, drag=null, status="Ready", frame=0, document=null, graph=false, graphPage=0, font=null, proof=0, proofFrame=0, showLimits=false, limitDraft=null };
+    down=false, dragging=false, drag=null, status="Ready", frame=0, document=null, graph=false, graphPage=0, font=null, proof=0, proofFrame=0, showLimits=false };
 
 function must(result) { if (!result.ok) throw result.status.summary; return "value" in result ? result.value : null; }
 function report(result) { rigUi.status=result.ok ? "Edit committed" : result.status.summary; if(result.ok) refreshDocument(); return result.ok; }
-function refreshDocument() { rigUi.revision <- rigUi.rig.getRevision(); rigUi.document=must(rigUi.rig.getDocument()); rigSaved=must(rigUi.rig.exportJson()); }
+function refreshDocument() {
+    rigUi.revision <- rigUi.rig.getRevision();
+    rigUi.document=must(rigUi.rig.getDocument());
+    rigSaved=must(rigUi.rig.exportJson());
+    while(rigUi.graphPage>0 && rigUi.graphPage*21>=rigUi.document.nodes.len()) --rigUi.graphPage;
+}
 function host(name,x,y,w,h,builder) {
     ui.beginBuild(); ui.beginWindow(name,"root"); builder(); ui.end(); ui.mountBuildAs(name); ui.select(name);
     ui.setHostPos(x.tofloat(),y.tofloat(),0.0,0.0); ui.setHostSize(w.tofloat(),h.tofloat()); ui.setHostMovable(false); ui.setHostResizable(false); ui.setHostOverlay(false);
@@ -27,22 +32,21 @@ function selectControl(index) {
 }
 function limitAxes(l) { return [l.translation[0],l.translation[1],l.translation[2],l.rotation[0],l.rotation[1],l.rotation[2],l.scale]; }
 function buildLimits() {
-    rigUi.limitDraft=must(rigUi.rig.getDocument()).controls[rigUi.selected].limits;
+    local l=rigUi.document.controls[rigUi.selected].limits;
     host("Solve",1090,450,350,450,function() {
         ui.button("Return to solve graph","toggle-limits");ui.text("LIMITS: "+selectedId(),"limit-title");
         local degrees=function(axes) {local n=0;foreach(a in axes)if(a.mode=="free" || (a.mode=="limited" && a.min<a.max))n++;return n;};
-        local l=rigUi.limitDraft;
         local translation=l.extension?(l.minLength<l.maxLength?1:0):degrees(l.translation);
         ui.text("DOF: move "+translation+", rotate "+degrees(l.rotation)+", scale "+degrees([l.scale]),"limit-dof");
         ui.textWrapped("Scroll for all axes. Modes: free, locked, limited. Apply is one undo step.",310.0,"limit-help");
         local labels=["Move X","Move Y","Move Z","Pitch X","Yaw Y","Roll Z","Scale ratio"];
-        foreach(i,a in limitAxes(rigUi.limitDraft)) {
+        foreach(i,a in limitAxes(l)) {
             ui.inputText(labels[i]+" mode",a.mode,"limit-mode-"+i);
             ui.inputText("Min",a.min.tostring(),"limit-min-"+i);ui.inputText("Max",a.max.tostring(),"limit-max-"+i);
         }
-        ui.checkbox("Axial extension (translation axes must be free)",rigUi.limitDraft.extension,"limit-extension");
-        ui.inputText("Min length ratio",rigUi.limitDraft.minLength.tostring(),"limit-length-min");
-        ui.inputText("Max length ratio",rigUi.limitDraft.maxLength.tostring(),"limit-length-max");
+        ui.checkbox("Axial extension (translation axes must be free)",l.extension,"limit-extension");
+        ui.inputText("Min length ratio",l.minLength.tostring(),"limit-length-min");
+        ui.inputText("Max length ratio",l.maxLength.tostring(),"limit-length-max");
         ui.button("Apply limits","apply-limits");ui.button("Hinge X preset","hinge-limits");
     });
 }
@@ -54,7 +58,7 @@ function limitsJson(l) {
         ",\"minLength\":"+l.minLength+",\"maxLength\":"+l.maxLength+"}";
 }
 function applyLimits(hinge) {
-    ui.select("Solve");local l=rigUi.limitDraft;
+    ui.select("Solve");local l=must(rigUi.rig.getDocument()).controls[rigUi.selected].limits;
     foreach(i,a in limitAxes(l)) {
         a.mode=hinge?(i==3?"limited":"locked"):ui.getValueText("limit-mode-"+i);
         if(a.mode!="free" && a.mode!="locked" && a.mode!="limited")throw "Mode must be free, locked or limited";
@@ -144,8 +148,8 @@ function handleEvents() {
         else if(id=="toggle-limits") {rigUi.showLimits=!rigUi.showLimits;buildPanels();}
         else if(id=="apply-limits" || id=="hinge-limits") applyLimits(id=="hinge-limits");
         else if(id=="toggle-graph") rigUi.graph=!rigUi.graph;
-        else if(id=="prev-page") rigUi.graphPage=max(0,rigUi.graphPage-1);
-        else if(id=="next-page") rigUi.graphPage=min(((rigUi.document.nodes.len()-1)/21).tointeger(),rigUi.graphPage+1);
+        else if(id=="prev-page" && rigUi.graphPage>0) --rigUi.graphPage;
+        else if(id=="next-page" && (rigUi.graphPage+1)*21<rigUi.document.nodes.len()) ++rigUi.graphPage;
         else if(id=="undo") report(rigUi.rig.undo());
         else if(id=="redo") report(rigUi.rig.redo());
         else if(id=="key") {
@@ -153,7 +157,7 @@ function handleEvents() {
             report(rigUi.rig.setControl(selectedId(),t.px,t.py,t.pz,t.qx,t.qy,t.qz,t.qw,t.sx,true));
         } else if(id=="delete-key") report(rigUi.rig.deleteKey(selectedId()));
         else if(id=="save") {
-            local text=must(rigUi.rig.exportJson());rigUi.status=fs.writeTextAtomic("knight.rig.json",text)?"Saved: "+fs.getSaveDirectory()+"/knight.rig.json":"Save failed";
+            local text=must(rigUi.rig.exportJson());rigUi.status=fs.writeTextAtomic("knight.rig.json",text)==1?"Saved: "+fs.getSaveDirectory()+"/knight.rig.json":"Save failed";
         } else if(id=="load") { try { if(report(rigUi.rig.importJson(fs.readText("knight.rig.json")))) {rigUi.selected=0;buildPanels();} } catch(error) {rigUi.status="Load failed: "+error;} }
         else if(id=="bake") {
             if(report(rigUi.rig.bakeInto(rigUi.clip,30.0))) {rigUi.clip.setLoop(true);rigUi.player.play(rigUi.clip);rigUi.player.setLoop(true);rigUi.baked=true;rigUi.playing=true;rigUi.status="Playing baked native AnimClip";}
@@ -296,7 +300,7 @@ eve_render = function() {
             if(rigUi.proof==1) must(rigUi.rig.seek(1.0));
             else if(rigUi.proof==2) {
                 local saved=must(rigUi.rig.exportJson());
-                if(!fs.writeTextAtomic("control-rig-proof.json",saved)) throw "Proof save failed";
+                if(fs.writeTextAtomic("control-rig-proof.json",saved)!=1) throw "Proof save failed";
                 must(rigUi.rig.importJson(fs.readText("control-rig-proof.json")));
                 must(rigUi.rig.bakeInto(rigUi.clip,30.0));rigUi.player.play(rigUi.clip);rigUi.player.setTime(1.0);
                 rigUi.baked=true;rigUi.playing=false;

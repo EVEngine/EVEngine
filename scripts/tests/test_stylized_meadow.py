@@ -1,6 +1,7 @@
 """Deployment contracts for the code-generated default grass style."""
 
 from pathlib import Path
+import subprocess
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +24,13 @@ class StylizedMeadowTests(unittest.TestCase):
 
     def test_deployment_has_code_only_and_no_offline_grass_resources(self):
         for folder in [ROOT / "assets/styles/stylized-grass", ROOT / "examples/stylized-meadow"]:
-            for path in folder.rglob("*"):
-                if path.is_file() and "__pycache__" not in path.parts:
+            # Runtime logs are ignored build products, not distributed assets.
+            files = subprocess.check_output(
+                ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--",
+                 folder.relative_to(ROOT).as_posix()], cwd=ROOT, encoding="utf-8"
+            ).split("\0")
+            for relative in filter(None, files):
+                path = ROOT / relative
+                if path.is_file():
                     with self.subTest(file=str(path)):
                         self.assertIn(path.suffix, {".nut", ".md"})

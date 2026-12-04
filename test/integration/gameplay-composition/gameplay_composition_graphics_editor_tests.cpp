@@ -58,6 +58,7 @@
 
 #include <array>
 #include <cstdint>
+#include <limits>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <span>
 #include <string>
@@ -301,6 +302,45 @@ TEST_CASE("dialogueState.statePatchTransactionFailureDoesNotPartiallyModify") {
     CHECK(store.snapshotJson() == before);
     CHECK(store.revision() == beforeRevision);
     CHECK(store.eventCount() == beforeEvents);
+}
+
+TEST_CASE("dialogueState.statePatchAddsIntegersExactlyAndRejectsOverflowAtomically") {
+    eve::statepatch::Store                  store;
+    eve::statepatch::StatePatchStateAdapter adapter(store);
+    constexpr auto                          minimum = std::numeric_limits<std::int64_t>::min();
+    constexpr auto                          maximum = std::numeric_limits<std::int64_t>::max();
+    const auto                              add     = [](const char* key, std::int64_t delta) {
+        return StateMutation{"actor", key, Value::integer(delta), eve::MutationKind::AddNumber, true};
+    };
+
+    const std::array seed{add("wide", 9007199254740992LL), add("min", minimum), add("max", maximum)};
+    REQUIRE(adapter.apply(seed, MutationContext{"tx-state-seed", "flow", "choice"}).ok());
+    const std::array exact{add("wide", 1), add("staged", 9007199254740992LL), add("staged", 1)};
+    REQUIRE(adapter.apply(exact, MutationContext{"tx-state-exact", "flow", "choice"}).ok());
+    REQUIRE_EQ(store.get("actor", "wide"), "9007199254740993");
+    REQUIRE_EQ(store.get("actor", "staged"), "9007199254740993");
+    REQUIRE_EQ(store.get("actor", "min"), std::to_string(minimum));
+    REQUIRE_EQ(store.get("actor", "max"), std::to_string(maximum));
+
+    const std::array mixed{add("mixed", 1),
+                           StateMutation{"actor", "mixed", Value(0.5), eve::MutationKind::AddNumber, true}};
+    REQUIRE(adapter.apply(mixed, MutationContext{"tx-state-mixed", "flow", "choice"}).ok());
+    REQUIRE_EQ(store.get("actor", "mixed"), "1.5");
+
+    const auto before         = store.snapshotJson();
+    const auto beforeRevision = store.revision();
+    const auto beforeEvents   = store.eventCount();
+    for (const auto& invalid : {add("max", 1), add("min", -1)}) {
+        const std::array mutations{add("wide", 1), invalid};
+        const auto       rejected = adapter.apply(mutations, MutationContext{"tx-state-overflow", "flow", "choice"});
+        REQUIRE(!rejected.ok());
+        REQUIRE_EQ(static_cast<int>(rejected.code()), static_cast<int>(eve::StatusCode::Rejected));
+        REQUIRE(rejected.error() != nullptr);
+        REQUIRE_EQ(rejected.error()->path(), "mutations[1]");
+        REQUIRE_EQ(store.snapshotJson(), before);
+        REQUIRE_EQ(store.revision(), beforeRevision);
+        REQUIRE_EQ(store.eventCount(), beforeEvents);
+    }
 }
 
 TEST_CASE("dialogueState.valueRoundtripAndLegacyFacadeParity") {
@@ -907,6 +947,7 @@ TEST_CASE("editing.satellite.audio_and_physics_publish_open_factory_providers") 
 #include "procgen/editing/HeightmapTarget.h"
 #include "procgen/heightmap/Heightmap.h"
 #include "procgen/heightmap_target/HeightmapTargetModule.h"
+#include "procgen/heightmap_target/TerrainDocumentCodec.h"
 // editor.cpp
 namespace test_editor {
 // editor.cpp
@@ -1139,15 +1180,22 @@ TEST_CASE("editor.field_brush.composes_kernel_and_operation") {
 TEST_CASE("editor.heightmap_brush.applies_native_circular_falloff") {
     eve::heightmap_target::HeightmapTargetModule heightmapTargets;
     eve::procgen::Heightmap                      heightmap(9, 9);
-    CHECK_EQ(heightmapTargets.applyBrush(&heightmap, 4.f, 4.f, 2.f, 0.5f), 13);
+    auto                                         raised = heightmapTargets.applyBrush(&heightmap, 4.f, 4.f, 2.f, 0.5f);
+    REQUIRE(raised.ok());
+    REQUIRE_EQ(raised.value(), 13);
     CHECK_EQ(heightmap.height(4, 4), 0.5f);
     CHECK(heightmap.height(5, 4) > heightmap.height(6, 4));
     CHECK_EQ(heightmap.height(0, 0), 0.f);
 
-    CHECK(heightmapTargets.applyBrush(&heightmap, 4.f, 4.f, 2.f, -0.25f) > 0);
+    auto lowered = heightmapTargets.applyBrush(&heightmap, 4.f, 4.f, 2.f, -0.25f);
+    REQUIRE(lowered.ok());
+    REQUIRE(lowered.value() > 0);
     CHECK_EQ(heightmap.height(4, 4), 0.25f);
-    CHECK_EQ(heightmapTargets.applyBrush(nullptr, 4.f, 4.f, 2.f, 1.f), 0);
-    CHECK_EQ(heightmapTargets.applyBrush(&heightmap, 4.f, 4.f, -1.f, 1.f), 0);
+    REQUIRE(!heightmapTargets.applyBrush(nullptr, 4.f, 4.f, 2.f, 1.f).ok());
+    REQUIRE(!heightmapTargets.applyBrush(&heightmap, 4.f, 4.f, -1.f, 1.f).ok());
+    auto unchanged = heightmapTargets.applyBrush(&heightmap, 4.f, 4.f, 2.f, 0.f);
+    REQUIRE(unchanged.ok());
+    REQUIRE_EQ(unchanged.value(), 0);
 }
 
 TEST_CASE("editor.heightmap_document.module_round_trips_without_partial_mutation") {
@@ -1157,15 +1205,126 @@ TEST_CASE("editor.heightmap_document.module_round_trips_without_partial_mutation
     auto encoded = heightmapTargets.encodeDocument(&heightmap, 2.0F, 3.0F);
     REQUIRE(encoded.ok());
     heightmap.setHeight(1, 1, -1.0F);
-    REQUIRE(heightmapTargets.decodeDocument(encoded.value(), &heightmap).ok());
+    auto restored = heightmapTargets.decodeDocument(encoded.value(), &heightmap);
+    REQUIRE(restored.ok());
+    REQUIRE_EQ(restored.value().spacingX, 2.0F);
+    REQUIRE_EQ(restored.value().spacingZ, 3.0F);
     CHECK_EQ(heightmap.getWidth(), 3);
     CHECK_EQ(heightmap.getHeight(), 2);
     CHECK_EQ(heightmap.height(1, 1), 42.5F);
 
     const auto before  = heightmap.data();
     auto       invalid = heightmapTargets.decodeDocument("{\"schema\":\"wrong\"}", &heightmap);
-    CHECK(!invalid.ok());
-    CHECK_EQ(heightmap.data(), before);
+    REQUIRE(!invalid.ok());
+    REQUIRE_EQ(heightmap.data(), before);
+}
+
+TEST_CASE("editor.heightmap_document.rejects_dimensions_outside_native_grid_even_with_custom_limits") {
+    using namespace eve::heightmap_target;
+    eve::procgen::Heightmap heightmap(1, 1);
+    auto                    encoded = encodeTerrainDocument(heightmap, 1.f, 1.f);
+    REQUIRE(encoded.ok());
+    auto&                  fields           = *encoded.value().getIf<EditorValue::Object>();
+    constexpr std::int64_t notRepresentable = std::int64_t{1} << 31;
+    fields["width"]                         = notRepresentable;
+    const TerrainDocumentLimits custom{std::uint32_t{1} << 31, std::uint64_t{1} << 31};
+    auto                        rejected = decodeTerrainDocument(encoded.value(), custom);
+    REQUIRE(!rejected.ok());
+    REQUIRE(rejected.error());
+    CHECK_EQ(rejected.error()->message(), "Terrain document dimensions or spacing is invalid");
+    fields["width"] = std::int64_t{1};
+    auto& sample    = fields.at("heights").getIf<EditorValue::Array>()->front();
+    sample          = std::numeric_limits<double>::quiet_NaN();
+    REQUIRE(!decodeTerrainDocument(encoded.value(), custom).ok());
+    sample = (std::numeric_limits<double>::max)();
+    REQUIRE(!decodeTerrainDocument(encoded.value(), custom).ok());
+}
+
+TEST_CASE("editor.heightmap_witness_follows_instance_not_copied_or_moved_samples") {
+    auto original = std::make_unique<eve::procgen::Heightmap>(3, 2);
+    original->setHeight(1, 1, 0.75f);
+    eve::procgen_editing::HeightmapTarget target("original", original.get());
+    auto                                  copied = *original;
+    auto                                  moved  = std::move(*original);
+    REQUIRE(target.heightmap() == original.get());
+    CHECK_EQ(target.width(), 0);
+    CHECK_EQ(target.readScalar(1, 1), 0.f);
+    CHECK_EQ(copied.height(1, 1), 0.75f);
+    CHECK_EQ(moved.height(1, 1), 0.75f);
+    *original = copied;
+    CHECK_EQ(target.readScalar(1, 1), 0.75f);
+    *original = std::move(moved);
+    CHECK_EQ(target.readScalar(1, 1), 0.75f);
+    CHECK_EQ(moved.getWidth(), 0);
+    original.reset();
+    CHECK(target.heightmap() == nullptr);
+    CHECK_EQ(static_cast<int>(target.writeScalar(1, 1, 0.25f)), static_cast<int>(FieldWriteStatus::Rejected));
+}
+
+TEST_CASE("editor.heightmap_script_binding_survives_target_gc_and_detects_source_gc") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        editor <- eve.Editor();
+        targets <- eve.HeightmapTargetModule();
+        procgen <- eve.Procgen();
+        source <- procgen.newHeightmap(8, 8).value;
+        target <- targets.create("terrain", source);
+        session <- editor.newSession();
+        class DerivedHeightmapSession extends eve.EditorSession {
+            constructor() {}
+        }
+        derivedSession <- DerivedHeightmapSession();
+    )"));
+    // The public factory owns the native session. Lend it to the test's script subclass.
+    const auto baseSession    = vm.find("session");
+    const auto derivedSession = vm.find("derivedSession");
+    auto*      nativeSession  = baseSession.toPtrUnsafe<eve::editor::EditorSession*>();
+    REQUIRE(nativeSession != nullptr);
+    const auto handle = vm.getHandle();
+    sq_pushobject(handle, derivedSession.getRaw());
+    const auto attached = sq_setinstanceup(handle, -1, nativeSession);
+    sq_pop(handle, 1);
+    REQUIRE(SQ_SUCCEEDED(attached));
+    vm.run(vm.compileSource(R"(
+        tool <- editor.newFieldBrushTool("raise", "Raise Terrain");
+        kernel <- editor.newCircleBrushKernel();
+        operation <- editor.newAddScalarFieldOperation();
+        tool.setCircleKernel(kernel);
+        tool.setAddScalarOperation(operation);
+        tool.setRadius(1.5);
+        tool.setStrength(0.25);
+        session.addFieldTool(tool);
+        if (!targets.bind(session, target).ok) throw "heightmap binding failed";
+        if (!targets.bind(derivedSession, target).ok) throw "native-derived session rejected";
+        if (targets.bind(null, target).ok) throw "null session accepted";
+        if (targets.bind(session, source).ok) throw "wrong target type accepted";
+        if (targets.applyBrush(source, 3.0, 4.0, -1.0, 1.0).ok) throw "invalid brush accepted";
+        local document = targets.encodeDocument(source, 2.0, 3.0);
+        if (!document.ok) throw document.status.summary;
+        local decoded = targets.decodeDocument(document.value, source);
+        if (!decoded.ok || decoded.value.spacingX != 2.0 || decoded.value.spacingZ != 3.0)
+            throw "terrain spacing lost";
+        target = null;
+        collectgarbage();
+        session.activateTool("raise");
+        session.dispatchPointer(0, 1, 0, 3.0, 4.0, 0.0, 0.0, 1.0);
+        session.dispatchPointer(2, 1, 0, 3.0, 4.0, 0.0, 0.0, 1.0);
+        raised <- source.height(3, 4);
+        sourceObserver <- targets.create("observer", source);
+        source = null;
+    )"));
+    // End the creating chunk before collection so its temporary result envelope
+    // cannot still hold a reference to the native Heightmap proxy.
+    vm.run(vm.compileSource(R"(
+        collectgarbage();
+        afterSourceGc <- sourceObserver.getWidth();
+        afterSourceRead <- sourceObserver.readScalar(3, 4);
+        if (!targets.bind(session, null).ok) throw "explicit heightmap unbind failed";
+    )"));
+    REQUIRE_GT(vm.find("raised").toFloat(), 0.f);
+    REQUIRE_EQ(vm.find("afterSourceGc").toInt(), 0);
+    REQUIRE_EQ(vm.find("afterSourceRead").toFloat(), 0.f);
 }
 
 TEST_CASE("editor.script_tool.implements_the_same_session_protocol") {
@@ -2276,6 +2435,7 @@ TEST_CASE("editor.avatar.document_editor_script_composes_workspace_and_rejects_r
         }
         selectParam <- avatarEditor.selectParameter("smile");
         beforeY <- avatarEditor.getPreviewY(1);
+        previewRevisionIsInteger <- typeof avatarEditor.getPreviewRevision() == "integer";
         deleted <- avatarEditor.deleteSelectedParameter();
         afterCount <- avatarEditor.getParameterCount();
         afterY <- avatarEditor.getPreviewY(1);
@@ -2288,6 +2448,7 @@ TEST_CASE("editor.avatar.document_editor_script_composes_workspace_and_rejects_r
     REQUIRE(vm.find("created").toTable().get<bool>("ok"));
     REQUIRE_EQ(vm.find("created").toTable().get<std::string>("ownership"), std::string("owned"));
     REQUIRE(vm.find("configured").toTable().get<bool>("ok"));
+    REQUIRE(vm.find("previewRevisionIsInteger").toBool());
     REQUIRE_EQ(vm.find("workspacePanelCount").toInt(), 5);
     REQUIRE_EQ(vm.find("panel0").toString(), std::string("avatar.layers"));
     REQUIRE_EQ(vm.find("cap0").toString(), std::string("avatar.document"));
@@ -2323,6 +2484,10 @@ TEST_CASE("editor.biome.rules_editor_script_composes_workspace_and_exclusions") 
         undoResult <- biomeEditor.undo();
         restored <- biomeEditor.getPointCount();
         densityReject <- biomeEditor.setLayerDensity(2.0);
+        highSeed <- biomeEditor.setSeed(4294967295);
+        seedRoundTrip <- biomeEditor.getSeed();
+        badSeed <- biomeEditor.setSeed(-1);
+        seedUnchanged <- biomeEditor.getSeed();
         bound <- biomeEditor.bindRegion("south", "asset://preview/forest.spatial", 42);
         region <- bound.value;
         linked <- biomeEditor.setScheme("weather", "project://weather/rain");
@@ -2350,6 +2515,10 @@ TEST_CASE("editor.biome.rules_editor_script_composes_workspace_and_exclusions") 
     CHECK(vm.find("undoResult").toTable().get<bool>("ok"));
     CHECK_EQ(vm.find("restored").toInt(), vm.find("beforePoints").toInt());
     CHECK(!vm.find("densityReject").toTable().get<bool>("ok"));
+    REQUIRE(vm.find("highSeed").toTable().get<bool>("ok"));
+    CHECK(!vm.find("badSeed").toTable().get<bool>("ok"));
+    REQUIRE_EQ(vm.find("seedRoundTrip").to<std::int64_t>(), std::int64_t{4294967295});
+    REQUIRE_EQ(vm.find("seedUnchanged").to<std::int64_t>(), std::int64_t{4294967295});
     REQUIRE(vm.find("bound").toTable().get<bool>("ok"));
     REQUIRE(vm.find("linked").toTable().get<bool>("ok"));
     auto followed = vm.find("followed").toTable();
@@ -2883,6 +3052,9 @@ TEST_CASE("archspace.editing.room_property_undo_and_snapshot_are_atomic") {
     undo.payload         = edit.value().inverse;
     REQUIRE(target.applyDomainOperation(undo).ok());
     CHECK_EQ(target.document().find("office.wall.0")->thickness, 0.2);
+    apply(target, target.makeSet(selection, PropertyPath("thickness"), 0.5, PropertySetMode::Absolute));
+    apply(target, target.makeReset(selection, PropertyPath("thickness")));
+    REQUIRE_EQ(target.document().find("office.wall.0")->thickness, Node{}.thickness);
 
     apply(target, target.makeCreateOpening("office.wall.1", "office.window", OpeningKind::Window, 0.4, 1.2, 1.4, 0.9));
     apply(target, target.makePlaceItem("level0", "desk", "furniture.desk", Vec3{1.5, 0, 1.5}, 90));
@@ -2892,6 +3064,7 @@ TEST_CASE("archspace.editing.room_property_undo_and_snapshot_are_atomic") {
     ArchSpaceDocumentTarget restored("copy");
     REQUIRE(restored.loadSnapshot(snapshot).ok());
     CHECK_EQ(restored.document().nodeCount(), target.document().nodeCount());
+    REQUIRE_EQ(restored.snapshotValue(), snapshot);
 
     EditorValue invalid      = snapshot;
     auto*       root         = invalid.getIf<EditorValue::Object>();
@@ -2899,6 +3072,21 @@ TEST_CASE("archspace.editing.room_property_undo_and_snapshot_are_atomic") {
     const auto before        = target.snapshotValue();
     CHECK(!target.loadSnapshot(invalid).ok());
     CHECK_EQ(target.snapshotValue(), before);
+
+    invalid     = snapshot;
+    auto& nodes = *invalid.getIf<EditorValue::Object>()
+                       ->at("content")
+                       .getIf<EditorValue::Object>()
+                       ->at("nodes")
+                       .getIf<EditorValue::Array>();
+    auto& node          = *nodes.front().getIf<EditorValue::Object>();
+    node["passageMask"] = 1.5;
+    REQUIRE(!target.loadSnapshot(invalid).ok());
+    REQUIRE_EQ(target.snapshotValue(), before);
+    node["passageMask"] = std::int64_t{1};
+    node["height"]      = "incorrect";
+    REQUIRE(!target.loadSnapshot(invalid).ok());
+    REQUIRE_EQ(target.snapshotValue(), before);
 
     auto gizmo = target.gizmo();
     REQUIRE(gizmo.ok());
@@ -3027,10 +3215,12 @@ void apply(ArchSpaceDocumentTarget& target, Result<DomainOperation> operation) {
 
 class TestArchSpaceViewport final : public IArchSpaceViewportAdapter {
 public:
+    bool missFloor = false;
+
     eve::editing::Result<ArchSpaceViewportRay> pointerRay(const EditorPointerEvent& event) const override {
         ArchSpaceViewportRay ray;
         ray.origin    = {event.x, 30.0, event.y};
-        ray.direction = {0.0, -1.0, 0.0};
+        ray.direction = {0.0, missFloor ? 1.0 : -1.0, 0.0};
         return eve::editing::applied<ArchSpaceViewportRay>(ray);
     }
 
@@ -3157,6 +3347,12 @@ TEST_CASE("editor.archspace.opening_and_item_tools_commit_through_authority") {
 
     const auto revisionBeforeOpening = target.revision();
     CHECK(session.dispatchPointer(pointer(EditorPointerEvent::Phase::Down, 3.f, 0.f)).capturePointer);
+    viewport.missFloor = true;
+    CHECK(session.dispatchPointer(pointer(EditorPointerEvent::Phase::Cancel, 3.f, 0.f)).releasePointer);
+    CHECK(!session.hasPointerCapture());
+    CHECK_EQ(authority.commits, 0);
+    viewport.missFloor = false;
+    CHECK(session.dispatchPointer(pointer(EditorPointerEvent::Phase::Down, 3.f, 0.f)).capturePointer);
     CHECK_EQ(authority.commits, 0);
     CHECK(session.dispatchPointer(pointer(EditorPointerEvent::Phase::Up, 3.f, 0.f)).releasePointer);
     CHECK_EQ(authority.preflights, 1);
@@ -3174,6 +3370,12 @@ TEST_CASE("editor.archspace.opening_and_item_tools_commit_through_authority") {
     REQUIRE(session.activateTool(itemTool.descriptor().id));
 
     const auto revisionBeforeItem = target.revision();
+    CHECK(session.dispatchPointer(pointer(EditorPointerEvent::Phase::Down, 2.f, 2.f)).capturePointer);
+    viewport.missFloor = true;
+    CHECK(session.dispatchPointer(pointer(EditorPointerEvent::Phase::Up, 2.f, 2.f)).releasePointer);
+    CHECK(!session.hasPointerCapture());
+    CHECK_EQ(authority.commits, 1);
+    viewport.missFloor = false;
     CHECK(session.dispatchPointer(pointer(EditorPointerEvent::Phase::Down, 2.f, 2.f)).capturePointer);
     CHECK(session.dispatchPointer(pointer(EditorPointerEvent::Phase::Up, 2.f, 2.f)).releasePointer);
     CHECK_EQ(authority.commits, 2);
@@ -3667,6 +3869,21 @@ TEST_CASE("editor.audio.mixer_bus_hierarchy_is_cycle_safe_and_reversible") {
     AudioMixerTarget restored("restored-mixer");
     REQUIRE(restored.loadSnapshot(mixer.snapshotValue()).ok());
     CHECK_EQ(restored.children(ObjectId("music")).size(), static_cast<std::size_t>(1));
+    const auto before  = restored.snapshotValue();
+    auto       corrupt = before;
+    auto&      buses   = *corrupt.getIf<EditorValue::Object>()->at("buses").getIf<EditorValue::Array>();
+    for (auto& value : buses) {
+        auto& bus = *value.getIf<EditorValue::Object>();
+        if (bus.at("id") == EditorValue("music")) bus.at("parent") = "combat";
+    }
+    auto tail      = *buses.front().getIf<EditorValue::Object>();
+    tail["id"]     = "a-tail";
+    tail["name"]   = "Tail";
+    tail["parent"] = "music";
+    tail["volume"] = std::int64_t{1};
+    buses.push_back(std::move(tail));
+    CHECK(!restored.loadSnapshot(corrupt).ok());
+    CHECK(restored.snapshotValue() == before);
 }
 }  // namespace test_editor_audio_source_script
 
@@ -4322,6 +4539,42 @@ TEST_CASE("editor.avatar.document_editor_installs_workspace_and_reverses_layer_z
     REQUIRE_EQ(editor.layerZ(1), before);
 }
 
+TEST_CASE("editor.avatar.document_editor_keeps_typed_selection_across_history") {
+    AvatarDocumentEditor editor("preview.face");
+    REQUIRE(editor.selectLayer("body").ok());
+    REQUIRE(editor.isPreviewSelected(0));
+    const auto revision = editor.previewRevision();
+    auto       missing  = editor.selectParameter("body");
+    REQUIRE(!missing.ok());
+    REQUIRE(editor.isPreviewSelected(0));
+    REQUIRE_EQ(editor.previewRevision(), revision);
+
+    auto duplicate = editor.createParameter("body", "Body parameter");
+    REQUIRE(!duplicate.ok());
+    REQUIRE(editor.isPreviewSelected(0));
+    REQUIRE_EQ(editor.previewRevision(), revision);
+
+    REQUIRE(editor.createParameter("body-parameter", "Body parameter").ok());
+    REQUIRE_EQ(editor.selectedType(), std::string("avatar.parameter"));
+    REQUIRE_EQ(editor.selectedId(), std::string("body-parameter"));
+    REQUIRE(!editor.isPreviewSelected(0));
+    REQUIRE(editor.undo().ok());
+    REQUIRE(editor.selectedId().empty());
+    REQUIRE(editor.selectedType().empty());
+    REQUIRE(!editor.isPreviewSelected(0));
+    REQUIRE(editor.redo().ok());
+    REQUIRE(editor.selectedId().empty());
+    REQUIRE_EQ(editor.previewRevision(), editor.revision());
+
+    REQUIRE(editor.selectParameter("body-parameter").ok());
+    REQUIRE(editor.deleteSelectedParameter().ok());
+    REQUIRE_EQ(editor.selectedId(), std::string("smile"));
+    REQUIRE(editor.undo().ok());
+    REQUIRE_EQ(editor.selectedId(), std::string("smile"));
+    REQUIRE(editor.redo().ok());
+    REQUIRE_EQ(editor.selectedId(), std::string("smile"));
+}
+
 TEST_CASE("editor.avatar.document_editor_rejects_referenced_parameter_delete") {
     AvatarDocumentEditor editor("preview.face");
     REQUIRE(editor.selectParameter("smile").ok());
@@ -4344,7 +4597,9 @@ TEST_CASE("editor.avatar.document_editor_rejects_referenced_parameter_delete") {
 }  // namespace test_editor_avatar_document_editor
 
 // Contract section: editor avatar editor
+#include <stdexcept>
 #include "PrivateTestScope.h"
+#include "editing/EditingCommandRegistry.h"
 
 #include "avatar/editor/AvatarEditorModule.h"
 // editor_avatar_editor.cpp
@@ -4362,6 +4617,37 @@ void apply(AvatarDocumentTarget& target, eve::editing::Result<DomainOperation> o
     REQUIRE(target.applyDomainOperation(operation.value()).ok());
 }
 }  // namespace
+
+TEST_CASE("editor.avatar.registration_rollback_leaves_preexisting_commands_intact") {
+    Editor editor;
+    auto*  registry = eve::cap::query<eve::editing::IEditingCommandRegistry>();
+    REQUIRE(registry != nullptr);
+    eve::editing::EditingCommandDescriptor descriptor;
+    descriptor.id                = eve::editing::CommandId("avatar.layer.create.v1");
+    descriptor.ownerModule       = "avatar_editing";
+    descriptor.displayName       = "Existing avatar layer command";
+    descriptor.automationAllowed = true;
+    REQUIRE(registry
+                ->registerPlannedCommand(
+                    std::move(descriptor),
+                    [](auto&, const auto&) { return eve::editing::applied(eve::editing::CommandPlan{}); })
+                .ok());
+
+    bool rejected = false;
+    try {
+        eve::avatar_editor::AvatarEditorModule adapter;
+    } catch (const std::runtime_error&) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    auto* automation = eve::cap::query<eve::IEditorAutomation>();
+    REQUIRE(automation != nullptr);
+    const auto commands = automation->invoke("commands", "{}");
+    REQUIRE(commands.find("avatar.layer.create.v1") != std::string::npos);
+    REQUIRE(commands.find("avatar.property.set.v1") == std::string::npos);
+    REQUIRE(
+        registry->unregisterPlannedCommand(eve::editing::CommandId("avatar.layer.create.v1"), "avatar_editing").ok());
+}
 
 TEST_CASE("editor.avatar.automation_edits_layers_through_the_same_transaction_path") {
     AvatarDocumentTarget target("hero");
@@ -4392,6 +4678,32 @@ TEST_CASE("editor.avatar.automation_edits_layers_through_the_same_transaction_pa
     CHECK_EQ(target.layers().front().zIndex, 0);
 
     CHECK(editor.unregisterEditingTarget(TargetId("hero")).ok());
+}
+
+TEST_CASE("editor.avatar.automation_rejects_malformed_fields_and_allows_same_id_retry") {
+    Editor                                 editor;
+    eve::avatar_editor::AvatarEditorModule adapter;
+    auto*                                  automation = eve::cap::query<eve::IEditorAutomation>();
+    REQUIRE(automation != nullptr);
+
+    for (const char* field : {"kind", "source", "layer", "texture", "parameter"}) {
+        const auto request  = std::string(R"({"target":"avatar-retry","type":"avatar",")") + field + R"(":7})";
+        const auto rejected = automation->invoke("target-create", request);
+        REQUIRE(rejected.find("\"status\":\"rejected\"") != std::string::npos);
+        REQUIRE(rejected.find("editor.avatar.target-field") != std::string::npos);
+    }
+    const auto missing = automation->invoke("inspect", R"({"target":"avatar-retry"})");
+    REQUIRE(missing.find("\"status\":\"not-found\"") != std::string::npos);
+
+    const auto created = automation->invoke(
+        "target-create", R"({"target":"avatar-retry","type":"avatar","layer":"eyes","texture":"","metadata":7})");
+    REQUIRE(created.find("\"status\":\"applied\"") != std::string::npos);
+    const auto changed = automation->invoke(
+        "execute",
+        R"({"target":"avatar-retry","command":"avatar.property.set.v1","payload":{"item":"eyes","type":"avatar.layer","path":"layer.z","value":7}})");
+    REQUIRE(changed.find("\"status\":\"applied\"") != std::string::npos);
+    const auto closed = automation->invoke("target-close", R"({"target":"avatar-retry"})");
+    REQUIRE(closed.find("\"status\":\"applied\"") != std::string::npos);
 }
 
 TEST_CASE("editor.avatar.automation_owns_headless_targets_for_agent_lifecycle") {
@@ -4474,6 +4786,19 @@ TEST_CASE("editor.avatar.layers_and_parameters_have_dynamic_reversible_inspector
     CHECK(target.schema(parameterSelection).find(PropertyPath("parameter.value")) != nullptr);
     apply(target, target.makeSet(parameterSelection, PropertyPath("parameter.value"), 1.5, PropertySetMode::Absolute));
     CHECK_EQ(target.parameters().front().value, 1.5f);
+    apply(target, target.makeSet(parameterSelection, PropertyPath("parameter.value"), std::int64_t{2},
+                                 PropertySetMode::Absolute));
+    CHECK_EQ(target.parameters().front().value, 2.f);
+    apply(target, target.makeSet(layerSelection, PropertyPath("layer.offset"), EditorValue::Array{std::int64_t{3}, 4.5},
+                                 PropertySetMode::Absolute));
+    CHECK_EQ(target.layers().front().offset[0], 3.f);
+    CHECK_EQ(target.layers().front().offset[1], 4.5f);
+    auto  snapshot = target.snapshotValue();
+    auto* content  = snapshot.getIf<EditorValue::Object>()->at("content").getIf<EditorValue::Object>();
+    auto* layers   = content->at("layers").getIf<EditorValue::Array>();
+    (*layers)[0].getIf<EditorValue::Object>()->at("z") = std::int64_t{4294967296LL};
+    CHECK(!target.loadSnapshot(snapshot).ok());
+    CHECK_EQ(target.layers().front().zIndex, 0);
 }
 
 TEST_CASE("editor.avatar.expressions_protect_referenced_channels_and_snapshot_is_atomic") {

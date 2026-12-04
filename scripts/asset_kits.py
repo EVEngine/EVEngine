@@ -42,13 +42,7 @@ def catalog_path_from_env() -> Path | None:
     raw = os.environ.get("EVE_ASSET_KITS_DIR", "").strip()
     if not raw:
         return None
-    path = Path(raw)
-    if path.is_dir():
-        candidate = path / "catalog.json"
-        return candidate if candidate.is_file() else None
-    if path.is_file():
-        return path
-    return None
+    return _expand_catalog_path(Path(raw))
 
 
 def _split_extra_env() -> list[Path]:
@@ -201,6 +195,8 @@ class CatalogStore:
         ownership: dict[str, str] = {}
         sources: list[CatalogSource] = []
         for source_id, role, path, doc in docs:
+            if doc.get("schema") != SCHEMA_ID or type(doc.get("schemaVersion")) is not int or doc["schemaVersion"] != SCHEMA_VERSION:
+                raise ValueError(f"unsupported asset-kit catalog schema/version: {path}")
             index = kit_index(doc)
             sources.append(
                 CatalogSource(

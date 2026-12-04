@@ -25,6 +25,7 @@
 # See docs/dev/模块编排与裁剪架构.md.
 
 include_guard(GLOBAL)
+include("${CMAKE_CURRENT_LIST_DIR}/profile_definitions.cmake")
 
 set(EVE_ALL_MODULES "" CACHE INTERNAL "Every declared module, in declaration order")
 
@@ -223,7 +224,7 @@ function(eve_resolve_modules)
         set(EVENGINE_PROFILE "full")
     endif()
 
-    set(_valid full minimal 2d 3d runtime-3d web procgen-core-only physics-core-only physics-bake-only physics-bake-script-only physics-bake-render asset-core-only crowd-core-only crowd-thread-core-only headless server)
+    set(_valid ${EVE_PROFILES})
     if(NOT EVENGINE_PROFILE IN_LIST _valid)
         message(FATAL_ERROR "EVENGINE_PROFILE must be one of: ${_valid} (got: ${EVENGINE_PROFILE})")
     endif()
@@ -235,54 +236,10 @@ function(eve_resolve_modules)
     # linking a renderer. Keep the seed list explicit so adding a new module
     # cannot silently turn a server build into a client build.
     set(_hostless_profile FALSE)
-    set(_profile_seed "")
-    if(EVENGINE_PROFILE STREQUAL "procgen-core-only")
+    set(_profile_seed "${EVE_PROFILE_${EVENGINE_PROFILE}_SEEDS}")
+    if(DEFINED EVE_PROFILE_${EVENGINE_PROFILE}_SEEDS)
         set(_hostless_profile TRUE)
-        set(_profile_seed common)
-        set(EVENGINE_PROFILE_CORE_KIND procgen CACHE INTERNAL
-            "Core boundary selected by the active profile" FORCE)
-    elseif(EVENGINE_PROFILE STREQUAL "physics-core-only")
-        set(_hostless_profile TRUE)
-        set(_profile_seed common platform_event)
-        set(EVENGINE_PROFILE_CORE_KIND physics CACHE INTERNAL
-            "Core boundary selected by the active profile" FORCE)
-    elseif(EVENGINE_PROFILE STREQUAL "physics-bake-only")
-        set(_hostless_profile TRUE)
-        set(_profile_seed common physics_backend)
-        set(EVENGINE_PROFILE_CORE_KIND physics_bake CACHE INTERNAL
-            "Core boundary selected by the active profile" FORCE)
-    elseif(EVENGINE_PROFILE STREQUAL "physics-bake-script-only")
-        set(_hostless_profile TRUE)
-        set(_profile_seed common physics_backend)
-        set(EVENGINE_PROFILE_CORE_KIND physics_bake CACHE INTERNAL
-            "Core boundary selected by the active profile" FORCE)
-    elseif(EVENGINE_PROFILE STREQUAL "asset-core-only")
-        set(_hostless_profile TRUE)
-        set(_profile_seed common data asset)
-        set(EVENGINE_PROFILE_CORE_KIND asset CACHE INTERNAL
-            "Core boundary selected by the active profile" FORCE)
-    elseif(EVENGINE_PROFILE STREQUAL "crowd-core-only")
-        set(_hostless_profile TRUE)
-        set(_profile_seed common crowd)
-        set(EVENGINE_PROFILE_CORE_KIND crowd CACHE INTERNAL
-            "Core boundary selected by the active profile" FORCE)
-    elseif(EVENGINE_PROFILE STREQUAL "crowd-thread-core-only")
-        set(_hostless_profile TRUE)
-        set(_profile_seed common crowd crowd_thread)
-        set(EVENGINE_PROFILE_CORE_KIND crowd CACHE INTERNAL
-            "Core boundary selected by the active profile" FORCE)
-    elseif(EVENGINE_PROFILE STREQUAL "headless")
-        set(_hostless_profile TRUE)
-        set(_profile_seed common data event timer pixelworld)
-        set(EVENGINE_PROFILE_CORE_KIND headless CACHE INTERNAL
-            "Core boundary selected by the active profile" FORCE)
-    elseif(EVENGINE_PROFILE STREQUAL "server")
-        set(_hostless_profile TRUE)
-        set(_profile_seed
-            common data event timer network authority definitions effects
-            emergence game_event orders schema social statepatch tags transaction
-            economy attributes sensing spatial action settlement tactics pixelworld)
-        set(EVENGINE_PROFILE_CORE_KIND server CACHE INTERNAL
+        set(EVENGINE_PROFILE_CORE_KIND "${EVE_PROFILE_${EVENGINE_PROFILE}_CORE_KIND}" CACHE INTERNAL
             "Core boundary selected by the active profile" FORCE)
     else()
         unset(EVENGINE_PROFILE_CORE_KIND CACHE)

@@ -14,6 +14,9 @@
     "sound.cpp"
   ],
   "cases": {
+    "script-binding": [
+      "sound.musicBox.expiredVoiceLeavesSynth"
+    ],
     "platform-file": [
       "sound.modplug.midi.decode"
     ],
@@ -78,13 +81,14 @@ TEST_CASE("demo.newSound.sfx") {
 }
 
 TEST_CASE("demo.newSound.unknownThrows") {
-    auto *demo = eve::demo::Demo::create();
+    auto *demo     = eve::demo::Demo::create();
+    bool  rejected = false;
     try {
-        demo->newSound("nope");
-        CHECK(false);
+        delete demo->newSound("nope");
     } catch (const eve::Exception &) {
-        CHECK(true);
+        rejected = true;
     }
+    REQUIRE(rejected);
 }
 
 TEST_CASE("demo.newPlanetTexture") {
@@ -121,6 +125,9 @@ TEST_CASE("demo.newPlanetTexture") {
 #include "PathBesideSource.h"
 #include "data/ByteData.h"
 #include "filesystem/FileData.h"
+#if !defined(__EMSCRIPTEN__)
+#include <medialoader/sound/Decoder.h>
+#endif
 #include "sound/Decoder.h"
 #include "sound/Sound.h"
 // sound.cpp
@@ -193,6 +200,14 @@ TEST_CASE("sound.newSoundDataEmpty") {
     CHECK(sd->getChannelCount() == 2);
     CHECK(sd->getSize() == 100 * 2 * 2);
     delete sd;
+
+    bool invalidChannelsRejected = false;
+    try {
+        delete sound->newSoundDataEmpty(100, 22050, 16, -1);
+    } catch (const eve::Exception &) {
+        invalidChannelsRejected = true;
+    }
+    REQUIRE(invalidChannelsRejected);
 }
 
 TEST_CASE("sound.decoder.seekRewindIsFinished") {
@@ -256,6 +271,47 @@ TEST_CASE("sound.newSoundDataFromDecoder") {
     delete sd;
     delete dec;
 }
+
+#if !defined(__EMSCRIPTEN__)
+namespace {
+class FailingDecoder final : public medialoader::Decoder {
+public:
+    explicit FailingDecoder(int error) : Decoder(nullptr, 0, 2), error_(error) {}
+
+    medialoader::Decoder *clone() override { return new FailingDecoder(error_); }
+    int                   decode() override {
+        if (read_) return error_;
+        read_ = true;
+        std::memset(buffer, 0, 2);
+        return 2;
+    }
+    bool   seek(double) override { return false; }
+    bool   rewind() override { return false; }
+    bool   isSeekable() override { return false; }
+    int    getChannelCount() const override { return 1; }
+    int    getBitDepth() const override { return 16; }
+    double getDuration() override { return -1.; }
+
+private:
+    int  error_;
+    bool read_ = false;
+};
+}  // namespace
+
+TEST_CASE("sound.newSoundDataFromDecoderRejectsPartialOutput") {
+    auto *sound = eve::sound::Sound::create();
+    for (const int error : {-1, 0}) {
+        eve::sound::Decoder decoder(std::make_unique<FailingDecoder>(error), std::vector<char>{});
+        bool                rejected = false;
+        try {
+            std::unique_ptr<eve::sound::SoundData> partial(sound->newSoundDataFromDecoder(&decoder));
+        } catch (const eve::Exception &) {
+            rejected = true;
+        }
+        REQUIRE(rejected);
+    }
+}
+#endif
 
 TEST_CASE("sound.invalidData") {
     auto *sound = eve::sound::Sound::create();
@@ -391,3 +447,30 @@ TEST_CASE("sound.modplug.midi.decode") {
     delete dec;
 }
 }  // namespace test_sound
+
+#include <filesystem>
+#include <sstream>
+#include "PathBesideSource.h"
+#include "common/Runtime.h"
+
+TEST_CASE("sound.musicBox.expiredVoiceLeavesSynth") {
+    const auto root = std::filesystem::path(eve_test_path::sourceBesideTestDir(__FILE__)).parent_path().parent_path();
+    std::ifstream input(root / "examples/scad-music-box/synth.nut", std::ios::binary);
+    REQUIRE(input.is_open());
+    std::ostringstream source;
+    source << input.rdbuf();
+    eve::Runtime runtime(1024, ssq::Libs::ALL);
+    runtime.runSource("dofile = function(path) {}; boxToothHz <- [440.0]; boxTunePins <- [];");
+    runtime.runSource(source.str(), "examples/scad-music-box/synth.nut");
+    runtime.runSource(R"nut(
+        local synth = BoxSynth();
+        synth.pluck(0);
+        // A lifetime between sample boundaries used to leave the voice alive forever.
+        synth.voices[0].life = 0.5 / 24000.0;
+        local samples = synth.renderBlock(1024);
+        if (samples.len() != 1024 || synth.voices.len() != 0)
+            throw "expired voice remained in the mixer";
+        foreach (sample in synth.renderBlock(1024))
+            if (sample != 0.0) throw "expired voice produced audio";
+    )nut");
+}

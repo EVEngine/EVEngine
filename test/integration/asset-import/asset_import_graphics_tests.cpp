@@ -49,6 +49,7 @@
       "font.newFontData.invalidSize",
       "font.newFontData.ttf",
       "font.newFontDataFromFile.cached",
+      "font.scriptFactoryOwnsDecodedFaceAndGlyph",
       "model3d.materialApi.gltf",
       "model3d.materialApi.objMtl",
       "model3d.newModelData.rock1Fbx",
@@ -917,9 +918,13 @@ TEST_CASE("editor.v2.disk_document_atomic_conflict_and_autosave") {
 #include "PrivateTestScope.h"
 
 #include <functional>
+#include <simplesquirrel/simplesquirrel.hpp>
+
+#include "common/Resource.h"
 #include "data/ByteData.h"
 #include "font/Font.h"
 #include "font/FontData.h"
+#include "image/Image.h"
 #include "image/ImageData.h"
 // font.cpp
 namespace test_font {
@@ -945,6 +950,26 @@ bool expectException(const std::function<void()> &fn) {
     }
     return false;
 }
+
+template <class T>
+struct FontReleaseProbe {
+    static inline thread_local int           count    = 0;
+    static inline thread_local SQRELEASEHOOK original = nullptr;
+
+    static SQInteger release(SQUserPointer pointer, SQInteger size) noexcept {
+        ++count;
+        return original(pointer, size);
+    }
+
+    static bool watch(const ssq::Object &object) {
+        const auto vm = object.getHandle();
+        sq_pushobject(vm, object.getRaw());
+        original = sq_getreleasehook(vm, -1);
+        if (original) sq_setreleasehook(vm, -1, &release);
+        sq_pop(vm, 1);
+        return original != nullptr;
+    }
+};
 
 eve::font::Font *fontModule() { return eve::font::Font::create(); }
 
@@ -988,6 +1013,13 @@ TEST_CASE("font.newFontData.ttf") {
     CHECK(!fd->hasGlyph(static_cast<int>(0x4E00)));  // CJK not in fixture
     CHECK(fd->getWidth("\xEF\x80\x80") > 0.f);       // UTF-8 for U+F000
     CHECK(fd->getGlyphAdvance(kIconCodepoint) > 0);
+    REQUIRE(fd->hasGlyphs("\xEF\x80\x80"));
+    REQUIRE(!fd->hasGlyph(0xFFFD));
+    REQUIRE(!fd->hasGlyphs("\xF0\x8F\x80\x80"));  // Overlong encoding of U+F000.
+
+    eve::image::ImageData wrongReplacement(1, 1, "RGBA8");
+    REQUIRE(expectException([&] { fd->adopt(wrongReplacement); }));
+    REQUIRE_EQ(fd->getSize(), 24);
 
     std::unique_ptr<eve::image::ImageData> glyph(fd->newGlyphImageData(kIconCodepoint));
     REQUIRE(glyph.get() != nullptr);
@@ -1019,6 +1051,16 @@ TEST_CASE("font.newFontDataFromFile.cached") {
     CHECK(c != a);  // different size is a different cache entry
     CHECK_EQ(c->getSize(), 24);
 
+    auto &resources = eve::ResourceManager::getInstance();
+    for (std::string query : {"size=16junk", "size=2147483648", "size=", "size=0", "size=-1"}) {
+        eve::Resource *loaded = nullptr;
+        REQUIRE(expectException([&] { loaded = resources.get(eve::ResourceManager::makeKey(name, query)); }));
+        REQUIRE(loaded == nullptr);
+    }
+    auto *defaultFace = dynamic_cast<eve::font::FontData *>(resources.get(name));
+    REQUIRE(defaultFace != nullptr);
+    REQUIRE_EQ(defaultFace->getSize(), 16);
+
     fs->remove(name);
 }
 
@@ -1029,6 +1071,43 @@ TEST_CASE("font.newFontData.invalidSize") {
     auto               *module = fontModule();
     CHECK(expectException([&] { module->newFontData(&data, 0); }));
     CHECK(expectException([&] { module->newFontData(&data, -8); }));
+}
+
+TEST_CASE("font.scriptFactoryOwnsDecodedFaceAndGlyph") {
+    auto raw = readBinaryFile(pathBesideThisSource("fonts/FontAwesome.ttf"));
+    REQUIRE(!raw.empty());
+    eve::data::ByteData data(raw.data(), raw.size());
+    using FaceRelease   = FontReleaseProbe<eve::font::FontData>;
+    using GlyphRelease  = FontReleaseProbe<eve::image::ImageData>;
+    FaceRelease::count  = 0;
+    GlyphRelease::count = 0;
+
+    ssq::VM vm(512, ssq::Libs::ALL);
+    auto    types = vm.addTable("fontTypes");
+    eve::font::Font::expose(types);
+    eve::image::Image::expose(types);
+    types.addClass<eve::Data>("FixtureData", std::function<eve::Data *()>([&data] { return &data; }), false);
+    vm.addFunc("watchFace", &FaceRelease::watch);
+    vm.addFunc("watchGlyph", &GlyphRelease::watch);
+    vm.run(vm.compileSource(R"(
+        local rejected = false;
+        try { fontTypes.FontData(); } catch (error) { rejected = true; }
+        if (!rejected) throw "direct constructor must reject";
+        local face = fontTypes.Font().newFontData(fontTypes.FixtureData(), 24);
+        assert(face.getSize() == 24);
+        assert(watchFace(face));
+        glyph <- face.newGlyphImageData(0xF000);
+        assert(watchGlyph(glyph));
+    )"));
+    sq_collectgarbage(vm.getHandle());
+    REQUIRE_EQ(FaceRelease::count, 1);
+    REQUIRE_EQ(GlyphRelease::count, 0);
+    vm.run(vm.compileSource(R"(
+        assert(glyph.getWidth() > 0);
+        glyph = null;
+    )"));
+    sq_collectgarbage(vm.getHandle());
+    REQUIRE_EQ(GlyphRelease::count, 1);
 }
 }  // namespace test_font
 
@@ -2541,6 +2620,7 @@ TEST_CASE("particles.render.fireAndSmokePreview") {
 // Contract section: resource
 #include "PrivateTestScope.h"
 
+#include <functional>
 #include <map>
 #include <mutex>
 #include <set>
@@ -2591,6 +2671,7 @@ public:
 
     eve::Resource *load(const std::string &key) override {
         if (!handlesPath(key)) return nullptr;
+        if (beforeLoad) beforeLoad(key);
         // Failure injection: throw before any allocation, so the cache must end up
         // unchanged and no half-built candidate may leak.
         if (throwing.count(key)) throw std::runtime_error("injected provider failure");
@@ -2600,6 +2681,8 @@ public:
         r->failOnAdopt = adoptFailures.count(key) != 0;
         return r;
     }
+
+    std::function<void(const std::string &)> beforeLoad;
 
     static std::map<std::string, int> generation;
     static std::set<std::string>      failures;
@@ -2630,6 +2713,7 @@ struct Reset {
 [[maybe_unused]] TestProvider &provider() {
     static TestProvider p;
     eve::cap::addListener<eve::caps::IAssetReloader>(&p, eve::caps::IAssetReloader::kCache);
+    p.beforeLoad = {};
     TestProvider::generation.clear();
     TestProvider::failures.clear();
     TestProvider::adoptFailures.clear();
@@ -2730,6 +2814,40 @@ TEST_CASE("resource.asyncLoadFailureSurfacesInWaitFor") {
     CHECK_EQ(eve::ResourceManager::getInstance().pendingCount(), 0u);
     CHECK_EQ(eve::ResourceManager::getInstance().count(), 0u);
     CHECK(!eve::ResourceManager::getInstance().peek("async-fail.dat").has_value());
+}
+
+TEST_CASE("resource.reloadRejectsReplacedClosureMember") {
+    Reset             reset;
+    auto             &manager   = eve::ResourceManager::getInstance();
+    auto             &loader    = provider();
+    const std::string rootKey   = "variants.dat?a";
+    const std::string secondKey = "variants.dat?b";
+    REQUIRE(get(rootKey) != nullptr);
+    REQUIRE(get(secondKey) != nullptr);
+
+    int replacementValue = 0;
+    loader.beforeLoad    = [&](const std::string &key) {
+        if (key != rootKey) return;
+        // Complete a normal cache replacement while the reload decodes its first candidate.
+        std::thread replace([&] {
+            manager.unload(secondKey);
+            const auto loaded = manager.waitFor(secondKey);
+            if (loaded.ok()) replacementValue = static_cast<TestResource &>(loaded.value().get()).value;
+        });
+        replace.join();
+    };
+    const auto reloaded = manager.reload("variants.dat");
+    loader.beforeLoad   = {};
+
+    REQUIRE_EQ(replacementValue, 2);
+    REQUIRE(reloaded.ok());
+    REQUIRE(!reloaded.value());
+    const auto first  = manager.peek(rootKey);
+    const auto second = manager.peek(secondKey);
+    REQUIRE(first.has_value());
+    REQUIRE(second.has_value());
+    REQUIRE_EQ(static_cast<TestResource &>(first->get()).value, 1);
+    REQUIRE_EQ(static_cast<TestResource &>(second->get()).value, replacementValue);
 }
 
 // resource_format_image.cpp
@@ -3875,5 +3993,24 @@ TEST_CASE("spritestack.render.batchUses2DStacks") {
     std::unique_ptr<ImageData> frame(fx.gfx->newImageData());
     savePng(frame.get(), testOutDir() + "/sprite_stack_2d_batch.png");
     for (ImageData *layer : layers) delete layer;
+}
+
+TEST_CASE("spritestack.batchSkipsDestroyedStacksAndAcceptsReusedStorage") {
+    SpriteStackBatch             batch;
+    std::optional<SpriteStack2D> stack;
+    batch.add(&stack.emplace());
+    REQUIRE_EQ(batch.getStackCount(), 1);
+
+    stack.reset();
+    REQUIRE_EQ(batch.getStackCount(), 0);
+
+    auto &replacement = stack.emplace();
+    REQUIRE_EQ(batch.getStackCount(), 0);
+    batch.add(&replacement);
+    batch.add(&replacement);
+    REQUIRE_EQ(batch.getStackCount(), 1);
+    batch.clear();
+    REQUIRE_EQ(batch.getStackCount(), 0);
+    REQUIRE_EQ(replacement.getLayerCount(), 0);
 }
 }  // namespace test_spritestack

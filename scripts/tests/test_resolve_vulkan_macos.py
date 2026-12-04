@@ -1,5 +1,6 @@
 """SDK shell setup must work with absent and pre-existing optional variables."""
 import os
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -55,3 +56,29 @@ class ResolveVulkanMacosTests(unittest.TestCase):
                 self.assertIn("RESULT=/sdk/pkgconfig:" + (existing or ""), result.stdout)
                 exported = (root / "env").read_text(encoding="utf-8").splitlines()
                 self.assertIn("MVK_CONFIG_USE_MTLHEAP=" + ("0" if existing is None else "2"), exported)
+
+
+@unittest.skipUnless(shutil.which("cmake"), "requires CMake")
+class BundledManifestTests(unittest.TestCase):
+    def test_installed_manifest_uses_relocatable_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sdk = root / "SDK with spaces"
+            (sdk / "lib").mkdir(parents=True)
+            for name in ("libvulkan.1.dylib", "libMoltenVK.dylib"):
+                (sdk / "lib" / name).write_bytes(b"fixture")
+            manifest = sdk / "etc/vulkan/icd.d/MoltenVK_icd.json"
+            manifest.parent.mkdir(parents=True)
+            document = {"file_format_version":"1.0.0", "ICD":{"library_path":"old/path", "api_version":"1.3.0"}}
+            manifest.write_text(json.dumps(document), encoding="utf-8")
+            prefix = root / "output"
+            result = subprocess.run(["cmake", f"-DCMAKE_INSTALL_PREFIX={prefix.as_posix()}",
+                "-D_eve_otool=FALSE", "-D_eve_itool=FALSE", "-D_eve_codesign=FALSE",
+                "-P", str(ROOT / "cmake/macosx_bundle_vulkan.cmake")],
+                env=dict(os.environ, VULKAN_SDK=str(sdk)), capture_output=True,
+                text=True, encoding="utf-8", check=False)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            installed = json.loads((prefix / "lib/MoltenVK_icd.json").read_text(encoding="utf-8"))
+            self.assertEqual(installed["ICD"]["library_path"], "./libMoltenVK.dylib")
+            self.assertEqual(installed["ICD"]["api_version"], "1.3.0")
+            self.assertEqual(json.loads(manifest.read_text(encoding="utf-8")), document)

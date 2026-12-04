@@ -1290,9 +1290,7 @@ Result<TacticsBattleSessionRef> Tactics::newSession(SubjectRef subject, std::uin
     if (!battle) return Result<TacticsBattleSessionRef>::failure(battle.status());
     auto session = std::make_unique<TacticsBattleSession>();
     session->battle = std::move(battle).takeValue();
-    auto inserted = module->sessions_.emplace(std::move(session));
-    if (!inserted) return Result<TacticsBattleSessionRef>::failure(inserted.status());
-    return inserted;
+    return module->sessions_.emplace(std::move(session));
 }
 
 script::Borrowed<TacticsBattleSession> Tactics::resolve(TacticsBattleSessionRef reference) noexcept {

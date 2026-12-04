@@ -83,19 +83,27 @@ def multiply(a, b):
     return [[sum(a[r][k] * b[k][c] for k in range(4)) for c in range(4)] for r in range(4)]
 
 
+def asset_digest(path):
+    payload = path.read_bytes()
+    # Git checkouts may translate newlines in source and notices on Windows.
+    if path.suffix in {".md", ".py", ".txt"}:
+        payload = payload.replace(b"\r\n", b"\n")
+    return hashlib.sha256(payload).hexdigest()
+
+
 def main(refresh_hashes=False):
     manifest_path = ROOT / "assets/sha256.json"
     if refresh_hashes:
         assets = ROOT / "assets"
         manifest = {
-            p.relative_to(assets).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            p.relative_to(assets).as_posix(): asset_digest(p)
             for p in sorted(assets.rglob("*"))
             if p.is_file() and p != manifest_path and "__pycache__" not in p.parts
         }
     else:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     for name, expected in manifest.items():
-        assert hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest() == expected, name
+        assert asset_digest(ROOT / "assets" / name) == expected, name
     rig = json.loads((ROOT / "assets/ironwarden/rig.json").read_text(encoding="utf-8"))
     geometry = json.loads((ROOT / "assets/ironwarden/scene.json").read_text(encoding="utf-8"))
     assert geometry["schema"] == "ironwarden-geometry" and geometry["version"] == 2

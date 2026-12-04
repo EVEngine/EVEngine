@@ -8,6 +8,10 @@
 #include <string>
 #include <vector>
 
+namespace eve::particles_graphics_editing {
+class ParticleOffscreenPreviewService;
+}
+
 namespace eve::particles_editing {
 
 /** @brief Validated particle configuration compiled from a module graph. */
@@ -24,7 +28,7 @@ struct ParticleGraphPreviewResult {
     Revision documentRevision = 0;
     int spawnedParticles = 0;
     int peakLiveParticles = 0;
-    int droppedParticles = 0;
+    int                           droppedParticles  = 0;  ///< Dropped spawn estimates saturate at the int limit.
     double simulatedSeconds = 0.0;
     std::vector<EditorDiagnostic> diagnostics;
 };
@@ -46,6 +50,12 @@ public:
                                        double fixedStep = 1.0 / 60.0,
                                        int particleBudget = 100000,
                                        int spawnBudgetPerFrame = 0) const;
+
+private:
+    friend class eve::particles_graphics_editing::ParticleOffscreenPreviewService;
+    [[nodiscard]] static ParticleGraphPreviewResult estimateCompiled(const ParticleGraphCompileResult& compiled,
+                                                                     double seconds, double fixedStep,
+                                                                     int particleBudget, int spawnBudgetPerFrame);
 };
 
 }  // namespace eve::particles_editing

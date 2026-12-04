@@ -43,14 +43,16 @@ def main():
     def capture(name):
         path = output / (name + ".png")
         for attempt in range(10):
-            try:
-                call("eve_screenshot", {"path": path.as_posix()})
+            report = json.loads(call("eve_screenshot", {"path": path.as_posix()}))
+            if report.get("ok") is True:
+                captured = Path(report["path"]).resolve()
+                if captured != path or report["bytes"] <= 0 or not captured.is_file():
+                    raise RuntimeError(f"Screenshot did not produce the requested file: {report}")
                 print(path)
                 return path
-            except RuntimeError as error:
-                if "no presented frame" not in str(error) or attempt == 9:
-                    raise
-                time.sleep(0.1)
+            if report.get("reason") != "no-presented-frame" or attempt == 9:
+                raise RuntimeError(f"Screenshot capture failed: {report}")
+            time.sleep(0.1)
 
     if args.expect_missing_assets:
         script('''

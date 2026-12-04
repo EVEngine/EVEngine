@@ -4,12 +4,12 @@ const BODY_ID = "00000000-0000-0000-0000-000000000011"
 const EMITTER_ID = "00000000-0000-0000-0000-000000000021"
 function requireBake(result) {
     if (!result.ok) throw "physics-bake-replay: " + result.status.summary;
-    return result.hasValue ? result.value : null;
+    return result.value;
 }
 function missingBake(result) {
     return !result.ok && result.diagnostics.len()>0 && result.diagnostics[0].code=="not_found";
 }
-function makeRecipe(kind) {
+function makeRecipe(kind, sourceText) {
     local r=eve.BakeRecipe();
     requireBake(r.setCoordinates(kind=="particles" ? "pixels2d" : "metres3d"));
     local revision=r.producerBuildRevision();
@@ -17,7 +17,7 @@ function makeRecipe(kind) {
     requireBake(r.setBackend(kind=="rigid" ? r.box3DBackendRevision() : kind+":"+revision));
     // playbackOnly changes admission policy, not the producing simulation.
     requireBake(r.setParameters("hz="+config.bake.fixedHz+";seconds="+config.bake.seconds+";stride="+config.bake.stride));
-    requireBake(r.setSource("scene",fs.readText("main.nut")));
+    requireBake(r.setSource("scene",sourceText));
     requireBake(r.setTiming(1.0/config.bake.fixedHz,kind=="particles" ? 1 : config.bake.stride));
     if(kind=="particles") requireBake(r.setRandomStream("burst","37"));
     return r;
@@ -80,8 +80,8 @@ function bakeParticles(recipe,path) {
     requireBake(archive.addJournal(journal,EMITTER_ID));
     requireBake(archive.save(path));
 }
-function loadChannel(kind) {
-    local recipe=makeRecipe(kind);
+function loadChannel(kind, sourceText) {
+    local recipe=makeRecipe(kind,sourceText);
     local path=replay.directory+"/"+kind+"-"+requireBake(recipe.key())+".bake";
     local load=function() {
         if(kind=="rigid") return physics.bake().loadRigid(path,recipe);
@@ -95,9 +95,12 @@ function loadChannel(kind) {
         if(kind=="rigid") bakeRigid(recipe,path);
         else if(kind=="particles") bakeParticles(recipe,path);
         else bakeDeform(kind,recipe,path);
-        loaded=load(); requireBake(loaded);
+        loaded=load();
+        local player=requireBake(loaded);
         print("physics-bake-replay: baked-and-reloaded "+kind+" "+path+"\n");
-    } else print("physics-bake-replay: cache-only "+kind+" "+path+"\n");
+        return player;
+    }
+    print("physics-bake-replay: cache-only "+kind+" "+path+"\n");
     return requireBake(loaded);
 }
 function meshObject(mesh,x,z,r,g,b) {
@@ -119,25 +122,30 @@ function setupControls() {
     ui.text("", "clock");
     ui.button("Pause / resume", "pause"); ui.button("Restart", "restart");
     ui.button("Reverse direction", "reverse");
-    ui.end(); ui.mountBuildAs("bakeReplay"); ui.select("bakeReplay");
+    ui.end();
+    if (!ui.mountBuildAs("bakeReplay")) throw "could not mount replay controls";
+    ui.select("bakeReplay");
     ui.setHostOverlay(true); ui.setHostPos(14.0,14.0,0.0,0.0);
 }
 eve_init = function() {
     if("dev" in eve) { eve.dev.ai.setVisible(false); eve.dev.console.setVisible(false); }
-    replay={players=[],targets=[],deforms=[],rigids=[],bursts=[],materials=[],paused=false,direction=1.0};
+    replay={players=[],targets=[],deforms=[],rigids=[],bursts=[],materials=[],paused=false};
     if(config.bake.fixedHz<=0.0 || config.bake.stride<=0 || config.bake.seconds<=0.0)
         throw "invalid fixed-step recording configuration";
     replay.step <- 1.0/config.bake.fixedHz;
     replay.ticks <- (config.bake.seconds*config.bake.fixedHz).tointeger();
+    if(replay.ticks < config.bake.stride || replay.ticks%config.bake.stride!=0)
+        throw "recording must contain a whole positive number of sample intervals";
     replay.samples <- replay.ticks/config.bake.stride+1;
     if(!fs.setIdentity("physics-bake-replay",false) || !fs.setupWriteDirectory())
         throw "cannot initialize replay save identity";
     replay.directory <- fs.getSaveDirectory()+"/clips";
-    if(config.bake.fixedHz<=0.0 || config.bake.stride<=0 || replay.ticks%config.bake.stride!=0)
-        throw "invalid fixed-step recording configuration";
     if(!fs.createDirectory("clips")) throw "cannot create replay asset directory";
     // Native asset IO uses a real path in the engine save directory.
-    local rigid=loadChannel("rigid"), fabric=loadChannel("cloth"), cable=loadChannel("rope"), burst=loadChannel("particles");
+    local sourceText=fs.readText("main.nut");
+    if (sourceText == "") throw "cannot fingerprint replay source";
+    local rigid=loadChannel("rigid",sourceText), fabric=loadChannel("cloth",sourceText);
+    local cable=loadChannel("rope",sourceText), burst=loadChannel("particles",sourceText);
     gfx.setBackgroundColor(0.025,0.04,0.065,1.0);
     replay.camera <- eve.Camera3D(); replay.camera.setEye(10.0,9.0,15.0);
     replay.camera.setTarget(0.0,1.0,0.0); replay.camera.setFov(48.0);
@@ -178,10 +186,7 @@ eve_update = function(dt) {
     while(click!="") {
         if(click=="bakeReplay/pause") setPaused(!replay.paused);
         if(click=="bakeReplay/restart") foreach(player in replay.players) requireBake(player.seek(0.0));
-        if(click=="bakeReplay/reverse") {
-            replay.direction=-replay.direction;
-            foreach(player in replay.players) requireBake(player.setRate(-player.rate()));
-        }
+        if(click=="bakeReplay/reverse") foreach(player in replay.players) requireBake(player.setRate(-player.rate()));
         click=ui.consumeClick();
     }
     foreach(player in replay.players) requireBake(player.advance(dt));

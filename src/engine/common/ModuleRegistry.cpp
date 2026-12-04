@@ -8,6 +8,8 @@ namespace eve {
 ModuleManager::ModuleManager() : state_(std::make_unique<State>()) {}
 ModuleManager::~ModuleManager() = default;
 
+ssq::VM* ModuleManager::vm() { return inst().state_->active_vm_; }
+
 ModuleManager& ModuleManager::inst() {
     static ModuleManager instance;
     return instance;

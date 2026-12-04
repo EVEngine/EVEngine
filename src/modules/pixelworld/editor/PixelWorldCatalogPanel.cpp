@@ -8,6 +8,7 @@
 #include <charconv>
 #include <iomanip>
 #include <limits>
+#include <memory>
 #include <sstream>
 #include <utility>
 
@@ -17,6 +18,17 @@ namespace {
 using namespace eve::pixelworld;
 
 constexpr const char* kCatalogPanelHostName = "eve_pixelworld_catalog";
+
+class CatalogHost final : public ui::UIHost {
+public:
+    ENTITY(CatalogHost, ui::UIHost)
+
+    LifetimeWitness lifetime() const noexcept { return lifetime_->witness(); }
+
+private:
+    // Keep the same owner when ECS moves a record between registries.
+    std::unique_ptr<LifetimeOwner> lifetime_ = std::make_unique<LifetimeOwner>();
+};
 
 std::vector<MaterialDefinition> definitions(const MaterialCatalog& catalog) {
     return {catalog.definitions().begin(), catalog.definitions().end()};
@@ -28,6 +40,37 @@ std::vector<MaterialReactionRule> reactions(const MaterialCatalog& catalog) {
 
 std::vector<MaterialPhaseRule> phases(const MaterialCatalog& catalog) {
     return {catalog.phaseRules().begin(), catalog.phaseRules().end()};
+}
+
+bool matchesFilter(std::string_view name, std::string_view filter) {
+    const auto foldAscii = [](char letter) {
+        return letter >= 'A' && letter <= 'Z' ? static_cast<char>(letter - 'A' + 'a') : letter;
+    };
+    return filter.empty() ||
+           std::search(name.begin(), name.end(), filter.begin(), filter.end(),
+                       [&](char left, char right) { return foldAscii(left) == foldAscii(right); }) != name.end();
+}
+
+template <class Rule>
+std::optional<std::size_t> ruleIndex(std::span<const Rule> rules, std::string_view id) {
+    const auto found = std::ranges::find(rules, id, &Rule::id);
+    if (found == rules.end()) return std::nullopt;
+    return static_cast<std::size_t>(found - rules.begin());
+}
+
+template <class Rule>
+std::optional<std::size_t> remapSelection(std::span<const Rule> previous, std::span<const Rule> next,
+                                          std::optional<std::size_t> selected) {
+    if (next.empty()) return std::nullopt;
+    if (selected) {
+        if (auto index = ruleIndex(next, previous[*selected].id)) return index;
+    }
+    return std::min(selected.value_or(next.size() - 1), next.size() - 1);
+}
+
+eve::Diagnostic staleRule(std::string_view id) {
+    return eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle, "catalog rule changed or was removed",
+                                  std::string(id), {}, "pixelworld.catalog-panel");
 }
 
 std::string stateName(MaterialState state) {
@@ -101,11 +144,12 @@ PixelWorldCatalogPanel::PixelWorldCatalogPanel(MaterialCatalog catalog)
     if (!draft_.phaseRules().empty()) selectedPhase_ = 0;
 }
 
-PixelWorldCatalogPanel::~PixelWorldCatalogPanel() {
-    if (auto host = eve::ui::UIHost::resolve(host_)) {
-        host->get().setTree(eve::ui::window("", {}));
-        host->get().setVisible(false);
-    }
+PixelWorldCatalogPanel::~PixelWorldCatalogPanel() { retireHost(); }
+
+void PixelWorldCatalogPanel::retireHost() {
+    if (auto resolved = ui::UIHost::resolve(host())) ecs::DestroyEntity(&resolved->get());
+    host_         = {};
+    hostLifetime_ = {};
 }
 
 PixelWorldCatalogPanel::PixelWorldCatalogPanel(PixelWorldCatalogPanel&& other)
@@ -114,10 +158,11 @@ PixelWorldCatalogPanel::PixelWorldCatalogPanel(PixelWorldCatalogPanel&& other)
       selectedMaterial_(other.selectedMaterial_),
       selectedReaction_(other.selectedReaction_),
       selectedPhase_(other.selectedPhase_),
+      materialFilter_(std::move(other.materialFilter_)),
       statusText_(std::move(other.statusText_)),
-      host_(other.host_) {
-    other.host_ = {};
-    if (host_.table) {
+      host_(std::exchange(other.host_, {})),
+      hostLifetime_(std::exchange(other.hostLifetime_, {})) {
+    if (host().table) {
         auto refreshed = refresh();
         if (!refreshed.ok()) statusText_ = refreshed.status().describe();
     }
@@ -125,19 +170,17 @@ PixelWorldCatalogPanel::PixelWorldCatalogPanel(PixelWorldCatalogPanel&& other)
 
 PixelWorldCatalogPanel& PixelWorldCatalogPanel::operator=(PixelWorldCatalogPanel&& other) {
     if (this == &other) return *this;
-    if (auto host = eve::ui::UIHost::resolve(host_)) {
-        host->get().setTree(eve::ui::window("", {}));
-        host->get().setVisible(false);
-    }
+    retireHost();
     draft_ = std::move(other.draft_);
     revision_ = other.revision_;
     selectedMaterial_ = other.selectedMaterial_;
     selectedReaction_ = other.selectedReaction_;
     selectedPhase_ = other.selectedPhase_;
+    materialFilter_   = std::move(other.materialFilter_);
     statusText_ = std::move(other.statusText_);
-    host_ = other.host_;
-    other.host_ = {};
-    if (host_.table) {
+    host_             = std::exchange(other.host_, {});
+    hostLifetime_     = std::exchange(other.hostLifetime_, {});
+    if (host().table) {
         auto refreshed = refresh();
         if (!refreshed.ok()) statusText_ = refreshed.status().describe();
     }
@@ -205,17 +248,17 @@ eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::commitCandidate(
                                              std::move(candidatePhases));
     if (!candidate.ok())
         return eve::Result<CatalogDraftReceipt>::failure(candidate.status());
-    CatalogDraftReceipt receipt{revision_, revision_ + 1, candidate.value().fingerprint()};
-    draft_ = std::move(candidate).takeValue();
+    return eve::Result<CatalogDraftReceipt>::success(publishDraft(std::move(candidate).takeValue()));
+}
+
+CatalogDraftReceipt PixelWorldCatalogPanel::publishDraft(MaterialCatalog catalog) {
+    CatalogDraftReceipt receipt{revision_, revision_ + 1, catalog.fingerprint()};
+    selectedReaction_ = remapSelection(draft_.reactions(), catalog.reactions(), selectedReaction_);
+    selectedPhase_    = remapSelection(draft_.phaseRules(), catalog.phaseRules(), selectedPhase_);
+    draft_            = std::move(catalog);
     revision_ = receipt.revisionAfter;
     if (selectedMaterial_ >= draft_.definitions().size()) selectedMaterial_ = 0;
-    if (draft_.reactions().empty()) selectedReaction_.reset();
-    else if (!selectedReaction_ || *selectedReaction_ >= draft_.reactions().size())
-        selectedReaction_ = draft_.reactions().size() - 1;
-    if (draft_.phaseRules().empty()) selectedPhase_.reset();
-    else if (!selectedPhase_ || *selectedPhase_ >= draft_.phaseRules().size())
-        selectedPhase_ = draft_.phaseRules().size() - 1;
-    return eve::Result<CatalogDraftReceipt>::success(receipt);
+    return receipt;
 }
 
 eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::replaceMaterial(
@@ -237,8 +280,12 @@ eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::replaceReaction(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "reaction index is outside the Catalog",
                                    "reactionIndex", {}, "pixelworld.catalog-panel"));
     auto candidate = reactions(draft_);
+    const std::string id        = rule.id;
     candidate[index] = std::move(rule);
-    return commitCandidate(definitions(draft_), std::move(candidate), phases(draft_));
+    const bool selected         = selectedReaction_ == index;
+    auto       committed        = commitCandidate(definitions(draft_), std::move(candidate), phases(draft_));
+    if (committed.ok() && selected) selectedReaction_ = ruleIndex(draft_.reactions(), id);
+    return committed;
 }
 
 eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::addReaction(
@@ -247,10 +294,7 @@ eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::addReaction(
     auto candidate = reactions(draft_);
     candidate.push_back(std::move(rule));
     auto committed = commitCandidate(definitions(draft_), std::move(candidate), phases(draft_));
-    if (committed.ok()) {
-        for (std::size_t index = 0; index < draft_.reactions().size(); ++index)
-            if (draft_.reactions()[index].id == selectedId) selectedReaction_ = index;
-    }
+    if (committed.ok()) selectedReaction_ = ruleIndex(draft_.reactions(), selectedId);
     return committed;
 }
 
@@ -271,8 +315,12 @@ eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::replacePhase(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "phase index is outside the Catalog",
                                    "phaseIndex", {}, "pixelworld.catalog-panel"));
     auto candidate = phases(draft_);
+    const std::string id        = rule.id;
     candidate[index] = std::move(rule);
-    return commitCandidate(definitions(draft_), reactions(draft_), std::move(candidate));
+    const bool selected         = selectedPhase_ == index;
+    auto       committed        = commitCandidate(definitions(draft_), reactions(draft_), std::move(candidate));
+    if (committed.ok() && selected) selectedPhase_ = ruleIndex(draft_.phaseRules(), id);
+    return committed;
 }
 
 eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::addPhase(MaterialPhaseRule rule) {
@@ -280,10 +328,7 @@ eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::addPhase(MaterialPhaseR
     auto candidate = phases(draft_);
     candidate.push_back(std::move(rule));
     auto committed = commitCandidate(definitions(draft_), reactions(draft_), std::move(candidate));
-    if (committed.ok()) {
-        for (std::size_t index = 0; index < draft_.phaseRules().size(); ++index)
-            if (draft_.phaseRules()[index].id == selectedId) selectedPhase_ = index;
-    }
+    if (committed.ok()) selectedPhase_ = ruleIndex(draft_.phaseRules(), selectedId);
     return committed;
 }
 
@@ -306,8 +351,7 @@ eve::Result<CatalogDraftReceipt> PixelWorldCatalogPanel::loadDocument(
     auto decoded = decodeMaterialCatalogJson(catalogJson);
     if (!decoded.ok())
         return eve::Result<CatalogDraftReceipt>::failure(decoded.status());
-    return commitCandidate(definitions(decoded.value()), reactions(decoded.value()),
-                           phases(decoded.value()));
+    return eve::Result<CatalogDraftReceipt>::success(publishDraft(std::move(decoded).takeValue()));
 }
 
 eve::Result<PixelCatalogReloadReceipt> PixelWorldCatalogPanel::apply(
@@ -320,19 +364,25 @@ eve::Result<PixelCatalogReloadReceipt> PixelWorldCatalogPanel::apply(
 }
 
 eve::Result<eve::ui::UIHostHandle> PixelWorldCatalogPanel::open() {
-    auto host = eve::ui::UIHost::resolve(host_);
-    if (!host) {
-        host_ = eve::ui::UIHost::createHost(kCatalogPanelHostName);
-        host = eve::ui::UIHost::resolve(host_);
+    auto resolved = eve::ui::UIHost::resolve(host());
+    if (!resolved) {
+        auto* created = CatalogHost::create();
+        if (created) {
+            host_                   = created->handle();
+            hostLifetime_           = created->lifetime();
+            created->meta()->entity = host_;
+            resolved                = std::ref(static_cast<ui::UIHost&>(*created));
+            created->setName(kCatalogPanelHostName);
+        }
     }
-    if (!host) {
+    if (!resolved) {
         return eve::Result<eve::ui::UIHostHandle>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::PreconditionViolation, "pixelworld catalog panel requires an active UI ECS world",
             "uiHost", {}, "pixelworld.catalog-panel"));
     }
-    host->get().setVisible(true);
-    host->get().setLayer(90);
-    auto meta = host->get().meta();
+    resolved->get().setVisible(true);
+    resolved->get().setLayer(90);
+    auto meta      = resolved->get().meta();
     meta->hasPos = true;
     meta->posX = 12.0F;
     meta->posY = 12.0F;
@@ -347,21 +397,21 @@ eve::Result<eve::ui::UIHostHandle> PixelWorldCatalogPanel::open() {
 }
 
 void PixelWorldCatalogPanel::close() {
-    if (auto host = eve::ui::UIHost::resolve(host_)) host->get().setVisible(false);
+    if (auto resolved = eve::ui::UIHost::resolve(host())) resolved->get().setVisible(false);
 }
 
 bool PixelWorldCatalogPanel::isOpen() const {
-    auto host = eve::ui::UIHost::resolve(host_);
-    return host && host->get().meta()->visible;
+    auto resolved = eve::ui::UIHost::resolve(host());
+    return resolved && resolved->get().meta()->visible;
 }
 
 eve::Result<void> PixelWorldCatalogPanel::refresh() {
-    auto host = eve::ui::UIHost::resolve(host_);
-    if (!host)
+    auto resolved = eve::ui::UIHost::resolve(host());
+    if (!resolved)
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::PreconditionViolation,
                                                                  "pixelworld catalog panel is not mounted", "uiHost",
                                                                  {}, "pixelworld.catalog-panel"));
-    host->get().setTree(buildWidgetTree());
+    resolved->get().setTree(buildWidgetTree());
     return eve::Result<void>::success();
 }
 
@@ -389,6 +439,7 @@ eve::ui::WidgetDesc PixelWorldCatalogPanel::buildWidgetTree() {
     std::vector<WidgetDesc> materialRows;
     for (std::size_t index = 0; index < draft_.definitions().size(); ++index) {
         const auto& material = draft_.definitions()[index];
+        if (!matchesFilter(material.name, materialFilter_)) continue;
         const float red = float((material.displayRgba >> 24U) & 0xFFU) / 255.0f;
         const float green = float((material.displayRgba >> 16U) & 0xFFU) / 255.0f;
         const float blue = float((material.displayRgba >> 8U) & 0xFFU) / 255.0f;
@@ -490,15 +541,23 @@ eve::ui::WidgetDesc PixelWorldCatalogPanel::buildWidgetTree() {
     if (!reactionNames.empty()) {
         const auto reactionIndex = selectedReaction_.value_or(0);
         const MaterialReactionRule selectedRule = draft_.reactions()[reactionIndex];
-        auto mutateReaction = [this, reactionIndex](auto mutation) {
-            MaterialReactionRule value = draft_.reactions()[reactionIndex];
+        auto                       mutateReaction = [this, id = selectedRule.id](auto mutation) {
+            const auto index = ruleIndex(draft_.reactions(), id);
+            if (!index) {
+                observe(eve::Result<void>::failure(staleRule(id)));
+                return;
+            }
+            MaterialReactionRule value = draft_.reactions()[*index];
             mutation(value);
-            observe(replaceReaction(reactionIndex, std::move(value)));
+            observe(replaceReaction(*index, std::move(value)));
         };
-        reactionEditor.push_back(combo("Rule", reactionNames, int(reactionIndex), "reaction-select",
-                                       [this](float value) {
-                                           observe(selectReaction(std::size_t(std::max(0, int(value)))));
-                                       }));
+        reactionEditor.push_back(combo(
+            "Rule", reactionNames, int(reactionIndex), "reaction-select", [this, ids = reactionNames](float value) {
+                if (!(value >= 0 && value < static_cast<float>(ids.size()))) return;
+                const auto& id    = ids[static_cast<std::size_t>(value)];
+                const auto  index = ruleIndex(draft_.reactions(), id);
+                observe(index ? selectReaction(*index) : eve::Result<void>::failure(staleRule(id)));
+            }));
         reactionEditor.push_back(inputText("ID", selectedRule.id, "reaction-id",
                                            [mutateReaction](const std::string& value) mutable {
                                                mutateReaction([&](auto& rule) { rule.id = value; });
@@ -536,8 +595,9 @@ eve::ui::WidgetDesc PixelWorldCatalogPanel::buildWidgetTree() {
                                               [mutateReaction](std::int32_t value) mutable {
                                                   mutateReaction([&](auto& rule) { rule.priority = value; });
                                               }));
-        reactionEditor.push_back(button("Delete reaction", "reaction-delete", [this, reactionIndex] {
-            observe(removeReaction(reactionIndex));
+        reactionEditor.push_back(button("Delete reaction", "reaction-delete", [this, id = selectedRule.id] {
+            const auto index = ruleIndex(draft_.reactions(), id);
+            observe(index ? removeReaction(*index) : eve::Result<CatalogDraftReceipt>::failure(staleRule(id)));
         }));
     }
     reactionEditor.push_back(button("Add reaction", "reaction-add", [this] {
@@ -552,15 +612,23 @@ eve::ui::WidgetDesc PixelWorldCatalogPanel::buildWidgetTree() {
     if (!phaseNames.empty()) {
         const auto phaseIndex = selectedPhase_.value_or(0);
         const MaterialPhaseRule selectedRule = draft_.phaseRules()[phaseIndex];
-        auto mutatePhase = [this, phaseIndex](auto mutation) {
-            MaterialPhaseRule value = draft_.phaseRules()[phaseIndex];
+        auto                    mutatePhase  = [this, id = selectedRule.id](auto mutation) {
+            const auto index = ruleIndex(draft_.phaseRules(), id);
+            if (!index) {
+                observe(eve::Result<void>::failure(staleRule(id)));
+                return;
+            }
+            MaterialPhaseRule value = draft_.phaseRules()[*index];
             mutation(value);
-            observe(replacePhase(phaseIndex, std::move(value)));
+            observe(replacePhase(*index, std::move(value)));
         };
-        phaseEditor.push_back(combo("Rule", phaseNames, int(phaseIndex), "phase-select",
-                                    [this](float value) {
-                                        observe(selectPhase(std::size_t(std::max(0, int(value)))));
-                                    }));
+        phaseEditor.push_back(
+            combo("Rule", phaseNames, int(phaseIndex), "phase-select", [this, ids = phaseNames](float value) {
+                if (!(value >= 0 && value < static_cast<float>(ids.size()))) return;
+                const auto& id    = ids[static_cast<std::size_t>(value)];
+                const auto  index = ruleIndex(draft_.phaseRules(), id);
+                observe(index ? selectPhase(*index) : eve::Result<void>::failure(staleRule(id)));
+            }));
         phaseEditor.push_back(inputText("ID", selectedRule.id, "phase-id",
                                         [mutatePhase](const std::string& value) mutable {
                                             mutatePhase([&](auto& rule) { rule.id = value; });
@@ -600,8 +668,9 @@ eve::ui::WidgetDesc PixelWorldCatalogPanel::buildWidgetTree() {
                                            [mutatePhase](std::int32_t value) mutable {
                                                mutatePhase([&](auto& rule) { rule.priority = value; });
                                            }));
-        phaseEditor.push_back(button("Delete transition", "phase-delete", [this, phaseIndex] {
-            observe(removePhase(phaseIndex));
+        phaseEditor.push_back(button("Delete transition", "phase-delete", [this, id = selectedRule.id] {
+            const auto index = ruleIndex(draft_.phaseRules(), id);
+            observe(index ? removePhase(*index) : eve::Result<CatalogDraftReceipt>::failure(staleRule(id)));
         }));
     }
     phaseEditor.push_back(button("Add transition", "phase-add", [this] {
@@ -610,9 +679,14 @@ eve::ui::WidgetDesc PixelWorldCatalogPanel::buildWidgetTree() {
         observe(addPhase(std::move(rule)));
     }));
 
-    WidgetDesc browser = sidebar({searchField("Filter materials", {}, "material-filter"),
-                                  scrollList("materials", std::move(materialRows), 0.0f, 28.0f)},
-                                 "catalog-browser", 260.0f);
+    auto filter = searchField("Filter materials", materialFilter_, "material-filter", [this](const std::string& text) {
+        materialFilter_ = text;
+        if (!isOpen()) return;
+        auto refreshed = refresh();
+        if (!refreshed.ok()) statusText_ = refreshed.status().describe();
+    });
+    WidgetDesc browser   = sidebar({std::move(filter), scrollList("materials", std::move(materialRows), 0.0f, 28.0f)},
+                                   "catalog-browser", 260.0f);
     WidgetDesc inspector = child(
         "catalog-inspector",
         {collapsingHeader("Material properties", std::move(materialInspector), "material-card", true),

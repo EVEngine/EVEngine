@@ -15,6 +15,7 @@
 #include "rx/Rx.h"
 
 #include <cstdint>
+#include <limits>
 #include <memory>
 #include <string>
 #include <vector>
@@ -34,6 +35,8 @@ TEST_CASE("rx.Value factory and converter contracts preserve type") {
     CHECK_EQ(integer.toString(), std::string("42"));
     CHECK(integer.toBool());
     CHECK_EQ(Value::makeFloat(3.5).toInt(), std::int64_t{3});
+    REQUIRE_EQ(Value::makeFloat(std::numeric_limits<double>::max()).toInt(), std::int64_t{0});
+    REQUIRE_EQ(Value::makeFloat(std::numeric_limits<double>::quiet_NaN()).toInt(), std::int64_t{0});
     CHECK_EQ(Value::makeString("hello").toString(), std::string("hello"));
     CHECK_EQ(Value::makeString("hello").toInt(), std::int64_t{0});
     CHECK(Value::makeNil().isNil());
@@ -130,6 +133,48 @@ TEST_CASE("rx.Subject subscription cancellation and terminal signals") {
         CHECK_EQ(values, 0);
         CHECK_EQ(source.observerCount(), 0);
     };
+
+    SUB_CASE("cancellation releases callbacks and the handle can outlive its subject") {
+        Subscription subscription;
+        {
+            Subject<int>       source;
+            auto               owner    = std::make_shared<int>(1);
+            std::weak_ptr<int> retained = owner;
+            subscription                = source.subscribe([owner](const int&) {});
+            owner.reset();
+            REQUIRE(!retained.expired());
+            subscription.dispose();
+            REQUIRE(retained.expired());
+            subscription = source.subscribe([](const int&) {});
+        }
+        subscription.dispose();
+        REQUIRE(subscription.isDisposed());
+    };
+
+    SUB_CASE("late and reentrant observers receive the original terminal error") {
+        Subject<int> source;
+        int          outerErrors  = 0;
+        int          innerErrors  = 0;
+        auto         subscription = source.subscribe(
+            nullptr,
+            [&](const std::string& error) {
+                REQUIRE_EQ(error, "broken");
+                ++outerErrors;
+                auto nested = source.subscribe(
+                    nullptr,
+                    [&](const std::string& nestedError) {
+                        REQUIRE_EQ(nestedError, "broken");
+                        REQUIRE_EQ(source.observerCount(), 0);
+                        ++innerErrors;
+                    },
+                    nullptr);
+            },
+            nullptr);
+        source.onError("broken");
+        source.onError("other");
+        REQUIRE_EQ(outerErrors, 1);
+        REQUIRE_EQ(innerErrors, 1);
+    };
 }
 
 TEST_CASE("rx.Observable operators transform limit and stop streams in pipeline order") {
@@ -159,6 +204,7 @@ TEST_CASE("rx.Observable operators transform limit and stop streams in pipeline 
         auto b =
             firstOnly->subscribe([&](const int& value) { one.push_back(value); }, nullptr, [&]() { ++oneCompleted; });
         for (int value : {7, 8, 9}) source.onNext(value);
+        source.onCompleted();
         REQUIRE_EQ(two.size(), std::size_t{2});
         CHECK_EQ(two[0], 7);
         CHECK_EQ(two[1], 8);
@@ -166,6 +212,15 @@ TEST_CASE("rx.Observable operators transform limit and stop streams in pipeline 
         CHECK_EQ(one[0], 7);
         CHECK_EQ(twoCompleted, 1);
         CHECK_EQ(oneCompleted, 1);
+    };
+
+    SUB_CASE("take zero completes without registering an observer") {
+        Subject<int>                              source;
+        std::unique_ptr<eve::rx::Observable<int>> empty(source.take(0));
+        int                                       completed = 0;
+        auto subscription                                   = empty->subscribe(nullptr, nullptr, [&] { ++completed; });
+        REQUIRE_EQ(completed, 1);
+        REQUIRE_EQ(source.observerCount(), 0);
     };
 
     SUB_CASE("skip then distinct removes adjacent duplicates after the prefix") {

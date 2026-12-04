@@ -19,6 +19,14 @@ public:
     CompressedData(std::string format, char *cdata, size_t compressedsize, size_t rawsize, bool own = true);
     /** @brief Compressed data. */
     CompressedData(const CompressedData &c);
+    /**
+     * @brief Replaces this object with an independent deep copy, including self-assignment.
+     * @throws std::bad_alloc or eve::Exception on allocation failure; this object is unchanged.
+     * @lifetime Successful assignment invalidates earlier getData() pointers.
+     * @thread Caller synchronizes concurrent access. @reentrancy No callbacks.
+     * @cost Linear in compressed byte count and allocates a copy; reuse it for repeated reads.
+     */
+    CompressedData &operator=(const CompressedData &c);
     /** @brief Compressed data. */
     virtual ~CompressedData();
 

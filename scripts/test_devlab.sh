@@ -23,15 +23,28 @@ EVE_BIN="${1:-${EVE:-build/linux-debug/src/engine/eve}}"
 MCP_PORT="${MCP_PORT:-7530}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ ! -x "$EVE_BIN" ]]; then
+  echo "FAIL: eve binary not executable: $EVE_BIN" >&2
+  exit 1
+fi
+EVE_BIN="$(cd "$(dirname "$EVE_BIN")" && pwd)/$(basename "$EVE_BIN")"
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
+pid=""
+cleanup() {
+  if [[ -n "$pid" ]]; then
+    kill "$pid" 2>/dev/null || true
+    wait "$pid" 2>/dev/null || true
+  fi
+  rm -rf "$WORK"
+}
+trap cleanup EXIT
 
 cp -R "$ROOT/examples/devlab" "$WORK/devlab"
 log="$WORK/devlab.log"
 
 (
   cd "$WORK/devlab"
-  "$EVE_BIN" run --debug --mcp-port="$MCP_PORT" >"$log" 2>&1
+  exec "$EVE_BIN" run --debug --mcp-port="$MCP_PORT" >"$log" 2>&1
 ) &
 pid=$!
 
@@ -53,8 +66,6 @@ wait_for() {
 fail() {
   echo "FAIL: $1"
   tail -n 15 "$log" 2>/dev/null | sed 's/^/       | /'
-  kill "$pid" 2>/dev/null || true
-  wait "$pid" 2>/dev/null || true
   exit 1
 }
 
@@ -67,7 +78,8 @@ wait_for "hot-reload: watching" 30 \
 sed -i 's/return (v < 0.0 || v > maxV) ? -0.85 : 1.0;/return (v < 0.0 || v > maxV) ? -0.5 : 1.0;/' \
   "$WORK/devlab/main.nut"
 
-python3 - "$MCP_PORT" "$log" <<'PY'
+rc=0
+python3 - "$MCP_PORT" "$log" <<'PY' || rc=$?
 import json
 import socket
 import sys
@@ -167,12 +179,9 @@ dump_log()
 print(f"FAIL: hot reload counter never reached 1 (last eval: {r})")
 sys.exit(1)
 PY
-rc=$?
 
 if [ "$rc" -ne 0 ]; then
   echo "       --- eve log tail ---"
   tail -n 30 "$log" 2>/dev/null | sed 's/^/       | /'
 fi
-kill "$pid" 2>/dev/null || true
-wait "$pid" 2>/dev/null || true
 exit "$rc"

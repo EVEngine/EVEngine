@@ -123,7 +123,7 @@ auto ranked = pipeline.executePreset(ctx, "sensing.builtin.coneSelect");
 | World | `queryPositions` | 圆环位置候选与距离评分，返回拥有型结果；可选 LOS。 |
 | World | `setSpatialIndexEnabled` / `spatialIndexEnabled` / `debugLastQueryJson` | 可选空间广相与上次查询调试 JSON。 |
 | World | `snapshotJson` / `restoreJson` | 确定性快照或事务性恢复 Result。 |
-| `SensingCandidate` | `getId()` / `getX()` / `getY()` / `getDistance()` | `resultAt` 返回的只读候选字段。 |
+| `SensingCandidate` | `getId()` / `getX()` / `getY()` / `getDistance()` | `resultAt` 返回只读快照，后续查询、恢复或世界释放不会影响已取得的快照。 |
 | 管线 | `TargetingPipeline::withBuiltins` / `registerTask` / `registerPreset` / `execute` / `executePreset` | C++ Preset 注册与执行。 |
 
 **源码：** [`src/modules/sensing/`](../../../src/modules/sensing/)  
@@ -220,8 +220,8 @@ if (result.ok && result.value.ranked.len() > 0) {
 ### 旧 Preset 的兼容行为
 
 `TargetingPipeline::compile()` 返回拥有任务引用的 `TargetingPlan`；`registerPreset` 编译后
-事务替换注册计划，已持有的旧计划继续使用旧定义。旧任务仍保持顺序，不参与环境测试优化。
-Select 的 min/maxCount 延后到管线末尾；显式 truncate 必须是最后一步。
+事务替换注册计划。任务回调替换同名 preset 时，本次执行继续使用旧计划，下一次执行使用新计划。旧任务仍保持顺序，不参与环境测试优化。
+Select 的 min/maxCount 和 countPolicy 在管线末尾应用。严格策略在最终数量超出区间时失败，截断策略保留排序后的前 maxCount 项。显式 truncate 必须是最后一步。
 Select 只调用 `collectCandidates`，不再提前排序、截断或发布 World 结果。
 无显式排序的旧管线在末尾按距离排序；仅配置 truncate 时，在截断前补上距离排序。
 `SensingWorld::executePreset()` 只在整条成功后发布。
@@ -260,15 +260,20 @@ eve.provider.publishFor("eve.sensing.ISensingCandidateProvider", "game.candidate
 要点：
 
 - **位置一律自带 `space`，且必须与 `query.space` 一致**。格子与世界单位不可互换，不一致时本次查询
-  返回 `Unsupported`（提示显式换算），而不是猜一个单位。格子坐标必须是整数。
+  返回 `Unsupported`（提示显式换算），而不是猜一个单位。格子坐标必须是有符号 32 位整数。世界坐标必须落在有限 `float` 的可表示范围内。
 - `domain` 缺省 `neutral`，`tags`/`zones` 缺省为空；`zones` 用 `LogicalId` 文本（如 `arena:central`）。
 - **可见性与数量策略不由提供方负责**：`lineOfSight` / `minCount` / `maxCount` / `countPolicy` 是
   消费者的策略，不会下发；脚本只返回粗筛候选，过滤与排序由消费者完成。
+- 数量约束按通过筛选的唯一 SubjectRef 计算。严格计数保留提供方的首次出现顺序；截断取每个
+  SubjectRef 最近的可用位置，再按距离和规范 UUID 顺序取所需数量。
 - `query.area` 是可选的空间约束，形状有 `circle2d` / `box2d` / `sphere3d` / `box3d` / `cone2d` /
   `gridBox2d` / `gridBox3d`；字段见 `SensingScriptCandidateSeam.h`。
 - 失败不静默：脚本没实现该方法 → `Unsupported`；脚本抛错 → 查询失败（`Failed`）；答案形状不对
   （不是数组、主体不是规范 uuid、坐标不是数）→ `Rejected`。发布脚本 sink 会顶掉原生提供方，并在
   `eve.log` 里留一行 `warn`。
+
+- `queryCandidates` 是同步的。回调可以卸载自己，并以同一名称发布新提供方。当前查询仍使用本次回调返回的候选，
+  后续查询使用新发布的实例。这些操作与 VM 在同一线程上执行，VM 在所有进行中的查询结束并撤回发布后销毁。
 
 ## 二维投影索引与三维感知
 
@@ -280,6 +285,7 @@ eve.provider.publishFor("eve.sensing.ISensingCandidateProvider", "game.candidate
 `SpatialIndexKind`。二维索引不会删除高度。C++ `QuerySpec.axes` 独立选择距离度量：
 XY / XZ / YZ 平面距离，或 XYZ 三维距离。`QueryCircle`、`QueryBox`、`QueryCone`
 的两轴坐标跟随 axes；`QuerySphere` 始终使用真实 XYZ。XYZ 查询接受球体或无形状的距离范围。
+无界查询若有通过初筛的候选距离超过有限 `float` 范围，返回结构化错误，并保留上次已发布的结果。
 
 索引与查询平面不兼容、查询没有有限范围或覆盖格子过多时，查询执行完整事实扫描，
 保留同一精确过滤规则，`debugLastQueryJson().spatial.used` 为 false；不会漏掉候选。
@@ -338,10 +344,14 @@ request 包含 contexts（`{name,locations:[{space,x,y,z}]}` 数组）和 input
 
 ### 状态与生命周期
 
-世界快照 `eve.sensing.world` 写入 v2，保存 Z；v1 恢复时 Z=0。未知新版本拒绝，未知字段忽略。
+世界快照 `eve.sensing.world` 写入 v3，保存 XYZ 和有限的 `pathProgress`、`strength` 排名指标。
+v1 恢复时 Z=0，v1/v2 的两项排名指标迁移为零。未知版本拒绝，未知字段忽略。
 恢复先验证并重建索引，再整体替换事实；失败保留原世界和原索引。索引配置属于进程策略，
 恢复保留接收世界的配置。结果和 NPC 感知事实为拥有型值；复制后可跨后续查询保留。
 所有世界访问均在所属模拟线程；LOS 回调不得修改或重入该世界。
+原生 `SensingWorldCandidateProvider` 在调用阵营关系回调之前获取当前批的候选事实快照。回调里
+修改的世界事实或替换的阵营规则在后续查询生效。阵营名称仅在该次回调中借用，回调异常转换为
+`Failed` 诊断。
 
 本次接口边界遵循 R-BOUND-1..4、R-FACE-1..6、R-MECH-1/2/4、R-COST-1..5：
 spatial 是现有硬链接依赖，physics 仍通过消费方 LOS 接口注入；没有新的 ECS 根、Link、事件或

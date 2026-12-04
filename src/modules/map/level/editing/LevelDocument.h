@@ -60,7 +60,14 @@ struct LevelLayer {
  */
 class EVENGINE_API_DOMAINS LevelDocument {
 public:
-    /** @brief Level document. */
+    /**
+     * @brief Create an empty level with finite, positive world-space tile dimensions.
+     * @param width Number of columns.
+     * @param height Number of rows.
+     * @param tileWidth Width of one tile in world pixels.
+     * @param tileHeight Height of one tile in world pixels.
+     * @throws eve::Exception for non-positive dimensions or non-finite tile sizes.
+     */
     LevelDocument(int width = 1, int height = 1, float tileWidth = 32.f, float tileHeight = 32.f);
 
     // std::vector<LevelLayer> holds a unique_ptr member, so the implicit copy
@@ -74,7 +81,14 @@ public:
     /** @brief Operator =. */
     LevelDocument& operator=(LevelDocument&&)      = default;
 
-    /** @brief Changes map dimensions and resizes all tile layers. */
+    /**
+     * @brief Resize all tile layers and map dimensions together, preserving the tile buffer identities.
+     * @param width New column count.
+     * @param height New row count.
+     * @throws eve::Exception for invalid dimensions or an unrepresentable tile layer.
+     * @note A failure preparing any layer leaves the live document unchanged.
+     * @cost Stages a replacement grid and copies the overlap for each changed tile layer.
+     */
     void               resize(int width, int height);
     /** @brief Returns the width. */
     int                getWidth() const { return width_; }
@@ -84,7 +98,12 @@ public:
     float              getTileWidth() const { return tileWidth_; }
     /** @brief Returns the tile height. */
     float              getTileHeight() const { return tileHeight_; }
-    /** @brief Sets the tile size. */
+    /**
+     * @brief Set the world-space tile size without changing existing grids.
+     * @param width Finite, positive tile width in world pixels.
+     * @param height Finite, positive tile height in world pixels.
+     * @throws eve::Exception for non-finite or non-positive tile sizes.
+     */
     void               setTileSize(float width, float height);
     /** @brief Sets the orientation. */
     void               setOrientation(const std::string& orientation);

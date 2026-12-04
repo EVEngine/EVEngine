@@ -43,7 +43,7 @@ case "$PLAT" in
   win32)           RUNTIME="eve.exe" ;;
   linux|macosx)    RUNTIME="eve" ;;
   android|ios)     RUNTIME="" ;;   # verified by target-specific gates below
-  *) echo "SKIP: no host runtime to test for platform '$PLAT'"; exit 0 ;;
+  *) echo "ERROR: unsupported SDK test platform '$PLAT'" >&2; exit 1 ;;
 esac
 
 fail() { echo "ERROR: $*" >&2; exit 1; }

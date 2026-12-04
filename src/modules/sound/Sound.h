@@ -35,7 +35,13 @@ public:
     Decoder *newDecoder(Data *data, int bufferSize = 16384);
     /** @brief Fully decodes data into a SoundData buffer. */
     SoundData *newSoundData(Data *data);
-    /** @brief Fully decodes a Decoder into a SoundData buffer. */
+    /**
+     * @brief Decodes from the decoder's current position until end of stream.
+     * @param decoder Borrowed decoder used synchronously on its owning thread.
+     * @return Caller-owned PCM on success.
+     * @throws eve::Exception if the decoder is null or stops before reaching end of stream.
+     * @cost Linear in the remaining decoded bytes, which are held in memory.
+     */
     SoundData *newSoundDataFromDecoder(Decoder *decoder);
     /**
      * @brief Decodes a sound file from a VFS path through the unified resource

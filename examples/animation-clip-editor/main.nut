@@ -5,7 +5,6 @@ persist animUi = {
     workspace = null, clip = null, mouseDown = false,
     status = "Loading preview clip...",
     presenter = null,
-    frame = 0, screenshotSaved = false,
 };
 
 function requireResult(result, context) {
@@ -191,11 +190,6 @@ eve_render = function() {
     drawPose();
     drawDopeSheet();
     ui.beginFrameAndRender();
-    animUi.frame += 1;
-    if (!animUi.screenshotSaved && animUi.frame > 90 && gfx.saveFramePng("animation-clip-editor.png")) {
-        animUi.screenshotSaved = true;
-        print("animation-clip-editor: saved animation-clip-editor.png\n");
-    }
 };
 
 eve_quit = function() { if (animUi.presenter != null) animUi.presenter.close(); };

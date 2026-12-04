@@ -28,3 +28,5 @@ asset 是原生资源包层，**没有通用 `eve.Asset()` 脚本加载器**。�
 命令行真实入口见 [AssetCommand.cpp](../../../src/modules/asset/import/AssetCommand.cpp)，
 资源层实现见 [asset](../../../src/modules/asset/)，
 验证用例见 [test](../../../test/) 下 asset_package、asset_cook 与 asset_unity_import 系列。
+
+EVPACK 的 `maximumChunkBytes` 限制单块存储大小，使用压缩时按压缩后的字节数计算。`maximumDecodedBytes` 限制各块解码后的总字节数。

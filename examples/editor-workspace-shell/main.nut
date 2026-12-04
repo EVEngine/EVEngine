@@ -11,34 +11,31 @@ persist shell = {
 function ensureWorkspace() {
     if (shell.workspace != null) return;
     local editor = eve.Editor();
-    shell.workspace = editor.newWorkspace("demo.shell", "Workspace Layout Shell");
-    shell.workspace.registerPanel("assets", "Assets", "left", 0);
-    shell.workspace.setPanelCapability("assets", "demo.shell");
-    shell.workspace.setPanelContext("assets", "list");
-    shell.workspace.registerPanel("viewport", "Viewport", "center", 0);
-    shell.workspace.setPanelCapability("viewport", "demo.shell");
-    shell.workspace.setPanelContext("viewport", "preview");
-    shell.workspace.registerPanel("inspector", "Inspector", "right", 0);
-    shell.workspace.setPanelCapability("inspector", "demo.shell");
-    shell.workspace.setPanelContext("inspector", "inspector");
-    shell.workspace.registerPanel("timeline", "Timeline", "bottom", 0);
-    shell.workspace.setPanelCapability("timeline", "demo.shell");
-    shell.workspace.setPanelContext("timeline", "timeline");
-    shell.workspace.registerPanel("history", "History", "bottom", 1);
-    shell.workspace.setPanelCapability("history", "demo.shell");
-    shell.workspace.setPanelContext("history", "history");
-    shell.workspace.activatePanel("viewport");
-    shell.workspace.setMode("edit");
+    local workspace = editor.newWorkspace("demo.shell", "Workspace Layout Shell");
+    local panels = [
+        ["assets", "Assets", "left", 0, "list"],
+        ["viewport", "Viewport", "center", 0, "preview"],
+        ["inspector", "Inspector", "right", 0, "inspector"],
+        ["timeline", "Timeline", "bottom", 0, "timeline"],
+        ["history", "History", "bottom", 1, "history"]
+    ];
+    foreach (panel in panels) {
+        local id = panel[0];
+        if (!workspace.registerPanel(id, panel[1], panel[2], panel[3]) ||
+            !workspace.setPanelCapability(id, "demo.shell") ||
+            !workspace.setPanelContext(id, panel[4]))
+            throw "Workspace panel setup failed: " + id;
+    }
+    if (!workspace.activatePanel("viewport") || !workspace.setMode("edit"))
+        throw "Workspace initial panel or mode selection failed";
+    shell.workspace = workspace;
 }
 
 function mountShell() {
     ensureWorkspace();
     if (shell.uiEditor == null) shell.uiEditor = eve.UiEditorModule();
     local ok = shell.uiEditor.mountWorkspaceShell(ui, shell.workspace, "workspace-shell");
-    if (!ok) {
-        shell.status = "mount failed";
-        return;
-    }
+    if (!ok) throw "Workspace shell mount failed";
     shell.revision = shell.workspace.getRevision();
     shell.status = "Fixed shell mounted (not freely draggable)";
 }
@@ -85,7 +82,7 @@ function buildManualChrome() {
     ui.end();
     ui.end();
     ui.end();
-    ui.mountBuildAs("manual-shell");
+    if (!ui.mountBuildAs("manual-shell")) throw "Manual shell mount failed";
     ui.setHostMovable(false);
     ui.setHostResizable(false);
     ui.setHostSize(520.0, 420.0);
@@ -103,11 +100,11 @@ eve_update = function(dt) {
     while (click != "") {
         if (click == "manual-shell/manual-select") {
             shell.status = "Palette Select clicked";
-            ui.select("manual-shell");
+            if (!ui.select("manual-shell")) throw "Manual shell selection failed";
             ui.setText("manual-status-text", shell.status);
         } else if (click == "manual-shell/tab-a" || click == "manual-shell/tab-b") {
             shell.status = "Tab switched via layout component";
-            ui.select("manual-shell");
+            if (!ui.select("manual-shell")) throw "Manual shell selection failed";
             ui.setText("manual-status-text", shell.status);
         }
         click = ui.consumeClick();

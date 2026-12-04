@@ -18,7 +18,7 @@ persist venomFrame = 0
 persist venomCaptureIdx = 0
 persist venomCapturePending = false
 persist venomCaptureName = ""
-persist venomAutoMode = true
+persist venomAutoMode = config.autoCapture
 persist venomAutoHold = 0.0
 persist venomDone = false
 
@@ -26,10 +26,6 @@ venomAutoShots <- [0.0, 0.28, 0.55, 0.82, 1.0]
 venomCharacterHeight <- 1.80
 // Quaternius free Universal Base is bald (full hair is in the paid pack);
 // eyebrows/eyes still ship as separate meshes with the hair/eye textures.
-
-function keyJust(k) {
-    return key_just_pressed(k);
-}
 
 function pushUniforms() {
     venomShader.sendFloat("coverage", venomCoverage);
@@ -76,7 +72,6 @@ function addDroplet(seed) {
 }
 
 function buildCharacter() {
-    if (model3d == null) model3d = eve.Model3D();
     venomModel = model3d.newModelDataFromFile(
         "assets/quaternius/Superhero_Female_FullBody.gltf");
     if (venomModel == null)
@@ -96,14 +91,7 @@ function buildCharacter() {
         mat.setShader(venomShader);
         mat.setShadingModel("custom");
         mat.setRoughness(0.55);
-        // Keep authored albedo/normal if the importer bound them.
-        local texPath = venomModel.getMaterialTexturePath(
-            venomModel.getMaterialIndex(i), "base_color", 0);
-        if (texPath != "") {
-            local tex = gfx.newTextureFromFile("assets/quaternius/" + texPath);
-            part.setTexture(tex);
-            mat.setAlbedoTexture(tex);
-        }
+        // createRenderable owns imported material textures.
         venomParts.push(part);
     }
     if (venomParts.len() == 0)
@@ -205,7 +193,7 @@ eve_init = function() {
     pushUniforms();
     print("[venom] Quaternius Superhero Female (CC0)\n");
     print("[venom] Space play/pause | Left/Right scrub | R reset | P screenshot\n");
-    print("[venom] auto demo will capture coverage steps then exit\n");
+    if (venomAutoMode) print("[venom] auto demo will capture coverage steps then exit\n");
 };
 
 eve_update = function(dt) {
@@ -217,23 +205,23 @@ eve_update = function(dt) {
         venomYaw += dt * 0.22;
     orbitCamera();
 
-    if (keyJust("space")) venomPlaying = !venomPlaying;
-    if (keyJust("r") || keyJust("R")) {
+    if (key_just_pressed("space")) venomPlaying = !venomPlaying;
+    if (key_just_pressed("r")) {
         venomCoverage = 0.0;
         venomPlaying = true;
         venomAutoMode = false;
     }
-    if (keyJust("left")) {
-        venomCoverage = max(0.0, venomCoverage - 0.05);
+    if (key_just_pressed("left")) {
+        venomCoverage = clampf(venomCoverage - 0.05, 0.0, 1.0);
         venomPlaying = false;
         venomAutoMode = false;
     }
-    if (keyJust("right")) {
-        venomCoverage = min(1.0, venomCoverage + 0.05);
+    if (key_just_pressed("right")) {
+        venomCoverage = clampf(venomCoverage + 0.05, 0.0, 1.0);
         venomPlaying = false;
         venomAutoMode = false;
     }
-    if (keyJust("p") || keyJust("P"))
+    if (key_just_pressed("p"))
         requestShot(format("captures/venom-manual-%.0f.png", venomCoverage * 100.0));
 
     if (venomAutoMode) {

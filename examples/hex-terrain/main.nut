@@ -5,17 +5,22 @@ persist hexPitch = 0.62
 persist hexSeed = 20260825
 persist hexTime = 0.0
 
-function rebuildWorld() {
+function rebuildWorld(seed) {
     local paramsResult=procgen.newParams();
-    if(!paramsResult.ok){ print("hex terrain parameters failed: "+paramsResult.status.summary+"\n"); return; }
+    if(!paramsResult.ok) throw "hex terrain parameters: "+paramsResult.status.summary;
     local p=paramsResult.value;
-    p.setInt("width",38); p.setInt("height",28); p.setInt("seed",hexSeed);
+    p.setInt("width",38); p.setInt("height",28); p.setInt("seed",seed);
     p.setFloat("radius",0.62); p.setFloat("seaLevel",0.43);
     p.setFloat("heightScale",3.8); p.setInt("riverCount",6);
     p.setBool("decorations",true); p.setFloat("vegetationDensity",1.15);
     local meshResult=procgen.generateMesh("mesh.hexterrain",p,gfx);
-    if(!meshResult.ok){ print("hex terrain: "+meshResult.status.summary+"\n"); return; }
-    local mesh=meshResult.value;
+    if(!meshResult.ok) throw "hex terrain: "+meshResult.status.summary;
+    hexWorld.setMesh(meshResult.value);
+    hexSeed=seed;
+    print("hex-terrain generated seed="+hexSeed+"\n");
+}
+
+eve_init=function(){
     // Both stages ship as committed SPIR-V, so the example needs no runtime
     // compiler. Regenerate with
     //   glslc -o shaders/hex_terrain.vert.spv shaders/hex_terrain.vert
@@ -23,13 +28,13 @@ function rebuildWorld() {
     local loaded=gfx.loadMeshShaderSpv("shaders/hex_terrain.vert.spv",
                                        "shaders/hex_terrain.frag.spv");
     if(!loaded.ok) throw "hex-terrain: shader unavailable: "+loaded.status.summary;
-    local shader=loaded.value;
-    hexWorld=eve.Renderable3D(); hexWorld.setMesh(mesh); hexWorld.setShader(shader);
-    hexWorld.setTint(1.0,1.0,1.0,1.0); hexWorld.setCastShadow(true);
-}
-
-eve_init=function(){
-    rebuildWorld();
+    if(hexWorld==null) {
+        hexWorld=eve.Renderable3D();
+        hexWorld.setTint(1.0,1.0,1.0,1.0);
+        hexWorld.setCastShadow(true);
+    }
+    hexWorld.setShader(loaded.value);
+    rebuildWorld(hexSeed);
     hexCamera=eve.Camera3D(); hexCamera.setFov(45.0); hexCamera.setAmbient(0.36,0.40,0.46);
     hexCamera.setClipPlanes(0.1, 180.0);
     hexCamera.setActive(true);
@@ -40,7 +45,10 @@ eve_init=function(){
 eve_update=function(dt){
     hexTime+=dt;
     gfx.setCloudShadows(0.22,5.5,hexTime,0.35,0.38,0.56,0.65);
-    if(key_just_pressed("r")||key_just_pressed("R")){hexSeed=procgen.randomSeed();rebuildWorld();}
+    if(key_just_pressed("r","R")) {
+        try { rebuildWorld(procgen.randomSeed()); }
+        catch (error) { print("hex-terrain retained current island: "+error+"\n"); }
+    }
     hexYaw+=dt*0.045;
     local cx=17.2,cz=14.8,dist=54.0;
     hexCamera.setEye(cx+dist*cos(hexPitch)*sin(hexYaw),dist*sin(hexPitch)+7.0,

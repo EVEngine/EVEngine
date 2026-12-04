@@ -91,8 +91,8 @@ public:
     float getFloat(const std::string& path) const;
 
 private:
-    [[nodiscard]] ui_editing::Result<void> commit(
-        ui_editing::Result<ui_editing::DomainOperation> operation, std::string label);
+    [[nodiscard]] ui_editing::Result<void> commit(ui_editing::Result<ui_editing::DomainOperation> operation,
+                                                  std::string label, std::string preferredId = {});
     [[nodiscard]] ui_editing::Result<void> refreshPreview();
     editor::SelectionSnapshot selection() const;
     /**

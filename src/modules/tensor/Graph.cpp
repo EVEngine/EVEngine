@@ -4,12 +4,14 @@
 #include "tensor/Optimizer.h"
 #include "tensor/Quant.h"
 #include "tensor/TF.h"
+#include "tensor/TensorOpShapeInternal.h"
 
 #include "common/Exception.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <span>
 
 namespace eve::tensor {
 
@@ -60,6 +62,13 @@ int normalizeAxisChecked(int axis, int rank) {
     if (axis < 0) axis += rank;
     if (axis < 0 || axis >= rank) throw eve::Exception("Func: axis out of range");
     return axis;
+}
+
+void validateGraphInputs(const Graph &graph, std::span<const Tensor *const> inputs) {
+    for (const Tensor *input : inputs) {
+        if (!input) throw Exception("Func: null input");
+        if (input->isSymbolic() && input->graph() != &graph) throw Exception("Func: tensor from another graph");
+    }
 }
 
 int convOutSize(int inSize, int kernel, int stride, int pad) {
@@ -176,6 +185,9 @@ Tensor *Func::emitBinary(OpType type, const Tensor *a, const Tensor *b) {
 }
 
 Tensor *Func::emitTernary(OpType type, const Tensor *a, const Tensor *b, const Tensor *c) {
+    if (type == OpType::Where) shape_internal::requireWhereShape(a, b, c);
+    const Tensor *const inputs[] = {a, b, c};
+    validateGraphInputs(graph_, inputs);
     int ia = ensureNode(a);
     int ib = ensureNode(b);
     int ic = ensureNode(c);
@@ -381,17 +393,12 @@ Tensor *Func::emitPool(OpType type, const Tensor *x, int ksize, int stride, int 
 }
 
 Tensor *Func::emitEmbedding(const Tensor *table, const Tensor *indices) {
+    const auto          dimensions = shape_internal::embeddingShape(table, indices);
+    const Tensor *const inputs[]   = {table, indices};
+    validateGraphInputs(graph_, inputs);
     int it = ensureNode(table);
     int ii = ensureNode(indices);
-    const auto &nt = graph_.node(it);
-    const auto &ni = graph_.node(ii);
-    if (nt.rank != 2) throw eve::Exception("Func.embedding: table rank 2 required");
-    if (ni.rank < 1 || ni.rank + 1 > Tensor::kMaxRank)
-        throw eve::Exception("Func.embedding: index rank out of range");
-    int od[Tensor::kMaxRank] = {};
-    for (int k = 0; k < ni.rank; ++k) od[k] = ni.dims[k];
-    od[ni.rank] = nt.dims[1];
-    auto n = makeShapeNode(OpType::Embedding, od, ni.rank + 1);
+    auto n  = makeShapeNode(OpType::Embedding, dimensions.data(), indices->getRank() + 1);
     n.in0  = it;
     n.in1  = ii;
     int id = graph_.addNode(std::move(n));
@@ -399,36 +406,16 @@ Tensor *Func::emitEmbedding(const Tensor *table, const Tensor *indices) {
 }
 
 Tensor *Func::emitConcat(const Tensor *const *ins, int n, int axis) {
-    if (!ins || n < 2 || n > 4) throw eve::Exception("Func.concat: 2..4 inputs required");
+    const auto shape = shape_internal::concatShape(ins, n, axis);
+    validateGraphInputs(graph_, {ins, static_cast<std::size_t>(n)});
     int ids[4] = {};
-    const GraphNode *ns[4] = {};
-    // Importing an eager input may reallocate the graph's node array.
     for (int k = 0; k < n; ++k) ids[k] = ensureNode(ins[k]);
-    for (int k = 0; k < n; ++k) {
-        ns[k]  = &graph_.node(ids[k]);
-        if (ns[k]->rank != ns[0]->rank)
-            throw eve::Exception("Func.concat: rank mismatch");
-    }
-    axis = normalizeAxisChecked(axis, ns[0]->rank);
-    int od[Tensor::kMaxRank] = {};
-    for (int k = 0; k < ns[0]->rank; ++k) {
-        if (k == axis) {
-            int total = 0;
-            for (int t = 0; t < n; ++t) total += ns[t]->dims[k];
-            od[k] = total;
-        } else {
-            od[k] = ns[0]->dims[k];
-            for (int t = 1; t < n; ++t)
-                if (ns[t]->dims[k] != od[k])
-                    throw eve::Exception("Func.concat: dims mismatch on axis %d", k);
-        }
-    }
-    auto g = makeShapeNode(OpType::Concat, od, ns[0]->rank);
+    auto g = makeShapeNode(OpType::Concat, shape.dimensions.data(), shape.rank);
     g.in0 = ids[0];
     g.in1 = ids[1];
     if (n > 2) g.in2 = ids[2];
     if (n > 3) g.in3 = ids[3];
-    g.i0 = axis;
+    g.i0   = shape.axis;
     int id = graph_.addNode(std::move(g));
     return makeSymbolicFromNode(id);
 }
@@ -516,30 +503,20 @@ Tensor *Func::emitCast(const Tensor *x, DType dtype) {
 
 Tensor *Func::emitSdpa(const Tensor *q, const Tensor *k, const Tensor *v, const Tensor *mask,
                        float scale) {
+    shape_internal::requireSdpaShape(q, k, v, mask);
+    const Tensor *const inputs[] = {q, k, v, mask};
+    validateGraphInputs(graph_, {inputs, mask ? 4U : 3U});
     int iq = ensureNode(q);
     int ik = ensureNode(k);
     int iv = ensureNode(v);
     const int   im = mask ? ensureNode(mask) : -1;
     const auto &nq = graph_.node(iq);
-    const auto &nk = graph_.node(ik);
-    const auto &nv = graph_.node(iv);
-    if (nq.rank != 4 || nk.rank != 4 || nv.rank != 4)
-        throw eve::Exception("Func.sdpa: rank 4 required");
-    if (nq.dims[0] != nk.dims[0] || nq.dims[1] != nk.dims[1] ||
-        nq.dims[3] != nk.dims[3] || nk.dims[2] != nv.dims[2] || nq.dims[3] != nv.dims[3])
-        throw eve::Exception("Func.sdpa: q/k/v shape mismatch");
     auto n = makeShapeNode(OpType::ScaledDotProductAttention, nq.dims, 4);
     n.in0  = iq;
     n.in1  = ik;
     n.in2  = iv;
     n.s0   = scale;
-    if (mask) {
-        const auto &nm = graph_.node(im);
-        if (nm.rank != 4 || nm.dims[0] != nq.dims[0] || nm.dims[1] != nq.dims[1] ||
-            nm.dims[2] != nq.dims[2] || nm.dims[3] != nk.dims[2])
-            throw eve::Exception("Func.sdpa: mask shape mismatch");
-        n.in3 = im;
-    }
+    n.in3          = im;
     int id = graph_.addNode(std::move(n));
     return makeSymbolicFromNode(id);
 }

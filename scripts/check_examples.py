@@ -39,6 +39,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Mapping
 import utf8_stdio
+from squirrel_source import mask_squirrel
 
 REPO = Path(__file__).resolve().parent.parent
 EXAMPLES_DIR = REPO / "examples"
@@ -62,7 +63,7 @@ NON_RUNNABLE_EXAMPLES: Mapping[str, str] = {
 
 # ``config = { ... }`` / ``config <- { ... }`` or a direct field assignment.
 CONFIG_ASSIGN_RE = re.compile(r"^\s*config\s*(?:<-|=)(?!=)", re.MULTILINE)
-CONFIG_FIELD_RE = re.compile(r"^\s*config\.[A-Za-z_]", re.MULTILINE)
+CONFIG_FIELD_RE = re.compile(r"^\s*config\.[A-Za-z_]\w*\s*(?:<-|=)(?!=)", re.MULTILINE)
 INDEX_LINK_RE = re.compile(r"\]\(([^)]+?)/README\.md\)")
 HEADING_RE = re.compile(r"^#\s+(.+?)\s*$", re.MULTILINE)
 
@@ -117,7 +118,8 @@ def linked_examples(index_text: str) -> list[str]:
 
 def assigns_config_table(config_text: str) -> bool:
     """True when ``config.nut`` actually overrides the engine ``config`` table."""
-    return bool(CONFIG_ASSIGN_RE.search(config_text) or CONFIG_FIELD_RE.search(config_text))
+    masked = mask_squirrel(config_text)
+    return bool(CONFIG_ASSIGN_RE.search(masked) or CONFIG_FIELD_RE.search(masked))
 
 
 def read_text(path: Path) -> str:
@@ -227,9 +229,9 @@ def missing_index_rows(root: Path = REPO) -> list[str]:
 def changed_example_dirs(base: str, root: Path = REPO) -> list[str]:
     """Example directory names added or modified between ``base`` and HEAD."""
     result = subprocess.run(
-        ["git", "diff", "--name-only", f"{base}...HEAD", "--", "examples"],
+        ["git", "diff", "--name-only", "-z", f"{base}...HEAD", "--", "examples"],
         cwd=root,
-        check=False,
+        check=True,
         capture_output=True,
         text=True,
         # git writes UTF-8; the locale default (cp936 on a Chinese Windows)
@@ -237,11 +239,9 @@ def changed_example_dirs(base: str, root: Path = REPO) -> list[str]:
         encoding="utf-8",
         errors="replace",
     )
-    if result.returncode != 0:
-        return []
     names: set[str] = set()
-    for line in result.stdout.splitlines():
-        parts = Path(line.strip()).parts
+    for line in result.stdout.split("\0"):
+        parts = Path(line).parts
         if len(parts) >= 2 and parts[0] == "examples":
             names.add(parts[1])
     return sorted(names)

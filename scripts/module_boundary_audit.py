@@ -26,32 +26,24 @@ import argparse
 import json
 import os
 import re
+import shlex
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import check_module_manifest
+from cpp_source import mask_comments, mask_cpp
 import utf8_stdio
 
 REPO = Path(__file__).resolve().parent.parent
 SRC = REPO / "src"
 
-DECLARE_OPEN = "eve_declare_module("
 SOURCE_SUFFIXES = (".h", ".hpp", ".cpp", ".cc")
 
-VALUE_KEYS = {
-    "NAME",
-    "DIR",
-    "LAYER",
-    "LIB",
-    "SCRIPT",
-    "SLOT",
-    "DEPS",
-    "OPTIONAL_DEPS",
-    "THIRDPARTY",
-    "GROUP",
+MANIFEST_KEYWORDS = {
+    "NAME", "DIR", "LAYER", "LIB", "SCRIPT", "SLOT", "DEPS",
+    "OPTIONAL_DEPS", "THIRDPARTY", "GROUP", "REQUIRED", "CORE", "HEADER_ONLY",
 }
-FLAG_KEYS = {"REQUIRED", "CORE", "HEADER_ONLY"}
 
 # Files that *define* the capability primitives rather than use them.
 PRIMITIVE_FILES = {SRC / "engine" / "common" / "Capability.h"}
@@ -65,14 +57,18 @@ CONVENIENCE_DEF_FILES = {
 # Signals.
 # --------------------------------------------------------------------------
 
-CAP_DECL = re.compile(r'capabilityName\s*=\s*"([^"]+)"')
+CAP_DECL = re.compile(r'\bcapabilityName\s*=\s*"([^"]+)"')
 CLASS_DECL = re.compile(r"\b(?:class|struct)\s+")
 CAP_NAME = r"([A-Za-z_]\w*(?:::\w+)*)"
-CAP_PROVIDE = re.compile(rf"cap::(provide|addListener|revoke|removeListener)\s*<\s*{CAP_NAME}")
+CAP_PROVIDE = re.compile(rf"\bcap::(provide|addListener)\s*<\s*{CAP_NAME}")
 CAP_CONSUME = re.compile(
-    rf"cap::(query|forEach|forEachUntil|listenerCount|listenerAt)\s*<\s*{CAP_NAME}"
+    rf"\bcap::(query|forEach|forEachUntil|listenerCount|listenerAt)\s*<\s*{CAP_NAME}"
 )
-CAP_RAW = re.compile(r"cap::detail::(provideRaw|queryRaw)\s*\(\s*\"([^\"]+)\"")
+CAP_RAW = re.compile(r'\bcap::detail::(provideRaw|queryRaw)\s*\(\s*"([^"]+)"')
+OWNED_TYPE = rf"\bcap::OwnedProviderRegistry\s*<\s*{CAP_NAME}\s*>"
+OWNED_CALL = re.compile(rf"{OWNED_TYPE}\s*::\s*(provide|acquire)\s*\(")
+OWNED_ALIAS = re.compile(rf"\busing\s+([A-Za-z_]\w*)\s*=\s*(?:eve::)?{OWNED_TYPE}\s*;")
+OWNED_ALIAS_CALL = re.compile(r"\b([A-Za-z_]\w*)\s*::\s*(provide|acquire)\s*\(")
 CONVENIENCE = re.compile(
     r"\b(getModInst|requireModInst|ModuleManager::getInstance|ModuleManager::get\s*<)"
 )
@@ -82,7 +78,7 @@ CONVENIENCE = re.compile(
 # (ECS recall).  Still open: A7 (OBSERVER conflates eve::Observer with
 # eve::rx::Observer -> 123/220 inflation), A8 (SCRIPT_BIND counts
 # `expose(ssq::Table` while the enforced surface is `addFunc`, ~8901 sites),
-# A9 (only cap::query<X> counts as consumption, missing interfaces taken as
+# A9 (registration and lookup syntax misses interfaces taken as
 # parameter types or base classes), A2 (LINK still matches read-only `LinkOps`
 # uses), A3/A5/A6 (entry coverage is unenforced; see the ledger).
 SCRIPT_BIND = re.compile(r"\b(SSQ_REG|SSQ_TABLE|expose\s*\(\s*ssq::Table)")
@@ -94,10 +90,6 @@ LINK = re.compile(r"\b(LinkKind|registerLinkKind|linkKindFor)\b")
 # NpcAiSystemContract), which the old \bSystemContract\b could not match.
 ECS = re.compile(
     r"\b(\w*SystemContract|registerSystem|regSystem|\w*SystemContracts)\b"
-)
-BANNED_HOT = re.compile(
-    r"(\bgetModInst\s*\(|\brequireModInst\s*\(|ModuleManager::getInstance|"
-    r"cap::query\s*<|cap::forEach\s*<|cap::forEachUntil\s*<)"
 )
 HOMEMADE_REGISTRY = re.compile(
     r"\b(registerProvider|addProvider|removeProvider|unregisterProvider|"
@@ -138,32 +130,11 @@ INTERNAL_DIR_HINTS = ("detail", "internal", "impl", "private")
 # --------------------------------------------------------------------------
 
 
-def strip_comments(text: str) -> str:
-    """Blank out comment bodies while preserving offsets and line numbers."""
-    out = list(text)
-    i, n = 0, len(text)
-    while i < n:
-        if text.startswith("//", i):
-            j = text.find("\n", i)
-            j = n if j < 0 else j
-            for k in range(i, j):
-                out[k] = " "
-            i = j
-        elif text.startswith("/*", i):
-            j = text.find("*/", i + 2)
-            j = n if j < 0 else j + 2
-            for k in range(i, j):
-                if out[k] != "\n":
-                    out[k] = " "
-            i = j
-        elif text[i] == '"':
-            i += 1
-            while i < n and text[i] != '"':
-                i += 2 if text[i] == "\\" else 1
-            i += 1
-        else:
-            i += 1
-    return "".join(out)
+def literal_matches(pattern: re.Pattern, sf: SourceFile):
+    """Match literal-bearing syntax only where its prefix is actual C++."""
+    for match in pattern.finditer(sf.with_literals):
+        if not sf.code[match.start()].isspace():
+            yield match
 
 
 def attributed_class(text: str, pos: int) -> str | None:
@@ -189,22 +160,20 @@ class SourceFile:
     path: Path
     rel: str
     raw: str
-    code: str
+    code: str = field(init=False)
+    with_literals: str = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.code = mask_cpp(self.raw)
+        self.with_literals = mask_comments(self.raw)
 
 
 @dataclass
 class Module:
     name: str
     layer: str = ""
-    src_dir: str = ""
-    required: bool = False
-    deps: list[str] = field(default_factory=list)
     optional_deps: list[str] = field(default_factory=list)
-    groups: list[str] = field(default_factory=list)
-    scripts: list[str] = field(default_factory=list)
     root: Path | None = None
-    scan_dir: str = ""
-    base: Path | None = None
 
     declares: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))
     capability_keys: dict[str, str] = field(default_factory=dict)
@@ -222,7 +191,6 @@ class Module:
     cost_tags: int = 0
     loc: int = 0
     files: int = 0
-    source_paths: list[str] = field(default_factory=list)
     max_cpp: tuple[int, str] = (0, "")
 
     def rel_of(self, path: Path) -> str:
@@ -234,106 +202,45 @@ class Module:
 # --------------------------------------------------------------------------
 
 
-def _declare_bodies(text: str) -> list[str]:
-    bodies = []
-    pos = 0
-    while True:
-        start = text.find(DECLARE_OPEN, pos)
-        if start < 0:
-            return bodies
-        depth = 1
-        i = start + len(DECLARE_OPEN)
-        while i < len(text) and depth:
-            if text[i] == "(":
-                depth += 1
-            elif text[i] == ")":
-                depth -= 1
-            i += 1
-        bodies.append(text[start + len(DECLARE_OPEN) : i - 1])
-        pos = i
-
-
-def parse_manifests() -> list[Module]:
+def parse_manifests(manifest: Path | None = None) -> list[Module]:
     modules: list[Module] = []
-    by_name: dict[str, Module] = {}
-    for path in check_module_manifest.manifest_files(REPO / "cmake/module_manifest.cmake"):
-        text = path.read_text(encoding="utf-8", errors="replace")
-        text = re.sub(r"(?m)#.*$", "", text)
-        for body in _declare_bodies(text):
-            mod: Module | None = None
-            key: str | None = None
-            for token in body.split():
-                if token in FLAG_KEYS:
-                    key = token
-                    if token == "REQUIRED" and mod is not None:
-                        mod.required = True
-                    continue
-                if token in VALUE_KEYS:
-                    key = token
-                    continue
-                if key == "NAME":
-                    if token in by_name:
-                        raise SystemExit(f"duplicate module declaration: {token}")
-                    mod = Module(name=token)
-                    by_name[token] = mod
-                    modules.append(mod)
-                    key = None
-                elif mod is None:
-                    continue
-                elif key == "LAYER":
-                    mod.layer = token
-                elif key == "DIR":
-                    mod.src_dir = token
-                elif key == "DEPS":
-                    mod.deps.append(token)
-                elif key == "OPTIONAL_DEPS":
-                    mod.optional_deps.append(token)
-                elif key == "GROUP":
-                    mod.groups.append(token)
-                elif key == "SCRIPT":
-                    mod.scripts.append(token)
-            if mod is None:
-                raise SystemExit(f"unparsable eve_declare_module in {path}: {body[:80]!r}")
+    names: set[str] = set()
+    for path in check_module_manifest.manifest_files(manifest or REPO / "cmake/module_manifest.cmake"):
+        for block, line, _ in check_module_manifest.module_blocks(path):
+            tokens = shlex.split(block.partition("(")[2].rpartition(")")[0])
+            fields: dict[str, list[str]] = {}
+            current: list[str] | None = None
+            for token in tokens:
+                if token in MANIFEST_KEYWORDS:
+                    current = fields.setdefault(token, [])
+                elif current is not None:
+                    current.append(token)
+            if not fields.get("NAME"):
+                raise SystemExit(f"unparsable eve_declare_module in {path}:{line}")
+            name = fields["NAME"][0]
+            if name in names:
+                raise SystemExit(f"duplicate module declaration: {name}")
+            names.add(name)
+            directory = fields.get("DIR", [check_module_manifest.default_module_dir(name)])[0]
+            root = SRC / ("engine" if "CORE" in fields else "modules") / directory
+            modules.append(Module(name=name, layer=fields.get("LAYER", [""])[0],
+                                  optional_deps=fields.get("OPTIONAL_DEPS", []),
+                                  root=root if root.is_dir() else None))
     return modules
 
 
-def compute_scan_dirs(mods: list[Module]) -> None:
-    """Fill mod.scan_dir for every module, exactly as the build resolves it."""
-    for mod in mods:
-        mod.scan_dir = mod.src_dir or check_module_manifest.default_module_dir(mod.name)
-        if mod.name in ("common", "cmdline", "devtools"):
-            mod.base = SRC / "engine"
-        else:
-            mod.base = SRC / "modules"
+def nested_excludes(mods: list[Module]) -> dict[str, set[Path]]:
+    """Exact descendant roots owned by another module."""
+    roots = {mod.root for mod in mods if mod.root is not None}
+    return {mod.name: {root for root in roots if mod.root in root.parents} for mod in mods}
 
 
-def nested_excludes(mods: list[Module]) -> dict[str, set[str]]:
-    """Immediate child dirs of a module that belong to another module."""
-    out: dict[str, set[str]] = {}
-    for mod in mods:
-        prefix = mod.scan_dir + "/"
-        children = set()
-        for other in mods:
-            if other is mod:
-                continue
-            if other.base != mod.base or not other.scan_dir.startswith(prefix):
-                continue
-            children.add(other.scan_dir[len(prefix) :].split("/")[0])
-        out[mod.name] = children
-    return out
-
-
-def resolve_scan_root(mod: Module) -> Path | None:
-    cand = mod.base / mod.scan_dir
-    return cand if cand.is_dir() else None
-
-
-def load_sources(mod: Module, excludes: set[str]) -> list[SourceFile]:
+def load_sources(mod: Module, excludes: set[Path]) -> list[SourceFile]:
     assert mod.root is not None
     out: list[SourceFile] = []
     for dirpath, dirnames, filenames in os.walk(mod.root):
         dirnames[:] = [
-            d for d in dirnames if d not in {".git", "build"} and d not in excludes
+            d for d in dirnames if d not in {".git", "build"} and Path(dirpath, d) not in excludes
         ]
         for name in sorted(filenames):
             if not name.endswith(SOURCE_SUFFIXES):
@@ -343,11 +250,11 @@ def load_sources(mod: Module, excludes: set[str]) -> list[SourceFile]:
                 raw = path.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
-            out.append(SourceFile(path, mod.rel_of(path), raw, strip_comments(raw)))
+            out.append(SourceFile(path, mod.rel_of(path), raw))
     return sorted(out, key=lambda s: s.rel)
 
 
-def is_public_header(mod: Module, path: Path) -> bool:
+def is_header_candidate(mod: Module, path: Path) -> bool:
     if path.suffix not in (".h", ".hpp") or mod.root is None:
         return False
     parts = set(path.relative_to(mod.root).parts[:-1])
@@ -357,12 +264,13 @@ def is_public_header(mod: Module, path: Path) -> bool:
     return not any(hint in stem for hint in INTERNAL_DIR_HINTS)
 
 
-def context_has_cost(raw: str, pos: int, window: int = 1500) -> bool:
-    segment = raw[max(0, pos - window) : pos]
+def context_has_cost(raw: str, declaration_start: int, pos: int) -> bool:
+    segment = raw[declaration_start:pos]
     idx = segment.rfind("/**")
     if idx < 0:
         return False
-    return bool(COST_TAG.search(segment[idx:]))
+    end = segment.find("*/", idx + 3)
+    return end >= 0 and bool(COST_TAG.search(segment, idx, end))
 
 
 # --------------------------------------------------------------------------
@@ -372,7 +280,7 @@ def context_has_cost(raw: str, pos: int, window: int = 1500) -> bool:
 
 def collect_declarations(mod: Module, sources: list[SourceFile]) -> None:
     for sf in sources:
-        for m in CAP_DECL.finditer(sf.code):
+        for m in literal_matches(CAP_DECL, sf):
             owner = attributed_class(sf.code, m.start())
             if not owner:
                 continue
@@ -380,8 +288,10 @@ def collect_declarations(mod: Module, sources: list[SourceFile]) -> None:
             mod.capability_keys[owner] = m.group(1)
 
 
-def cost_candidates(mod: Module, sf: SourceFile) -> list[str]:
-    """Public APIs that return an owning container **by value** with no @cost.
+def cost_candidates(sf: SourceFile) -> list[str]:
+    """Header declaration candidates returning an owning container without @cost.
+
+    This syntax proxy does not determine C++ visibility or template instantiation.
 
     This is the whole-tree proxy for "expensive API with a cheap-looking
     shape". Reference/pointer returns are excluded: they borrow, so they cost
@@ -413,7 +323,7 @@ def cost_candidates(mod: Module, sf: SourceFile) -> list[str]:
             continue
         if ident == attributed_class(code, start):
             continue
-        if context_has_cost(sf.raw, start):
+        if context_has_cost(sf.raw, j + 1, start):
             continue
         out.append(f"{sf.rel}:{line_of(code, start)} {ident}")
     return out
@@ -435,35 +345,60 @@ def template_params(code: str) -> set[str]:
     return out
 
 
-def scan_module(mod: Module, sources: list[SourceFile], known: dict[str, str]) -> None:
+def scan_capabilities(mod: Module, sf: SourceFile, known: set[str], raw_names: dict[str, set[str]]) -> None:
+    parameters = template_params(sf.code)
+
+    def record(name: str, operation: str, pos: int, provides: bool) -> None:
+        short_name = name.split("::")[-1]
+        if short_name in parameters:
+            return
+        if short_name in known:
+            bucket = mod.provides if provides else mod.consumes
+            bucket[short_name].append(sf.rel)
+        else:
+            mod.unresolved_caps.append(f"{sf.rel}:{line_of(sf.code, pos)} {operation}<{name}>")
+
+    for rx, provides in ((CAP_PROVIDE, True), (CAP_CONSUME, False)):
+        for match in rx.finditer(sf.code):
+            operation, name = match.groups()
+            record(name, operation, match.start(), provides)
+
+    for match in literal_matches(CAP_RAW, sf):
+        operation, key = match.groups()
+        bucket = mod.provides if operation == "provideRaw" else mod.consumes
+        aliases = raw_names.get(key, set())
+        # Resolve a literal key only when it identifies one declared type.
+        bucket[next(iter(aliases)) if len(aliases) == 1 else key].append(sf.rel)
+
+    for match in OWNED_CALL.finditer(sf.code):
+        name, operation = match.groups()
+        record(name, operation, match.start(), operation == "provide")
+
+    # Ordinary same-file aliases cover the existing call sites. Scope,
+    # dependent aliases and aliases from other files require manual review.
+    owned_aliases: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    for match in OWNED_ALIAS.finditer(sf.code):
+        alias, name = match.groups()
+        owned_aliases[alias].append((match.end(), name))
+    for match in OWNED_ALIAS_CALL.finditer(sf.code):
+        alias, operation = match.groups()
+        names = {name for end, name in owned_aliases.get(alias, ()) if end <= match.start()}
+        if len(names) == 1:
+            record(next(iter(names)), operation, match.start(), operation == "provide")
+
+
+def scan_module(mod: Module, sources: list[SourceFile], known: set[str], raw_names: dict[str, set[str]]) -> None:
     for sf in sources:
         code, raw = sf.code, sf.raw
         mod.files += 1
-        mod.source_paths.append(sf.rel)
         mod.loc += code.count("\n") + 1
         if sf.path.suffix in (".cpp", ".cc"):
             lines = code.count("\n") + 1
             if lines > mod.max_cpp[0]:
                 mod.max_cpp = (lines, sf.rel)
 
-        skip_primitives = sf.path in PRIMITIVE_FILES
-
-        if not skip_primitives:
-            tparams = template_params(code)
-            for rx, bucket in ((CAP_PROVIDE, mod.provides), (CAP_CONSUME, mod.consumes)):
-                for m in rx.finditer(code):
-                    name = m.group(2).split("::")[-1]
-                    if name in tparams:
-                        continue  # a template parameter, not a named capability
-                    if name in known:
-                        bucket[name].append(sf.rel)
-                    else:
-                        mod.unresolved_caps.append(
-                            f"{sf.rel}:{line_of(code, m.start())} {m.group(1)}<{m.group(2)}>"
-                        )
-            for m in CAP_RAW.finditer(code):
-                bucket = mod.provides if m.group(1) == "provideRaw" else mod.consumes
-                bucket[m.group(2)].append(sf.rel)
+        if sf.path not in PRIMITIVE_FILES:
+            scan_capabilities(mod, sf, known, raw_names)
 
         for rx, bucket in (
             (SCRIPT_BIND, mod.script_binds),
@@ -496,8 +431,8 @@ def scan_module(mod: Module, sources: list[SourceFile], known: dict[str, str]) -
                     f"{sf.rel}:{line_of(code, m.start())} {m.group(1).strip()}"
                 )
 
-        if is_public_header(mod, sf.path):
-            mod.expensive_without_cost.extend(cost_candidates(mod, sf))
+        if is_header_candidate(mod, sf.path):
+            mod.expensive_without_cost.extend(cost_candidates(sf))
 
 
 def is_editor_satellite(mod: Module) -> bool:
@@ -582,7 +517,7 @@ def findings(mod: Module, matrix: dict) -> list[tuple[str, str]]:
     unconsumed = [
         c
         for c in sorted(mod.provides)
-        if not matrix[c]["consumed_by"] and not mod.consumes.get(c)
+        if not matrix[c]["consumed_by"]
     ]
     if unconsumed:
         out.append(("E1-DEAD", f"扫描未找到仓内消费方: {', '.join(unconsumed)}"))
@@ -697,25 +632,19 @@ def print_capabilities(mods: list[Module], matrix: dict) -> None:
 
 def print_findings(mods: list[Module], matrix: dict) -> None:
     by_id: dict[str, int] = defaultdict(int)
-    modules_hit = 0
-    for mod in mods:
-        items = findings(mod, matrix)
-        if not items:
-            continue
-        modules_hit += 1
+    reported = [(mod, findings(mod, matrix)) for mod in sorted(mods, key=lambda m: m.name)]
+    reported = [(mod, items) for mod, items in reported if items]
+    for _, items in reported:
         for cid, _ in items:
             by_id[cid] += 1
     print("信号仅供取证：CANDIDATE 需人工审查；UNVERIFIED 缺少运行证据；均不代表 FAIL。\n")
-    print(f"# 清单发现（{modules_hit}/{len(mods)} 个模块）\n")
+    print(f"# 清单发现（{len(reported)}/{len(mods)} 个模块）\n")
     print("| 检查项 | 命中模块数 |")
     print("| --- | --- |")
     for cid, n in sorted(by_id.items(), key=lambda kv: -kv[1]):
         print(f"| {cid} | {n} |")
     print()
-    for mod in sorted(mods, key=lambda m: m.name):
-        items = findings(mod, matrix)
-        if not items:
-            continue
+    for mod, items in reported:
         print(f"\n## {mod.name}  (L{mod.layer or '?'}, {mod.root.relative_to(REPO).as_posix() if mod.root else '?'})")
         for cid, detail in items:
             print(f"- [{finding_status(cid)}][{cid}] {detail}")
@@ -729,10 +658,7 @@ def main() -> int:
     args = ap.parse_args()
 
     mods = parse_manifests()
-    compute_scan_dirs(mods)
     excludes = nested_excludes(mods)
-    for mod in mods:
-        mod.root = resolve_scan_root(mod)
 
     sources: dict[str, list[SourceFile]] = {}
     for mod in mods:
@@ -740,11 +666,15 @@ def main() -> int:
             sources[mod.name] = load_sources(mod, excludes[mod.name])
             collect_declarations(mod, sources[mod.name])
 
-    known = {cap: mod.capability_keys[cap] for mod in mods for cap in mod.declares}
+    known = {cap for mod in mods for cap in mod.declares}
 
+    raw_names: dict[str, set[str]] = defaultdict(set)
+    for mod in mods:
+        for name, key in mod.capability_keys.items():
+            raw_names[key].add(name)
     for mod in mods:
         if mod.root is not None:
-            scan_module(mod, sources[mod.name], known)
+            scan_module(mod, sources[mod.name], known, raw_names)
 
     matrix = capability_matrix(mods)
 

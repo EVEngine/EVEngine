@@ -41,9 +41,10 @@ docs/dev/模型转换器插件设计.md  design doc
 ## Usage (Squirrel)
 
 ```squirrel
-plugins.load("build/modelconverter.dll");
+local loaded = plugins.loadPlugin("build/modelconverter.dll");
+if (!loaded.ok) throw loaded.code;
 mc <- eve.ModelConverter();
-mc.configure("tools/modelconverter/converters", "python", "tools/modelconverter/python");
+mc.configure("tools/modelconverter/converters", "python", "tools/modelconverter/python", "");
 
 local p = mc.newParams();
 p.setInt("seed", 1847);
@@ -56,7 +57,9 @@ if (mc.convert("stone", "box.obj", "out/stone.glb", "glb", p)) {
 ```
 
 Point `pythonExe` (2nd arg of `configure`) at a Python with `bpy` installed, e.g.
-`py -3.13` if `bpy` 5.x is installed there. Run the interactive demo as
+the path printed by `py -3.13 -c "import sys; print(sys.executable)"`.
+This parameter is one executable path; launcher arguments such as `py -3.13`
+must not be embedded in it. Run the interactive demo as
 `examples/model-converter`. `mc.check()` reports whether `bpy` is available so
 you can degrade gracefully when Blender isn't installed.
 

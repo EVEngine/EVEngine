@@ -27,9 +27,9 @@ persist lab = {
     }
 
 // --- 热重载试验台：改这个函数，保存，看小球运动立刻变化 ---
-function bounceDir(v, maxV) {
+function bounceDir(v, minV, maxV) {
     // 例如：把 0.85 改成 0.5 会让反弹衰减；改成 1.0 保持速度。
-    return (v < 0.0 || v > maxV) ? -0.85 : 1.0;
+    return (v < minV || v > maxV) ? -0.85 : 1.0;
 }
 
 function labLog(text) {
@@ -93,13 +93,17 @@ eve_update = function(dt) {
     lab.count += 1;
 
     // 小球运动：热改 bounceDir 后保存，立即按新行为运动。
-    lab.vx *= bounceDir(lab.x, config.width - 48.0);
-    lab.vy *= bounceDir(lab.y, config.height - 48.0);
+    local left = 20.0, top = 20.0;
+    local right = config.width - 20.0, bottom = config.height - 68.0;
     lab.x += lab.vx * dt;
     lab.y += lab.vy * dt;
+    lab.vx *= bounceDir(lab.x, left, right);
+    lab.vy *= bounceDir(lab.y, top, bottom);
+    lab.x = clampf(lab.x, left, right);
+    lab.y = clampf(lab.y, top, bottom);
 
     // 输入：空格触发演示错误。
-    if (keyboard.isDown("Space") || keyboard.isDown("space"))
+    if (key_just_pressed("space"))
         makeError();
 
     // UI 按钮：触发演示错误。

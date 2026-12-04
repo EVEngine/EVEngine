@@ -1,7 +1,9 @@
 #include "grid/GridProjection.h"
+#include "common/Exception.h"
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <utility>
 
 namespace eve::grid {
@@ -38,8 +40,8 @@ void cellToWorld(const GridConfig &cfg, int cx, int cy, float &px, float &py) {
         case GridLayout::Isometric:
         case GridLayout::IsometricZAsY:
             // 菱形投影（IsometricZAsY 在 v1 与 Isometric 同构，Z-as-Y 由平面轴承担）。
-            px = cfg.originX + float(cx - cy) * tw * 0.5f;
-            py = cfg.originY + float(cx + cy) * th * 0.5f;
+            px = cfg.originX + (float(cx) - float(cy)) * tw * 0.5f;
+            py = cfg.originY + (float(cx) + float(cy)) * th * 0.5f;
             break;
         case GridLayout::Staggered:
         case GridLayout::Hexagon: {
@@ -68,54 +70,60 @@ float cellToDepthY(const GridConfig &cfg, int cx, int cy) {
 
 void worldToCell(const GridConfig &cfg, float px, float py, int &cx, int &cy, int mapW,
                  int mapH) {
+    const double tw = static_cast<double>(cfg.cellW) + cfg.cellGapX;
+    const double th = static_cast<double>(cfg.cellH) + cfg.cellGapY;
+    if (!std::isfinite(px) || !std::isfinite(py) || !std::isfinite(cfg.originX) || !std::isfinite(cfg.originY) ||
+        !std::isfinite(tw) || !std::isfinite(th) || tw <= 0.0 || th <= 0.0 || !std::isfinite(cfg.hexSideLength))
+        throw eve::Exception("Grid picking requires finite coordinates and positive finite cell pitches.");
+    const auto floorIndex = [](double value) {
+        const double rounded = std::floor(value);
+        if (!std::isfinite(rounded) || rounded < std::numeric_limits<int>::min() ||
+            rounded > std::numeric_limits<int>::max())
+            throw eve::Exception("Grid coordinate exceeds the supported integer range.");
+        return static_cast<int>(rounded);
+    };
+    int column = 0, row = 0;
     switch (cfg.layout) {
         case GridLayout::Rectangle: {
-            const float lx = px - cfg.originX;
-            const float ly = py - cfg.originY;
-            const float tw = cfg.cellW > 0.f ? cellPitchX(cfg) : 1.f;
-            const float th = cfg.cellH > 0.f ? cellPitchY(cfg) : 1.f;
-            cx = int(std::floor(lx / tw));
-            cy = int(std::floor(ly / th));
+            column = floorIndex((static_cast<double>(px) - cfg.originX) / tw);
+            row    = floorIndex((static_cast<double>(py) - cfg.originY) / th);
             break;
         }
         case GridLayout::Isometric:
         case GridLayout::IsometricZAsY: {
-            const float lx = px - cfg.originX;
-            const float ly = py - cfg.originY;
-            const float tw = cfg.cellW > 0.f ? cellPitchX(cfg) * 0.5f : 1.f;
-            const float th = cfg.cellH > 0.f ? cellPitchY(cfg) * 0.5f : 1.f;
-            const float a = lx / tw;
-            const float b = ly / th;
-            cx = int(std::floor((b + a) * 0.5f));
-            cy = int(std::floor((b - a) * 0.5f));
+            const double a = (static_cast<double>(px) - cfg.originX) / tw;
+            const double b = (static_cast<double>(py) - cfg.originY) / th;
+            column         = floorIndex(b + a);
+            row            = floorIndex(b - a);
             break;
         }
-        default: {
-            // 最近格中心（staggered / hex）。
-            cx = 0;
-            cy = 0;
-            float best = 1e30f;
+        case GridLayout::Staggered:
+        case GridLayout::Hexagon: {
+            double    best = std::numeric_limits<double>::infinity();
             const int w = std::max(1, mapW);
             const int h = std::max(1, mapH);
             for (int y = 0; y < h; ++y) {
                 for (int x = 0; x < w; ++x) {
                     float wx = 0.f, wy = 0.f;
                     cellToWorld(cfg, x, y, wx, wy);
-                    wx += cfg.cellW * 0.5f;
-                    wy += cfg.cellH * 0.5f;
-                    const float dx = wx - px;
-                    const float dy = wy - py;
-                    const float d = dx * dx + dy * dy;
-                    if (d < best) {
-                        best = d;
-                        cx = x;
-                        cy = y;
+                    if (!std::isfinite(wx) || !std::isfinite(wy))
+                        throw eve::Exception("Grid cell position exceeds the supported float range.");
+                    const double dx       = static_cast<double>(wx) + cfg.cellW * 0.5 - px;
+                    const double dy       = static_cast<double>(wy) + cfg.cellH * 0.5 - py;
+                    const double distance = dx * dx + dy * dy;
+                    if (distance < best) {
+                        best   = distance;
+                        column = x;
+                        row    = y;
                     }
                 }
             }
             break;
         }
+        default: throw eve::Exception("Unsupported grid layout.");
     }
+    cx = column;
+    cy = row;
 }
 
 void foreachRotatedFootprint(int w, int h, const std::vector<uint8_t> &mask, int steps,

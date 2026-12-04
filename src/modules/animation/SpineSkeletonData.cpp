@@ -191,10 +191,14 @@ bool SpineSkeletonData::loadFromJson(const std::string &json, std::string *error
     clear();
     if (error) error->clear();
     auto *dm = eve::data::DataModule::create();
-    std::string err;
-    std::unique_ptr<data::JsonDocument> doc(dm->decodeJson(json, &err));
-    if (!doc || !doc->isObject()) {
-        if (error) *error = err.empty() ? "invalid json" : err;
+    auto  decoded = dm->decodeJson(json);
+    if (!decoded.ok()) {
+        if (error) *error = decoded.status().primaryDiagnostic()->message();
+        return false;
+    }
+    auto doc = std::move(decoded).takeValue();
+    if (!doc->isObject()) {
+        if (error) *error = "invalid json";
         return false;
     }
     Poco::JSON::Object::Ptr root = doc->object();

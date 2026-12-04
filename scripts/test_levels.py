@@ -17,7 +17,7 @@ import sys
 import tempfile
 
 import utf8_stdio
-from cpp_source import mask_cpp
+from cpp_source import mask_comments, mask_cpp, string_literals
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_DIR = ROOT / "test"
@@ -54,20 +54,31 @@ CLASSIFICATIONS = {
 CASE = re.compile(r'\b(?:FUZZ_)?TEST_CASE(?:_FIXTURE)?\s*\(')
 
 
+def case_arguments(text: str, masked: str, match: re.Match) -> tuple[list[str], int]:
+    """Split macro arguments at real top-level commas, never inside literals."""
+    start = match.end()
+    depth = 1
+    arguments = []
+    for end in range(start, len(masked)):
+        char = masked[end]
+        depth += (char == "(") - (char == ")")
+        if depth == 0 or (char == "," and depth == 1):
+            arguments.append(mask_comments(text[start:end]).strip())
+            start = end + 1
+        if depth == 0:
+            return arguments, end + 1
+    raise ValueError("unterminated test declaration")
+
+
 def generated_prefixes_in(text: str) -> set[str]:
     """Inventory unresolved macro names without treating them as real cases."""
     masked = mask_cpp(text)
     prefixes = set()
     for match in CASE.finditer(masked):
-        end, depth = match.end(), 1
-        while end < len(masked) and depth:
-            depth += (masked[end] == "(") - (masked[end] == ")")
-            end += 1
-        declaration = text[match.end():end - 1]
-        expression = declaration.split(",", 1)[1] if "_FIXTURE" in match[0] else declaration
-        expression = expression.split(",", 1)[0]
+        arguments, _ = case_arguments(text, masked, match)
+        expression = arguments[1 if "_FIXTURE" in match[0] else 0]
         if re.search(r"[#A-Za-z_]", mask_cpp(expression)):
-            strings = re.findall(r'"([^"\n]*)"', expression)
+            strings = string_literals(expression)
             # An empty prefix fails the catalogue gate rather than granting a
             # universal source default to arbitrary computed case names.
             prefixes.add(strings[0] if strings else "")
@@ -84,17 +95,9 @@ def cases_in(text: str) -> dict[str, dict[str, object]]:
     result = {}
     matches = list(CASE.finditer(masked))
     for index, match in enumerate(matches):
-        end = match.end()
-        parens = 1
-        while end < len(masked) and parens:
-            parens += (masked[end] == "(") - (masked[end] == ")")
-            end += 1
-        if parens:
-            raise ValueError("unterminated test declaration")
-        declaration = text[match.end():end - 1]
-        name_expression = declaration.split(",", 1)[1] if "_FIXTURE" in match[0] else declaration
-        name_expression = name_expression.split(",", 1)[0]
-        strings = re.findall(r'"([^"\n]*)"', name_expression)
+        arguments, end = case_arguments(text, masked, match)
+        name_expression = arguments[1 if "_FIXTURE" in match[0] else 0]
+        strings = string_literals(name_expression)
         if not strings:
             continue
         name = "".join(strings)
@@ -114,7 +117,7 @@ def cases_in(text: str) -> dict[str, dict[str, object]]:
         # Alternative #if branches can contain different brace layouts before
         # preprocessing. Bound that union by the next declaration; discovery
         # still validates the actual compiled case identities.
-        fixture = declaration.split(",", 1)[0].strip() if "_FIXTURE" in match[0] else ""
+        fixture = arguments[0] if "_FIXTURE" in match[0] else ""
         if name in result:
             # Conditional implementations of the same case are legal. Keep all
             # bodies so neither backend can evade the source safety check.
@@ -330,24 +333,25 @@ def reachable_helper_text(body: str, fixture: str, helpers: dict[str, str]) -> s
 
 def generator_line_collisions(text: str) -> list[int]:
     """zeroerr registration identity includes the physical source line."""
+    from cpp_source import macro_registration_collisions
+
     lines = mask_cpp(text).splitlines()
     macros = set()
-    definitions = set()
     for index, line in enumerate(lines):
         match = re.match(r"\s*#define\s+(\w+)\(", line)
         if not match:
             continue
         body = line
-        definitions.add(index)
         stop = index
         while lines[stop].rstrip().endswith("\\") and stop + 1 < len(lines):
             stop += 1
-            definitions.add(stop)
             body += "\n" + lines[stop]
         if CASE.search(body):
             macros.add(match[1])
-    return [index + 1 for index, line in enumerate(lines) if index not in definitions
-            and sum(len(re.findall(r"\b" + re.escape(macro) + r"\s*\(", line)) for macro in macros) > 1]
+    if not macros:
+        return []
+    pattern = re.compile(r"\b(?:" + "|".join(re.escape(macro) for macro in sorted(macros)) + r")\s*\(")
+    return [line for line, _ in macro_registration_collisions(text, pattern)]
 
 
 def catalogue_errors(data: dict, inventory: dict) -> list[str]:
@@ -602,14 +606,16 @@ def emit_cmake(data: dict, output: Path) -> None:
     lines.append(f"set(EVE_TEST_DESKTOP_ORIGINS {cmake_quote(';'.join(sorted(set(desktop))))})")
     rendered = "\n".join(lines) + "\n"
     if not output.exists() or output.read_text(encoding="utf-8") != rendered:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent,
-                                         prefix=output.name + ".", suffix=".tmp", delete=False) as stream:
-            temporary = Path(stream.name)
-            stream.write(rendered)
+        temporary = None
         try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent,
+                                             prefix=output.name + ".", suffix=".tmp", delete=False) as stream:
+                temporary = Path(stream.name)
+                stream.write(rendered)
             temporary.replace(output)
         finally:
-            temporary.unlink(missing_ok=True)
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
 
 def main() -> int:

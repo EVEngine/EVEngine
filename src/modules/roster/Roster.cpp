@@ -3,6 +3,7 @@
 #include "common/Diagnostic.h"
 
 #include <algorithm>
+#include <limits>
 #include <utility>
 
 namespace eve::roster {
@@ -37,7 +38,6 @@ void Roster::clear() {
     policies_.clear();
     vacancies_.clear();
     spawnRequests_.clear();
-    nextRequestSerial_ = 1;
 }
 
 void Roster::pushVacancy(std::string kind, std::string targetId, std::string role, std::string lostSubject,
@@ -235,6 +235,15 @@ Result<void> Roster::setPolicy(std::string policyId, std::string preferredDef, i
                     "policy id, preferredDef, non-negative delayTicks and budget are required", "policy");
     if (!postId.empty() && !squadId.empty())
         return fail(DiagnosticCode::InvalidArgument, "policy may bind a post or a squad, not both", "policy");
+    const auto existing = policies_.find(policyId);
+    const int  spent    = existing == policies_.end() ? 0 : existing->second.spent;
+    const auto pending  = std::count_if(spawnRequests_.begin(), spawnRequests_.end(),
+                                        [&](const SpawnRequest& request) { return request.policyId == policyId; });
+    if (existing == policies_.end() && pending != 0)
+        return fail(DiagnosticCode::Conflict, "settle requests from the removed policy before reusing its id",
+                    "policyId");
+    if (budget > 0 && (spent > budget || pending > budget - spent))
+        return fail(DiagnosticCode::Conflict, "budget cannot exclude completed or pending spawn requests", "budget");
     auto& policy        = policies_[policyId];
     policy.preferredDef = std::move(preferredDef);
     policy.delayTicks   = delayTicks;
@@ -251,9 +260,14 @@ Result<void> Roster::setFallback(std::string_view policyId, std::string preferre
     if (it == policies_.end()) return fail(DiagnosticCode::NotFound, "policy was not found", "policyId");
     if (emptyId(preferredDef) || emptyId(fallbackDef) || preferredDef == fallbackDef)
         return fail(DiagnosticCode::InvalidArgument, "fallback needs distinct preferred and fallback defs", "fallback");
-    // Reject one-step cycles; longer cycles are detected when failing a request.
-    if (it->second.fallbacks[fallbackDef] == preferredDef)
-        return fail(DiagnosticCode::Conflict, "fallback chain contains a cycle", "fallback");
+    // Validate without inserting entries; every accepted chain remains acyclic.
+    std::string_view next = fallbackDef;
+    while (true) {
+        if (next == preferredDef) return fail(DiagnosticCode::Conflict, "fallback chain contains a cycle", "fallback");
+        const auto edge = it->second.fallbacks.find(std::string(next));
+        if (edge == it->second.fallbacks.end()) break;
+        next = edge->second;
+    }
     it->second.fallbacks[std::move(preferredDef)] = std::move(fallbackDef);
     return Result<void>::success(Status::success(StatusCode::Applied));
 }
@@ -280,6 +294,8 @@ Result<int> Roster::step(std::uint64_t tick) {
     int                  created = 0;
     std::vector<Vacancy> remaining;
     remaining.reserve(vacancies_.size());
+    std::map<std::string, std::size_t> pending;
+    for (const auto& request : spawnRequests_) ++pending[request.policyId];
     for (auto& vacancy : vacancies_) {
         if (vacancy.tick > tick) {
             remaining.push_back(std::move(vacancy));
@@ -298,6 +314,12 @@ Result<int> Roster::step(std::uint64_t tick) {
                 matched = true;
                 break;
             }
+            if (policy.budget > 0 && pending[policyId] >= static_cast<std::size_t>(policy.budget - policy.spent)) {
+                // In-flight requests reserve the remaining budget; retry this vacancy after they settle.
+                remaining.push_back(std::move(vacancy));
+                matched = true;
+                break;
+            }
             SpawnRequest request;
             request.requestId    = nextRequestId();
             request.policyId     = policyId;
@@ -307,6 +329,7 @@ Result<int> Roster::step(std::uint64_t tick) {
             if (vacancy.kind == "squad") request.squadId = vacancy.targetId;
             request.readyAtTick = tick;
             spawnRequests_.push_back(std::move(request));
+            ++pending[policyId];
             ++created;
             matched = true;
             break;
@@ -325,20 +348,12 @@ Result<SpawnRequest> Roster::spawnRequestAt(int index) const {
     return Result<SpawnRequest>::success(spawnRequests_[static_cast<std::size_t>(index)]);
 }
 
-Result<void> Roster::eraseSpawnRequest(std::string_view requestId) {
-    auto it = std::find_if(spawnRequests_.begin(), spawnRequests_.end(),
-                           [&](const SpawnRequest& request) { return request.requestId == requestId; });
-    if (it == spawnRequests_.end()) return fail(DiagnosticCode::NotFound, "spawn request was not found", "requestId");
-    spawnRequests_.erase(it);
-    return Result<void>::success(Status::success(StatusCode::Applied));
-}
-
 Result<void> Roster::ackSpawnRequest(std::string_view requestId) {
     auto it = std::find_if(spawnRequests_.begin(), spawnRequests_.end(),
                            [&](const SpawnRequest& request) { return request.requestId == requestId; });
     if (it == spawnRequests_.end()) return fail(DiagnosticCode::NotFound, "spawn request was not found", "requestId");
     auto policy = policies_.find(it->policyId);
-    if (policy != policies_.end() && policy->second.budget > 0) ++policy->second.spent;
+    if (policy != policies_.end() && policy->second.spent < std::numeric_limits<int>::max()) ++policy->second.spent;
     spawnRequests_.erase(it);
     return Result<void>::success(Status::success(StatusCode::Applied));
 }

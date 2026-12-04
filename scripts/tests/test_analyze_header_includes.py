@@ -19,6 +19,13 @@ SPEC.loader.exec_module(MODULE)
 
 
 class AnalyzeHeaderIncludesTest(unittest.TestCase):
+    def test_measure_counts_physical_lines_and_original_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "header.h"
+            for content, lines in ((b"", 0), (b"one", 1), (b"one\n", 1), (b"one\r\ntwo\r\n", 2)):
+                path.write_bytes(content)
+                self.assertEqual(MODULE.measure_header(path), MODULE.HeaderSize(lines, len(content)))
+
     def _repo(self, tmp_path: Path) -> Path:
         repo = tmp_path / "repo"
         engine = repo / "src" / "engine"
@@ -85,8 +92,8 @@ class AnalyzeHeaderIncludesTest(unittest.TestCase):
             self.assertEqual(heavy.unresolved, 1)
             self.assertEqual(heavy.priority, 1)
             self.assertEqual(heavy.expand_headers, 2)
-            self.assertEqual(heavy.expand_lines, 8)
-            self.assertEqual(heavy.include_lines, 3)
+            self.assertEqual(heavy.expand_lines, 6)
+            self.assertEqual(heavy.include_lines, 2)
             self.assertEqual(heavy.expand_system_lines, 0)
 
             graphics = stats["graphics/Graphics.h"]
@@ -95,13 +102,54 @@ class AnalyzeHeaderIncludesTest(unittest.TestCase):
             self.assertEqual(graphics.outgoing_project, 1)
             self.assertEqual(graphics.priority, 0)
             self.assertEqual(graphics.expand_headers, 3)
-            self.assertEqual(graphics.expand_lines, 12)
-            self.assertEqual(graphics.include_lines, 8)
-            self.assertEqual(graphics.impact, 2 * 12)
+            self.assertEqual(graphics.expand_lines, 9)
+            self.assertEqual(graphics.include_lines, 6)
+            self.assertEqual(graphics.impact, 2 * 9)
 
             hdrs, cpps = MODULE.split_dependents(graph, "common/Heavy.h")
             self.assertEqual(hdrs, ["src/modules/graphics/Graphics.h"])
             self.assertEqual(cpps, ["test/graphics_test.cpp"])
+
+    def test_only_real_directives_contribute_dependencies(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = self._repo(Path(temporary))
+            path = repo / "src/engine/main.cpp"
+            path.write_text(
+                '/*\n#include "graphics/Graphics.h"\n*/\n'
+                'auto text = R"raw(\n#include "common/Heavy.h"\n)raw";\n'
+                '# /* comment */ include "common/Types.h"\n', encoding="utf-8")
+            graph = MODULE.build_graph(repo, system_roots=[])
+            self.assertEqual(graph.files["src/engine/main.cpp"].project, ["common/Types.h"])
+
+    def test_quoted_include_prefers_the_includer_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = self._repo(Path(temporary))
+            local = repo / "src/modules/graphics/common/Types.h"
+            local.parent.mkdir()
+            local.write_text("struct Local {};\n", encoding="utf-8")
+            (repo / "src/modules/graphics/Graphics.h").write_text(
+                '#include "common/Types.h"\n', encoding="utf-8")
+            graph = MODULE.build_graph(repo, system_roots=[])
+            closure = MODULE.transitive_closure(graph, "graphics/Graphics.h")
+            self.assertIn(local.resolve(), closure)
+            self.assertNotIn((repo / "src/engine/common/Types.h").resolve(), closure)
+
+    def test_include_next_ignores_non_directive_text(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            repo = self._repo(root)
+            first, second = root / "first", root / "second"
+            first.mkdir()
+            second.mkdir()
+            (first / "vector").write_text(
+                '/*\n#include_next <fake>\n*/\n'
+                '# /* comment */ include_next <vector>\n', encoding="utf-8")
+            (second / "vector").write_text("struct Vector {};\n", encoding="utf-8")
+            (second / "fake").write_text("struct Fake {};\n", encoding="utf-8")
+            graph = MODULE.build_graph(repo, system_roots=[first.resolve(), second.resolve()])
+            closure = MODULE.transitive_closure(graph, "common/Heavy.h")
+            self.assertIn((second / "vector").resolve(), closure)
+            self.assertNotIn((second / "fake").resolve(), closure)
 
     def test_system_headers_expand_through_include_path(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -113,11 +161,11 @@ class AnalyzeHeaderIncludesTest(unittest.TestCase):
             assert heavy is not None
             self.assertEqual(heavy.outgoing_system, 1)
             self.assertEqual(heavy.unresolved, 0)
-            vector_lines = (sysroot / "vector").read_text(encoding="utf-8").count("\n") + 1
-            stl_lines = (sysroot / "bits" / "stl_vector.h").read_text(encoding="utf-8").count("\n") + 1
-            self.assertEqual(heavy.expand_project_lines, 8)
+            vector_lines = (sysroot / "vector").read_text(encoding="utf-8").count("\n")
+            stl_lines = (sysroot / "bits" / "stl_vector.h").read_text(encoding="utf-8").count("\n")
+            self.assertEqual(heavy.expand_project_lines, 6)
             self.assertEqual(heavy.expand_system_lines, vector_lines + stl_lines)
-            self.assertEqual(heavy.expand_lines, 8 + vector_lines + stl_lines)
+            self.assertEqual(heavy.expand_lines, 6 + vector_lines + stl_lines)
             self.assertEqual(heavy.expand_system_headers, 2)
 
             graphics = MODULE.header_stat(graph, "graphics/Graphics.h")

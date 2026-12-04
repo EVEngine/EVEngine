@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 
+from cpp_source import mask_cpp
 import utf8_stdio
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,12 +26,6 @@ CHECKS = (
     "misc-noexcept-move-constructor"
 )
 EXTENSIONS = {".cpp", ".cc", ".cxx", ".h", ".hpp", ".hh", ".hxx"}
-# Mask comments and literals before matching; retain offsets for line locations.
-TOKENS = re.compile(
-    r'//[^\n]*|/\*[\s\S]*?\*/|(?:u8|u|U|L)?R"([^ ()\\\t\r\n]{0,16})\('
-    r'[\s\S]*?\)\1"|(?:u8|u|U|L)?"(?:\\[\s\S]|[^"\\])*"|'
-    r"(?:u8|u|U|L)?'(?:\\[\s\S]|[^'\\])*'"
-)
 RULES = (
     (
         "return-move",
@@ -57,11 +52,6 @@ RULES = (
         "slice may suffice if the owner outlives its use. string_view::substr is already cheap.",
     ),
 )
-
-
-def mask_cpp(source: str) -> str:
-    """Replace comments/literals with spaces while retaining newlines and offsets."""
-    return TOKENS.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), source)
 
 
 def scan(path: Path, root: Path) -> list[dict]:

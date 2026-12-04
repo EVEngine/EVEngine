@@ -16,7 +16,6 @@ persist imCamera = null
 persist imFacade = null
 persist imGround = null
 persist imAtlas = null
-persist imTime = 0.0
 persist imYaw = 0.35
 persist imPitch = 0.18
 persist imOrbit = true
@@ -46,7 +45,6 @@ function pushUniforms() {
     imShader.sendFloat("randomRoom", imRandomRoom);
     imShader.sendFloat("randomSeed", 3.0);
     imShader.sendFloat("fgSteps", imFgSteps);
-    imShader.sendFloat("time", imTime);
     imShader.sendFloat("showFg", imShowFg);
     imShader.sendFloat("frameWidth", 0.04);
 }
@@ -169,14 +167,13 @@ eve_asset_reload <- function(path) {
             imStatus = "shader reloaded";
             print("[interior-mapping] shader reloaded\n");
         } else {
-            imStatus = "GLSL reload failed; keeping committed SPIR-V";
-            print("[interior-mapping] " + imStatus + "\n");
+            imStatus = "GLSL reload failed; keeping previous shader";
+            print("[interior-mapping] " + imStatus + ": " + result.status.summary + "\n");
         }
     }
 };
 
 eve_update = function(dt) {
-    imTime += dt;
     if (imOrbit) imYaw += dt * 0.22;
 
     if (key_just_pressed("o") || key_just_pressed("O")) {

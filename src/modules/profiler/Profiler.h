@@ -2,8 +2,6 @@
 #include "common/Export.h"
 
 
-#include "common/Capability.h"
-#include "common/GpuTimer.h"
 #include "common/Module.h"
 #include "common/Profile.h"
 #include "common/RenderTrace.h"
@@ -97,7 +95,8 @@ public:
     bool hasFrame() const;
     /** @brief Total CPU frame time of the last frame, in milliseconds. */
     float frameMs() const;
-    /** @brief GPU execution time of the last presented frame (0 when unavailable). */
+    /** @brief GPU execution time of the last presented frame (0 when unavailable).
+     * @thread Main thread only, along with graphics provider registration and teardown. */
     float gpuFrameMs() const;
     /**
      * @brief Copy the latest completed frame for editor and diagnostics consumers.
@@ -157,16 +156,12 @@ public:
     void draw(const char* api, const char* detail) override {}
 
 private:
-    /** @brief Resolve IGpuTimer once (retries while absent); never re-query once bound. */
-    void ensureGpuTimer() const;
-
     int64_t     frameBeginNs_    = 0;
     float       frameMs_         = 0.f;
     uint64_t    captureSequence_ = 0;
     HSQUIRRELVM vm_              = nullptr;
     /** @brief Distinct script zone names; node addresses stay valid across rehash. */
-    std::unordered_set<std::string>                        scopeNames_;
-    mutable eve::cap::ProviderRef<eve::service::IGpuTimer> gpuTimer_;
+    std::unordered_set<std::string> scopeNames_;
 };
 
 /**

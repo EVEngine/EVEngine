@@ -6,11 +6,14 @@
  * using zlib's raw deflate. The output is a standard ZIP readable by PhysFS.
  */
 
+#include "common/Result.h"
+
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -25,23 +28,27 @@ namespace detail {
 
 /** @brief Raw deflate（无 zlib/gzip 包装），ZIP method 8 条目需要。 */
 inline bool rawDeflate(const char* in, size_t inLen, std::vector<char>& out) {
+    if (inLen >= std::numeric_limits<uint32_t>::max() || inLen > std::numeric_limits<uInt>::max()) return false;
     z_stream stream = {};
     stream.next_in  = reinterpret_cast<Bytef*>(const_cast<char*>(in));
     stream.avail_in = static_cast<uInt>(inLen);
 
     if (deflateInit2(&stream, Z_DEFAULT_COMPRESSION, Z_DEFLATED, -15, 8, Z_DEFAULT_STRATEGY) != Z_OK)
         return false;
-
-    out.resize(inLen > 0 ? static_cast<size_t>(deflateBound(&stream, static_cast<uLong>(inLen))) : 1024);
+    struct DeflateScope {
+        z_stream& stream;
+        ~DeflateScope() { deflateEnd(&stream); }
+    } cleanup{stream};
+    const auto bound = deflateBound(&stream, static_cast<uLong>(inLen));
+    if (bound >= std::numeric_limits<uint32_t>::max() || bound > std::numeric_limits<uInt>::max() || bound < inLen)
+        return false;
+    out.resize(static_cast<size_t>(bound));
 
     stream.next_out  = reinterpret_cast<Bytef*>(out.data());
     stream.avail_out = static_cast<uInt>(out.size());
 
     int ret = deflate(&stream, Z_FINISH);
-    bool ok = (ret == Z_STREAM_END);
-    /** @brief Deflate end. */
-    deflateEnd(&stream);
-
+    bool ok  = (ret == Z_STREAM_END);
     if (!ok) return false;
     out.resize(stream.total_out);
     return true;
@@ -73,13 +80,23 @@ public:
 
     /** @brief 添加一个普通文件；relPath 使用 '/' 分隔、相对归档根。 */
     bool addFile(const std::string& relPath, const char* data, size_t size) {
+        if (!outFile_ || !outFile_.is_open() || relPath.empty() ||
+            relPath.size() > std::numeric_limits<uint16_t>::max() || size >= std::numeric_limits<uint32_t>::max() ||
+            size > std::numeric_limits<uInt>::max() || entries_.size() >= std::numeric_limits<uint16_t>::max() - 1u ||
+            (size != 0 && data == nullptr)) {
+            outFile_.setstate(std::ios::failbit);
+            return false;
+        }
         const uint32_t localOffset = static_cast<uint32_t>(offset_);
         uint32_t crc = static_cast<uint32_t>(crc32(0, reinterpret_cast<const Bytef*>(data),
                                                    static_cast<uInt>(size)));
 
         std::vector<char> compressed;
 #if EVE_ZIP_METHOD == 8
-        if (!detail::rawDeflate(data, size, compressed)) return false;
+        if (!detail::rawDeflate(data, size, compressed)) {
+            outFile_.setstate(std::ios::failbit);
+            return false;
+        }
 #else
         compressed.assign(data, data + size);
 #endif
@@ -126,7 +143,7 @@ public:
 
     /** @brief 写入中央目录 + EOCD 并关闭归档。 */
     bool finish() {
-        if (!outFile_.is_open()) return false;
+        if (!outFile_ || !outFile_.is_open()) return false;
         const uint32_t cdStart = static_cast<uint32_t>(offset_);
         for (const auto& e : entries_) {
             std::vector<char> cd;
@@ -191,7 +208,7 @@ public:
         if (!writeRaw(eocd)) return false;
 
         outFile_.close();
-        return true;
+        return static_cast<bool>(outFile_);
     }
 
 private:
@@ -204,7 +221,11 @@ private:
     };
 
     bool writeRaw(const std::vector<char>& data) {
-        if (!outFile_.is_open()) return false;
+        if (!outFile_ || !outFile_.is_open()) return false;
+        if (data.size() >= std::numeric_limits<uint32_t>::max() - offset_) {
+            outFile_.setstate(std::ios::failbit);
+            return false;
+        }
         outFile_.write(data.data(), static_cast<std::streamsize>(data.size()));
         offset_ += data.size();
         return static_cast<bool>(outFile_);
@@ -215,71 +236,78 @@ private:
     std::vector<CentralEntry> entries_;
 };
 
-    // Walk a game directory and write every regular file into a single .eve archive.
-    /** @brief Creates game archive. */
-    inline bool createGameArchive(
-        const std::filesystem::path& gameDir, const std::filesystem::path& outArchive,
-        const std::vector<std::pair<std::string, std::string>>& generatedEntries = {}) {
-        std::error_code ec;
-        if (!std::filesystem::is_directory(gameDir, ec)) return false;
+/**
+ * @brief Create a ZIP32 game archive; any unreadable input or unrepresentable size fails the operation.
+ * @param gameDir Borrowed source directory, stable throughout this synchronous call.
+ * @param outArchive Output file to create or truncate; excluded from traversal when inside gameDir.
+ * @param generatedEntries Borrowed name/content pairs appended after the directory's files.
+ * @return Applied on success; InvalidArgument, Unsupported or Failed diagnostic with the offending path otherwise.
+ * @ownership The archive owns copied bytes. Failure may leave incomplete output, which must not be published.
+ * @thread Caller must exclude concurrent source/output mutations; no callbacks are invoked.
+ * @cost Filesystem traversal plus compression is much more expensive than a query, linear in input bytes;
+ * amortize once per package build. Peak scratch memory holds one source file and its compressed representation.
+ * @throws std::bad_alloc If scratch storage cannot be allocated.
+ */
+[[nodiscard]] inline Result<void> createGameArchive(
+    const std::filesystem::path& gameDir, const std::filesystem::path& outArchive,
+    const std::vector<std::pair<std::string, std::string>>& generatedEntries = {}) try {
+    namespace fs       = std::filesystem;
+    const auto failure = [](DiagnosticCode code, std::string message, const fs::path& path) {
+        return Result<void>::failure(Diagnostic::error(code, std::move(message), path.string(), {}, "cmdline.zip"));
+    };
+    if (!fs::is_directory(gameDir))
+        return failure(DiagnosticCode::InvalidArgument, "archive source is not a directory", gameDir);
+    ZipWriter writer;
+    if (!writer.open(outArchive.string()))
+        return failure(DiagnosticCode::Failed, "cannot open archive output", outArchive);
 
-        ZipWriter writer;
-        if (!writer.open(outArchive.string())) return false;
-
-    // Recursively collect files, preserving relative paths with '/' separators.
-    std::vector<std::filesystem::path> files;
-    // Never archive the output file itself: `eve zip .` writes <cwd>.eve into
-    // the directory being walked, and a mid-write snapshot of the archive would
-    // be embedded (or fail to open) depending on the OS's file-sharing rules.
-    std::filesystem::path outAbs;
-    {
-        std::error_code aec;
-        outAbs = std::filesystem::absolute(outArchive, aec).lexically_normal();
-        if (aec) outAbs.clear();
+    // Exclude our output, but never silently omit a source because traversal or reading failed.
+    const auto            outAbs = fs::absolute(outArchive).lexically_normal();
+    std::vector<fs::path> files;
+    for (const auto& entry : fs::recursive_directory_iterator(gameDir)) {
+        if (!entry.is_regular_file()) continue;
+        if (fs::absolute(entry.path()).lexically_normal() == outAbs) continue;
+        files.push_back(entry.path());
     }
-    /** @brief It. */
-    std::filesystem::recursive_directory_iterator it(
-        gameDir, std::filesystem::directory_options::skip_permission_denied, ec);
-    std::filesystem::recursive_directory_iterator end;
-    for (; it != end; it.increment(ec)) {
-        if (ec) { ec.clear(); continue; }
-        if (!it->is_regular_file()) continue;
-        if (!outAbs.empty()) {
-            std::error_code aec;
-            if (std::filesystem::absolute(it->path(), aec).lexically_normal() == outAbs)
-                continue;
-        }
-        files.push_back(it->path());
+    constexpr size_t maxEntries = std::numeric_limits<uint16_t>::max() - 1u;
+    if (files.size() > maxEntries || generatedEntries.size() > maxEntries - files.size())
+        return failure(DiagnosticCode::Unsupported, "archive entry count requires ZIP64", outArchive);
+    for (const auto& file : files) {
+        const std::string rel = file.lexically_relative(gameDir).generic_string();
+        if (rel.empty()) return failure(DiagnosticCode::InvalidArgument, "empty archive entry path", file);
+        if (rel.size() > std::numeric_limits<uint16_t>::max())
+            return failure(DiagnosticCode::Unsupported, "archive entry name exceeds ZIP32 limits", file);
+        std::ifstream input(file, std::ios::binary | std::ios::ate);
+        if (!input) return failure(DiagnosticCode::Failed, "cannot open archive input", file);
+        const std::streamoff length = input.tellg();
+        if (length < 0) return failure(DiagnosticCode::Failed, "cannot determine archive input size", file);
+        if (static_cast<uint64_t>(length) >= std::numeric_limits<uint32_t>::max() ||
+            static_cast<uint64_t>(length) > std::numeric_limits<size_t>::max() ||
+            static_cast<uint64_t>(length) > static_cast<uint64_t>(std::numeric_limits<std::streamsize>::max()))
+            return failure(DiagnosticCode::Unsupported, "archive input size exceeds ZIP32 or host limits", file);
+        input.seekg(0, std::ios::beg);
+        if (!input) return failure(DiagnosticCode::Failed, "cannot seek archive input", file);
+        auto bytes = std::vector<char>(static_cast<size_t>(length));
+        if (!bytes.empty()) input.read(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+        if (!input) return failure(DiagnosticCode::Failed, "cannot read complete archive input", file);
+        if (!writer.addFile(rel, bytes.data(), bytes.size()))
+            return failure(DiagnosticCode::Failed, "cannot compress or write ZIP32 entry", file);
     }
-
-        for (const auto& file : files) {
-            std::string rel = std::filesystem::relative(file, gameDir, ec).generic_string();
-            if (rel.empty()) continue;
-            // Always use '/' inside the archive.
-            for (char& c : rel) if (c == '\\') c = '/';
-
-            /** @brief In. */
-            std::ifstream in(file, std::ios::binary);
-            if (!in) continue;
-            in.seekg(0, std::ios::end);
-            const auto size = static_cast<size_t>(in.tellg());
-            in.seekg(0, std::ios::beg);
-
-            /** @brief Buf. */
-            std::vector<char> buf(size);
-            if (size > 0) in.read(buf.data(), static_cast<std::streamsize>(size));
-            if (!in && size > 0) continue;
-
-            if (!writer.addFile(rel, buf.data(), buf.size())) return false;
-        }
-
-        for (const auto& [name, contents] : generatedEntries) {
-            if (name.empty() || name.front() == '/' || name.find("..") != std::string::npos) return false;
-            if (!writer.addFile(name, contents.data(), contents.size())) return false;
-        }
-
-        return writer.finish();
+    for (const auto& [name, contents] : generatedEntries) {
+        if (name.empty() || name.front() == '/' || name.find("..") != std::string::npos)
+            return failure(DiagnosticCode::InvalidArgument, "unsafe generated archive entry path", name);
+        if (name.size() > std::numeric_limits<uint16_t>::max() ||
+            contents.size() >= std::numeric_limits<uint32_t>::max())
+            return failure(DiagnosticCode::Unsupported, "generated archive entry exceeds ZIP32 limits", name);
+        if (!writer.addFile(name, contents.data(), contents.size()))
+            return failure(DiagnosticCode::Failed, "cannot compress or write generated ZIP32 entry", name);
     }
+    if (!writer.finish()) return failure(DiagnosticCode::Failed, "cannot finish archive output", outArchive);
+    return Result<void>::success(Status::success(StatusCode::Applied));
+} catch (const std::filesystem::filesystem_error& error) {
+    return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, error.what(),
+                                                   (error.path1().empty() ? outArchive : error.path1()).string(), {},
+                                                   "cmdline.zip"));
+}
 
 }  // namespace eve::cmdline
-

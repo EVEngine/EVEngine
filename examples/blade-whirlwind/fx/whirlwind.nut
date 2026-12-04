@@ -11,15 +11,9 @@ local bounded=function(v,lo,hi,name) {
 }
 local need=function(r,name) { if(!r.ok) throw "whirlwind "+name+": "+r.status.summary; return r.value; }
 local clamp=function(v,a,b) { return v<a?a:(v>b?b:v); }
-local copyValue=null;
-copyValue=function(v) {
-    if(typeof v=="array") { local a=[]; foreach(x in v) a.push(copyValue(x)); return a; }
-    if(typeof v=="table") { local a={}; foreach(k,x in v) a[k]<-copyValue(x); return a; }
-    return v;
-}
 local validate=function(source) {
     if(typeof source!="table") throw "whirlwind: definition must be a table";
-    local d=copyValue(source);
+    local d=clone source;
     local names=["schema","version","id","height","radius","spin","scroll","travel","windup","sustain","fade",
         "opacity","color","edge","radiusCurve","scaleCurve","blades","turns","ribbonWidth","segments","seed","mask","shader"];
     foreach(k,v in d) if(names.find(k)==null) throw "whirlwind: unknown definition field "+k;
@@ -35,7 +29,9 @@ local validate=function(source) {
     bounded(d.blades,1,12,"blades"); bounded(d.segments,16,256,"segments"); bounded(d.seed,0,1000000,"seed");
     foreach(k in ["color","edge","radiusCurve","scaleCurve"]) {
         if(typeof d[k]!="array" || d[k].len()!=(k=="color"||k=="edge"?3:4)) throw "whirlwind: invalid "+k;
-        foreach(i,v in d[k]) d[k][i]=bounded(v,0.0,k=="color"||k=="edge"?1.0:2.0,k);
+        local values=[];
+        foreach(v in d[k]) values.push(bounded(v,0.0,k=="color"||k=="edge"?1.0:2.0,k));
+        d[k]=values;
     }
     return d;
 }
@@ -62,7 +58,7 @@ local makeMesh=function(graphics,d,radii) {
         local offset=pos.len()/3;
         for(local i=0;i<=d.segments;++i) {
             local t=i.tofloat()/d.segments, a=t*d.turns*2*PI+blade*2*PI/d.blades;
-            local r=sample(radii,t), taper=sin(PI*t);
+            local r=sample(radii,t), taper=clamp(sin(PI*t),0.0,1.0);
             local w=d.ribbonWidth*(0.14+0.86*pow(taper,0.45));
             vertex(cos(a)*r,t-w*0.5,sin(a)*r,t*2.0,0.0);
             vertex(cos(a)*r,t+w*0.5,sin(a)*r,t*2.0,1.0);
@@ -112,7 +108,7 @@ local Instance=class {
     _durationScale=1.0; _distance=0.0; _cancelOpacity=1.0;
     constructor(graphics,d,mesh,texture,scaleCurve,neutral) {
         _closedMaterial=neutral;
-        _definition=copyValue(d); _curve=scaleCurve;
+        _definition=d; _curve=scaleCurve;
         _height=d.height; _radius=d.radius; _spin=d.spin; _travel=d.travel;
         _shader=need(graphics.loadMeshShaderSpv("",d.shader),"load shader");
         foreach(k in ["time","scroll","red","green","blue","edgeRed","edgeGreen","edgeBlue"]) _shader.declareFloat(k);
@@ -203,11 +199,11 @@ local Instance=class {
     }
 }
 local Prepared=class {
-    _instances=null; _definition=null; _closed=false;
+    _instances=null; _closed=false;
     constructor(graphics,provider,definition,capacity,neutral) {
         bounded(capacity,1,8,"capacity");
         if(typeof capacity!="integer") throw "whirlwind: capacity must be integer";
-        local d=validate(definition); _definition=d;
+        local d=validate(definition);
         local radii=curve(provider,d.radiusCurve), scales=curve(provider,d.scaleCurve);
         // Resolve all assets before publishing native renderable instances.
         local image=eve.Image().newImageDataFromFile(d.mask);

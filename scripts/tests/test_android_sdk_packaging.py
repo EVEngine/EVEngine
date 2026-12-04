@@ -1,18 +1,37 @@
 """Android SDK archives must avoid validation copies and strip Release libraries."""
 
 from pathlib import Path
+import importlib.util
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class AndroidSdkPackagingTests(unittest.TestCase):
+    def test_read_failure_preserves_previous_archive(self):
+        spec = importlib.util.spec_from_file_location("zip_sdk", ROOT / ".github/scripts/zip-sdk.py")
+        packager = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(packager)
+        with tempfile.TemporaryDirectory() as temporary:
+            work = Path(temporary)
+            sdk = work / "dist/eve-sdk/android"
+            sdk.mkdir(parents=True)
+            (sdk / "runtime.so").write_bytes(b"runtime")
+            output = work / "sdk.zip"
+            output.write_bytes(b"previous archive")
+            with patch.object(zipfile.ZipFile, "write", side_effect=PermissionError("read denied")):
+                with self.assertRaises(PermissionError):
+                    packager.write_archive(sdk, work / "dist", output, "android")
+            self.assertEqual(output.read_bytes(), b"previous archive")
+            self.assertEqual(sorted(path.name for path in work.iterdir()), ["dist", "sdk.zip"])
+
     def test_archive_excludes_staged_libraries_but_keeps_canonical_runtime(self):
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary)

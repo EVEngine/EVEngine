@@ -678,34 +678,12 @@ function publishNarrativeContentPackage(reload = false) {
     local previousBattleTactics = acceptedBattleTacticsContent;
     local previousStories = acceptedStoryContent;
     local previousLocalization = acceptedLocalizationContent;
-    if (!registerContent()) {
-        restoreNarrativeContent(previousQuest, previousDialogue, previousShop, previousEncounter,
-                                previousBattleTactics, previousStories, previousLocalization);
+    if (!registerContent() || !loadLocalizationContent() || !loadDialogueContent(reload) ||
+        !validateProductLocalization() || !validateWorldContentLinks()) {
+        if (!restoreNarrativeContent(previousQuest, previousDialogue, previousShop, previousEncounter,
+                                     previousBattleTactics, previousStories, previousLocalization))
+            throw "rpg-classic: content rollback failed; accepted content was not restored";
         print("rpg-classic: content package rejected; accepted content restored\n");
-        return false;
-    }
-    if (!loadLocalizationContent()) {
-        restoreNarrativeContent(previousQuest, previousDialogue, previousShop, previousEncounter,
-                                previousBattleTactics, previousStories, previousLocalization);
-        print("rpg-classic: localization package rejected; accepted content restored\n");
-        return false;
-    }
-    if (!loadDialogueContent(reload)) {
-        restoreNarrativeContent(previousQuest, previousDialogue, previousShop, previousEncounter,
-                                previousBattleTactics, previousStories, previousLocalization);
-        print("rpg-classic: narrative package rejected; accepted content restored\n");
-        return false;
-    }
-    if (!validateProductLocalization()) {
-        restoreNarrativeContent(previousQuest, previousDialogue, previousShop, previousEncounter,
-                                previousBattleTactics, previousStories, previousLocalization);
-        print("rpg-classic: product localization links rejected\n");
-        return false;
-    }
-    if (!validateWorldContentLinks()) {
-        restoreNarrativeContent(previousQuest, previousDialogue, previousShop, previousEncounter,
-                                previousBattleTactics, previousStories, previousLocalization);
-        print("rpg-classic: narrative package links rejected; accepted content restored\n");
         return false;
     }
     acceptedQuestContent = pendingQuestContent;
@@ -1680,7 +1658,11 @@ function refreshLocalizedPresentation() {
     setScreen(activeScreen);
     if (player != null) refreshHud();
     if (state == "gameover") showGameOver(true);
-    if (activeScreen == "dialogue") presentDialogue();
+    if (activeScreen == "dialogue") {
+        ui.select("dialogue");
+        ui.setHostModal(true);
+        refreshDialogueUI();
+    }
 }
 
 function selectProductLanguage(language) {

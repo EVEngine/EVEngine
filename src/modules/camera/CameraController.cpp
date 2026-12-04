@@ -547,10 +547,10 @@ bool CameraController::switchTo(const std::string& name, float blendTime) {
 }
 
 void CameraController::playSequence(float stepTime) {
-    playing_  = true;
+    playing_ = !views_.empty();
+    if (!playing_) return;
     stepTime_ = stepTime > 0.f ? stepTime : 1.f;
     timer_    = 0.f;
-    if (!blending_ && views_.empty()) return;
     if (viewIndex_ < 0 || viewIndex_ >= static_cast<int>(views_.size())) {
         switchTo(views_.front().name, 0.f);
     }
@@ -570,8 +570,9 @@ void CameraController::clearTimeline() {
 }
 
 bool CameraController::addTimelineFloat(float time, const std::string& property, float value) {
-    if (time < 0.f || (property != "fov" && property != "radius" && property != "smooth" &&
-                       property != "compositionX" && property != "compositionY"))
+    if (!std::isfinite(time) || !std::isfinite(value) || time < 0.f ||
+        (property != "fov" && property != "radius" && property != "smooth" && property != "compositionX" &&
+         property != "compositionY"))
         return false;
     timelineFloats_.push_back({time, property, value});
     std::stable_sort(timelineFloats_.begin(), timelineFloats_.end(), [](const auto& a, const auto& b) {
@@ -582,7 +583,7 @@ bool CameraController::addTimelineFloat(float time, const std::string& property,
 }
 
 bool CameraController::addTimelineCut(float time, const std::string& rigName, float blendTime) {
-    if (time < 0.f || blendTime < 0.f) return false;
+    if (!std::isfinite(time) || !std::isfinite(blendTime) || time < 0.f || blendTime < 0.f) return false;
     const bool known = std::any_of(rigs_.begin(), rigs_.end(), [&](const Rig& r) { return r.name == rigName; });
     if (!known) return false;
     timelineCuts_.push_back({time, rigName, blendTime, false});
@@ -593,7 +594,7 @@ bool CameraController::addTimelineCut(float time, const std::string& rigName, fl
 }
 
 bool CameraController::addTimelineEvent(float time, const std::string& name, const std::string& data) {
-    if (time < 0.f || name.empty()) return false;
+    if (!std::isfinite(time) || time < 0.f || name.empty()) return false;
     timelineEvents_.push_back({time, name, data, false});
     std::stable_sort(timelineEvents_.begin(), timelineEvents_.end(),
                      [](const TimelineEvent& a, const TimelineEvent& b) { return a.time < b.time; });
@@ -605,7 +606,7 @@ void CameraController::setEventSink(platform_event::PlatformEvent* sink) { event
 
 void CameraController::playTimeline(bool loop) {
     timelineLoop_    = loop;
-    timelinePlaying_ = !timelineCuts_.empty() || !timelineEvents_.empty();
+    timelinePlaying_ = !timelineCuts_.empty() || !timelineEvents_.empty() || !timelineFloats_.empty();
 }
 void CameraController::pauseTimeline() { timelinePlaying_ = false; }
 void CameraController::stopTimeline() {
@@ -689,7 +690,7 @@ bool CameraController::deserializeAsset(const std::string& text) {
     const auto document = eve::json::Document::parse(text);
     const auto root     = document.root();
     if (!root.isObject() || root.getInt("version", 0) != 1) return false;
-    std::vector<Rig> newRigs;
+    CameraController candidate;
     const auto rigs = root.get("rigs");
     if (rigs && !rigs.isArray()) return false;
     for (size_t i = 0; i < rigs.size(); ++i) {
@@ -715,36 +716,40 @@ bool CameraController::deserializeAsset(const std::string& text) {
         rig.fov       = item.getFloat("fov", rig.fov);
         rig.smooth    = item.getFloat("smooth", rig.smooth);
         rig.maxSpeed  = item.getFloat("maxSpeed", rig.maxSpeed);
-        newRigs.push_back(std::move(rig));
+        candidate.rigs_.push_back(std::move(rig));
     }
-    clearTimeline();
-    rigs_ = std::move(newRigs);
-    activeRig_.clear();
-    directorEnabled_ = !rigs_.empty();
     const auto cuts = root.get("cuts");
     if (cuts && !cuts.isArray()) return false;
     for (size_t i = 0; i < cuts.size(); ++i) {
         const auto item = cuts.at(i);
-        if (!item.isObject() || !addTimelineCut(item.getFloat("time", -1.f), item.getString("rig"),
-                                                item.getFloat("blend", 0.f)))
+        if (!item.isObject() ||
+            !candidate.addTimelineCut(item.getFloat("time", -1.f), item.getString("rig"), item.getFloat("blend", 0.f)))
             return false;
     }
     const auto events = root.get("events");
     if (events && !events.isArray()) return false;
     for (size_t i = 0; i < events.size(); ++i) {
         const auto item = events.at(i);
-        if (!item.isObject() || !addTimelineEvent(item.getFloat("time", -1.f), item.getString("name"),
-                                                  item.getString("data")))
+        if (!item.isObject() ||
+            !candidate.addTimelineEvent(item.getFloat("time", -1.f), item.getString("name"), item.getString("data")))
             return false;
     }
     const auto floats = root.get("floats");
     if (floats && !floats.isArray()) return false;
     for (size_t i = 0; i < floats.size(); ++i) {
         const auto item = floats.at(i);
-        if (!item.isObject() || !addTimelineFloat(item.getFloat("time", -1.f), item.getString("property"),
-                                                  item.getFloat("value")))
+        if (!item.isObject() || !candidate.addTimelineFloat(item.getFloat("time", -1.f), item.getString("property"),
+                                                            item.getFloat("value")))
             return false;
     }
+    clearTimeline();
+    rigs_.swap(candidate.rigs_);
+    timelineCuts_.swap(candidate.timelineCuts_);
+    timelineEvents_.swap(candidate.timelineEvents_);
+    timelineFloats_.swap(candidate.timelineFloats_);
+    timelineDuration_ = candidate.timelineDuration_;
+    activeRig_.clear();
+    directorEnabled_ = !rigs_.empty();
     return true;
 }
 

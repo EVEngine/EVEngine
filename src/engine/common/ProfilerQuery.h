@@ -42,6 +42,7 @@ public:
      * self times: the profiler core aggregates zones and does not own the frame loop's
      * wall-clock duration. `hasFrame` is false before the first completed frame, and
      * both arrays are empty rather than absent.
+     * @throws eve::Exception if a timing provider or recorded sample contains a non-finite number.
      */
     [[nodiscard]] virtual std::string frameJson() const = 0;
 
@@ -53,6 +54,7 @@ public:
      *   "zones":[{"module":…,"name":…,"thread":…,"selfMs":…,"totalMs":…,"count":…,"depth":…}]}`
      *
      * @cost Linear in last-frame zone count; diagnostic only.
+     * @throws eve::Exception if minSelfMs or a recorded sample contains a non-finite number.
      */
     [[nodiscard]] virtual std::string hotspotsJson(std::size_t limit, double minSelfMs) const = 0;
 

@@ -28,8 +28,8 @@ make run/win32-debug GAME=examples/linear-structures
 
 - **Tab** — cycle through the six structures.
 - **+ / -** — grow / shrink the number of repeated units.
-- **Segments / Unit length** sliders rebuild the active structure live.
-- **Pause rotation** button (or toggle in code) orbits the camera.
+- **Segments / Unit length** sliders rebuild all six structures.
+- **Pause rotation** toggles the camera orbit.
 
 ## Reusable API
 

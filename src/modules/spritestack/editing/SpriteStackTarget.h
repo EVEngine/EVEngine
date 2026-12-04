@@ -130,7 +130,11 @@ class ISpriteStackModelResolver {
 public:
     /** @brief Releases ISpriteStackModelResolver resources. */
     virtual ~ISpriteStackModelResolver() = default;
-    /** @brief Resolve a ready, borrowed ModelData for the duration of bake(). */
+    /**
+     * @brief Resolve a model for a synchronous bake.
+     * @return A ready borrowed model, valid through the bake, or a resolution diagnostic.
+     */
+    [[nodiscard]]
     virtual Result<model3d::ModelData*> resolveModel(const std::string& assetId) const = 0;
 };
 
@@ -148,10 +152,24 @@ public:
     // practice; make that explicit instead of relying on the implicit definition.
     SpriteStackBakeRuntime(const SpriteStackBakeRuntime&)            = delete;
     SpriteStackBakeRuntime& operator=(const SpriteStackBakeRuntime&) = delete;
-    /** @brief Bake all layers in temporary ownership before replacing the generation. */
+    /**
+     * @brief Bake a document revision in temporary ownership before replacing the generation.
+     * @param document Source document borrowed for the complete synchronous call.
+     * @param resolver Model resolver used synchronously on the runtime owner thread.
+     * @return Owning artifacts or a diagnostic. Failure preserves the last successful generation.
+     * @cost Scales with model geometry and output pixels; call when the document changes.
+     * @reentrancy A document edit during resolution invalidates the candidate.
+     */
     Result<std::vector<SpriteStackLayerArtifact>> bake(const SpriteStackDocumentTarget& document,
                                                              const ISpriteStackModelResolver* resolver = nullptr);
-    /** @brief Create and populate a live stack from the current baked generation. */
+    /**
+     * @brief Upload the current baked generation and install its live stack.
+     * @param graphics Graphics owner of the textures, used on its owner thread.
+     * @param expectedRevision Document revision that was baked.
+     * @return Runtime-owned stack borrowed until the next successful bake or publication, or a diagnostic.
+     * Its textures are borrowed from Graphics and drawing requires the Graphics owner to be alive.
+     * @cost Uploads every layer; amortize by publishing only when the displayed generation changes.
+     */
     Result<spritestack::SpriteStack2D*> publish(graphics::Graphics* graphics, Revision expectedRevision);
     /** @brief Layers. */
     const std::vector<std::unique_ptr<image::ImageData>>& layers() const { return layers_; }

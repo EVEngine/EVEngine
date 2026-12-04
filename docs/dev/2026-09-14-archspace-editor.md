@@ -63,6 +63,8 @@ site
 
 - 稳定 target id + revision；
 - 变更一律 `DomainOperation`（`archspace.document.replace.v1`），带 inverse；
+- 生成操作、撤销内容和快照载入使用同一文档容量限制。快照可省略旧版可选字段，已提供的数值字段必须符合类型与范围。
+- 载入以 `parentId` 重建关系，`children` 保留为兼容投影。节点与子节点按稳定 ID 输出。属性重置使用领域节点默认值。
 - `createRoom` 等高层 API 一次事务写入墙环 + slab + zone；
 - `validate()` 检查父子 kind、重 id、非有限数、退化几何、opening 越界；
 - snapshot schema `eve.archspace.document` / version 1；

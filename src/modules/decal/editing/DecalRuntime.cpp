@@ -3,6 +3,8 @@
 #include "decal/DecalManager.h"
 
 #include <algorithm>
+#include <cmath>
+#include <type_traits>
 #include <utility>
 
 namespace eve::decal_editing {
@@ -16,9 +18,7 @@ const EditorValue::Array& array(const DecalDocumentTarget& document, const char*
     return *document.value(path)->getIf<EditorValue::Array>();
 }
 
-Result<graphics::Texture*> resolve(const DecalDocumentTarget& document,
-                                         const IDecalRuntimeAssetResolver* assets, const char* path) {
-    const auto& name = *document.value(path)->getIf<std::string>();
+Result<graphics::Texture*> resolve(const IDecalRuntimeAssetResolver* assets, const std::string& name) {
     if (name.empty()) return eve::editing::applied<graphics::Texture*>(nullptr);
     if (!assets)
         return eve::editing::failed<graphics::Texture*>(EditorStatus::Rejected, RuleId("editor.decal.assets"),
@@ -37,13 +37,9 @@ Result<void> DecalRuntimeBinding::publish(const DecalDocumentTarget& document) {
                     [](const auto& diagnostic) { return diagnostic.severity() == DiagnosticSeverity::Error; }))
         return Result<void>::failure(eve::Status(EditorStatus::Rejected, diagnostics));
 
-    auto albedo = resolve(document, assets_, "texture.albedo");
-    if (!albedo.ok()) return Result<void>::failure(albedo.status());
-    auto normal = resolve(document, assets_, "texture.normal");
-    if (!normal.ok()) return Result<void>::failure(normal.status());
-    auto params = resolve(document, assets_, "texture.params");
-    if (!params.ok()) return Result<void>::failure(params.status());
-
+    const std::string    albedoName = *document.value("texture.albedo")->getIf<std::string>();
+    const std::string    normalName = *document.value("texture.normal")->getIf<std::string>();
+    const std::string    paramsName = *document.value("texture.params")->getIf<std::string>();
     decal::DecalInstance candidate;
     const auto& position = array(document, "transform.position");
     const auto& direction = array(document, "transform.normal");
@@ -51,16 +47,17 @@ Result<void> DecalRuntimeBinding::publish(const DecalDocumentTarget& document) {
     candidate.x = static_cast<float>(*position[0].getIf<double>());
     candidate.y = static_cast<float>(*position[1].getIf<double>());
     candidate.z = static_cast<float>(*position[2].getIf<double>());
-    candidate.nx = static_cast<float>(*direction[0].getIf<double>());
-    candidate.ny = static_cast<float>(*direction[1].getIf<double>());
-    candidate.nz = static_cast<float>(*direction[2].getIf<double>());
+    const double nx                = *direction[0].getIf<double>();
+    const double ny                = *direction[1].getIf<double>();
+    const double nz                = *direction[2].getIf<double>();
+    const double normalLength      = std::hypot(nx, ny, nz);
+    candidate.nx                   = static_cast<float>(nx / normalLength);
+    candidate.ny                   = static_cast<float>(ny / normalLength);
+    candidate.nz                   = static_cast<float>(nz / normalLength);
     candidate.yaw = static_cast<float>(number(document, "transform.yaw"));
     candidate.size = static_cast<float>(number(document, "projection.size"));
     candidate.depth = static_cast<float>(number(document, "projection.depth"));
-    candidate.kind = *document.value("decal.kind")->getIf<std::string>();
-    candidate.albedo = albedo.value();
-    candidate.normal = normal.value();
-    candidate.params = params.value();
+    candidate.kind                 = *document.value("decal.kind")->getIf<std::string>();
     for (int index = 0; index < 4; ++index)
         candidate.uvRect[index] = static_cast<float>(*uv[index].getIf<double>());
     candidate.normalStrength = static_cast<float>(number(document, "channel.normal"));
@@ -80,6 +77,17 @@ Result<void> DecalRuntimeBinding::publish(const DecalDocumentTarget& document) {
     candidate.fadeIn = static_cast<float>(number(document, "lifetime.fadeIn"));
     candidate.fadeOut = static_cast<float>(number(document, "lifetime.fadeOut"));
 
+    // A resolver can reenter the document. Resolve only against the captured candidate.
+    auto albedo = resolve(assets_, albedoName);
+    if (!albedo.ok()) return Result<void>::failure(albedo.status());
+    auto normal = resolve(assets_, normalName);
+    if (!normal.ok()) return Result<void>::failure(normal.status());
+    auto params = resolve(assets_, paramsName);
+    if (!params.ok()) return Result<void>::failure(params.status());
+    candidate.albedo = albedo.value();
+    candidate.normal = normal.value();
+    candidate.params = params.value();
+
     const int next = manager_->replace(runtimeId_, std::move(candidate));
     if (next == 0)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.decal.replace"),
@@ -90,7 +98,7 @@ Result<void> DecalRuntimeBinding::publish(const DecalDocumentTarget& document) {
 
 Result<void> DecalRuntimeBinding::clear() {
     if (runtimeId_ == 0) return eve::editing::noOp();
-    if (!manager_ || !manager_->remove(runtimeId_))
+    if (!manager_->remove(runtimeId_))
         return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.decal.runtime-stale"),
                                           "Published decal generation no longer exists");
     runtimeId_ = 0;
@@ -122,8 +130,9 @@ Result<void> DecalPublishingTarget::commitDomainState(
                                           "Decal publishing target requires a runtime sink");
     auto published = sink_->publish(typed->document_);
     if (!published.ok()) return published;
-    document_ = typed->document_;
-    return eve::editing::applied<void>();
+    static_assert(std::is_nothrow_move_assignable_v<DecalDocumentTarget>);
+    document_ = std::move(typed->document_);
+    return published;
 }
 
 }  // namespace eve::decal_editing

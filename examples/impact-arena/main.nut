@@ -10,7 +10,6 @@ actors <- [];
 player <- null;
 effects <- [];
 commands <- { attack = false, heavy = false, dodge = false, x = 0.0, y = 0.0 };
-keyHistory <- {};
 gameState <- {};
 fixedRemainder <- 0.0;
 viewScale <- 1.0;
@@ -23,16 +22,10 @@ function checked(result) {
     if (!result.ok) throw result.status.summary;
     return result.value;
 }
-function pressed(key) {
-    local now = keyboard.isDown(key);
-    local before = key in keyHistory ? keyHistory[key] : false;
-    keyHistory[key] <- now;
-    return now && !before;
-}
 function resetArena() {
     arena = checked(combat.newRuntime());
     numberView = checked(gfx.newDamageNumbers());
-    actors = []; effects = []; keyHistory = {}; fixedRemainder = 0.0;
+    actors = []; effects = []; fixedRemainder = 0.0;
     commands = { attack = false, heavy = false, dodge = false, x = 0.0, y = 0.0 };
     gameState = { tick = 0, time = 0.0, wave = 0, kills = 0, hits = 0, criticals = 0,
         dodges = 0, avoided = 0, playerHealth = 320.0, enemyCount = 0, popupCount = 0,
@@ -77,13 +70,13 @@ eve_init <- function() {
 };
 eve_reload <- function() { eve_init(); };
 eve_update <- function(dt) {
-    if (pressed("r")) resetArena();
-    if (pressed("tab")) { resetArena(); gameState.demo = true; }
-    if (pressed("p")) gameState.paused = !gameState.paused;
+    if (key_just_pressed("r")) resetArena();
+    if (key_just_pressed("tab")) game.demo();
+    if (key_just_pressed("p")) gameState.paused = !gameState.paused;
     if (gameState.paused) return;
-    if (pressed("j")) commands.attack = true;
-    if (pressed("k")) commands.heavy = true;
-    if (pressed("space")) commands.dodge = true;
+    if (key_just_pressed("j")) game.attack();
+    if (key_just_pressed("k")) game.heavy();
+    if (key_just_pressed("space")) game.dodge();
     fixedRemainder += arenaMin(dt, 0.1);
     while (fixedRemainder >= 1.0 / 60.0) {
         simulateArena(1.0 / 60.0);

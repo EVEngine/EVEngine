@@ -52,10 +52,14 @@ public:
      * @param resolver Owning callback used only on window enter to resolve body links.
      */
     ActionCollisionIgnoreState(World3D& world, ActionCollisionPairResolver resolver);
+    ActionCollisionIgnoreState(const ActionCollisionIgnoreState&)            = delete;
+    ActionCollisionIgnoreState& operator=(const ActionCollisionIgnoreState&) = delete;
     /** @brief Action collision ignore state. */
     ~ActionCollisionIgnoreState() override;
 
-    /** @brief Opt this adapter into or out of Action state-window dispatch. */
+    /** @brief Opt this adapter into or out of Action state-window dispatch.
+     * @param enabled False also releases every active window and restores live collision pairs.
+     */
     void setEnabled(bool enabled);
     /** @brief Return whether this exact adapter is registered. */
     [[nodiscard]] bool enabled() const;

@@ -267,6 +267,11 @@ tabIndex/树顺序。`setItemEnabled(false)` 会同时禁止交互与焦点。
 向祖先冒泡，`ignore` 不处理但允许继续向祖先传递。轮询队列仍只记录原始目标一次，祖先
 通过各自的 `onClick` 处理器观察同一事件，避免脚本收到重复目标。
 
+渲染和自动化都按控件句柄记录输入。句柄标识宿主、树代次和节点，在整树替换或宿主销毁后
+失效。派发先处理这一批原生回调，再处理仍可解析的脚本目标。回调可以替换树或销毁宿主，
+后续冒泡会在句柄失效时停止。脚本派发先复制本事件的匹配回调，注册变更从下一事件生效。
+回调期间新入队的输入等到下一次外层派发，递归调用不会提前消费它们。
+
 `setItemAccessibility(role, name, description)` 为控件附加语义角色、可读名称和说明。
 角色可用 `button`、`checkbox`、`combobox`、`textbox`、`slider`、`menuitem`、
 `progressbar`、`image`、`heading`、`status`、`region` 或 `generic`。
@@ -652,3 +657,17 @@ EditorHost JSON 使用 `{"type":"link","id":"manual","label":"使用说明","tar
 
 工具的进度、就绪／错误状态和取消／重试操作继续使用已有的 `progress`、`badge`、
 `statusBar` 和按钮，由工具根据自身执行结果设置文本与可用状态。
+
+## module-interface: ui
+
+- 能力输入包括 `ISceneQuery` 与拍照模式的音频、帧节奏、展示及字段应用能力。无提供方时，
+  相关工具返回空状态或结构化错误，按各入口的合同处理。
+- 能力输出包括 `IEditorHost` 与 `IUIAutomation`。桌面平台事件通过 `IPlatformEventSink`
+  监听，UI 记录 SDL 输入并保留游戏侧的事件投递。
+- 数据与 Link 由 ECS 的 `UIHost` 管理。节点句柄保存宿主句柄、树代次与索引，属性协调
+  保留节点身份，整树替换与宿主销毁使旧输入失效。
+- 事件按 UI 所在线程整批派发。回调不持有树或节点借用，新的输入从下一批开始消费。
+- 脚本面通过 `eve.UI` 和 `eve.UIComponent` 注册回调及更新当前界面。可轮询点击、值变化
+  与拖放结果。
+- 工具协议通过 `IUIAutomation` 读取控件树和提交点击。点击进入原生渲染相同的队列。
+  WebGPU 的 Emscripten 配置不注册此自动化能力。

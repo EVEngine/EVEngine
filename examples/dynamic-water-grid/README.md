@@ -39,8 +39,9 @@ Controls:
 
 The simulation processes each undirected grid edge once and writes transfers to
 a delta buffer, so results do not depend on traversal direction. Each edge can
-spend at most 22% of its source cell per fixed step, preventing four neighbours
-from removing more water than exists.
+spend at most 22% of its source cell and use at most 25% of its destination's
+free capacity per fixed step. This keeps four simultaneous transfers from
+overdrawing or overflowing a cell.
 
 ## Imported terrain and riverbed art
 

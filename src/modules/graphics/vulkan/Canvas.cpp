@@ -96,19 +96,24 @@ void OffscreenCanvas::clear(std::optional<Color> colorOpt, std::optional<int>, s
     hasPendingClear = true;
 }
 
-void OffscreenCanvas::readAllPixels(std::vector<uint8_t> &outRgba) {
-    if (hdr) throw Exception("HDR Canvas pixel readback requires an explicit tone-map pass");
+std::vector<uint8_t> OffscreenCanvas::readColorPixels() {
+    if (owner->hasOpenPresentFrame() || owner->offscreen3DPassOpen)
+        throw Exception("Canvas readback requires the Graphics render pass to be submitted first");
     if (owner->getCanvas() == this) owner->flushBatch();
     auto &device = owner->getDevice();
     device->waitIdle();
 
-    const vk::DeviceSize byteSize = vk::DeviceSize(width) * vk::DeviceSize(height) * 4;
+    const vk::DeviceSize byteSize = vk::DeviceSize(width) * vk::DeviceSize(height) * (hdr ? 8 : 4);
+    std::vector<uint8_t> result(static_cast<size_t>(byteSize));
     vkb::GenericBuffer staging(device, vk::BufferUsageFlagBits::eTransferDst, byteSize,
                                vk::MemoryPropertyFlagBits::eHostVisible |
                                    vk::MemoryPropertyFlagBits::eHostCoherent);
 
-    vkb::executeImmediately(device.instance, owner->getUploadPool(),
-                            device.getQueue(vkb::QueueType::graphics), [&](vk::CommandBuffer cb) {
+    vkb::executeImmediately(device.instance, owner->getUploadPool(), device.getQueue(vkb::QueueType::graphics),
+                            [&](vk::CommandBuffer cb) {
+                                // An inactive target can be cleared without submitting another target's draw queue.
+                                if (hasPendingClear)
+                                    color.clear(cb, {clearColor.r, clearColor.g, clearColor.b, clearColor.a});
                                 color.setLayout(cb, vk::ImageLayout::eTransferSrcOptimal);
                                 vk::BufferImageCopy region{};
                                 region.imageSubresource = {vk::ImageAspectFlagBits::eColor, 0, 0, 1};
@@ -118,59 +123,31 @@ void OffscreenCanvas::readAllPixels(std::vector<uint8_t> &outRgba) {
                                 color.setLayout(cb, vk::ImageLayout::eShaderReadOnlyOptimal);
                             });
 
-    outRgba.resize(size_t(byteSize));
+    hasPendingClear = false;
     void *mapped = staging.map();
     // Vulkan FB row 0 is NDC -Y (top). Batcher maps logical y=0 → NDC -1, so
     // logical top-left matches FB top-left — copy as-is into Y-down buffer.
-    std::memcpy(outRgba.data(), mapped, size_t(byteSize));
+    std::memcpy(result.data(), mapped, result.size());
     staging.unmap();
-    staging.release();
-}
-
-void OffscreenCanvas::readAllHDRPixels(std::vector<uint8_t> &outRgba16f) {
-    if (!hdr) throw Exception("Canvas is not an HDR render target");
-    auto &device = owner->getDevice();
-    device->waitIdle();
-
-    const vk::DeviceSize byteSize = vk::DeviceSize(width) * vk::DeviceSize(height) * 8;
-    vkb::GenericBuffer staging(device, vk::BufferUsageFlagBits::eTransferDst, byteSize,
-                               vk::MemoryPropertyFlagBits::eHostVisible |
-                                   vk::MemoryPropertyFlagBits::eHostCoherent);
-
-    vkb::executeImmediately(device.instance, owner->getUploadPool(),
-                            device.getQueue(vkb::QueueType::graphics), [&](vk::CommandBuffer cb) {
-                                color.setLayout(cb, vk::ImageLayout::eTransferSrcOptimal);
-                                vk::BufferImageCopy region{};
-                                region.imageSubresource = {vk::ImageAspectFlagBits::eColor, 0, 0, 1};
-                                region.imageExtent = vk::Extent3D{uint32_t(width), uint32_t(height), 1};
-                                cb.copyImageToBuffer(color.image(), vk::ImageLayout::eTransferSrcOptimal,
-                                                     staging.buffer, region);
-                                color.setLayout(cb, vk::ImageLayout::eShaderReadOnlyOptimal);
-                            });
-
-    outRgba16f.resize(size_t(byteSize));
-    void *mapped = staging.map();
-    std::memcpy(outRgba16f.data(), mapped, size_t(byteSize));
-    staging.unmap();
-    staging.release();
+    return result;
 }
 
 Color OffscreenCanvas::getPixel(int x, int y) {
+    if (hdr) throw Exception("HDR Canvas pixel readback requires an explicit tone-map pass");
     ASSERT_GE(x, 0);
     ASSERT_GE(y, 0);
     ASSERT_LT(x, width);
     ASSERT_LT(y, height);
     if (x < 0 || y < 0 || x >= width || y >= height)
         throw Exception("OffscreenCanvas::getPixel: out of bounds (%d,%d)", x, y);
-    std::vector<uint8_t> px;
-    readAllPixels(px);
+    const auto px = readColorPixels();
     size_t i = (size_t(y) * size_t(width) + size_t(x)) * 4;
     return Color(px[i + 0] / 255.f, px[i + 1] / 255.f, px[i + 2] / 255.f, px[i + 3] / 255.f);
 }
 
 image::ImageData *OffscreenCanvas::newImageData() {
-    std::vector<uint8_t> px;
-    readAllPixels(px);
+    if (hdr) throw Exception("HDR Canvas pixel readback requires an explicit tone-map pass");
+    const auto px  = readColorPixels();
     auto *img = new image::ImageData(width, height, "RGBA8");
     std::memcpy(img->getData(), px.data(), px.size());
     return img;
@@ -178,8 +155,7 @@ image::ImageData *OffscreenCanvas::newImageData() {
 
 image::ImageData *OffscreenCanvas::newHDRImageData() {
     if (!hdr) return nullptr;
-    std::vector<uint8_t> px;
-    readAllHDRPixels(px);
+    const auto px  = readColorPixels();
     auto *img = new image::ImageData(width, height, "RGBA16F");
     std::memcpy(img->getData(), px.data(), px.size());
     return img;

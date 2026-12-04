@@ -153,7 +153,7 @@ TEST_CASE("sensing.world.mutationAndSnapshotHaveDocumentedLifecycle") {
     CHECK(!world.setZones("a", "invalid zone").ok());
     auto snapshot = world.snapshotJson();
     CHECK(snapshot.find("\"schema\":\"eve.sensing.world\"") != std::string::npos);
-    CHECK(snapshot.find("\"version\":2") != std::string::npos);
+    CHECK(snapshot.find("\"version\":3") != std::string::npos);
     CHECK(snapshot.find("\"id\":\"a\"") < snapshot.find("\"id\":\"b\""));
 
     SensingWorld restored;
@@ -496,6 +496,46 @@ TEST_CASE("sensing.environment.compiledPlanOwnsDefinitionAndInstancesOwnContexts
     auto another = plan.value().instantiate(request());
     REQUIRE(another.ok());
     CHECK(another.value().run({}).ok());
+}
+
+TEST_CASE("sensing.environment.compilesFromOwnedSnapshotDuringMetricContract") {
+    auto source   = definition();
+    auto fallback = source.options.front();
+    fallback.id   = "fallback";
+    source.options.push_back(std::move(fallback));
+
+    class EditingMetric final : public IEnvironmentMetric {
+    public:
+        explicit EditingMetric(EnvironmentQueryDefinition& original) : original_(original) {}
+        EnvironmentMetricContract contract() const noexcept override {
+            original_.options.back().generator.maxItems = 0;
+            return {CoordinateSpace::World2D, EnvironmentCost::Medium, false, false};
+        }
+        Result<double> measure(const EnvironmentItem&, const TargetLocation&,
+                               const EnvironmentServices&) const override {
+            return Result<double>::success(0.0);
+        }
+
+    private:
+        EnvironmentQueryDefinition& original_;
+    };
+
+    auto& test   = source.options.front().tests.front();
+    test.metric  = EnvironmentMetricKind::Custom;
+    test.custom  = std::make_shared<EditingMetric>(source);
+    test.purpose = EnvironmentPurpose::Filter;
+    test.minimum = 1.0;
+    auto plan    = EnvironmentQueryPlan::compile(source);
+    REQUIRE_EQ(source.options.back().generator.maxItems, 0u);
+    REQUIRE(plan.ok());
+    source.options.clear();
+
+    auto instance = plan.value().instantiate(request());
+    REQUIRE(instance.ok());
+    const auto result = instance.value().run({});
+    REQUIRE(result.ok());
+    REQUIRE_EQ(result.value().option, "fallback");
+    REQUIRE(!result.value().ranked.empty());
 }
 
 TEST_CASE("sensing.environment.validatesTypesContextsAndBudgets") {
@@ -849,6 +889,166 @@ TEST_CASE("sensing.environment.world3DAndGridKeepTheirCoordinateTags") {
     REQUIRE(ring.ok());
     REQUIRE(ring.value().ranked.size() == 4u);
     for (const auto& candidate : ring.value().ranked) CHECK_EQ(std::get<WorldPoint>(candidate.item.location).z(), 7.f);
+}
+
+TEST_CASE("sensing.geometry.largeFiniteCoordinatesMatchAcrossQueryPaths") {
+    constexpr float direction = 3.0e38f;
+    constexpr float range     = 2.0e20f;
+    constexpr float halfAngle = 0.1f;
+    const auto      point     = [](float x, float y) { return WorldPoint::world2D(x, y).expect("finite test point"); };
+    const auto      cone      = WorldArea::cone2D(point(0.f, 0.f), direction, 0.f, halfAngle, range);
+    REQUIRE(cone.ok());
+    REQUIRE(cone.value().contains(point(1.0e20f, 0.f)));
+    REQUIRE(!cone.value().contains(point(-1.0e20f, 0.f)));
+    REQUIRE(!cone.value().contains(point(3.0e20f, 0.f)));
+    REQUIRE(!cone.value().contains(point(1.0e20f, 1.0e20f)));
+
+    SensingWorld world;
+    REQUIRE(world.upsert("inside", 1.0e20f, 0.f, "", "", "").ok());
+    REQUIRE(world.upsert("behind", -1.0e20f, 0.f, "", "", "").ok());
+    REQUIRE(world.upsert("too-far", 3.0e20f, 0.f, "", "", "").ok());
+    REQUIRE(world.upsert("off-axis", 1.0e20f, 1.0e20f, "", "", "").ok());
+
+    QuerySpec spec;
+    spec.shape          = QueryCircle{0.f, 0.f, range};
+    const auto circular = world.query({}, spec);
+    REQUIRE(circular.ok());
+    REQUIRE_EQ(circular.value().size(), 3u);
+    spec.shape         = QueryCone{0.f, 0.f, direction, 0.f, halfAngle, range};
+    const auto conical = world.query({}, spec);
+    REQUIRE(conical.ok());
+    REQUIRE_EQ(conical.value().size(), 1u);
+    REQUIRE_EQ(conical.value().ranked().front().id, "inside");
+
+    TargetingTaskStep select;
+    select.taskId = "sensing.select.world";
+    TargetingTaskStep filter;
+    filter.taskId        = "sensing.filter.cone";
+    filter.coneHalfAngle = halfAngle;
+    filter.coneRange     = range;
+    TargetingPreset preset;
+    preset.id    = "large-finite-cone";
+    preset.steps = {select, filter};
+    TargetingSourceContext context{&world, {}, direction, 0.f};
+    const auto             pipelined = TargetingPipeline::withBuiltins().execute(context, preset);
+    REQUIRE(pipelined.ok());
+    REQUIRE_EQ(pipelined.value().size(), 1u);
+    REQUIRE_EQ(pipelined.value().ranked().front().id, "inside");
+}
+
+TEST_CASE("sensing.geometry.unrepresentableDistanceDoesNotPublish") {
+    constexpr float edge = std::numeric_limits<float>::max();
+    SensingWorld    world;
+    REQUIRE(world.upsert("edge", edge, 0.f, "", "", "").ok());
+
+    const auto normal = world.query({}, {});
+    REQUIRE(normal.ok());
+    REQUIRE_EQ(normal.value().size(), 1u);
+    REQUIRE_EQ(normal.value().ranked().front().distance, edge);
+    const auto previous = world.debugLastQueryJson();
+
+    QueryOrigin opposite;
+    opposite.x          = -edge;
+    const auto rejected = world.query(opposite, {});
+    REQUIRE(!rejected.ok());
+    REQUIRE(rejected.error() != nullptr);
+    REQUIRE_EQ(rejected.error()->path(), "query.distance");
+    REQUIRE_EQ(world.debugLastQueryJson(), previous);
+
+    QuerySpec bounded;
+    bounded.maxRange    = edge;
+    const auto excluded = world.query(opposite, bounded);
+    REQUIRE(excluded.ok());
+    REQUIRE_EQ(excluded.value().size(), 0u);
+}
+
+TEST_CASE("sensing.pipeline.presetReplacementAffectsTheNextExecution") {
+    auto              pipeline = TargetingPipeline::withBuiltins();
+    TargetingTaskStep select;
+    select.taskId = "sensing.select.world";
+    TargetingTaskStep filter;
+    filter.taskId                 = "sensing.filter.spec";
+    filter.querySpec.requiredTags = {"next"};
+    TargetingPreset replacement;
+    replacement.id    = "replace-in-callback";
+    replacement.steps = {select, filter};
+
+    class ReplacePresetTask final : public ITargetingTask {
+    public:
+        ReplacePresetTask(TargetingPipeline& pipeline, const TargetingPreset& next)
+            : pipeline_(pipeline), next_(next) {}
+        std::string_view  id() const noexcept override { return "test.replace-preset"; }
+        TargetingTaskKind kind() const noexcept override { return TargetingTaskKind::Filter; }
+        Result<void>      execute(TargetingSourceContext&, std::vector<RankedCandidate>&,
+                                  const TargetingTaskStep&) const override {
+            return pipeline_.registerPreset(next_);
+        }
+
+    private:
+        TargetingPipeline& pipeline_;
+        TargetingPreset    next_;
+    };
+
+    REQUIRE(pipeline.registerTask(std::make_unique<ReplacePresetTask>(pipeline, replacement)).ok());
+    TargetingTaskStep replace;
+    replace.taskId                = "test.replace-preset";
+    filter.querySpec.requiredTags = {"old"};
+    TargetingPreset original;
+    original.id    = replacement.id;
+    original.steps = {select, replace, filter};
+    REQUIRE(pipeline.registerPreset(std::move(original)).ok());
+
+    SensingWorld world;
+    REQUIRE(world.upsert("old-result", 1.f, 0.f, "", "old", "").ok());
+    REQUIRE(world.upsert("next-result", 2.f, 0.f, "", "next", "").ok());
+    TargetingSourceContext context{&world, {}};
+    const auto             first = pipeline.executePreset(context, replacement.id);
+    REQUIRE(first.ok());
+    REQUIRE_EQ(first.value().size(), 1u);
+    REQUIRE_EQ(first.value().ranked().front().id, "old-result");
+
+    const auto second = pipeline.executePreset(context, replacement.id);
+    REQUIRE(second.ok());
+    REQUIRE_EQ(second.value().size(), 1u);
+    REQUIRE_EQ(second.value().ranked().front().id, "next-result");
+}
+
+TEST_CASE("sensing.pipeline.appliesCountPolicyAfterFiltering") {
+    SensingWorld world;
+    REQUIRE(world.upsert("excluded", 1.f, 0.f, "", "other", "").ok());
+    REQUIRE(world.upsert("near", 2.f, 0.f, "", "match", "").ok());
+    REQUIRE(world.upsert("far", 3.f, 0.f, "", "match", "").ok());
+    TargetingSourceContext context{&world, {}};
+
+    TargetingTaskStep select;
+    select.taskId                = "sensing.select.world";
+    select.querySpec.maxCount    = 1;
+    select.querySpec.countPolicy = CountPolicy::FailIfOutOfRange;
+    TargetingTaskStep filter;
+    filter.taskId                 = "sensing.filter.spec";
+    filter.querySpec.requiredTags = {"match"};
+    TargetingPreset preset;
+    preset.id     = "count-policy";
+    preset.steps  = {select, filter};
+    auto pipeline = TargetingPipeline::withBuiltins();
+
+    const auto rejected = pipeline.execute(context, preset);
+    REQUIRE(!rejected.ok());
+    REQUIRE(rejected.error() != nullptr);
+    REQUIRE_EQ(rejected.error()->path(), "pipeline.count");
+
+    preset.steps[1].querySpec.requiredTags = {"other"};
+    const auto exact                       = pipeline.execute(context, preset);
+    REQUIRE(exact.ok());
+    REQUIRE_EQ(exact.value().size(), 1u);
+    REQUIRE_EQ(exact.value().ranked().front().id, "excluded");
+
+    preset.steps[0].querySpec.countPolicy  = CountPolicy::TruncateToMax;
+    preset.steps[1].querySpec.requiredTags = {"match"};
+    const auto truncated                   = pipeline.execute(context, preset);
+    REQUIRE(truncated.ok());
+    REQUIRE_EQ(truncated.value().size(), 1u);
+    REQUIRE_EQ(truncated.value().ranked().front().id, "near");
 }
 
 TEST_CASE("sensing.pipeline.implicitDistanceOrderPrecedesTruncation") {

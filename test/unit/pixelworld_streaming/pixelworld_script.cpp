@@ -202,6 +202,18 @@ TEST_CASE("pixelworld.archive_legacy_migration_and_corrupt_chunk_rejection") {
                                                    std::move(corruptPayload), hash)
                              .expect("reseal corrupted chunk");
     CHECK(!decodeChunkBatchArchive(corrupt, hash).ok());
+    auto invalidNumberPayload                                                  = legacy.payload;
+    invalidNumberPayload.getIf<eve::Value::Object>()->at("catalogFingerprint") = eve::Value("invalid");
+    const auto invalidNumber =
+        eve::makeSnapshotEnvelope("pixelworld.chunk-batch", archiveSchema(), eve::SchemaVersion(1),
+                                  eve::PersistentId::nil(), current.revision, current.tick,
+                                  std::move(invalidNumberPayload), hash)
+            .expect("reseal invalid number");
+    const auto rejectedNumber = decodeChunkBatchArchive(invalidNumber, hash);
+    REQUIRE(!rejectedNumber.ok());
+    REQUIRE(rejectedNumber.status().primaryDiagnostic() != nullptr);
+    CHECK_EQ(rejectedNumber.status().primaryDiagnostic()->path(), "payload.catalogFingerprint");
+
     auto badOuterHash        = current;
     badOuterHash.contentHash = eve::ContentId::nil();
     CHECK(!decodeChunkBatchArchive(badOuterHash, hash).ok());
@@ -264,6 +276,40 @@ TEST_CASE("pixelworld.transport_orders_transfers_and_retains_eviction_until_ACK"
     sender.acknowledge(tombstone.ack).expect("eviction ACK");
     CHECK_EQ(sender.retainedTombstoneCount(), std::size_t{0});
     CHECK_EQ(sender.acknowledge(tombstone.ack).expect("duplicate ACK").transfersReleased, std::uint32_t{0});
+}
+
+TEST_CASE("pixelworld.transport_reserves_gap_and_reports_partial_application") {
+    PixelChunkTransportConfig config;
+    config.maximumBufferedTransfers = 2;
+    PixelWorld source(8505);
+    PixelWorld replica(8505);
+    auto       sender   = ReliablePixelChunkSender::create(95, config).expect("sender");
+    auto       receiver = ReliablePixelChunkReceiver::create(95, config).expect("receiver");
+
+    source.setMaterial(1, 1, "stone");
+    const auto initial = sender.capture(source, {0, 0, 0, 0}).expect("initial");
+    source.setMaterial(2, 2, "water");
+    const auto update = sender.capture(source, {0, 0, 0, 0}).expect("second update");
+    REQUIRE_EQ(initial.size(), std::size_t{1});
+    REQUIRE_EQ(update.size(), std::size_t{1});
+    auto outOfWindow = update.front();
+    ++outOfWindow.transferId;
+    CHECK(!receiver.receive(std::move(outOfWindow), replica).ok());
+
+    auto invalidUpdate = update.front();
+    ++invalidUpdate.batch.catalogFingerprint;
+    CHECK_EQ(receiver.receive(std::move(invalidUpdate), replica).expect("buffered update").transfersApplied,
+             std::uint32_t{0});
+    auto progress = receiver.receive(initial.front(), replica);
+    REQUIRE(progress.ok());
+    REQUIRE(progress.status().hasDiagnostics());
+    CHECK_EQ(progress.value().transfersApplied, std::uint32_t{1});
+    CHECK_EQ(progress.value().ack.acknowledgedThrough, std::uint64_t{1});
+    CHECK_EQ(replica.getMaterial(1, 1), int(MaterialId::Stone));
+
+    const auto retransmitted = receiver.receive(update.front(), replica).expect("retransmitted valid update");
+    CHECK_EQ(retransmitted.ack.acknowledgedThrough, std::uint64_t{2});
+    CHECK_EQ(replica.getMaterial(2, 2), int(MaterialId::Water));
 }
 
 TEST_CASE("pixelworld.transport_window_failure_preserves_capture_cursor") {

@@ -38,26 +38,23 @@ std::string scalarToString(const DataValue& value) {
     return {};
 }
 
-DataValue numberValue(const std::string& raw) {
-    if (raw.find_first_of(".eE") != std::string::npos)
-        return DataValue::number(std::strtod(raw.c_str(), nullptr));
-    return DataValue::integer(std::strtoll(raw.c_str(), nullptr, 10));
-}
-
 class PoolBlockParser {
 public:
-    PoolBlockParser(const std::vector<eve::dnut::DnutToken>& tokens, const eve::dnut::DnutBlock& block)
-        : tokens_(tokens), end_(block.endToken), index_(block.beginToken) {}
+    PoolBlockParser(const std::vector<eve::dnut::DnutToken>& tokens, const eve::dnut::DnutBlock& block,
+                    const std::string& path)
+        : tokens_(tokens), end_(block.endToken), index_(block.beginToken), path_(path) {}
 
     std::pair<std::string, DataValue> parse() {
         expectKeyword("pool");
         const std::string poolId   = expectIdentifier("pool name");
-        long long         noRepeat = -1;
+        std::int64_t      noRepeat = -1;
         while (isIdentifier("noRepeat")) {
             advance();
             expectPunct("=");
-            if (cur().kind != eve::dnut::DnutTokenKind::Number) fail("noRepeat must be a number");
-            noRepeat = std::strtoll(advance().text.c_str(), nullptr, 10);
+            const auto token  = cur();
+            const auto number = parseNumber();
+            if (!number.isInt64()) throw PoolParseError(token, "noRepeat must be an integer");
+            noRepeat = number.asInt();
         }
         expectPunct("{");
 
@@ -117,15 +114,21 @@ private:
         return advance().text;
     }
 
+    DataValue parseNumber(bool negative = false) {
+        auto value = eve::dnut::parseDnutNumber(cur(), path_, negative);
+        if (!value) fail("invalid or out-of-range number");
+        advance();
+        return std::move(value).takeValue();
+    }
+
     DataValue parseLiteral() {
         if (isPunct("-")) {
             advance();
             if (cur().kind != eve::dnut::DnutTokenKind::Number) fail("'-' must be followed by a number");
-            DataValue value = numberValue(advance().text);
-            return value.isInt64() ? DataValue::integer(-value.asInt()) : DataValue::number(-value.asDouble());
+            return parseNumber(true);
         }
         if (cur().kind == eve::dnut::DnutTokenKind::String) return DataValue::string(advance().text);
-        if (cur().kind == eve::dnut::DnutTokenKind::Number) return numberValue(advance().text);
+        if (cur().kind == eve::dnut::DnutTokenKind::Number) return parseNumber();
         if (isIdentifier("true")) {
             advance();
             return DataValue::boolean(true);
@@ -271,6 +274,7 @@ private:
     const std::vector<eve::dnut::DnutToken>& tokens_;
     std::size_t                              end_;
     std::size_t                              index_;
+    const std::string&                       path_;
 };
 
 void addError(std::vector<ConversationDiagnostic>& diagnostics, const std::string& path, int line, int column,
@@ -293,13 +297,15 @@ bool validateEnvelope(const std::vector<eve::dnut::DnutToken>& tokens, const std
         addError(diagnostics, path, token.line, token.column, "expected schema \"eve.dnut\" and version 1");
         return false;
     }
-    document.schema  = tokens[1].text;
-    document.version = static_cast<int>(std::strtol(tokens[3].text.c_str(), nullptr, 10));
-    if (document.schema != "eve.dnut" || document.version != DnutDocument::CurrentVersion) {
-        addError(diagnostics, path, tokens[0].line, tokens[0].column, "unsupported dnut schema or version",
+    auto version = eve::dnut::parseDnutNumber(tokens[3], path);
+    if (!version || !version.value().isInt64() || version.value().asInt() != DnutDocument::CurrentVersion ||
+        tokens[1].text != "eve.dnut") {
+        addError(diagnostics, path, tokens[3].line, tokens[3].column, "unsupported dnut schema or version",
                  "UnsupportedSchemaVersion");
         return false;
     }
+    document.schema  = tokens[1].text;
+    document.version = DnutDocument::CurrentVersion;
     return true;
 }
 
@@ -339,7 +345,7 @@ eve::Result<DnutDocument> parseDnutDocument(const std::string& source, const std
     try {
         for (const auto& block : blocksResult.value()) {
             if (block.kind == "pool") {
-                auto [id, pool] = PoolBlockParser(tokens, block).parse();
+                auto [id, pool] = PoolBlockParser(tokens, block, path).parse();
                 if (pools.contains(id))
                     throw PoolParseError(tokens[block.beginToken], "duplicate pool id '" + id + "'");
                 pools.emplace(std::move(id), std::move(pool));

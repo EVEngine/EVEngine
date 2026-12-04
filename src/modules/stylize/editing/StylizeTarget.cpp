@@ -1,5 +1,6 @@
 #include "stylize/editing/StylizeTarget.h"
 
+#include "editing/EditingValueRead.h"
 #include "stylize/StyleShaders.h"
 
 #include <algorithm>
@@ -9,6 +10,8 @@
 
 namespace eve::stylize_editing {
 namespace {
+constexpr std::size_t maxPasses = 64;
+
 const EditorValue* field(const EditorValue& v, const char* k) {
     const auto* o = v.getIf<EditorValue::Object>();
     if (!o) return nullptr;
@@ -38,12 +41,12 @@ Result<StylizePassValue> parsePass(const EditorValue& v) {
                                                       "Invalid stylize pass fields");
     StylizePassValue p{ObjectId(*id), *style, *enabled, static_cast<int>(*priority), {}};
     for (const auto& [name, value] : *overrides) {
-        const auto* n = value.getIf<double>();
+        auto        n = editing::numericValue(value);
         const auto* d = stylize::findStyleParameter(*style, name);
-        if (!n || !std::isfinite(*n) || !d || *n < d->minValue || *n > d->maxValue)
+        if (!n.ok() || !std::isfinite(n.value()) || !d || n.value() < d->minValue || n.value() > d->maxValue)
             return eve::editing::failed<StylizePassValue>(EditorStatus::Rejected, RuleId("editor.stylize.parameter"),
                                                           "Invalid stylize parameter override");
-        p.overrides[name] = *n;
+        p.overrides.emplace(name, n.value());
     }
     return eve::editing::applied<StylizePassValue>(std::move(p));
 }
@@ -163,13 +166,16 @@ Result<DomainOperation> StylizeRecipeTarget::makeSet(const SelectionSnapshot& s,
                                                      "Stylize property is outside its metadata range");
     auto candidate = *this;
     for (const auto& i : s.items) {
-        auto& p = candidate.passes_[ObjectId(i.item.value())];
+        auto& p = candidate.passes_.at(ObjectId(i.item.value()));
         if (path == PropertyPath("pass.enabled"))
             p.enabled = *value.getIf<bool>();
         else if (path == PropertyPath("pass.priority"))
             p.priority = static_cast<int>(*value.getIf<int64_t>());
-        else
-            p.overrides[path.value().substr(10)] = *value.getIf<double>();
+        else {
+            auto number = editing::numericValue(value);
+            if (!number.ok()) return Result<DomainOperation>::failure(number.status());
+            p.overrides[path.value().substr(10)] = number.value();
+        }
     }
     if (hasError(candidate.validate()))
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.stylize.invalid"),
@@ -179,18 +185,21 @@ Result<DomainOperation> StylizeRecipeTarget::makeSet(const SelectionSnapshot& s,
 Result<DomainOperation> StylizeRecipeTarget::makeReset(const SelectionSnapshot& s,
                                                              const PropertyPath&      path) const {
     auto d = schema(s).find(path);
-    if (!d)
+    if (!matches(s) || !d)
         return eve::editing::failed<DomainOperation>(EditorStatus::Unsupported, RuleId("editor.stylize.property"),
                                                      "Unknown stylize property");
     if (path.value().starts_with("parameter.")) {
         auto candidate = *this;
         for (const auto& i : s.items)
-            candidate.passes_[ObjectId(i.item.value())].overrides.erase(path.value().substr(10));
+            candidate.passes_.at(ObjectId(i.item.value())).overrides.erase(path.value().substr(10));
         return replacement(candidate.contentValue(), path.value());
     }
     return makeSet(s, path, d->defaultValue, PropertySetMode::Absolute);
 }
 Result<DomainOperation> StylizeRecipeTarget::makeCreate(const ObjectId& id, const std::string& style) const {
+    if (passes_.size() >= maxPasses)
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.stylize.pass-limit"),
+                                                     "Stylize recipe cannot exceed 64 passes");
     if (id.empty() || passes_.contains(id) || !stylize::isKnownStyle(style))
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.stylize.create"),
                                                      "Stylize pass ID or style is invalid");
@@ -228,7 +237,7 @@ Result<void> StylizeRecipeTarget::applyDomainOperation(const DomainOperation& op
                                           "Stylize operation mismatch");
     const auto* p     = field(op.payload, "passes");
     const auto* array = p ? p->getIf<EditorValue::Array>() : nullptr;
-    if (!array || array->size() > 64)
+    if (!array || array->size() > maxPasses)
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.stylize.payload"),
                                           "Stylize recipe payload is invalid or exceeds 64 passes");
     StylizeRecipeTarget candidate(id_);

@@ -135,7 +135,7 @@ eve_init = function() {
     print("SNOW: LMB boot / RMB impact / W walk / S snowfall / R reset / O orbit / P parallax\n");
 };
 eve_update = function(dt) {
-    if (key_just_pressed("o") || key_just_pressed("O")) orbitOn = !orbitOn;
+    if (key_just_pressed("o")) orbitOn = !orbitOn;
     if (orbitOn) camAngle += dt * 0.18;
     local cx = (W - 1) * CELL * 0.5, cz = (H - 1) * CELL * 0.5;
     cam.setEye(cx + 1.8 * cos(camAngle), 1.75, cz + 1.8 * sin(camAngle));
@@ -144,7 +144,7 @@ eve_update = function(dt) {
     local left = mousePressed(1), right = mousePressed(2);
     if (g != null && left) stampBoot(g[0], g[1], -cos(camAngle), -sin(camAngle));
     if (g != null && right) sf.stampImpact(g[0] / CELL, g[1] / CELL, 0.22 / CELL, 0.95);
-    if (key_just_pressed("w") || key_just_pressed("W")) walkDemo = !walkDemo;
+    if (key_just_pressed("w")) walkDemo = !walkDemo;
     if (walkDemo) {
         walkAngle += dt * 0.45;
         local wx = cx + 0.65 * cos(walkAngle), wz = cz + 0.65 * sin(walkAngle);
@@ -156,13 +156,13 @@ eve_update = function(dt) {
             stepNumber++; stepTimer += 0.7;
         }
     } else walker.setVisible(false);
-    if (key_just_pressed("s") || key_just_pressed("S")) snowfallOn = !snowfallOn;
+    if (key_just_pressed("s")) snowfallOn = !snowfallOn;
     if (snowfallOn) sf.addSnowfall(dt * 0.06);
-    if (key_just_pressed("p") || key_just_pressed("P")) {
+    if (key_just_pressed("p")) {
         parallaxOn = !parallaxOn;
         terrainEnt.setParallax(parallaxOn ? POM_SCALE : 0.0, 8.0, 24.0);
     }
-    if (key_just_pressed("r") || key_just_pressed("R")) sf.fill(0.85);
+    if (key_just_pressed("r")) sf.fill(0.85);
     if (sf.isDirty()) rebuildTerrain();
 };
 eve_render = function() { gfx.clear(); gfx.render3D(); };

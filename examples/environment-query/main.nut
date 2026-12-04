@@ -11,15 +11,13 @@ local targetY = 300.0;
 eve_init <- function() {
     sensing = eve.Sensing();
     local created = sensing.newWorld();
-    if (!created.ok) throw "could not create sensing world";
+    if (!created.ok) throw created.status.summary;
     world = created.value;
     // No LOS backend is required by this geometric demonstration.
     local queried = world.queryPositions(unitX, unitY, targetX, targetY, 120.0, 24, 24, false);
-    if (!queried.ok) throw "environment query failed";
+    if (!queried.ok) throw queried.status.summary;
     candidates = queried.value.ranked;
     if (candidates.len() > 0) selected = candidates[0].location;
-    local debug = world.debugLastQueryJson();
-    if (!debug.ok) throw "query diagnostics unavailable";
     print("environment-query: " + candidates.len() + " ranked locations\n");
     gfx.setBackgroundColor(0.06, 0.08, 0.12, 1.0);
 };

@@ -373,24 +373,6 @@ function createPresenter(gfx, particlesMod, weatherMod) {
         if (foam != null) showProp(foam, x, 0.08, c.toZ, width * 0.35, 0.06, width * 0.18, 0.9, 0.95, 1.0, 0.7);
     };
 
-    api.drawPortal <- function(c, rgb, size) {
-        local ring = this.takeRing();
-        if (ring != null) {
-            local s = 1.2 * size * (1.0 + 0.08 * sin(this.time * 5.0));
-            showProp(ring, c.toX, 1.2, c.toZ, s, 0.08, s, rgb[0], rgb[1], rgb[2], 0.95);
-        }
-        local core = this.takeOrb();
-        if (core != null) showProp(core, c.toX, 1.2, c.toZ, 0.55 * size, 0.55 * size, 0.55 * size, 0.05, 0.02, 0.08, 0.95);
-        for (local i = 0; i < 10; ++i) {
-            local a = this.time * 3.0 + i * 0.7;
-            local e = this.takeOrb();
-            if (e == null) break;
-            local rad = 0.7 * size;
-            showProp(e, c.toX + cos(a) * rad, 1.2 + sin(a * 1.7) * 0.25, c.toZ + sin(a) * rad,
-                0.07, 0.07, 0.07, rgb[0], rgb[1], rgb[2], 0.9);
-        }
-    };
-
     api.drawSwarm <- function(c, rgb, count, radius, speed) {
         local n = (18.0 * count).tointeger();
         if (n < 6) n = 6; if (n > 36) n = 36;

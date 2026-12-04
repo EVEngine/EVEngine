@@ -5,21 +5,43 @@
 #include <utility>
 
 namespace eve::map_editing {
+namespace {
+bool contains(map::TileLayer& layer, int x, int y) {
+    return x >= 0 && y >= 0 && x < layer.getMapWidth() && y < layer.getMapHeight();
+}
+}  // namespace
 
 TileLayerTarget::TileLayerTarget(std::string id, map::TileLayer* layer)
-    : id_(std::move(id)), layer_(layer) {}
+    : id_(std::move(id)), layer_(ecs::handle_of(layer)) {}
 
-std::uint64_t TileLayerTarget::revision() const { return layer_ ? layer_->tiles()->revision : 0; }
-int TileLayerTarget::width() const { return layer_ ? layer_->getMapWidth() : 0; }
-int TileLayerTarget::height() const { return layer_ ? layer_->getMapHeight() : 0; }
-bool TileLayerTarget::containsCell(int x, int y) const {
-    return layer_ && x >= 0 && y >= 0 && x < width() && y < height();
+map::TileLayer* TileLayerTarget::layer() const {
+    return layer_.table == ecs::current() ? static_cast<map::TileLayer*>(ecs::try_get(layer_)) : nullptr;
 }
-int TileLayerTarget::readInt(int x, int y) const { return containsCell(x, y) ? layer_->getTile(x, y) : 0; }
+std::uint64_t TileLayerTarget::revision() const {
+    auto* live = layer();
+    return live ? live->tiles()->revision : 0;
+}
+int TileLayerTarget::width() const {
+    auto* live = layer();
+    return live ? live->getMapWidth() : 0;
+}
+int TileLayerTarget::height() const {
+    auto* live = layer();
+    return live ? live->getMapHeight() : 0;
+}
+bool TileLayerTarget::containsCell(int x, int y) const {
+    auto* live = layer();
+    return live && contains(*live, x, y);
+}
+int TileLayerTarget::readInt(int x, int y) const {
+    auto* live = layer();
+    return live && contains(*live, x, y) ? live->getTile(x, y) : 0;
+}
 editing::FieldWriteStatus TileLayerTarget::writeInt(int x, int y, int value) {
-    if (!containsCell(x, y)) return editing::FieldWriteStatus::Rejected;
-    if (layer_->getTile(x, y) == value) return editing::FieldWriteStatus::Unchanged;
-    layer_->setTile(x, y, value);
+    auto* live = layer();
+    if (!live || !contains(*live, x, y)) return editing::FieldWriteStatus::Rejected;
+    if (live->getTile(x, y) == value) return editing::FieldWriteStatus::Unchanged;
+    live->setTile(x, y, value);
     dirty_.include(x, y);
     return editing::FieldWriteStatus::Applied;
 }

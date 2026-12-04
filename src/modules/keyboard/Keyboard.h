@@ -41,7 +41,11 @@ public:
 
     /** @brief Enables or disables text-input / IME composition. */
     virtual void setTextInput(bool enable) = 0;
-    /** @brief Hint where text appears so on-screen keyboards avoid covering it (pixel coords). */
+    /**
+     * @brief Hint where text appears so on-screen keyboards avoid covering it (pixel coords).
+     * @throws eve::Exception for non-finite coordinates, negative dimensions, or an out-of-range SDL rectangle.
+     * @note A rejected rectangle does not change text-input activation or the SDL input rectangle.
+     */
     virtual void setTextInput(bool enable, double x, double y, double w, double h) = 0;
     /** @brief True while text-input / IME is active. */
     virtual bool hasTextInput() const = 0;

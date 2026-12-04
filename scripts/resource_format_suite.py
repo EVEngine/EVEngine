@@ -136,7 +136,7 @@ def format_coverage(groups, results, root=ROOT):
 
 def run_cases(build_dir, selected):
     listing = subprocess.run(["ctest", "--test-dir", str(build_dir), "--show-only=json-v1"],
-                             check=True, capture_output=True, text=True, errors="replace")
+                             check=True, capture_output=True, encoding="utf-8", errors="replace")
     registered = {t["name"]: t for t in json.loads(listing.stdout)["tests"]}
     missing = sorted(set(selected) - registered.keys())
     disabled = sorted(name for name in selected if name in registered and any(
@@ -153,9 +153,10 @@ def run_cases(build_dir, selected):
             junit = Path(directory) / "results.xml"
             junit.unlink(missing_ok=True)
             pattern = "^(" + "|".join(re.escape(name) for name in batch) + ")$"
-            run = subprocess.run(["ctest", "--test-dir", str(build_dir), "--output-on-failure",
+            run = subprocess.run([sys.executable, str(ROOT / "scripts/run_ctest.py"), "--",
+                                  "ctest", "--test-dir", str(build_dir), "--output-on-failure",
                                   "--no-tests=error", "--output-junit", str(junit), "-R", pattern],
-                                 capture_output=True, text=True, errors="replace")
+                                 capture_output=True, encoding="utf-8", errors="replace")
             outputs.append(run.stdout + run.stderr)
             code = code or run.returncode
             if not junit.is_file():

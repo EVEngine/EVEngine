@@ -146,6 +146,7 @@ function wbTransaction(args) {
     try {
         foreach (piece in removed) piece.entity.setVisible(false);
         foreach (piece in prepared) piece.entity.setVisible(true);
+        levelReconcileSceneProjection();
         whiteboxSyncTransforms();
         levelMarkPanelsDirty();
     } catch (error) {

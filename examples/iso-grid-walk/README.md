@@ -19,8 +19,8 @@ project plugin, or point `emit` at another packer without changing the engine.
 - Arrow keys / WASD move exactly one logical cell.
 - Click a walkable tile to run A* and follow the resulting route.
 - Towers and walls are blocked through `Map.newPathfinder(layer)`.
-- The invisible `TileLayer` owns projection, picking, and topology; rendering is
-  a compatibility pass because the source pack is not a regular tileset atlas.
+- The invisible `TileLayer` owns projection, picking, and topology. The three display
+  layers draw the atlas and TileSet produced by the pipeline.
 
 Run with:
 

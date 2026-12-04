@@ -11,23 +11,17 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from cpp_source import mask_cpp as mask
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTENSIONS = {'.h', '.hpp', '.hh', '.hxx', '.cpp', '.cc', '.cxx', '.inl',
               '.ipp', '.tpp', '.mm', '.ixx', '.cppm', '.cuh', '.inc'}
-LITERALS = re.compile(
-    r'R"(?P<delimiter>[^ ()\\\t\r\n]{0,16})\(.*?\)(?P=delimiter)"'
-    r'|//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.S)
-
-
-def mask(source):
-    return LITERALS.sub(lambda m: ''.join('\n' if c == '\n' else ' ' for c in m[0]), source)
 
 
 def inventory():
     paths = set(subprocess.check_output(
         ['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'],
-        cwd=ROOT).decode().split('\0'))
+        cwd=ROOT, encoding='utf-8').split('\0'))
     records = []
     scanned = 0
     for name in sorted(paths):

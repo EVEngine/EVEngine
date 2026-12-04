@@ -497,20 +497,14 @@ void Runtime::shutdown() noexcept {
     }
     ModuleManager::detach(this);
     script::clearLastScriptError(handle());
-    while (true) {
-        auto it = std::find(runtime_stack.begin(), runtime_stack.end(), this);
-        if (it == runtime_stack.end()) break;
-        runtime_stack.erase(it);
-    }
+    std::erase(runtime_stack, this);
     classes_.clear();
     class_owners_.clear();
     class_identities_.clear();
     initialized_ = false;
     script_compiler_.reset();
     script_modules_.reset();
-    // A published script provider holds a rooted ssq::Object, which must not outlive
-    // its VM: release every one before the VM goes away.
-    ScriptProviderRegistry::instance().clearAll();
+    ScriptProviderRegistry::instance().clearForVm(*vm_);
     vm_.reset();
     stopped_ = true;
     shutting_down_ = false;

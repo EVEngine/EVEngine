@@ -183,3 +183,17 @@ Vulkan 普通纹理上传复用一个最多 4 MiB 的 host-visible slab；mip/�
 超过容量时同步提交并等待完成后复用，形成背压。region 上传不再构建整批 packed CPU 副本，
 源 stride 在拷贝时逐行处理。验证失败不会上传；设备执行失败返回 Result，可能已修改部分区域，
 调用者不能依赖事务原子性。较大上传会增加提交/等待次数，不能仅凭峰值降低推断帧时间更快。
+
+### 手写 WebGPU shader 源码验证
+
+在配置完成的原生 WebGPU 构建目录，可单独验证手写 WGSL：
+
+```sh
+cmake --build <native-webgpu-build> --target eve_wgsl_tint_probe
+<native-webgpu-build>/eve_wgsl_tint_probe
+```
+
+Windows 下通过 `cmake\with-msvc.cmd` 构建，运行对应的 `.exe`。探针用当前 Dawn 版本的
+Tint reader 解析 Graphics 实际提交的各顶点和片段模块，并报告源位置。任一模块解析失败时，
+程序退出码为 1。构建目标只链接 Tint reader 所需库。验证范围是语法与模块内语义，WebGPU
+设备上的 pipeline layout、跨阶段接口与画面仍由后端集成测试验证。

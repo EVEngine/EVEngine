@@ -1,7 +1,7 @@
 // Midnight District: one urban layout drives road baking and parcel clearance.
 local seed = 20261017;
 local objects = [], lights = [], signals = [], kit = {}, materials = {};
-local camera = null, cube = null, elapsed = 0.0, orbit = false, view = 0, frame = 0, captured = false;
+local camera = null, cube = null, elapsed = 0.0, orbit = false, view = 0, frame = 0;
 local nodes = [], segments = [], edges = [];
 local localLightsOn = true;
 local emissionShader = null;
@@ -136,7 +136,7 @@ function streetFurniture() {
             model("signal",materials.metal,x,0.18,z,1.0,1.0,1.0,yaw);
             local lenses=[];
             foreach(h in [3.91,3.45,2.99]) lenses.append(model("lens",materials.off,x+dx*sign*0.17,h+0.18,z+dz*sign*0.17,1.0,1.0,1.0,yaw,false));
-            signals.append({lenses=lenses,axis=abs(dx)>abs(dz)?0:1});
+            signals.append({lenses=lenses,axis=abs(dx)>abs(dz)?0:1,active=-1});
             // Crossing stripes sit outside the junction envelope, perpendicular to approach.
             for(local j=-3;j<=3;++j) {
                 local cx=n.x+dx*sign*6.7-dz*j*0.82,cz=n.z+dz*sign*6.7+dx*j*0.82;
@@ -252,6 +252,8 @@ eve_init=function() {
 };
 eve_update=function(dt) {
     elapsed+=dt;frame++;
+    // The first request enables readback; a later presented frame supplies its pixels.
+    if(frame==1) gfx.saveFramePng("night-city.png");
     local forward=(keyboard.isDown("w")?1.0:0.0)-(keyboard.isDown("s")?1.0:0.0);
     local sideways=(keyboard.isDown("d")?1.0:0.0)-(keyboard.isDown("a")?1.0:0.0);
     local vertical=(keyboard.isDown("e")?1.0:0.0)-(keyboard.isDown("q")?1.0:0.0);
@@ -271,10 +273,13 @@ eve_update=function(dt) {
     foreach(s in signals) {
         local t=(phase+s.axis*10.0)%20.0;
         local active=t<7.0?2:(t<9.0?1:0);
+        if(active==s.active) continue;
+        s.active=active;
         for(local i=0;i<3;++i)s.lenses[i].setMaterial(i==active?(i==0?materials.red:(i==1?materials.amber:materials.green)):materials.off);
     }
-    if(frame>=90&&!captured) {
-        if(gfx.saveFramePng("night-city.png")) {captured=true;print("NIGHT_CITY_FRAME night-city.png\n");}
+    if(frame==90) {
+        if(gfx.saveFramePng("night-city.png")) print("NIGHT_CITY_FRAME night-city.png\n");
+        else print("NIGHT_CITY_FRAME capture unavailable\n");
     }
 };
 eve_render=function(){gfx.clear();gfx.render3D();};

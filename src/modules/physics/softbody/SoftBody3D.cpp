@@ -16,6 +16,8 @@ namespace {
 
 using V3 = glm::vec3;
 
+bool finiteCoordinates(float x, float y, float z) { return std::isfinite(x) && std::isfinite(y) && std::isfinite(z); }
+
 float tetraVolume(const V3& a, const V3& b, const V3& c, const V3& d) {
     return std::fabs(glm::dot(b - a, glm::cross(c - a, d - a))) / 6.f;
 }
@@ -108,7 +110,7 @@ SoftBody3D::~SoftBody3D() { destroy(); }
 
 void SoftBody3D::destroy() {
     destroyed_      = true;
-    world_          = nullptr;
+    lifetime_.reset();
     collisionWorld_ = nullptr;
     ownedCollisionWorld_.reset();
 }
@@ -123,12 +125,16 @@ void SoftBody3D::setGravity(float x, float y, float z) {
     gravityZ_ = std::isfinite(z) ? z : 0.f;
 }
 
-void SoftBody3D::setDeformationResistance(float value) { deformationResistance_ = std::clamp(value, 0.f, 1.f); }
+void SoftBody3D::setDeformationResistance(float value) {
+    if (std::isfinite(value)) deformationResistance_ = std::clamp(value, 0.f, 1.f);
+}
 
 float SoftBody3D::getDeformationResistance() const { return deformationResistance_; }
 
 void SoftBody3D::setIterations(int value) { iterations_ = std::clamp(value, 1, 32); }
-void SoftBody3D::setDamping(float value) { damping_ = std::clamp(value, 0.f, 1.f); }
+void SoftBody3D::setDamping(float value) {
+    if (std::isfinite(value)) damping_ = std::clamp(value, 0.f, 1.f);
+}
 void SoftBody3D::setParticleRadius(float value) {
     if (std::isfinite(value)) particleRadius_ = std::max(0.f, value);
 }
@@ -175,12 +181,15 @@ bool SoftBody3D::isPinned(int index) const {
 }
 
 int SoftBody3D::grabAt(float x, float y, float z, float radius) {
-    float best  = radius * radius;
+    if (!finiteCoordinates(x, y, z) || !std::isfinite(radius)) return -1;
+    double best  = static_cast<double>(radius) * radius;
     int   found = -1;
     for (int i = 0; i < getParticleCount(); ++i) {
         const Particle& p  = particles_[static_cast<size_t>(i)];
-        const float     dx = p.x - x, dy = p.y - y, dz = p.z - z;
-        const float     distanceSquared = dx * dx + dy * dy + dz * dz;
+        const double    dx              = static_cast<double>(p.x) - x;
+        const double    dy              = static_cast<double>(p.y) - y;
+        const double    dz              = static_cast<double>(p.z) - z;
+        const double    distanceSquared = dx * dx + dy * dy + dz * dz;
         if (!p.pinned && distanceSquared <= best) {
             best  = distanceSquared;
             found = i;
@@ -188,13 +197,17 @@ int SoftBody3D::grabAt(float x, float y, float z, float radius) {
     }
     if (found >= 0) {
         grabIndex_ = found;
-        moveGrab(x, y, z);
+        applyGrabPosition(x, y, z);
     }
     return found;
 }
 
 void SoftBody3D::moveGrab(float x, float y, float z) {
-    if (grabIndex_ < 0) return;
+    if (grabIndex_ < 0 || !finiteCoordinates(x, y, z)) return;
+    applyGrabPosition(x, y, z);
+}
+
+void SoftBody3D::applyGrabPosition(float x, float y, float z) {
     grabX_      = x;
     grabY_      = y;
     grabZ_      = z;
@@ -205,9 +218,13 @@ void SoftBody3D::moveGrab(float x, float y, float z) {
 }
 
 void SoftBody3D::applyForce(float x, float y, float z) {
-    if (std::isfinite(x)) forceX_ += x;
-    if (std::isfinite(y)) forceY_ += y;
-    if (std::isfinite(z)) forceZ_ += z;
+    const auto accumulate = [](float& force, float value) {
+        const double next = static_cast<double>(force) + value;
+        if (std::abs(next) <= std::numeric_limits<float>::max()) force = static_cast<float>(next);
+    };
+    accumulate(forceX_, x);
+    accumulate(forceY_, y);
+    accumulate(forceZ_, z);
 }
 
 void SoftBody3D::interactAt(float x, float y, float z, float radius, float strength) {
@@ -407,7 +424,7 @@ void SoftBody3D::collideBounds() {
 }
 
 void SoftBody3D::update(float dt) {
-    if (destroyed_) return;
+    if (!std::isfinite(dt)) return;
     updateSubsteps(std::clamp(dt, 0.f, 0.05f), 2);
 }
 
@@ -422,7 +439,7 @@ void SoftBody3D::updateSubsteps(float dt, int substeps) {
             collideWorld(h);
             collideBounds();
         }
-        if (grabIndex_ >= 0) moveGrab(grabX_, grabY_, grabZ_);
+        if (grabIndex_ >= 0) applyGrabPosition(grabX_, grabY_, grabZ_);
     }
     forceX_ = forceY_ = forceZ_ = 0.f;
     hasInteraction_             = false;
@@ -525,6 +542,14 @@ eve::Result<void> SoftBodyModel::validate() const {
 // SoftBodyModelDefinition.cpp
 namespace eve::physics {
 namespace {
+
+constexpr double kMinModelAnisotropy = 1.0;
+constexpr double kMaxModelAnisotropy = 5.0;
+constexpr double kMinModelSmoothing  = 0.0;
+constexpr double kMaxModelSmoothing  = 1.0;
+
+bool inModelRange(double value, double minimum, double maximum) { return value >= minimum && value <= maximum; }
+
 const eve::Value* field(const eve::Value::Object& object, std::string_view name) {
     const auto found = object.find(std::string(name));
     return found == object.end() ? nullptr : &found->second;
@@ -570,10 +595,10 @@ eve::Result<void> SoftBodyModelDefinition::validate() const {
         shapeResolution < 2 || shapeResolution > 128)
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "sampling resolutions must be in [2, 128]", "resolution"));
-    if (!std::isfinite(maxAnisotropy) || maxAnisotropy < 1.f || maxAnisotropy > 5.f)
+    if (!inModelRange(maxAnisotropy, kMinModelAnisotropy, kMaxModelAnisotropy))
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                  "maxAnisotropy must be in [1, 5]", "maxAnisotropy"));
-    if (!std::isfinite(smoothing) || smoothing < 0.f || smoothing > 1.f)
+    if (!inModelRange(smoothing, kMinModelSmoothing, kMaxModelSmoothing))
         return eve::Result<void>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "smoothing must be in [0, 1]", "smoothing"));
     if (surfaceSampling == SoftBodySurfaceSampling::None && volumeSampling == SoftBodyVolumeSampling::None)
@@ -650,19 +675,21 @@ eve::Result<SoftBodyModelDefinition> SoftBodyModelDefinition::fromValue(const ev
         destination = static_cast<int>(item->asInt());
         return true;
     };
-    auto number = [&](std::string_view name, float& destination) -> bool {
+    auto number = [&](std::string_view name, double minimum, double maximum, float& destination) -> bool {
         const auto* item = field(*object, name);
         if (!item || !item->isNumeric()) return false;
         const double parsed = item->isDouble() ? item->asDouble() : static_cast<double>(item->asInt());
-        if (!std::isfinite(parsed)) return false;
+        if (!inModelRange(parsed, minimum, maximum)) return false;
         destination = static_cast<float>(parsed);
         return true;
     };
     if (!integer("surfaceResolution", result.surfaceResolution) ||
         !integer("volumeResolution", result.volumeResolution) || !integer("shapeResolution", result.shapeResolution) ||
-        !number("maxAnisotropy", result.maxAnisotropy) || !number("smoothing", result.smoothing))
-        return eve::Result<SoftBodyModelDefinition>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, "model numeric field has the wrong type", "softbodyModel"));
+        !number("maxAnisotropy", kMinModelAnisotropy, kMaxModelAnisotropy, result.maxAnisotropy) ||
+        !number("smoothing", kMinModelSmoothing, kMaxModelSmoothing, result.smoothing))
+        return eve::Result<SoftBodyModelDefinition>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                   "model numeric field has the wrong type or is out of range", "softbodyModel"));
     auto valid = result.validate();
     if (!valid) return eve::Result<SoftBodyModelDefinition>::failure(valid.status());
     return eve::Result<SoftBodyModelDefinition>::success(std::move(result));

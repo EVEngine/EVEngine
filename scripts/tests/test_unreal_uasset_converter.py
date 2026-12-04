@@ -17,6 +17,7 @@ MODULE_PATH = (
     / "unreal-uasset-converter"
     / "unreal_uasset_converter.py"
 )
+sys.path.insert(0, str(MODULE_PATH.parent))
 SPEC = importlib.util.spec_from_file_location("unreal_uasset_converter", MODULE_PATH)
 converter = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
@@ -86,6 +87,60 @@ def write_material_glb(path: Path, material_name: str) -> None:
 
 
 class UnrealUassetConverterTests(unittest.TestCase):
+    def test_repair_rejects_artifact_outside_manifest_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            assets = root / "assets"
+            assets.mkdir()
+            outside = root / "outside.glb"
+            write_material_glb(outside, "material")
+            original = outside.read_bytes()
+            manifest = {"artifacts": [{"path": "../outside.glb", "assetClass": "StaticMesh"}]}
+            with self.assertRaisesRegex(ValueError, "escapes asset directory"):
+                material_repair.repair({"materials": []}, manifest, assets)
+            self.assertEqual(outside.read_bytes(), original)
+
+    def test_glb_replace_failure_preserves_original_and_cleans_candidate(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "mesh.glb"
+            write_material_glb(path, "material")
+            original = path.read_bytes()
+            document, chunks = material_repair._read_glb(path)
+            document["materials"][0]["doubleSided"] = True
+            with mock.patch.object(material_repair.os, "replace", side_effect=OSError("injected")):
+                with self.assertRaises(OSError):
+                    material_repair._write_glb(path, document, chunks)
+            self.assertEqual(path.read_bytes(), original)
+            self.assertEqual(list(path.parent.iterdir()), [path])
+
+    def test_all_glb_consumers_reject_truncated_trailing_chunk(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "invalid.glb"
+            write_material_glb(path, "material")
+            data = bytearray(path.read_bytes() + b"BAD")
+            struct.pack_into("<I", data, 8, len(data))
+            path.write_bytes(data)
+            for consumer in (converter._validate_glb, parity._glb_material_names,
+                             material_parity._glb_document, material_repair._read_glb):
+                with self.subTest(consumer=consumer.__module__):
+                    with self.assertRaises((ValueError, converter.ConversionError)):
+                        consumer(path)
+
+    def test_material_repair_preserves_unknown_glb_chunks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "mesh.glb"
+            write_material_glb(path, "material")
+            unknown = struct.pack("<I4s", 4, b"TEST") + b"data"
+            data = bytearray(path.read_bytes() + unknown)
+            struct.pack_into("<I", data, 8, len(data))
+            path.write_bytes(data)
+            document, chunks = material_repair._read_glb(path)
+            document["materials"][0]["doubleSided"] = True
+            material_repair._write_glb(path, document, chunks)
+            changed, retained = material_repair._read_glb(path)
+            self.assertTrue(changed["materials"][0]["doubleSided"])
+            self.assertEqual(retained, unknown)
+
     def test_material_parity_repair_restores_ue_core_flags_and_manifest_hash(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -190,6 +245,21 @@ class UnrealUassetConverterTests(unittest.TestCase):
             self.assertAlmostEqual(floats[4], 128 / 255)
             self.assertAlmostEqual(floats[5], 127 / 255)
             self.assertEqual(converter.normalize_glb_weights(path), 0)
+
+    def test_weight_accessor_cannot_read_before_its_buffer_view(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "skin.glb"
+            document = {"asset": {"version": "2.0"},
+                        "buffers": [{"byteLength": 8}],
+                        "bufferViews": [{"buffer": 0, "byteOffset": 4, "byteLength": 4}],
+                        "accessors": [{"bufferView": 0, "byteOffset": -4, "componentType": 5121,
+                                       "normalized": True, "count": 1, "type": "VEC4"}],
+                        "meshes": [{"primitives": [{"attributes": {"WEIGHTS_0": 0}}]}]}
+            original = material_repair.encode_glb(document, struct.pack("<I4s", 8, b"BIN\0") + b"KEEPDATA")
+            path.write_bytes(original)
+            with self.assertRaises(converter.ConversionError):
+                converter.normalize_glb_weights(path)
+            self.assertEqual(path.read_bytes(), original)
 
     def test_export_command_enables_material_baking(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -497,6 +567,103 @@ class UnrealUassetConverterTests(unittest.TestCase):
                 with self.subTest(escaping_root=root):
                     with self.assertRaisesRegex(converter.ConversionError, "sidecar escapes"):
                         converter._validate_result(result, request, root)
+
+
+class UnrealLevelAuditTest(unittest.TestCase):
+    def test_landscape_export_requires_fresh_bytes_before_replacing_previous_output(self):
+        from types import SimpleNamespace
+        class Landscape:
+            def get_actor_label(self):
+                return "Landscape"
+
+            def get_path_name(self):
+                return "/Game/Landscape"
+
+            def get_target_layer_names(self, unused):
+                return ["ground"]
+
+            def render_weightmaps(self, *args):
+                return True
+
+        for name, prefix in (("weightmaps", "WEIGHTMAP"), ("basecolor", "BASECOLOR")):
+            unreal = mock.Mock()
+            unreal.Landscape = unreal.LandscapeProxy = Landscape
+            unreal.EditorLevelLibrary.get_all_level_actors.return_value = [Landscape()]
+            unreal.SystemLibrary.get_engine_version.return_value = "fixture"
+            unreal.RenderingLibrary.read_render_target_pixel.return_value = SimpleNamespace(r=1, g=2, b=3, a=4)
+            unreal.MathLibrary.find_look_at_rotation.return_value = SimpleNamespace(roll=0, pitch=0, yaw=0)
+            spec = importlib.util.spec_from_file_location(
+                f"ue_landscape_{name}", MODULE_PATH.with_name(f"ue_export_landscape_{name}.py"))
+            module = importlib.util.module_from_spec(spec)
+            with mock.patch.dict(sys.modules, unreal=unreal):
+                spec.loader.exec_module(module)
+            for payload in (None, b"", b"fresh capture"):
+                with self.subTest(name=name, payload=payload), tempfile.TemporaryDirectory() as directory:
+                    output, report = Path(directory) / "capture.png", Path(directory) / "report.json"
+                    output.write_bytes(b"previous capture")
+                    report.write_bytes(b"previous report")
+                    def export(actor, target, parent, filename):
+                        if payload is not None:
+                            (Path(parent) / filename).write_bytes(payload)
+                    unreal.RenderingLibrary.export_render_target.side_effect = export
+                    env = {"EVENGINE_UE_LEVEL_AUDIT_MAP": "/Game/Level",
+                           f"EVENGINE_UE_LANDSCAPE_{prefix}_OUTPUT": str(output),
+                           f"EVENGINE_UE_LANDSCAPE_{prefix}_REPORT": str(report)}
+                    with mock.patch.dict(os.environ, env):
+                        if payload:
+                            module.main()
+                            self.assertEqual(output.read_bytes(), payload)
+                            self.assertEqual(json.loads(report.read_bytes())["bytes"], len(payload))
+                        else:
+                            with self.assertRaisesRegex(RuntimeError, "produced no file"):
+                                module.main()
+                            self.assertEqual(output.read_bytes(), b"previous capture")
+                            self.assertEqual(report.read_bytes(), b"previous report")
+                    self.assertEqual(set(Path(directory).iterdir()), {output, report})
+
+    def test_component_world_transform_is_authoritative_and_failure_preserves_report(self):
+        from types import SimpleNamespace
+
+        def transform(x):
+            rotation = SimpleNamespace(x=0, y=0, z=0, w=1,
+                                       rotator=lambda: SimpleNamespace(roll=0, pitch=0, yaw=0))
+            return SimpleNamespace(translation=SimpleNamespace(x=x, y=2, z=3),
+                                   rotation=rotation, scale3d=SimpleNamespace(x=1, y=1, z=1))
+
+        unreal = mock.Mock()
+        unreal.StaticMeshComponent = type("StaticMeshComponent", (), {})
+        unreal.InstancedStaticMeshComponent = type("InstancedStaticMeshComponent", (), {})
+        unreal.SystemLibrary.get_engine_version.return_value = "fixture"
+        actor, component, mesh = mock.Mock(), mock.Mock(), mock.Mock()
+        actor.get_actor_label.return_value = "actor"
+        actor.get_class.return_value.get_name.return_value = "Actor"
+        actor.get_path_name.return_value = "/Game/Actor"
+        actor.get_actor_transform.return_value = transform(1)
+        actor.get_components_by_class.return_value = [component]
+        component.get_editor_property.return_value = mesh
+        component.get_world_transform.return_value = transform(100)
+        component.get_name.return_value = "component"
+        component.get_class.return_value.get_name.return_value = "StaticMeshComponent"
+        component.get_num_materials.return_value = 0
+        mesh.get_path_name.return_value = "/Game/Mesh.Mesh"
+        unreal.EditorLevelLibrary.get_all_level_actors.return_value = [actor]
+        spec = importlib.util.spec_from_file_location("ue_level_audit", MODULE_PATH.with_name("ue_audit_level.py"))
+        audit = importlib.util.module_from_spec(spec)
+        with mock.patch.dict(sys.modules, unreal=unreal):
+            spec.loader.exec_module(audit)
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "report.json"
+            with mock.patch.dict(os.environ, EVENGINE_UE_LEVEL_AUDIT_OUTPUT=str(output),
+                                 EVENGINE_UE_LEVEL_AUDIT_MAP="/Game/Level"):
+                audit.main()
+                before = output.read_bytes()
+                report = json.loads(before)
+                self.assertEqual(report["actors"][0]["components"][0]["transform"]["locationCentimeters"],
+                                 [100, 2, 3])
+                component.get_world_transform.side_effect = RuntimeError("transform unavailable")
+                with self.assertRaisesRegex(RuntimeError, "transform unavailable"):
+                    audit.main()
+                self.assertEqual(output.read_bytes(), before)
 
 
 if __name__ == "__main__":

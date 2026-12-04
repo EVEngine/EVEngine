@@ -11,6 +11,7 @@
     "cmdline",
     "common",
     "database",
+    "data",
     "daynight",
     "editor",
     "filesystem",
@@ -49,8 +50,13 @@
       "avatar.vrm.graphicsBackendSupportIsExplicit"
     ],
     "script-binding": [
+      "Database.scriptTransactionsUseOwningVmAndPreserveCommitFailure",
+      "cmdline.createEscapesProjectNameInScriptTitle",
+      "data.scriptDocumentsAndViewsOwnTheirNativeLifetimes",
       "hotreload.softScriptReloadPreservesState",
-      "hotreload.tryReloadParticleJson"
+      "hotreload.tryReloadParticleJson",
+      "i18n.scriptParametersPreserveStackAndLegacyNames",
+      "joystick.virtualDeviceRetainsOnePadAcrossOpenAndReconnect"
     ]
   }
 }
@@ -1227,10 +1233,15 @@ TEST_CASE("avatar.vrm.graphicsBackendSupportIsExplicit") {
 #include <iostream>
 #include <sstream>
 #include <streambuf>
+#include "cmdline/SdkPublication.h"
 #include "cmdline/cmdline.h"
 #include "cmdline/sdk_tools.h"
 #include "cmdline/zip_writer.h"
 #include "common/Module.h"
+#include "common/Runtime.h"
+#if defined(_WIN32)
+#include <windows.h>
+#endif
 // cmdline.cpp
 namespace test_cmdline {
 namespace {
@@ -1547,6 +1558,35 @@ TEST_CASE("cmdline.createScaffoldsGame") {
     std::filesystem::remove_all(dir, ec);
 }
 
+TEST_CASE("cmdline.createEscapesProjectNameInScriptTitle") {
+    const auto        dir = tempDir("eve_ut_cmdline_create_escape");
+    PushDir           current(dir);
+    const std::string project = "games\\newgame";
+    REQUIRE(runCli({"eve", "create", project}) == 0);
+    const auto   config = readTextFile(dir / project / "config.nut");
+    eve::Runtime runtime(512, ssq::Libs::ALL);
+    runtime.initialize();
+    runtime.runSource(config, "created-config.nut");
+    REQUIRE(runtime.vm().find("config").toTable().get<std::string>("title") == project);
+    std::error_code cleanup;
+    std::filesystem::remove_all(dir, cleanup);
+}
+
+TEST_CASE("cmdline.createRejectsNonFileTemplateDestinations") {
+    const auto dir = tempDir("eve_ut_cmdline_create_blocked");
+    PushDir    pd(dir);
+    std::filesystem::create_directories(dir / "game" / "config.nut");
+    {
+        CaptureStreams cap;
+        REQUIRE(runCli({"eve", "create", "game"}) == 1);
+        REQUIRE(cap.all().find("Failed to write project") != std::string::npos);
+        REQUIRE(cap.out().find("Created game") == std::string::npos);
+        REQUIRE(!std::filesystem::exists(dir / "game" / "main.nut"));
+    }
+    std::error_code ec;
+    std::filesystem::remove_all(dir, ec);
+}
+
 TEST_CASE("cmdline.cleanDoesNotScaffoldProject") {
     // Regression: the clean handler used to call Create(), so `eve clean`
     // scaffolded a fresh "debug" project in the current directory.
@@ -1554,8 +1594,8 @@ TEST_CASE("cmdline.cleanDoesNotScaffoldProject") {
     PushDir        pd(dir);
     CaptureStreams cap;
     const int      rc = runCli({"eve", "clean"});
-    CHECK(rc == 0);
-    CHECK(cap.out().find("Clean debug build") != std::string::npos);
+    REQUIRE(rc == 2);
+    REQUIRE(cap.all().find("not implemented") != std::string::npos);
     CHECK(!std::filesystem::exists(dir / "debug"));
     CHECK(!std::filesystem::exists(dir / "config.nut"));
     std::error_code ec;
@@ -1607,6 +1647,100 @@ TEST_CASE("cmdline.zipProducesValidArchiveWithoutItself") {
     std::error_code ec;
     std::filesystem::remove_all(dir, ec);
 }
+
+TEST_CASE("cmdline.zipReportsStructuredArchiveFailures") {
+    const auto dir  = tempDir("eve_ut_zip_diagnostics");
+    const auto game = dir / "game";
+    writeFile(game / "main.nut", "eve_init = function() {}\n");
+    const auto blocked = dir / "blocked.eve";
+    std::filesystem::create_directory(blocked);
+    auto missing = eve::cmdline::createGameArchive(dir / "missing", dir / "missing.eve");
+    REQUIRE(!missing.ok());
+    REQUIRE(missing.error() != nullptr);
+    REQUIRE(missing.error()->code() == eve::DiagnosticCode::InvalidArgument);
+    REQUIRE(missing.error()->path() == (dir / "missing").string());
+    auto output = eve::cmdline::createGameArchive(game, blocked);
+    REQUIRE(!output.ok());
+    REQUIRE(output.error() != nullptr);
+    REQUIRE(output.error()->code() == eve::DiagnosticCode::Failed);
+    REQUIRE(output.error()->path() == blocked.string());
+    auto generated = eve::cmdline::createGameArchive(game, dir / "unsafe.eve", {{"../escaped", "x"}});
+    REQUIRE(!generated.ok());
+    REQUIRE(generated.error() != nullptr);
+    REQUIRE(generated.error()->code() == eve::DiagnosticCode::InvalidArgument);
+    REQUIRE(generated.error()->path() == std::filesystem::path("../escaped").string());
+    auto valid = eve::cmdline::createGameArchive(game, dir / "valid.eve");
+    REQUIRE(valid.ok());
+    REQUIRE(valid.code() == eve::StatusCode::Applied);
+    const auto names = zipEntryNames(dir / "valid.eve");
+    REQUIRE(std::find(names.begin(), names.end(), "main.nut") != names.end());
+    std::error_code cleanup;
+    std::filesystem::remove_all(dir, cleanup);
+}
+
+TEST_CASE("cmdline.zipRejectsZip64SizedInputsBeforeReadingTheirBuffers") {
+    const auto dir = tempDir("eve_ut_zip32_bounds");
+    {
+        eve::cmdline::ZipWriter writer;
+        REQUIRE(writer.open((dir / "size.eve").string()));
+        const char byte = 'x';
+        REQUIRE(!writer.addFile("huge.bin", &byte, std::numeric_limits<uint32_t>::max()));
+        REQUIRE(!writer.finish());
+    }
+    {
+        eve::cmdline::ZipWriter writer;
+        REQUIRE(writer.open((dir / "name.eve").string()));
+        REQUIRE(!writer.addFile(std::string(65536, 'x'), "", 0));
+        REQUIRE(!writer.finish());
+    }
+    std::error_code cleanup;
+    std::filesystem::remove_all(dir, cleanup);
+}
+
+TEST_CASE("cmdline.zipRejectsEntryCountRequiringZip64") {
+    const auto dir = tempDir("eve_ut_zip32_count");
+    {
+        eve::cmdline::ZipWriter writer;
+        REQUIRE(writer.open((dir / "entries.eve").string()));
+        for (unsigned index = 0; index < 65534; ++index) REQUIRE(writer.addFile(std::to_string(index), "", 0));
+        REQUIRE(!writer.addFile("one-too-many", "", 0));
+        REQUIRE(!writer.finish());
+    }
+    std::error_code cleanup;
+    std::filesystem::remove_all(dir, cleanup);
+}
+
+#if defined(_WIN32)
+TEST_CASE("cmdline.zipFailsInsteadOfOmittingAnUnreadableSource") {
+    const auto dir    = tempDir("eve_ut_zip_locked_source");
+    const auto game   = dir / "game";
+    const auto source = game / "main.nut";
+    writeFile(source, "eve_init = function() {}\n");
+    {
+        const HANDLE handle =
+            CreateFileW(source.c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+        REQUIRE(handle != INVALID_HANDLE_VALUE);
+        struct BorrowedFile {
+            HANDLE handle;
+            ~BorrowedFile() { CloseHandle(handle); }
+        } borrowed{handle};
+        CaptureStreams output;
+        REQUIRE(runCli({"eve", "zip", game.string()}) == 2);
+        REQUIRE(output.all().find("Failed to write archive") != std::string::npos);
+        REQUIRE(output.out().find("Packaged game") == std::string::npos);
+        auto result = eve::cmdline::createGameArchive(game, dir / "direct.eve");
+        REQUIRE(!result.ok());
+        REQUIRE(result.error() != nullptr);
+        REQUIRE(result.error()->code() == eve::DiagnosticCode::Failed);
+        REQUIRE(result.error()->path() == source.string());
+    }
+    REQUIRE(runCli({"eve", "zip", game.string()}) == 0);
+    const auto names = zipEntryNames(game.string() + ".eve");
+    REQUIRE(std::find(names.begin(), names.end(), "main.nut") != names.end());
+    std::error_code cleanup;
+    std::filesystem::remove_all(dir, cleanup);
+}
+#endif
 
 TEST_CASE("cmdline.buildAndroidAssemblesApkFromSdk") {
     const auto sdk   = fakeSdkRoot("eve_ut_cmdline_sdk_android", "android");
@@ -1666,10 +1800,163 @@ TEST_CASE("cmdline.buildAndroidAssemblesApkFromSdk") {
     }
     REQUIRE(cap2.out().find("app-debug.apk") != std::string::npos);
 
+    // A template file must not hide a failed attempt to copy a game directory.
+    writeFile(sdk / "platform" / "apk" / "app" / "src" / "main" / "assets" / "game" / "scripts", "blocked");
+    {
+        CaptureStreams failedCopy;
+        const int      rejected =
+            runCli({"eve", "build", "android", game.string(), "--sdk", sdk.string(), "-o", out.string()});
+        REQUIRE(rejected == 3);
+        REQUIRE(failedCopy.all().find("Failed to copy game assets") != std::string::npos);
+        REQUIRE(readTextFile(out / "apk" / "gradle-invoked.txt").find("assembleDebug") != std::string::npos);
+        REQUIRE(std::filesystem::is_regular_file(out / "apk" / "app" / "build" / "outputs" / "apk" / "debug" /
+                                                 "app-debug.apk"));
+        REQUIRE(!std::filesystem::exists(out.string() + ".build-lock"));
+        REQUIRE(readTextFile(game / "scripts" / "a.nut") == "a <- 1\n");
+    }
+
     std::filesystem::remove_all(sdk, ec);
     std::filesystem::remove_all(tools, ec);
     std::filesystem::remove_all(game, ec);
     std::filesystem::remove_all(out, ec);
+}
+
+TEST_CASE("cmdline.buildRejectsOverlappingInputsBeforeReplacingOutput") {
+    namespace fs       = std::filesystem;
+    const auto sandbox = tempDir("eve_ut_build_overlap");
+    const auto sdk     = fakeSdkRoot("eve_ut_build_overlap_sdk", "android");
+    const auto tools   = sandbox / "tools";
+    const auto game    = sandbox / "game";
+    writeFakeGradle(tools / "gradle");
+    writeFile(game / "main.nut", "source");
+    writeFile(sandbox / "keep.txt", "original");
+    ScopedEnv sdkEnv("EVENGINE_ANDROID_SDK", tools.string());
+    ScopedEnv javaEnv("JAVA_HOME", tools.string());
+    ScopedEnv gradleEnv("GRADLE_HOME", (tools / "gradle").string());
+    for (const auto &output : {game, sandbox, sdk, sdk / "new-output", tools, tools / "new-output"}) {
+        CaptureStreams capture;
+        REQUIRE(runCli({"eve", "build", "android", game.string(), "--sdk", sdk.string(), "-o", output.string()}) == 2);
+        REQUIRE(readTextFile(game / "main.nut") == "source");
+        REQUIRE(readTextFile(sandbox / "keep.txt") == "original");
+        REQUIRE(fs::is_regular_file(sdk / "lib" / "libmain.so"));
+        REQUIRE(capture.all().find("output must") != std::string::npos);
+    }
+    const auto alias = sandbox / "game-alias";
+#if defined(_WIN32)
+    // Junctions need no symlink privilege; all paths belong to this fixture.
+    const auto junctionCommand = "mklink /J \"" + alias.string() + "\" \"" + game.string() + "\" >nul";
+    REQUIRE(std::system(junctionCommand.c_str()) == 0);
+#else
+    fs::create_directory_symlink(game, alias);
+#endif
+    {
+        CaptureStreams capture;
+        REQUIRE(runCli({"eve", "build", "android", game.string(), "--sdk", sdk.string(), "-o", alias.string()}) == 2);
+        REQUIRE(readTextFile(game / "main.nut") == "source");
+    }
+    REQUIRE(fs::remove(alias));
+    fs::remove_all(sandbox);
+    fs::remove_all(sdk);
+}
+
+TEST_CASE("cmdline.buildExcludesItsDefaultOutputFromGameAssets") {
+    namespace fs     = std::filesystem;
+    const auto sdk   = fakeSdkRoot("eve_ut_build_nested_sdk", "android");
+    const auto tools = tempDir("eve_ut_build_nested_tools");
+    const auto game  = tempDir("eve_ut_build_nested_game");
+    writeFakeGradle(tools / "gradle");
+    writeFile(game / "main.nut", "source");
+    writeFile(game / "build" / "other.txt", "keep sibling");
+    ScopedEnv sdkEnv("EVENGINE_ANDROID_SDK", tools.string());
+    ScopedEnv javaEnv("JAVA_HOME", tools.string());
+    ScopedEnv gradleEnv("GRADLE_HOME", (tools / "gradle").string());
+    {
+        PushDir        current(game);
+        CaptureStreams capture;
+        for (int attempt = 0; attempt < 2; ++attempt) {
+            REQUIRE(runCli({"eve", "build", "android", "--sdk", sdk.string()}) == 0);
+            const auto assets = game / "build" / "eve-android" / "apk" / "app" / "src" / "main" / "assets" / "game";
+            REQUIRE(readTextFile(assets / "main.nut") == "source");
+            REQUIRE(readTextFile(assets / "build" / "other.txt") == "keep sibling");
+            REQUIRE(!fs::exists(assets / "build" / "eve-android"));
+            REQUIRE(!fs::exists(assets / "build" / "eve-android.build-lock"));
+        }
+    }
+    fs::remove_all(game);
+    fs::remove_all(tools);
+    fs::remove_all(sdk);
+}
+
+TEST_CASE("cmdline.buildReportsLibraryCopyAndMissingArtifactFailures") {
+    namespace fs      = std::filesystem;
+    const auto sdk    = fakeSdkRoot("eve_ut_build_failure_sdk", "android");
+    const auto tools  = tempDir("eve_ut_build_failure_tools");
+    const auto game   = tempDir("eve_ut_build_failure_game");
+    const auto output = tempDir("eve_ut_build_failure_output");
+    writeFakeGradle(tools / "gradle");
+    writeFile(game / "main.nut", "source");
+    writeFile(output / "keep.txt", "original");
+    ScopedEnv  sdkEnv("EVENGINE_ANDROID_SDK", tools.string());
+    ScopedEnv  javaEnv("JAVA_HOME", tools.string());
+    ScopedEnv  gradleEnv("GRADLE_HOME", (tools / "gradle").string());
+    const auto build = [&]() {
+        return runCli({"eve", "build", "android", game.string(), "--sdk", sdk.string(), "-o", output.string()});
+    };
+    CaptureStreams capture;
+    fs::rename(sdk / "lib", sdk / "saved-lib");
+    REQUIRE(build() == 3);
+    REQUIRE(readTextFile(output / "keep.txt") == "original");
+    fs::rename(sdk / "saved-lib", sdk / "lib");
+    const auto blocked = sdk / "platform" / "apk" / "app" / "src" / "main" / "jniLibs" / "arm64-v8a" / "libmain.so";
+    fs::create_directories(blocked);
+    REQUIRE(build() == 3);
+    REQUIRE(!fs::exists(output / "apk" / "gradle-invoked.txt"));
+    fs::remove(blocked);
+#if defined(_WIN32)
+    writeFile(tools / "gradle" / "bin" / "gradle.bat", "@exit /b 0\r\n");
+#else
+    writeFile(tools / "gradle" / "bin" / "gradle", "#!/bin/sh\nexit 0\n");
+#endif
+    REQUIRE(build() == 4);
+    REQUIRE(capture.all().find("no non-empty APK") != std::string::npos);
+#if defined(_WIN32)
+    writeFile(tools / "gradle" / "bin" / "gradle.bat",
+              "@echo off\r\nmkdir app\\build\\outputs\\apk\\release\r\n"
+              "type nul > app\\build\\outputs\\apk\\release\\app-release.apk\r\nexit /b 0\r\n");
+#else
+    writeFile(tools / "gradle" / "bin" / "gradle",
+              "#!/bin/sh\nmkdir -p app/build/outputs/apk/release\n"
+              ": > app/build/outputs/apk/release/app-release.apk\nexit 0\n");
+#endif
+    REQUIRE(build() == 4);
+    REQUIRE(readTextFile(output / "keep.txt") == "original");
+    REQUIRE(!fs::exists(output.string() + ".build-lock"));
+#if defined(_WIN32)
+    writeFile(tools / "gradle" / "bin" / "gradle.bat", "@exit /b 7\r\n");
+#else
+    writeFile(tools / "gradle" / "bin" / "gradle", "#!/bin/sh\nexit 7\n");
+#endif
+    REQUIRE(build() == 4);
+    REQUIRE(capture.all().find("gradle failed") != std::string::npos);
+    REQUIRE(readTextFile(output / "keep.txt") == "original");
+    REQUIRE(!fs::exists(output.string() + ".build-lock"));
+    const fs::path lock = output.string() + ".build-lock";
+    fs::create_directory(lock);
+    writeFile(lock / "keep.txt", "other build");
+    REQUIRE(build() == 3);
+    REQUIRE(readTextFile(lock / "keep.txt") == "other build");
+    REQUIRE(readTextFile(output / "keep.txt") == "original");
+    fs::remove_all(lock);
+    writeFakeGradle(tools / "gradle");
+    REQUIRE(build() == 0);
+    REQUIRE(!fs::exists(output / "keep.txt"));
+    REQUIRE(fs::file_size(output / "apk" / "app" / "build" / "outputs" / "apk" / "release" / "app-release.apk") > 0);
+    REQUIRE(!fs::exists(lock));
+    REQUIRE(readTextFile(game / "main.nut") == "source");
+    fs::remove_all(output);
+    fs::remove_all(game);
+    fs::remove_all(tools);
+    fs::remove_all(sdk);
 }
 
 TEST_CASE("cmdline.buildWrongSdkPlatformFails") {
@@ -1759,6 +2046,72 @@ TEST_CASE("cmdline.sdkVersionTagNormalizesDevBuild") {
     CHECK(eve::cmd::sdk::sdkVersionTag() == "v9.8.7");
 }
 
+TEST_CASE("cmdline.sdkPublicationRestoresPreviousOrRetainsRecoveryDirectory") {
+    namespace fs    = std::filesystem;
+    const auto root = tempDir("eve_ut_sdk_publication");
+    for (int scenario = 0; scenario < 4; ++scenario) {
+        const auto workspace   = root / std::to_string(scenario);
+        const auto candidate   = workspace / "candidate";
+        const auto destination = root / ("installed-" + std::to_string(scenario));
+        const auto previous    = workspace / "previous";
+        writeFile(candidate / "identity", "candidate");
+        writeFile(destination / "identity", "previous");
+        int  calls  = 0;
+        auto rename = [&](const fs::path &from, const fs::path &to) noexcept -> std::error_code {
+            ++calls;
+            if ((scenario == 1 && calls == 1) || ((scenario == 2 || scenario == 3) && calls == 2) ||
+                (scenario == 3 && calls == 3))
+                return std::make_error_code(std::errc::permission_denied);
+            return eve::cmd::sdk::detail::renameSdkDirectory(from, to);
+        };
+        {
+            eve::cmd::sdk::detail::SdkInstallWorkspace owner(workspace);
+            auto result = eve::cmd::sdk::detail::publishSdkDirectory(candidate, destination, previous, rename);
+            if (scenario == 0) {
+                REQUIRE(result.ok());
+                owner.markPublished();
+                REQUIRE(readTextFile(destination / "identity") == "candidate");
+                REQUIRE(readTextFile(previous / "identity") == "previous");
+                REQUIRE(!fs::exists(candidate));
+            } else {
+                REQUIRE(!result.ok());
+                REQUIRE(result.error() != nullptr);
+                REQUIRE(readTextFile(candidate / "identity") == "candidate");
+                if (scenario == 3) {
+                    REQUIRE(!fs::exists(destination));
+                    REQUIRE(readTextFile(previous / "identity") == "previous");
+                    REQUIRE(result.error()->path() == previous.string());
+                } else {
+                    REQUIRE(readTextFile(destination / "identity") == "previous");
+                    REQUIRE(!fs::exists(previous));
+                }
+            }
+        }
+        REQUIRE(fs::exists(workspace) == (scenario == 3));
+        if (scenario == 3) REQUIRE(readTextFile(previous / "identity") == "previous");
+    }
+    std::error_code cleanup;
+    fs::remove_all(root, cleanup);
+}
+
+TEST_CASE("cmdline.sdkInstallRejectsAnExistingLockWithoutRemovingRecoveryData") {
+    const auto root = tempDir("eve_ut_sdk_install_lock");
+    const auto lock = root / "android.install-lock";
+    writeFile(lock / "previous" / "identity", "recover me");
+    ScopedEnv      rootEnv("EVE_SDK_INSTALL_ROOT", root.string());
+    ScopedEnv      tagEnv("EVE_SDK_TAG", "v9.8.7");
+    ScopedEnv      baseEnv("EVE_SDK_BASE_URL", "file:///must-not-be-read");
+    CaptureStreams output;
+    auto           result = eve::cmd::sdk::installEveSdk(eve::cmd::sdk::Platform::Android);
+    REQUIRE(!result.ok());
+    REQUIRE(result.error() != nullptr);
+    REQUIRE(result.error()->code() == eve::DiagnosticCode::Conflict);
+    REQUIRE(readTextFile(lock / "previous" / "identity") == "recover me");
+    REQUIRE(output.all().find("downloading") == std::string::npos);
+    std::error_code cleanup;
+    std::filesystem::remove_all(root, cleanup);
+}
+
 TEST_CASE("cmdline.getAndroidInstallsEveSdkFromRelease") {
     // 端到端：EVE_SDK_BASE_URL 指向本地 file:// fake release，get 应下载、
     // 校验 SHA256 并把 zip 里的 eve-sdk/android 安装到 EVE_SDK_INSTALL_ROOT。
@@ -1822,8 +2175,50 @@ TEST_CASE("cmdline.getAndroidInstallsEveSdkFromRelease") {
         CHECK(cap.out().find("already installed") != std::string::npos);
     }
 
+    // Upgrading replaces the whole verified tree, rather than merging into or deleting it before staging.
+    writeFile(eveSdk / "share" / "eve" / "VERSION", "previous-version\n");
+    writeFile(eveSdk / "obsolete.txt", "previous-only file");
+    {
+        CaptureStreams cap;
+        REQUIRE(runCli({"eve", "get", "android"}) == 0);
+        REQUIRE(readTextFile(eveSdk / "share" / "eve" / "VERSION") == ver + "\n");
+        REQUIRE(!std::filesystem::exists(eveSdk / "obsolete.txt"));
+        REQUIRE(!std::filesystem::exists(installRoot / "android.install-lock"));
+    }
+
     std::filesystem::remove_all(rel, ec);
     std::filesystem::remove_all(tools, ec);
+    std::filesystem::remove_all(installRoot, ec);
+}
+
+TEST_CASE("cmdline.getAndroidRejectsUnsafeZipPathsWithoutReplacingInstalledSdk") {
+    const std::string tag         = eve::cmd::sdk::sdkVersionTag();
+    const auto        release     = tempDir("eve_ut_cmdline_release_unsafe");
+    const auto        zipPath     = release / ("eve-sdk-android-" + tag + ".zip");
+    const auto        installRoot = tempDir("eve_ut_cmdline_install_unsafe");
+    writeFile(installRoot / "android" / "previous.txt", "previous SDK");
+    ScopedEnv baseEnv("EVE_SDK_BASE_URL", fileUrl(release));
+    ScopedEnv rootEnv("EVE_SDK_INSTALL_ROOT", installRoot.string());
+    ScopedEnv tagEnv("EVE_SDK_TAG", tag);
+    for (const auto &unsafeName : {std::string("C:escaped.txt"), std::string("nul\0suffix", 10)}) {
+        eve::cmdline::ZipWriter zip;
+        REQUIRE(zip.open(zipPath.string()));
+        REQUIRE(zip.addFile("eve-sdk/android/share/eve/TARGET_PLATFORM", "android\n", 8));
+        const auto version = sdkVersionNoV() + "\n";
+        REQUIRE(zip.addFile("eve-sdk/android/share/eve/VERSION", version.data(), version.size()));
+        REQUIRE(zip.addFile(unsafeName, "x", 1));
+        REQUIRE(zip.finish());
+        writeSha256Sums(release, zipPath, true);
+        CaptureStreams captured;
+        auto           result = eve::cmd::sdk::installEveSdk(eve::cmd::sdk::Platform::Android);
+        REQUIRE(!result.ok());
+        REQUIRE(result.error() != nullptr);
+        REQUIRE(result.error()->code() == eve::DiagnosticCode::ParseError);
+        REQUIRE(readTextFile(installRoot / "android" / "previous.txt") == "previous SDK");
+        REQUIRE(!std::filesystem::exists(installRoot / "android" / "share"));
+    }
+    std::error_code ec;
+    std::filesystem::remove_all(release, ec);
     std::filesystem::remove_all(installRoot, ec);
 }
 
@@ -1834,6 +2229,7 @@ TEST_CASE("cmdline.getAndroidChecksumMismatchFails") {
     writeFakeEveSdkZip(zipPath, sdkVersionNoV());
     writeSha256Sums(rel, zipPath, /*correct=*/false);
     const auto installRoot = tempDir("eve_ut_cmdline_eve_sdk_install_bad");
+    writeFile(installRoot / "android" / "previous.txt", "previous SDK");
 
     ScopedEnv baseEnv("EVE_SDK_BASE_URL", fileUrl(rel));
     ScopedEnv tagEnv("EVE_SDK_TAG", tag);
@@ -1844,7 +2240,8 @@ TEST_CASE("cmdline.getAndroidChecksumMismatchFails") {
     REQUIRE(rc == 3);
     CHECK(cap.all().find("SHA-256 verification failed") != std::string::npos);
     std::error_code ec;
-    REQUIRE(!std::filesystem::exists(installRoot / "android", ec));
+    REQUIRE(readTextFile(installRoot / "android" / "previous.txt") == "previous SDK");
+    REQUIRE(!std::filesystem::exists(installRoot / "android.install-lock", ec));
     std::filesystem::remove_all(rel, ec);
     std::filesystem::remove_all(installRoot, ec);
 }
@@ -2097,6 +2494,242 @@ TEST_CASE("crashLog.recordCrashEvent") {
 // database.cpp
 namespace test_database {
 using namespace eve::database;
+
+TEST_CASE("Database.scriptTransactionsUseOwningVmAndPreserveCommitFailure") {
+    ssq::VM first(1024, ssq::Libs::ALL);
+    ssq::VM second(1024, ssq::Libs::ALL);
+    struct DetachVm {
+        ~DetachVm() { eve::ModuleManager::detach(nullptr); }
+    } detachVm;
+    for (auto *vm : {&first, &second}) {
+        eve::ModuleManager::expose(*vm);
+        vm->run(vm->compileSource("local databaseClass = eve.Database;"));
+    }
+    // Both VMs remain alive: registration in the second must not redirect the first's Result tables.
+    for (auto *vm : {&first, &second, &first}) {
+        vm->run(vm->compileSource(R"nut(
+            local db = eve.DatabaseConnection();
+            if (db.commitTransaction().ok || db.rollbackTransaction().ok)
+                throw "missing transaction was accepted";
+            db.execute("PRAGMA foreign_keys = ON");
+            db.execute("CREATE TABLE parents (id INTEGER PRIMARY KEY)");
+            db.execute("CREATE TABLE children (parent INTEGER REFERENCES parents(id) DEFERRABLE INITIALLY DEFERRED)");
+            if (!db.beginTransaction().ok) throw "begin failed";
+            db.execute("INSERT INTO children VALUES (1)");
+            local rejected = db.commitTransaction();
+            if (rejected.ok || !db.inTransaction() || rejected.status.summary.len() == 0)
+                throw "failed commit lost retryable transaction or diagnostics";
+            if (!db.rollbackTransaction().ok || db.inTransaction()) throw "rollback failed";
+            if (db.queryJson("SELECT * FROM children") != "[]") throw "rollback kept candidate rows";
+            if (!db.beginTransaction().ok) throw "retry begin failed";
+            db.execute("INSERT INTO parents VALUES (1)");
+            db.execute("INSERT INTO children VALUES (1)");
+            if (!db.commitTransaction().ok || db.inTransaction()) throw "valid commit failed";
+            db.close();
+            if (db.beginTransaction().ok) throw "closed connection accepted transaction";
+        )nut"));
+    }
+}
+
+TEST_CASE("Database.failedDeferredCommitRetainsTransactionForRetryOrRollback") {
+    Connection db("SQLite", ":memory:");
+    db.execute("PRAGMA foreign_keys = ON");
+    db.execute("CREATE TABLE parents (id INTEGER PRIMARY KEY)");
+    db.execute("CREATE TABLE children (parent INTEGER REFERENCES parents(id) DEFERRABLE INITIALLY DEFERRED)");
+    REQUIRE(db.beginTransaction().ok());
+    REQUIRE(db.beginTransaction().ok());
+    db.execute("INSERT INTO children VALUES (1)");
+    REQUIRE(db.commitTransaction().ok());
+    REQUIRE(db.isInTransaction());
+    auto rejected = db.commitTransaction();
+    REQUIRE(!rejected.ok());
+    REQUIRE(rejected.error() != nullptr);
+    REQUIRE_EQ(rejected.error()->code(), eve::DiagnosticCode::Failed);
+    REQUIRE_EQ(rejected.error()->path(), "database.commitTransaction");
+    REQUIRE(!rejected.error()->message().empty());
+    REQUIRE(db.isInTransaction());
+    db.execute("INSERT INTO parents VALUES (1)");
+    REQUIRE(db.commitTransaction().ok());
+    REQUIRE(!db.isInTransaction());
+    REQUIRE_EQ(db.query("SELECT parent FROM children").size(), 1U);
+
+    REQUIRE(db.beginTransaction().ok());
+    db.execute("INSERT INTO children VALUES (2)");
+    REQUIRE(!db.commitTransaction().ok());
+    REQUIRE(db.isInTransaction());
+    REQUIRE(db.rollbackTransaction().ok());
+    REQUIRE(!db.isInTransaction());
+    REQUIRE_EQ(db.query("SELECT parent FROM children").size(), 1U);
+}
+
+TEST_CASE("Database.beginBackendFailureReturnsDiagnosticWithoutIncreasingNesting") {
+    Connection db("SQLite", ":memory:");
+    db.execute("BEGIN");
+    auto rejected = db.beginTransaction();
+    REQUIRE(!rejected.ok());
+    REQUIRE(rejected.error() != nullptr);
+    REQUIRE_EQ(rejected.error()->code(), eve::DiagnosticCode::Failed);
+    REQUIRE_EQ(rejected.error()->path(), "database.beginTransaction");
+    REQUIRE(!db.isInTransaction());
+    db.execute("ROLLBACK");
+    REQUIRE(db.beginTransaction().ok());
+    REQUIRE(db.rollbackTransaction().ok());
+}
+
+TEST_CASE("Database.numericLiteralsPreservePrecisionAndRejectUnsupportedValues") {
+    Connection db("SQLite", ":memory:");
+    db.execute("CREATE TABLE samples (id INTEGER PRIMARY KEY, amount REAL, name TEXT)");
+    const std::array<double, 3> values{1.23456789012345, 0.000000000123456789, -987654321.125};
+    for (std::size_t index = 0; index < values.size(); ++index) {
+        const auto id = static_cast<std::int64_t>(index);
+        REQUIRE_EQ(db.insert("samples", {{"id", id}, {"amount", values[index]}, {"name", std::string("O'Brien")}}), 1);
+        const auto row = db.queryByKey("samples", "id", id);
+        REQUIRE_EQ(row.size(), 1U);
+        REQUIRE_EQ(std::get<double>(row.front().at("amount")), values[index]);
+        REQUIRE_EQ(std::get<std::string>(row.front().at("name")), "O'Brien");
+        Query query(&db, "samples");
+        query.where("amount", "=", values[index]);
+        REQUIRE_EQ(query.count(), 1);
+    }
+    for (const double value : {std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::infinity(),
+                               -std::numeric_limits<double>::infinity()}) {
+        bool rejected = false;
+        try {
+            db.insert("samples", {{"id", std::int64_t(10)}, {"amount", value}});
+        } catch (const std::invalid_argument &) {
+            rejected = true;
+        }
+        REQUIRE(rejected);
+    }
+    bool rejectedText = false;
+    try {
+        db.insert("samples", {{"id", std::int64_t(11)}, {"name", std::string("a\0b", 3)}});
+    } catch (const std::invalid_argument &) {
+        rejectedText = true;
+    }
+    REQUIRE(rejectedText);
+    REQUIRE_EQ(db.query("SELECT id FROM samples").size(), values.size());
+}
+
+TEST_CASE("Database.jsonQueryBatchesRejectWithoutPartiallyModifyingBuilder") {
+    Connection db("SQLite", ":memory:");
+    db.execute("CREATE TABLE samples (id INTEGER, label TEXT)");
+    db.execute("INSERT INTO samples VALUES (1, 'same'), (2, 'same')");
+    Query query(&db, "samples");
+    query.select("id");
+    bool rejectedSelect = false;
+    try {
+        query.selectJson(R"(["label",{"column":"id","as":"invalid alias"}])");
+    } catch (const std::invalid_argument &) {
+        rejectedSelect = true;
+    }
+    REQUIRE(rejectedSelect);
+    const auto rows = query.all();
+    REQUIRE_EQ(rows.size(), 2U);
+    REQUIRE_EQ(rows.front().size(), 1U);
+    REQUIRE(rows.front().contains("id"));
+
+    bool rejectedGroup = false;
+    try {
+        query.groupByJson(R"(["label",42])");
+    } catch (const std::invalid_argument &) {
+        rejectedGroup = true;
+    }
+    REQUIRE(rejectedGroup);
+    REQUIRE_EQ(query.count(), 2);
+}
+
+TEST_CASE("Database.queryAndModelRejectDestroyedConnection") {
+    auto db = std::make_unique<Connection>("SQLite", ":memory:");
+    db->execute("CREATE TABLE samples (id INTEGER)");
+    std::unique_ptr<Model> model(db->model("samples"));
+    std::unique_ptr<Query> query(model->query());
+    REQUIRE_EQ(query->count(), 0);
+    db.reset();
+
+    bool rejectedQuery = false;
+    try {
+        query->count();
+    } catch (const std::runtime_error &) {
+        rejectedQuery = true;
+    }
+    REQUIRE(rejectedQuery);
+    bool rejectedModel = false;
+    try {
+        std::unique_ptr<Query> expired(model->query());
+    } catch (const std::runtime_error &) {
+        rejectedModel = true;
+    }
+    REQUIRE(rejectedModel);
+}
+
+TEST_CASE("Database.repositoryRejectsReplacedConnectionAfterMapping") {
+    std::optional<Connection> db(std::in_place, "SQLite", ":memory:");
+    db->execute("CREATE TABLE samples (id INTEGER PRIMARY KEY)");
+    bool                  replaceDuringRead = false;
+    Mapping<std::int64_t> mapping{
+        "samples",
+        {{"id",
+          [&](const std::int64_t &id) -> Value {
+              if (replaceDuringRead) {
+                  db.emplace("SQLite", ":memory:");
+                  db->execute("CREATE TABLE samples (id INTEGER PRIMARY KEY)");
+              }
+              return id;
+          },
+          [](std::int64_t &id, const Value &value) { id = std::get<std::int64_t>(value); }, "INTEGER", true}}};
+    Repository<std::int64_t> records(*db, std::move(mapping));
+    REQUIRE_EQ(records.insert(1), 1);
+    REQUIRE_EQ(records.all().size(), 1U);
+
+    replaceDuringRead = true;
+    bool rejected     = false;
+    try {
+        records.insert(2);
+    } catch (const std::runtime_error &) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    REQUIRE(db->query("SELECT id FROM samples").empty());
+
+    rejected = false;
+    try {
+        records.all();
+    } catch (const std::runtime_error &) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+}
+
+TEST_CASE("Database.repositoryQuotesMappedIdentifiers") {
+    struct Sample {
+        std::int64_t id = 0;
+        std::string  label;
+    };
+    Connection      db("SQLite", ":memory:");
+    Mapping<Sample> mapping{
+        "order history",
+        {{"select", [](const Sample &sample) -> Value { return sample.id; },
+          [](Sample &sample, const Value &value) { sample.id = std::get<std::int64_t>(value); }, "INTEGER", true},
+         {"display \"name\"", [](const Sample &sample) -> Value { return sample.label; },
+          [](Sample &sample, const Value &value) { sample.label = std::get<std::string>(value); }, "TEXT NOT NULL"}}};
+    Repository<Sample> records(db, std::move(mapping));
+    records.createTable();
+    REQUIRE_EQ(records.insert({1, "original"}), 1);
+
+    const auto all = records.all();
+    REQUIRE_EQ(all.size(), 1U);
+    CHECK_EQ(all.front().label, "original");
+    REQUIRE_EQ(records.update({1, "updated"}), 1);
+    Sample found;
+    REQUIRE(records.find(std::int64_t(1), found));
+    CHECK_EQ(found.label, "updated");
+    const auto selected = records.select([](Query &query) { query.where("select", "=", std::int64_t(1)); });
+    REQUIRE_EQ(selected.size(), 1U);
+    CHECK_EQ(selected.front().label, "updated");
+    REQUIRE_EQ(records.remove(std::int64_t(1)), 1);
+    CHECK(records.all().empty());
+}
 
 TEST_CASE("Database.SQLiteCrudOrmAndECSExport") {
     Connection db("SQLite", ":memory:");
@@ -2829,7 +3462,9 @@ TEST_CASE("filesystem.watch.parentDotDotResolves") {
 #include <Poco/Dynamic/Var.h>
 #include <Poco/JSON/Array.h>
 #include <Poco/JSON/Object.h>
+#include <simplesquirrel/simplesquirrel.hpp>
 #include "ProcgenGridTestSupport.h"
+#include "common/Module.h"
 #include "data/DataModule.h"
 #include "data/JsonDocument.h"
 #include "inventory/Bag.h"
@@ -2853,6 +3488,47 @@ TEST_CASE("filesystem.watch.parentDotDotResolves") {
 #include "procgen/Semantic.h"
 // hex_level_data.cpp
 namespace test_hex_level_data {
+TEST_CASE("data.scriptDocumentsAndViewsOwnTheirNativeLifetimes") {
+    ssq::VM vm(2048, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        local data = eve.DataModule();
+        source <- data.newByteData(8);
+        parent <- data.newDataView(source, 1, 6);
+        child <- data.newDataView(parent, 1, 2);
+        json <- data.decodeJson("{\"key\":1}");
+        xml <- data.decodeXml("<sample/>");
+        newJson <- data.newJsonDocument();
+        newXml <- data.newXmlDocument();
+        if (!json.isObject() || xml.empty() || !newJson.isObject() || newXml.empty())
+            throw "invalid document";
+        if (data.encodeJson(json, false).find("key") == null ||
+            data.encodeXml(xml, false).find("sample") == null)
+            throw "encoding failed";
+        rejected <- false;
+        try { data.decodeJson("{bad"); } catch (error) { rejected = true; }
+    )"));
+    REQUIRE(vm.find("rejected").toBool());
+    for (const char *name : {"source", "parent", "child", "json", "xml", "newJson", "newXml"}) {
+        auto object = vm.find(name);
+        REQUIRE(object.getType() == ssq::Type::INSTANCE);
+        sq_pushobject(vm.getHandle(), object.getRaw());
+        const auto hook = sq_getreleasehook(vm.getHandle(), -1);
+        sq_pop(vm.getHandle(), 1);
+        REQUIRE(hook != nullptr);
+    }
+    vm.run(vm.compileSource(R"(
+        weakSource <- source.weakref();
+        source = parent = null;
+        collectgarbage();
+        if (weakSource == null || child.getSize() != 2) throw "view lost its source";
+        child = null;
+        collectgarbage();
+        if (weakSource != null) throw "last view retained the byte source";
+    )"));
+}
+
+
 // Data-driven hex level fixtures — loads examples/hex-levels/data/*.json
 // and exercises catalog / items / loot / seeds / particles / tiny map / perception.
 
@@ -2880,9 +3556,9 @@ std::unique_ptr<JsonDocument> loadJson(const std::string &relPath) {
     const std::string text = readTextFile(path);
     REQUIRE(!text.empty());
     auto                         *dm = DataModule::create();
-    std::string                   err;
-    std::unique_ptr<JsonDocument> doc(dm->decodeJson(text, &err));
-    REQUIRE(doc.get() != nullptr);
+    auto                          decoded = dm->decodeJson(text);
+    REQUIRE(decoded.ok());
+    auto doc = std::move(decoded).takeValue();
     return doc;
 }
 
@@ -4084,9 +4760,9 @@ TEST_CASE("hex.data.particles.configRequiredFields") {
     for (const char *name : files) {
         const std::string text = readTextFile(hexDataDir() + "/particles/" + name);
         REQUIRE(!text.empty());
-        std::string                   err;
-        std::unique_ptr<JsonDocument> doc(dm->decodeJson(text, &err));
-        REQUIRE(doc.get() != nullptr);
+        auto decoded = dm->decodeJson(text);
+        REQUIRE(decoded.ok());
+        auto doc = std::move(decoded).takeValue();
         REQUIRE(doc->isObject());
         auto root = doc->object();
         CHECK(root->has("buffer"));
@@ -4422,6 +5098,8 @@ TEST_CASE("hotreload.watchTree.absoluteRootRecursesAndReportsRelativePath") {
 // Contract section: i18n
 #include "PrivateTestScope.h"
 
+#include <simplesquirrel/simplesquirrel.hpp>
+#include <string_view>
 #include "i18n/I18n.h"
 // i18n.cpp
 namespace test_i18n {
@@ -4445,7 +5123,48 @@ TEST_CASE("i18n.loadFromFileRoundTripAndMissing") {
     CHECK(i18n->hasLanguage("en"));
     CHECK_EQ(i18n->get("hello"), std::string("world"));
     CHECK_EQ(i18n->get("n"), std::string("42"));
+
+    i18n->setAutoReload(true);
+    const auto physical    = std::filesystem::path(fs->getRealDirectory("i18n_locale.json")) / "i18n_locale.json";
+    const auto initialTime = std::filesystem::last_write_time(physical);
+    constexpr std::string_view invalid = "{ incomplete";
+    fs->write("i18n_locale.json", invalid.data(), invalid.size());
+    std::filesystem::last_write_time(physical, initialTime + std::chrono::seconds(3));
+    REQUIRE_EQ(i18n->update(0.f), 0);
+    REQUIRE_EQ(i18n->get("hello"), "world");
+
+    constexpr std::string_view replacement = R"({"hello":"reloaded"})";
+    fs->write("i18n_locale.json", replacement.data(), replacement.size());
+    // Reuse the rejected revision's timestamp. It must not have been acknowledged.
+    std::filesystem::last_write_time(physical, initialTime + std::chrono::seconds(3));
+    REQUIRE_EQ(i18n->update(0.f), 1);
+    REQUIRE_EQ(i18n->get("hello"), "reloaded");
+    REQUIRE_EQ(i18n->update(0.f), 0);
 }
+TEST_CASE("i18n.scriptParametersPreserveStackAndLegacyNames") {
+    ssq::VM vm(512, ssq::Libs::ALL);
+    auto    module = vm.addTable("eve");
+    I18n::expose(module);
+    const auto script = vm.compileSource(R"(
+        local locale = eve.I18n();
+        local params = { ["{name"] = "outer", name = "inner", count = 3, enabled = true, pace = 1.5 };
+        params["name\0suffix"] <- "value\0tail";
+        local expected = "[value\0tail]";
+        for (local i = 0; i < 32; ++i) {
+            if (locale.getWithParams("{{name}} {count} {enabled} {pace}", params) != "outer} 3 true 1.5")
+                throw "parameter projection changed";
+            if (locale.getWithParams("{name}", null) != "{name}")
+                throw "null parameter fallback changed";
+            local full = locale.getWithParams("[{name\0suffix}]", params);
+            if (full.len() != 12 || full != expected)
+                throw "embedded NUL truncated parameter bytes";
+        }
+    )");
+    const auto top    = sq_gettop(vm.getHandle());
+    vm.run(script);
+    REQUIRE_EQ(sq_gettop(vm.getHandle()), top);
+}
+
 }  // namespace test_i18n
 
 // Contract section: joystick cpp
@@ -4517,5 +5236,76 @@ TEST_CASE("joystick.connectedPadsQueryable") {
             (void)pad->getHat(0);
         }
     }
+}
+
+TEST_CASE("joystick.virtualDeviceRetainsOnePadAcrossOpenAndReconnect") {
+    auto     *joy     = joystick();
+    const int initial = joy->getJoystickCount();
+    const int index   = SDL_JoystickAttachVirtual(SDL_JOYSTICK_TYPE_UNKNOWN, 2, 2, 1);
+    REQUIRE(index >= 0);
+    struct VirtualDevice {
+        eve::joystick::Joystick *owner;
+        int                      index;
+        eve::joystick::Pad      *pad = nullptr;
+        ~VirtualDevice() {
+            if (pad) owner->removeJoystick(pad);
+            SDL_JoystickDetachVirtual(index);
+        }
+    } device{joy, index};
+
+    char guid[33]{};
+    SDL_JoystickGetGUIDString(SDL_JoystickGetDeviceGUID(index), guid, 33);
+    joy->loadGamepadMappings(std::string(guid) + ",EVEngine Virtual Pad,a:b1,leftx:a0,");
+
+    auto *pad = joy->addJoystick(index);
+    REQUIRE(pad != nullptr);
+    device.pad = pad;
+    REQUIRE(pad->isConnected());
+    REQUIRE(pad->isGamepad());
+    REQUIRE_EQ(pad->getAxisCount(), 2);
+    REQUIRE_EQ(joy->getJoystickCount(), initial + 1);
+    REQUIRE(joy->addJoystick(index) == pad);
+    REQUIRE_EQ(joy->getJoystickCount(), initial + 1);
+
+    auto *handle = static_cast<SDL_Joystick *>(pad->getHandle());
+    REQUIRE_EQ(SDL_JoystickSetVirtualAxis(handle, 0, 16384), 0);
+    REQUIRE_EQ(SDL_JoystickSetVirtualAxis(handle, 1, -16384), 0);
+    REQUIRE_EQ(SDL_JoystickSetVirtualButton(handle, 1, 1), 0);
+    SDL_JoystickUpdate();
+    REQUIRE(pad->isDown(std::vector<int>{-1, 1}));
+    REQUIRE(pad->isGamepadDown(std::vector<std::string>{"unmapped", "a"}));
+    REQUIRE(!pad->isGamepadDown(std::vector<std::string>{"unmapped", "b"}));
+
+    ssq::VM vm(512, ssq::Libs::ALL);
+    auto    module = vm.addTable("eve");
+    eve::joystick::Joystick::expose(module);
+    vm.set("virtualJoyIndex", joy->getIndex(pad));
+    vm.run(vm.compileSource(R"(
+        retainedPad <- eve.Joystick().getJoystick(virtualJoyIndex);
+        retainedId <- retainedPad.getID();
+        local axes = retainedPad.getAxes();
+        if (axes.len() != 2 || axes[0] != 0.5 || axes[1] != -0.5 || retainedPad.getAxis(1) != axes[1])
+            throw "virtual joystick axis snapshot disagrees with its raw axes";
+        if (retainedPad.isDown(0) || !retainedPad.isDown(1) || !retainedPad.isGamepadDown("a"))
+            throw "virtual joystick button state was not projected";
+    )"));
+
+    joy->removeJoystick(pad);
+    REQUIRE(!pad->isConnected());
+    REQUIRE_EQ(joy->getJoystickCount(), initial);
+    vm.run(vm.compileSource(R"(
+        if (retainedPad.getID() != retainedId || retainedPad.getAxes().len() != 0 ||
+            retainedPad.isDown(1) || retainedPad.isGamepadDown("a") || eve.Joystick().getIndex(retainedPad) != -1)
+            throw "disconnected joystick retained live input or lost its identity";
+    )"));
+    REQUIRE(joy->addJoystick(index) == pad);
+    vm.run(vm.compileSource(R"(
+        if (retainedPad.getID() != retainedId || retainedPad.getAxisCount() != 2 ||
+            eve.Joystick().getIndex(retainedPad) != virtualJoyIndex)
+            throw "reconnected virtual joystick did not reuse the retained pad";
+    )"));
+    REQUIRE(!pad->setVibration(std::numeric_limits<float>::quiet_NaN(), 0.f));
+    joy->removeJoystick(pad);
+    REQUIRE_EQ(joy->getJoystickCount(), initial);
 }
 }  // namespace test_joystick_cpp

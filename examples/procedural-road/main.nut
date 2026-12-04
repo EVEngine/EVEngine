@@ -5,10 +5,9 @@ persist roadParts = []
 persist roadGround = null
 persist roadCamera = null
 persist roadFrame = 0
-persist roadScreenshotSaved = false
+persist roadCaptureAttempted = false
 persist roadReady = false
 persist roadMaterials = {}
-persist roadPrevKeys = {}
 persist roadSceneName = "straight"
 persist roadSceneList = ["straight", "curve", "bridge", "cross", "tee", "y", "fork", "skew", "t-junction",
                          "y-junction", "sloped-t", "curve-uphill", "tight-turn", "roundabout", "interchange"]
@@ -16,20 +15,19 @@ persist roadTypeName = "highway"
 persist roadGalleryMode = false
 persist roadGalleryIndex = 0
 
+local roadShortcuts = [
+    ["1","straight"], ["2","curve"], ["3","bridge"], ["4","cross"], ["5","t-junction"],
+    ["6","y-junction"], ["7","sloped-t"], ["8","curve-uphill"], ["9","tight-turn"], ["0","interchange"],
+    ["r","roundabout"], ["t","tee"], ["y","y"], ["f","fork"], ["k","skew"]
+];
+
 function roadRequire(result, context) {
     if (!result.ok) throw context + ": " + result.status.summary;
     return result;
 }
 
-function roadPressed(k) {
-    local down = keyboard.isDown(k);
-    local old = k in roadPrevKeys ? roadPrevKeys[k] : false;
-    roadPrevKeys[k] <- down;
-    return down && !old;
-}
-
-function roadStyleForGroup(name) {
-    if (roadTypeName == "railway") {
+function roadStyleForGroup(name, railway) {
+    if (railway) {
         if (name == "asphalt") return [0.42, 0.38, 0.32, 0.96, 0.0, true]; // ballast top
         if (name == "curb") return [0.55, 0.58, 0.62, 0.35, 0.85, true];   // rails
         if (name == "deck") return [0.35, 0.28, 0.20, 0.92, 0.0, true];    // ballast toe / sleepers
@@ -62,13 +60,6 @@ function roadBuildAsphaltMaterial(style) {
     material.setParallax(0.012, 8.0, 18.0);
     generated.destroy();
     return material;
-}
-
-function roadClearParts() {
-    foreach (part in roadParts) {
-        part.setVisible(false);
-    }
-    roadParts = [];
 }
 
 function roadCameraForScene(name) {
@@ -104,46 +95,41 @@ function roadCameraForScene(name) {
     }
 }
 
-function roadBuildScene(name) {
-    roadClearParts();
-    roadSceneName = name;
-    roadScreenshotSaved = false;
-    roadFrame = 0;
-    roadMaterials = {};
-
-    local railway = roadTypeName == "railway";
+function roadBuildScene(name, roadType) {
+    local railway = roadType == "railway";
     local params = roadRequire(procgen.newParams(), "new params").value;
     roadRequire(params.setSeed(1), "seed");
-    params.setString("scene", name);
-    params.setString("roadType", roadTypeName);
-    params.setFloat("span", (name == "interchange" || name == "roundabout") ? 48.0 :
+    roadRequire(params.setString("scene", name), "scene");
+    roadRequire(params.setString("roadType", roadType), "roadType");
+    roadRequire(params.setFloat("span", (name == "interchange" || name == "roundabout") ? 48.0 :
                             (name == "cross" || name == "tee" || name == "y" || name == "fork" || name == "skew" ?
-                                 28.0 : 32.0));
-    params.setFloat("bridgeHeight", name == "interchange" ? 8.0 : 6.0);
-    params.setInt("lanes", railway ? 1 : (name == "tight-turn" ? 1 : 2));
+                                 28.0 : 32.0)), "span");
+    roadRequire(params.setFloat("bridgeHeight", name == "interchange" ? 8.0 : 6.0), "bridgeHeight");
+    roadRequire(params.setInt("lanes", railway ? 1 : (name == "tight-turn" ? 1 : 2)), "lanes");
     local segs = 28;
     if (name == "curve" || name == "bridge" || name == "curve-uphill") segs = 48;
     if (name == "interchange") segs = 20;
     if (name == "roundabout") segs = 32;
-    params.setInt("pathSegments", segs);
-    params.setBool("piers", true);
-    params.setBool("markings", !railway);
+    roadRequire(params.setInt("pathSegments", segs), "pathSegments");
+    roadRequire(params.setBool("piers", true), "piers");
+    roadRequire(params.setBool("markings", !railway), "markings");
     // The tight-turn scene exists specifically to inspect the generated turn ribbon.
-    params.setBool("navigation", name == "tight-turn");
-    params.setBool("junctions", name != "straight" && name != "curve" && name != "bridge");
+    roadRequire(params.setBool("navigation", name == "tight-turn"), "navigation");
+    roadRequire(params.setBool("junctions", name != "straight" && name != "curve" && name != "bridge"), "junctions");
 
     local cpu = roadRequire(procgen.buildMesh("mesh.roadNetwork", params), "buildMesh").value;
-    print("PROCEDURAL_ROAD_BAKE_DONE scene=" + name + " roadType=" + roadTypeName +
+    print("PROCEDURAL_ROAD_BAKE_DONE scene=" + name + " roadType=" + roadType +
           " verts=" + cpu.getVertexCount() + " groups=" + cpu.getGroupCount() + "\n");
     local groupSummary = "";
+    local components = [];
     for (local i = 0; i < cpu.getGroupCount(); ++i) {
         local component = cpu.copyGroup(i);
         if (component == null || component.empty()) continue;
         local mesh = roadRequire(procgen.uploadMesh(component, gfx), "upload " + name + " " + i).value;
-        local part = eve.Renderable3D();
         local gname = cpu.getGroupName(i);
-        local style = roadStyleForGroup(gname);
-        if (!(gname in roadMaterials)) {
+        local key = roadType + "/" + gname;
+        if (!(key in roadMaterials)) {
+            local style = roadStyleForGroup(gname, railway);
             local material = (!railway && gname == "asphalt") ? roadBuildAsphaltMaterial(style) : gfx.newMaterial();
             if (railway || gname != "asphalt") {
                 material.setTint(style[0], style[1], style[2], 1.0);
@@ -152,15 +138,27 @@ function roadBuildScene(name) {
                 material.setReceiveLight(style[5]);
                 if (!style[5]) material.setShadingModel("unlit");
             }
-            roadMaterials[gname] <- material;
+            roadMaterials[key] <- material;
         }
-        part.setMesh(mesh);
-        part.setMaterial(roadMaterials[gname]);
-        part.setCastShadow(gname != "nav" && gname != "marking" && gname != "markingYellow");
-        part.setReceiveShadow(gname == "asphalt" || gname == "sidewalk" || gname == "deck" || gname == "curb");
-        roadParts.append(part);
+        components.append({mesh = mesh, group = gname, material = roadMaterials[key]});
         groupSummary += gname + ":" + component.getVertexCount() + " ";
     }
+    if (components.len() == 0) throw "road scene has no renderable groups";
+    foreach (i, component in components) {
+        if (i == roadParts.len()) roadParts.append(eve.Renderable3D());
+        local part = roadParts[i];
+        local group = component.group;
+        part.setMesh(component.mesh);
+        part.setMaterial(component.material);
+        part.setCastShadow(group != "nav" && group != "marking" && group != "markingYellow");
+        part.setReceiveShadow(group == "asphalt" || group == "sidewalk" || group == "deck" || group == "curb");
+        part.setVisible(true);
+    }
+    for (local i = components.len(); i < roadParts.len(); ++i) roadParts[i].setVisible(false);
+    roadSceneName = name;
+    roadTypeName = roadType;
+    roadFrame = 0;
+    roadCaptureAttempted = false;
 
     // Interchange needs a larger ground plate.
     if (roadGround != null) {
@@ -171,7 +169,7 @@ function roadBuildScene(name) {
     roadCameraForScene(name);
     print("PROCEDURAL_ROAD_SCENE scene=" + name + " roadType=" + roadTypeName +
           " verts=" + cpu.getVertexCount() +
-          " groups=" + cpu.getGroupCount() + " parts=" + roadParts.len() + " [" + groupSummary + "]\n");
+          " groups=" + cpu.getGroupCount() + " parts=" + components.len() + " [" + groupSummary + "]\n");
     roadReady = true;
 }
 
@@ -201,70 +199,52 @@ if (roadGround == null) {
 
 if (!roadReady) {
     local boot = "straight";
-    try {
-        local handle = file("scene.txt", "r");
-        if (handle != null) {
-            local content = handle.read();
-            handle.close();
-            if (content != null) {
-                local s = "";
-                local raw = content.tostring();
-                for (local i = 0; i < raw.len(); ++i) {
-                    local ch = raw.slice(i, i + 1);
-                    if (ch == "\n" || ch == "\r" || ch == " ") break;
-                    s += ch;
-                }
-            if (s == "railway" || s == "highway") {
-                roadTypeName = s;
-            } else {
-                foreach (candidate in roadSceneList) {
-                    if (s == candidate) boot = s;
-                }
-                if (s == "gallery") {
-                    roadGalleryMode = true;
-                    roadGalleryIndex = 0;
-                    boot = roadSceneList[0];
-                }
-            }
-            }
-        }
-    } catch (e) {}
-    roadBuildScene(boot);
+    local content = fs.readText("scene.txt");
+    local end = 0;
+    while (end < content.len() && content[end] != '\n' &&
+           content[end] != '\r' && content[end] != ' ') ++end;
+    local selection = content.slice(0, end);
+    if (selection == "railway" || selection == "highway") {
+        roadTypeName = selection;
+    } else if (selection == "gallery") {
+        roadGalleryMode = true;
+        roadGalleryIndex = 0;
+        boot = roadSceneList[0];
+    } else if (roadSceneList.find(selection) != null) {
+        boot = selection;
+    }
+    roadBuildScene(boot, roadTypeName);
 }
 
 function eve_update(dt) {
     if (!roadReady) return;
     roadFrame += 1;
 
-    if (roadPressed("1")) roadBuildScene("straight");
-    if (roadPressed("2")) roadBuildScene("curve");
-    if (roadPressed("3")) roadBuildScene("bridge");
-    if (roadPressed("4")) roadBuildScene("cross");
-    if (roadPressed("5")) roadBuildScene("t-junction");
-    if (roadPressed("6")) roadBuildScene("y-junction");
-    if (roadPressed("7")) roadBuildScene("sloped-t");
-    if (roadPressed("8")) roadBuildScene("curve-uphill");
-    if (roadPressed("9")) roadBuildScene("tight-turn");
-    if (roadPressed("0")) roadBuildScene("interchange");
-    if (roadPressed("r")) roadBuildScene("roundabout");
-    if (roadPressed("t")) roadBuildScene("tee");
-    if (roadPressed("y")) roadBuildScene("y");
-    if (roadPressed("f")) roadBuildScene("fork");
-    if (roadPressed("k")) roadBuildScene("skew");
-    if (roadPressed("g")) {
-        roadTypeName = roadTypeName == "railway" ? "highway" : "railway";
-        roadBuildScene(roadSceneName);
+    local nextScene = roadSceneName;
+    local nextType = roadTypeName;
+    foreach (binding in roadShortcuts) {
+        if (key_just_pressed(binding[0])) nextScene = binding[1];
+    }
+    if (key_just_pressed("g")) nextType = roadTypeName == "railway" ? "highway" : "railway";
+    if (nextScene != roadSceneName || nextType != roadTypeName) {
+        try {
+            roadBuildScene(nextScene, nextType);
+        } catch (error) {
+            print("procedural-road rejected preview: " + error + "\n");
+        }
     }
 
-    if (!roadScreenshotSaved && roadFrame > 24) {
-        local file = "procedural-road-" + roadTypeName + "-" + roadSceneName + ".png";
-        if (gfx.saveFramePng(file)) {
-            roadScreenshotSaved = true;
-            print("procedural-road: screenshot " + file + "\n");
-            if (roadGalleryMode && roadGalleryIndex + 1 < roadSceneList.len()) {
-                roadGalleryIndex += 1;
-                roadBuildScene(roadSceneList[roadGalleryIndex]);
-            }
+    if (!roadCaptureAttempted && roadFrame > 24) {
+        roadCaptureAttempted = true;
+        local capturePath = "procedural-road-" + roadTypeName + "-" + roadSceneName + ".png";
+        if (!gfx.saveFramePng(capturePath)) {
+            print("procedural-road: could not save " + capturePath + "\n");
+            return;
+        }
+        print("procedural-road: screenshot " + capturePath + "\n");
+        if (roadGalleryMode && roadGalleryIndex + 1 < roadSceneList.len()) {
+            roadGalleryIndex += 1;
+            roadBuildScene(roadSceneList[roadGalleryIndex], roadTypeName);
         }
     }
 }

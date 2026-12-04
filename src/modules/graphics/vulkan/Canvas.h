@@ -52,6 +52,8 @@ public:
     vkb::DepthTarget &depthImage() { return depth; }
     /** @brief Pending clear color. */
     Color pendingClearColor() const { return clearColor; }
+    /** @brief True when the color clear has not been recorded yet. */
+    bool isClearPending() const { return hasPendingClear; }
     /** @brief Take pending clear. */
     bool takePendingClear();
     /** @brief True when hdr. */
@@ -63,8 +65,7 @@ public:
     void ensure3D();
 
 private:
-    void readAllPixels(std::vector<uint8_t> &outRgba);
-    void readAllHDRPixels(std::vector<uint8_t> &outRgba16f);
+    std::vector<uint8_t> readColorPixels();
 
     Graphics *owner = nullptr;
     int width = 0;

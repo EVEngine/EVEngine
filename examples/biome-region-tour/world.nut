@@ -30,7 +30,7 @@ export function makeWorld(regions, assets) {
     local cube = keep(gfx.newMeshCube(1.0));
     local cylinder = keep(gfx.newMeshCylinder(7,1,true));
     local atlasParams = keep(need(procgen.newParams()));
-    atlasParams.setSeed(84031); atlasParams.setSize(256,256); atlasParams.setInt("colors",12);
+    need(atlasParams.setSeed(84031)); need(atlasParams.setSize(256,256)); need(atlasParams.setInt("colors",12));
     local atlas = keep(need(procgen.generateTexture("tex.tree_atlas",atlasParams,gfx)));
     foreach (ri,r in regions) {
         local conf = need(r.binding.configuration());
@@ -41,12 +41,12 @@ export function makeWorld(regions, assets) {
         for(local z=0;z<89;++z) for(local x=0;x<65;++x) {
             local wx=r.minX+x*0.5, wz=-22.0+z*0.5;
             hm.setHeight(x,z,(groundHeight(wx,wz)+2.0)/12.0);
-            local path=abs(wz-(7.0+1.2*sin(wx*0.1)))<1.15;
+            local path=fabs(wz-(7.0+1.2*sin(wx*0.1)))<1.15;
             local grain=0.87+0.13*sin(wx*2.31+wz*3.73)*sin(wx*2.31+wz*3.73);
             local c=surface.color;
             pixels.setPixel(x,z,(path?0.47:c[0])*grain,(path?0.41:c[1])*grain,(path?0.30:c[2])*grain,1.0);
         }
-        local terrain=object(keep(eve.HeightmapTargetModule().newMesh(hm,0.5,12.0)),
+        local terrain=object(keep(need(eve.HeightmapTargetModule().newMesh(hm,0.5,12.0))),
             r.minX,-2.0,-22.0,1.0,1.0,1.0,[1.0,1.0,1.0]);
         terrain.setTexture(keep(gfx.newTexture(pixels,false,false)));
         if(surface.water) {
@@ -60,14 +60,14 @@ export function makeWorld(regions, assets) {
         material.setRoughness(0.9); material.setCastShadow(true); material.setReceiveShadow(true);
         local variants=[];
         for(local variant=0;variant<2;++variant) {
-            local p=keep(need(procgen.newParams())); p.setSeed(4201+ri*37+variant*11);
-            p.setString("style","realistic"); p.setString("branchAlgorithm","weberPenn");
-            p.setString("leafMode","clusters"); p.setFloat("height",plants.height);
-            p.setFloat("crownRadius",plants.crown); p.setFloat("trunkRadius",0.16);
-            p.setFloat("foliageStart",plants.foliage); p.setInt("branchLevels",3);
-            p.setInt("branchCount",7); p.setFloat("leafDensity",0.8);
-            p.setInt("clusterLimit",55); p.setInt("clusterPlanes",6); p.setInt("clusterLeaves",16);
-            p.setFloat("droop",ri==1?0.55:0.08);
+            local p=keep(need(procgen.newParams())); need(p.setSeed(4201+ri*37+variant*11));
+            need(p.setString("style","realistic")); need(p.setString("branchAlgorithm","weberPenn"));
+            need(p.setString("leafMode","clusters")); need(p.setFloat("height",plants.height));
+            need(p.setFloat("crownRadius",plants.crown)); need(p.setFloat("trunkRadius",0.16));
+            need(p.setFloat("foliageStart",plants.foliage)); need(p.setInt("branchLevels",3));
+            need(p.setInt("branchCount",7)); need(p.setFloat("leafDensity",0.8));
+            need(p.setInt("clusterLimit",55)); need(p.setInt("clusterPlanes",6)); need(p.setInt("clusterLeaves",16));
+            need(p.setFloat("droop",ri==1?0.55:0.08));
             variants.append(keep(need(procgen.generateMesh("mesh.tree",p,gfx))));
         }
         // Placement comes from the existing native BiomeRules / SpatialData pipeline.
@@ -82,7 +82,7 @@ export function makeWorld(regions, assets) {
         local trees=0;
         for(local i=0;i<points.getCount();++i) {
             local x=points.getX(i), z=points.getZ(i), y=groundHeight(x,z);
-            if(surface.water && abs(x-r.center)<8.0 && abs(z+3.0)<5.0) continue;
+            if(surface.water && fabs(x-r.center)<8.0 && fabs(z+3.0)<5.0) continue;
             local s=points.getScaleY(i);
             local tree=object(variants[i%2],x,y-0.08,z,s,s,s,[1.0,1.0,1.0]);
             tree.setMaterial(material); tree.setYaw(i*137.5); ++trees;

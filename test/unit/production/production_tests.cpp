@@ -391,6 +391,56 @@ TEST_CASE("Production persistence and reset contract") {
         CHECK_EQ(afterFailure.value(), snapshot.value());
     };
 
+    SUB_CASE("Production snapshot preserves typed payloads and rejects an invalid payload atomically") {
+        const auto payload = eve::Value::object({
+            {"nested", eve::Value::array({eve::Value(2.0), eve::Value(0.12345678912345678),
+                                          eve::Value(std::int64_t{9007199254740993LL})})},
+        });
+        WorkQueue  original;
+        auto       complete         = request("bench", "completed");
+        complete.context            = payload;
+        complete.reservation        = payload;
+        complete.settlementRequired = true;
+        const auto completedId      = original.enqueue(std::move(complete));
+        REQUIRE(completedId.ok());
+        REQUIRE(original.advance(step(1, 1)).ok());
+        REQUIRE(original.settle(completedId.value(), {"complete-1", payload}).ok());
+
+        auto cancel            = request("bench", "cancelled");
+        cancel.reservation     = payload;
+        const auto cancelledId = original.enqueue(std::move(cancel));
+        REQUIRE(cancelledId.ok());
+        REQUIRE(original.cancel(cancelledId.value()).ok());
+        REQUIRE(original.releaseReservation(cancelledId.value(), "release-1").ok());
+        const auto saved = original.snapshot();
+        REQUIRE(saved.ok());
+
+        WorkQueue restored;
+        REQUIRE(restored.restore(saved.value()).ok());
+        const auto completedTask = restored.find(completedId.value());
+        const auto cancelledTask = restored.find(cancelledId.value());
+        REQUIRE(completedTask.has_value());
+        REQUIRE(cancelledTask.has_value());
+        CHECK(completedTask->get().context == payload);
+        CHECK(completedTask->get().reservation == payload);
+        CHECK(completedTask->get().settlement.payload == payload);
+        CHECK(cancelledTask->get().reservationRelease.reservation == payload);
+
+        const auto payloadJson = payload.toJson();
+        REQUIRE(payloadJson.ok());
+        auto damaged = saved.value();
+        for (const std::string_view field : {"reservation", "settlementPayload"}) {
+            const std::string valid = "\"" + std::string(field) + "\":" + payloadJson.value();
+            const auto        pos   = damaged.find(valid);
+            REQUIRE(pos != std::string::npos);
+            damaged.replace(pos, valid.size(), "\"" + std::string(field) + "\":{\"overflow\":9223372036854775808}");
+        }
+        REQUIRE(!restored.restore(damaged).ok());
+        const auto unchanged = restored.snapshot();
+        REQUIRE(unchanged.ok());
+        CHECK_EQ(unchanged.value(), saved.value());
+    };
+
     SUB_CASE("Production clear drops retained tasks events owner config and resets counters") {
         WorkQueue queue;
         REQUIRE(queue.setSlotCount("owner", 3).ok());

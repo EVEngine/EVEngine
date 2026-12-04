@@ -1,8 +1,11 @@
 #include "growth/GrowthCalendar.h"
+#include "growth/GrowthValueRead.h"
 
 #include "common/Assert.h"
 #include "common/Diagnostic.h"
 #include "common/Value.h"
+
+#include <limits>
 
 namespace eve::growth {
 namespace {
@@ -21,9 +24,9 @@ std::vector<SeasonSlotDef> defaultEarthSeasons(int days) {
 GrowthCalendar::GrowthCalendar() : seasons_(defaultEarthSeasons(28)) {}
 
 Result<void> GrowthCalendar::setSeasonLayout(std::vector<SeasonSlotDef> seasons) noexcept {
-    if (seasons.empty()) {
-        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                       "season layout must be non-empty", "growth.calendar.layout"));
+    if (seasons.empty() || seasons.size() > static_cast<std::size_t>(std::numeric_limits<int>::max())) {
+        return Result<void>::failure(Diagnostic::error(
+            DiagnosticCode::InvalidArgument, "season layout count must be in [1, INT_MAX]", "growth.calendar.layout"));
     }
     for (const SeasonSlotDef& slot : seasons) {
         if (slot.id.empty() || slot.days <= 0) {
@@ -64,14 +67,9 @@ Result<void> GrowthCalendar::setSeasonLayoutFromJson(std::string_view json) {
         slot.days = 28;
         auto daysIt = object->find("days");
         if (daysIt != object->end()) {
-            if (const auto* integer = daysIt->second.getIf<std::int64_t>()) {
-                slot.days = static_cast<int>(*integer);
-            } else if (const auto* number = daysIt->second.getIf<double>()) {
-                slot.days = static_cast<int>(*number);
-            } else {
-                return Result<void>::failure(Diagnostic::error(
-                    DiagnosticCode::InvalidArgument, "season.days must be an integer", "growth.calendar.layout"));
-            }
+            auto days = detail::readExactGrowthInt(daysIt->second, "growth.calendar.layout.days");
+            if (!days) return Result<void>::failure(days.status());
+            slot.days = days.value();
         }
         seasons.push_back(std::move(slot));
     }
@@ -133,12 +131,21 @@ int GrowthCalendar::dayOfSeason() const noexcept {
     return 0;
 }
 
-void GrowthCalendar::advanceWholeDays(std::int64_t days) noexcept {
-    if (days <= 0) return;
-    dayIndex_ += days;
+Result<void> GrowthCalendar::advanceWholeDays(std::int64_t days) {
+    if (days > std::numeric_limits<std::int64_t>::max() - dayIndex_) {
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                       "calendar day would exceed Int64", "growth.calendar.advance"));
+    }
+    if (days > 0) advanceAdmittedWholeDays(days);
+    return Result<void>::success();
 }
 
-void GrowthCalendar::reset() noexcept { dayIndex_ = 0; }
+void GrowthCalendar::advanceAdmittedWholeDays(std::int64_t days) noexcept { dayIndex_ += days; }
+
+void GrowthCalendar::reset() noexcept {
+    dayIndex_    = 0;
+    dayFraction_ = 0.0;
+}
 
 const char* GrowthCalendar::seasonName(Season season) noexcept {
     switch (season) {

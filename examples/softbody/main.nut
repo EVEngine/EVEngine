@@ -14,14 +14,7 @@ persist clothModule = null
 persist cloth = null
 persist fluid = null
 persist grabbing = false
-persist prevKeys = {}
 persist windT = 0.0
-
-function edgePressed(key, down) {
-    local was = (key in prevKeys) ? prevKeys[key] : false;
-    prevKeys[key] <- down;
-    return down && !was;
-}
 
 function resetScene() {
     local w = config.width * 1.0;
@@ -98,10 +91,10 @@ eve_update = function(dt) {
         }
     }
 
-    if (edgePressed("space", keyboard.isDown("Space")))
+    if (key_just_pressed("space"))
         fluid.emit(mx, my, 18, 0.0, 120.0);
 
-    if (edgePressed("r", keyboard.isDown("R")) || edgePressed("r2", keyboard.isDown("r")))
+    if (key_just_pressed("r"))
         resetScene();
 
     // Gentle wind on the cloth.

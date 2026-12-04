@@ -86,7 +86,7 @@ function setupWaterSystem() {
     local reflectionPlan=eve.WaterPlanarReflectionPlan();
     requireResult(eve.buildWaterPlanarReflectionPlan(reflectionPlan,reflectionSettings,reflectionInput),"water planar reflection");
     if(!reflectionPlan.shouldRender || reflectionPlan.textureWidth!=158 ||
-       abs(reflectionPlan.getCameraY()-(-8.7))>0.001 || reflectionPlan.getLayerDistance(31)!=275.0)
+       fabs(reflectionPlan.getCameraY()-(2.0*(4.25+0.2)-18.0))>0.001 || reflectionPlan.getLayerDistance(31)!=275.0)
         throw "water planar reflection plan mismatch";
     local underwaterSettings=eve.WaterUnderwaterSettings();underwaterSettings.causticTextureCount=16;
     underwaterSettings.setFogColorMultiplier(0.1,-1.0,0.0);
@@ -111,7 +111,7 @@ function setupWaterSystem() {
                                                     underwaterInput,underwaterDepth,underwaterTime,
                                                     underwaterExposure,underwaterPostColor),"underwater submerged state");
     if(!underwaterOutput.entered || !underwaterOutput.loopAudio || !underwaterOutput.particles ||
-       underwaterOutput.causticFrame!=2 || abs(underwaterOutput.depth01-0.25)>0.001)
+       underwaterOutput.causticFrame!=2 || fabs(underwaterOutput.depth01-0.25)>0.001)
         throw "underwater effects state mismatch";
     terrainWaterEntity=retain(eve.Renderable3D());terrainWaterEntity.setMesh(terrainWater.getMesh());
     terrainWaterEntity.setShader(terrainWater.getShader());terrainWaterEntity.setPosition(70.0,4.25,32.0);
@@ -706,7 +706,7 @@ eve_init = function() {
     }
     local displaySplat=eve.TerrainSplatmap();requireResult(displaySplat.initialize(32,32,3,0),"display splat");
     local displayPaint=heightmap(32,32);for(local py=0;py<32;++py) for(local px=0;px<32;++px) {
-        local ridge=0.15+0.75*abs(sin(px*0.19)*cos(py*0.13));displayPaint.setHeight(px,py,ridge);
+        local ridge=0.15+0.75*fabs(sin(px*0.19)*cos(py*0.13));displayPaint.setHeight(px,py,ridge);
     }
     requireResult(displaySplat.paint(displayPaint,1),"display splat vegetation");
     local displayRock=heightmap(32,32);for(local py=0;py<32;++py) for(local px=0;px<32;++px) {
@@ -890,7 +890,7 @@ eve_init = function() {
     local spawnProgress=eve.PcgSpawnProgress();
     requireResult(spawnProgress.updateRule("Terrain",10,3,4,1),"spawn progress rule");
     requireResult(spawnProgress.updateRuleFraction(0.5),"spawn progress fraction");
-    if(abs(spawnProgress.getProgress()-0.35)>0.0001)throw "spawn progress mismatch";
+    if(fabs(spawnProgress.getProgress()-0.35)>0.0001)throw "spawn progress mismatch";
 
     local taskQueue=eve.PcgTaskQueue();local taskAdd=taskQueue.add(0.25);
     if(!taskAdd.ok)throw "task add failed";local taskId=taskAdd.value;

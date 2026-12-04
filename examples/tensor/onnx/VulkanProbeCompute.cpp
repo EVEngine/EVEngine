@@ -2,14 +2,26 @@
 #include <shaderc/shaderc.h>
 #include <vulkan/vulkan.h>
 #include <algorithm>
+#include <array>
 #include <cstring>
 #include <iostream>
+#include <memory>
 #include <stdexcept>
+#include <type_traits>
 
 namespace {
 void check(VkResult r) {
     if (r != VK_SUCCESS) throw std::runtime_error("Vulkan failure: " + std::to_string(r));
 }
+
+template <class Handle, class Create, class... Args>
+void createHandle(Handle& owner, Create create, Args... args) {
+    // A Vulkan runtime error may leave the output argument indeterminate.
+    Handle created{};
+    check(create(args..., &created));
+    owner = created;
+}
+
 class VulkanCompute final : public eve::tensor::OnnxCompute {
     size_t                           dispatches = 0;
     VkInstance                       instance   = VK_NULL_HANDLE;
@@ -21,8 +33,8 @@ class VulkanCompute final : public eve::tensor::OnnxCompute {
     struct Resources {
         VkDevice                    device;
         VkCommandPool               pool;
-        std::vector<VkBuffer>       buffers;
-        std::vector<VkDeviceMemory> memories;
+        std::array<VkBuffer, 8>       buffers{};
+        std::array<VkDeviceMemory, 8> memories{};
         VkShaderModule              shader      = VK_NULL_HANDLE;
         VkDescriptorSetLayout       setLayout   = VK_NULL_HANDLE;
         VkPipelineLayout            layout      = VK_NULL_HANDLE;
@@ -55,7 +67,7 @@ public:
         app.apiVersion       = VK_API_VERSION_1_0;
         VkInstanceCreateInfo ci{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
         ci.pApplicationInfo = &app;
-        check(vkCreateInstance(&ci, nullptr, &instance));
+        createHandle(instance, vkCreateInstance, &ci, nullptr);
         uint32_t count = 0;
         check(vkEnumeratePhysicalDevices(instance, &count, nullptr));
         std::vector<VkPhysicalDevice> devices(count);
@@ -92,16 +104,17 @@ public:
         VkDeviceCreateInfo dc{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
         dc.queueCreateInfoCount = 1;
         dc.pQueueCreateInfos    = &q;
-        check(vkCreateDevice(physical, &dc, nullptr, &device));
+        createHandle(device, vkCreateDevice, physical, &dc, nullptr);
         vkGetDeviceQueue(device, family, 0, &queue);
         VkCommandPoolCreateInfo pc{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
         pc.queueFamilyIndex = family;
-        check(vkCreateCommandPool(device, &pc, nullptr, &commands));
+        createHandle(commands, vkCreateCommandPool, device, &pc, nullptr);
     }
     eve::Result<std::vector<uint8_t>> dispatch(const eve::tensor::OnnxKernel& k) override {
         try {
             Resources r{device, commands};
-            if (k.inputs.size() >= 8 || !k.outputBytes || !k.workItems || uint64_t(k.workItems) + 63 > 65535u * 64u)
+            if (k.inputs.size() >= r.buffers.size() || !k.outputBytes || !k.workItems ||
+                uint64_t(k.workItems) + 63 > 65535u * 64u)
                 throw std::runtime_error("Invalid probe kernel extent");
             const uint32_t                            n = static_cast<uint32_t>(k.inputs.size() + 1);
             std::vector<VkDescriptorSetLayoutBinding> bindings(n);
@@ -111,9 +124,8 @@ public:
                 VkBufferCreateInfo bc{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};
                 bc.size  = std::max(size_t(4), (bytes + 3) & ~size_t(3));
                 bc.usage = VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
-                VkBuffer b;
-                check(vkCreateBuffer(device, &bc, nullptr, &b));
-                r.buffers.push_back(b);
+                auto& b  = r.buffers[i];
+                createHandle(b, vkCreateBuffer, device, &bc, nullptr);
                 VkMemoryRequirements req;
                 vkGetBufferMemoryRequirements(device, b, &req);
                 uint32_t type = UINT32_MAX;
@@ -129,9 +141,8 @@ public:
                 VkMemoryAllocateInfo ma{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
                 ma.allocationSize  = req.size;
                 ma.memoryTypeIndex = type;
-                VkDeviceMemory m;
-                check(vkAllocateMemory(device, &ma, nullptr, &m));
-                r.memories.push_back(m);
+                auto& m            = r.memories[i];
+                createHandle(m, vkAllocateMemory, device, &ma, nullptr);
                 check(vkBindBufferMemory(device, b, m, 0));
                 void* mapped;
                 check(vkMapMemory(device, m, 0, bc.size, 0, &mapped));
@@ -141,32 +152,31 @@ public:
                 bindings[i] = {i, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr};
                 infos[i]    = {b, 0, bc.size};
             }
-            auto compiler = shaderc_compiler_initialize();
+            const std::unique_ptr<std::remove_pointer_t<shaderc_compiler_t>, decltype(&shaderc_compiler_release)>
+                compiler(shaderc_compiler_initialize(), shaderc_compiler_release);
             if (!compiler) throw std::runtime_error("shaderc initialization failed");
-            auto compiled = shaderc_compile_into_spv(compiler, k.source.data(), k.source.size(), shaderc_compute_shader,
-                                                     "onnx.comp", "main", nullptr);
-            shaderc_compiler_release(compiler);
+            const std::unique_ptr<std::remove_pointer_t<shaderc_compilation_result_t>,
+                                  decltype(&shaderc_result_release)>
+                compiled(shaderc_compile_into_spv(compiler.get(), k.source.data(), k.source.size(),
+                                                  shaderc_compute_shader, "onnx.comp", "main", nullptr),
+                         shaderc_result_release);
             if (!compiled) throw std::runtime_error("shaderc compilation failed");
-            if (shaderc_result_get_compilation_status(compiled) != shaderc_compilation_status_success) {
-                std::string message = shaderc_result_get_error_message(compiled);
-                shaderc_result_release(compiled);
-                throw std::runtime_error(message);
-            }
-            std::vector<uint32_t> spv(shaderc_result_get_length(compiled) / 4);
-            std::memcpy(spv.data(), shaderc_result_get_bytes(compiled), spv.size() * 4);
-            shaderc_result_release(compiled);
+            if (shaderc_result_get_compilation_status(compiled.get()) != shaderc_compilation_status_success)
+                throw std::runtime_error(shaderc_result_get_error_message(compiled.get()));
+            std::vector<uint32_t> spv(shaderc_result_get_length(compiled.get()) / sizeof(uint32_t));
+            std::memcpy(spv.data(), shaderc_result_get_bytes(compiled.get()), spv.size() * sizeof(uint32_t));
             VkShaderModuleCreateInfo sm{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
             sm.codeSize = spv.size() * 4;
             sm.pCode    = spv.data();
-            check(vkCreateShaderModule(device, &sm, nullptr, &r.shader));
+            createHandle(r.shader, vkCreateShaderModule, device, &sm, nullptr);
             VkDescriptorSetLayoutCreateInfo sl{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
             sl.bindingCount = n;
             sl.pBindings    = bindings.data();
-            check(vkCreateDescriptorSetLayout(device, &sl, nullptr, &r.setLayout));
+            createHandle(r.setLayout, vkCreateDescriptorSetLayout, device, &sl, nullptr);
             VkPipelineLayoutCreateInfo pl{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
             pl.setLayoutCount = 1;
             pl.pSetLayouts    = &r.setLayout;
-            check(vkCreatePipelineLayout(device, &pl, nullptr, &r.layout));
+            createHandle(r.layout, vkCreatePipelineLayout, device, &pl, nullptr);
             VkComputePipelineCreateInfo cp{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
             cp.layout       = r.layout;
             cp.stage        = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO};
@@ -179,7 +189,7 @@ public:
             dp.maxSets       = 1;
             dp.poolSizeCount = 1;
             dp.pPoolSizes    = &ps;
-            check(vkCreateDescriptorPool(device, &dp, nullptr, &r.descriptors));
+            createHandle(r.descriptors, vkCreateDescriptorPool, device, &dp, nullptr);
             VkDescriptorSetAllocateInfo da{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
             da.descriptorPool     = r.descriptors;
             da.descriptorSetCount = 1;
@@ -200,7 +210,7 @@ public:
             ca.commandPool        = commands;
             ca.level              = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
             ca.commandBufferCount = 1;
-            check(vkAllocateCommandBuffers(device, &ca, &r.command));
+            createHandle(r.command, vkAllocateCommandBuffers, device, &ca);
             VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
             check(vkBeginCommandBuffer(r.command, &begin));
             VkMemoryBarrier barrier{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
@@ -217,7 +227,7 @@ public:
                                  &barrier, 0, nullptr, 0, nullptr);
             check(vkEndCommandBuffer(r.command));
             VkFenceCreateInfo fc{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
-            check(vkCreateFence(device, &fc, nullptr, &r.fence));
+            createHandle(r.fence, vkCreateFence, device, &fc, nullptr);
             VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
             submit.commandBufferCount = 1;
             submit.pCommandBuffers    = &r.command;
@@ -225,9 +235,9 @@ public:
             check(vkWaitForFences(device, 1, &r.fence, VK_TRUE, UINT64_MAX));
             std::vector<uint8_t> result(k.outputBytes);
             void*                mapped;
-            check(vkMapMemory(device, r.memories.back(), 0, k.outputBytes, 0, &mapped));
+            check(vkMapMemory(device, r.memories[n - 1], 0, k.outputBytes, 0, &mapped));
             std::memcpy(result.data(), mapped, k.outputBytes);
-            vkUnmapMemory(device, r.memories.back());
+            vkUnmapMemory(device, r.memories[n - 1]);
             if (++dispatches % 100 == 0) std::cout << "GPU_DISPATCHES " << dispatches << std::endl;
             return eve::Result<std::vector<uint8_t>>::success(std::move(result));
         } catch (const std::exception& e) {

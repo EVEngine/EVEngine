@@ -4,6 +4,7 @@
 #include "common/Exception.h"
 #include "graphics/Material.h"
 #include "graphics/Mesh.h"
+#include "graphics/ParallaxMap.h"
 #include "graphics/RenderSystem3D.h"
 
 namespace eve::graphics {
@@ -157,13 +158,12 @@ float Renderable3D::getTexCellBombStrength() { return meshRenderer()->texBombStr
 float Renderable3D::getTexCellBombRotation() { return meshRenderer()->texBombRot; }
 
 void Renderable3D::setParallax(float scale, float minLayers, float maxLayers) {
-    auto mr           = meshRenderer();
-    mr->parallaxScale = scale < 0.f ? 0.f : (scale > 0.25f ? 0.25f : scale);
-    float minL        = minLayers < 1.f ? 1.f : minLayers;
-    float maxL        = maxLayers < minL ? minL : maxLayers;
-    if (maxL > 64.f) maxL = 64.f;
-    mr->parallaxMinLayers = minL;
-    mr->parallaxMaxLayers = maxL;
+    ParallaxParams params{scale, minLayers, maxLayers};
+    clampParallaxParams(params);
+    auto mr               = meshRenderer();
+    mr->parallaxScale     = params.scale;
+    mr->parallaxMinLayers = params.minLayers;
+    mr->parallaxMaxLayers = params.maxLayers;
 }
 
 float Renderable3D::getParallaxScale() { return meshRenderer()->parallaxScale; }

@@ -9,6 +9,9 @@
 #include <cstdint>
 #include <cstdio>
 #include <iostream>
+#include <limits>
+#include <memory>
+#include <utility>
 #include <vector>
 
 #include "common/Capability.h"
@@ -47,10 +50,14 @@ Uint32 messageBoxFlag(const std::string& type) {
     return SDL_MESSAGEBOX_INFORMATION;
 }
 
+int SDLCALL keepOtherWindowEvents(void* data, SDL_Event* event) {
+    const auto id = *static_cast<const Uint32*>(data);
+    return event->type != SDL_WINDOWEVENT || event->window.windowID != id;
+}
+
 }  // namespace
 
 Window::Window() : open(false) {
-    bindWindowEventSinkOwner(this);
 #if defined(__EMSCRIPTEN__)
     // Bind SDL keyboard to the render canvas instead of the whole window, so
     // typing in the playground editor / REPL never reaches the game. The
@@ -59,14 +66,26 @@ Window::Window() : open(false) {
 #endif
     if (SDL_InitSubSystem(SDL_INIT_VIDEO) < 0)
         throw Exception("Could not initialize SDL video subsystem (%s)", SDL_GetError());
+    bindWindowEventSinkOwner(*this);
 }
 
 Window::~Window() {
-    bindWindowEventSinkOwner(nullptr);
+    unbindWindowEventSinkOwner(*this);
+    try {
+        close();
+    } catch (const std::exception& error) {
+        std::fprintf(stderr, "eve: window surface teardown failed (%s)\n", error.what());
+        destroyNativeWindow();
+    } catch (...) {
+        std::fputs("eve: window surface teardown failed\n", stderr);
+        destroyNativeWindow();
+    }
     SDL_QuitSubSystem(SDL_INIT_VIDEO);
 }
 
 void Window::setSize(int w, int h) {
+    if (!std::in_range<uint16_t>(w) || !std::in_range<uint16_t>(h))
+        throw Exception("Window size must be within the unsigned 16-bit dimension range");
     WindowSettings f = settings;
     f.width          = static_cast<uint16_t>(w);
     f.height         = static_cast<uint16_t>(h);
@@ -82,11 +101,13 @@ bool Window::setWindowSettings(WindowSettings f) {
     f.minwidth  = std::max(f.minwidth, (uint16_t)1);
     f.minheight = std::max(f.minheight, (uint16_t)1);
 
-    if (getDisplayCount() > 0)
-        f.display = static_cast<uint8_t>(std::min(std::max(int(f.display), 0), getDisplayCount() - 1));
+    const int displayCount = getDisplayCount();
+    if (displayCount > 0) f.display = static_cast<uint8_t>(std::min(int(f.display), displayCount - 1));
     if (f.width == 0 || f.height == 0) {
         SDL_DisplayMode mode = {};
-        SDL_GetDesktopDisplayMode(f.display, &mode);
+        if (SDL_GetDesktopDisplayMode(f.display, &mode) < 0 || !std::in_range<uint16_t>(mode.w) ||
+            !std::in_range<uint16_t>(mode.h) || mode.w == 0 || mode.h == 0)
+            return false;
         f.width  = static_cast<uint16_t>(mode.w);
         f.height = static_cast<uint16_t>(mode.h);
     }
@@ -114,7 +135,7 @@ bool Window::setWindowSettings(WindowSettings f) {
             sdlflags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
         else {
             sdlflags |= SDL_WINDOW_FULLSCREEN;
-            SDL_DisplayMode mode = {0, width, height, 0, nullptr};
+            SDL_DisplayMode mode = {0, f.width, f.height, 0, nullptr};
 
             // Fullscreen window creation will bug out if no mode can be used.
             if (SDL_GetClosestDisplayMode(f.display, &mode, &mode) == nullptr) {
@@ -124,8 +145,10 @@ bool Window::setWindowSettings(WindowSettings f) {
                 if (SDL_GetDisplayMode(f.display, 0, &mode) < 0) return false;
             }
 
-            width  = mode.w;
-            height = mode.h;
+            if (!std::in_range<uint16_t>(mode.w) || !std::in_range<uint16_t>(mode.h) || mode.w == 0 || mode.h == 0)
+                return false;
+            f.width  = static_cast<uint16_t>(mode.w);
+            f.height = static_cast<uint16_t>(mode.h);
         }
     }
 
@@ -154,14 +177,11 @@ bool Window::setWindowSettings(WindowSettings f) {
 
     {
         StartupStage stage("window: SDL_CreateWindow");
-        if (!createWindowAndContext(x, y, f.width, f.height, sdlflags, f.msaa, f.stencil, f.depth)) return false;
+        createNativeWindow(x, y, f.width, f.height, sdlflags);
     }
 
     // Make sure the window keeps any previously set icon.
-    if (!iconRgba.empty()) setIconRGBA(iconRgba.data(), iconWidth, iconHeight);
-
-    // Make sure the mouse keeps its previous grab setting.
-    // setMouseGrab(mouseGrabbed);
+    if (!iconRgba.empty()) updateNativeIcon(iconRgba.data(), iconWidth, iconHeight);
 
     // Enforce minimum window dimensions.
     SDL_SetWindowMinimumSize(window, f.minwidth, f.minheight);
@@ -495,45 +515,30 @@ void Window::requestAttention(bool continuous) {
 #endif
 }
 
-bool Window::setIconRGBA(const uint8_t* rgba, int w, int h) {
-    if (!rgba || w <= 0 || h <= 0) return false;
-
-#if SDL_BYTEORDER == SDL_BIG_ENDIAN
-    const Uint32 rmask = 0xFF000000;
-    const Uint32 gmask = 0x00FF0000;
-    const Uint32 bmask = 0x0000FF00;
-    const Uint32 amask = 0x000000FF;
-#else
-    const Uint32 rmask = 0x000000FF;
-    const Uint32 gmask = 0x0000FF00;
-    const Uint32 bmask = 0x00FF0000;
-    const Uint32 amask = 0xFF000000;
-#endif
-
-    SDL_Surface* surface =
-        SDL_CreateRGBSurfaceFrom(const_cast<uint8_t*>(rgba), w, h, 32, w * 4, rmask, gmask, bmask, amask);
-    if (!surface) {
-        throw Exception("Could not create window icon surface: %s", SDL_GetError());
-    }
-
-    if (window)
-        SDL_SetWindowIcon(window, surface);
-
-    SDL_FreeSurface(surface);
-
-    iconRgba.assign(rgba, rgba + static_cast<size_t>(w) * h * 4);
-    iconWidth  = w;
-    iconHeight = h;
-
+void Window::updateNativeIcon(uint8_t* rgba, int w, int h) {
+    std::unique_ptr<SDL_Surface, decltype(&SDL_FreeSurface)> surface(
+        SDL_CreateRGBSurfaceWithFormatFrom(rgba, w, h, 32, w * 4, SDL_PIXELFORMAT_RGBA32), SDL_FreeSurface);
+    if (!surface) throw Exception("Could not create window icon surface: %s", SDL_GetError());
+    if (window) SDL_SetWindowIcon(window, surface.get());
 #ifdef EVENGINE_MACOSX
     // SDL only updates the titlebar/mini window icon on macOS; refresh the Dock icon too.
     eve::macosx::setIconRGBA(rgba, w, h);
 #endif
+}
 
+bool Window::setIconRGBA(const uint8_t* rgba, int w, int h) {
+    if (!rgba || w <= 0 || h <= 0 || w > (std::numeric_limits<int>::max)() / 4) return false;
+    const auto pitch = static_cast<std::size_t>(w) * 4;
+    if (static_cast<std::size_t>(h) > iconRgba.max_size() / pitch) return false;
+    std::vector<uint8_t> candidate(rgba, rgba + pitch * static_cast<std::size_t>(h));
+    updateNativeIcon(candidate.data(), w, h);
+    iconRgba   = std::move(candidate);
+    iconWidth  = w;
+    iconHeight = h;
     return true;
 }
 
-bool Window::createWindowAndContext(int x, int y, int w, int h, Uint32 windowflags, int msaa, bool stencil, int depth) {
+void Window::createNativeWindow(int x, int y, int w, int h, Uint32 windowFlags) {
 #ifdef EVENGINE_MACOSX
     // Packaged macOS builds ship the Vulkan loader + MoltenVK next to the
     // executable (../lib or ../Frameworks) so players do not need the LunarG
@@ -551,7 +556,7 @@ bool Window::createWindowAndContext(int x, int y, int w, int h, Uint32 windowfla
 #endif
 
     for (int attempt = 0; attempt < 4; ++attempt) {
-        window = SDL_CreateWindow(title.c_str(), x, y, w, h, windowflags);
+        window = SDL_CreateWindow(title.c_str(), x, y, w, h, windowFlags);
         if (window || SDL_strcmp(SDL_GetError(),
                                  "Getting Vulkan extensions failed: vkEnumerateInstanceExtensionProperties returned "
                                  "VK_INCOMPLETE(5)") != 0) {
@@ -562,24 +567,23 @@ bool Window::createWindowAndContext(int x, int y, int w, int h, Uint32 windowfla
     if (!window) {
         throw Exception("Window Create Failed: %s", SDL_GetError());
     }
-
-    return true;
 }
 
-void Window::close() { close(true); }
-
-void Window::close(bool allowExceptions) {
+void Window::close() {
     if (window) {
         // ImGui / swapchain teardown needs the native window and surface still
         // alive. Destroy the SDL window only after graphics has dropped them.
         if (auto* surfaceHost = eve::cap::query<IWindowSurfaceHost>()) surfaceHost->onNativeWindowDestroyed();
+    }
+    destroyNativeWindow();
+}
 
+void Window::destroyNativeWindow() noexcept {
+    if (window) {
+        Uint32 id = SDL_GetWindowID(window);
         SDL_DestroyWindow(window);
         window = nullptr;
-
-        // The old window may have generated pending events which are no longer
-        // relevant. Destroy them all!
-        SDL_FlushEvent(SDL_WINDOWEVENT);
+        SDL_FilterEvents(keepOtherWindowEvents, &id);
     }
 
     pixelWidth = pixelHeight = 0;

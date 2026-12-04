@@ -495,7 +495,7 @@ Result<void> applyObservedJoints(Object::Ptr args, ActionGuideVerifyRequest& req
         if (shotObject->has("shotIndex")) {
             try {
                 const auto value = shotObject->get("shotIndex").convert<std::int64_t>();
-                if (value < 0 || static_cast<size_t>(value) >= request.shots.size())
+                if (value < 0 || static_cast<std::uint64_t>(value) >= request.shots.size())
                     return Result<void>::failure(
                         Diagnostic::error(DiagnosticCode::InvalidArgument, "shotIndex out of range", "joints"));
                 index = static_cast<size_t>(value);
@@ -522,6 +522,9 @@ Result<void> applyObservedJoints(Object::Ptr args, ActionGuideVerifyRequest& req
                     Diagnostic::error(DiagnosticCode::InvalidArgument, "shotId must be a string", "joints"));
             }
         }
+        if (index >= request.shots.size())
+            return Result<void>::failure(
+                Diagnostic::error(DiagnosticCode::InvalidArgument, "implicit shot index out of range", "joints"));
         Array::Ptr landmarksArg;
         try {
             landmarksArg = shotObject->getArray("landmarks");

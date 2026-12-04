@@ -13,13 +13,12 @@ persist setback = 0.08
 persist facadeTex = null
 persist texIndex = 0
 persist yaw = 0.0
-persist prevKeys = {}
 persist towerGround = null
 persist towerUiReady = false
 persist towerOrbit = true
 
-function pressed(k) {
-    return key_just_pressed(k);
+function towerChecked(result) {
+    if (!result.ok) throw result.status.summary;
 }
 
 function rebuildTower() {
@@ -29,16 +28,16 @@ function rebuildTower() {
         return;
     }
     local p = paramsResult.value;
-    p.setSeed(towerSeed);
-    p.setFloat("baseWidth", 10.0);
-    p.setFloat("baseDepth", 10.0);
-    p.setInt("tiers", tiers);
-    p.setFloat("tierHeight", 6.0);
-    p.setFloat("setback", setback);
-    p.setInt("windowCols", windowCols);
-    p.setInt("windowRows", windowRows);
-    p.setFloat("windowDepth", 0.05);
-    p.setFloat("spireHeight", spireHeight);
+    towerChecked(p.setSeed(towerSeed));
+    towerChecked(p.setFloat("baseWidth", 10.0));
+    towerChecked(p.setFloat("baseDepth", 10.0));
+    towerChecked(p.setInt("tiers", tiers));
+    towerChecked(p.setFloat("tierHeight", 6.0));
+    towerChecked(p.setFloat("setback", setback));
+    towerChecked(p.setInt("windowCols", windowCols));
+    towerChecked(p.setInt("windowRows", windowRows));
+    towerChecked(p.setFloat("windowDepth", 0.05));
+    towerChecked(p.setFloat("spireHeight", spireHeight));
 
     local meshResult = procgen.generateMesh("mesh.skyscraper", p, gfx);
     if (!meshResult.ok) {
@@ -90,23 +89,26 @@ if (towerCamera == null) {
     towerCamera.setActive(true);
     gfx.setDirectionalLight(-0.5, 0.85, 0.6, 1.35, 1.28, 1.15);
 }
-if (tower == null) { rebuildTexture(); rebuildTower(); }
+if (tower == null) {
+    rebuildTexture(); rebuildTower();
+    if (tower == null) throw "Initial tower generation failed";
+}
 gfx.setBackgroundColor(0.10, 0.13, 0.19, 1.0);
 
 function eve_update(dt) {
     if(towerOrbit) yaw += dt * 0.105;
-    if(pressed("space")) towerOrbit = !towerOrbit;
+    if(key_just_pressed("space")) towerOrbit = !towerOrbit;
     tower.setYaw(yaw);
-    if (pressed("r") || pressed("R")) { towerSeed += 1; tiers = 4 + towerSeed % 4; rebuildTower(); }
-    if (pressed("1")) { tiers = max(1, tiers - 1); rebuildTower(); }
-    if (pressed("2")) { tiers = min(24, tiers + 1); rebuildTower(); }
-    if (pressed("w") || pressed("W")) {
+    if (key_just_pressed("r")) { towerSeed += 1; tiers = 4 + towerSeed % 4; rebuildTower(); }
+    if (key_just_pressed("1")) { tiers = max(1, tiers - 1); rebuildTower(); }
+    if (key_just_pressed("2")) { tiers = min(24, tiers + 1); rebuildTower(); }
+    if (key_just_pressed("w")) {
         windowCols = windowCols == 6 ? 10 : 6;
         windowRows = windowRows == 5 ? 8 : 5;
         rebuildTower();
     }
-    if (pressed("s") || pressed("S")) { spireHeight = spireHeight > 0.0 ? 0.0 : 5.0; rebuildTower(); }
-    if (pressed("t") || pressed("T")) {
+    if (key_just_pressed("s")) { spireHeight = spireHeight > 0.0 ? 0.0 : 5.0; rebuildTower(); }
+    if (key_just_pressed("t")) {
         texIndex = (texIndex + 1) % 3;
         rebuildTexture();
     }

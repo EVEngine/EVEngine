@@ -358,6 +358,31 @@ TEST_CASE("transaction.statepatch.prepareCommitConflictAndCompensationContract")
         REQUIRE(participant.compensate(context).ok());
         CHECK_EQ(store.snapshotJson(), before);
     };
+    SUB_CASE("event and dirty acknowledgments conflict without a revision change") {
+        eve::statepatch::Store store;
+        auto                   seed = eve::test_support::openStatePatchBatch(store);
+        REQUIRE(seed.view.isBound());
+        REQUIRE(seed.view->set("actor", "value", "1"));
+        REQUIRE(store.commit(seed.view.get()).ok());
+        auto batch = eve::test_support::openStatePatchBatch(store);
+        REQUIRE(batch.view.isBound());
+        REQUIRE(batch.view->setExpected("actor", "value", "2", "1"));
+        const TransactionContext                     context("tx");
+        eve::statepatch::StoreTransactionParticipant prepared(store, *batch.view);
+        REQUIRE(prepared.prepare(context).ok());
+        store.clearEvents();
+        REQUIRE_EQ(prepared.commit(context).code(), eve::StatusCode::Conflict);
+        REQUIRE(prepared.rollback(context).ok());
+        REQUIRE_EQ(store.revision(), uint64_t{1});
+
+        eve::statepatch::StoreTransactionParticipant committed(store, *batch.view);
+        REQUIRE(committed.prepare(context).ok());
+        REQUIRE(committed.commit(context).ok());
+        store.clearDirty();
+        REQUIRE_EQ(committed.compensate(context).code(), eve::StatusCode::Conflict);
+        REQUIRE_EQ(store.get("actor", "value"), std::string("2"));
+        REQUIRE_EQ(store.queryDirty(), 0);
+    };
 }
 
 #include <chrono>

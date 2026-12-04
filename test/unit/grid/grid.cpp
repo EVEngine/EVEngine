@@ -15,8 +15,11 @@
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
+#include "common/Exception.h"
+
 #include <cmath>
 #include <cstring>
+#include <limits>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -159,4 +162,36 @@ TEST_CASE("grid.spec.layoutAndPlaneNameContracts") {
     REQUIRE(GridConfig::planeFromName("xz") == GridPlane::XZ);
     REQUIRE(GridConfig::planeFromName("unknown") == GridPlane::XY);
     REQUIRE(std::strcmp(GridConfig::planeName(GridPlane::XY), "xy") == 0);
+}
+
+TEST_CASE("grid.spec.invalidProjectionLeavesOutputsUnchanged") {
+    GridConfig cfg;
+    const auto rejected = [&](float x, float y) {
+        int  col = 17, row = 23;
+        bool failed = false;
+        try {
+            worldToCell(cfg, x, y, col, row, 2, 2);
+        } catch (const eve::Exception&) {
+            failed = true;
+        }
+        REQUIRE(failed);
+        REQUIRE_EQ(col, 17);
+        REQUIRE_EQ(row, 23);
+    };
+    for (auto layout : {GridLayout::Rectangle, GridLayout::Isometric, GridLayout::IsometricZAsY, GridLayout::Staggered,
+                        GridLayout::Hexagon}) {
+        cfg        = GridConfig{};
+        cfg.layout = layout;
+        rejected(std::numeric_limits<float>::quiet_NaN(), 0.f);
+        rejected(0.f, std::numeric_limits<float>::infinity());
+        cfg.cellGapX = -cfg.cellW;
+        rejected(1.f, 1.f);
+        cfg.cellGapX -= 1.f;
+        rejected(1.f, 1.f);
+    }
+    cfg = GridConfig{};
+    rejected(std::numeric_limits<float>::max(), 0.f);
+    rejected(0.f, -std::numeric_limits<float>::max());
+    cfg.layout = GridLayout::Isometric;
+    rejected(std::numeric_limits<float>::max(), std::numeric_limits<float>::max());
 }

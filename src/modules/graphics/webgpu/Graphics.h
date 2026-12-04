@@ -24,6 +24,7 @@
 #endif
 
 #include "graphics/webgpu/Capabilities.h"
+#include "graphics/webgpu/ReadbackStateInternal.h"
 
 #include <array>
 #include <atomic>
@@ -516,11 +517,7 @@ public:
     /** @brief Ends 3 d frame to canvas. */
     void end3DFrameToCanvas() override;
     /** @brief Draws primitive scene. */
-    void  drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) override;
-    /** @brief Returns the last offscreen 3 d gpu duration ms. */
-    float getLastOffscreen3DGpuDurationMs() const override {
-        return completedOffscreenTimestampMs.exchange(0.f);
-    }
+    void drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) override;
     /** @brief Sets the mesh 3 d view proj. */
     void setMesh3DViewProj(const glm::mat4 &viewProj) override;
     /** @brief Sets the mesh 3 d view. */
@@ -812,6 +809,8 @@ public:
     };
 
 private:
+    void submitCanvas2D(OffscreenCanvas &canvas, bool drawQueuedBatches);
+    void prepareCanvasReadback(OffscreenCanvas &canvas);
     struct Mesh3dDraw {
         Mesh *mesh = nullptr;
         Texture *texture = nullptr;
@@ -1248,17 +1247,6 @@ private:
     // Non-null between begin3DFrameToCanvas and the frame's present: the 3D
     // scene pass renders into this canvas instead of the scene color target.
     OffscreenCanvas *active3DCanvas = nullptr;
-    bool offscreenTimestampSupported = false;
-    wgpu::QuerySet offscreenTimestampQuerySet;
-    wgpu::Buffer offscreenTimestampResolveBuffer;
-    struct OffscreenTimestampReadback {
-        Graphics *owner = nullptr;
-        wgpu::Buffer buffer;
-        bool pending = false;
-    };
-    std::array<OffscreenTimestampReadback, 3> offscreenTimestampReadbacks{};
-    size_t offscreenTimestampReadbackCursor = 0;
-    mutable std::atomic<float> completedOffscreenTimestampMs{0.f};
     // Most recent 3D render target (scene color or canvas), used by the async
     // frame readback.
     // Owned copy of the last composed surface, captured only when requested.
@@ -1548,11 +1536,12 @@ private:
     // Browser async frame readback (avoids ASYNCIFY sleep inside deep
     // JS->Squirrel->Graphics call chains).
     struct PendingReadback {
+        std::shared_ptr<const readback::ReadbackMapState> map;
         std::string  path;
         int          width = 0, height = 0;
         uint64_t     bytesPerRow = 0;
         wgpu::Buffer dst;
-        bool         mapped = false, done = false, ok = false;
+        readback::ReadbackState                           state = readback::ReadbackState::Pending;
         bool         hdr = false, bgra = false;
     };
     std::unique_ptr<PendingReadback> pendingReadback_;

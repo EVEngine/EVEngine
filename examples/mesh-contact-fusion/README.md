@@ -35,7 +35,7 @@ make run/<platform>-debug GAME=examples/mesh-contact-fusion
 
 - **Edge / Material radius**、**Strength**、**Source lift**：脏标记右侧 live 并重算。
 - **Soft snap**：只作用于右侧 live；关掉后球体回到未贴合姿态（仍保留权重逻辑）。
-- **Bake live**：冻结派生后再 activate。
+- **Bake live**：冻结并显示烘焙网格；重新计算或修改参数后恢复实时预览。
 
 成功标记：
 

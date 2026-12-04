@@ -4,6 +4,7 @@
 #include "map/TileLayer.h"
 
 #include <cmath>
+#include <limits>
 #include <utility>
 
 namespace eve::archspace_map {
@@ -44,35 +45,10 @@ eve::Result<void> TileMapProjector::setOrientation(std::string orientation) {
 void TileMapProjector::setPalette(ArchSpaceTilePalette palette) { palette_ = palette; }
 
 void TileMapProjector::setLayer(map::TileLayer* layer) {
-    if (ownsLayer_ && layer_ && layer_ != layer) {
-        layer_->release();
-        layer_ = nullptr;
-    }
+    if (layer_ == layer) return;
+    if (ownsLayer_) ecs::DestroyEntity(layer_);
     layer_     = layer;
     ownsLayer_ = false;
-}
-
-eve::Result<void> TileMapProjector::ensureLayer(int width, int height, float tileSize) {
-    if (width <= 0 || height <= 0)
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                 "ArchSpace tile layer size must be positive", "size",
-                                                                 {}, "archspace.map"));
-    if (!layer_) {
-        layer_     = map::TileLayer::createLayer(width, height, tileSize, tileSize);
-        ownsLayer_ = true;
-        if (!layer_)
-            return eve::Result<void>::failure(eve::Diagnostic::error(
-                eve::DiagnosticCode::Failed, "ArchSpace failed to allocate TileLayer", "layer", {}, "archspace.map"));
-    } else {
-        layer_->resize(width, height);
-        layer_->setTileSize(tileSize, tileSize);
-    }
-    const std::string config = std::string("{\"orientation\":\"") + orientation_ + "\"}";
-    if (!layer_->applyConfig(config))
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::Failed,
-                                                                 "ArchSpace failed to apply TileLayer orientation",
-                                                                 "orientation", {}, "archspace.map"));
-    return ok();
 }
 
 eve::Result<void> TileMapProjector::sync(const archspace::Document& document, std::uint64_t revision) {
@@ -80,52 +56,63 @@ eve::Result<void> TileMapProjector::sync(const archspace::Document& document, st
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                  "ArchSpace TileMapProjector requires levelId",
                                                                  "levelId", {}, "archspace.map"));
-    if (!std::isfinite(cellSize_) || cellSize_ <= 0.f)
+    if (static_cast<double>(cellSize_) > std::numeric_limits<int>::max())
         return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, "ArchSpace TileMapProjector cellSize must be finite and > 0",
-            "cellSize", {}, "archspace.map"));
+            eve::DiagnosticCode::InvalidArgument, "ArchSpace tile size exceeds the TileLayer tileset range", "cellSize",
+            {}, "archspace.map"));
 
     auto baked = archspace::bakeGridProjection(document, levelId_, static_cast<double>(cellSize_), orientation_);
     if (!baked.ok()) return eve::Result<void>::failure(baked.status());
-    grid_ = std::move(baked).takeValue();
+    auto grid = std::move(baked).takeValue();
 
-    if (grid_.width == 0 || grid_.height == 0) {
+    if (grid.width == 0 || grid.height == 0) {
         if (layer_) layer_->clear();
+        grid_     = std::move(grid);
         revision_ = revision;
         return ok();
     }
 
-    auto prepared = ensureLayer(grid_.width, grid_.height, cellSize_);
-    if (!prepared.ok()) return prepared;
+    constexpr double maxOrigin = std::numeric_limits<float>::max();
+    if (std::abs(grid.originX) > maxOrigin || std::abs(grid.originZ) > maxOrigin)
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::InvalidArgument, "ArchSpace grid origin exceeds the TileLayer coordinate range",
+            "origin", {}, "archspace.map"));
 
-    layer_->setOrigin(static_cast<float>(grid_.originX), static_cast<float>(grid_.originZ));
-    layer_->clear();
+    if (!layer_) {
+        layer_     = map::TileLayer::createLayer(grid.width, grid.height, cellSize_, cellSize_);
+        ownsLayer_ = true;
+    } else {
+        layer_->resize(grid.width, grid.height);
+        layer_->setTileSize(cellSize_, cellSize_);
+    }
+
+    layer_->setOrigin(static_cast<float>(grid.originX), static_cast<float>(grid.originZ));
+    layer_->config()->orientation =
+        orientation_ == "isometric" ? map::MapOrientation::Isometric : map::MapOrientation::Orthogonal;
     layer_->setTileNavigationProfile(palette_.floorGid, true, 1.f, 15, 15, false);
     layer_->setTileNavigationProfile(palette_.portalGid, true, 1.f, 15, 15, false);
     layer_->setTileNavigationProfile(palette_.wallGid, false, 0.f, 0, 0, true);
     layer_->setTileNavigationProfile(palette_.solidGid, false, 0.f, 0, 0, true);
 
-    for (int z = 0; z < grid_.height; ++z) {
-        for (int x = 0; x < grid_.width; ++x) {
-            const std::size_t idx = static_cast<std::size_t>(z * grid_.width + x);
-            const int         gid = gidFor(palette_, grid_.cells[idx]);
+    for (int z = 0; z < grid.height; ++z) {
+        for (int x = 0; x < grid.width; ++x) {
+            const std::size_t idx =
+                static_cast<std::size_t>(z) * static_cast<std::size_t>(grid.width) + static_cast<std::size_t>(x);
+            const int gid = gidFor(palette_, grid.cells[idx]);
             if (gid != 0) layer_->setTile(x, z, gid);
         }
     }
+    grid_     = std::move(grid);
     revision_ = revision;
     return ok();
 }
 
 void TileMapProjector::clear() {
-    if (ownsLayer_ && layer_) {
-        layer_->release();
-        layer_     = nullptr;
-        ownsLayer_ = false;
-    } else {
-        layer_ = nullptr;
-    }
-    grid_     = {};
-    revision_ = 0;
+    if (ownsLayer_) ecs::DestroyEntity(layer_);
+    layer_     = nullptr;
+    ownsLayer_ = false;
+    grid_      = {};
+    revision_  = 0;
 }
 
 }  // namespace eve::archspace_map

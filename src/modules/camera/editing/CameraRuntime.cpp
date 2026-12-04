@@ -16,7 +16,6 @@ Result<void> CameraDocumentRuntime::publish(const CameraDocumentTarget& document
         if (diagnostic.severity() == DiagnosticSeverity::Error)
             return Result<void>::failure(eve::Status(EditorStatus::Rejected, diagnostics));
     auto candidate = std::make_unique<camera::CameraController>();
-    candidate->setCamera(camera);
     for (const auto& rig : document.rigs()) {
         candidate->setMode(rig.mode);
         candidate->setTarget(rig.target.x, rig.target.y, rig.target.z);
@@ -32,7 +31,6 @@ Result<void> CameraDocumentRuntime::publish(const CameraDocumentTarget& document
         candidate->setSmooth(rig.smooth);
         candidate->setMaxSpeed(rig.maxSpeed);
         if (!candidate->addRig(rig.id.value(), rig.mode, rig.priority) ||
-            !candidate->saveRigState(rig.id.value()) ||
             !candidate->setRigEnabled(rig.id.value(), rig.enabled))
             return eve::editing::failed<void>(EditorStatus::Failed, RuleId("editor.camera.runtime-rig"), "Camera runtime rejected a validated rig");
     }
@@ -44,6 +42,9 @@ Result<void> CameraDocumentRuntime::publish(const CameraDocumentTarget& document
         if (!accepted)
             return eve::editing::failed<void>(EditorStatus::Failed, RuleId("editor.camera.runtime-key"), "Camera runtime rejected a validated timeline key");
     }
+    // Changing rig modes can change the attached camera's projection. Attach
+    // only after every candidate rig and timeline entry has been accepted.
+    candidate->setCamera(camera);
     controller_ = std::move(candidate);
     revision_ = document.revision();
     return eve::editing::applied<void>(diagnostics);

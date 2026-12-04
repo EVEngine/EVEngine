@@ -26,10 +26,24 @@
 #include <unordered_map>
 #include <vector>
 
+namespace eve {
+class Value;
+}
+
 namespace eve::json {
 
 struct Node;
 class Document;
+class Value;
+
+/**
+ * @brief Make an owning value from an existing parsed JSON node.
+ * @param source Borrowed view whose document must remain alive during this call.
+ * @return Owned value, or ParseError for a missing view or an integer outside Int64.
+ * @note Concurrent calls are safe for stable documents. No callbacks or borrows are retained.
+ * @cost Copies descendant values and strings, with ordered-map lookup and insertion per distinct object key.
+ */
+[[nodiscard]] EVENGINE_API_FOUNDATION Result<eve::Value> copyOwnedValue(const Value& source);
 
 /**
  * Handle to one node of a parsed Document. Cheap to copy, but only valid while
@@ -63,11 +77,19 @@ public:
     bool isArray() const;
 
     // --- object access -----------------------------------------------------
-    /** @brief True when active. */
-    bool  has(const char* key) const;
-    /** Member value, or a null Value when absent / not an object. */
-    /** @brief Returns the value. */
+    /** @brief Test for a member named by a NUL-terminated key; a null pointer is absent. */
+    bool has(const char* key) const;
+    /** @brief Test for an exact member name, including embedded NUL bytes. */
+    [[nodiscard]] bool has(std::string_view key) const;
+    /** @brief Find a member by NUL-terminated key; a null pointer yields an empty handle. */
     Value get(const char* key) const;
+    /**
+     * @brief Find an object member by its complete byte spelling, including embedded NUL bytes.
+     * @param key Borrowed only during this call. An empty view identifies the empty member name.
+     * @return Handle borrowed from the same Document, or an empty handle for a missing key or non-object.
+     * @note Concurrent reads are safe while the owning Document remains alive and unchanged.
+     */
+    [[nodiscard]] Value get(std::string_view key) const;
     /** Member names in document order; empty when not an object. */
     /** @brief Keys. */
     std::vector<std::string> keys() const;
@@ -126,6 +148,7 @@ public:
 
 private:
     friend class Document;
+    friend EVENGINE_API_FOUNDATION Result<eve::Value> copyOwnedValue(const Value& source);
     explicit Value(const Node* node) : node_(node) {}
     const Node* node_ = nullptr;
 };
@@ -166,9 +189,6 @@ private:
 }  // namespace eve::json
 
 namespace eve {
-
-class Value;
-
 namespace json {
 
 /** @brief JSON control-character spelling; UnicodeBackspaceFormFeed preserves legacy wire bytes. */

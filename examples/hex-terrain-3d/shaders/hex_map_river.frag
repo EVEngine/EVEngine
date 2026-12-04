@@ -42,7 +42,7 @@ void main() {
         sin((p.x * 0.55 + p.y * 0.35) - time * 2.6) * 0.45 +
         sin((p.x * 1.30 - p.y * 0.90) - time * 4.1) * 0.25 +
         noise(p * 1.9 - vec2(time * 0.9, 0.0)) * 0.35;
-    float bank = smoothstep(0.0, 0.35, across) * smoothstep(1.0, 0.65, across);
+    float bank = smoothstep(0.0, 0.35, across) * (1.0 - smoothstep(0.65, 1.0, across));
     vec3 N = normalize(vec3(dFdx(ripple), 1.0, dFdy(ripple)) * 1.8 + vNormal);
     N = normalize(mix(vNormal, N, 0.35 + 0.55 * bank));
 

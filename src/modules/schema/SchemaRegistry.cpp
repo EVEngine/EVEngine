@@ -475,32 +475,33 @@ bool parseDefinition(const std::string& json, SchemaDefinition& definition, std:
 }
 
 bool validateNodeDefinition(const SchemaNode& node, const std::string& path, std::string& error,
-                            std::unordered_set<const SchemaDefinition*>& activeDefinitions);
+                            std::unordered_set<const SchemaNode*>& activeNodes);
 
 bool validateDefinition(const SchemaDefinition& definition, const std::string& path, std::string& error,
-                        std::unordered_set<const SchemaDefinition*>& activeDefinitions) {
-    if (!activeDefinitions.insert(&definition).second) {
-        error = path + " contains an inline schema cycle";
-        return false;
-    }
+                        std::unordered_set<const SchemaNode*>& activeNodes) {
     std::unordered_set<std::string> names;
     for (const auto& field : definition.fields) {
         if (field.name.empty() || !names.insert(field.name).second) {
             error = path + " field names must be non-empty and unique";
-            activeDefinitions.erase(&definition);
             return false;
         }
-        if (!validateNodeDefinition(field, path + "/fields/" + pointerSegment(field.name), error, activeDefinitions)) {
-            activeDefinitions.erase(&definition);
+        if (!validateNodeDefinition(field, path + "/fields/" + pointerSegment(field.name), error, activeNodes))
             return false;
-        }
     }
-    activeDefinitions.erase(&definition);
     return true;
 }
 
 bool validateNodeDefinition(const SchemaNode& node, const std::string& path, std::string& error,
-                            std::unordered_set<const SchemaDefinition*>& activeDefinitions) {
+                            std::unordered_set<const SchemaNode*>& activeNodes) {
+    if (!activeNodes.insert(&node).second) {
+        error = path + " contains an inline schema cycle";
+        return false;
+    }
+    struct ActiveNode {
+        std::unordered_set<const SchemaNode*>& nodes;
+        const SchemaNode*                      node;
+        ~ActiveNode() { nodes.erase(node); }
+    } active{activeNodes, &node};
     if (node.refVersion < 0) {
         error = path + "/refVersion must not be negative";
         return false;
@@ -573,13 +574,11 @@ bool validateNodeDefinition(const SchemaNode& node, const std::string& path, std
         error = path + "/discriminator requires a union";
         return false;
     }
-    if (node.objectSchema && !validateDefinition(*node.objectSchema, path + "/fields", error, activeDefinitions))
+    if (node.objectSchema && !validateDefinition(*node.objectSchema, path + "/fields", error, activeNodes))
         return false;
-    if (node.itemSchema && !validateNodeDefinition(*node.itemSchema, path + "/items", error, activeDefinitions))
-        return false;
+    if (node.itemSchema && !validateNodeDefinition(*node.itemSchema, path + "/items", error, activeNodes)) return false;
     for (size_t index = 0; index < node.variants.size(); ++index) {
-        if (!validateNodeDefinition(node.variants[index], path + "/union/" + std::to_string(index), error,
-                                    activeDefinitions))
+        if (!validateNodeDefinition(node.variants[index], path + "/union/" + std::to_string(index), error, activeNodes))
             return false;
     }
     return true;
@@ -596,8 +595,8 @@ SchemaRegistrationStatus registerDefinition(const SchemaDefinition& definition, 
         return SchemaRegistrationStatus::Invalid;
     }
     std::string                                 validationError;
-    std::unordered_set<const SchemaDefinition*> activeDefinitions;
-    if (!validateDefinition(definition, "schema", validationError, activeDefinitions)) {
+    std::unordered_set<const SchemaNode*>       activeNodes;
+    if (!validateDefinition(definition, "schema", validationError, activeNodes)) {
         if (error) *error = validationError;
         return SchemaRegistrationStatus::Invalid;
     }
@@ -844,7 +843,8 @@ static eve::Result<SchemaRegistrationStatus> registrationResult(SchemaRegistrati
 
 eve::Result<SchemaRegistrationStatus> SchemaRegistry::registerSchema(const SchemaDefinition& definition) {
     std::string error;
-    return registrationResult(registerDefinition(definition, true, &error), std::move(error), definition.id);
+    const auto  status = registerDefinition(definition, true, &error);
+    return registrationResult(status, std::move(error), definition.id);
 }
 
 eve::Result<SchemaRegistrationStatus> SchemaRegistry::registerFromJson(const std::string& json) {
@@ -853,7 +853,8 @@ eve::Result<SchemaRegistrationStatus> SchemaRegistry::registerFromJson(const std
     if (!parseDefinition(json, definition, &error))
         return eve::Result<SchemaRegistrationStatus>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::ParseError, error.empty() ? "invalid schema JSON" : error, {}, {}, "schema"));
-    return registrationResult(registerDefinition(definition, true, &error), std::move(error), definition.id);
+    const auto status = registerDefinition(definition, true, &error);
+    return registrationResult(status, std::move(error), definition.id);
 }
 
 const SchemaDefinition* SchemaRegistry::find(const std::string& id) {
@@ -863,7 +864,8 @@ const SchemaDefinition* SchemaRegistry::find(const std::string& id) {
 
 eve::Result<SchemaRegistrationStatus> SchemaRegistry::registerVersioned(const SchemaDefinition& definition) {
     std::string error;
-    return registrationResult(registerDefinition(definition, false, &error), std::move(error), definition.id);
+    const auto  status = registerDefinition(definition, false, &error);
+    return registrationResult(status, std::move(error), definition.id);
 }
 
 eve::Result<SchemaRegistrationStatus> SchemaRegistry::registerFromJsonVersioned(const std::string& json) {

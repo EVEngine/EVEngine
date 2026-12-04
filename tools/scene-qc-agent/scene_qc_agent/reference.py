@@ -6,12 +6,14 @@ import argparse
 import json
 import math
 import time
+import uuid
 from pathlib import Path
 from typing import Any
 
 from PIL import Image
 
 from .mcp_client import EvMcpClient
+from .report import write_report
 
 
 def checked(raw: str | dict) -> dict:
@@ -88,7 +90,7 @@ class ReferenceRefiner:
             if time.monotonic() >= deadline:
                 raise TimeoutError("Host did not render the requested scene revision")
             time.sleep(0.02)
-        path = (self.output / f"{label}.png").resolve()
+        path = (self.output / f"{label}-{uuid.uuid4().hex}.png").resolve()
         while True:
             raw = self.client.call_tool("eve_screenshot", {"path": str(path)})
             shot = json.loads(raw) if isinstance(raw, str) else raw
@@ -124,8 +126,8 @@ class ReferenceRefiner:
                 for command in batch:
                     params = dict(command.get("params", {}))
                     params["expectedRevision"] = expected
-                    self.modify(command["action"], command.get("target", ""), params)
-                    expected = self.info()["revision"]
+                    receipt = self.modify(command["action"], command.get("target", ""), params)
+                    expected = receipt["revision"]
                 image, receipt = self.capture(f"candidate-{index}")
                 metrics = image_metrics(self.reference, image, self.mask)
                 entry.update(metrics=metrics, evidence=receipt)
@@ -142,7 +144,7 @@ class ReferenceRefiner:
             report["candidates"].append(entry)
         final, final_receipt = self.capture("final")
         report["final"] = {"metrics": image_metrics(self.reference, final, self.mask), "evidence": final_receipt}
-        (self.output / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        write_report(self.output / "report.json", report)
         return report
 
 

@@ -11,6 +11,7 @@
 // clang-format on
 
 #include "policyregistry/PolicyRegistry.h"
+#include "schema/SchemaRegistry.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
@@ -69,6 +70,10 @@ TEST_CASE("policyregistry.spec.selection_and_sorted_enumeration") {
     CHECK_EQ(registry.atDomain("target", 2)->name, "zeta");
     CHECK(registry.at(-1) == nullptr);
     CHECK(registry.atDomain("target", 3) == nullptr);
+    REQUIRE(registry.remove("target", "alpha").ok());
+    REQUIRE_EQ(registry.countDomain("target"), 2);
+    REQUIRE_EQ(registry.atDomain("target", 0)->name, "disabled");
+    REQUIRE_EQ(registry.select("target")->name, "zeta");
 }
 
 // Handle contract: each replacement, enabled toggle, and tombstone increments
@@ -143,6 +148,19 @@ TEST_CASE("policyregistry.spec.snapshot_round_trip_and_atomic_rejection") {
     REQUIRE(revived.ok());
     CHECK_EQ(revived.value().generation.value(), std::uint64_t{3});
     const auto before = restored.snapshotJson();
+    PolicyRegistry replayed;
+    REQUIRE(replayed.restoreJson(before).ok());
+    REQUIRE_EQ(replayed.eventAt(3)->name, "policy_registered");
+    REQUIRE_EQ(replayed.snapshotJson(), before);
+    auto       legacy = before;
+    const auto events = legacy.find(R"("events":[)");
+    REQUIRE_NE(events, std::string::npos);
+    const std::string version      = R"(,"version":2)";
+    const auto        eventVersion = legacy.find(version, events);
+    REQUIRE_NE(eventVersion, std::string::npos);
+    legacy.erase(eventVersion, version.size());
+    REQUIRE(replayed.restoreJson(legacy).ok());
+    REQUIRE_EQ(replayed.snapshotJson(), before);
     CHECK(!restored.restoreJson("{\"version\":1}").ok());
     CHECK_EQ(restored.snapshotJson(), before);
 }
@@ -165,5 +183,61 @@ TEST_CASE("policyregistry.spec.verified_envelope_restore") {
     REQUIRE(resolved.ok());
     CHECK(!resolved.value().get().enabled);
     CHECK_EQ(target.size(), 1);
+}
+
+TEST_CASE("policyregistry.spec.snapshot_admits_the_same_metadata_as_live_registration") {
+    eve::schema::SchemaDefinition schema;
+    schema.id                   = "policy-audit";
+    schema.version              = 1;
+    schema.additionalProperties = false;
+    eve::schema::FieldDefinition rank;
+    rank.name     = "rank";
+    rank.type     = eve::schema::ValueType::Integer;
+    rank.required = true;
+    schema.fields.push_back(rank);
+    REQUIRE(eve::schema::SchemaRegistry::registerVersioned(schema).ok());
+    PolicyRegistry registry;
+    REQUIRE(registry.insert("target", "good", 1, 0, true, "script", schema.id, R"({"rank":2})").ok());
+    const auto        snapshot  = registry.snapshotJson();
+    auto              malformed = snapshot;
+    const std::string expected  = R"("rank":2)";
+    const auto        offset    = malformed.find(expected);
+    REQUIRE_NE(offset, std::string::npos);
+    malformed.replace(offset, expected.size(), R"("rank":"bad")");
+    auto rejected = registry.restoreJson(malformed);
+    REQUIRE(!rejected.ok());
+    REQUIRE_EQ(registry.snapshotJson(), snapshot);
+    REQUIRE(registry.restoreJson(snapshot).ok());
+}
+
+TEST_CASE("policyregistry.spec.observers_snapshot_the_committed_revision") {
+    PolicyRegistry registry;
+    const auto     hash = [](std::string_view) -> eve::Result<eve::ContentId> {
+        eve::ContentId::Bytes bytes{};
+        bytes[0] = 0x42;
+        return eve::Result<eve::ContentId>::success(eve::ContentId(bytes));
+    };
+    std::vector<std::uint64_t> revisions;
+    auto                       observer = registry.subscribe([&](const PolicyEvent& event) {
+        auto snapshot = registry.snapshot(hash);
+        REQUIRE(snapshot.ok());
+        revisions.push_back(snapshot.value().revision.value());
+        if (event.sequence.value() != 1) return;
+        registry.clearEvents();
+        REQUIRE(registry.enable("target", "first", false).ok());
+    });
+    auto                       inserted = registry.insert("target", "first", 1, 0, true, "script", "", "{}");
+    REQUIRE(inserted.ok());
+    REQUIRE(inserted.diagnostics().empty());
+    REQUIRE_EQ(revisions, (std::vector<std::uint64_t>{1, 3}));
+    auto snapshot = registry.snapshot(hash);
+    REQUIRE(snapshot.ok());
+    REQUIRE_EQ(snapshot.value().revision.value(), std::uint64_t{3});
+    PolicyRegistry restored;
+    REQUIRE(restored.restoreSnapshot(snapshot.value(), hash).ok());
+    REQUIRE(restored.remove("target", "first").ok());
+    auto next = restored.snapshot(hash);
+    REQUIRE(next.ok());
+    REQUIRE_EQ(next.value().revision.value(), std::uint64_t{4});
 }
 }  // namespace

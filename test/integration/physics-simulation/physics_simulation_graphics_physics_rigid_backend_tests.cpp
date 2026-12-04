@@ -50,7 +50,8 @@
     ],
     "script-binding": [
       "climbing.services.scriptEventSinkFailureIsReportedNotSwallowed",
-      "climbing.services.scriptProviderAnswersTheEventSinkThroughTheSeam"
+      "climbing.services.scriptProviderAnswersTheEventSinkThroughTheSeam",
+      "procgen.physics.gtsTerrainCollider.scriptFactoryOwnsLiveBodies"
     ]
   }
 }
@@ -1220,19 +1221,23 @@ TEST_CASE("gameplay.control.climbingRejectsUnauthorizedCharacterWithoutProbeMuta
 #include "PrivateTestScope.h"
 
 #include <zeroerr/unittest.h>
+#include <cmath>
+#include <limits>
+#include <simplesquirrel/simplesquirrel.hpp>
+#include "common/Module.h"
 #include "procgen/GtsTerrainLod.h"
 #include "procgen/physics/GtsTerrainColliderRuntime.h"
 // gts_terrain_collider.cpp
 namespace test_gts_terrain_collider {
 using namespace eve;
 namespace {
-procgen::MeshBuild terrainQuad() {
+procgen::MeshBuild terrainQuad(float left = 0.f, float right = 2.f) {
     procgen::MeshBuild m;
     m.setActiveGroup("terrain");
-    m.addVertex(0, 0, 0, 0, 1, 0, 0, 0);
-    m.addVertex(2, 0, 0, 0, 1, 0, 1, 0);
-    m.addVertex(2, 0, 2, 0, 1, 0, 1, 1);
-    m.addVertex(0, 0, 2, 0, 1, 0, 0, 1);
+    m.addVertex(left, 0, 0, 0, 1, 0, 0, 0);
+    m.addVertex(right, 0, 0, 0, 1, 0, 1, 0);
+    m.addVertex(right, 0, 2, 0, 1, 0, 1, 1);
+    m.addVertex(left, 0, 2, 0, 1, 0, 0, 1);
     m.addTriangle(0, 1, 2);
     m.addTriangle(0, 2, 3);
     return m;
@@ -1261,6 +1266,16 @@ TEST_CASE("procgen.physics.gtsTerrainCollider.replacesAtomicallyAndSurvivesWorld
     CHECK_EQ(runtime.getRevision(), uint64_t(1));
     CHECK_EQ(runtime.getBody(1), preserved);
     CHECK_EQ(world->getBodyCount(), 2);
+    constexpr float limit   = std::numeric_limits<float>::max();
+    constexpr float farLeft = limit / 4.f;
+    auto            distant =
+        procgen::buildGtsTerrainLods(terrainQuad(farLeft, std::nextafter(farLeft, limit)), 0, 0,
+                                     procgen::GtsMeshPivot::MinimumXZ, {procgen::GtsTerrainLodLevelSettings{}});
+    REQUIRE(distant.ok());
+    REQUIRE(!runtime.replace(distant.value(), *world, 0, limit * .875f, 2, 20).ok());
+    REQUIRE_EQ(runtime.getRevision(), uint64_t(1));
+    REQUIRE_EQ(runtime.getBody(1), preserved);
+    REQUIRE_EQ(world->getBodyCount(), 2);
     auto replaced = runtime.replace(lods.value(), *world, 1, -5, 1, -7);
     REQUIRE(replaced.ok());
     CHECK_EQ(replaced.value(), uint64_t(2));
@@ -1275,6 +1290,43 @@ TEST_CASE("procgen.physics.gtsTerrainCollider.replacesAtomicallyAndSurvivesWorld
     REQUIRE(cleared.ok());
     CHECK_EQ(cleared.value(), 0);
     CHECK_EQ(runtime.getRevision(), uint64_t(3));
+}
+
+TEST_CASE("procgen.physics.gtsTerrainCollider.scriptFactoryOwnsLiveBodies") {
+    auto built = procgen::buildGtsTerrainLods(terrainQuad(), 1, 0, procgen::GtsMeshPivot::CenterXZ,
+                                              procgen::defaultGtsTerrainLodLevels());
+    REQUIRE(built.ok());
+    auto             lods = std::move(built).takeValue();
+    physics::World3D world(0.f, -9.8f, 0.f, true);
+    ssq::VM          vm(1024, ssq::Libs::ALL);
+    ModuleManager::expose(vm);
+    vm.addFunc("gtsLods", [&] { return &lods; });
+    vm.addFunc("gtsWorld", [&] { return &world; });
+    vm.run(vm.compileSource(R"(
+        collider <- eve.ProcgenPhysics().newGtsTerrainColliderRuntime();
+        assert(collider.replace(gtsLods(), gtsWorld(), 0, 0.0, 0.0, 0.0).ok);
+        firstBody <- collider.getBody(0);
+        assert(firstBody.isValid() && firstBody.getId() > 0 && firstBody.getY() == 0.0);
+        assert(collider.getBody(-1) == null);
+        assert(collider.replace(gtsLods(), gtsWorld(), 0, 0.0, 2.0, 0.0).ok);
+        assert(!firstBody.isValid());
+        retainedBody <- collider.getBody(0);
+        assert(retainedBody.isValid() && retainedBody.getY() == 2.0);
+    )"));
+    REQUIRE_EQ(world.getBodyCount(), 2);
+    REQUIRE_EQ(world.getShapeCount(), 2);
+    vm.run(vm.compileSource(R"(
+        collider = null;
+        collectgarbage();
+        assert(!retainedBody.isValid());
+        local rejected = false;
+        try { retainedBody.getY(); } catch (error) { rejected = true; }
+        assert(rejected);
+        projectionPassed <- true;
+    )"));
+    REQUIRE(vm.find("projectionPassed").toBool());
+    REQUIRE_EQ(world.getBodyCount(), 0);
+    REQUIRE_EQ(world.getShapeCount(), 0);
 }
 }  // namespace test_gts_terrain_collider
 
@@ -1570,10 +1622,137 @@ TEST_CASE("pixelworld_physics.moduleCreatesProductionTerrainProjection") {
 
 // Contract section: physics contact query
 #include "PrivateTestScope.h"
+#include "physics/Body.h"
+#include "physics/Fixture.h"
 
 // physics_contact_query.cpp
 namespace test_physics_contact_query {
 using namespace eve::physics;
+
+TEST_CASE("physics.query.planarProbeSelectsDeepestContactInPixels") {
+    for (const bool deepFirst : {false, true}) {
+        World                    world(0.f, 0.f, false, 30.f);
+        std::unique_ptr<Body>    first(world.newBody("static", 0.f, 0.f));
+        std::unique_ptr<Body>    second(world.newBody("static", 0.f, 0.f));
+        std::unique_ptr<Fixture> firstShape(first->newCircleFixture(deepFirst ? 9.f : 2.f));
+        std::unique_ptr<Fixture> secondShape(second->newCircleFixture(deepFirst ? 2.f : 9.f));
+        World::ClothContact      contact;
+        REQUIRE(world.pointProbe(0.f, 0.f, 1.f, &contact));
+        REQUIRE_EQ(contact.body, deepFirst ? first.get() : second.get());
+        REQUIRE(std::fabs(contact.depth - 10.f) < 1e-4f);
+    }
+}
+
+TEST_CASE("physics.query.planarProbeUsesNearestInteriorFace") {
+    World                    world(0.f, 0.f, false, 30.f);
+    std::unique_ptr<Body>    body(world.newBody("static", 0.f, 0.f));
+    std::unique_ptr<Fixture> box(body->newRectangleFixture(60.f, 40.f));
+    World::ClothContact      contact;
+    REQUIRE(world.pointProbe(28.f, 0.f, 1.f, &contact));
+    REQUIRE_EQ(contact.body, body.get());
+    REQUIRE(std::fabs(contact.depth - 3.f) < 1e-4f);
+    REQUIRE_EQ(contact.nx, 1.f);
+    REQUIRE_EQ(contact.ny, 0.f);
+    REQUIRE(!world.pointProbe(28.f, 0.f, 1.f, nullptr));
+}
+
+TEST_CASE("physics.query.owningQueryRejectsInvalidExclusionsWithoutChangingFilter") {
+    for (const auto backend : {RigidBackend3D::Box3D, RigidBackend3D::Jolt}) {
+        auto created = World3D::createWithBackend(backend, 0.f, 0.f, 0.f, false);
+        if (backend == RigidBackend3D::Jolt && created.code() == eve::StatusCode::Unsupported) continue;
+        REQUIRE(created.ok());
+        auto world = std::move(created).takeValue();
+        world->setQueryFilter(2, 4);
+        world->setQueryIgnoredBodyId(5);
+        world->setQueryIgnoredShapeId(6);
+        const auto verify = [&](const auto& result) {
+            REQUIRE(!result.ok());
+            REQUIRE(result.error() != nullptr);
+            REQUIRE(result.error()->code() == eve::DiagnosticCode::InvalidArgument);
+            REQUIRE_EQ(world->getQueryCategoryBits(), 2);
+            REQUIRE_EQ(world->getQueryMaskBits(), 4);
+            REQUIRE_EQ(world->getQueryIgnoredBodyId(), 5);
+            REQUIRE_EQ(world->getQueryIgnoredShapeId(), 6);
+        };
+        const QueryFilter3D invalidBody{8, 16, 0, 9};
+        const QueryFilter3D invalidShape{16, 8, 9, 0};
+        verify(world->rayCastOwned(0, 1, 0, 0, 0, 0, invalidBody));
+        verify(world->queryAabbBroadPhaseOwned(0, 0, 0, 1, 1, 1, invalidShape));
+        verify(world->queryCapsuleOwned(0, 0, 0, 0, 1, 0, 0.5f, invalidBody));
+        verify(world->moveCapsuleOwned(0, 0, 0, 0, 1, 0, 0.5f, 0, 1, 0, invalidShape));
+        eve::WorldSphereSweepSettings sweep;
+        sweep.ignoredBodyId = 0;
+        verify(world->sweepSphereOwned(0, 1, 0, 0, 0, 0, sweep));
+
+        REQUIRE(world->rayCastOwned(0, 1, 0, 0, 0, 0).ok());
+        REQUIRE_EQ(world->getQueryIgnoredBodyId(), 5);
+        REQUIRE_EQ(world->getQueryIgnoredShapeId(), 6);
+    }
+}
+
+TEST_CASE("physics.query.legacyShapesKeepIdentityAndOwningQueriesKeepLegacyCache") {
+    for (const auto backend : {RigidBackend3D::Box3D, RigidBackend3D::Jolt}) {
+        auto created = World3D::createWithBackend(backend, 0.f, 0.f, 0.f, false);
+        if (backend == RigidBackend3D::Jolt && created.code() == eve::StatusCode::Unsupported) continue;
+        REQUIRE(created.ok());
+        auto                     world = std::move(created).takeValue();
+        std::unique_ptr<Body3D>  first(world->newBody("static", 0.f, 0.f, 0.f));
+        std::unique_ptr<Body3D>  second(world->newBody("static", 5.f, 0.f, 0.f));
+        std::unique_ptr<Shape3D> firstShape(first->newSphereShape(.25f));
+        std::unique_ptr<Shape3D> secondShape(second->newSphereShape(.25f));
+        firstShape->setTag(73);
+        secondShape->setTag(91);
+
+        const auto requireLegacy = [&](const Body3D& body, const Shape3D& shape) {
+            REQUIRE_EQ(world->getQueryBodyId(0), body.getId());
+            REQUIRE_EQ(world->getQueryShapeCount(), 1);
+            REQUIRE_EQ(world->getQueryShapeId(0), shape.getId());
+            REQUIRE_EQ(world->getQueryShapeTag(0), shape.getTag());
+        };
+        REQUIRE_EQ(world->queryAABB(1.f, 1.f, 1.f, -1.f, -1.f, -1.f), 1);
+        requireLegacy(*first, *firstShape);
+        const auto aabb = world->queryAabbBroadPhaseOwned(6.f, 1.f, 1.f, 4.f, -1.f, -1.f);
+        REQUIRE(aabb.ok());
+        REQUIRE_EQ(aabb.value().count, 1u);
+        REQUIRE_EQ(aabb.value().hits[0].shapeId, secondShape->getId());
+        REQUIRE_EQ(aabb.value().hits[0].shapeTag, secondShape->getTag());
+        const auto capsule = world->queryCapsuleOwned(5.f, -.3f, 0.f, 5.f, .3f, 0.f, .15f);
+        REQUIRE(capsule.ok());
+        REQUIRE_EQ(capsule.value().bodyCount, 1);
+        requireLegacy(*first, *firstShape);
+
+        REQUIRE_EQ(world->queryCapsule(5.f, -.3f, 0.f, 5.f, .3f, 0.f, .15f), 1);
+        requireLegacy(*second, *secondShape);
+    }
+}
+
+TEST_CASE("physics.query.capsuleCountAndLegacyAabbExceedOwningAabbCapacity") {
+    constexpr auto bodyCount = static_cast<int>(BroadPhaseAabb3D::Capacity) + 4;
+    for (const auto backend : {RigidBackend3D::Box3D, RigidBackend3D::Jolt}) {
+        auto created = World3D::createWithBackend(backend, 0.f, 0.f, 0.f, false);
+        if (backend == RigidBackend3D::Jolt && created.code() == eve::StatusCode::Unsupported) continue;
+        REQUIRE(created.ok());
+        auto                                  world = std::move(created).takeValue();
+        std::vector<std::unique_ptr<Body3D>>  bodies;
+        std::vector<std::unique_ptr<Shape3D>> shapes;
+        for (int i = 0; i < bodyCount; ++i) {
+            const float x = static_cast<float>(i % 17) * .25f - 2.f;
+            const float z = static_cast<float>(i / 17) * .25f - 2.f;
+            bodies.emplace_back(world->newBody("static", x, 0.f, z));
+            shapes.emplace_back(bodies.back()->newSphereShape(.08f));
+        }
+        const auto capsule = world->queryCapsuleOwned(0.f, -.25f, 0.f, 0.f, .25f, 0.f, 3.f);
+        REQUIRE(capsule.ok());
+        REQUIRE_EQ(capsule.value().bodyCount, bodyCount);
+        REQUIRE_EQ(world->queryAABB(-3.f, -1.f, -3.f, 3.f, 1.f, 3.f), bodyCount);
+        REQUIRE_EQ(world->getQueryShapeCount(), bodyCount);
+        const auto aabb = world->queryAabbBroadPhaseOwned(-3.f, -1.f, -3.f, 3.f, 1.f, 3.f);
+        REQUIRE(aabb.ok());
+        REQUIRE_EQ(aabb.value().count, BroadPhaseAabb3D::Capacity);
+        REQUIRE(aabb.value().truncated);
+        REQUIRE_EQ(world->getQueryShapeCount(), bodyCount);
+    }
+}
 
 TEST_CASE("physics.contacts.ownedCoverageAndLifetime") {
     World3D                  world(0.f, -10.f, 0.f, false);
@@ -2794,6 +2973,9 @@ TEST_CASE("physics.mechanism2d.crankSliderConvertsRotationToStroke") {
 #include "PrivateTestScope.h"
 
 #include "common/Exception.h"
+
+#include <tuple>
+
 // physics_rigid_backend.cpp
 namespace test_physics_rigid_backend {
 using namespace eve::physics;
@@ -3151,6 +3333,68 @@ TEST_CASE("physics.backend.sharedBodyPositionAndLifetimeContract") {
 }
 
 
+TEST_CASE("physics.backend.bodyQueryProjectionsShareBackendResults") {
+    for (const auto backend : {RigidBackend3D::Box3D, RigidBackend3D::Jolt}) {
+        auto created = World3D::createWithBackend(backend, 0, 0, 0, false);
+        if (backend == RigidBackend3D::Jolt && created.code() == eve::StatusCode::Unsupported) continue;
+        REQUIRE(created.ok());
+        auto                     world = std::move(created).takeValue();
+        std::unique_ptr<Body3D>  body(world->newBody("dynamic", 3, 4, 5));
+        std::unique_ptr<Shape3D> shape(body->newBoxShape(1, 1, 1));
+        body->setRotation(0.f, 0.f, 1.f, 1.f);
+        body->setLinearVelocity(1, 2, 3);
+        body->setAngularVelocity(0, 0, 1);
+
+        const auto verify = [&](auto legacy, auto owning) {
+            const auto packed = ((*body).*legacy)(1, 2, 3);
+            const auto value  = ((*body).*owning)(1, 2, 3);
+            REQUIRE(value.ok());
+            REQUIRE_EQ(packed.size(), std::size_t(3));
+            CHECK_EQ(packed[0], value.value().x);
+            CHECK_EQ(packed[1], value.value().y);
+            CHECK_EQ(packed[2], value.value().z);
+
+            const float invalid = std::numeric_limits<float>::quiet_NaN();
+            const auto  failed  = ((*body).*owning)(invalid, 2, 3);
+            REQUIRE(!failed.ok());
+            REQUIRE(failed.error() != nullptr);
+            CHECK(failed.error()->code() == eve::DiagnosticCode::InvalidArgument);
+            CHECK_THROWS((((*body).*legacy)(invalid, 2, 3), false));
+        };
+        verify(&Body3D::localToWorldPoint, &Body3D::localToWorldPointOwned);
+        verify(&Body3D::worldToLocalPoint, &Body3D::worldToLocalPointOwned);
+        verify(&Body3D::localToWorldVector, &Body3D::localToWorldVectorOwned);
+        verify(&Body3D::getLocalPointVelocity, &Body3D::getLocalPointVelocityOwned);
+    }
+}
+
+TEST_CASE("physics.backend.owningMoverPreservesLegacyObservation") {
+    for (const auto backend : {RigidBackend3D::Box3D, RigidBackend3D::Jolt}) {
+        auto created = World3D::createWithBackend(backend, 0, 0, 0, false);
+        if (backend == RigidBackend3D::Jolt && created.code() == eve::StatusCode::Unsupported) continue;
+        REQUIRE(created.ok());
+        auto                     world = std::move(created).takeValue();
+        std::unique_ptr<Body3D>  floor(world->newBody("static", 0.f, -0.5f, 0.f));
+        std::unique_ptr<Shape3D> floorShape(floor->newBoxShape(10.f, 1.f, 10.f));
+
+        REQUIRE(!world->moveCapsule(0, 5, 0, 0, 6, 0, 0.25f, 1, 0, 0));
+        const auto legacy = [&] {
+            return std::tuple{world->getMoverDeltaX(),     world->getMoverDeltaY(),     world->getMoverDeltaZ(),
+                              world->getMoverNormalX(),    world->getMoverNormalY(),    world->getMoverNormalZ(),
+                              world->getMoverPlaneCount(), world->getMoverIterations(), world->isMoverGrounded(),
+                              world->getMoverGroundDot()};
+        };
+        const auto previous = legacy();
+        REQUIRE_EQ(world->getMoverDeltaX(), 1.f);
+        REQUIRE_EQ(world->getMoverGroundDot(), -1.f);
+
+        const auto moved = world->moveCapsuleOwned(0.f, 0.5f, 0.f, 0.f, 1.5f, 0.f, 0.25f, 0.f, -1.f, 0.f);
+        REQUIRE(moved.ok());
+        REQUIRE(moved.value().grounded);
+        CHECK(legacy() == previous);
+    }
+}
+
 TEST_CASE("physics.backend.failedMeshCookPreservesGeometryAndMaterials") {
     World3D                  world(0.f, 0.f, 0.f, false);
     std::unique_ptr<Body3D>  body(world.newBody("static", 0.f, 0.f, 0.f));
@@ -3225,6 +3469,26 @@ TEST_CASE("physics.rope.dynamicRigidBodyReceivesReactionImpulse") {
 #include "common/SubjectRef.h"
 #include "physics/trajectory/BoneCollider.h"
 #include "physics/trajectory/TrajectoryCollision.h"
+namespace {
+
+eve::SnapshotHashProvider testHashProvider() {
+    return [](std::string_view input) -> eve::Result<eve::ContentId> {
+        std::uint64_t left = 14695981039346656037ull, right = 1099511628211ull;
+        for (const unsigned char byte : input) {
+            left  = (left ^ byte) * 1099511628211ull;
+            right = (right ^ (static_cast<std::uint64_t>(byte) + 0x9e3779b97f4a7c15ull)) * 14029467366897019727ull;
+        }
+        eve::ContentId::Bytes bytes{};
+        for (int index = 0; index < 8; ++index) {
+            bytes[static_cast<std::size_t>(index)]     = static_cast<std::uint8_t>(left >> (56 - index * 8));
+            bytes[static_cast<std::size_t>(index + 8)] = static_cast<std::uint8_t>(right >> (56 - index * 8));
+        }
+        return eve::Result<eve::ContentId>::success(eve::ContentId(bytes));
+    };
+}
+
+}  // namespace
+
 // physics_trajectory_collision.cpp
 namespace test_physics_trajectory_collision {
 namespace {
@@ -3254,6 +3518,70 @@ public:
 };
 
 }  // namespace
+
+TEST_CASE("trajectoryCollision.successfulWorldRestoreInvalidatesSession") {
+    auto*                                  physics = eve::physics::Physics::create();
+    std::unique_ptr<eve::physics::World3D> world(physics->newWorld3D(0.f, 0.f, 0.f, false));
+    auto*                                  wall = world->newBody("static", 2.f, 0.f, 0.f);
+    wall->newBoxShape(1.f, 2.f, 2.f, 0.f, 0.5f, 0.f);
+    const int  bodyId     = wall->getId();
+    const auto bodyHandle = wall->runtimeHandle();
+    const auto hash       = testHashProvider();
+    const auto saved      = world->snapshot(hash);
+    REQUIRE(saved.ok());
+
+    const auto attacker = subject("11121314-1516-1718-991a-1b1c1d1e1f20");
+    FixedBones bones;
+    bones.bones["hand.R"] = {-1.f, 0.f, 0.f};
+    eve::physics::trajectory::BoneColliderDefinition hand;
+    hand.colliderId = "hand.R";
+    hand.boneName   = "hand.R";
+    hand.kind       = eve::physics::trajectory::BoneColliderShapeKind::Sphere;
+    hand.radius     = 0.25f;
+    eve::physics::trajectory::TrajectoryCollisionRuntime runtime(*world);
+    REQUIRE(runtime.registerCollider(hand).ok());
+    REQUIRE(runtime.bindPoseSource(attacker, bones).ok());
+    REQUIRE(runtime.arm(attacker, hand.colliderId).ok());
+
+    const eve::SnapshotHashProvider failingHash = [](std::string_view) {
+        return eve::Result<eve::ContentId>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "test hash failure"));
+    };
+    REQUIRE(!world->restore(saved.value(), failingHash).ok());
+    REQUIRE(runtime.sampleArmed(attacker, hand.colliderId).ok());
+    bones.bones["hand.R"] = {3.f, 0.f, 0.f};
+    const auto initialHit = runtime.advance(eve::SimulationTick(1));
+    REQUIRE(initialHit.ok());
+    REQUIRE_EQ(initialHit.value().hits.size(), 1u);
+    CHECK(initialHit.value().hits.front().body == bodyHandle);
+
+    REQUIRE(world->restore(saved.value(), hash).ok());
+    const auto staleArm     = runtime.arm(attacker, hand.colliderId);
+    const auto staleSample  = runtime.sampleArmed(attacker, hand.colliderId);
+    const auto staleAdvance = runtime.advance(eve::SimulationTick(2));
+    REQUIRE(!staleArm.ok());
+    REQUIRE(!staleSample.ok());
+    REQUIRE(!staleAdvance.ok());
+    CHECK_EQ(staleArm.error()->code(), eve::DiagnosticCode::StaleHandle);
+    CHECK_EQ(staleSample.error()->code(), eve::DiagnosticCode::StaleHandle);
+    CHECK_EQ(staleAdvance.error()->code(), eve::DiagnosticCode::StaleHandle);
+    CHECK_EQ(runtime.armedCount(), 1u);
+    REQUIRE(runtime.disarm(attacker, hand.colliderId).ok());
+    CHECK_EQ(runtime.armedCount(), 0u);
+
+    eve::physics::trajectory::TrajectoryCollisionRuntime fresh(*world);
+    bones.bones["hand.R"] = {-1.f, 0.f, 0.f};
+    REQUIRE(fresh.registerCollider(hand).ok());
+    REQUIRE(fresh.bindPoseSource(attacker, bones).ok());
+    REQUIRE(fresh.arm(attacker, hand.colliderId).ok());
+    bones.bones["hand.R"]  = {3.f, 0.f, 0.f};
+    const auto restoredHit = fresh.advance(eve::SimulationTick(2));
+    REQUIRE(restoredHit.ok());
+    REQUIRE_EQ(restoredHit.value().hits.size(), 1u);
+    CHECK_EQ(restoredHit.value().hits.front().bodyId, bodyId);
+    CHECK(restoredHit.value().hits.front().body.isValid());
+    CHECK(restoredHit.value().hits.front().body != bodyHandle);
+}
 
 TEST_CASE("trajectoryCollision.sphereSweepHitsAndDedupsAgainstWorld3D") {
     auto*                                  physics = eve::physics::Physics::create();
@@ -3336,6 +3664,126 @@ TEST_CASE("trajectoryCollision.dualSocketCapsuleSweepsWeaponBlade") {
     REQUIRE_EQ(frame.value().hits.size(), 1u);
     CHECK_EQ(frame.value().hits.front().bodyId, target->getId());
     CHECK(frame.value().hits.front().shape.isValid());
+}
+
+TEST_CASE("trajectoryCollision.poseFailureLeavesEarlierSweepAvailableForRetry") {
+    eve::physics::Physics                  physics;
+    std::unique_ptr<eve::physics::World3D> world(physics.newWorld3D(0.f, 0.f, 0.f, false));
+    auto*                                  wall = world->newBody("static", 2.f, 0.f, 0.f);
+    REQUIRE(wall->newBoxShape(1.f, 2.f, 2.f, 0.f, 0.5f, 0.f) != nullptr);
+
+    const auto attacker = subject("11121314-1516-1718-991a-1b1c1d1e1f20");
+    FixedBones bones;
+    bones.bones["first"]  = {-1.f, 0.f, 0.f};
+    bones.bones["second"] = {-1.f, 10.f, 0.f};
+    eve::physics::trajectory::TrajectoryCollisionRuntime runtime(*world);
+    REQUIRE(runtime.bindPoseSource(attacker, bones).ok());
+
+    eve::physics::trajectory::BoneColliderDefinition collider;
+    collider.colliderId = "first";
+    collider.boneName   = "first";
+    collider.radius     = 0.25f;
+    REQUIRE(runtime.registerCollider(collider).ok());
+    REQUIRE(runtime.arm(attacker, "first").ok());
+    collider.colliderId = "second";
+    collider.boneName   = "second";
+    REQUIRE(runtime.registerCollider(collider).ok());
+    REQUIRE(runtime.arm(attacker, "second").ok());
+
+    bones.bones["first"] = {3.f, 0.f, 0.f};
+    bones.bones.erase("second");
+    CHECK(!runtime.advance(eve::SimulationTick(1)).ok());
+    auto before = runtime.sampleArmed(attacker, "first");
+    REQUIRE(before.ok());
+    CHECK_EQ(before.value().start.x, -1.f);
+
+    bones.bones["second"] = {-1.f, 10.f, 0.f};
+    auto retried          = runtime.advance(eve::SimulationTick(1));
+    REQUIRE(retried.ok());
+    REQUIRE_EQ(retried.value().hits.size(), 1u);
+    CHECK_EQ(retried.value().hits.front().bodyId, wall->getId());
+}
+
+TEST_CASE("trajectoryCollision.replacementRebasesArmedPosesAtomicallyAndKeepsHitHistory") {
+    eve::physics::Physics                  physics;
+    std::unique_ptr<eve::physics::World3D> world(physics.newWorld3D(0.f, 0.f, 0.f, false));
+    auto*                                  wall = world->newBody("static", 2.f, 0.f, 0.f);
+    REQUIRE(wall->newBoxShape(1.f, 2.f, 2.f, 0.f, 0.5f, 0.f) != nullptr);
+    const auto attacker = subject("11121314-1516-1718-991a-1b1c1d1e1f20");
+    FixedBones original;
+    original.bones["first"]  = {-1.f, 0.f, 0.f};
+    original.bones["second"] = {-1.f, 10.f, 0.f};
+    FixedBones candidate;
+    candidate.bones["first"]     = {3.f, 0.f, 0.f};
+    candidate.bones["alternate"] = {3.f, 0.f, 0.f};
+
+    eve::physics::trajectory::TrajectoryCollisionRuntime runtime(*world);
+    REQUIRE(runtime.bindPoseSource(attacker, original).ok());
+    eve::physics::trajectory::BoneColliderDefinition first;
+    first.colliderId = first.boneName = "first";
+    first.radius                      = 0.25f;
+    REQUIRE(runtime.registerCollider(first).ok());
+    auto second       = first;
+    second.colliderId = second.boneName = "second";
+    REQUIRE(runtime.registerCollider(second).ok());
+    REQUIRE(runtime.arm(attacker, "first").ok());
+    REQUIRE(runtime.arm(attacker, "second").ok());
+
+    const auto currentX = [&](std::string_view collider) {
+        auto sample = runtime.sampleArmed(attacker, collider);
+        REQUIRE(sample.ok());
+        return sample.value().start.x;
+    };
+    REQUIRE(!runtime.bindPoseSource(attacker, candidate).ok());
+    CHECK_EQ(currentX("first"), -1.f);
+    CHECK_EQ(currentX("second"), -1.f);
+    REQUIRE(runtime.advance(eve::SimulationTick(1)).ok());
+
+    candidate.bones["second"] = {3.f, 10.f, 0.f};
+    REQUIRE(runtime.bindPoseSource(attacker, candidate).ok());
+    REQUIRE_EQ(currentX("first"), 3.f);
+    CHECK_EQ(currentX("second"), 3.f);
+    auto rebased = runtime.advance(eve::SimulationTick(2));
+    REQUIRE(rebased.ok());
+    CHECK(rebased.value().hits.empty());
+
+    candidate.bones["first"] = {-1.f, 0.f, 0.f};
+    REQUIRE(runtime.bindPoseSource(attacker, candidate).ok());
+    CHECK_EQ(currentX("first"), 3.f);
+    auto realSweep = runtime.advance(eve::SimulationTick(3));
+    REQUIRE(realSweep.ok());
+    REQUIRE_EQ(realSweep.value().hits.size(), 1U);
+    CHECK_EQ(realSweep.value().hits.front().bodyId, wall->getId());
+
+    first.boneName = "missing";
+    REQUIRE(!runtime.registerCollider(first).ok());
+    CHECK_EQ(currentX("first"), -1.f);
+    REQUIRE(runtime.advance(eve::SimulationTick(4)).ok());
+    first.boneName = "alternate";
+    REQUIRE(runtime.registerCollider(first).ok());
+    REQUIRE_EQ(currentX("first"), 3.f);
+    candidate.bones["alternate"] = {-1.f, 0.f, 0.f};
+    auto repeated                = runtime.advance(eve::SimulationTick(5));
+    REQUIRE(repeated.ok());
+    CHECK(repeated.value().hits.empty());
+}
+
+TEST_CASE("trajectoryCollision.rejectsZeroExclusionBeforePublishingColliderOrChangingWorldFilter") {
+    eve::physics::Physics                  physics;
+    std::unique_ptr<eve::physics::World3D> world(physics.newWorld3D(0.f, 0.f, 0.f, false));
+    world->setQueryFilter(2, 4);
+    world->setQueryIgnoredBodyId(9);
+    world->setQueryIgnoredShapeId(11);
+    eve::physics::trajectory::TrajectoryCollisionRuntime runtime(*world);
+    eve::physics::trajectory::BoneColliderDefinition     definition;
+    definition.colliderId = definition.boneName = "hand";
+    definition.ignoredBodyId                    = 0;
+    REQUIRE(!runtime.registerCollider(definition).ok());
+    CHECK_EQ(runtime.colliderCount(), 0U);
+    CHECK_EQ(world->getQueryCategoryBits(), 2);
+    CHECK_EQ(world->getQueryMaskBits(), 4);
+    CHECK_EQ(world->getQueryIgnoredBodyId(), 9);
+    CHECK_EQ(world->getQueryIgnoredShapeId(), 11);
 }
 
 TEST_CASE("trajectoryCollision.singleBoneCapsuleUsesLocalHalfHeight") {
@@ -3555,22 +4003,6 @@ eve::PersistentId worldId(std::string_view text) {
     return *parsed;
 }
 
-eve::SnapshotHashProvider testHashProvider() {
-    return [](std::string_view input) -> eve::Result<eve::ContentId> {
-        std::uint64_t left = 14695981039346656037ull, right = 1099511628211ull;
-        for (const unsigned char byte : input) {
-            left  = (left ^ byte) * 1099511628211ull;
-            right = (right ^ (static_cast<std::uint64_t>(byte) + 0x9e3779b97f4a7c15ull)) * 14029467366897019727ull;
-        }
-        eve::ContentId::Bytes bytes{};
-        for (int index = 0; index < 8; ++index) {
-            bytes[static_cast<std::size_t>(index)]     = static_cast<std::uint8_t>(left >> (56 - index * 8));
-            bytes[static_cast<std::size_t>(index + 8)] = static_cast<std::uint8_t>(right >> (56 - index * 8));
-        }
-        return eve::Result<eve::ContentId>::success(eve::ContentId(bytes));
-    };
-}
-
 }  // namespace
 
 TEST_CASE("physics.snapshot_v2_has_stable_identity_and_rejects_foreign_world_atomically") {
@@ -3770,6 +4202,17 @@ TEST_CASE("pixelworld_physics.fragment_decomposition_and_sleep_settlement_are_tr
     CHECK(body->isValid());
     CHECK(!adapter->isRasterized());
 
+    body->setPosition(3.e9f, 40.f);
+    body->setAwake(false);
+    const auto revision   = pixels.revision();
+    auto       outOfRange = adapter->settleIfSleeping(physics, pixels);
+    REQUIRE(!outOfRange.ok());
+    REQUIRE(outOfRange.error() != nullptr);
+    CHECK_EQ(outOfRange.error()->path(), std::string("position"));
+    CHECK_EQ(pixels.revision(), revision);
+    CHECK(body->isValid());
+    CHECK(!adapter->isRasterized());
+
     body->setPosition(40.f, 40.f);
     body->setAwake(false);
     const auto settled = adapter->settleIfSleeping(physics, pixels).expect("settle fragment");
@@ -3888,6 +4331,16 @@ TEST_CASE("pixelworld_physics.terrain_contours_are_simplified_and_suppress_chunk
         }
     }
     CHECK(!extractTerrainContours(pixels, 0, 0, 3).ok());
+
+    for (const int edge : {std::numeric_limits<int>::min(), std::numeric_limits<int>::max()}) {
+        pixels.setMaterial(edge, edge, "stone");
+        CHECK_EQ(pixels.getMaterial(edge, edge), int(MaterialId::Stone));
+        const auto contours = extractTerrainContours(pixels, edge / kPixelChunkSize, edge / kPixelChunkSize)
+                                  .expect("terrain contour at signed world edge");
+        REQUIRE_EQ(contours.size(), std::size_t(1));
+        CHECK(contours.front().loop);
+        CHECK_EQ(contours.front().vertices.size(), std::size_t(8));
+    }
 }
 
 TEST_CASE("pixelworld_physics.character_probe_and_sweep_query_authoritative_material") {
@@ -3902,6 +4355,16 @@ TEST_CASE("pixelworld_physics.character_probe_and_sweep_query_authoritative_mate
     CHECK(std::abs(probe.depth - 0.25f) < 0.0001f);
     CHECK_EQ(probe.normalX, -1.f);
     CHECK_EQ(probe.normalY, 0.f);
+
+    pixels.setMaterial(30, 30, "stone");
+    pixels.setMaterial(31, 31, "stone");
+    const auto insideProbe =
+        probeTerrainCircle(pixels, 31.25f, 31.25f, 0.5f).expect("probe from inside the later cell");
+    REQUIRE(insideProbe.hit);
+    CHECK_EQ(insideProbe.cellX, 31);
+    CHECK_EQ(insideProbe.cellY, 31);
+    CHECK_EQ(insideProbe.normalX, -1.f);
+    CHECK_EQ(insideProbe.normalY, 0.f);
 
     const auto sweep = sweepTerrainCircle(pixels, 5.5f, 10.5f, 15.5f, 10.5f, 0.25f).expect("character terrain sweep");
     REQUIRE(sweep.hit);

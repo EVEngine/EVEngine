@@ -1,5 +1,7 @@
 #include "orders/CommandQueue.h"
 
+#include "common/Assert.h"
+#include "common/Exception.h"
 #include "common/SquirrelBinding.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
@@ -10,7 +12,7 @@
 #include <functional>
 #include <iomanip>
 #include <limits>
-#include <set>
+#include <locale>
 #include <sstream>
 #include <type_traits>
 
@@ -23,9 +25,64 @@ constexpr std::int64_t     snapshotVersion = 1;
 
 /** @brief Script-owned proxy; the queue itself remains module-owned. */
 struct ScriptCommandQueue {
-    explicit ScriptCommandQueue(CommandQueueHandleRef value) : reference(value) {}
+    ~ScriptCommandQueue() noexcept {
+        if (reference.isValid()) Orders::release(reference).ignore("script order queue proxy destruction");
+    }
+
     CommandQueueHandleRef reference;
+    std::shared_ptr<const unsigned char> content = std::make_shared<const unsigned char>(0);
 };
+
+struct ScriptOrder {
+    CommandQueueHandleRef              queue;
+    std::weak_ptr<const unsigned char> content;
+    std::string                        id;
+};
+
+struct ScriptOrderPayload {
+    ScriptOrder order;
+};
+
+Order* resolveOrder(const ScriptOrder* reference) {
+    if (!reference || reference->content.expired()) return nullptr;
+    const auto queue = Orders::resolve(reference->queue);
+    if (!queue.isBound()) return nullptr;
+    const auto order = queue->find(reference->id);
+    return order ? &order->get() : nullptr;
+}
+
+OrderPayload* resolvePayload(const ScriptOrderPayload* reference) {
+    auto* order = reference ? resolveOrder(&reference->order) : nullptr;
+    return order ? &order->payload : nullptr;
+}
+
+OrderPayload& requirePayload(const ScriptOrderPayload* reference) {
+    auto* payload = resolvePayload(reference);
+    if (!payload) throw eve::Exception("order payload handle is stale");
+    return *payload;
+}
+
+eve::Diagnostic stalePayload() {
+    return eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle, "order payload handle is stale", "payload", {},
+                                  "orders.squirrel");
+}
+
+template <class T>
+ssq::Object ownedObservation(HSQUIRRELVM vm, T value) {
+    auto owned = eve::script::makeOwnedSquirrelInstance<T>(vm, std::make_unique<T>(std::move(value)));
+    if (!owned) throw eve::Exception("%s", owned.status().describe().c_str());
+    return std::move(owned).takeValue();
+}
+
+template <class Lookup>
+ssq::Object projectOrder(HSQUIRRELVM vm, const ScriptCommandQueue* value, Lookup&& lookup) {
+    if (!value) return ssq::Object(vm);
+    const auto queue = Orders::resolve(value->reference);
+    if (!queue.isBound()) return ssq::Object(vm);
+    const auto order = lookup(*queue);
+    if (!order) return ssq::Object(vm);
+    return ownedObservation(vm, ScriptOrder{value->reference, value->content, order->get().id});
+}
 
 template <class T>
 bool readObjectMember(const eve::Value::Object& object, std::string_view key, T& result) {
@@ -87,6 +144,34 @@ bool readIndex(const eve::Value& value, size_t limit, size_t& result) {
     if (index >= limit || index > std::numeric_limits<size_t>::max()) return false;
     result = static_cast<size_t>(index);
     return true;
+}
+
+eve::Result<void> admitEventBatch(std::uint64_t nextSequence, std::size_t count) {
+    if (count > std::numeric_limits<std::uint64_t>::max() - nextSequence)
+        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::PreconditionViolation,
+                                                                 "order event sequence is exhausted", "nextSequence",
+                                                                 {}, "orders"));
+    return eve::Result<void>::success();
+}
+
+eve::Result<void> admitNewOrder(const std::string& kind, double timeout, std::uint64_t nextId,
+                                std::uint64_t nextSequence, std::size_t eventCount) {
+    if (kind.empty() || !std::isfinite(timeout) || timeout < 0.0)
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::InvalidArgument,
+            kind.empty() ? "order kind must not be empty" : "order timeout must be finite and non-negative",
+            kind.empty() ? "kind" : "timeoutSeconds", {}, "orders"));
+    if (nextId == std::numeric_limits<std::uint64_t>::max())
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::PreconditionViolation, "order id counter is exhausted", "nextId", {}, "orders"));
+    return admitEventBatch(nextSequence, eventCount);
+}
+
+bool isOrderTransition(OrderState from, OrderState to) {
+    if (from == OrderState::Queued)
+        return to == OrderState::Queued || to == OrderState::Active || to == OrderState::Cancelled;
+    return from == OrderState::Active &&
+           (to == OrderState::Completed || to == OrderState::Failed || to == OrderState::Cancelled);
 }
 
 bool generatedOrderId(std::string_view id, std::uint64_t& number) {
@@ -167,14 +252,14 @@ std::string stateName(OrderState state) {
 }
 
 std::string CommandQueue::create(const std::string& kind, int priority, double timeoutSeconds, bool activateNow) {
-    if (kind.empty()) return {};
     Order              order;
     std::ostringstream id;
+    id.imbue(std::locale::classic());
     id << "order-" << std::setw(16) << std::setfill('0') << nextId_++;
     order.id             = id.str();
     order.kind           = kind;
     order.priority       = priority;
-    order.timeoutSeconds = std::max(0.0, timeoutSeconds);
+    order.timeoutSeconds = timeoutSeconds;
     orders_.push_back(std::move(order));
     const size_t index = orders_.size() - 1;
     events_.push_back(
@@ -191,34 +276,13 @@ std::string CommandQueue::create(const std::string& kind, int priority, double t
     return orders_[index].id;
 }
 
-std::string CommandQueue::appendUnchecked(const std::string& kind, int priority, double timeoutSeconds) {
-    return create(kind, priority, timeoutSeconds, false);
-}
-
-std::string CommandQueue::replaceUnchecked(const std::string& kind, int priority, double timeoutSeconds) {
-    if (kind.empty()) return {};
-    cancelUnfinished("replaced");
-    return create(kind, priority, timeoutSeconds, true);
-}
-
-std::string CommandQueue::interruptUnchecked(const std::string& kind, int priority, double timeoutSeconds) {
-    if (kind.empty()) return {};
-    if (active_ != noIndex && priority < orders_[active_].priority) return {};
-    if (active_ != noIndex) transition(orders_[active_], OrderState::Cancelled, "interrupted");
-    active_ = noIndex;
-    return create(kind, priority, timeoutSeconds, true);
-}
-
-bool CommandQueue::transition(Order& order, OrderState state, const std::string& reason) {
-    if (order.state == OrderState::Completed || order.state == OrderState::Failed ||
-        order.state == OrderState::Cancelled || order.state == state) {
-        return false;
-    }
-    const OrderState from = order.state;
-    order.state           = state;
-    order.reason          = reason;
-    events_.push_back({{nextSequence_++, reason}, order.id, order.kind, from, state});
-    return true;
+void CommandQueue::transition(Order& order, OrderState state, const std::string& reason) {
+    EV_ASSERT((isOrderTransition(order.state, state) && order.state != state), "invalid order state transition");
+    auto ownedReason = reason;
+    events_.push_back({{nextSequence_, reason}, order.id, order.kind, order.state, state});
+    ++nextSequence_;
+    order.state  = state;
+    order.reason = std::move(ownedReason);
 }
 
 void CommandQueue::activateNext() {
@@ -228,121 +292,72 @@ void CommandQueue::activateNext() {
     transition(orders_[active_], OrderState::Active, {});
 }
 
-bool CommandQueue::completeUnchecked(const std::string& id) {
-    if (active_ == noIndex || orders_[active_].id != id) return false;
-    if (!transition(orders_[active_], OrderState::Completed, {})) return false;
+void CommandQueue::finishActiveUnchecked(OrderState state, const std::string& reason) {
+    transition(orders_[active_], state, reason);
     active_ = noIndex;
     activateNext();
-    return true;
 }
 
-bool CommandQueue::failUnchecked(const std::string& id, const std::string& reason) {
-    if (active_ == noIndex || orders_[active_].id != id) return false;
-    if (!transition(orders_[active_], OrderState::Failed, reason)) return false;
-    active_ = noIndex;
-    activateNext();
-    return true;
-}
-
-bool CommandQueue::cancelUnchecked(const std::string& id, const std::string& reason) {
-    if (active_ != noIndex && orders_[active_].id == id) {
-        if (!transition(orders_[active_], OrderState::Cancelled, reason)) return false;
-        active_ = noIndex;
-        activateNext();
-        return true;
-    }
-    const auto it =
-        std::find_if(queued_.begin(), queued_.end(), [this, &id](size_t index) { return orders_[index].id == id; });
-    if (it == queued_.end()) return false;
-    const size_t index = *it;
-    queued_.erase(it);
-    return transition(orders_[index], OrderState::Cancelled, reason);
-}
-
-void CommandQueue::updateUnchecked(double dtSeconds) {
-    if (active_ == noIndex || dtSeconds <= 0.0) return;
-    Order& order = orders_[active_];
-    order.elapsedSeconds += dtSeconds;
-    if (order.timeoutSeconds > 0.0 && order.elapsedSeconds >= order.timeoutSeconds) {
-        if (!failUnchecked(order.id, "timeout")) return;
-    }
+eve::Result<void> CommandQueue::finishActive(const std::string& id, OrderState state, const std::string& reason) {
+    if (id.empty())
+        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                 "order id must not be empty", "id", {}, "orders"));
+    if (active_ == noIndex || orders_[active_].id != id)
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::Conflict, "order is not the active unfinished order", "id", {}, "orders"));
+    auto admitted = admitEventBatch(nextSequence_, queued_.empty() ? 1u : 2u);
+    if (!admitted) return admitted;
+    finishActiveUnchecked(state, reason);
+    return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
 eve::Result<std::string> CommandQueue::append(const std::string& kind, int priority, double timeoutSeconds) {
-    if (kind.empty())
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, "order kind must not be empty", "kind", {}, "orders"));
-    if (!std::isfinite(timeoutSeconds) || timeoutSeconds < 0.0)
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                        "order timeout must be finite and non-negative",
-                                                                        "timeoutSeconds", {}, "orders"));
-    const std::string id = appendUnchecked(kind, priority, timeoutSeconds);
-    if (id.empty())
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Failed, "order append did not produce an identity", {}, {}, "orders"));
-    return eve::Result<std::string>::success(std::string(id), eve::Status::success(eve::StatusCode::Applied));
+    auto admitted = admitNewOrder(kind, timeoutSeconds, nextId_, nextSequence_, active_ == noIndex ? 2u : 1u);
+    if (!admitted) return eve::Result<std::string>::failure(admitted.status());
+    return eve::Result<std::string>::success(create(kind, priority, timeoutSeconds, false),
+                                             eve::Status::success(eve::StatusCode::Applied));
 }
 
 eve::Result<std::string> CommandQueue::replace(const std::string& kind, int priority, double timeoutSeconds) {
-    if (kind.empty())
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, "order kind must not be empty", "kind", {}, "orders"));
-    if (!std::isfinite(timeoutSeconds) || timeoutSeconds < 0.0)
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                        "order timeout must be finite and non-negative",
-                                                                        "timeoutSeconds", {}, "orders"));
-    const std::string id = replaceUnchecked(kind, priority, timeoutSeconds);
-    if (id.empty())
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Failed, "order replacement did not produce an identity", {}, {}, "orders"));
-    return eve::Result<std::string>::success(std::string(id), eve::Status::success(eve::StatusCode::Applied));
+    auto admitted =
+        admitNewOrder(kind, timeoutSeconds, nextId_, nextSequence_, queued_.size() + (active_ == noIndex ? 2u : 3u));
+    if (!admitted) return eve::Result<std::string>::failure(admitted.status());
+    cancelUnfinished("replaced");
+    return eve::Result<std::string>::success(create(kind, priority, timeoutSeconds, true),
+                                             eve::Status::success(eve::StatusCode::Applied));
 }
 
 eve::Result<std::string> CommandQueue::interrupt(const std::string& kind, int priority, double timeoutSeconds) {
-    if (kind.empty())
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, "order kind must not be empty", "kind", {}, "orders"));
-    if (!std::isfinite(timeoutSeconds) || timeoutSeconds < 0.0)
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                        "order timeout must be finite and non-negative",
-                                                                        "timeoutSeconds", {}, "orders"));
+    auto admitted = admitNewOrder(kind, timeoutSeconds, nextId_, nextSequence_, active_ == noIndex ? 2u : 3u);
+    if (!admitted) return eve::Result<std::string>::failure(admitted.status());
     if (active_ != noIndex && priority < orders_[active_].priority)
         return eve::Result<std::string>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::Conflict, "order priority cannot preempt the active order", "priority", {}, "orders"));
-    const std::string id = interruptUnchecked(kind, priority, timeoutSeconds);
-    if (id.empty())
-        return eve::Result<std::string>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Failed, "order interrupt did not produce an identity", {}, {}, "orders"));
-    return eve::Result<std::string>::success(std::string(id), eve::Status::success(eve::StatusCode::Applied));
+    if (active_ != noIndex) transition(orders_[active_], OrderState::Cancelled, "interrupted");
+    return eve::Result<std::string>::success(create(kind, priority, timeoutSeconds, true),
+                                             eve::Status::success(eve::StatusCode::Applied));
 }
 
-eve::Result<void> CommandQueue::complete(const std::string& id) {
-    if (id.empty())
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                 "order id must not be empty", "id", {}, "orders"));
-    if (!completeUnchecked(id))
-        return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Conflict, "order is not the active unfinished order", "id", {}, "orders"));
-    return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
-}
+eve::Result<void> CommandQueue::complete(const std::string& id) { return finishActive(id, OrderState::Completed, {}); }
 
 eve::Result<void> CommandQueue::fail(const std::string& id, const std::string& reason) {
-    if (id.empty())
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                 "order id must not be empty", "id", {}, "orders"));
-    if (!failUnchecked(id, reason))
-        return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Conflict, "order is not the active unfinished order", "id", {}, "orders"));
-    return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
+    return finishActive(id, OrderState::Failed, reason);
 }
 
 eve::Result<void> CommandQueue::cancel(const std::string& id, const std::string& reason) {
     if (id.empty())
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                  "order id must not be empty", "id", {}, "orders"));
-    if (!cancelUnchecked(id, reason))
+    if (active_ != noIndex && orders_[active_].id == id) return finishActive(id, OrderState::Cancelled, reason);
+    const auto queued =
+        std::find_if(queued_.begin(), queued_.end(), [&](std::size_t index) { return orders_[index].id == id; });
+    if (queued == queued_.end())
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::NotFound, "order id is not active or queued", "id", {}, "orders"));
+    auto admitted = admitEventBatch(nextSequence_, 1);
+    if (!admitted) return admitted;
+    transition(orders_[*queued], OrderState::Cancelled, reason);
+    queued_.erase(queued);
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
@@ -351,10 +366,20 @@ eve::Result<void> CommandQueue::update(double dtSeconds) {
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                  "order update delta must be finite and non-negative",
                                                                  "dtSeconds", {}, "orders"));
-    const bool hadActiveOrder = active_ != noIndex;
-    updateUnchecked(dtSeconds);
-    return eve::Result<void>::success(
-        eve::Status::success(dtSeconds == 0.0 || !hadActiveOrder ? eve::StatusCode::NoOp : eve::StatusCode::Applied));
+    if (active_ == noIndex || dtSeconds == 0.0)
+        return eve::Result<void>::success(eve::Status::success(eve::StatusCode::NoOp));
+    auto& order = orders_[active_];
+    if (dtSeconds > std::numeric_limits<double>::max() - order.elapsedSeconds)
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::InvalidArgument, "order elapsed time would overflow", "dtSeconds", {}, "orders"));
+    const double elapsed = order.elapsedSeconds + dtSeconds;
+    if (order.timeoutSeconds > 0.0 && elapsed >= order.timeoutSeconds) {
+        auto admitted = admitEventBatch(nextSequence_, queued_.empty() ? 1u : 2u);
+        if (!admitted) return admitted;
+        finishActiveUnchecked(OrderState::Failed, "timeout");
+    }
+    order.elapsedSeconds = elapsed;
+    return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
 void CommandQueue::cancelUnfinished(const std::string& reason) {
@@ -509,8 +534,7 @@ eve::Result<void> CommandQueue::restore(std::string_view json) {
                                                                  "counters", {}, "orders.snapshot"));
 
     const auto&           encodedOrders = *ordersIt->second.getIf<eve::Value::Array>();
-    std::set<std::string> ids;
-    std::uint64_t         largestId = 0;
+    std::map<std::string, std::size_t> ids;
     for (const auto& encoded : encodedOrders) {
         const auto* object = encoded.getIf<eve::Value::Object>();
         if (!object)
@@ -533,7 +557,7 @@ eve::Result<void> CommandQueue::restore(std::string_view json) {
                                                                      "orders.payload", {}, "orders.snapshot"));
         if (priority < std::numeric_limits<int>::min() || priority > std::numeric_limits<int>::max() ||
             order.id.empty() || order.kind.empty() || order.timeoutSeconds < 0.0 || order.elapsedSeconds < 0.0 ||
-            !ids.insert(order.id).second)
+            !ids.emplace(order.id, candidate.orders_.size()).second)
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::ParseError, "order entry violates an invariant", "orders", {}, "orders.snapshot"));
 
@@ -542,15 +566,10 @@ eve::Result<void> CommandQueue::restore(std::string_view json) {
             return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::ParseError,
                                                                      "order id does not match the queue counter",
                                                                      "orders.id", {}, "orders.snapshot"));
-        largestId             = std::max(largestId, idNumber);
         order.priority        = static_cast<int>(priority);
         order.payload.values_ = *payloadIt->second.getIf<eve::Value::Object>();
         candidate.orders_.push_back(std::move(order));
     }
-    if (!candidate.orders_.empty() && largestId >= candidate.nextId_)
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::ParseError,
-                                                                 "nextId must follow every restored order", "nextId",
-                                                                 {}, "orders.snapshot"));
 
     std::vector<bool> queuedMembership(candidate.orders_.size(), false);
     const auto&       encodedQueued = *queuedIt->second.getIf<eve::Value::Array>();
@@ -591,6 +610,7 @@ eve::Result<void> CommandQueue::restore(std::string_view json) {
 
     const auto&   encodedEvents    = *eventsIt->second.getIf<eve::Value::Array>();
     std::uint64_t previousSequence = 0;
+    std::vector<const OrderEvent*> lastEvent(candidate.orders_.size(), nullptr);
     for (const auto& encoded : encodedEvents) {
         const auto* object = encoded.getIf<eve::Value::Object>();
         if (!object)
@@ -604,11 +624,31 @@ eve::Result<void> CommandQueue::restore(std::string_view json) {
             !readObjectMember(*object, "to", to) || !readObjectMember(*object, "reason", event.reason) ||
             !parseOrderState(from, event.from) || !parseOrderState(to, event.to) || event.sequence == 0 ||
             event.sequence <= previousSequence || event.sequence >= candidate.nextSequence_ || event.kind.empty() ||
-            !ids.contains(event.orderId))
+            !isOrderTransition(event.from, event.to))
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::ParseError, "event entry violates an invariant", "events", {}, "orders.snapshot"));
+        const auto found = ids.find(event.orderId);
+        if (found == ids.end() || candidate.orders_[found->second].kind != event.kind)
+            return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::ParseError,
+                                                                     "event does not match its order identity",
+                                                                     "events", {}, "orders.snapshot"));
+        const auto* previous = lastEvent[found->second];
+        if (previous && (previous->to != event.from || event.from == event.to))
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::ParseError, "order event history does not form a transition chain", "events", {},
+                "orders.snapshot"));
         previousSequence = event.sequence;
         candidate.events_.push_back(std::move(event));
+        lastEvent[found->second] = &candidate.events_.back();
+    }
+
+    for (std::size_t index = 0; index < lastEvent.size(); ++index) {
+        const auto* event = lastEvent[index];
+        const auto& order = candidate.orders_[index];
+        if (event && (event->to != order.state || event->reason != order.reason))
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::ParseError, "last retained event does not match its order state", "events", {},
+                "orders.snapshot"));
     }
 
     *this = std::move(candidate);
@@ -644,138 +684,91 @@ Module_IMPL(Orders, new Orders());
 
 void Orders::expose(ssq::Table& table) {
     const HSQUIRRELVM vm      = table.getHandle();
-    auto              payload = table.addClass<OrderPayload>(
-        "OrderPayload", std::function<OrderPayload*()>([]() -> OrderPayload* { return nullptr; }), false);
-    payload.addFunc("setString", &OrderPayload::setString);
-    payload.addFunc("setNumber", &OrderPayload::setNumber);
-    payload.addFunc("setBool", &OrderPayload::setBool);
-    payload.addFunc("setNull", &OrderPayload::setNull);
-    payload.addFunc("setJson", [vm](OrderPayload* value, const std::string& key, const std::string& json) {
-        if (!value)
-            return eve::script::projectResult(vm, eve::Result<void>::failure(eve::Diagnostic::error(
-                                                      eve::DiagnosticCode::InvalidArgument,
-                                                      "order payload must not be null", "payload", {}, "orders")));
-        return eve::script::projectResult(vm, value->setJson(key, json));
+    auto              payload = table.addClass<ScriptOrderPayload>(
+        "OrderPayload", std::function<ScriptOrderPayload*()>([]() -> ScriptOrderPayload* { return nullptr; }), false);
+    payload.addFunc("isStale", [](ScriptOrderPayload* value) { return resolvePayload(value) == nullptr; });
+    payload.addFunc("setString", [](ScriptOrderPayload* value, const std::string& key, const std::string& text) {
+        requirePayload(value).setString(key, text);
     });
-    payload.addFunc("has", &OrderPayload::has);
-    payload.addFunc("erase", [vm](OrderPayload* value, const std::string& key) {
-        if (!value)
-            return eve::script::projectResult(
-                vm,
-                eve::Result<bool>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::InvalidArgument, "order payload must not be null", "payload", {}, "orders")),
-                [](bool removed) { return eve::Value(removed); });
-        return eve::script::projectResult(vm, value->erase(key), [](bool removed) { return eve::Value(removed); });
+    payload.addFunc("setNumber", [](ScriptOrderPayload* value, const std::string& key, float number) {
+        requirePayload(value).setNumber(key, number);
     });
-    payload.addFunc("clear", &OrderPayload::clear);
-    payload.addFunc("getJson", &OrderPayload::getJson);
-    payload.addFunc("toJson", &OrderPayload::toJson);
+    payload.addFunc("setBool", [](ScriptOrderPayload* value, const std::string& key, bool flag) {
+        requirePayload(value).setBool(key, flag);
+    });
+    payload.addFunc("setNull",
+                    [](ScriptOrderPayload* value, const std::string& key) { requirePayload(value).setNull(key); });
+    payload.addFunc("setJson", [vm](ScriptOrderPayload* value, const std::string& key, const std::string& json) {
+        auto* target = resolvePayload(value);
+        return eve::script::projectResult(
+            vm, target ? target->setJson(key, json) : eve::Result<void>::failure(stalePayload()));
+    });
+    payload.addFunc("has", [](ScriptOrderPayload* value, const std::string& key) {
+        const auto* target = resolvePayload(value);
+        return target && target->has(key);
+    });
+    payload.addFunc("erase", [vm](ScriptOrderPayload* value, const std::string& key) {
+        auto* target = resolvePayload(value);
+        return eve::script::projectResult(vm, target ? target->erase(key) : eve::Result<bool>::failure(stalePayload()),
+                                          [](bool removed) { return eve::Value(removed); });
+    });
+    payload.addFunc("clear", [](ScriptOrderPayload* value) { requirePayload(value).clear(); });
+    payload.addFunc("getJson", [](ScriptOrderPayload* value, const std::string& key) {
+        const auto* target = resolvePayload(value);
+        return target ? target->getJson(key) : std::string{};
+    });
+    payload.addFunc("toJson", [](ScriptOrderPayload* value) {
+        const auto* target = resolvePayload(value);
+        return target ? target->toJson() : std::string{};
+    });
 
-    auto order = table.addClass<Order>("Order", std::function<Order*()>([]() -> Order* { return nullptr; }), false);
-    order.addFunc("getId", [](Order* value) { return value ? value->id : std::string{}; });
-    order.addFunc("getKind", [](Order* value) { return value ? value->kind : std::string{}; });
-    order.addFunc("getPriority", [](Order* value) { return value ? value->priority : 0; });
-    order.addFunc("getState", [](Order* value) { return value ? stateName(value->state) : std::string{}; });
-    order.addFunc("getTimeout", [](Order* value) { return value ? static_cast<float>(value->timeoutSeconds) : 0.0f; });
-    order.addFunc("getElapsed", [](Order* value) { return value ? static_cast<float>(value->elapsedSeconds) : 0.0f; });
-    order.addFunc("getReason", [](Order* value) { return value ? value->reason : std::string{}; });
-    order.addFunc("getPayload", [](Order* value) -> OrderPayload* { return value ? &value->payload : nullptr; });
+    auto order = table.addClass<ScriptOrder>(
+        "Order", std::function<ScriptOrder*()>([]() -> ScriptOrder* { return nullptr; }), false);
+    order.addFunc("isStale", [](ScriptOrder* value) { return resolveOrder(value) == nullptr; });
+    order.addFunc("getId", [](ScriptOrder* value) {
+        const auto* target = resolveOrder(value);
+        return target ? target->id : std::string{};
+    });
+    order.addFunc("getKind", [](ScriptOrder* value) {
+        const auto* target = resolveOrder(value);
+        return target ? target->kind : std::string{};
+    });
+    order.addFunc("getPriority", [](ScriptOrder* value) {
+        const auto* target = resolveOrder(value);
+        return target ? target->priority : 0;
+    });
+    order.addFunc("getState", [](ScriptOrder* value) {
+        const auto* target = resolveOrder(value);
+        return target ? stateName(target->state) : std::string{};
+    });
+    order.addFunc("getTimeout", [](ScriptOrder* value) {
+        const auto* target = resolveOrder(value);
+        return target ? static_cast<float>(target->timeoutSeconds) : 0.0f;
+    });
+    order.addFunc("getElapsed", [](ScriptOrder* value) {
+        const auto* target = resolveOrder(value);
+        return target ? static_cast<float>(target->elapsedSeconds) : 0.0f;
+    });
+    order.addFunc("getReason", [](ScriptOrder* value) {
+        const auto* target = resolveOrder(value);
+        return target ? target->reason : std::string{};
+    });
+    order.addFunc("getPayload", [vm](ScriptOrder* value) -> ssq::Object {
+        if (!resolveOrder(value)) return ssq::Object(vm);
+        return ownedObservation(vm, ScriptOrderPayload{*value});
+    });
 
     auto event = table.addClass<OrderEvent>(
         "OrderEvent", std::function<OrderEvent*()>([]() -> OrderEvent* { return nullptr; }), false);
     event.addFunc("getSequence",
                   [](OrderEvent* value) { return value ? static_cast<int64_t>(value->sequence) : int64_t{0}; });
+    event.addFunc("getSequenceText",
+                  [](OrderEvent* value) { return value ? std::to_string(value->sequence) : std::string{}; });
     event.addFunc("getOrderId", [](OrderEvent* value) { return value ? value->orderId : std::string{}; });
     event.addFunc("getKind", [](OrderEvent* value) { return value ? value->kind : std::string{}; });
     event.addFunc("getFrom", [](OrderEvent* value) { return value ? stateName(value->from) : std::string{}; });
     event.addFunc("getTo", [](OrderEvent* value) { return value ? stateName(value->to) : std::string{}; });
     event.addFunc("getReason", [](OrderEvent* value) { return value ? value->reason : std::string{}; });
-
-    auto queue = table.addClass<CommandQueue>(
-        "CommandQueue", std::function<CommandQueue*()>([]() -> CommandQueue* { return nullptr; }), false);
-    queue.addFunc("append", [vm](CommandQueue* value, const std::string& kind, int priority, float timeout) {
-        if (!value)
-            return eve::script::projectResult(
-                vm,
-                eve::Result<std::string>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::InvalidArgument, "order queue must not be null", "queue", {}, "orders")),
-                [](std::string&& id) { return eve::Value(std::move(id)); });
-        return eve::script::projectResult(vm, value->append(kind, priority, timeout),
-                                          [](std::string&& id) { return eve::Value(std::move(id)); });
-    });
-    queue.addFunc("replace", [vm](CommandQueue* value, const std::string& kind, int priority, float timeout) {
-        if (!value)
-            return eve::script::projectResult(
-                vm,
-                eve::Result<std::string>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::InvalidArgument, "order queue must not be null", "queue", {}, "orders")),
-                [](std::string&& id) { return eve::Value(std::move(id)); });
-        return eve::script::projectResult(vm, value->replace(kind, priority, timeout),
-                                          [](std::string&& id) { return eve::Value(std::move(id)); });
-    });
-    queue.addFunc("interrupt", [vm](CommandQueue* value, const std::string& kind, int priority, float timeout) {
-        if (!value)
-            return eve::script::projectResult(
-                vm,
-                eve::Result<std::string>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::InvalidArgument, "order queue must not be null", "queue", {}, "orders")),
-                [](std::string&& id) { return eve::Value(std::move(id)); });
-        return eve::script::projectResult(vm, value->interrupt(kind, priority, timeout),
-                                          [](std::string&& id) { return eve::Value(std::move(id)); });
-    });
-    queue.addFunc("complete", [vm](CommandQueue* value, const std::string& id) {
-        if (!value)
-            return eve::script::projectResult(
-                vm, eve::Result<void>::failure(eve::Diagnostic::error(
-                        eve::DiagnosticCode::InvalidArgument, "order queue must not be null", "queue", {}, "orders")));
-        return eve::script::projectResult(vm, value->complete(id));
-    });
-    queue.addFunc("fail", [vm](CommandQueue* value, const std::string& id, const std::string& reason) {
-        if (!value)
-            return eve::script::projectResult(
-                vm, eve::Result<void>::failure(eve::Diagnostic::error(
-                        eve::DiagnosticCode::InvalidArgument, "order queue must not be null", "queue", {}, "orders")));
-        return eve::script::projectResult(vm, value->fail(id, reason));
-    });
-    queue.addFunc("cancel", [vm](CommandQueue* value, const std::string& id, const std::string& reason) {
-        if (!value)
-            return eve::script::projectResult(
-                vm, eve::Result<void>::failure(eve::Diagnostic::error(
-                        eve::DiagnosticCode::InvalidArgument, "order queue must not be null", "queue", {}, "orders")));
-        return eve::script::projectResult(vm, value->cancel(id, reason));
-    });
-    queue.addFunc("update", [vm](CommandQueue* value, float dt) {
-        if (!value)
-            return eve::script::projectResult(
-                vm, eve::Result<void>::failure(eve::Diagnostic::error(
-                        eve::DiagnosticCode::InvalidArgument, "order queue must not be null", "queue", {}, "orders")));
-        return eve::script::projectResult(vm, value->update(dt));
-    });
-    queue.addFunc("clear", &CommandQueue::clear);
-    queue.addFunc("current", [](CommandQueue* value) -> Order* {
-        if (!value) return nullptr;
-        auto result = value->current();
-        return result ? &result->get() : nullptr;
-    });
-    queue.addFunc("find", [](CommandQueue* value, const std::string& id) -> Order* {
-        if (!value) return nullptr;
-        auto result = value->find(id);
-        return result ? &result->get() : nullptr;
-    });
-    queue.addFunc("queuedCount", &CommandQueue::queuedCount);
-    queue.addFunc("orderCount", &CommandQueue::orderCount);
-    queue.addFunc("orderAt", [](CommandQueue* value, int index) -> Order* {
-        if (!value) return nullptr;
-        auto result = value->orderAt(index);
-        return result ? &result->get() : nullptr;
-    });
-    queue.addFunc("eventCount", &CommandQueue::eventCount);
-    queue.addFunc("eventAt", [](CommandQueue* value, int index) -> OrderEvent* {
-        if (!value) return nullptr;
-        auto result = value->eventAt(index);
-        return result ? &result->get() : nullptr;
-    });
-    queue.addFunc("clearEvents", &CommandQueue::clearEvents);
 
     // Canonical script ownership path. The returned proxy is an Owned script
     // object (Squirrel release hook); its queue is addressed only by a
@@ -879,19 +872,38 @@ void Orders::expose(ssq::Table& table) {
                         eve::DiagnosticCode::StaleHandle, "owned order queue handle is stale", "queue", {}, "orders")));
         return eve::script::projectResult(vm, queueView->cancel(id, reason));
     });
-    ownedQueue.addFunc("current", [](ScriptCommandQueue* value) -> Order* {
-        if (!value) return nullptr;
-        auto queueView = Orders::resolve(value->reference);
-        if (!queueView.isBound()) return nullptr;
-        auto current = queueView->current();
-        return current ? &current->get() : nullptr;
+    ownedQueue.addFunc("current", [vm](ScriptCommandQueue* value) -> ssq::Object {
+        return projectOrder(vm, value, [](CommandQueue& queue) { return queue.current(); });
     });
-    ownedQueue.addFunc("find", [](ScriptCommandQueue* value, const std::string& id) -> Order* {
-        if (!value) return nullptr;
-        auto queueView = Orders::resolve(value->reference);
-        if (!queueView.isBound()) return nullptr;
-        auto order = queueView->find(id);
-        return order ? &order->get() : nullptr;
+    ownedQueue.addFunc("find", [vm](ScriptCommandQueue* value, const std::string& id) -> ssq::Object {
+        return projectOrder(vm, value, [&](CommandQueue& queue) { return queue.find(id); });
+    });
+    ownedQueue.addFunc("orderAt", [vm](ScriptCommandQueue* value, int index) -> ssq::Object {
+        return projectOrder(vm, value, [&](CommandQueue& queue) { return queue.orderAt(index); });
+    });
+    ownedQueue.addFunc("orderCount", [](ScriptCommandQueue* value) {
+        const auto queue = value ? Orders::resolve(value->reference) : eve::script::Borrowed<CommandQueue>{};
+        return queue.isBound() ? queue->orderCount() : 0;
+    });
+    ownedQueue.addFunc("queuedCount", [](ScriptCommandQueue* value) {
+        const auto queue = value ? Orders::resolve(value->reference) : eve::script::Borrowed<CommandQueue>{};
+        return queue.isBound() ? queue->queuedCount() : 0;
+    });
+    ownedQueue.addFunc("eventCount", [](ScriptCommandQueue* value) {
+        const auto queue = value ? Orders::resolve(value->reference) : eve::script::Borrowed<CommandQueue>{};
+        return queue.isBound() ? queue->eventCount() : 0;
+    });
+    ownedQueue.addFunc("eventAt", [vm](ScriptCommandQueue* value, int index) -> ssq::Object {
+        if (!value) return ssq::Object(vm);
+        const auto queue = Orders::resolve(value->reference);
+        if (!queue.isBound()) return ssq::Object(vm);
+        const auto event = queue->eventAt(index);
+        return event ? ownedObservation(vm, event->get()) : ssq::Object(vm);
+    });
+    ownedQueue.addFunc("clearEvents", [](ScriptCommandQueue* value) {
+        if (!value) return;
+        const auto queue = Orders::resolve(value->reference);
+        if (queue.isBound()) queue->clearEvents();
     });
     ownedQueue.addFunc("complete", [vm](ScriptCommandQueue* value, const std::string& id) {
         if (!value)
@@ -934,7 +946,10 @@ void Orders::expose(ssq::Table& table) {
             return eve::script::projectResult(
                 vm, eve::Result<void>::failure(eve::Diagnostic::error(
                         eve::DiagnosticCode::StaleHandle, "owned order queue handle is stale", "queue", {}, "orders")));
-        return eve::script::projectResult(vm, queueView->restore(json));
+        auto nextContent = std::make_shared<const unsigned char>(0);
+        auto restored    = queueView->restore(json);
+        if (restored.ok()) value->content = std::move(nextContent);
+        return eve::script::projectResult(vm, std::move(restored));
     });
     ownedQueue.addFunc("update", [vm](ScriptCommandQueue* value, float dt) {
         if (!value)
@@ -952,9 +967,13 @@ void Orders::expose(ssq::Table& table) {
     ownedQueue.addFunc("clear", [](ScriptCommandQueue* value) {
         if (!value) return;
         auto queueView = Orders::resolve(value->reference);
-        if (queueView.isBound()) queueView->clear();
+        if (!queueView.isBound()) return;
+        auto nextContent = std::make_shared<const unsigned char>(0);
+        queueView->clear();
+        value->content = std::move(nextContent);
     });
 
+    table.set("CommandQueue", static_cast<const ssq::Object&>(ownedQueue));
     auto cls = table.addClass(name, Orders::create, false);
     expose(cls);
 }
@@ -962,16 +981,14 @@ void Orders::expose(ssq::Table& table) {
 void Orders::expose(ssq::Class& cls) {
     cls.addFunc("getName", &Orders::getName);
     cls.addFunc("newQueueOwned", [vm = cls.getHandle()](Orders*) -> ssq::Table {
+        auto proxy     = std::make_unique<ScriptCommandQueue>();
         auto reference = Orders::newQueueHandle();
         if (!reference) {
             return eve::script::projectStatusResult(vm, reference.status());
         }
-        const auto ref = std::move(reference).takeValue();
-        auto       object =
-            eve::script::makeOwnedSquirrelInstance<ScriptCommandQueue>(vm, std::make_unique<ScriptCommandQueue>(ref));
+        proxy->reference = std::move(reference).takeValue();
+        auto object      = eve::script::makeOwnedSquirrelInstance<ScriptCommandQueue>(vm, std::move(proxy));
         if (!object) {
-            object.ignore("failed to create owned order queue proxy");
-            Orders::release(ref).ignore("rollback failed owned order queue allocation");
             return eve::script::projectStatusResult(vm, object.status());
         }
         ssq::Object owned = std::move(object).takeValue();

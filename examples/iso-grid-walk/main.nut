@@ -7,7 +7,6 @@ persist groundLayer = null
 persist routeLayer = null
 persist objectLayer = null
 persist pathfinder = null
-persist textures = {}
 persist playerX = 1
 persist playerY = 1
 persist activePath = null
@@ -15,14 +14,12 @@ persist pathIndex = 0
 persist stepClock = 0.0
 persist statusText = "Ready"
 persist hudBuilt = false
-persist previousKeys = {}
 persist previousMouseDown = false
 
 const MAP_W = 4;
 const MAP_H = 4;
 const TILE_W = 150.0;
 const TILE_H = 75.0;
-const DRAW_SIZE = 150.0;
 const RENDER_SPACING = 2.0;
 const GID_FLOOR = 1;
 const GID_BLOCKED = 2;
@@ -34,81 +31,66 @@ const GID_GROUND_B = 77;
 const GID_WALL_VISUAL = 78;
 const GID_TOWER_VISUAL = 81;
 
-local obstacleKinds = {};
-obstacleKinds["2,0"] <- "wall";
-obstacleKinds["2,1"] <- "tower";
-obstacleKinds["0,2"] <- "wall";
-obstacleKinds["1,2"] <- "tower";
+local obstacles = [
+    {x=2, y=0, visual=GID_WALL_VISUAL}, {x=2, y=1, visual=GID_TOWER_VISUAL},
+    {x=0, y=2, visual=GID_WALL_VISUAL}, {x=1, y=2, visual=GID_TOWER_VISUAL}
+];
 
-function cellKey(x, y) { return x + "," + y; }
-
-function keyPressed(name) {
-    local down = keyboard.isDown(name);
-    local wasDown = (name in previousKeys) ? previousKeys[name] : false;
-    previousKeys[name] <- down;
-    return down && !wasDown;
+function configureProjection(target) {
+    if (!target.applyConfig(@"{
+      ""orientation"":""isometric"",
+      ""origin"":[475,62]
+    }")) throw "could not configure isometric tile projection";
+    target.setRenderSpacing(RENDER_SPACING, RENDER_SPACING);
 }
 
 function configureDisplayLayer(target) {
-    target.applyConfig(@"{
-      ""orientation"":""isometric"",
-      ""tilewidth"":150,""tileheight"":75,
-      ""offsetx"":475,""offsety"":62
-    }");
-    target.setOrigin(475.0, 62.0);
-    target.setRenderSpacing(RENDER_SPACING, RENDER_SPACING);
+    configureProjection(target);
     // World-space tiles share one painter-sorted queue. Separate layer values
     // are reserved for intentional hard barriers such as HUD overlays.
     target.setLayer(0);
     if (!target.loadTilesetManifest("assets/generated/tiles.tileset.json"))
-        print("failed to load generated TileSet manifest\n");
+        throw "failed to load generated TileSet manifest";
 }
 
 function buildLogicalMap() {
-    isoMap = eve.Map();
-    logicLayer = isoMap.newLayer(MAP_W, MAP_H, TILE_W, TILE_H);
-    logicLayer.applyConfig(@"{
-      ""orientation"":""isometric"",
-      ""tilewidth"":150,""tileheight"":75,
-      ""offsetx"":475,""offsety"":62
-    }");
-    logicLayer.setOrigin(475.0, 62.0);
-    logicLayer.setRenderSpacing(RENDER_SPACING, RENDER_SPACING);
-    logicLayer.fill(GID_FLOOR);
-    foreach (key, kind in obstacleKinds) {
-        local comma = key.find(",");
-        local x = key.slice(0, comma).tointeger();
-        local y = key.slice(comma + 1).tointeger();
-        logicLayer.setTile(x, y, GID_BLOCKED);
+    if (isoMap == null) {
+        isoMap = eve.Map();
+        logicLayer = isoMap.newLayer(MAP_W, MAP_H, TILE_W, TILE_H);
+        groundLayer = isoMap.newLayer(MAP_W, MAP_H, TILE_W, TILE_H);
+        routeLayer = isoMap.newLayer(MAP_W, MAP_H, TILE_W, TILE_H);
+        objectLayer = isoMap.newLayer(MAP_W, MAP_H, TILE_W, TILE_H);
+        pathfinder = isoMap.newPathfinder(logicLayer);
+        pathfinder.setTopology("auto");
+        pathfinder.blockGid(GID_BLOCKED);
+        pathfinder.setBlockEmpty(true);
     }
+    configureProjection(logicLayer);
+    logicLayer.fill(GID_FLOOR);
     // This layer is deliberately logical-only: the source pack contains one
     // full 300x300 PNG per tile instead of a regular atlas.
     logicLayer.setVisible(false);
-    groundLayer = isoMap.newLayer(MAP_W, MAP_H, TILE_W, TILE_H);
-    routeLayer = isoMap.newLayer(MAP_W, MAP_H, TILE_W, TILE_H);
-    objectLayer = isoMap.newLayer(MAP_W, MAP_H, TILE_W, TILE_H);
     configureDisplayLayer(groundLayer);
     configureDisplayLayer(routeLayer);
     configureDisplayLayer(objectLayer);
     for (local y = 0; y < MAP_H; y += 1)
         for (local x = 0; x < MAP_W; x += 1)
             groundLayer.setTile(x, y, ((x + y) % 3 == 0) ? GID_GROUND_B : GID_GROUND_A);
-    foreach (key, kind in obstacleKinds) {
-        local comma = key.find(",");
-        local x = key.slice(0, comma).tointeger();
-        local y = key.slice(comma + 1).tointeger();
-        objectLayer.setTile(x, y, kind == "wall" ? GID_WALL_VISUAL : GID_TOWER_VISUAL);
+    objectLayer.clear();
+    foreach (obstacle in obstacles) {
+        logicLayer.setTile(obstacle.x, obstacle.y, GID_BLOCKED);
+        objectLayer.setTile(obstacle.x, obstacle.y, obstacle.visual);
     }
+    pathfinder.syncFromLayer();
+    if (!isWalkable(playerX, playerY)) { playerX = 1; playerY = 1; }
     objectLayer.setTile(MAP_W - 1, MAP_H - 1, GID_GOAL_VISUAL);
     objectLayer.setTile(playerX, playerY, GID_PLAYER_VISUAL);
-    pathfinder = isoMap.newPathfinder(logicLayer);
-    pathfinder.setTopology("auto");
-    pathfinder.blockGid(GID_BLOCKED);
-    pathfinder.setBlockEmpty(true);
+    activePath = null;
+    refreshRouteLayer();
 }
 
 function isWalkable(x, y) {
-    return x >= 0 && y >= 0 && x < MAP_W && y < MAP_H && pathfinder.isWalkable(x, y);
+    return pathfinder.isWalkable(x, y);
 }
 
 function setPlayerCell(x, y) {
@@ -145,6 +127,7 @@ function requestPath(x, y) {
     if (!isWalkable(x, y)) {
         statusText = "Target is blocked";
         activePath = null;
+        refreshRouteLayer();
         return;
     }
     activePath = pathfinder.findPath(playerX, playerY, x, y);
@@ -182,7 +165,7 @@ eve_init = function() {
         hudBuilt = true;
     }
     refreshHud();
-    print("iso-grid-walk ready: independent PNG asset path active\n");
+    print("iso-grid-walk ready: generated atlas and TileSet manifest loaded\n");
 };
 
 eve_reload <- function() {
@@ -193,14 +176,15 @@ eve_reload <- function() {
 eve_update = function(dt) {
     local dx = 0;
     local dy = 0;
-    if (keyPressed("left") || keyPressed("a") || keyPressed("A")) dx = -1;
-    if (keyPressed("right") || keyPressed("d") || keyPressed("D")) dx = 1;
-    if (keyPressed("up") || keyPressed("w") || keyPressed("W")) dy = -1;
-    if (keyPressed("down") || keyPressed("s") || keyPressed("S")) dy = 1;
-    if (dx != 0 || dy != 0) setPlayerCell(playerX + dx, playerY + dy);
+    if (key_just_pressed("left", "a")) dx = -1;
+    if (key_just_pressed("right", "d")) dx = 1;
+    if (key_just_pressed("up", "w")) dy = -1;
+    if (key_just_pressed("down", "s")) dy = 1;
+    if (dx != 0) setPlayerCell(playerX + dx, playerY);
+    else if (dy != 0) setPlayerCell(playerX, playerY + dy);
 
     local mouseDown = mouse.isDown(1);
-    if (mouseDown && !previousMouseDown) {
+    if (mouseDown && !previousMouseDown && !ui.wantCaptureMouse()) {
         local tx = logicLayer.worldToTileX(mouse.getX(), mouse.getY());
         local ty = logicLayer.worldToTileY(mouse.getX(), mouse.getY());
         requestPath(tx, ty);

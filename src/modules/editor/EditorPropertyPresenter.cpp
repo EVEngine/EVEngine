@@ -1,7 +1,10 @@
 #include "editor/EditorPropertyPresenter.h"
 #include <algorithm>
+#include <atomic>
 #include <deque>
 #include <exception>
+#include <limits>
+#include <stdexcept>
 #include <unordered_set>
 #include "editor/EditorDiskDocumentStore.h"
 #include "editor/EditorPresentation.h"
@@ -284,10 +287,38 @@ Result<void> EditorSession::executeChecked(std::unique_ptr<IEditCommand> command
     return Result<void>::success(eve::Status(EditorStatus::Applied, constrained.diagnostics()));
 }
 
+namespace {
+// Shared numbering prevents one tool registered in multiple sessions from treating their bindings as identical.
+std::uint64_t reserveTargetBindingEpoch() noexcept {
+    static std::atomic<std::uint64_t> lastEpoch{0};
+    auto                              previous = lastEpoch.load(std::memory_order_relaxed);
+    while (previous != std::numeric_limits<std::uint64_t>::max()) {
+        if (lastEpoch.compare_exchange_weak(previous, previous + 1, std::memory_order_relaxed)) return previous + 1;
+    }
+    return 0;
+}
+
+Result<TargetId> prepareBindingIdentity(const IEditableTarget& target) {
+    try {
+        return eve::editing::applied<TargetId>(target.targetId());
+    } catch (const std::exception& error) {
+        return eve::editing::failed<TargetId>(EditorStatus::Failed, RuleId("editor.target.identity-failed"),
+                                              error.what());
+    } catch (...) {
+        return eve::editing::failed<TargetId>(EditorStatus::Failed, RuleId("editor.target.identity-failed"),
+                                              "Target identity lookup failed");
+    }
+}
+}  // namespace
+
 void EditorSession::bindTarget(IEditableTarget& target) {
-    releaseTargetBinding();
+    auto identity = prepareBindingIdentity(target);
+    if (!identity.ok()) throw std::runtime_error("Cannot bind editor target: identity lookup failed");
+    auto preparedId = std::move(identity).takeValue();
+    auto released   = releaseTargetBinding();
+    if (!released.ok()) throw std::runtime_error("Cannot rebind editor target: preview rollback failed");
     target_                = &target;
-    boundTargetId_         = TargetId(target.targetId());
+    boundTargetId_         = std::move(preparedId);
     targetGeneration_      = nextDirectTargetGeneration_++;
     targetLifetime_        = {};
     targetLifetimeTracked_ = false;
@@ -300,18 +331,45 @@ void EditorSession::bindTarget(IEditableTarget* target) {
         clearTarget();
 }
 
-void EditorSession::bindTrackedTarget(IEditableTarget& target, std::weak_ptr<void> lifetime,
-                                      EditorTargetCoordinator& coordinator, std::uint64_t generation) {
-    releaseTargetBinding();
+Result<void> EditorSession::bindOwnedTarget(std::shared_ptr<IEditableTarget> target) {
+    auto identity = target ? prepareBindingIdentity(*target) : eve::editing::applied<TargetId>(TargetId{});
+    if (!identity.ok()) return Result<void>::failure(identity.status());
+    auto preparedId = std::move(identity).takeValue();
+    auto released   = releaseTargetBinding();
+    if (!released.ok()) return released;
+    if (!target) return eve::editing::applied<void>();
+    boundTargetId_    = std::move(preparedId);
+    targetGeneration_ = nextDirectTargetGeneration_++;
+    targetOwner_      = std::move(target);
+    target_           = targetOwner_.get();
+    return eve::editing::applied<void>();
+}
+
+Result<void> EditorSession::bindTrackedTarget(IEditableTarget& target, std::weak_ptr<void> lifetime,
+                                              EditorTargetCoordinator& coordinator, std::uint64_t generation) {
+    auto identity = prepareBindingIdentity(target);
+    if (!identity.ok()) return Result<void>::failure(identity.status());
+    auto preparedId = std::move(identity).takeValue();
+    auto released   = releaseTargetBinding();
+    if (!released.ok()) return released;
     target_                = &target;
-    boundTargetId_         = TargetId(target.targetId());
+    boundTargetId_         = std::move(preparedId);
     targetLifetime_        = std::move(lifetime);
     targetLifetimeTracked_ = true;
     targetGeneration_      = generation;
     targetCoordinator_     = &coordinator;
+    return eve::editing::applied<void>();
 }
 
-void EditorSession::releaseTargetBinding() {
+Result<void> EditorSession::releaseTargetBinding() {
+    const auto epoch = reserveTargetBindingEpoch();
+    if (!epoch)
+        return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.target.binding-epoch-exhausted"),
+                                          "The editor session has exhausted its target binding epochs");
+    if (transactions_.isActive()) {
+        auto discarded = transactions_.rollbackTransaction();
+        if (!discarded.ok()) return discarded;
+    }
     transactions_.clear();
     clearRetainedPlans();
     if (targetCoordinator_) targetCoordinator_->detach(*this);
@@ -321,14 +379,21 @@ void EditorSession::releaseTargetBinding() {
     targetLifetimeTracked_ = false;
     targetGeneration_      = 0;
     targetCoordinator_     = nullptr;
+    targetBindingEpoch_    = epoch;
+    targetOwner_.reset();
+    return eve::editing::applied<void>();
 }
 
-void EditorSession::clearTarget() { releaseTargetBinding(); }
+void EditorSession::clearTarget() {
+    auto released = releaseTargetBinding();
+    if (!released.ok()) throw std::runtime_error("Cannot clear editor target: preview rollback failed");
+}
 
-void EditorSession::invalidateTrackedTarget(EditorTargetCoordinator& coordinator, const TargetId& target,
-                                            std::uint64_t generation) {
-    if (targetCoordinator_ != &coordinator || boundTargetId_ != target || targetGeneration_ != generation) return;
-    releaseTargetBinding();
+Result<void> EditorSession::invalidateTrackedTarget(EditorTargetCoordinator& coordinator, const TargetId& target,
+                                                    std::uint64_t generation) {
+    if (targetCoordinator_ != &coordinator || boundTargetId_ != target || targetGeneration_ != generation)
+        return eve::editing::noOp();
+    return releaseTargetBinding();
 }
 
 void EditorSession::coordinatorDestroyed(EditorTargetCoordinator& coordinator) noexcept {
@@ -344,6 +409,7 @@ void EditorSession::coordinatorDestroyed(EditorTargetCoordinator& coordinator) n
     targetLifetimeTracked_ = false;
     targetGeneration_      = 0;
     targetCoordinator_     = nullptr;
+    targetBindingEpoch_    = reserveTargetBindingEpoch();
 }
 
 IEditableTarget* EditorSession::target() const {
@@ -599,8 +665,15 @@ EditorSession::~EditorSession() noexcept {
         deactivateCurrent();
     } catch (...) {
     }
+    // Always detach, even when rollback fails: the coordinator must not retain a dead session.
+    if (targetCoordinator_) {
+        targetCoordinator_->detach(*this);
+        targetCoordinator_ = nullptr;
+    }
     try {
-        releaseTargetBinding();
+        auto released = releaseTargetBinding();
+        if (!released.ok())
+            released.ignore("Session destruction retains owned target until pending commands are destroyed");
     } catch (...) {
     }
 }

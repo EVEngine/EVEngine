@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include "physics/backend/SimulationBackend.h"
@@ -11,6 +12,9 @@ namespace eve::physics {
 
 class DistanceField3D;
 class World3D;
+
+/** @brief Maximum particles supported by construction and topology edits. */
+inline constexpr int kMaximumRopeParticles = 100000;
 
 /** @brief Result of a topology-changing rope operation. */
 enum class RopeTopologyChange { Changed, Unchanged };
@@ -43,14 +47,15 @@ public:
     };
     /**
      * @brief Creates a straight rope including both endpoints.
-     * @param particleCount Number of particles, at least two.
+     * @param particleCount Number of particles, from two through kMaximumRopeParticles.
      * @param startX Start point X in meters.
      * @param startY Start point Y in meters.
      * @param startZ Start point Z in meters.
      * @param endX End point X in meters.
      * @param endY End point Y in meters.
      * @param endZ End point Z in meters.
-     * @throws eve::Exception when inputs are invalid.
+     * @throws eve::Exception when inputs are invalid or the endpoint span exceeds the solver range.
+     * @cost Linear in particle count. Allocate once and reuse for subsequent steps.
      */
     Rope3D(int particleCount, float startX, float startY, float startZ, float endX, float endY, float endZ);
 
@@ -132,14 +137,14 @@ public:
     eve::Result<RopeColliderChange> removeCollider(RopeColliderId id);
     /** @brief Removes every rope-owned analytic collider. */
     void clearColliders() { colliders_.clear(); }
-    /** @brief Attaches a borrowed rigid-body world for mesh/shape collision and reaction impulses. */
-    void setCollideWorld(World3D* world) { world_ = world; }
-    /** @brief Returns the borrowed rigid-body collision world, or null. */
-    [[nodiscard]] World3D* getCollideWorld() const { return world_; }
-    /** @brief Attaches a borrowed signed-distance field for static environment collision. */
-    void setCollideSdf(DistanceField3D* field) { sdf_ = field; }
-    /** @brief Returns the borrowed signed-distance collision field, or null. */
-    [[nodiscard]] DistanceField3D* getCollideSdf() const { return sdf_; }
+    /** @brief Observe a rigid-body world on its owner thread; null detaches it. */
+    void setCollideWorld(World3D* world);
+    /** @brief Return a borrow valid until detachment or owner destruction, or null. */
+    [[nodiscard]] World3D* getCollideWorld() const { return worldLifetime_.expired() ? nullptr : world_; }
+    /** @brief Observe a signed-distance field on its owner thread; null detaches it. */
+    void setCollideSdf(DistanceField3D* field);
+    /** @brief Return a borrow valid until detachment or owner destruction, or null. */
+    [[nodiscard]] DistanceField3D* getCollideSdf() const { return sdfLifetime_.isAlive() ? sdf_ : nullptr; }
     /** @brief Enables swept-sphere continuous collision against World3D and SDF geometry. */
     void setContinuousCollision(bool enabled) { continuousCollision_ = enabled; }
     /** @brief Reports whether continuous collision is enabled. */
@@ -254,6 +259,7 @@ private:
 
     [[nodiscard]] bool validParticle(int index) const noexcept;
     [[nodiscard]] bool validElement(int index) const noexcept;
+    void               advanceParticles(float dt, int substeps, int iterations);
     void               integrate(float dt);
     void               solveStretch(float dt);
     void               solveBend(float dt);
@@ -293,6 +299,8 @@ private:
     std::vector<Collider> colliders_;
     World3D*              world_                = nullptr;
     DistanceField3D*      sdf_                  = nullptr;
+    std::weak_ptr<const void> worldLifetime_;
+    LifetimeWitness           sdfLifetime_;
     bool                  continuousCollision_  = true;
     float                 collisionRestitution_ = 0.f;
     bool                  tearingEnabled_       = false;

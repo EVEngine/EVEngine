@@ -21,33 +21,10 @@ persist tdSharp = 4.0
 persist tdYaw = 0.55
 persist tdPitch = 0.28
 persist tdOrbit = true
-persist tdTime = 0.0
 persist tdStatus = "triplanar"
 persist tdFrame = 0
 persist tdShotSaved = false
 persist tdCapturePath = ""
-persist tdKeyEdge = {}
-
-function clampf(v, a, b) {
-    if (v < a) return a;
-    if (v > b) return b;
-    return v;
-}
-
-function hasKeyboard() {
-    return "keyboard" in getroottable() && keyboard != null;
-}
-
-function tdKeyDown(name) {
-    return hasKeyboard() && keyboard.isDown(name);
-}
-
-function tdKeyJust(name) {
-    local down = tdKeyDown(name);
-    local was = (name in tdKeyEdge) ? tdKeyEdge[name] : false;
-    tdKeyEdge[name] <- down;
-    return down && !was;
-}
 
 function updateCamera() {
     local dist = 5.2;
@@ -167,7 +144,6 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    tdTime += dt;
     tdFrame += 1;
     tdDecal.update(dt);
 
@@ -178,34 +154,34 @@ eve_update = function(dt) {
         }
     }
 
-    if (tdKeyJust("t") || tdKeyJust("T")) {
+    if (key_just_pressed("t")) {
         if (tdMode == "triplanar") tdMode = "planar";
         else tdMode = "triplanar";
         applyProjection();
         print("[triplanar-decal] " + tdStatus + "\n");
     }
-    if (tdKeyJust("[")) {
+    if (key_just_pressed("[")) {
         tdSharp = clampf(tdSharp - 1.0, 1.0, 32.0);
         applyProjection();
         print("[triplanar-decal] " + tdStatus + "\n");
     }
-    if (tdKeyJust("]")) {
+    if (key_just_pressed("]")) {
         tdSharp = clampf(tdSharp + 1.0, 1.0, 32.0);
         applyProjection();
         print("[triplanar-decal] " + tdStatus + "\n");
     }
-    if (tdKeyJust("o") || tdKeyJust("O")) {
+    if (key_just_pressed("o")) {
         tdOrbit = !tdOrbit;
     }
-    if (tdKeyJust("r") || tdKeyJust("R")) {
+    if (key_just_pressed("r")) {
         tdYaw = 0.55;
         tdPitch = 0.28;
         tdOrbit = true;
     }
-    if (tdKeyDown("a") || tdKeyDown("A")) tdYaw -= dt * 1.1;
-    if (tdKeyDown("d") || tdKeyDown("D")) tdYaw += dt * 1.1;
-    if (tdKeyDown("w") || tdKeyDown("W")) tdPitch = clampf(tdPitch + dt * 0.8, -0.2, 1.2);
-    if (tdKeyDown("s") || tdKeyDown("S")) tdPitch = clampf(tdPitch - dt * 0.8, -0.2, 1.2);
+    if (keyboard.isDown("a")) tdYaw -= dt * 1.1;
+    if (keyboard.isDown("d")) tdYaw += dt * 1.1;
+    if (keyboard.isDown("w")) tdPitch = clampf(tdPitch + dt * 0.8, -0.2, 1.2);
+    if (keyboard.isDown("s")) tdPitch = clampf(tdPitch - dt * 0.8, -0.2, 1.2);
 
     if (tdOrbit) tdYaw += dt * 0.25;
     updateCamera();

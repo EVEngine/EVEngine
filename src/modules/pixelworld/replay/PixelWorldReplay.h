@@ -71,7 +71,7 @@ public:
 
     /**
      * @brief Capture a checkpoint from the synchronously borrowed world.
-     * @remarks The world is not retained or mutated. Checkpoint Tick must increase.
+     * @remarks The world is not retained or mutated. Checkpoint Tick must be positive and increase.
      */
     [[nodiscard]] eve::Result<void> captureCheckpoint(const eve::pixelworld::PixelWorld& world);
 
@@ -79,6 +79,7 @@ public:
      * @brief Replay into an empty target through `throughTick` and verify checkpoints.
      * @return A matched receipt or the first Tick/Chunk divergence. Malformed log or
      * non-empty target is a structured failure and leaves admission state unchanged.
+     * @cost Validates all recorded commands, then simulates each Tick through the requested Tick.
      * @remarks The target is mutated after validation succeeds; operational failure
      * during replay may leave it at the last fully committed Tick.
      */
@@ -109,6 +110,8 @@ public:
     [[nodiscard]] std::span<const PixelReplayCheckpoint> checkpoints() const noexcept { return checkpoints_; }
 
 private:
+    [[nodiscard]] eve::Result<void>    appendCheckpoint(PixelReplayCheckpoint checkpoint);
+    std::size_t                        chunkDigestCount_ = 0;
     std::vector<PixelReplayEntry> entries_;
     std::vector<PixelReplayCheckpoint> checkpoints_;
 };

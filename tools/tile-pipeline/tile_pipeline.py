@@ -12,110 +12,29 @@ import argparse
 import importlib.util
 import json
 import re
-import struct
 import sys
-import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-PNG_SIG = b"\x89PNG\r\n\x1a\n"
+from PIL import Image
+
 Stage = Callable[["PipelineContext", dict[str, Any]], None]
 
 
-def _chunk(kind: bytes, payload: bytes) -> bytes:
-    return (struct.pack(">I", len(payload)) + kind + payload +
-            struct.pack(">I", zlib.crc32(kind + payload) & 0xFFFFFFFF))
-
-
 def read_png(path: Path) -> tuple[int, int, bytes]:
-    data = path.read_bytes()
-    if data[:8] != PNG_SIG:
-        raise ValueError(f"{path}: not a PNG")
-    pos, width, height, bit_depth, color_type = 8, 0, 0, 0, 0
-    compressed = bytearray()
-    palette = b""
-    palette_alpha = b""
-    while pos < len(data):
-        length = struct.unpack(">I", data[pos:pos + 4])[0]
-        kind = data[pos + 4:pos + 8]
-        payload = data[pos + 8:pos + 8 + length]
-        if kind == b"IHDR":
-            width, height, bit_depth, color_type = struct.unpack(">IIBB", payload[:10])
-        elif kind == b"IDAT":
-            compressed += payload
-        elif kind == b"PLTE":
-            palette = payload
-        elif kind == b"tRNS":
-            palette_alpha = payload
-        elif kind == b"IEND":
-            break
-        pos += length + 12
-    if bit_depth != 8 or color_type not in (0, 2, 3, 4, 6):
-        raise ValueError(f"{path}: requires 8-bit gray/RGB/palette/RGBA PNG")
-    if color_type == 3 and not palette:
-        raise ValueError(f"{path}: palette PNG has no PLTE chunk")
-    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[color_type]
-    stride = width * channels
-    encoded = zlib.decompress(compressed)
-    decoded = bytearray(width * height * channels)
-    previous = bytearray(stride)
-    cursor = 0
-    for row in range(height):
-        filter_type = encoded[cursor]
-        cursor += 1
-        line = bytearray(encoded[cursor:cursor + stride])
-        cursor += stride
-        for i in range(stride):
-            left = line[i - channels] if i >= channels else 0
-            up = previous[i]
-            upper_left = previous[i - channels] if i >= channels else 0
-            if filter_type == 1:
-                line[i] = (line[i] + left) & 255
-            elif filter_type == 2:
-                line[i] = (line[i] + up) & 255
-            elif filter_type == 3:
-                line[i] = (line[i] + ((left + up) // 2)) & 255
-            elif filter_type == 4:
-                estimate = left + up - upper_left
-                distances = (abs(estimate - left), abs(estimate - up), abs(estimate - upper_left))
-                predictor = (left, up, upper_left)[distances.index(min(distances))]
-                line[i] = (line[i] + predictor) & 255
-            elif filter_type != 0:
-                raise ValueError(f"{path}: unsupported PNG filter {filter_type}")
-        decoded[row * stride:(row + 1) * stride] = line
-        previous = line
-    rgba = bytearray(width * height * 4)
-    for index in range(width * height):
-        if channels == 4:
-            rgba[index * 4:index * 4 + 4] = decoded[index * 4:index * 4 + 4]
-        elif channels == 3:
-            rgba[index * 4:index * 4 + 3] = decoded[index * 3:index * 3 + 3]
-            rgba[index * 4 + 3] = 255
-        elif channels == 2:
-            gray, alpha = decoded[index * 2:index * 2 + 2]
-            rgba[index * 4:index * 4 + 4] = bytes((gray, gray, gray, alpha))
-        elif color_type == 3:
-            palette_index = decoded[index]
-            start = palette_index * 3
-            alpha = palette_alpha[palette_index] if palette_index < len(palette_alpha) else 255
-            rgba[index * 4:index * 4 + 4] = palette[start:start + 3] + bytes((alpha,))
-        else:
-            gray = decoded[index]
-            rgba[index * 4:index * 4 + 4] = bytes((gray, gray, gray, 255))
-    return width, height, bytes(rgba)
+    with Image.open(path, formats=["PNG"]) as image:
+        image.load()
+        rgba = image.convert("RGBA")
+        return rgba.width, rgba.height, rgba.tobytes()
 
 
 def write_png(path: Path, width: int, height: int, rgba: bytes) -> None:
-    raw = bytearray()
-    stride = width * 4
-    for row in range(height):
-        raw.append(0)
-        raw += rgba[row * stride:(row + 1) * stride]
-    header = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    if width <= 0 or height <= 0 or len(rgba) != width * height * 4:
+        raise ValueError("PNG dimensions and RGBA byte count must agree")
+    image = Image.frombytes("RGBA", (width, height), rgba)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(PNG_SIG + _chunk(b"IHDR", header) +
-                     _chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + _chunk(b"IEND", b""))
+    image.save(path, format="PNG", compress_level=9)
 
 
 @dataclass
@@ -179,14 +98,8 @@ def stage_scan(context: PipelineContext, options: dict[str, Any]) -> None:
 
 
 def _alpha_bounds(width: int, height: int, rgba: bytes, threshold: int) -> tuple[int, int, int, int]:
-    xs: list[int] = []
-    ys: list[int] = []
-    for y in range(height):
-        for x in range(width):
-            if rgba[(y * width + x) * 4 + 3] > threshold:
-                xs.append(x)
-                ys.append(y)
-    return (min(xs), min(ys), max(xs) + 1, max(ys) + 1) if xs else (0, 0, 1, 1)
+    alpha = Image.frombytes("RGBA", (width, height), rgba).getchannel("A")
+    return alpha.point(lambda value: 255 if value > threshold else 0).getbbox() or (0, 0, 1, 1)
 
 
 def stage_analyze(context: PipelineContext, options: dict[str, Any]) -> None:
@@ -325,7 +238,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         context = run(args.config, args.output)
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
+    except (OSError, ValueError, KeyError) as error:
         print(f"tile-pipeline: {error}", file=sys.stderr)
         return 1
     for name, path in context.artifacts.items():

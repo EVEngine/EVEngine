@@ -25,6 +25,7 @@
 #include <chrono>
 #include <cstring>
 #include <fstream>
+#include <memory>
 #include <string>
 
 #if defined(_WIN32)
@@ -127,7 +128,6 @@ EM_JS(int, startBrowserDecode, (const void* bytes, int size), {
         const store = globalThis.eveSoundDecode ||= { next: 1, requests: new Map(), context: null };
         const id = store.next++;
         const request = { status: 0, pcm: null, rate: 0, channels: 0 };
-        store.requests.set(id, request);
         const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
         if (!Context) throw new Error('Web Audio is unavailable');
         store.context ||= new Context();
@@ -153,6 +153,7 @@ EM_JS(int, startBrowserDecode, (const void* bytes, int size), {
             request.channels = channels;
             request.status = 1;
         }).catch((error) => { console.error('[Sound] Browser decode failed', error); request.status = -1; });
+        store.requests.set(id, request);
         return id;
     } catch (error) {
         console.error('[Sound] Browser decode could not start', error);
@@ -204,12 +205,12 @@ std::unique_ptr<medialoader::Decoder> tryMake(const char *data, size_t size, int
 }  // namespace
 
 Decoder *Sound::newDecoder(Data *data, int bufferSize) {
+    if (bufferSize <= 0) throw eve::Exception("Sound decoder buffer size must be positive");
     if (data == nullptr || data->getData() == nullptr || data->getSize() == 0)
         throw eve::Exception("Cannot decode empty sound data");
 
 #if defined(__EMSCRIPTEN__)
-    if (data->getSize() > static_cast<std::size_t>(0x7fffffff) || bufferSize <= 0)
-        throw eve::Exception("Browser audio data is too large or buffer size is invalid");
+    if (data->getSize() > static_cast<std::size_t>(0x7fffffff)) throw eve::Exception("Browser audio data is too large");
     const int id = startBrowserDecode(data->getData(), static_cast<int>(data->getSize()));
     if (id < 0) throw eve::Exception("Could not start browser audio decode");
     const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
@@ -267,7 +268,7 @@ Decoder *Sound::newDecoder(Data *data, int bufferSize) {
 
     auto impl = tryByExt(ext);
     if (!impl) {
-        if (!impl) impl = tryMake<medialoader::WaveDecoder>(ptr, size, bufferSize);
+        impl = tryMake<medialoader::WaveDecoder>(ptr, size, bufferSize);
         if (!impl) impl = tryMake<medialoader::VorbisDecoder>(ptr, size, bufferSize);
         if (!impl) impl = tryMake<medialoader::Mpg123Decoder>(ptr, size, bufferSize);
         if (!impl) impl = tryMake<medialoader::FLACDecoder>(ptr, size, bufferSize);
@@ -288,8 +289,8 @@ SoundData *Sound::newSoundDataFromDecoder(Decoder *decoder) {
     std::vector<uint8_t> pcm;
     while (!decoder->isFinished()) {
         int n = decoder->decode();
-        if (n <= 0)
-            break;
+        if (n < 0 || (n == 0 && !decoder->isFinished())) throw eve::Exception("Could not fully decode sound data");
+        if (n == 0) break;
         auto *buf = static_cast<const uint8_t *>(decoder->getBuffer());
         pcm.insert(pcm.end(), buf, buf + n);
     }
@@ -299,15 +300,8 @@ SoundData *Sound::newSoundDataFromDecoder(Decoder *decoder) {
 }
 
 SoundData *Sound::newSoundData(Data *data) {
-    Decoder *dec = newDecoder(data);
-    try {
-        SoundData *sd = newSoundDataFromDecoder(dec);
-        delete dec;
-        return sd;
-    } catch (...) {
-        delete dec;
-        throw;
-    }
+    const std::unique_ptr<Decoder> decoder(newDecoder(data));
+    return newSoundDataFromDecoder(decoder.get());
 }
 
 SoundData *Sound::newSoundDataFromFile(std::string path) {
@@ -317,15 +311,20 @@ SoundData *Sound::newSoundDataFromFile(std::string path) {
     eve::Resource *resource = eve::ResourceManager::getInstance().get(path);
     if (!resource)
         throw eve::Exception("Could not load sound file: %s", path.c_str());
-    return static_cast<SoundData *>(resource);
+    auto *sound = dynamic_cast<SoundData *>(resource);
+    if (!sound) throw eve::Exception("Resource is not sound data: %s", path.c_str());
+    return sound;
 }
 
 SoundData *Sound::newSoundDataEmpty(int samples, int rate, int bitDepth, int channels) {
     if (samples < 0)
         throw eve::Exception("Invalid sample count");
-    size_t bytes = static_cast<size_t>(samples) * static_cast<size_t>(bitDepth / 8) * static_cast<size_t>(channels);
-    std::vector<uint8_t> pcm(bytes, 0);
-    return new SoundData(std::move(pcm), rate, bitDepth, channels);
+    auto       sound      = std::make_unique<SoundData>(std::vector<uint8_t>{}, rate, bitDepth, channels);
+    const auto frameSize  = sound->frameSize();
+    const auto frameCount = static_cast<std::size_t>(samples);
+    if (frameCount > sound->pcm.max_size() / frameSize) throw eve::Exception("Sound buffer is too large");
+    sound->pcm.resize(frameCount * frameSize, 0);
+    return sound.release();
 }
 
 void Sound::expose(ssq::Table& table) {

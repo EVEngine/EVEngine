@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <exception>
 #include <functional>
 #include <memory>
 #include <utility>
@@ -976,6 +977,21 @@ AnimClip* AnimClip::retargetWithProfile(const AnimSkeleton* sourceSkeleton, cons
         profile->interactionCorrectionCount_ = 0;
     }
     return out.release();
+}
+
+Result<void> AnimClip::replaceRotationTracks(AnimClip&& candidate) {
+    if (this == &candidate) return Result<void>::success(Status::success(StatusCode::NoOp));
+    if (candidate.duration_ > duration_)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                       "rotation tracks exceed the clip duration", "rotations"));
+    try {
+        if (tracks_.size() < candidate.tracks_.size()) tracks_.resize(candidate.tracks_.size());
+    } catch (const std::exception& error) {
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, error.what(), "rotations"));
+    }
+    for (std::size_t bone = 0; bone < candidate.tracks_.size(); ++bone)
+        tracks_[bone].rotations = std::move(candidate.tracks_[bone].rotations);
+    return Result<void>::success(Status::success(StatusCode::Applied));
 }
 
 void AnimClip::adopt(AnimClip& other) {

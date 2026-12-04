@@ -46,8 +46,8 @@ function reloadPreviewShader() {
         reloadMessage = "shader reloaded";
         print("[shader-preview] reload applied\n");
     } else {
-        reloadMessage = "GLSL reload failed; showing committed SPIR-V";
-        local detail = result.status;
+        reloadMessage = "GLSL reload failed; keeping last accepted shader";
+        local detail = result.status.summary;
         if (result.diagnostics.len() > 0) detail = result.diagnostics[0].message;
         print("[shader-preview] " + detail + "\n");
     }

@@ -5,8 +5,13 @@ small stage protocol and the `eve.tileset/1` output contract; each game owns its
 pipeline JSON, stage order, metadata rules and optional Python plugins.
 
 ```powershell
+python -m pip install -r tools/tile-pipeline/requirements.txt
 python tools/tile-pipeline/tile_pipeline.py path/to/tile-pipeline.json
 ```
+
+PNG decoding, transparency and encoding use Pillow, the same image dependency
+used by the repository's source-quality tools. Pipeline stages keep the owning
+RGBA byte-buffer contract; projects can still replace stages independently.
 
 Built-in stages are deliberately small:
 

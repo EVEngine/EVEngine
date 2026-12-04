@@ -24,12 +24,12 @@ make run/<platform>-debug GAME=examples/mesh-impact-lab
 2. `procgen.newMeshDeformationSession()` 持有该网格；`applyImpact()` 用命中点与法向
    冲量做塑性凹陷，`currentMeshResult()` 取回快照并 `procgen.uploadMesh()` 上传。
 3. 静态目标体（2.8×4.4×2.8）开启命中事件，动态球体弹丸在 X 方向以 12 m/s 射出。
-4. 命中冲量超过 `0.05` 时应用损伤，并隐藏弹丸；随后在第 45 帧之后保存截图。
+4. 首次命中冲量达到 `0.05` 时应用损伤，并隐藏弹丸。第 45 帧之后尝试保存一次截图。
 
 成功标记：
 
 - 控制台打印 `MESH_IMPACT_LAB_PASS impulse=... colliderPolicy=deferred impact=bounded`
-- 当前目录写出 `mesh-impact-lab.png`
+- 截图保存成功时，当前目录写出 `mesh-impact-lab-capture.png`
 
 ## 文件
 
@@ -37,7 +37,7 @@ make run/<platform>-debug GAME=examples/mesh-impact-lab
 |---|---|
 | `main.nut` | 全部逻辑：配方、修饰图、物理世界、命中消费与截图 |
 | `config.nut` | 引擎 `config`：1100×700、`hotReload = true` |
-| `mesh-impact-lab.png` | 期望产出的画面（示例自带参考图） |
+| `mesh-impact-lab.png` | 示例自带参考图 |
 
 ## 契约
 

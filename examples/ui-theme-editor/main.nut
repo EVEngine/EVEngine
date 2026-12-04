@@ -5,7 +5,7 @@ persist themeUi = {
     workspace = null, themes = null,
     status = "Loading theme catalog...",
     undoWas = false, redoWas = false,
-    frame = 0, screenshotSaved = false,
+    listRevision = -1, listActiveId = "",
 };
 
 function requireResult(result, context) {
@@ -151,31 +151,46 @@ function handleUiEvents() {
     local changed = ui.consumeChange();
     while (changed != "") {
         local event = eventParts(changed); local id = event[1];
-        local result = { ok = true, status = { summary = "" } };
-        if (id == "button-color") result = commitColor("button-color", "color.button");
-        else if (id == "window-color") result = commitColor("window-color", "color.windowBg");
+        if (event[0] != "ui.inspector" ||
+            (id != "button-color" && id != "window-color" &&
+             id != "frame-rounding" && id != "font-scale")) {
+            changed = ui.consumeChange();
+            continue;
+        }
+        ui.select("ui.inspector");
+        local result;
+        if (id == "button-color") result = commitColor(id, "color.button");
+        else if (id == "window-color") result = commitColor(id, "color.windowBg");
         else if (id == "frame-rounding")
-            result = themeUi.themes.setFloat("geometry.frameRounding", ui.getValue("frame-rounding"));
-        else if (id == "font-scale")
-            result = themeUi.themes.setFloat("typography.fontScale", ui.getValue("font-scale"));
-        if (id == "button-color" || id == "window-color" ||
-            id == "frame-rounding" || id == "font-scale")
-            themeUi.status = result.ok ? id + " committed · revision " + themeUi.themes.getRevision()
-                                       : result.status.summary;
+            result = themeUi.themes.setFloat("geometry.frameRounding", ui.getValue(id));
+        else result = themeUi.themes.setFloat("typography.fontScale", ui.getValue(id));
+        themeUi.status = result.ok ? id + " committed · revision " + themeUi.themes.getRevision()
+                                   : result.status.summary;
         changed = ui.consumeChange();
     }
 }
 
 function updateKeyboardShortcuts() {
     local control = keyboard.isDown("lctrl") || keyboard.isDown("rctrl") || keyboard.isDown("ctrl");
-    local undo = control && (keyboard.isDown("z") || keyboard.isDown("Z"));
-    local redo = control && (keyboard.isDown("y") || keyboard.isDown("Y"));
+    local undo = control && keyboard.isDown("z");
+    local redo = control && keyboard.isDown("y");
     if (undo && !themeUi.undoWas) applyHistory("undo");
     if (redo && !themeUi.redoWas) applyHistory("redo");
     themeUi.undoWas = undo; themeUi.redoWas = redo;
 }
 
 function updateLabels() {
+    local revision = themeUi.themes.getRevision();
+    local activeId = themeUi.themes.getActiveId();
+    if (revision != themeUi.listRevision || activeId != themeUi.listActiveId) {
+        ui.beginBuild();
+        ui.beginWindow("Themes", "root");
+        panelThemes();
+        ui.end();
+        if (!ui.remountBuildAs("ui.themes")) throw "Cannot refresh theme list";
+        themeUi.listRevision = revision;
+        themeUi.listActiveId = activeId;
+    }
     ui.select("ui.preview");
     ui.setText("preview-status", format("%s  rev %d / preview %d  runtime %s",
         themeUi.themes.getSelectedId(), themeUi.themes.getRevision(),
@@ -212,9 +227,4 @@ eve_update = function(dt) {
 eve_render = function() {
     gfx.clear();
     ui.beginFrameAndRender();
-    themeUi.frame += 1;
-    if (!themeUi.screenshotSaved && themeUi.frame > 90 && gfx.saveFramePng("ui-theme-editor.png")) {
-        themeUi.screenshotSaved = true;
-        print("ui-theme-editor: saved ui-theme-editor.png\n");
-    }
 };

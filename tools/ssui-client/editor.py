@@ -48,7 +48,10 @@ class Engine:
         self.process.stdin.flush()
         deadline = time.monotonic() + 30
         while True:
-            response = self.responses.get(timeout=max(.01, deadline-time.monotonic()))
+            try:
+                response = self.responses.get(timeout=max(0, deadline-time.monotonic()))
+            except queue.Empty as exc:
+                raise TimeoutError('EVEngine response timeout') from exc
             if response is None:
                 raise RuntimeError('EVEngine exited')
             if response.get('id') == request_id:
@@ -69,13 +72,21 @@ class Engine:
             return text
 
     def close(self):
-        if self.process.poll() is None:
+        try:
+            if self.process.poll() is None:
+                self.process.stdin.close()
+                try:
+                    self.process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    self.process.terminate()
+                    try:
+                        self.process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        self.process.kill()
+                        self.process.wait()
+        finally:
             self.process.stdin.close()
-            try:
-                self.process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                self.process.terminate()
-                self.process.wait(timeout=5)
+            self.process.stdout.close()
         return self.process.returncode
 
 

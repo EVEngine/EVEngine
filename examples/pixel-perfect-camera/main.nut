@@ -7,24 +7,19 @@ persist cam3 = null
 persist ctrl = null
 persist cam2 = null
 persist tiles = []
-persist hudReady = false
+persist tileMesh = null
 persist nudgeX = 0.0
 persist status = "pixel ortho ready"
-persist pulse = 0.0
-persist keyLeftWas = false
-persist keyRightWas = false
-persist keySnapWas = false
-persist keyResetWas = false
+local viewportW = 0
+local viewportH = 0
 
 local REF_W = 320
 local REF_H = 180
 local PPU = 16.0
 local GRID = 8
 
-function makeCube(r, g, b) {
+function makeCube() {
     local ent = eve.Renderable3D();
-    ent.setMesh(gfx.newMeshCube(1.0));
-    ent.setTint(r, g, b, 1.0);
     ent.setMetallic(0.05);
     ent.setRoughness(0.85);
     ent.setCastShadow(false);
@@ -33,7 +28,7 @@ function makeCube(r, g, b) {
 }
 
 function rebuildGrid() {
-    tiles = [];
+    if (tileMesh == null) tileMesh = gfx.newMeshCube(1.0);
     for (local z = 0; z < GRID; z += 1) {
         for (local x = 0; x < GRID; x += 1) {
             local checker = ((x + z) % 2) == 0;
@@ -42,25 +37,32 @@ function rebuildGrid() {
             local b = checker ? 0.22 : 0.88;
             if (x == 3 && z == 3) { r = 0.15; g = 0.95; b = 0.45; }
             if (x == 4 && z == 3) { r = 0.95; g = 0.25; b = 0.35; }
-            local cube = makeCube(r, g, b);
+            local index = z * GRID + x;
+            if (index == tiles.len()) tiles.push(makeCube());
+            local cube = tiles[index];
+            cube.setMesh(tileMesh);
+            cube.setVisible(true);
+            cube.setTint(r, g, b, 1.0);
             cube.setScale(0.92, 0.35, 0.92);
             cube.setPosition(x.tofloat() - GRID.tofloat() * 0.5 + 0.5,
                              0.175,
                              z.tofloat() - GRID.tofloat() * 0.5 + 0.5);
-            tiles.push(cube);
         }
     }
+    for (local i = GRID * GRID; i < tiles.len(); ++i) tiles[i].setVisible(false);
 }
 
 function applyPixelOrtho() {
     local viewW = gfx.getWidth();
     local viewH = gfx.getHeight();
     local result = cam3.setPixelOrthographic(PPU, viewW, viewH, REF_W, REF_H);
-    if (!result.ok) throw result.status.describe();
+    if (!result.ok) throw result.status.summary;
     local hud = cam2.setPixelConfig(1.0, REF_W, REF_H);
-    if (!hud.ok) throw hud.status.describe();
+    if (!hud.ok) throw hud.status.summary;
     local applied = cam2.applyPixelPerfect(viewW, viewH);
-    if (!applied.ok) throw applied.status.describe();
+    if (!applied.ok) throw applied.status.summary;
+    viewportW = viewW;
+    viewportH = viewH;
     status = "scale=" + cam3.getPixelScale() + " orthoH=" + cam3.getOrthoHeight() +
              " zoom2d=" + cam2.getZoom();
 }
@@ -68,7 +70,6 @@ function applyPixelOrtho() {
 function placeCamera() {
     local cx = nudgeX;
     ctrl.setTarget(cx, 0.0, 0.0);
-    ctrl.setRadius(14.0);
     ctrl.setOrthoHeight(cam3.getOrthoHeight());
     ctrl.snap();
     cam3.snapToPixelGrid(gfx.getWidth(), gfx.getHeight());
@@ -115,60 +116,43 @@ eve_init <- function() {
     ctrl.setCamera(cam3);
     ctrl.setMode("ortho");
     ctrl.setSmooth(0.0);
+    ctrl.setRadius(14.0);
 
     cam2 = eve.Camera2D();
     cam2.setPosition(160.0, 90.0);
     cam2.setPixelSnap(true);
 
-    if (tiles.len() == 0) rebuildGrid();
+    rebuildGrid();
     applyPixelOrtho();
     placeCamera();
-    hudReady = true;
     print("PIXEL_PERFECT_CAMERA_READY " + status + "\n");
 };
 
 eve_update <- function(dt) {
-    pulse += dt;
-    local left = keyboard.isDown("a") || keyboard.isDown("left");
-    local right = keyboard.isDown("d") || keyboard.isDown("right");
-    local snap = keyboard.isDown("s");
-    local reset = keyboard.isDown("r");
-    if (left && !keyLeftWas) {
-        nudgeX -= 0.3;
-        placeCamera();
-        status = "nudged left x=" + cam3.getEyeX();
-    }
-    if (right && !keyRightWas) {
-        nudgeX += 0.3;
-        placeCamera();
-        status = "nudged right x=" + cam3.getEyeX();
-    }
-    if (snap && !keySnapWas) {
-        cam3.snapToPixelGrid(gfx.getWidth(), gfx.getHeight());
-        status = "manual snap x=" + cam3.getEyeX();
-    }
-    if (reset && !keyResetWas) {
-        nudgeX = 0.0;
+    local left = key_just_pressed("a", "left");
+    local right = key_just_pressed("d", "right");
+    local snap = key_just_pressed("s");
+    local reset = key_just_pressed("r");
+    local resized = gfx.getWidth() != viewportW || gfx.getHeight() != viewportH;
+    if (reset) nudgeX = 0.0;
+    else nudgeX += (right ? 0.3 : 0.0) - (left ? 0.3 : 0.0);
+    if (resized || reset) {
         applyPixelOrtho();
-        placeCamera();
-        status = "reset scale=" + cam3.getPixelScale();
     }
-    keyLeftWas = left;
-    keyRightWas = right;
-    keySnapWas = snap;
-    keyResetWas = reset;
-    ctrl.update(dt);
-    // Controller rewrite of eye/target runs after snap(); re-align to the pixel grid.
-    cam3.snapToPixelGrid(gfx.getWidth(), gfx.getHeight());
+    if (resized || reset || left || right || snap) {
+        placeCamera();
+        print("pixel-perfect camera x=" + cam3.getEyeX() + " scale=" + cam3.getPixelScale() + "\n");
+    }
 };
 
 eve_render <- function() {
     gfx.clear();
     gfx.render3D();
-    if (hudReady) drawPixelHud();
+    drawPixelHud();
 };
 
 eve_reload <- function() {
-    tiles = [];
-    eve_init();
+    rebuildGrid();
+    applyPixelOrtho();
+    placeCamera();
 };

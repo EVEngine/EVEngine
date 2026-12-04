@@ -4,6 +4,10 @@
 
 #include <memory>
 
+namespace eve::editing {
+class PlannedCommandRegistration;
+}
+
 namespace eve::biome_editor {
 
 /**
@@ -25,6 +29,7 @@ public:
 private:
     class TargetFactory;
     std::unique_ptr<TargetFactory> factory_;
+    std::unique_ptr<editing::PlannedCommandRegistration> commands_;
 };
 
 }  // namespace eve::biome_editor

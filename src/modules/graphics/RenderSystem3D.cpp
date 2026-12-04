@@ -15,6 +15,7 @@
 #include "graphics/ContactShadow.h"
 #include "graphics/DepthPyramid.h"
 #include "graphics/DiffuseLightProbeRegistry.h"
+#include "graphics/DirectionalLightInternal.h"
 #include "graphics/GlobalIllumination.h"
 #include "graphics/Graphics.h"
 #include "graphics/IRayTracing.h"
@@ -584,9 +585,7 @@ float Camera3D::getScreenRayDirY() { return data()->screenRayDy; }
 float Camera3D::getScreenRayDirZ() { return data()->screenRayDz; }
 
 void RenderSystem3D::setDirectionalLight(float dx, float dy, float dz, float r, float g, float b) {
-    glm::vec3 d(dx, dy, dz);
-    if (glm::length(d) < 1e-6f) d = glm::vec3(0.f, 1.f, 0.f);
-    gLightDir   = glm::normalize(d);
+    gLightDir   = detail::normalizedDirectionalLight({dx, dy, dz});
     gLightColor = glm::vec3(r, g, b);
 }
 
@@ -828,6 +827,8 @@ SkinInfluenceLimit skinInfluenceLimit(int count) {
 }  // namespace
 
 void RenderSystem3D::render(Graphics& gfx) {
+    // Shadow and G-buffer passes consume file textures before the forward frame begins.
+    gfx.ensureFileTexturesReady();
     eve::debug::rtFrameBegin();
     EV_PROFILE_MODULE("graphics", "Render3D");
     eve::debug::RenderPassScope pass3d("RenderSystem3D");
@@ -2050,6 +2051,8 @@ void RenderSystem3D::renderToCanvasImpl(Graphics& gfx, Canvas* target, Camera3D*
                                         Texture* skyFaceTexture, Mesh* skyQuad, float skyFaceTextureScale,
                                         CanvasShadows shadows, bool includePrimitives) {
     if (!target || !camera) return;
+    // Masked casters can consume textures during shadow staging, before the Canvas pass.
+    gfx.ensureFileTexturesReady();
     auto        cd     = camera->data();
     const float aspect = target->getWidth() > 0 ? float(target->getWidth()) / float(target->getHeight()) : 1.f;
 

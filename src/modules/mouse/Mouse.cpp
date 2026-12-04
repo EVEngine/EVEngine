@@ -1,7 +1,8 @@
 #include "mouse/Mouse.h"
-#include "mouse/sdl/Mouse.h"
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <vector>
+#include "common/SquirrelBinding.h"
+#include "mouse/sdl/Mouse.h"
 
 namespace eve::mouse {
 
@@ -33,7 +34,13 @@ void Mouse::expose(ssq::Class& cls) {
     cls.addFunc("isVisible", &Mouse::isVisible);
     cls.addFunc("setGrabbed", &Mouse::setGrabbed);
     cls.addFunc("isGrabbed", &Mouse::isGrabbed);
-    cls.addFunc("setRelativeMode", &Mouse::setRelativeMode);
+    cls.addFunc("setRelativeMode", [vm = cls.getHandle()](Mouse *mouse, bool relative) {
+        if (!mouse)
+            return script::projectResult(
+                vm, Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "Mouse is unavailable",
+                                                            "mouse.relative-mode")));
+        return script::projectResult(vm, mouse->setRelativeMode(relative));
+    });
     cls.addFunc("getRelativeMode", &Mouse::getRelativeMode);
     cls.addFunc("getMovementX", [](Mouse *m) -> float { return m ? float(m->getMovementX()) : 0.f; });
     cls.addFunc("getMovementY", [](Mouse *m) -> float { return m ? float(m->getMovementY()) : 0.f; });

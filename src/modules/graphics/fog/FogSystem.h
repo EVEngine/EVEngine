@@ -32,7 +32,7 @@ namespace eve::graphics::fog {
  * @brief Orchestrates density, MAC transport, optics, froxel mapping, and art.
  *
  * Data ownership:
- *  - FogDensityField / MacFluidGrid own mutable media state
+ *  - MacFluidGrid owns solver concentration and FogDensityField holds the optical snapshot
  *  - FogProfile owns optical constants
  *  - ContinuousArt only reads FogRayResult
  *  - BeerLightCache is a derived acceleration structure
@@ -55,8 +55,6 @@ public:
     [[nodiscard]] std::uint64_t frameIndex() const noexcept { return frameIndex_; }
 
     /** @brief Density field. */
-    FogDensityField& densityField() noexcept { return density_; }
-    /** @brief Density field. */
     const FogDensityField& densityField() const noexcept { return density_; }
     /** @brief Profile. */
     FogProfile& profile() noexcept { return profile_; }
@@ -67,15 +65,11 @@ public:
     /** @brief Wind. */
     const SceneWind& wind() const noexcept { return wind_; }
     /** @brief Fluid. */
-    MacFluidGrid& fluid() noexcept { return fluid_; }
-    /** @brief Fluid. */
     const MacFluidGrid& fluid() const noexcept { return fluid_; }
     /** @brief Interactor. */
     FogInteractor& interactor() noexcept { return interactor_; }
     /** @brief Interactor. */
     const FogInteractor& interactor() const noexcept { return interactor_; }
-    /** @brief Beer cache. */
-    BeerLightCache& beerCache() noexcept { return beerCache_; }
     /** @brief Beer cache. */
     const BeerLightCache& beerCache() const noexcept { return beerCache_; }
     /** @brief Art. */
@@ -87,8 +81,17 @@ public:
     [[nodiscard]] Result<void> setQuality(FogQuality quality);
 
     /**
-     * @brief Allocate density + MAC over world bounds at the quality froxel-ish resolution.
-     * Simulation resolution is independent of froxel display resolution.
+     * @brief Replace the density and MAC simulation grids together over world bounds.
+     * @param simWidth Number of simulation cells along world X.
+     * @param simHeight Number of simulation cells along world Y.
+     * @param simDepth Number of simulation cells along world Z.
+     * @param bounds Finite bounds with positive extent on every axis.
+     * @param fixedDt Existing fixed simulation substep interval in seconds.
+     * @return Applied on publish, or an error with the live grids and cache preserved.
+     * @ownership This system owns both grids. Existing cell spans expire on success.
+     * @thread Call on the owning simulation thread.
+     * @reentrancy Does not invoke callbacks.
+     * @cost Allocates storage proportional to the simulation cell count. Amortize across simulation steps.
      */
     [[nodiscard]] Result<void> configureDomain(int simWidth, int simHeight, int simDepth,
                                                const FogWorldBounds& bounds, float fixedDt = 1.f / 60.f);
@@ -115,7 +118,11 @@ public:
                                                 const glm::vec3& skyAmbient, const glm::vec3& groundAmbient,
                                                 float sceneDepth) const;
 
-    /** @brief Inject + integrate the density field into a froxel AtmosphereVolume. */
+    /**
+     * @brief Replace an AtmosphereVolume with integrated fog media.
+     * @return Written froxel count or an error that preserves the target.
+     * @cost Unprojects camera columns, visits the volume once, then integrates its depth slices.
+     */
     [[nodiscard]] Result<int> renderToFroxel(AtmosphereVolume& volume, const glm::mat4& invViewProj,
                                              const glm::vec3& lightDir, const glm::vec3& lightColor,
                                              float intensity);
@@ -143,7 +150,7 @@ public:
 
     /**
      * @brief Map the live density field into a Volumetric froxel grid and integrate lighting.
-     * Resizes the atlas to the quality budget and replaces prior media. Prefer
+     * Replaces prior media and lets Volumetric size its atlas to the quality budget. Prefer
      * injectToVolumetric when the caller already injected frustum height fog.
      * Caller still owns uploadFroxel / applyFroxel. Uses the Volumetric camera matrix.
      * @param volumetric Borrowed for the call; not retained.
@@ -151,6 +158,8 @@ public:
      * @lifetime Valid only for this call; do not retain across frames via this argument.
      * @thread Simulation / render thread that owns both objects.
      * @reentrancy Not reentrant; invokes no script callbacks.
+     * @return Written froxel count or an error that preserves the target.
+     * @cost Unprojects camera columns, visits the volume once, then integrates its depth slices.
      */
     [[nodiscard]] Result<int> syncToVolumetric(Volumetric* volumetric, const glm::vec3& lightDir,
                                                const glm::vec3& lightColor, float intensity);
@@ -169,6 +178,20 @@ public:
                                               float neighborOpacity = 0.f) const noexcept;
 
 private:
+    struct FroxelRender {
+        FogFroxelBridge::Projection projection;
+        glm::vec3                   lightDirection;
+        glm::vec3                   radiance;
+    };
+
+    [[nodiscard]] Result<void> prepareBeerCache(const glm::vec3& unitLightDirection);
+    /** @brief Admit all projection and lighting inputs before modifying the target.
+     * @cost Unprojects the columns and may rebuild the light cache on a miss.
+     */
+    [[nodiscard]] Result<FroxelRender> prepareFroxels(const FogQualityBudget& budget, const glm::mat4& invViewProj,
+                                                      const glm::vec3& lightDir, const glm::vec3& lightColor,
+                                                      float intensity);
+    int             publishFroxels(AtmosphereVolume& volume, const FogQualityBudget& budget, const FroxelRender& ready);
     FogQuality quality_ = FogQuality::Enhanced;
     float simTime_ = 0.f;
     std::uint64_t frameIndex_ = 0;

@@ -1,34 +1,13 @@
-"""Detect test cases that can never fail because every assertion is warning-level.
+"""Enforce the repository's fail-fast assertion style for new test cases.
 
-zeroerr maps `CHECK*` to `ZEROERR_WARN` and `REQUIRE*` / `ASSERT*` to
-`ZEROERR_ERROR` / `ZEROERR_FATAL` (`external/zeroerr/include/zeroerr/assert.h:148-183`).
-A case whose assertions are all `CHECK*` therefore prints `PASSED n | WARNING m`, exits 0,
-and CTest reports it as passed: the case cannot fail, so it cannot guard anything.
-
-That is not hypothetical in this repository:
-
-  * `devtools.snapshot.rejectsInstanceRoot` and
-    `devtools.snapshot.skipsInstanceRootInAutoScan` asserted *opposite* outcomes of the same
-    behaviour and both reported green;
-  * several fixes in this repository survived their own counterfactual because the
-    assertion that should have gone red was a `CHECK`;
-  * `ScriptECS.shaderSystemClassExists` returned false for its whole life unnoticed.
-
-This checker is source-only. It freezes the cases that are already in that shape in a
-baseline and fails when a new one appears, so a test can no longer be *added* in a shape
-that can never fail. Removing the frozen entries is the separate sweep tracked by the plan
-document (`docs/dev/2026-09-19-...md` 10.5).
-
-Recognized escape hatch: a case that delegates to a helper *defined in the same file* which
-asserts with `REQUIRE`/`ASSERT` can fail, so it is not reported. Delegation to a helper in
-another file or a header cannot be seen from the source alone; such a case is reported, and
-the author can either state the decisive assertion with `REQUIRE` or record the case in the
-baseline.
-
-The baseline freezes *whole* cases only, so one incidental `REQUIRE(x != nullptr)` exempts a
-case whose decisive assertions are all `CHECK`. Files listed in `STRICT_FILES` are the
-exception: they are evidence for a contract rather than incidental module coverage, so a
-warning-level assertion there is a failure even when the case has a `REQUIRE` too.
+CHECK assertions continue execution, while REQUIRE/ASSERT stop at a failed
+precondition. The current pinned zeroerr runner returns nonzero for both warning
+and failure assertions; actual exit behavior is verified by check_test_assertions.
+This source heuristic does not establish whether a test can fail or whether a
+branch executes. It freezes existing CHECK-only cases and requires fail-fast
+assertions for new cases, including recognized same-file helpers. Strict files
+require every assertion to use the fail-fast style. Cases without assertions are
+outside this check's scope. Baseline changes remain a separate reviewed action.
 """
 
 from __future__ import annotations
@@ -42,6 +21,8 @@ from pathlib import Path
 
 import utf8_stdio
 import test_levels
+from cpp_source import mask_cpp as mask_non_code, mask_comments
+from check_test_case_names import read_string_literal
 
 BASELINE = Path("scripts/test_assert_level_baseline.json")
 SOURCE_ROOT = Path("test")
@@ -57,7 +38,7 @@ STRICT_FILES: tuple[str, ...] = (
 )
 
 CASE_MACRO = re.compile(r"\b(TEST_CASE|TEST_CASE_FIXTURE|TEST_CASE_METHOD)\s*\(")
-# Warning-level: the case keeps passing. Anything CHECK*-shaped is ZEROERR_WARN.
+# Warning-level: execution continues after CHECK; the runner still fails the case.
 WARN_ASSERT = re.compile(r"\bCHECK[A-Z_]*\s*\(")
 # Failure-level: REQUIRE* -> ZEROERR_ERROR, ASSERT* -> ZEROERR_FATAL. The engine macros are
 # zeroerr-backed as well (src/engine/common/Assert.h), so they fail the case too.
@@ -72,90 +53,6 @@ FUNCTION_DEF = re.compile(
 )
 
 
-def mask_non_code(text: str) -> str:
-    """Blank out comments, string and character literals, keeping every offset stable.
-
-    Test bodies contain raw strings (`R"SQ(...)SQ"`) full of braces, and both Squirrel and
-    JSON snippets inside them, so brace matching and macro search have to run on masked text.
-    """
-    out = list(text)
-    i = 0
-    n = len(text)
-    while i < n:
-        ch = text[i]
-        if ch == "/" and i + 1 < n and text[i + 1] == "/":
-            while i < n and text[i] != "\n":
-                out[i] = " "
-                i += 1
-            continue
-        if ch == "/" and i + 1 < n and text[i + 1] == "*":
-            out[i] = out[i + 1] = " "
-            i += 2
-            while i < n and not (text[i] == "*" and i + 1 < n and text[i + 1] == "/"):
-                out[i] = " " if text[i] != "\n" else "\n"
-                i += 1
-            if i < n:
-                out[i] = out[i + 1] = " "
-                i += 2
-            continue
-        if ch == "R" and i + 1 < n and text[i + 1] == '"':
-            end = text.find("(", i + 2)
-            if end != -1:
-                delim = text[i + 2 : end]
-                terminator = ")" + delim + '"'
-                close = text.find(terminator, end)
-                stop = n if close == -1 else close + len(terminator)
-                for k in range(i, stop):
-                    if out[k] != "\n":
-                        out[k] = " "
-                i = stop
-                continue
-        if ch == "'":
-            # A C++14 digit separator (`1'000'000`) looks like the start of a character
-            # literal to a naive scanner, and treating it as one blanks every character up to
-            # the next apostrophe -- which hid whole cases from this checker. Two digit
-            # neighbours are unambiguous.
-            if 0 < i < n - 1 and text[i - 1].isdigit() and text[i + 1].isdigit():
-                i += 1
-                continue
-            # Otherwise scan a *bounded* character literal (`'a'`, `'\n'`, `'\''`, `'ab'`):
-            # a stray apostrophe must not consume the rest of the file.
-            closing = -1
-            j = i + 1
-            while j < n and j - i <= 8 and text[j] != "\n":
-                if text[j] == "\\":
-                    j += 2
-                    continue
-                if text[j] == "'":
-                    closing = j
-                    break
-                j += 1
-            if closing <= i + 1:
-                i += 1
-                continue
-            for k in range(i, closing + 1):
-                out[k] = " "
-            i = closing + 1
-            continue
-        if ch == '"':
-            quote = ch
-            out[i] = " "
-            i += 1
-            while i < n:
-                if text[i] == "\\":
-                    out[i] = " "
-                    if i + 1 < n and out[i + 1] != "\n":
-                        out[i + 1] = " "
-                    i += 2
-                    continue
-                out[i] = " " if text[i] != "\n" else "\n"
-                if text[i] == quote:
-                    i += 1
-                    break
-                i += 1
-            continue
-        i += 1
-    return "".join(out)
 
 
 def match_brace(masked: str, start: int) -> int:
@@ -186,9 +83,9 @@ def failing_helpers(masked: str) -> list[str]:
 
 def case_name(text: str, macro_end: int) -> str:
     """First string literal after the case macro, or `<unnamed>`."""
-    tail = text[macro_end : macro_end + 400]
-    literal = re.search(r'"((?:[^"\\]|\\.)*)"', tail)
-    return literal.group(1) if literal else "<unnamed>"
+    tail = mask_comments(text[macro_end : macro_end + 400])
+    literal = tail.find('"')
+    return (read_string_literal(tail, literal) or "<unnamed>") if literal >= 0 else "<unnamed>"
 
 
 def scan_file(path: Path, helpers: list[str]) -> list[tuple[int, str]]:

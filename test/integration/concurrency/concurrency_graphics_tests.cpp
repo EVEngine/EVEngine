@@ -12,6 +12,7 @@
     "devtools",
     "network",
     "pixelworld_thread",
+    "platform_event",
     "procgen",
     "thread",
     "voxel"
@@ -54,7 +55,8 @@
     "script-binding": [
       "devtools.mcp.consoleToolsRoundTripScriptPrint",
       "procgen.result.squirrelExecutionAndSchedulerShareProjection",
-      "procgen.scriptHostCommitsAndRollsBackGeneratorsAtomically"
+      "procgen.scriptHostCommitsAndRollsBackGeneratorsAtomically",
+      "thread.scriptFactoriesOwnNewObjectsAndBorrowNamedObjects"
     ]
   }
 }
@@ -225,6 +227,7 @@ TEST_CASE("animation.binary.parallelWorkersJoinBeforeFailureReturns") {
 #include <barrier>
 #include <fstream>
 #include <future>
+#include <limits>
 #include <string>
 #include "Fixtures.h"
 #include "cmdline/sdk_tools.h"
@@ -1531,6 +1534,12 @@ TEST_CASE("devtools.mcp.taskProfileStacksWithToolsetAndEscalates") {
         CHECK(text.find("\"profile\":\"verify.play\"") != std::string::npos);
         CHECK(text.find("\"escalate\"") != std::string::npos);
         CHECK(text.find("content.scene") != std::string::npos);
+        CHECK(!mcpToolAllowed("eve_host_window_open"));
+        const std::string hostDenied = callToolText("eve_host_window_open");
+        REQUIRE(hostDenied.find("\"filtered\":true") != std::string::npos);
+        CHECK(hostDenied.find("\"escalate\"") == std::string::npos);
+        CHECK(hostDenied.find("eve_agent_session_escalate") == std::string::npos);
+        CHECK(!mcpProfileAllowsTool("workshop.rpg", "eve_host_window_open"));
     }
     {
         EnvGuard env{{{"EVE_MCP_TOOLSET", "all"},
@@ -2420,6 +2429,7 @@ TEST_CASE("network.NetHostPeers") {
 
 #include <algorithm>
 #include <iostream>
+#include "common/Exception.h"
 #include "pixelworld/PixelWorld.h"
 #include "pixelworld/thread/PixelWorldThread.h"
 #include "thread/JobSystem.h"
@@ -2451,6 +2461,40 @@ TEST_CASE("pixelworld.parallel_thermal_candidates_are_bit_exact_with_reference")
     const auto actual   = parallel.saveSnapshot().expect("parallel snapshot");
     REQUIRE_EQ(expected.size(), actual.size());
     CHECK(std::equal(expected.begin(), expected.end(), actual.begin()));
+}
+
+TEST_CASE("pixelworld.parallel_callback_failure_does_not_replay_work") {
+    std::unique_ptr<eve::thread::JobSystem>         jobs(eve::thread::createJobSystem(2));
+    eve::pixelworld_thread::JobSystemPixelScheduler scheduler(*jobs);
+    std::array<int, 19>                             calls{};
+    std::string                                     rejection;
+    try {
+        scheduler.parallelFor(calls.size(), [&](std::size_t index) {
+            ++calls[index];
+            if (index == 3) throw std::runtime_error("first candidate failed");
+            if (index == 11) throw std::runtime_error("later candidate failed");
+        });
+    } catch (const std::runtime_error& error) {
+        rejection = error.what();
+    }
+    REQUIRE_EQ(rejection, "first candidate failed");
+    for (int count : calls) REQUIRE_EQ(count, 1);
+}
+
+TEST_CASE("pixelworld.scheduler_rejects_retired_jobs_owner") {
+    std::unique_ptr<eve::thread::JobSystem>         jobs(eve::thread::createJobSystem(1));
+    eve::pixelworld_thread::JobSystemPixelScheduler scheduler(*jobs);
+    jobs.reset();
+    REQUIRE_EQ(scheduler.workerCount(), 0U);
+    int  callbacks = 0;
+    bool rejected  = false;
+    try {
+        scheduler.parallelFor(1, [&](std::size_t) { ++callbacks; });
+    } catch (const eve::Exception&) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    REQUIRE_EQ(callbacks, 0);
 }
 
 TEST_CASE("pixelworld.benchmark_million_active_pixels_reports_p50_p95") {
@@ -3225,7 +3269,10 @@ TEST_CASE("render_graph.recordCycleConcurrent") {
 #include "PrivateTestScope.h"
 
 #include <functional>
-#include "common/Exception.h"
+#include <future>
+#include "common/CapabilityOwned.h"
+#include "common/MainThreadPost.h"
+#include "platform_event/sdl/Event.h"
 #include "thread/Channel.h"
 #include "thread/Task.h"
 #include "thread/Thread.h"
@@ -3348,6 +3395,154 @@ TEST_CASE("thread.postMain.fromWorkerThread") {
     CHECK_EQ(ev->pollName(), std::string("thread.worker.done"));
     CHECK_EQ(ev->getLastData(), std::string("w"));
     CHECK_EQ(ev->pollName(), std::string());
+}
+
+TEST_CASE("thread.postMain.retiredGenerationRejectsDelayedTaskAndReplacementReceivesNewPosts") {
+    using eve::platform_event::PlatformEvent;
+    using eve::platform_event::sdl::Event;
+    using Post   = eve::caps::IMainThreadPost;
+    using Posts  = eve::cap::OwnedProviderRegistry<Post>;
+    auto* thread = threadModule();
+    REQUIRE(expectException([&] { thread->postMain("no-provider"); }));
+    std::unique_ptr<eve::thread::ThreadPool> pool(thread->newThreadPool(1));
+    REQUIRE(expectException([&] { std::unique_ptr<eve::thread::Task> task(pool->submitPost("no-provider")); }));
+
+    std::unique_ptr<PlatformEvent> old(new Event());
+    auto                           oldPost = Posts::acquire(Post::providerId);
+    REQUIRE(oldPost.ok());
+    thread->postMain("old", "committed");
+    REQUIRE_EQ(old->pollName(), std::string("old"));
+    REQUIRE_EQ(old->getLastData(), std::string("committed"));
+
+    std::promise<void>                 permit;
+    auto                               gate = permit.get_future().share();
+    std::unique_ptr<eve::thread::Task> blocker(pool->submit([gate] { gate.wait(); }));
+    std::unique_ptr<eve::thread::Task> delayed(pool->submitPost("stale"));
+    old.reset();
+    auto stale = oldPost.value()->postToMainThread("old-lease", "ignored");
+    REQUIRE(!stale.ok());
+    CHECK_EQ(stale.error()->code(), eve::DiagnosticCode::StaleHandle);
+    REQUIRE(expectException([&] { thread->postMain("retired"); }));
+
+    std::unique_ptr<PlatformEvent> replacement(new Event());
+    auto                           current = Posts::acquire(Post::providerId);
+    REQUIRE(current.ok());
+    CHECK(current.value().handle() != oldPost.value().handle());
+    permit.set_value();
+    delayed->wait();
+    REQUIRE(delayed->hasFailed());
+    CHECK(!delayed->getError().empty());
+    CHECK(replacement->pollOwned() == nullptr);
+
+    std::unique_ptr<eve::thread::Task> delivered(pool->submitPost("new", "replacement"));
+    auto                               message = replacement->waitOwned();
+    REQUIRE(message != nullptr);
+    REQUIRE_EQ(message->name, std::string("new"));
+    delivered->wait();
+    CHECK(!delivered->hasFailed());
+    blocker->wait();
+    pool.reset();
+    thread->postMain("after-pool-exit");
+    CHECK_EQ(replacement->pollName(), std::string("after-pool-exit"));
+}
+
+TEST_CASE("thread.postMain.privateSdlWakeBypassesFiltersAndWatches") {
+    using eve::platform_event::PlatformEvent;
+    using eve::platform_event::sdl::Event;
+    std::unique_ptr<PlatformEvent> events(new Event());
+    struct Observers {
+        std::atomic<int>  filtered{0};
+        std::atomic<int>  watched{0};
+        std::atomic<bool> reject{false};
+        SDL_EventFilter   previous        = nullptr;
+        void*             previousContext = nullptr;
+
+        static int SDLCALL filter(void* context, SDL_Event* event) {
+            auto& state = *static_cast<Observers*>(context);
+            if (event->type < SDL_USEREVENT) return 1;
+            ++state.filtered;
+            return state.reject.load() ? 0 : 1;
+        }
+        static int SDLCALL watch(void* context, SDL_Event* event) {
+            if (event->type >= SDL_USEREVENT) ++static_cast<Observers*>(context)->watched;
+            return 1;
+        }
+        Observers() {
+            SDL_GetEventFilter(&previous, &previousContext);
+            SDL_SetEventFilter(filter, this);
+            SDL_AddEventWatch(watch, this);
+        }
+        ~Observers() {
+            SDL_DelEventWatch(watch, this);
+            SDL_SetEventFilter(previous, previousContext);
+        }
+    } observers;
+
+    const auto publicType = SDL_RegisterEvents(1);
+    REQUIRE(publicType != static_cast<Uint32>(-1));
+    SDL_Event native{};
+    native.type = publicType;
+    REQUIRE_EQ(SDL_PushEvent(&native), 1);
+    REQUIRE_EQ(observers.filtered.load(), 1);
+    REQUIRE_EQ(observers.watched.load(), 1);
+    events->clear();
+    observers.reject.store(true);
+    REQUIRE_EQ(SDL_PushEvent(&native), 0);
+    REQUIRE_EQ(observers.filtered.load(), 2);
+    REQUIRE_EQ(observers.watched.load(), 1);
+
+    threadModule()->postMain("private-marker");
+    SDL_Event marker{};
+    REQUIRE_EQ(SDL_PeepEvents(&marker, 1, SDL_PEEKEVENT, SDL_USEREVENT, SDL_LASTEVENT), 1);
+    CHECK(marker.type != publicType);
+    REQUIRE_EQ(events->pollName(), std::string("private-marker"));
+    events->clear();
+
+    std::unique_ptr<eve::thread::ThreadPool> pool(threadModule()->newThreadPool(1));
+    std::unique_ptr<eve::thread::Task>       delivered(pool->submitPost("private-wake", "admitted"));
+    auto                                     message = events->waitOwned();
+    REQUIRE(message != nullptr);
+    REQUIRE_EQ(message->name, std::string("private-wake"));
+    delivered->wait();
+    CHECK(!delivered->hasFailed());
+    CHECK_EQ(observers.filtered.load(), 2);
+    CHECK_EQ(observers.watched.load(), 1);
+    CHECK(events->pollOwned() == nullptr);
+}
+
+TEST_CASE("thread.scriptFactoriesOwnNewObjectsAndBorrowNamedObjects") {
+    ssq::VM vm(2048, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        events <- eve.PlatformEvent();
+        thread <- eve.Thread();
+        pool <- thread.newThreadPool(1);
+        channel <- thread.newChannel();
+        borrowedPool <- thread.getPool();
+        borrowedChannel <- thread.getChannel("shared");
+        sleeping <- pool.submitSleep(0);
+        pushing <- pool.submitPush(channel, "data", 0);
+        posting <- pool.submitPost("thread.owned-task", "posted", 0);
+    )"));
+    auto checkHook = [&](const char* name, bool owned) {
+        const auto object = vm.find(name);
+        REQUIRE(object.getType() == ssq::Type::INSTANCE);
+        sq_pushobject(vm.getHandle(), object.getRaw());
+        const auto hook = sq_getreleasehook(vm.getHandle(), -1);
+        sq_pop(vm.getHandle(), 1);
+        CHECK_EQ(hook != nullptr, owned);
+    };
+    for (const char* name : {"pool", "channel", "sleeping", "pushing", "posting"}) checkHook(name, true);
+    for (const char* name : {"borrowedPool", "borrowedChannel"}) checkHook(name, false);
+    vm.run(vm.compileSource(R"(
+        local cycle = [pool, channel, sleeping, pushing, posting];
+        cycle.push(cycle);
+        pool = channel = sleeping = pushing = posting = null;
+    )"));
+    REQUIRE(sq_collectgarbage(vm.getHandle()) > 0);
+    auto* events = eve::platform_event::PlatformEvent::create();
+    REQUIRE_EQ(events->pollName(), std::string("thread.owned-task"));
+    CHECK_EQ(events->getLastData(), std::string("posted"));
 }
 
 TEST_CASE("thread.pool.submitSleep") {
@@ -3673,6 +3868,44 @@ TEST_CASE("thread.jobsystem.heapDeleteWhileCompletingStress") {
     CHECK_EQ(ran.load(), 200);
 }
 
+TEST_CASE("thread.jobsystem.dependencyWaitsForCompletionPublication") {
+    std::unique_ptr<eve::thread::JobSystem> js(eve::thread::createJobSystem(1));
+    std::promise<void>                      entered;
+    std::promise<void>                      publish;
+    auto                                    enteredFuture = entered.get_future();
+    auto                                    publishFuture = publish.get_future();
+    std::unique_ptr<eve::thread::Job>       predecessor(js->createJob([] {}));
+    predecessor->setCompletionCallback([&] {
+        entered.set_value();
+        publishFuture.wait();
+    });
+    std::unique_ptr<eve::thread::Job> dependent(js->createJob([] {}));
+    js->schedule(predecessor.get());
+    enteredFuture.wait();
+    dependent->addDependency(predecessor.get());
+    const int pending = dependent->getPendingDependencyCount();
+    publish.set_value();
+    js->schedule(dependent.get());
+    dependent->wait();
+    predecessor->wait();
+    REQUIRE_EQ(pending, 1);
+}
+
+TEST_CASE("thread.jobsystem.parallelForAcceptsTheFullIntRange") {
+    std::unique_ptr<eve::thread::JobSystem> js(eve::thread::createJobSystem(2));
+    constexpr int                           first = (std::numeric_limits<int>::min)();
+    constexpr int                           last  = (std::numeric_limits<int>::max)();
+    std::atomic<std::int64_t>               covered{0};
+    std::unique_ptr<eve::thread::Job>       join(js->parallelFor(
+        first, last,
+        [&](int begin, int end) {
+            covered.fetch_add(static_cast<std::int64_t>(end) - begin, std::memory_order_relaxed);
+        },
+        0));
+    join->wait();
+    REQUIRE_EQ(covered.load(), static_cast<std::int64_t>(last) - first);
+}
+
 TEST_CASE("thread.jobsystem.dependencyOnCompletedJobIsNoOp") {
     std::unique_ptr<eve::thread::JobSystem> js(eve::thread::createJobSystem(2));
     std::atomic<int>                        counter{0};
@@ -3843,6 +4076,170 @@ TEST_CASE("thread.jobsystem.stopRejectsSchedule") {
     CHECK(expectException([&] { js->schedule(job); }));
     CHECK(expectException([&] { js->submit([] {}); }));
     delete job;
+}
+
+TEST_CASE("thread.jobsystem.stopDrainsRunningParallelLoopBeforeWaitReturns") {
+    std::unique_ptr<eve::thread::JobSystem> jobs(eve::thread::createJobSystem(1));
+    std::promise<void>                      entered;
+    std::promise<void>                      allowFinish;
+    auto                                    enteredFuture = entered.get_future();
+    auto                                    finish        = allowFinish.get_future();
+    std::unique_ptr<eve::thread::Job>       join(jobs->parallelFor(0, 1, [&](int, int) {
+        entered.set_value();
+        finish.wait();
+    }));
+    enteredFuture.wait();
+    auto       stopped  = std::async(std::launch::async, [&] { jobs->stop(); });
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+    while (jobs->isRunning() && std::chrono::steady_clock::now() < deadline) std::this_thread::yield();
+    const bool         shutdownPublished = !jobs->isRunning();
+    std::promise<void> waiting;
+    auto               waitStarted = waiting.get_future();
+    auto               waiter      = std::async(std::launch::async, [&] {
+        waiting.set_value();
+        join->wait();
+    });
+    waitStarted.wait();
+    const auto early = waiter.wait_for(std::chrono::milliseconds(40));
+    allowFinish.set_value();
+    waiter.get();
+    stopped.get();
+    REQUIRE(shutdownPublished);
+    REQUIRE(early == std::future_status::timeout);
+    REQUIRE(join->isDone());
+    REQUIRE(!join->hasFailed());
+}
+
+TEST_CASE("thread.jobsystem.stopCancelsStrandedDependenciesWithoutCallbacks") {
+    std::unique_ptr<eve::thread::JobSystem> jobs(eve::thread::createJobSystem(1));
+    std::atomic<int>                        ran{0};
+    const auto                              callback = [&] { ++ran; };
+    std::unique_ptr<eve::thread::Job>       absent(jobs->createJob(callback));
+    std::unique_ptr<eve::thread::Job>       blocked(jobs->createJob(callback));
+    std::unique_ptr<eve::thread::Job>       dependent(jobs->createJob(callback));
+    blocked->addDependency(absent.get());
+    dependent->addDependency(blocked.get());
+    blocked->setCompletionCallback(callback);
+    dependent->setCompletionCallback(callback);
+    jobs->schedule(blocked.get());
+    jobs->schedule(dependent.get());
+    jobs->stop();
+    blocked->wait();
+    dependent->wait();
+    REQUIRE(blocked->isDone());
+    REQUIRE(dependent->isDone());
+    REQUIRE(blocked->hasFailed());
+    REQUIRE(dependent->hasFailed());
+    REQUIRE(blocked->getError().find("cancelled") != std::string::npos);
+    REQUIRE_EQ(dependent->getPendingDependencyCount(), 0);
+    REQUIRE_EQ(ran.load(), 0);
+    REQUIRE_EQ(jobs->getOutstandingCount(), 0);
+}
+
+TEST_CASE("thread.jobsystem.pausedHandleRetirementCancelsDependentsAndPreservesFinishedHandles") {
+    std::unique_ptr<eve::thread::JobSystem> jobs(eve::thread::createJobSystem(1));
+    std::unique_ptr<eve::thread::Job>       abandoned(jobs->createJob([] {}));
+    std::unique_ptr<eve::thread::Job>       dependent(jobs->createJob([] {}));
+    abandoned->addDependency(dependent.get());
+    REQUIRE(expectException([&] { dependent->addDependency(abandoned.get()); }));
+    abandoned.reset();
+
+    abandoned.reset(jobs->createJob([] {}));
+    dependent->addDependency(abandoned.get());
+    jobs->schedule(dependent.get());
+    abandoned.reset();
+    jobs.reset();
+
+    dependent->wait();
+    REQUIRE(dependent->isDone());
+    REQUIRE(dependent->hasFailed());
+    REQUIRE(dependent->getError().find("cancelled") != std::string::npos);
+}
+
+TEST_CASE("thread.jobsystem.parallelAdmissionReleasesRejectedHeapAndFrameWork") {
+    struct RejectCopy {
+        std::shared_ptr<int> capture;
+        int*                 copies;
+        RejectCopy(std::shared_ptr<int> state, int& count) : capture(std::move(state)), copies(&count) {}
+        RejectCopy(RejectCopy&&) noexcept = default;
+        RejectCopy(const RejectCopy& other) : capture(other.capture), copies(other.copies) {
+            if (--*copies == 0) throw eve::Exception("injected callable copy failure");
+        }
+        void operator()(int, int) const {}
+    };
+    std::unique_ptr<eve::thread::JobSystem> jobs(eve::thread::createJobSystem(1));
+    for (bool frame : {false, true}) {
+        auto                         capture  = std::make_shared<int>(0);
+        const std::weak_ptr<int>     retained = capture;
+        int                          copies   = 3;
+        eve::thread::ParallelForBody body     = RejectCopy(std::move(capture), copies);
+        const bool                   failed   = expectException([&] {
+            if (frame)
+                (void)jobs->parallelForFrame(0, 12, std::move(body));
+            else {
+                std::unique_ptr<eve::thread::Job> unexpected(jobs->parallelFor(0, 12, std::move(body)));
+                unexpected->wait();
+            }
+        });
+        body                                  = {};
+        REQUIRE(failed);
+        REQUIRE(retained.expired());
+        REQUIRE_EQ(jobs->getOutstandingCount(), 0);
+    }
+    jobs->endFrame();
+    std::unique_ptr<eve::thread::Job> after(jobs->submit([] {}));
+    after->wait();
+    REQUIRE(after->isDone());
+}
+
+TEST_CASE("thread.jobsystem.parallelAndCompletionFailuresAreObservable") {
+    std::unique_ptr<eve::thread::JobSystem> jobs(eve::thread::createJobSystem(2));
+    std::unique_ptr<eve::thread::Job>       join(jobs->parallelFor(0, 4, [](int from, int) {
+        if (from == 1) throw eve::Exception("first range failure");
+        if (from == 3) throw eve::Exception("last range failure");
+    }));
+    join->wait();
+    REQUIRE(join->hasFailed());
+    REQUIRE(join->getError().find("first range failure") != std::string::npos);
+
+    std::unique_ptr<eve::thread::Job> callback(jobs->createJob([] {}));
+    callback->setCompletionCallback([] { throw eve::Exception("completion failure"); });
+    jobs->schedule(callback.get());
+    callback->wait();
+    REQUIRE(callback->hasFailed());
+    REQUIRE(callback->getError().find("completion failure") != std::string::npos);
+}
+
+TEST_CASE("thread.jobsystem.frameCaptureDestructionMayQueryOwner") {
+    struct Capture {
+        eve::thread::JobSystem* jobs;
+        int*                    observed;
+        ~Capture() { *observed = jobs->getPendingCount(); }
+    };
+    std::unique_ptr<eve::thread::JobSystem> jobs(eve::thread::createJobSystem(1));
+    int                                     observed = -1;
+    auto                                    capture  = std::make_shared<Capture>();
+    capture->jobs                                    = jobs.get();
+    capture->observed                                = &observed;
+    (void)jobs->submitFrame([capture] {});
+    capture.reset();
+    jobs->endFrame();
+    REQUIRE_EQ(observed, 0);
+}
+
+TEST_CASE("thread.jobsystem.frameReportsNeverSubmittedPrerequisite") {
+    std::unique_ptr<eve::thread::JobSystem> jobs(eve::thread::createJobSystem(1));
+    std::unique_ptr<eve::thread::Job>       absent(jobs->createJob([] {}));
+    std::atomic<int>                        ran{0};
+    auto*                                   frame = jobs->createFrameJob([&] { ++ran; });
+    frame->addDependency(absent.get());
+    jobs->schedule(frame);
+    REQUIRE(expectException([&] { jobs->endFrame(); }));
+    REQUIRE_EQ(ran.load(), 0);
+    REQUIRE_EQ(jobs->getOutstandingCount(), 0);
+    jobs->schedule(absent.get());
+    absent->wait();
+    REQUIRE(absent->isDone());
 }
 
 TEST_CASE("thread.jobsystem.workerWaitAllRejected") {

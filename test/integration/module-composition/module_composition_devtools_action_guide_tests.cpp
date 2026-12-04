@@ -352,6 +352,12 @@ TEST_CASE("module_composition.actionGuide.verifyRejectsShiftedCandidate") {
     CHECK(passed->getValue<bool>("passed"));
     CHECK(std::filesystem::exists(outDir / "verify.evidence.json"));
 
+    auto joints = parser.parse(R"([{"landmarks":[]},{"landmarks":[]}])").extract<Poco::JSON::Array::Ptr>();
+    passArgs->set("joints", joints);
+    auto outOfRange = guideResult(eve::dev::callMcpActionGuideTool("eve_action_guide_verify", passArgs));
+    REQUIRE(!outOfRange->getValue<bool>("ok"));
+    REQUIRE(outOfRange->getValue<std::string>("error").find("shot index out of range") != std::string::npos);
+
     Poco::JSON::Object::Ptr failArgs = new Poco::JSON::Object();
     failArgs->set("guideDir", guideRoot.generic_string());
     failArgs->set("candidateDir", badDir.generic_string());

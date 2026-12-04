@@ -7,7 +7,7 @@ persist impactProjectileVisual = null
 persist impactCamera = null
 persist impactApplied = false
 persist impactFrame = 0
-persist impactScreenshotSaved = false
+persist impactCaptureAttempted = false
 
 const TARGET_TAG = 701;
 const PROJECTILE_TAG = 702;
@@ -88,10 +88,12 @@ function impactBuild() {
 }
 
 function impactConsumeHits() {
+    if (impactApplied) return;
     for (local i = 0; i < impactWorld.getHitCount(); ++i) {
         local tagA = impactWorld.getHitShapeATag(i);
         local tagB = impactWorld.getHitShapeBTag(i);
-        if (tagA != TARGET_TAG && tagB != TARGET_TAG) continue;
+        if (!((tagA == TARGET_TAG && tagB == PROJECTILE_TAG) ||
+              (tagA == PROJECTILE_TAG && tagB == TARGET_TAG))) continue;
         local impulse = impactWorld.getHitNormalImpulse(i);
         if (impulse < 0.05) continue;
         local sign = tagA == TARGET_TAG ? -1.0 : 1.0;
@@ -105,6 +107,7 @@ function impactConsumeHits() {
         impactProjectileVisual.setVisible(false);
         impactApplied = true;
         print("MESH_IMPACT_LAB_PASS impulse=" + impulse + " colliderPolicy=deferred impact=bounded\n");
+        return;
     }
 }
 
@@ -115,9 +118,12 @@ function eve_update(dt) {
     impactWorld.updateFull(dt, 4);
     impactProjectileVisual.setPosition(impactProjectile.getX(), impactProjectile.getY(), impactProjectile.getZ());
     impactConsumeHits();
-    if (impactApplied && !impactScreenshotSaved && impactFrame > 45 && gfx.saveFramePng("mesh-impact-lab.png")) {
-        impactScreenshotSaved = true;
-        print("mesh-impact-lab: screenshot saved\n");
+    if (impactApplied && impactFrame > 45 && !impactCaptureAttempted) {
+        impactCaptureAttempted = true;
+        if (gfx.saveFramePng("mesh-impact-lab-capture.png"))
+            print("mesh-impact-lab: screenshot saved\n");
+        else
+            print("mesh-impact-lab: could not save screenshot\n");
     }
 }
 

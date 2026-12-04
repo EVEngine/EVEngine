@@ -18,7 +18,8 @@ for (local i = 0; i < 12; ++i) {
         local pose = slot.kind == "solo" ? slot.player.getPose() : mixer.getPose();
         pose.computeWorld(skeleton);
         if (pose.getBoneCount() < 8) throw "pose bone count too small";
-        if (!isfinite(pose.getWorldPositionY(1))) throw "non-finite pose in " + slot.label;
+        local height = pose.getWorldPositionY(1);
+        if (!(height >= -10.0 && height <= 10.0)) throw "unexpected KayKit bone height in " + slot.label;
     }
     samples += 1;
 }

@@ -87,6 +87,22 @@ TEST_CASE("authority.spec.query_dimensions_and_bounds") {
     CHECK(store.queryAt(2) == nullptr);
 }
 
+TEST_CASE("authority.spec.copiedQueryObservesItsOwnRules") {
+    Store      original;
+    const auto ruleId = id(original.grant("a", "scope", "read", "fixture", 1, 2.0));
+    REQUIRE_EQ(original.queryActor("a"), 1);
+    Store copied(original);
+    Store assigned;
+    assigned = original;
+
+    REQUIRE(copied.queryAt(0) == copied.find(ruleId));
+    REQUIRE(assigned.queryAt(0) == assigned.find(ruleId));
+    original.update(0.5);
+    REQUIRE_EQ(original.find(ruleId)->remaining, 1.5);
+    CHECK_EQ(copied.queryAt(0)->remaining, 2.0);
+    CHECK_EQ(assigned.queryAt(0)->remaining, 2.0);
+}
+
 // Input contract: empty required fields, nonfinite duration, missing id and
 // negative event capacity reject without adding rules or events.
 TEST_CASE("authority.spec.invalid_input_is_nonmutating") {
@@ -123,6 +139,25 @@ TEST_CASE("authority.spec.event_capacity_and_snapshot_restore") {
     CHECK_EQ(restored.snapshotJson(), before);
     CHECK(!restored.restoreJson("{").ok());
     CHECK_EQ(restored.snapshotJson(), before);
+}
+
+TEST_CASE("authority.spec.restoreRejectsInconsistentDurationAndFractionalPriority") {
+    Store      store;
+    const auto ruleId          = id(store.grant("a", "s", "read", "role", 3, 5.0));
+    const auto before          = store.snapshotJson();
+    auto       invalidDuration = before;
+    const auto remaining       = invalidDuration.find("\"remaining\":5");
+    REQUIRE(remaining != std::string::npos);
+    invalidDuration.replace(remaining, std::string("\"remaining\":5").size(), "\"remaining\":-0.5");
+    REQUIRE(!store.restoreJson(invalidDuration).ok());
+
+    auto       invalidPriority = before;
+    const auto priority        = invalidPriority.find("\"priority\":3");
+    REQUIRE(priority != std::string::npos);
+    invalidPriority.replace(priority, std::string("\"priority\":3").size(), "\"priority\":3.5");
+    REQUIRE(!store.restoreJson(invalidPriority).ok());
+    REQUIRE_EQ(store.snapshotJson(), before);
+    REQUIRE_EQ(store.explain("a", "s", "read").winningRuleId, ruleId);
 }
 }  // namespace test_authority_unit
 #endif

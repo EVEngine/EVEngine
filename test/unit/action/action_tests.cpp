@@ -23,9 +23,11 @@
 #include "action/AbilityAsset.h"
 #include "action/AbilityController.h"
 #include "action/AbilityRuntime.h"
+#include "action/ActionTimeline.h"
 #include "common/Diagnostic.h"
 #include "zeroerr/unittest.h"
 
+#include <limits>
 #include <optional>
 #include <string>
 #include <utility>
@@ -49,6 +51,27 @@ eve::action::AbilityDefinition ability(
 }
 
 // ability_asset.cpp
+TEST_CASE("action.timeline.rejectsAnimationLayerOutsideUint32Range") {
+    eve::action::ActionTimeline timeline;
+    timeline.actionId               = id("action:montage");
+    timeline.montage.animationLayer = std::numeric_limits<std::uint32_t>::max();
+    auto encoded                    = timeline.toValue();
+    REQUIRE(encoded.ok());
+    auto payload = std::move(encoded).takeValue();
+    auto decoded = eve::action::ActionTimeline::fromValue(payload);
+    REQUIRE(decoded.ok());
+    REQUIRE_EQ(decoded.value().montage.animationLayer, timeline.montage.animationLayer);
+
+    auto* montage = payload.find("montage");
+    REQUIRE(montage != nullptr);
+    montage->set("animationLayer", eve::Value(std::int64_t{4'294'967'296}));
+    REQUIRE(!eve::action::ActionTimeline::fromValue(payload).ok());
+    montage->set("animationLayer", eve::Value(-1));
+    REQUIRE(!eve::action::ActionTimeline::fromValue(payload).ok());
+    montage->set("animationLayer", eve::Value(1.0));
+    REQUIRE(!eve::action::ActionTimeline::fromValue(payload).ok());
+}
+
 TEST_CASE("action.abilityAsset.roundTripPreservesIdentityTimingCostAndTriggers") {
     auto source          = ability("fire");
     source.action.timing = {eve::Duration::fromNanoseconds(100), eve::Duration::fromNanoseconds(200),

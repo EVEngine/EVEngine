@@ -18,3 +18,4 @@ cd examples/pixelworld
 
 地形和动态材料共享同一权威像素网格。挖掘会直接将目标材料替换为
 `air`，不存在与材料状态可能失同步的第二套破坏遮罩。
+启用 `pixelworldEditor` 时同时打开材料目录。

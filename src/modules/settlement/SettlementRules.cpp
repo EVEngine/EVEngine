@@ -2,14 +2,12 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <cmath>
-#include <cstdlib>
-#include <iomanip>
 #include <limits>
 #include <memory>
 #include <optional>
 #include <set>
-#include <sstream>
 #include <string_view>
 #include <utility>
 
@@ -69,6 +67,7 @@ struct Token {
     std::string text;
     std::size_t line   = 1;
     std::size_t column = 1;
+    double      number = 0.0;
 };
 
 const char* typeName(ExpressionType type) noexcept {
@@ -89,7 +88,7 @@ eve::Diagnostic expressionDiagnostic(eve::DiagnosticCode code, std::string messa
     return eve::Diagnostic::error(code, std::move(message), std::move(path), details, "settlement.condition");
 }
 
-eve::Result<std::vector<Token>> tokenize(std::string_view source, const std::string& path) {
+eve::Result<std::vector<Token>> tokenize(const std::string& source, const std::string& path) {
     std::vector<Token> tokens;
     std::size_t        offset  = 0;
     std::size_t        line    = 1;
@@ -126,18 +125,22 @@ eve::Result<std::vector<Token>> tokenize(std::string_view source, const std::str
         if (std::isdigit(static_cast<unsigned char>(value)) ||
             (value == '.' && offset + 1 < source.size() &&
              std::isdigit(static_cast<unsigned char>(source[offset + 1])))) {
-            token.kind              = TokenKind::Number;
-            const std::size_t begin = offset;
-            char*             end   = nullptr;
-            const std::string remaining(source.substr(begin));
-            const double      number = std::strtod(remaining.c_str(), &end);
-            if (end == remaining.c_str() || !std::isfinite(number))
+            token.kind         = TokenKind::Number;
+            const char* begin  = source.data() + offset;
+            const char* end    = source.data() + source.size();
+            const bool  hex    = end - begin >= 2 && begin[0] == '0' && (begin[1] == 'x' || begin[1] == 'X');
+            auto        parsed = hex ? std::from_chars(begin + 2, end, token.number, std::chars_format::hex)
+                                     : std::from_chars(begin, end, token.number, std::chars_format::general);
+            // A bare hex prefix still starts with the decimal token zero.
+            if (hex && parsed.ec == std::errc::invalid_argument)
+                parsed = std::from_chars(begin, end, token.number, std::chars_format::general);
+            if (parsed.ec != std::errc{} || !std::isfinite(token.number))
                 return eve::Result<std::vector<Token>>::failure(
                     expressionDiagnostic(eve::DiagnosticCode::ParseError, "condition contains an invalid number", path,
-                                         token, "finite Number", token.text));
-            const auto length = static_cast<std::size_t>(end - remaining.c_str());
-            token.text.assign(source.substr(begin, length));
-            for (std::size_t index = 0; index < length; ++index) advance(source[begin + index]);
+                                         token, "finite Number"));
+            const auto length = static_cast<std::size_t>(parsed.ptr - begin);
+            offset += length;
+            column += length;
             tokens.push_back(std::move(token));
             continue;
         }
@@ -184,7 +187,7 @@ eve::Result<std::vector<Token>> tokenize(std::string_view source, const std::str
         token.kind = TokenKind::Symbol;
         token.text.push_back(value);
         if (offset + 1 < source.size()) {
-            const std::string_view pair = source.substr(offset, 2);
+            const std::string_view pair(source.data() + offset, 2);
             if (pair == "&&" || pair == "||" || pair == "==" || pair == "!=" || pair == "<=" || pair == ">=") {
                 token.text.push_back(source[offset + 1]);
                 advance(value);
@@ -226,8 +229,12 @@ public:
 private:
     const Token& current() const noexcept { return tokens_[position_]; }
 
+    bool atSymbol(std::string_view text) const noexcept {
+        return current().kind == TokenKind::Symbol && current().text == text;
+    }
+
     bool accept(std::string_view text) {
-        if (current().text != text) return false;
+        if (!atSymbol(text)) return false;
         ++position_;
         return true;
     }
@@ -272,7 +279,7 @@ private:
 
     std::uint16_t parseOr(std::size_t depth) {
         auto left = parseAnd(depth + 1);
-        while (!error_ && current().text == "||") {
+        while (!error_ && atSymbol("||")) {
             const auto operation = current();
             ++position_;
             left = binary(ExpressionKind::Or, ExpressionType::Boolean, left, parseAnd(depth + 1),
@@ -283,7 +290,7 @@ private:
 
     std::uint16_t parseAnd(std::size_t depth) {
         auto left = parseEquality(depth + 1);
-        while (!error_ && current().text == "&&") {
+        while (!error_ && atSymbol("&&")) {
             const auto operation = current();
             ++position_;
             left = binary(ExpressionKind::And, ExpressionType::Boolean, left, parseEquality(depth + 1),
@@ -294,7 +301,7 @@ private:
 
     std::uint16_t parseEquality(std::size_t depth) {
         auto left = parseComparison(depth + 1);
-        while (!error_ && (current().text == "==" || current().text == "!=")) {
+        while (!error_ && (atSymbol("==") || atSymbol("!="))) {
             const auto operation = current();
             ++position_;
             const auto right = parseComparison(depth + 1);
@@ -325,8 +332,7 @@ private:
 
     std::uint16_t parseComparison(std::size_t depth) {
         auto left = parseAdditive(depth + 1);
-        while (!error_ &&
-               (current().text == "<" || current().text == "<=" || current().text == ">" || current().text == ">=")) {
+        while (!error_ && (atSymbol("<") || atSymbol("<=") || atSymbol(">") || atSymbol(">="))) {
             const auto operation = current();
             ++position_;
             const auto     right = parseAdditive(depth + 1);
@@ -344,7 +350,7 @@ private:
 
     std::uint16_t parseAdditive(std::size_t depth) {
         auto left = parseMultiplicative(depth + 1);
-        while (!error_ && (current().text == "+" || current().text == "-")) {
+        while (!error_ && (atSymbol("+") || atSymbol("-"))) {
             const auto operation = current();
             ++position_;
             left =
@@ -356,7 +362,7 @@ private:
 
     std::uint16_t parseMultiplicative(std::size_t depth) {
         auto left = parseUnary(depth + 1);
-        while (!error_ && (current().text == "*" || current().text == "/")) {
+        while (!error_ && (atSymbol("*") || atSymbol("/"))) {
             const auto operation = current();
             ++position_;
             const auto right = parseUnary(depth + 1);
@@ -379,7 +385,7 @@ private:
             fail("condition exceeds the nesting limit", std::to_string(kMaximumConditionDepth));
             return 0;
         }
-        if (current().text == "!" || current().text == "-") {
+        if (atSymbol("!") || atSymbol("-")) {
             const auto operation = current();
             ++position_;
             const auto child    = parseUnary(depth + 1);
@@ -400,7 +406,7 @@ private:
     std::uint16_t parseFunction(std::string name, const Token& token, std::size_t depth) {
         expect("(");
         std::vector<std::uint16_t> arguments;
-        if (!error_ && current().text != ")") {
+        if (!error_ && !atSymbol(")")) {
             do {
                 arguments.push_back(parseOr(depth + 1));
             } while (!error_ && accept(","));
@@ -464,7 +470,7 @@ private:
         if (token.kind == TokenKind::Number) {
             ++position_;
             ExpressionNode node{ExpressionKind::Literal, ExpressionType::Number};
-            node.literal = eve::Value(std::strtod(token.text.c_str(), nullptr));
+            node.literal = eve::Value(token.number);
             return add(std::move(node));
         }
         if (token.kind == TokenKind::String) {
@@ -484,7 +490,7 @@ private:
             node.literal = eve::Value(token.text == "true");
             return add(std::move(node));
         }
-        if (current().text == "(") return parseFunction(token.text, token, depth + 1);
+        if (atSymbol("(")) return parseFunction(token.text, token, depth + 1);
         ExpressionNode node{ExpressionKind::Field, ExpressionType::Unknown};
         node.name = token.text;
         if (token.text == "kind" || token.text == "resource")
@@ -714,9 +720,10 @@ std::string digestCondition(std::string_view source) {
         hash ^= static_cast<unsigned char>(value);
         hash *= 1099511628211ull;
     }
-    std::ostringstream stream;
-    stream << std::hex << std::setfill('0') << std::setw(16) << hash;
-    return stream.str();
+    char       digits[16];
+    const auto encoded = std::to_chars(digits, digits + sizeof(digits), hash, 16);
+    const auto length  = static_cast<std::size_t>(encoded.ptr - digits);
+    return std::string(sizeof(digits) - length, '0').append(digits, length);
 }
 
 struct CompiledExpression {
@@ -724,7 +731,7 @@ struct CompiledExpression {
     std::string                              digest;
 };
 
-eve::Result<CompiledExpression> compileExpression(std::string_view source, const std::string& path) {
+eve::Result<CompiledExpression> compileExpression(const std::string& source, const std::string& path) {
     if (source.size() > kMaximumConditionSource) {
         Token token;
         return eve::Result<CompiledExpression>::failure(
@@ -913,6 +920,7 @@ eve::Result<void> SettlementRuleSet::install(SettlementPipeline& pipeline) const
         if (left.rule.priority != right.rule.priority) return left.rule.priority < right.rule.priority;
         return left.rule.id < right.rule.id;
     });
+    auto candidate = pipeline;
     for (auto& installed : rules) {
         const auto stage = installed.rule.stage;
         // Canonical policy stages use simple names (for example
@@ -920,13 +928,14 @@ eve::Result<void> SettlementRuleSet::install(SettlementPipeline& pipeline) const
         // domain policy while Clamp's terminal boundary still sorts last.
         const auto name     = std::string("zz_rule.") + installed.rule.id;
         const auto priority = installed.rule.priority;
-        auto added = pipeline.addStage(stage, name, priority,
-                                       [rule = std::move(installed.rule), condition = std::move(installed.condition),
-                                        digest = std::move(installed.digest)](SettlementContext& context) {
-                                           return applyRule(rule, condition, digest, context);
-                                       });
+        auto       added    = candidate.addStage(stage, name, priority,
+                                                 [rule = std::move(installed.rule), condition = std::move(installed.condition),
+                                         digest = std::move(installed.digest)](SettlementContext& context) {
+                                            return applyRule(rule, condition, digest, context);
+                                        });
         if (!added) return added;
     }
+    pipeline = std::move(candidate);
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 

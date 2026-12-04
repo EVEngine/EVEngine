@@ -22,9 +22,8 @@ void Joystick::expose(ssq::Table& table) {
     auto cls = table.addClass(name, Joystick::create, false);
     expose(cls);
 
-    // Pad instances are owned by the Joystick module (created/removed by the
-    // SDL event sink), so they are exposed non-owning: the script constructor
-    // returns null and pushed pads are never deleted by the GC.
+    // The built-in Joystick module owns each Pad through disconnect and reconnect.
+    // Script receives non-owning references to that same identity.
     auto pad = table.addClass<Pad>(
         "Pad", std::function<Pad*()>([]() -> Pad* { return nullptr; }), true);
     pad.addFunc("getName", &Pad::getName);

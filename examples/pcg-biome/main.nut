@@ -5,8 +5,6 @@ persist biomeRuntime = null
 persist biomeCells = {}
 persist sourceX = 320.0
 persist sourceZ = 220.0
-persist biomeStatus = "not started"
-persist roadSpatial = null
 persist coarseBiome = null
 persist detailBiome = null
 
@@ -14,6 +12,11 @@ gfx.setBackgroundColor(0.035, 0.055, 0.045, 1.0);
 
 function cellKey(request) {
     return "L" + request.getLevel() + "/" + request.getX() + "/" + request.getZ();
+}
+
+function checked(result) {
+    if (!result.ok) throw result.status.summary;
+    return result.value;
 }
 
 function buildBiomeCell(request) {
@@ -28,11 +31,10 @@ function buildBiomeCell(request) {
     local graphResult = procgen.newPointGraph();
     if (!graphResult.ok) throw graphResult.status.summary;
     local graph = graphResult.value;
-    graph.addNode("biome", "input");
-    graph.setNodePoints("biome", attributed);
-    graph.addNode("prune", "self.prune");
-    graph.setNodeFloat("prune", "radius", request.getLevel() == 0 ? 38.0 : 10.0);
-    graph.connect("biome", "prune");
+    if (!graph.addNode("biome", "input") || !graph.setNodePoints("biome", attributed) ||
+        !graph.addNode("prune", "self.prune") ||
+        !graph.setNodeFloat("prune", "radius", request.getLevel() == 0 ? 38.0 : 10.0) ||
+        !graph.connect("biome", "prune")) throw graph.getError();
     local result = graph.executeResult("prune");
     if (!result.ok) throw result.status.summary;
     return result.value;
@@ -52,68 +54,52 @@ function pumpRuntime() {
                 throw "stale cell generation request";
             biomeCells[cellKey(request)] <- points;
         } catch (error) {
-            biomeRuntime.failGeneration(request);
+            if (!biomeRuntime.failGeneration(request)) throw error;
             print("pcg-biome generation failed: " + error + "\n");
         }
     }
     for (local request = biomeRuntime.nextCleanup(); request != null;
          request = biomeRuntime.nextCleanup()) {
-        procgen.removeCellInstances("biome", request);
+        checked(procgen.completeCellCleanupAtomic("biome", [biomeRuntime], [request]));
         local key = cellKey(request);
         if (key in biomeCells) delete biomeCells[key];
-        biomeRuntime.completeCleanup(request);
     }
-    biomeStatus = biomeRuntime.debugReport();
 }
 
 function resetBiome() {
-    foreach (key, points in biomeCells) procgen.removeInstances("biome/" + key);
-    biomeCells = {};
-    local runtimeResult = procgen.newRuntimeGeneration(42017);
-    if (!runtimeResult.ok) {
-        biomeStatus = runtimeResult.status.summary;
-        return;
+    local runtime = checked(procgen.newRuntimeGeneration(42017));
+    if (runtime.addLevel(256.0, 430.0, 1.35) < 0 || runtime.addLevel(64.0, 150.0, 1.65) < 0)
+        throw "biome levels rejected";
+    runtime.setDirectionWeight(0.3);
+    runtime.setFrustumCulling(true, 75.0, 96.0);
+    runtime.setMaxGenerating(3);
+    runtime.setFrameTimeBudget(3.0);
+
+    local road = checked(procgen.newPointSet());
+    if (road.add(-100.0, 0.0, 80.0) < 0 || road.add(260.0, 0.0, 210.0) < 0 ||
+        road.add(680.0, 0.0, 260.0) < 0 || road.add(1100.0, 0.0, 500.0) < 0)
+        throw "biome road control point rejected";
+    local roadSpatial = checked(procgen.splineData(road, 30.0));
+    local world = checked(procgen.boxVolume(-2048.0, 0.0, -2048.0, 2048.0, 0.0, 2048.0));
+    local coarse = checked(procgen.newBiomeRules());
+    if (!coarse.addLayer("forest", world, 10, 0.72) ||
+        !coarse.addAsset("forest", "oak", 4.0, 0.8, 1.2, true) ||
+        !coarse.addAsset("forest", "pine", 1.0, 0.9, 1.3, true) ||
+        !coarse.addExclusion(roadSpatial)) throw coarse.getError();
+
+    local detail = checked(procgen.newBiomeRules());
+    if (!detail.addLayer("undergrowth", world, 10, 0.52) ||
+        !detail.addAsset("undergrowth", "grass", 3.0, 0.7, 1.15, true) ||
+        !detail.addAsset("undergrowth", "rock", 1.0, 0.65, 1.4, true) ||
+        !detail.addExclusion(roadSpatial)) throw detail.getError();
+
+    foreach (key in biomeCells.keys()) {
+        checked(procgen.removeInstances("biome/" + key));
+        delete biomeCells[key];
     }
-    biomeRuntime = runtimeResult.value;
-    biomeRuntime.addLevel(256.0, 430.0, 1.35);
-    biomeRuntime.addLevel(64.0, 150.0, 1.65);
-    biomeRuntime.setDirectionWeight(0.3);
-    biomeRuntime.setFrustumCulling(true, 75.0, 96.0);
-    biomeRuntime.setMaxGenerating(3);
-    biomeRuntime.setFrameTimeBudget(3.0);
-
-    local roadResult = procgen.newPointSet();
-    if (!roadResult.ok) {
-        biomeStatus = roadResult.status.summary;
-        return;
-    }
-    local road = roadResult.value;
-    road.add(-100.0, 0.0, 80.0);
-    road.add(260.0, 0.0, 210.0);
-    road.add(680.0, 0.0, 260.0);
-    road.add(1100.0, 0.0, 500.0);
-    local roadSpatialResult = procgen.splineData(road, 30.0);
-    if (!roadSpatialResult.ok) { biomeStatus = roadSpatialResult.status.summary; return; }
-    roadSpatial = roadSpatialResult.value;
-
-    local worldResult = procgen.boxVolume(-2048.0, 0.0, -2048.0, 2048.0, 0.0, 2048.0);
-    if (!worldResult.ok) { biomeStatus = worldResult.status.summary; return; }
-    local world = worldResult.value;
-    local coarseResult = procgen.newBiomeRules();
-    if (!coarseResult.ok) { biomeStatus = coarseResult.status.summary; return; }
-    coarseBiome = coarseResult.value;
-    coarseBiome.addLayer("forest", world, 10, 0.72);
-    coarseBiome.addAsset("forest", "oak", 4.0, 0.8, 1.2, true);
-    coarseBiome.addAsset("forest", "pine", 1.0, 0.9, 1.3, true);
-    coarseBiome.addExclusion(roadSpatial);
-
-    local detailResult = procgen.newBiomeRules();
-    if (!detailResult.ok) { biomeStatus = detailResult.status.summary; return; }
-    detailBiome = detailResult.value;
-    detailBiome.addLayer("undergrowth", world, 10, 0.52);
-    detailBiome.addAsset("undergrowth", "grass", 3.0, 0.7, 1.15, true);
-    detailBiome.addAsset("undergrowth", "rock", 1.0, 0.65, 1.4, true);
-    detailBiome.addExclusion(roadSpatial);
+    biomeRuntime = runtime;
+    coarseBiome = coarse;
+    detailBiome = detail;
     pumpRuntime();
 }
 
@@ -126,7 +112,8 @@ eve_update <- function(dt) {
     if (key_just_pressed("D")) { sourceX += 96.0; moved = true; }
     if (key_just_pressed("W")) { sourceZ -= 96.0; moved = true; }
     if (key_just_pressed("S")) { sourceZ += 96.0; moved = true; }
-    if (moved || biomeRuntime.getPendingGenerateCount() > 0) pumpRuntime();
+    if (moved || biomeRuntime.getPendingGenerateCount() > 0 ||
+        biomeRuntime.getPendingCleanupCount() > 0) pumpRuntime();
 };
 
 eve_render <- function() {

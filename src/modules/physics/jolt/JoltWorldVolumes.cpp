@@ -22,40 +22,45 @@ eve::Result<QueryVolume> boxVolume(float x, float y, float z, float w, float h, 
     volume.transform = JPH::RMat44::sRotationTranslation(rotation.Normalized(), {x, y, z});
     return eve::Result<QueryVolume>::success(std::move(volume));
 }
-}  // namespace
-eve::Result<int> WorldBackend::overlapQuery(const QueryVolume& volume, QueryFilter3D filter) {
-    if (!isValid()) return rejected<int>("World expired", eve::DiagnosticCode::StaleHandle);
-    auto                             hits = overlapVolume(*state, volume);
-    std::vector<std::pair<int, int>> shapes;
-    std::vector<int>                 bodies;
+std::vector<int> collectOverlap(const State& state, const QueryVolume& volume, QueryFilter3D filter,
+                                std::vector<std::pair<int, int>>* shapes) {
+    const auto       hits = overlapVolume(state, volume);
+    std::vector<int> bodies;
     for (const auto& hit : hits.mHits) {
-        if (!isAcceptedHit(*state, hit.mBodyID2, hit.mSubShapeID2, filter)) continue;
-        auto value = queryHit(*state, hit.mBodyID2, hit.mSubShapeID2, JPH::RVec3::sZero(), JPH::Vec3::sZero(), 0);
-        shapes.emplace_back(value.bodyId, value.shapeId);
+        if (!isAcceptedHit(state, hit.mBodyID2, hit.mSubShapeID2, filter)) continue;
+        const auto value = queryHit(state, hit.mBodyID2, hit.mSubShapeID2, JPH::RVec3::sZero(), JPH::Vec3::sZero(), 0);
+        if (shapes) shapes->emplace_back(value.shapeId, value.shapeTag);
         bodies.push_back(value.bodyId);
     }
-    std::sort(shapes.begin(), shapes.end());
-    shapes.erase(std::unique(shapes.begin(), shapes.end()), shapes.end());
     std::sort(bodies.begin(), bodies.end());
     bodies.erase(std::unique(bodies.begin(), bodies.end()), bodies.end());
+    return bodies;
+}
+}  // namespace
+
+eve::Result<int> WorldBackend::overlapQuery(const QueryVolume& volume, QueryFilter3D filter) {
+    if (!isValid()) return rejected<int>("World expired", eve::DiagnosticCode::StaleHandle);
+    std::vector<std::pair<int, int>> shapes;
+    auto                             bodies = collectOverlap(*state, volume, filter, &shapes);
+    std::sort(shapes.begin(), shapes.end());
+    shapes.erase(std::unique(shapes.begin(), shapes.end()), shapes.end());
     owner->queryShapes_  = std::move(shapes);
     owner->queryBodyIds_ = std::move(bodies);
     return eve::Result<int>::success(static_cast<int>(owner->queryBodyIds_.size()));
 }
 eve::Result<CapsuleOverlap3D> WorldBackend::queryCapsuleOwned(float ax, float ay, float az, float bx, float by,
                                                               float bz, float radius, QueryFilter3D filter) {
+    if (!isValid()) return rejected<CapsuleOverlap3D>("World expired", eve::DiagnosticCode::StaleHandle);
     auto volume = capsuleVolume(ax, ay, az, bx, by, bz, radius);
     if (!volume) return eve::Result<CapsuleOverlap3D>::failure(volume.status());
-    auto queried = overlapQuery(volume.value(), filter);
-    if (!queried) return eve::Result<CapsuleOverlap3D>::failure(queried.status());
-    return eve::Result<CapsuleOverlap3D>::success({owner->runtimeHandle(), queried.value()});
+    const auto bodies = collectOverlap(*state, volume.value(), filter, nullptr);
+    return eve::Result<CapsuleOverlap3D>::success({owner->runtimeHandle(), static_cast<int>(bodies.size())});
 }
 eve::Result<int> WorldBackend::queryCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius) {
-    auto result = queryCapsuleOwned(
-        ax, ay, az, bx, by, bz, radius,
-        {owner->queryCategoryBits_, owner->queryMaskBits_, owner->queryIgnoredBodyId_, owner->queryIgnoredShapeId_});
-    if (!result) return eve::Result<int>::failure(result.status());
-    return eve::Result<int>::success(result.value().bodyCount);
+    auto volume = capsuleVolume(ax, ay, az, bx, by, bz, radius);
+    if (!volume) return eve::Result<int>::failure(volume.status());
+    return overlapQuery(volume.value(), {owner->queryCategoryBits_, owner->queryMaskBits_, owner->queryIgnoredBodyId_,
+                                         owner->queryIgnoredShapeId_});
 }
 eve::Result<int> WorldBackend::querySphere(float x, float y, float z, float radius) {
     return queryCapsule(x, y, z, x, y, z, radius);

@@ -45,10 +45,12 @@ function whiteboxGenerateMesh(piece, schema) {
         if (!(key in piece.values)) continue;
         local text = piece.values[key];
         local kind = schema.getParamKind(i);
-        if (kind == "int") params.setInt(key, text.tointeger());
-        else if (kind == "float") params.setFloat(key, text.tofloat());
-        else if (kind == "bool") params.setBool(key, text.tointeger() != 0);
-        else params.setString(key, text);
+        local appliedValue;
+        if (kind == "int") appliedValue = params.setInt(key, text.tointeger());
+        else if (kind == "float") appliedValue = params.setFloat(key, text.tofloat());
+        else if (kind == "bool") appliedValue = params.setBool(key, text.tointeger() != 0);
+        else appliedValue = params.setString(key, text);
+        if (!appliedValue.ok) { level.status = appliedValue.status.summary; return null; }
     }
     local built=procgen.buildMesh(piece.recipe,params);
     if(!built.ok) { level.status=built.status.summary;return null; }

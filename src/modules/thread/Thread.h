@@ -73,8 +73,9 @@ public:
     Channel *newChannel();
 
     /**
-     * @brief Thread-safe post onto the Event module queue (any thread).
-     * Main loop: event.pump is unrelated; just event.poll / pollData.
+     * @brief Enqueue to the initialized main-thread event provider from any thread.
+     * The main loop consumes the queued message with event.poll / pollData.
+     * @throws eve::Exception If the queue is absent or retired, or the name is empty.
      */
     void postMain(std::string eventName, std::string data = "");
 

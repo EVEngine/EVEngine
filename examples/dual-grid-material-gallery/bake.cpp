@@ -3,7 +3,6 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
-#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -345,10 +344,8 @@ void bake_threeMaterialMap16x16Preview(const char* output) {
 }
 
 void bake_worldSpaceSplatPreview(const char* output) {
-    const char* grassPath  = "assets/terrain-1.png";
-    const char* waterPath  = "assets/water.png";
-    const char* waterFrame = nullptr;
-    const char* waterTime  = nullptr;
+    const char* grassPath = "assets/terrain-1.png";
+    const char* waterPath = "assets/water.png";
 
     const auto        grassA = loadAtlasTile(grassPath, 1, 0);
     const auto        grassB = loadAtlasTile(grassPath, 2, 0);
@@ -390,29 +387,17 @@ void bake_worldSpaceSplatPreview(const char* output) {
             const auto dirt = blendSamples(
                 sampleProjectedMaterial(dirtA, textureX * 0.91f, textureY * 0.91f),
                 sampleProjectedMaterial(dirtB, textureX * 0.83f + 0.2f, textureY * 0.83f + 0.3f), variant * 0.55f);
-            const float time           = waterTime ? std::strtof(waterTime, nullptr) : 0.f;
             const float edgeMotionFade = smoothStep(0.22f, 0.72f, waterWeight);
-            const float distortion     = edgeMotionFade * 0.07f * std::sin(worldX * 1.7f + worldY * 1.1f + time * 2.4f);
+            const float distortion     = edgeMotionFade * 0.07f * std::sin(worldX * 1.7f + worldY * 1.1f);
             const auto  waterDetail =
-                sampleProjectedMaterial(waterA, textureX * 0.82f - time * 0.22f * edgeMotionFade + distortion,
-                                        textureY * 0.82f + time * 0.09f * edgeMotionFade - distortion * 0.6f);
+                sampleProjectedMaterial(waterA, textureX * 0.82f + distortion, textureY * 0.82f - distortion * 0.6f);
             const auto waterBase =
-                sampleProjectedMaterial(waterB, textureX * 0.61f + time * 0.10f * edgeMotionFade - distortion * 0.4f,
-                                        textureY * 0.61f + time * 0.045f * edgeMotionFade + distortion);
-            const float animatedBlend =
-                waterTime ? 0.42f + 0.10f * std::sin(worldX * 0.8f - worldY * 0.55f + time * 1.8f)
-                          : (waterFrame ? float(std::clamp(std::atoi(waterFrame), 0, 1)) : variant * 0.42f);
-            const auto   water     = blendSamples(waterDetail, waterBase, animatedBlend);
-            const float  foamBand  = 1.f - smoothStep(0.014f, 0.052f, std::abs(distance + 0.022f));
-            const float  foamPulse = 0.62f + 0.18f * std::sin(worldX * 2.4f + worldY * 1.6f - time * 3.1f);
-            const float  foam      = waterTime ? foamBand * foamPulse * smoothStep(0.02f, 0.22f, waterWeight) : 0.f;
-            const size_t p         = size_t((py * canvas.width + px) * 4);
+                sampleProjectedMaterial(waterB, textureX * 0.61f - distortion * 0.4f, textureY * 0.61f + distortion);
+            const auto   water = blendSamples(waterDetail, waterBase, variant * 0.42f);
+            const size_t p     = size_t((py * canvas.width + px) * 4);
             for (int channel = 0; channel < 3; ++channel) {
-                float value = grass[channel] * grassWeight + dirt[channel] * shoreWeight + water[channel] * waterWeight;
-                if (foam > 0.f) {
-                    const float foamColor[3] = {190.f, 224.f, 231.f};
-                    value                    = value * (1.f - foam * 0.48f) + foamColor[channel] * foam * 0.48f;
-                }
+                const float value =
+                    grass[channel] * grassWeight + dirt[channel] * shoreWeight + water[channel] * waterWeight;
                 canvas.pixels[p + channel] = uint8_t(std::clamp(value, 0.f, 255.f));
             }
         }

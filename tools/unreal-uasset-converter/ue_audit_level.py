@@ -35,33 +35,6 @@ def _path(value) -> str | None:
     return value.get_path_name() if value is not None else None
 
 
-def _component_transform(component, actor) -> dict:
-    """Read a component world transform across UE Python API variants."""
-    getter = getattr(component, "get_component_transform", None)
-    if callable(getter):
-        return _transform(getter())
-    try:
-        return _transform(component.get_editor_property("component_to_world"))
-    except Exception:
-        pass
-    location_getter = getattr(component, "get_world_location", None)
-    rotation_getter = getattr(component, "get_world_rotation", None)
-    scale_getter = getattr(component, "get_world_scale", None)
-    if callable(location_getter) and callable(rotation_getter) and callable(scale_getter):
-        rotation = rotation_getter()
-        return {
-            "locationCentimeters": _vector(location_getter()),
-            "rotationDegrees": _rotator(rotation),
-            "rotationQuaternion": _quaternion(rotation.quaternion()),
-            "scale": _vector(scale_getter()),
-        }
-    # Static and spline mesh components commonly share the actor transform. This
-    # final fallback keeps the audit complete while making the approximation explicit.
-    result = _transform(actor.get_actor_transform())
-    result["source"] = "actorFallback"
-    return result
-
-
 def main() -> None:
     output = os.environ.get("EVENGINE_UE_LEVEL_AUDIT_OUTPUT")
     level = os.environ.get("EVENGINE_UE_LEVEL_AUDIT_MAP")
@@ -92,7 +65,7 @@ def main() -> None:
                 "name": component.get_name(),
                 "class": component.get_class().get_name(),
                 "mesh": _path(mesh).split(".", 1)[0],
-                "transform": _component_transform(component, actor),
+                "transform": _transform(component.get_world_transform()),
                 "materials": materials,
                 "instances": [],
             }
@@ -127,8 +100,9 @@ def main() -> None:
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-try:
-    main()
-except Exception:
-    unreal.log_error(traceback.format_exc())
-    raise
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        unreal.log_error(traceback.format_exc())
+        raise

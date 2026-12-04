@@ -55,16 +55,18 @@ Result<void> AttributeProjection::advanceRevision() {
 
 Result<void> AttributeProjection::initialize(std::span<const AttributeSnapshotBase> values) {
     if (initialized_) return Result<void>::success(Status::success(StatusCode::NoOp));
-    AttributeSet candidate = values_;
+    AttributeSet candidate(values_, AttributeSet::Detached{});
     for (const auto& entry : values) {
         if (entry.attribute.empty() || !std::isfinite(entry.base))
             return Result<void>::failure(
         Diagnostic::error(DiagnosticCode::InvalidArgument, "attribute projection seed requires finite named bases", "bases", {}, "attributes.projection"));
         candidate.setBase(entry.attribute, entry.base);
     }
-    values_      = std::move(candidate);
+    auto next = advanceRevision();
+    if (!next) return next;
+    values_.adoptValues(std::move(candidate));
     initialized_ = true;
-    return advanceRevision();
+    return next;
 }
 
 Result<void> AttributeProjection::setBase(std::string_view attribute, double value) {
@@ -148,7 +150,7 @@ Result<void> AttributeProjection::restore(const AttributeProjectionSnapshot& sna
         names.push_back(base.attribute);
     }
 
-    AttributeSet            candidate = values_;
+    AttributeSet            candidate(values_, AttributeSet::Detached{});
     std::vector<ModifierId> toRemove;
     for (int index = 0; index < candidate.modifierCount(); ++index) {
         const auto* modifier = candidate.modifierAt(index);
@@ -177,7 +179,7 @@ Result<void> AttributeProjection::restore(const AttributeProjectionSnapshot& sna
 
     auto next = advanceRevision();
     if (!next) return next;
-    values_      = std::move(candidate);
+    values_.adoptValues(std::move(candidate));
     initialized_ = true;
     return next;
 }

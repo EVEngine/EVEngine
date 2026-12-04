@@ -70,6 +70,10 @@ class ScanTest(unittest.TestCase):
     def test_no_default_argument_is_clean(self) -> None:
         self.assertEqual(self.scan(HEADER_WITHOUT_DEFAULT), [])
 
+    def test_comments_and_literals_do_not_bind_methods(self) -> None:
+        cpp = '// cls.addFunc("bar", &Foo::bar);\nauto sample = R"(cls.addFunc("bar", &Foo::bar);)";'
+        self.assertEqual(self.scan(HEADER_WITH_DEFAULT, cpp), [])
+
     def test_same_named_method_on_another_class_is_not_reported(self) -> None:
         # `Baz::bar` has no default, so binding `Foo::bar` against it would be a false
         # positive -- the scanner tracks the enclosing class for exactly this reason.

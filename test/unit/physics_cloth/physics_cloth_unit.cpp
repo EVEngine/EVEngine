@@ -14,6 +14,9 @@
 
 #include "LayeredClothGeometryOracle.h"
 #include "ScriptTest.h"
+#include "physics/World.h"
+#include "physics/World3D.h"
+#include "physics/cloth/Cloth.h"
 #include "physics/cloth/Cloth3D.h"
 #include "physics/cloth/ClothModel.h"
 #include "physics/cloth/LayeredCloth3D.h"
@@ -87,6 +90,7 @@ TEST_CASE("ClothModel validation serialization and reuse contract") {
     };
 
     SUB_CASE("ClothModel rejects malformed dimensions and topology before publishing") {
+        REQUIRE(!ClothModel::grid(2000, 2000, 0.5f, 0, 0, 0).hasValue());
         CHECK(!ClothModel::grid(1, 3, 0.5f, 0, 0, 0).hasValue());
         CHECK(!ClothModel::grid(3, 1, 0.5f, 0, 0, 0).hasValue());
         CHECK(!ClothModel::grid(3, 3, 0.f, 0, 0, 0).hasValue());
@@ -137,10 +141,49 @@ TEST_CASE("ClothModel validation serialization and reuse contract") {
         CHECK(!rejected.hasValue());
         REQUIRE(rejected.error() != nullptr);
         CHECK(rejected.error()->code() == eve::DiagnosticCode::UnknownVersion);
+        auto mismatched = model.value().toValue();
+        mismatched.set(
+            "grid", eve::Value::object(
+                        {{"cols", eve::Value(1000000)}, {"rows", eve::Value(1000000)}, {"spacing", eve::Value(0.25)}}));
+        auto invalidGrid = ClothModel::fromValue(mismatched);
+        REQUIRE(!invalidGrid.hasValue());
+        REQUIRE(invalidGrid.error() != nullptr);
+        REQUIRE(invalidGrid.error()->code() == eve::DiagnosticCode::Conflict);
     };
 }
 
 TEST_CASE("Cloth3D runtime constraint contract") {
+    SUB_CASE("triangle collision moves the contacting faces instead of the first vertices") {
+        const std::array<float, 27> positions = {100, 0, 0, 101, 0, 0,     100, 0, 1,     0, 0, 0,     1, 0,
+                                                 0,   0, 0, 1,   0, 0.05f, 0,   1, 0.05f, 0, 0, 0.05f, 1};
+        const std::array<int, 9>    indices   = {0, 1, 2, 3, 4, 5, 6, 7, 8};
+        auto                        model     = ClothModel::fromTriangles(positions, indices);
+        REQUIRE(model.hasValue());
+        Cloth3D cloth(model.value());
+        cloth.setGravity(0, 0, 0);
+        cloth.setFoldStiffness(0);
+        cloth.setParticleSize(0.1f);
+        cloth.setSelfCollision(true);
+        cloth.update(1.f / 60.f);
+        for (int index = 0; index < 3; ++index) REQUIRE_EQ(cloth.getParticleY(index), 0.f);
+        REQUIRE(cloth.getParticleY(6) - cloth.getParticleY(3) > 0.05f);
+    };
+    SUB_CASE("cloth detaches a destroyed collision world") {
+        eve::physics::Cloth flat(3, 3, 1.f, 0.f, 0.f);
+        Cloth3D             spatial(3, 3, 1.f, 0.f, 0.f, 0.f);
+        {
+            eve::physics::World   world(0.f, -9.8f, true, 1.f);
+            eve::physics::World3D world3D(0.f, -9.8f, 0.f, true);
+            flat.setCollideWorld(&world);
+            spatial.setCollideWorld(&world3D);
+            REQUIRE(flat.getCollideWorld() == &world);
+            REQUIRE(spatial.getCollideWorld() == &world3D);
+        }
+        REQUIRE(flat.getCollideWorld() == nullptr);
+        REQUIRE(spatial.getCollideWorld() == nullptr);
+        flat.update(1.f / 60.f);
+        spatial.update(1.f / 60.f);
+    };
     SUB_CASE("Cloth3D compliance permits greater gravity stretch than rigid distance constraints") {
         auto model = ClothModel::grid(3, 4, 0.5f, 0, 0, 0);
         REQUIRE(model.hasValue());

@@ -4,6 +4,7 @@
   "schema": "evengine.test-policy",
   "version": 1,
   "default": "local-format",
+  "cases": {"local-logic": ["editing.graph.rejectsDuplicatePinsAndRemovesIncidentEdges"]},
   "origins": [
     "editing_property_schema_json.cpp",
     "common_result_header.cpp"
@@ -298,3 +299,39 @@ TEST_CASE("editing.ruleDiagnosticPreservesOwnedTextSeverityAndProjection") {
     CHECK(eve::editing::diagnosticRule(diagnostic).value() == std::string(4096, 'r'));
 }
 }  // namespace test_editing_result_storage
+
+#include "editing/EditingGraph.h"
+
+#include <initializer_list>
+#include <utility>
+
+TEST_CASE("editing.graph.rejectsDuplicatePinsAndRemovesIncidentEdges") {
+    using namespace eve::editing;
+    GraphDocument graph;
+    const auto    createNode = [&](const char* id, std::initializer_list<const char*> pins) {
+        GraphNodeRecord node;
+        node.id   = GraphNodeId(id);
+        node.type = "test";
+        for (const auto* pin : pins) node.pins.push_back({GraphPinId(pin), {}, "value"});
+        return graph.createNode(std::move(node));
+    };
+    REQUIRE(createNode("source", {"source.out"}).ok());
+    const auto revision = graph.revision();
+    CHECK(createNode("bad", {"duplicate", "duplicate"}).code() == Status::Conflict);
+    CHECK(createNode("bad", {"source.out"}).code() == Status::Conflict);
+    CHECK_EQ(graph.revision(), revision);
+    CHECK(graph.findPin(GraphPinId("duplicate")) == nullptr);
+
+    REQUIRE(createNode("middle", {"middle.in", "middle.out"}).ok());
+    REQUIRE(createNode("sink", {"sink.in"}).ok());
+    const GraphConnectionDecision allowed{true, {}};
+    REQUIRE(graph.connect({StableId("into-middle"), GraphPinId("source.out"), GraphPinId("middle.in")}, allowed).ok());
+    REQUIRE(graph.connect({StableId("from-middle"), GraphPinId("middle.out"), GraphPinId("sink.in")}, allowed).ok());
+    REQUIRE(graph.connect({StableId("direct"), GraphPinId("source.out"), GraphPinId("sink.in")}, allowed).ok());
+    REQUIRE(graph.deleteNode(GraphNodeId("middle")).ok());
+    const auto snapshot = graph.snapshot("test");
+    REQUIRE_EQ(snapshot.nodes.size(), 2U);
+    REQUIRE_EQ(snapshot.edges.size(), 1U);
+    CHECK_EQ(snapshot.edges.front().id, StableId("direct"));
+    CHECK(graph.findPin(GraphPinId("middle.out")) == nullptr);
+}

@@ -142,10 +142,23 @@ public:
     CameraDocumentRuntime();
     /** @brief Camera document runtime. */
     ~CameraDocumentRuntime();
-    /** @brief Build a complete controller before replacing the active generation. */
-    Result<void> publish(const CameraDocumentTarget& document, graphics::Camera3D* camera);
-    /** @brief Access the active controller generation. @return Borrowed pointer owned by this runtime. @lifetime Valid until the next successful publish or runtime destruction. */
-    camera::CameraController* controller() const { return controller_.get(); }
+    /**
+     * @brief Build a complete controller before replacing the active generation.
+     * @param document Source document borrowed for this call.
+     * @param camera Optional camera borrowed by the published controller. Pass nullptr to publish without a camera.
+     * @return Applied, or a diagnostic with the active generation and its camera preserved.
+     * @ownership Keep the camera alive while it is attached. Before destroying it, detach it on the controller or
+     * successfully publish with a different camera or nullptr.
+     * @thread Call on the controller-owning thread. No callbacks are invoked.
+     * @cost Rebuilds all document rigs and timeline keys. Publish when the document changes.
+     */
+    [[nodiscard]] Result<void> publish(const CameraDocumentTarget& document, graphics::Camera3D* camera);
+    /**
+     * @brief Borrow the active controller on its owning thread.
+     * @return Runtime-owned pointer, or nullptr until the first successful publish.
+     * @lifetime Valid until the next successful publish or runtime destruction.
+     */
+    [[nodiscard]] camera::CameraController* controller() const { return controller_.get(); }
     /** @brief Revision. */
     Revision revision() const { return revision_; }
 private:

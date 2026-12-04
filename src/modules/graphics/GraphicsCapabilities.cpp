@@ -112,9 +112,9 @@ public:
                 eve::Diagnostic::error(eve::DiagnosticCode::Unsupported, "Graphics module not available", "capture"));
         }
         g->setScreenReadbackEnabled(true);
-        image::ImageData *frame = nullptr;
+        std::unique_ptr<image::ImageData> frame;
         try {
-            frame = g->newImageData();
+            frame.reset(g->newImageData());
         } catch (...) {
             return eve::Result<eve::CaptureImageInfo>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::Failed,
@@ -128,16 +128,14 @@ public:
                 eve::Diagnostic::error(eve::DiagnosticCode::Failed,
                                        "no presented frame (enable readback and render a frame first)", "capture"));
         }
-        filesystem::FileData *png = nullptr;
+        std::unique_ptr<filesystem::FileData> png;
         try {
-            png = frame->encode(image::ImageData::FormatHandler::ENCODED_PNG, "frame.png", false);
+            png.reset(frame->encode(image::ImageData::FormatHandler::ENCODED_PNG, "frame.png", false));
         } catch (...) {
-            delete frame;
             return eve::Result<eve::CaptureImageInfo>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::Failed, "png encode failed", "capture"));
         }
         if (!png) {
-            delete frame;
             return eve::Result<eve::CaptureImageInfo>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::Failed, "png encode returned null", "capture"));
         }
@@ -145,16 +143,13 @@ public:
         std::filesystem::create_directories(std::filesystem::path(path).parent_path(), ec);
         std::ofstream out(path, std::ios::binary);
         if (!out.good()) {
-            delete png;
-            delete frame;
             return eve::Result<eve::CaptureImageInfo>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::Failed, "cannot open output file: " + path, "capture"));
         }
         out.write(static_cast<const char *>(png->getData()),
                   static_cast<std::streamsize>(png->getSize()));
+        out.close();
         const bool ok = out.good();
-        delete png;
-        delete frame;
         if (!ok) {
             return eve::Result<eve::CaptureImageInfo>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::Failed, "failed writing: " + path, "capture"));
@@ -169,31 +164,26 @@ public:
         auto *g = gfx();
         if (!g) return {};
         g->setScreenReadbackEnabled(true);
-        image::ImageData *frame = nullptr;
+        std::unique_ptr<image::ImageData> frame;
         try {
-            frame = g->newImageData();
+            frame.reset(g->newImageData());
         } catch (...) {
             return {};
         }
         if (!frame) return {};
-        filesystem::FileData *png = nullptr;
+        std::unique_ptr<filesystem::FileData> png;
         try {
-            png = frame->encode(image::ImageData::FormatHandler::ENCODED_PNG, "frame.png", false);
+            png.reset(frame->encode(image::ImageData::FormatHandler::ENCODED_PNG, "frame.png", false));
         } catch (...) {
-            delete frame;
             return {};
         }
         if (!png) {
-            delete frame;
             return {};
         }
         size_t len = 0;
-        char *b64 = eve::b64_encode(static_cast<const char *>(png->getData()), png->getSize(), 0, len);
-        std::string url = "data:image/png;base64," + std::string(b64 ? b64 : "", len);
-        delete[] b64;
-        delete png;
-        delete frame;
-        return url;
+        const std::unique_ptr<char[]> b64(
+            eve::b64_encode(static_cast<const char *>(png->getData()), png->getSize(), 0, len));
+        return "data:image/png;base64," + std::string(b64 ? b64.get() : "", len);
     }
 
     bool ensureCamera() override { return camera() != nullptr; }

@@ -27,7 +27,9 @@ instance.step(tick, dt);
 
 if (has_module("destructionFx")) {
     local fx = eve.DestructionFx();
-    local renderer = fx.createRenderer(instance);
+    local created = fx.createRenderer(instance);
+    if (!created.ok) throw created.status.summary;
+    local renderer = created.value;
     renderer.setExteriorColor(0.62, 0.58, 0.52, 1.0);
     renderer.setInteriorColor(0.78, 0.42, 0.28, 1.0); // Detached = 内材色
     renderer.setSleepColor(0.45, 0.45, 0.48, 1.0);

@@ -110,7 +110,7 @@ public:
     DefinitionRef reference(const std::string& type, const std::string& id) const;
     /** @brief Returns the total number of definitions. */
     int size() const;
-    /** @brief Returns the number of definitions registered for a type. */
+    /** @brief Returns the number of live definitions registered for a type in one ordered traversal. */
     int countType(const std::string& type) const;
     /** @brief Returns a definition by globally sorted type/id order, or nullptr. */
     const Definition* at(int index) const;
@@ -187,10 +187,13 @@ private:
     static DefinitionHandle projectHandle(const Storage::Handle& handle);
     static Storage::Handle  storageHandle(const DefinitionHandle& handle);
     void                    clearEventProjection() const;
+    eve::Revision           currentRevision() const noexcept;
+    eve::Value              snapshotPayload() const;
 
     Storage                              storage_;
     eve::PersistentId                    instanceId_;
     eve::Revision                        revision_;
+    eve::EventSequence                   revisionSequence_{1};
     eve::SimulationTick                  tick_;
     mutable std::vector<DefinitionEvent> eventProjection_;
 };
@@ -204,11 +207,10 @@ public:
     /** @brief Releases Definitions resources. */
     ~Definitions() override = default;
 
-    /** @brief Allocates a module-owned definition registry. */
-    DefinitionRegistry* newRegistry();
-
-private:
-    std::vector<std::unique_ptr<DefinitionRegistry>> registries_;
+    /** @brief Creates an empty definition registry owned by the caller and confined to its owner thread.
+     *  @return The independent registry.
+     */
+    [[nodiscard]] std::unique_ptr<DefinitionRegistry> newRegistry();
 };
 
 }  // namespace eve::definitions

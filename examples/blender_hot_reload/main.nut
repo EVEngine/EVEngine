@@ -9,7 +9,11 @@ persist blenderFailed = ""
 
 function blenderRefresh() {
     local next = fs.readText("current-v1.txt");
-    if (next == "") next = "scene.glb";
+    if (next == "") {
+        // An empty or briefly unreadable manifest is not a request to mount the bundled scene.
+        if (file_exists("current-v1.txt")) return;
+        next = "scene.glb";
+    }
     // The v1 manifest is exactly one relative basename, without a newline.
     if (next != "scene.glb") {
         if (next.len() != 42 || next.slice(0, 6) != "scene-" ||

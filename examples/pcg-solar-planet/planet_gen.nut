@@ -75,8 +75,8 @@ function buildUvSphere(slices, stacks) {
             local b = a + 1;
             local c = (i + 1) * stride + j;
             local d = c + 1;
-            if (i != 0) { pushTri(mesh, a, c, b); }
-            if (i != stacks - 1) { pushTri(mesh, b, c, d); }
+            if (i != 0) { pushTri(mesh, a, b, c); }
+            if (i != stacks - 1) { pushTri(mesh, b, d, c); }
         }
     }
     return mesh;
@@ -202,7 +202,7 @@ function buildFibonacciSphere(count) {
         local u = theta / TAU;
         local v = 0.5 - y * 0.5;
         local id = pushVert(mesh, x, y, z, u, v);
-        points.push({ i = id, x = x, y = y, z = z, theta = atan2(z, x) });
+        if (i > 0 && i < n - 1) points.push({ i = id, y = y, theta = atan2(z, x) });
     }
 
     // Band stitch: sort into latitude rings, then connect consecutive rings.
@@ -213,16 +213,8 @@ function buildFibonacciSphere(count) {
         local bi = clampf(((1.0 - p.y) * 0.5 * bands).tointeger(), 0, bands - 1);
         buckets[bi].push(p);
     }
-    for (local b = 0; b < bands; ++b) {
-        local band = buckets[b];
-        for (local i = 0; i < band.len(); ++i) {
-            for (local j = i + 1; j < band.len(); ++j) {
-                if (band[i].theta > band[j].theta) {
-                    local tmp = band[i]; band[i] = band[j]; band[j] = tmp;
-                }
-            }
-        }
-    }
+    foreach (band in buckets)
+        band.sort(@(a,b) a.theta < b.theta ? -1 : (a.theta > b.theta ? 1 : 0));
     for (local b = 0; b < bands - 1; ++b) {
         local a = buckets[b];
         local c = buckets[b + 1];
@@ -234,20 +226,29 @@ function buildFibonacciSphere(count) {
             local c0 = c[fmin(j, c.len() - 1)].i;
             local c1 = c[fmin(j + 1, c.len() - 1)].i;
             if (i >= a.len() - 1) {
-                pushTri(mesh, a0, c0, c1);
+                pushTri(mesh, a0, c1, c0);
                 j += 1;
             } else if (j >= c.len() - 1) {
-                pushTri(mesh, a0, c0, a1);
+                pushTri(mesh, a0, a1, c0);
                 i += 1;
             } else if (a[i].theta <= c[j].theta) {
-                pushTri(mesh, a0, c0, a1);
+                pushTri(mesh, a0, a1, c0);
                 i += 1;
             } else {
-                pushTri(mesh, a0, c0, c1);
+                pushTri(mesh, a0, c1, c0);
                 j += 1;
             }
         }
+        // Close the strip across the longitude cut. Singleton pole bands
+        // contribute one seam triangle, while full bands contribute two.
+        if (a.len() > 1) pushTri(mesh, a.top().i, a[0].i, c.top().i);
+        if (c.len() > 1) pushTri(mesh, a[0].i, c[0].i, c.top().i);
     }
+    local north = buckets[0], south = buckets.top();
+    for (local i = 0; i < north.len(); ++i)
+        pushTri(mesh, 0, north[(i + 1) % north.len()].i, north[i].i);
+    for (local i = 0; i < south.len(); ++i)
+        pushTri(mesh, n - 1, south[i].i, south[(i + 1) % south.len()].i);
     return mesh;
 }
 

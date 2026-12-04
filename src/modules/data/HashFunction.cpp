@@ -4,6 +4,7 @@
 #include "common/Exception.h"
 
 #include <cstring>
+#include <limits>
 
 // FIXME: Probably trivial by having tole and tobe functions, which can be ifdeffed to being identity functions
 #ifdef LOVE_BIG_ENDIAN
@@ -19,6 +20,12 @@ namespace
 {
 namespace impl
 {
+
+void validateHashInput(const char* input, uint64_t length) {
+    if ((!input && length != 0) || length > std::numeric_limits<uint64_t>::max() / 8 ||
+        length > std::numeric_limits<size_t>::max() - 128)
+        throw eve::Exception("Hash input exceeds the supported buffer range.");
+}
 
 inline uint32_t leftrot(uint32_t x, uint8_t amount)
 {
@@ -52,6 +59,8 @@ public:
 
     void hash(std::string function, const char *input, uint64_t length, Value &output) const override {
         if (function != "md5") throw eve::Exception("Hash function not supported by MD5 implementation");
+
+        validateHashInput(input, length);
 
         uint32_t a0 = 0x67452301;
         uint32_t b0 = 0xefcdab89;
@@ -170,86 +179,80 @@ public:
 			0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0
 		};
 
-		//Do the required padding (MD5, SHA1 and SHA2 use the same padding)
-		uint64_t paddedLength = length + 1; //Consider the appended bit
-		if (paddedLength % 64 < 56)
-			paddedLength += 56 - paddedLength % 64;
-		if (paddedLength % 64 > 56)
-			paddedLength += 120 - paddedLength % 64;
+                validateHashInput(input, length);
 
-		uint8_t *padded = new uint8_t[paddedLength + 8];
-		if (length != 0)
-			memcpy(padded, input, length);
-		memset(padded + length, 0, paddedLength - length);
-		padded[length] = 0x80;
+                // Do the required padding (MD5, SHA1 and SHA2 use the same padding)
+                uint64_t paddedLength = length + 1;  // Consider the appended bit
+                if (paddedLength % 64 < 56) paddedLength += 56 - paddedLength % 64;
+                if (paddedLength % 64 > 56) paddedLength += 120 - paddedLength % 64;
 
-		// Now we need the length in bits (big endian)
-		length *= 8;
-		for (int i = 0; i < 8; ++i, ++paddedLength)
-			padded[paddedLength] = (length >> (56 - i * 8)) & 0xFF;
+                uint8_t* padded = new uint8_t[paddedLength + 8];
+                if (length != 0) memcpy(padded, input, length);
+                memset(padded + length, 0, paddedLength - length);
+                padded[length] = 0x80;
 
-		// Allocate our extended words
-		uint32_t words[80];
+                // Now we need the length in bits (big endian)
+                length *= 8;
+                for (int i = 0; i < 8; ++i, ++paddedLength) padded[paddedLength] = (length >> (56 - i * 8)) & 0xFF;
 
-		for (uint64_t i = 0; i < paddedLength; i += 64)
-		{
-			uint32_t *chunk = (uint32_t*) &padded[i];
-			for (int j = 0; j < 16; j++)
-			{
-				char *c = (char*) &words[j];
-				c[0] = (chunk[j] >> 24) & 0xFF;
-				c[1] = (chunk[j] >> 16) & 0xFF;
-				c[2] = (chunk[j] >>  8) & 0xFF;
-				c[3] = (chunk[j] >>  0) & 0xFF;
-			}
-			for (int j = 16; j < 80; j++)
-				words[j] = leftrot(words[j-3] ^ words[j-8] ^ words[j-14] ^ words[j-16], 1);
+                // Allocate our extended words
+                uint32_t words[80];
 
-			uint32_t A = intermediate[0];
-			uint32_t B = intermediate[1];
-			uint32_t C = intermediate[2];
-			uint32_t D = intermediate[3];
-			uint32_t E = intermediate[4];
+                for (uint64_t i = 0; i < paddedLength; i += 64) {
+                    uint32_t* chunk = (uint32_t*)&padded[i];
+                    for (int j = 0; j < 16; j++) {
+                        char* c = (char*)&words[j];
+                        c[0]    = (chunk[j] >> 24) & 0xFF;
+                        c[1]    = (chunk[j] >> 16) & 0xFF;
+                        c[2]    = (chunk[j] >> 8) & 0xFF;
+                        c[3]    = (chunk[j] >> 0) & 0xFF;
+                    }
+                    for (int j = 16; j < 80; j++)
+                        words[j] = leftrot(words[j - 3] ^ words[j - 8] ^ words[j - 14] ^ words[j - 16], 1);
 
-			for (int j = 0; j < 80; j++)
-			{
-				uint32_t temp = leftrot(A, 5) + E + words[j];
+                    uint32_t A = intermediate[0];
+                    uint32_t B = intermediate[1];
+                    uint32_t C = intermediate[2];
+                    uint32_t D = intermediate[3];
+                    uint32_t E = intermediate[4];
 
-				if (j < 20)
-					temp += 0x5A827999 + ((B & C) | (~B & D));
-				else if (j < 40)
-					temp += 0x6ED9EBA1 + (B ^ C ^ D);
-				else if (j < 60)
-					temp += 0x8F1BBCDC + ((B & C) | (B & D) | (C & D));
-				else
-					temp += 0xCA62C1D6 + (B ^ C ^ D);
+                    for (int j = 0; j < 80; j++) {
+                        uint32_t temp = leftrot(A, 5) + E + words[j];
 
-				E = D;
-				D = C;
-				C = leftrot(B, 30);
-				B = A;
-				A = temp;
-			}
+                        if (j < 20)
+                            temp += 0x5A827999 + ((B & C) | (~B & D));
+                        else if (j < 40)
+                            temp += 0x6ED9EBA1 + (B ^ C ^ D);
+                        else if (j < 60)
+                            temp += 0x8F1BBCDC + ((B & C) | (B & D) | (C & D));
+                        else
+                            temp += 0xCA62C1D6 + (B ^ C ^ D);
 
-			intermediate[0] += A;
-			intermediate[1] += B;
-			intermediate[2] += C;
-			intermediate[3] += D;
-			intermediate[4] += E;
-		}
+                        E = D;
+                        D = C;
+                        C = leftrot(B, 30);
+                        B = A;
+                        A = temp;
+                    }
 
-		delete[] padded;
+                    intermediate[0] += A;
+                    intermediate[1] += B;
+                    intermediate[2] += C;
+                    intermediate[3] += D;
+                    intermediate[4] += E;
+                }
 
-		for (int i = 0; i < 20; i += 4)
-		{
-			output.data[i+0] = (intermediate[i/4] >> 24) & 0xFF;
-			output.data[i+1] = (intermediate[i/4] >> 16) & 0xFF;
-			output.data[i+2] = (intermediate[i/4] >>  8) & 0xFF;
-			output.data[i+3] = (intermediate[i/4] >>  0) & 0xFF;
-		}
+                delete[] padded;
 
-		output.size = 20;
-	}
+                for (int i = 0; i < 20; i += 4) {
+                    output.data[i + 0] = (intermediate[i / 4] >> 24) & 0xFF;
+                    output.data[i + 1] = (intermediate[i / 4] >> 16) & 0xFF;
+                    output.data[i + 2] = (intermediate[i / 4] >> 8) & 0xFF;
+                    output.data[i + 3] = (intermediate[i / 4] >> 0) & 0xFF;
+                }
+
+                output.size = 20;
+        }
 } sha1;
 
 /**
@@ -274,104 +277,96 @@ public:
 		if (!isSupported(function))
 			throw eve::Exception("Hash function not supported by SHA-224/SHA-256 implementation");
 
-		//Do the required padding (MD5, SHA1 and SHA2 use the same padding)
-		uint64_t paddedLength = length + 1; //Consider the appended bit
-		if (paddedLength % 64 < 56)
-			paddedLength += 56 - paddedLength % 64;
-		if (paddedLength % 64 > 56)
-			paddedLength += 120 - paddedLength % 64;
+                validateHashInput(input, length);
 
-		uint8_t *padded = new uint8_t[paddedLength + 8];
-		if (length != 0)
-			memcpy(padded, input, length);
-		memset(padded + length, 0, paddedLength - length);
-		padded[length] = 0x80;
+                // Do the required padding (MD5, SHA1 and SHA2 use the same padding)
+                uint64_t paddedLength = length + 1;  // Consider the appended bit
+                if (paddedLength % 64 < 56) paddedLength += 56 - paddedLength % 64;
+                if (paddedLength % 64 > 56) paddedLength += 120 - paddedLength % 64;
 
-		// Now we need the length in bits (big endian)
-		length *= 8;
-		for (int i = 0; i < 8; ++i, ++paddedLength)
-			padded[paddedLength] = (length >> (56 - i * 8)) & 0xFF;
+                uint8_t* padded = new uint8_t[paddedLength + 8];
+                if (length != 0) memcpy(padded, input, length);
+                memset(padded + length, 0, paddedLength - length);
+                padded[length] = 0x80;
 
-		uint32_t intermediate[8];
-		if (function == "sha224")
-			memcpy(intermediate, initial224, sizeof(intermediate));
-		else
-			memcpy(intermediate, initial256, sizeof(intermediate));
+                // Now we need the length in bits (big endian)
+                length *= 8;
+                for (int i = 0; i < 8; ++i, ++paddedLength) padded[paddedLength] = (length >> (56 - i * 8)) & 0xFF;
 
-		// Allocate our extended words
-		uint32_t words[64];
+                uint32_t intermediate[8];
+                if (function == "sha224")
+                    memcpy(intermediate, initial224, sizeof(intermediate));
+                else
+                    memcpy(intermediate, initial256, sizeof(intermediate));
 
-		for (uint64_t i = 0; i < paddedLength; i += 64)
-		{
-			uint32_t *chunk = (uint32_t*) &padded[i];
-			for (int j = 0; j < 16; j++)
-			{
-				char *c = (char*) &words[j];
-				c[0] = (chunk[j] >> 24) & 0xFF;
-				c[1] = (chunk[j] >> 16) & 0xFF;
-				c[2] = (chunk[j] >>  8) & 0xFF;
-				c[3] = (chunk[j] >>  0) & 0xFF;
-			}
-			for (int j = 16; j < 64; j++)
-			{
-				words[j] = rightrot(words[j-2], 17) ^ rightrot(words[j-2], 19) ^ (words[j-2] >> 10);
-				words[j] += rightrot(words[j-15], 7) ^ rightrot(words[j-15], 18) ^ (words[j-15] >> 3);
-				words[j] += words[j-7] + words[j-16];
-			}
+                // Allocate our extended words
+                uint32_t words[64];
 
-			uint32_t A = intermediate[0];
-			uint32_t B = intermediate[1];
-			uint32_t C = intermediate[2];
-			uint32_t D = intermediate[3];
-			uint32_t E = intermediate[4];
-			uint32_t F = intermediate[5];
-			uint32_t G = intermediate[6];
-			uint32_t H = intermediate[7];
+                for (uint64_t i = 0; i < paddedLength; i += 64) {
+                    uint32_t* chunk = (uint32_t*)&padded[i];
+                    for (int j = 0; j < 16; j++) {
+                        char* c = (char*)&words[j];
+                        c[0]    = (chunk[j] >> 24) & 0xFF;
+                        c[1]    = (chunk[j] >> 16) & 0xFF;
+                        c[2]    = (chunk[j] >> 8) & 0xFF;
+                        c[3]    = (chunk[j] >> 0) & 0xFF;
+                    }
+                    for (int j = 16; j < 64; j++) {
+                        words[j] = rightrot(words[j - 2], 17) ^ rightrot(words[j - 2], 19) ^ (words[j - 2] >> 10);
+                        words[j] += rightrot(words[j - 15], 7) ^ rightrot(words[j - 15], 18) ^ (words[j - 15] >> 3);
+                        words[j] += words[j - 7] + words[j - 16];
+                    }
 
-			for (int j = 0; j < 64; j++)
-			{
-				uint32_t temp1 = H + constants[j] + words[j];
-				temp1 += rightrot(E, 6) ^ rightrot(E, 11) ^ rightrot(E, 25);
-				temp1 += (E & F) ^ (~E & G);
-				uint32_t temp2 = rightrot(A, 2) ^ rightrot(A, 13) ^ rightrot(A, 22);
-				temp2 += (A & B) ^ (A & C) ^ (B & C);
+                    uint32_t A = intermediate[0];
+                    uint32_t B = intermediate[1];
+                    uint32_t C = intermediate[2];
+                    uint32_t D = intermediate[3];
+                    uint32_t E = intermediate[4];
+                    uint32_t F = intermediate[5];
+                    uint32_t G = intermediate[6];
+                    uint32_t H = intermediate[7];
 
-				H = G;
-				G = F;
-				F = E;
-				E = D + temp1;
-				D = C;
-				C = B;
-				B = A;
-				A = temp1 + temp2;
-			}
+                    for (int j = 0; j < 64; j++) {
+                        uint32_t temp1 = H + constants[j] + words[j];
+                        temp1 += rightrot(E, 6) ^ rightrot(E, 11) ^ rightrot(E, 25);
+                        temp1 += (E & F) ^ (~E & G);
+                        uint32_t temp2 = rightrot(A, 2) ^ rightrot(A, 13) ^ rightrot(A, 22);
+                        temp2 += (A & B) ^ (A & C) ^ (B & C);
 
-			intermediate[0] += A;
-			intermediate[1] += B;
-			intermediate[2] += C;
-			intermediate[3] += D;
-			intermediate[4] += E;
-			intermediate[5] += F;
-			intermediate[6] += G;
-			intermediate[7] += H;
-		}
+                        H = G;
+                        G = F;
+                        F = E;
+                        E = D + temp1;
+                        D = C;
+                        C = B;
+                        B = A;
+                        A = temp1 + temp2;
+                    }
 
-		delete[] padded;
+                    intermediate[0] += A;
+                    intermediate[1] += B;
+                    intermediate[2] += C;
+                    intermediate[3] += D;
+                    intermediate[4] += E;
+                    intermediate[5] += F;
+                    intermediate[6] += G;
+                    intermediate[7] += H;
+                }
 
-		int hashlength = 32;
-		if (function == "sha224")
-			hashlength = 28;
+                delete[] padded;
 
-		for (int i = 0; i < hashlength; i += 4)
-		{
-			output.data[i+0] = (intermediate[i/4] >> 24) & 0xFF;
-			output.data[i+1] = (intermediate[i/4] >> 16) & 0xFF;
-			output.data[i+2] = (intermediate[i/4] >>  8) & 0xFF;
-			output.data[i+3] = (intermediate[i/4] >>  0) & 0xFF;
-		}
+                int hashlength = 32;
+                if (function == "sha224") hashlength = 28;
 
-		output.size = hashlength;
-	}
+                for (int i = 0; i < hashlength; i += 4) {
+                    output.data[i + 0] = (intermediate[i / 4] >> 24) & 0xFF;
+                    output.data[i + 1] = (intermediate[i / 4] >> 16) & 0xFF;
+                    output.data[i + 2] = (intermediate[i / 4] >> 8) & 0xFF;
+                    output.data[i + 3] = (intermediate[i / 4] >> 0) & 0xFF;
+                }
+
+                output.size = hashlength;
+        }
 } sha256;
 
 const uint32_t SHA256::initial224[8] = {
@@ -425,113 +420,105 @@ public:
 		if (!isSupported(function))
 			throw eve::Exception("Hash function not supported by SHA-384/SHA-512 implementation");
 
-		uint64_t intermediates[8];
-		if (function == "sha384")
-			memcpy(intermediates, initial384, sizeof(intermediates));
-		else
-			memcpy(intermediates, initial512, sizeof(intermediates));
+                validateHashInput(input, length);
 
-		//Do the required padding
-		uint64_t paddedLength = length + 1; //Consider the appended bit
-		if (paddedLength % 128 < 112)
-			paddedLength += 112 - paddedLength % 128;
-		if (paddedLength % 128 > 112)
-			paddedLength += 240 - paddedLength % 128;
+                uint64_t intermediates[8];
+                if (function == "sha384")
+                    memcpy(intermediates, initial384, sizeof(intermediates));
+                else
+                    memcpy(intermediates, initial512, sizeof(intermediates));
 
-		uint8_t *padded = new uint8_t[paddedLength + 16];
-		paddedLength += 8;
-		if (length != 0)
-			memcpy(padded, input, length);
-		memset(padded + length, 0, paddedLength - length);
-		padded[length] = 0x80;
+                // Do the required padding
+                uint64_t paddedLength = length + 1;  // Consider the appended bit
+                if (paddedLength % 128 < 112) paddedLength += 112 - paddedLength % 128;
+                if (paddedLength % 128 > 112) paddedLength += 240 - paddedLength % 128;
 
-		// Now we need the length in bits (big endian), note we only write a 64-bit int, so
-		// we have filled the first 8 bytes with zeroes
-		length *= 8;
-		for (int i = 0; i < 8; ++i, ++paddedLength)
-			padded[paddedLength] = (length >> (56 - i * 8)) & 0xFF;
+                uint8_t* padded = new uint8_t[paddedLength + 16];
+                paddedLength += 8;
+                if (length != 0) memcpy(padded, input, length);
+                memset(padded + length, 0, paddedLength - length);
+                padded[length] = 0x80;
 
-		// Allocate our extended words
-		uint64_t words[80];
+                // Now we need the length in bits (big endian), note we only write a 64-bit int, so
+                // we have filled the first 8 bytes with zeroes
+                length *= 8;
+                for (int i = 0; i < 8; ++i, ++paddedLength) padded[paddedLength] = (length >> (56 - i * 8)) & 0xFF;
 
-		for (uint64_t i = 0; i < paddedLength; i += 128)
-		{
-			uint64_t *chunk = (uint64_t*) &padded[i];
-			for (int j = 0; j < 16; ++j)
-			{
-				char *c = (char*) &words[j];
-				c[0] = (chunk[j] >> 56) & 0xFF;
-				c[1] = (chunk[j] >> 48) & 0xFF;
-				c[2] = (chunk[j] >> 40) & 0xFF;
-				c[3] = (chunk[j] >> 32) & 0xFF;
-				c[4] = (chunk[j] >> 24) & 0xFF;
-				c[5] = (chunk[j] >> 16) & 0xFF;
-				c[6] = (chunk[j] >>  8) & 0xFF;
-				c[7] = (chunk[j] >>  0) & 0xFF;
-			}
-			for (int j = 16; j < 80; ++j)
-			{
-				words[j] = words[j-7] + words[j-16];
-				words[j] += rightrot(words[j-2], 19) ^ rightrot(words[j-2], 61) ^ (words[j-2] >> 6);
-				words[j] += rightrot(words[j-15], 1) ^ rightrot(words[j-15], 8) ^ (words[j-15] >> 7);
-			}
+                // Allocate our extended words
+                uint64_t words[80];
 
-			uint64_t A = intermediates[0];
-			uint64_t B = intermediates[1];
-			uint64_t C = intermediates[2];
-			uint64_t D = intermediates[3];
-			uint64_t E = intermediates[4];
-			uint64_t F = intermediates[5];
-			uint64_t G = intermediates[6];
-			uint64_t H = intermediates[7];
+                for (uint64_t i = 0; i < paddedLength; i += 128) {
+                    uint64_t* chunk = (uint64_t*)&padded[i];
+                    for (int j = 0; j < 16; ++j) {
+                        char* c = (char*)&words[j];
+                        c[0]    = (chunk[j] >> 56) & 0xFF;
+                        c[1]    = (chunk[j] >> 48) & 0xFF;
+                        c[2]    = (chunk[j] >> 40) & 0xFF;
+                        c[3]    = (chunk[j] >> 32) & 0xFF;
+                        c[4]    = (chunk[j] >> 24) & 0xFF;
+                        c[5]    = (chunk[j] >> 16) & 0xFF;
+                        c[6]    = (chunk[j] >> 8) & 0xFF;
+                        c[7]    = (chunk[j] >> 0) & 0xFF;
+                    }
+                    for (int j = 16; j < 80; ++j) {
+                        words[j] = words[j - 7] + words[j - 16];
+                        words[j] += rightrot(words[j - 2], 19) ^ rightrot(words[j - 2], 61) ^ (words[j - 2] >> 6);
+                        words[j] += rightrot(words[j - 15], 1) ^ rightrot(words[j - 15], 8) ^ (words[j - 15] >> 7);
+                    }
 
-			for (int j = 0; j < 80; ++j)
-			{
-				uint64_t temp1 = H + constants[j] + words[j];
-				temp1 += rightrot(E, 14) ^ rightrot(E, 18) ^ rightrot(E, 41);
-				temp1 += (E & F) ^ (~E & G);
-				uint64_t temp2 = rightrot(A, 28) ^ rightrot(A, 34) ^ rightrot(A, 39);
-				temp2 += (A & B) ^ (A & C) ^ (B & C);
-				H = G;
-				G = F;
-				F = E;
-				E = D + temp1;
-				D = C;
-				C = B;
-				B = A;
-				A = temp1 + temp2;
-			}
+                    uint64_t A = intermediates[0];
+                    uint64_t B = intermediates[1];
+                    uint64_t C = intermediates[2];
+                    uint64_t D = intermediates[3];
+                    uint64_t E = intermediates[4];
+                    uint64_t F = intermediates[5];
+                    uint64_t G = intermediates[6];
+                    uint64_t H = intermediates[7];
 
-			intermediates[0] += A;
-			intermediates[1] += B;
-			intermediates[2] += C;
-			intermediates[3] += D;
-			intermediates[4] += E;
-			intermediates[5] += F;
-			intermediates[6] += G;
-			intermediates[7] += H;
-		}
+                    for (int j = 0; j < 80; ++j) {
+                        uint64_t temp1 = H + constants[j] + words[j];
+                        temp1 += rightrot(E, 14) ^ rightrot(E, 18) ^ rightrot(E, 41);
+                        temp1 += (E & F) ^ (~E & G);
+                        uint64_t temp2 = rightrot(A, 28) ^ rightrot(A, 34) ^ rightrot(A, 39);
+                        temp2 += (A & B) ^ (A & C) ^ (B & C);
+                        H = G;
+                        G = F;
+                        F = E;
+                        E = D + temp1;
+                        D = C;
+                        C = B;
+                        B = A;
+                        A = temp1 + temp2;
+                    }
 
-		delete[] padded;
+                    intermediates[0] += A;
+                    intermediates[1] += B;
+                    intermediates[2] += C;
+                    intermediates[3] += D;
+                    intermediates[4] += E;
+                    intermediates[5] += F;
+                    intermediates[6] += G;
+                    intermediates[7] += H;
+                }
 
-		int hashlength = 64;
-		if (function == "sha384")
-			hashlength = 48;
+                delete[] padded;
 
-		for (int i = 0; i < hashlength; i += 8)
-		{
-			output.data[i+0] = (intermediates[i/8] >> 56) & 0xFF;
-			output.data[i+1] = (intermediates[i/8] >> 48) & 0xFF;
-			output.data[i+2] = (intermediates[i/8] >> 40) & 0xFF;
-			output.data[i+3] = (intermediates[i/8] >> 32) & 0xFF;
-			output.data[i+4] = (intermediates[i/8] >> 24) & 0xFF;
-			output.data[i+5] = (intermediates[i/8] >> 16) & 0xFF;
-			output.data[i+6] = (intermediates[i/8] >>  8) & 0xFF;
-			output.data[i+7] = (intermediates[i/8] >>  0) & 0xFF;
-		}
+                int hashlength = 64;
+                if (function == "sha384") hashlength = 48;
 
-		output.size = hashlength;
-	}
+                for (int i = 0; i < hashlength; i += 8) {
+                    output.data[i + 0] = (intermediates[i / 8] >> 56) & 0xFF;
+                    output.data[i + 1] = (intermediates[i / 8] >> 48) & 0xFF;
+                    output.data[i + 2] = (intermediates[i / 8] >> 40) & 0xFF;
+                    output.data[i + 3] = (intermediates[i / 8] >> 32) & 0xFF;
+                    output.data[i + 4] = (intermediates[i / 8] >> 24) & 0xFF;
+                    output.data[i + 5] = (intermediates[i / 8] >> 16) & 0xFF;
+                    output.data[i + 6] = (intermediates[i / 8] >> 8) & 0xFF;
+                    output.data[i + 7] = (intermediates[i / 8] >> 0) & 0xFF;
+                }
+
+                output.size = hashlength;
+        }
 } sha512;
 
 const uint64_t SHA512::initial384[8] = {

@@ -6,10 +6,6 @@ persist posShader = null
 persist simBuffer = null
 persist posBuffer = null
 persist fixedAcc = 0.0
-persist hudCrafts = 0
-persist hudSunk = 0
-persist hudItems = 0
-persist kPosKernel = null
 
 const CELL = 24.0
 const ORIGIN_X = 48.0
@@ -18,14 +14,13 @@ const GRID_W = 28
 const GRID_H = 12
 const FIXED_DT = 0.0333333
 
-function ignoreResult(result, reason) {
-    if (result == null) return
-    if (("ok" in result) && result.ok) return
-    eve.result.ignore(result, reason)
+function requireLineStep(result) {
+    if (!result.ok) throw result.status.summary
 }
 
 function buildLine() {
-    factory.clear()
+    local candidate = eve.Logistics()
+    requireLineStep(candidate.configure(GRID_W, GRID_H, 1, CELL, ORIGIN_X, ORIGIN_Y))
     local recipe = {
         id = "ingot",
         inputType = 1,
@@ -34,16 +29,18 @@ function buildLine() {
         outputCount = 1,
         durationSec = 0.6
     }
-    ignoreResult(factory.registerRecipe(recipe), "recipe")
-    ignoreResult(factory.placeSource(1, 5, 1, 3.0, 0), "source")
+    requireLineStep(candidate.registerRecipe(recipe))
+    requireLineStep(candidate.placeSource(1, 5, 1, 3.0, 0))
     for (local x = 2; x <= 8; x += 1)
-        ignoreResult(factory.placeBelt(x, 5, 0, 0), "belt-in")
-    ignoreResult(factory.placeMachine(9, 4, 2, 2, "ingot", 0), "machine")
+        requireLineStep(candidate.placeBelt(x, 5, 0, 0))
+    requireLineStep(candidate.placeMachine(9, 4, 2, 2, "ingot", 0))
     for (local x = 11; x <= 20; x += 1)
-        ignoreResult(factory.placeBelt(x, 5, 0, 0), "belt-out")
-    ignoreResult(factory.placeSink(21, 5, 0), "sink")
-    factory.setBeltSpeed(5.0)
-    factory.setBufferCapacity(6)
+        requireLineStep(candidate.placeBelt(x, 5, 0, 0))
+    requireLineStep(candidate.placeSink(21, 5, 0))
+    candidate.setBeltSpeed(5.0)
+    candidate.setBufferCapacity(6)
+    factory = candidate
+    fixedAcc = 0.0
 }
 
 function setupGpu() {
@@ -116,7 +113,8 @@ function drawItemsGpu() {
     if (n <= 0) return
     local packed = factory.packItemSimFloats()
     if (!packed.ok) {
-        eve.result.ignore(packed, "pack sim")
+        useGpu = false
+        print("factory: GPU item packing failed, drawing CPU positions: " + packed.status.summary + "\n")
         drawItemsCpu()
         return
     }
@@ -162,9 +160,6 @@ function drawItemsGpu() {
 
 eve_init = function() {
     gfx.setBackgroundColor(0.07, 0.08, 0.10, 1.0)
-    if (factory == null) factory = eve.Logistics()
-    local cfg = factory.configure(GRID_W, GRID_H, 1, CELL, ORIGIN_X, ORIGIN_Y)
-    if (!cfg.ok) throw cfg.status.summary
     buildLine()
     setupGpu()
 }
@@ -176,7 +171,7 @@ eve_reload <- function() {
 eve_update = function(dt) {
     if (dt <= 0.0) return
     if (key_just_pressed("space")) paused = !paused
-    if (key_just_pressed("r") || key_just_pressed("R")) buildLine()
+    if (key_just_pressed("r")) buildLine()
     if (paused) return
     fixedAcc += dt
     if (fixedAcc > 0.25) fixedAcc = 0.25
@@ -185,9 +180,6 @@ eve_update = function(dt) {
         if (!step.ok) throw step.status.summary
         fixedAcc -= FIXED_DT
     }
-    hudCrafts = factory.getCraftsTotal()
-    hudSunk = factory.getSunkTotal()
-    hudItems = factory.getItemCount()
 }
 
 eve_render = function() {

@@ -27,7 +27,11 @@ def verify(lock_path: Path, archive_path: Path, emscripten_version: str) -> dict
         raise DependencyContractError(
             f"Emscripten version mismatch: {emscripten_version} != {lock['emscripten']}"
         )
-    actual = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with archive_path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    actual = digest.hexdigest()
     expected = lock["emdawnwebgpu"]["sha256"]
     if actual != expected:
         raise DependencyContractError(

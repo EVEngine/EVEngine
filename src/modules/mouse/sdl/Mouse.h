@@ -1,5 +1,6 @@
 #pragma once
 #include <map>
+#include <memory>
 
 #include "mouse/Mouse.h"
 #include "mouse/sdl/Cursor.h"
@@ -14,6 +15,8 @@ public:
     Mouse();
     /** @brief Releases cached system cursors. */
     virtual ~Mouse();
+    Mouse(const Mouse &)            = delete;
+    Mouse &operator=(const Mouse &) = delete;
 
     /** @brief @copydoc eve::mouse::Mouse::newCursor */
     eve::mouse::Cursor *newCursor(eve::image::ImageData *data, int hotx, int hoty) override;
@@ -54,7 +57,7 @@ public:
     /** @brief @copydoc eve::mouse::Mouse::isGrabbed */
     bool   isGrabbed() const override;
     /** @brief @copydoc eve::mouse::Mouse::setRelativeMode */
-    bool   setRelativeMode(bool relative) override;
+    [[nodiscard]] Result<void> setRelativeMode(bool relative) override;
     /** @brief @copydoc eve::mouse::Mouse::getRelativeMode */
     bool   getRelativeMode() const override;
     /** @brief @copydoc eve::mouse::Mouse::getMovementX */
@@ -64,7 +67,7 @@ public:
 
 private:
     eve::mouse::Cursor *            curCursor;
-    std::map<std::string, Cursor *> systemCursors;
+    std::map<std::string, std::unique_ptr<Cursor>> systemCursors;
     int                             lastRelY = 0;
 };  // Mouse
 

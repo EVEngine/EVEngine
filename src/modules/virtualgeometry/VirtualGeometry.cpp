@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdint>
 #include <functional>
+#include <memory>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <string>
 #include <vector>
@@ -288,13 +289,9 @@ bool VirtualGeometryRenderer::resolve(unsigned char *outRgba, int &outW, int &ou
 
 eve::data::ByteData *VirtualGeometryRenderer::resolveByteData() {
     int   w = 1, h = 1;
-    auto *bd = new eve::data::ByteData(static_cast<std::size_t>(width_) * height_ * 4);
-    if (!bd) return nullptr;
-    if (!resolve(static_cast<unsigned char *>(bd->getData()), w, h)) {
-        delete bd;
-        return nullptr;
-    }
-    return bd;
+    auto  bd = std::make_unique<eve::data::ByteData>(static_cast<std::size_t>(width_) * height_ * 4);
+    if (!resolve(static_cast<unsigned char *>(bd->getData()), w, h)) return nullptr;
+    return bd.release();
 }
 
 int VirtualGeometryRenderer::getClusterCount() const { return static_cast<int>(asset_.clusters.size()); }

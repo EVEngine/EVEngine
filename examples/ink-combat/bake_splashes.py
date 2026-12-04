@@ -74,7 +74,9 @@ def bake():
         atlas.paste(img, ((frame % COLS) * WIDTH, (frame // COLS) * HEIGHT))
     assert atlas.getchannel('A').getextrema()[1] > 0
     assert atlas.crop((0, 0, WIDTH, HEIGHT)).getchannel('A').getbbox() is None
-    assert atlas.crop((7 * WIDTH, 4 * HEIGHT, 8 * WIDTH, 5 * HEIGHT)).getchannel('A').getbbox() is None
+    last_row, last_column = divmod(FRAMES - 1, COLS)
+    x, y = last_column * WIDTH, last_row * HEIGHT
+    assert atlas.crop((x, y, x + WIDTH, y + HEIGHT)).getchannel('A').getbbox() is None
     atlas.save(ROOT / 'assets' / 'splash-flipbook.png')
     print(f'Baked {len(particles)} parent/child trajectories, {FRAMES} frames at {FPS} fps; {atlas.size}')
 

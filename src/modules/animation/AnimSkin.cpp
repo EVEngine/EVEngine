@@ -101,6 +101,18 @@ Result<std::unique_ptr<AnimSkin>> AnimSkin::fromStreams(AnimSkinStreamData strea
     return Result<std::unique_ptr<AnimSkin>>::success(std::move(skin));
 }
 
+std::unique_ptr<AnimSkin> AnimSkin::cloneBinding() const {
+    auto copy            = std::make_unique<AnimSkin>();
+    copy->vertexCount_   = vertexCount_;
+    copy->bindPos_       = bindPos_;
+    copy->bindNrm_       = bindNrm_;
+    copy->influences_    = influences_;
+    copy->skeletonBone_  = skeletonBone_;
+    copy->skinBoneNames_ = skinBoneNames_;
+    copy->inverseBind_   = inverseBind_;
+    return copy;
+}
+
 int AnimSkin::getSkeletonBone(int skinBoneIndex) const {
     requireSkinBone(skinBoneIndex);
     return skeletonBone_[static_cast<size_t>(skinBoneIndex)];

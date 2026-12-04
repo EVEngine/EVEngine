@@ -7,10 +7,9 @@ local grassOptions=stylizedGrassDefaults();
 foreach(name,value in config) if(name in grassOptions) grassOptions[name]=value;
 local bankIndex = config.coverageBank;
 local accents = grassOptions.rareVariations;
-local lastPlus=false, lastMinus=false, lastA=false;
 local identity=[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0];
 local frameCount = 0;
-local seconds = 0.0, paused = !config.animate, lastSpace = false, view = config.meadowView, lastV = false;
+local seconds = 0.0, paused = !config.animate, view = config.meadowView;
 function keep(v) { owned.append(v); return v; }
 function heightAt(x,z) {
     return 0.7 + 0.7*sin(x*0.15+z*0.12) + 0.45*cos(z*0.24) + 0.25*sin(x*0.3-z*0.1);
@@ -100,15 +99,11 @@ eve_init <- function() {
 
 eve_update <- function(dt) {
     frameCount++; if(frameCount==120) print("MEADOW_FRAME_120 seconds="+seconds+" view="+view+"\n");
-    local space=keyboard.isDown("space"),v=keyboard.isDown("v");
-    if(space && !lastSpace) paused=!paused;
-    if(v && !lastV) {view=(view+1)%3;setView();}
-    lastSpace=space;lastV=v;
-    local plus=keyboard.isDown("up"),minus=keyboard.isDown("down"),a=keyboard.isDown("a");
-    if(plus && !lastPlus) bankIndex=bankIndex>0?bankIndex-1:0;
-    if(minus && !lastMinus) bankIndex=bankIndex<meadowBanks.len()-1?bankIndex+1:bankIndex;
-    if(a && !lastA) {accents=!accents;grassStyle.setRareVariations(accents);}
-    lastPlus=plus;lastMinus=minus;lastA=a;
+    if(key_just_pressed("space")) paused=!paused;
+    if(key_just_pressed("v")) {view=(view+1)%3;setView();}
+    if(key_just_pressed("up")) bankIndex=bankIndex>0?bankIndex-1:0;
+    if(key_just_pressed("down")) bankIndex=bankIndex<meadowBanks.len()-1?bankIndex+1:bankIndex;
+    if(key_just_pressed("a")) {accents=!accents;grassStyle.setRareVariations(accents);}
     if(!paused) seconds+=dt;
     grassStyle.setTime(seconds);
 };

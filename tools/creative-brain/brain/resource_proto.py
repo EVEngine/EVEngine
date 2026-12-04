@@ -17,7 +17,8 @@ import json
 import os
 import time
 import uuid
-from dataclasses import dataclass, field
+import tempfile
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -58,32 +59,36 @@ class ResourceBroker:
         self._load()
 
     def _load(self) -> None:
-        if self.queue_path.exists():
-            try:
-                with open(self.queue_path, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                for r in data:
-                    req = ResourceRequest(**r)
-                    self.requests[req.request_id] = req
-            except (json.JSONDecodeError, OSError, TypeError):
-                self.requests = {}
+        try:
+            data = json.loads(self.queue_path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            self.requests = {}
+            return
+        candidate = {}
+        for row in data:
+            req = ResourceRequest(**row)
+            if req.request_id in candidate:
+                raise ValueError(f"duplicate resource request: {req.request_id}")
+            candidate[req.request_id] = req
+        self.requests = candidate
 
-    def _save(self) -> None:
-        with open(self.queue_path, "w", encoding="utf-8") as f:
-            json.dump(
-                [r.to_dict() for r in self.requests.values()],
-                f,
-                indent=2,
-                ensure_ascii=False,
-            )
+    def _save(self, candidate: Dict[str, ResourceRequest]) -> None:
+        fd, name = tempfile.mkstemp(dir=self.queue_path.parent, prefix="resource-", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                json.dump([r.to_dict() for r in candidate.values()], stream,
+                          ensure_ascii=False, allow_nan=False)
+            os.replace(name, self.queue_path)
+        finally:
+            Path(name).unlink(missing_ok=True)
+        self.requests = candidate
 
     def request(self, asset_id: str, style: str = "generic", requester: str = "creative-brain") -> ResourceRequest:
-        rid = uuid.uuid4().hex[:12]
+        rid = uuid.uuid4().hex
         req = ResourceRequest(
             request_id=rid, asset_id=asset_id, style=style, requester=requester
         )
-        self.requests[rid] = req
-        self._save()
+        self._save({**self.requests, rid: req})
         return req
 
     def status(self, request_id: str) -> Optional[str]:
@@ -94,9 +99,11 @@ class ResourceBroker:
         return [r for r in self.requests.values() if r.status in ("queued", "fetching")]
 
     def mark(self, request_id: str, status: str) -> None:
+        if status not in {"queued", "fetching", "ready", "failed"}:
+            raise ValueError(f"invalid resource request status: {status}")
         if request_id in self.requests:
-            self.requests[request_id].status = status
-            self._save()
+            updated = replace(self.requests[request_id], status=status)
+            self._save({**self.requests, request_id: updated})
 
     def import_json(self, payload: dict) -> str:
         """Ingest a resource-agent ``resource_response`` (see protocol doc)."""

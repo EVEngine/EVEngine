@@ -13,6 +13,7 @@
 // clang-format on
 
 #include <cmath>
+#include <limits>
 #include <memory>
 #include "graphics/GBuffer.h"
 #include "graphics/Graphics.h"
@@ -60,21 +61,28 @@ TEST_CASE("physics_destruction_graphics.depthTracksCurrentSubmissionAndExpiresWi
     CollapseAnimation clip;
     REQUIRE(clip.capture(*instance, 0).ok());
     auto playback = CollapsePlayback::prepare(std::move(clip)).expect("freeze playback");
+    auto              boxes    = GeometryCollectionInstance::create(world, asset, 0, 0, 0).expect("box fixture");
+    CollapseAnimation proxyClip;
+    REQUIRE(proxyClip.capture(*boxes, 0).ok());
+    boxes.reset();
     instance.reset();
     world.destroy();
     graphics->setScreenReadbackEnabled(true);
-    auto depth = [&](GeometryCollectionRenderer* renderer, float z) {
-        graphics->clearScreen();
-        if (renderer) {
-            REQUIRE(playback.setPlacement({0, 0, z}).ok());
-            REQUIRE(renderer->submitPlayback(playback).ok());
-        }
+    auto captureDepth = [&] {
         graphics->render3D();
         auto* texture = control->getGBuffer()->getDepthTexture();
         REQUIRE(texture != nullptr);
         graphics->drawTexturedRect(texture, 0.f, 0.f, 128.f, 128.f, 1.f, 1.f, 1.f, 1.f);
         graphics->present();
         return graphics->getPixel(64, 64).r;
+    };
+    auto depth = [&](GeometryCollectionRenderer* renderer, float z) {
+        graphics->clearScreen();
+        if (renderer) {
+            REQUIRE(playback.setPlacement({0, 0, z}).ok());
+            REQUIRE(renderer->submitPlayback(playback).ok());
+        }
+        return captureDepth();
     };
     float first = 0.f;
     {
@@ -85,6 +93,26 @@ TEST_CASE("physics_destruction_graphics.depthTracksCurrentSubmissionAndExpiresWi
         REQUIRE(first > 0.05f);
         REQUIRE(first < 0.3f);
         REQUIRE(farther > first + 0.08f);
+
+        graphics->clearScreen();
+        REQUIRE(playback.setPlacement({0, 0, 0}).ok());
+        REQUIRE(renderer.submitPlayback(playback).ok());
+        REQUIRE(renderer.preparePlayback(playback, graphics).ok());
+        auto replaceQueued = renderer.prepareAnimation(proxyClip, graphics);
+        REQUIRE(!replaceQueued.ok());
+        REQUIRE(replaceQueued.error()->code() == eve::DiagnosticCode::Conflict);
+        auto overwriteQueued = renderer.drawAnimation(*playback.animation(), graphics, 0.f, 0.f, 0.f, -4.f);
+        REQUIRE(!overwriteQueued.ok());
+        REQUIRE(overwriteQueued.error()->code() == eve::DiagnosticCode::Conflict);
+        REQUIRE(std::abs(captureDepth() - first) < 0.02f);
+
+        graphics->clearScreen();
+        REQUIRE(renderer.submitPlayback(playback).ok());
+        const float extremePlacement = (std::numeric_limits<float>::max)();
+        auto        badBounds        = renderer.submitAnimation(*playback.animation(), 0.f, extremePlacement, 0.f, 0.f);
+        REQUIRE(!badBounds.ok());
+        REQUIRE(captureDepth() > 0.95f);
+        REQUIRE(std::abs(depth(&renderer, 0.f) - first) < 0.02f);
     }
     REQUIRE(depth(nullptr, 0.f) > 0.95f);
     {

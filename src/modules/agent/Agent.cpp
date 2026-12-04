@@ -1,35 +1,44 @@
 #include "agent/Agent.h"
+#include "agent/CallbackResult.h"
 #include "agent/Learning.h"
-#include "common/Assert.h"
+#include "common/BorrowedRef.h"
 #include "common/Capability.h"
 
 #include <algorithm>
+#include <bitset>
 #include <cmath>
 #include <limits>
+#include <optional>
 #include <set>
 
 namespace eve::agent {
 namespace {
 
-bool validObservation(const Observation& o, std::size_t features, std::size_t actions) {
+constexpr std::size_t maxActions = 1024;
+using ActionMask                 = std::bitset<maxActions>;
+
+std::optional<ActionMask> observationMask(const Observation& o, std::size_t features, std::size_t actions) {
     if (o.features.size() != features || o.legalActions.size() > actions || !std::isfinite(o.reward) ||
         std::abs(o.reward) > 1e9 || o.coverage.size() > 64 || o.finding.size() > 4096)
-        return false;
-    if (o.outcome != Outcome::Running && o.outcome != Outcome::Success && o.outcome != Outcome::Failure) return false;
-    if (o.outcome == Outcome::Running && o.legalActions.empty()) return false;
-    if (o.outcome == Outcome::Failure && o.finding.empty()) return false;
-    std::set<std::uint32_t> seen;
-    for (auto a : o.legalActions)
-        if (a >= actions || !seen.insert(a).second) return false;
+        return std::nullopt;
+    if (o.outcome != Outcome::Running && o.outcome != Outcome::Success && o.outcome != Outcome::Failure)
+        return std::nullopt;
+    if (o.outcome == Outcome::Running && o.legalActions.empty()) return std::nullopt;
+    if (o.outcome == Outcome::Failure && o.finding.empty()) return std::nullopt;
+    ActionMask seen;
+    for (auto action : o.legalActions) {
+        if (action >= actions || seen[action]) return std::nullopt;
+        seen.set(action);
+    }
     for (float f : o.features)
-        if (!std::isfinite(f) || std::abs(f) > 1e6f) return false;
+        if (!std::isfinite(f) || std::abs(f) > 1e6f) return std::nullopt;
     for (const auto& key : o.coverage)
-        if (key.empty() || key.size() > 256) return false;
-    return true;
+        if (key.empty() || key.size() > 256) return std::nullopt;
+    return seen;
 }
 
 bool validConfig(const Config& c) {
-    return c.featureCount > 0 && c.featureCount <= 1024 && c.actionCount > 0 && c.actionCount <= 1024 &&
+    return c.featureCount > 0 && c.featureCount <= 1024 && c.actionCount > 0 && c.actionCount <= maxActions &&
            c.hiddenWidth > 0 && c.hiddenWidth <= 64 && c.population > 0 && c.population <= 256 && c.generations > 0 &&
            c.generations <= 1024 && c.horizon > 0 && c.horizon <= 1024 &&
            std::uint64_t(c.population) * c.generations * c.horizon <= 1000000 &&
@@ -75,12 +84,30 @@ bool matches(const Observation& a, const Observation& b, double tolerance) {
     return true;
 }
 
+ResultRef<IPolicyBackend> resolveBackend(Backend backend) {
+    if (backend == Backend::Gpu) {
+        if (auto* provider = cap::query<IGpuPolicyBackend>()) {
+            auto ready = provider->available();
+            if (!ready) return ResultRef<IPolicyBackend>::failure(ready.status());
+            return ResultRef<IPolicyBackend>::success(std::ref(*provider));
+        }
+        return ResultRef<IPolicyBackend>::failure(Diagnostic::error(
+            DiagnosticCode::Unsupported, "GPU requires an active AgentTensor module", {}, {}, "agent"));
+    }
+    if (backend != Backend::Tensor)
+        return ResultRef<IPolicyBackend>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Unknown backend", {}, {}, "agent"));
+    if (auto* provider = cap::query<IPolicyBackend>()) return ResultRef<IPolicyBackend>::success(std::ref(*provider));
+    return ResultRef<IPolicyBackend>::failure(Diagnostic::error(
+        DiagnosticCode::Unsupported, "Tensor backend requires an active AgentTensor module", {}, {}, "agent"));
+}
+
 }  // namespace
 
 Result<void> validatePolicy(const Policy& policy) {
     if (policy.schemaId != "evengine.agent.policy" || policy.schemaVersion != 1 || policy.featureCount == 0 ||
-        policy.featureCount > 1024 || policy.actionCount == 0 || policy.actionCount > 1024 || policy.hiddenWidth == 0 ||
-        policy.hiddenWidth > 64 ||
+        policy.featureCount > 1024 || policy.actionCount == 0 || policy.actionCount > maxActions ||
+        policy.hiddenWidth == 0 || policy.hiddenWidth > 64 ||
         policy.weights.size() != detail::weightCount(policy.featureCount, policy.hiddenWidth, policy.actionCount))
         return Result<void>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "Unsupported policy schema, version or dimensions", {}, {}, "agent"));
@@ -93,35 +120,22 @@ Result<void> validatePolicy(const Policy& policy) {
 
 Result<std::string> backendName(Backend backend) {
     if (backend == Backend::Cpu) return Result<std::string>::success("cpu-mlp");
-    if (backend == Backend::Gpu) {
-        if (auto* provider = cap::query<IGpuPolicyBackend>()) {
-            auto ready = provider->available();
-            if (!ready) return Result<std::string>::failure(ready.status());
-            return Result<std::string>::success(provider->name());
-        }
-        return Result<std::string>::failure(Diagnostic::error(
-            DiagnosticCode::Unsupported, "GPU requires an active AgentTensor module", {}, {}, "agent"));
-    }
-    if (backend != Backend::Tensor)
-        return Result<std::string>::failure(
-            Diagnostic::error(DiagnosticCode::InvalidArgument, "Unknown backend", {}, {}, "agent"));
-    if (auto* provider = cap::query<IPolicyBackend>()) return Result<std::string>::success(provider->name());
-    return Result<std::string>::failure(Diagnostic::error(
-        DiagnosticCode::Unsupported, "Tensor backend requires an active AgentTensor module", {}, {}, "agent"));
+    auto provider = resolveBackend(backend);
+    if (!provider) return Result<std::string>::failure(provider.status());
+    return Result<std::string>::success(provider.value().get().name());
 }
 
 Result<std::vector<double>> infer(const Policy& policy, const Observation& observation, Backend backend) {
     auto validated = validatePolicy(policy);
     if (!validated) return Result<std::vector<double>>::failure(validated.status());
-    if (!validObservation(observation, policy.featureCount, policy.actionCount) || observation.legalActions.empty())
+    const auto legal = observationMask(observation, policy.featureCount, policy.actionCount);
+    if (!legal || legal->none())
         return Result<std::vector<double>>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "Invalid observation or empty legal action mask", {}, {}, "agent"));
     if (backend == Backend::Cpu) return Result<std::vector<double>>::success(detail::forward(policy, observation));
-    auto available = backendName(backend);
-    if (!available) return Result<std::vector<double>>::failure(available.status());
-    IPolicyBackend* provider = backend == Backend::Gpu ? cap::query<IGpuPolicyBackend>() : cap::query<IPolicyBackend>();
-    EV_ASSERT(provider, "backend registration must remain stable during inference");
-    auto result = provider->evaluate(policy, observation);
+    auto provider = resolveBackend(backend);
+    if (!provider) return Result<std::vector<double>>::failure(provider.status());
+    auto result = provider.value().get().evaluate(policy, observation);
     if (!result) return result;
     if (result.value().size() != policy.actionCount)
         return Result<std::vector<double>>::failure(
@@ -129,10 +143,7 @@ Result<std::vector<double>> infer(const Policy& policy, const Observation& obser
     double sum = 0;
     for (std::size_t i = 0; i < result.value().size(); ++i) {
         const auto value = result.value()[i];
-        if (!std::isfinite(value) || value < 0 ||
-            (std::find(observation.legalActions.begin(), observation.legalActions.end(), i) ==
-                 observation.legalActions.end() &&
-             value != 0))
+        if (!std::isfinite(value) || value < 0 || (!(*legal)[i] && value != 0))
             return Result<std::vector<double>>::failure(
                 Diagnostic::error(DiagnosticCode::InvalidArgument, "Invalid backend probability", {}, {}, "agent"));
         sum += value;
@@ -166,9 +177,10 @@ Result<Report> run(const Config& c, IEnvironment& environment) {
             Candidate candidate;
             candidate.trace.environmentSeed = c.environmentSeed;
             candidate.trace.dt              = c.dt;
-            auto reset                      = environment.reset(c.environmentSeed);
+            auto reset                      = detail::callbackResult("agent", "Environment reset threw",
+                                                                     [&] { return environment.reset(c.environmentSeed); });
             if (!reset) return Result<Report>::failure(reset.status());
-            if (!validObservation(reset.value(), c.featureCount, c.actionCount) || reset.value().reward != 0)
+            if (!observationMask(reset.value(), c.featureCount, c.actionCount) || reset.value().reward != 0)
                 return Result<Report>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                  "Environment returned invalid initial observation", {},
                                                                  {}, "agent"));
@@ -188,9 +200,10 @@ Result<Report> run(const Config& c, IEnvironment& environment) {
                         observation.legalActions.end())
                         action = inherited;
                 }
-                auto stepped = environment.step(action, c.dt);
+                auto stepped = detail::callbackResult("agent", "Environment step threw",
+                                                      [&] { return environment.step(action, c.dt); });
                 if (!stepped) return Result<Report>::failure(stepped.status());
-                if (!validObservation(stepped.value(), c.featureCount, c.actionCount))
+                if (!observationMask(stepped.value(), c.featureCount, c.actionCount))
                     return Result<Report>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                      "Environment returned invalid step observation",
                                                                      {}, {}, "agent"));
@@ -264,24 +277,26 @@ Result<void> replay(const Trace& trace, IEnvironment& environment, double tolera
                                                        "Unsupported trace schema/version, time, length or tolerance",
                                                        {}, {}, "agent"));
     const Observation* previous = &trace.initial;
-    if (!validObservation(*previous, trace.initial.features.size(), 1024))
+    if (!observationMask(*previous, trace.initial.features.size(), maxActions))
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "Invalid initial trace observation", {}, {}, "agent"));
     for (const auto& step : trace.steps) {
         if (previous->outcome != Outcome::Running ||
             std::find(previous->legalActions.begin(), previous->legalActions.end(), step.action) ==
                 previous->legalActions.end() ||
-            !validObservation(step.observation, trace.initial.features.size(), 1024))
+            !observationMask(step.observation, trace.initial.features.size(), maxActions))
             return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                            "Invalid trace action or observation", {}, {}, "agent"));
         previous = &step.observation;
     }
-    auto reset = environment.reset(trace.environmentSeed);
+    auto reset = detail::callbackResult("agent", "Environment reset threw",
+                                        [&] { return environment.reset(trace.environmentSeed); });
     if (!reset) return Result<void>::failure(reset.status());
     if (!matches(trace.initial, reset.value(), tolerance)) return Result<void>::failure(
         Diagnostic::error(DiagnosticCode::Conflict, "Replay observation diverged", {}, {}, "agent"));
     for (const auto& step : trace.steps) {
-        auto result = environment.step(step.action, trace.dt);
+        auto result = detail::callbackResult("agent", "Environment step threw",
+                                             [&] { return environment.step(step.action, trace.dt); });
         if (!result) return Result<void>::failure(result.status());
         if (!matches(step.observation, result.value(), tolerance)) return Result<void>::failure(
         Diagnostic::error(DiagnosticCode::Conflict, "Replay observation diverged", {}, {}, "agent"));
