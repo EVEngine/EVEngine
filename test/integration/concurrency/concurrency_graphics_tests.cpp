@@ -916,12 +916,17 @@ TEST_CASE("devtools.mcp.profilerToolsReadTheLiveCore") {
     const std::string frame = callToolOnce("eve_profiler_frame", "{}");
     REQUIRE(!frame.empty());
     CHECK(frame.find("\"schema\":\"eve.profiler.frame\"") != std::string::npos);
+    CHECK(frame.find("\"version\":2") != std::string::npos);
     CHECK(frame.find("\"hasFrame\":true") != std::string::npos);
+    CHECK(frame.find("\"hotspots\":") != std::string::npos);
     CHECK(frame.find("mcp.test.zone") != std::string::npos);
     CHECK(frame.find("\"gpuTimingAvailable\":") != std::string::npos);
 
     // The text report is the same hotspot view the profiler panel shows.
     CHECK(callToolOnce("eve_profiler_report", "{}").find("mcp.test.zone") != std::string::npos);
+    const std::string hotspots = callToolOnce("eve_profiler_hotspots", R"({"limit":4,"minSelfMs":0})");
+    CHECK(hotspots.find("\"schema\":\"eve.profiler.hotspots\"") != std::string::npos);
+    CHECK(hotspots.find("mcp.test.zone") != std::string::npos);
     profilerModule->setEnabled(enabledBefore);
 }
 
@@ -2015,29 +2020,6 @@ TEST_CASE("network.Http.setHeaderAndBody") {
     delete req;
 }
 
-TEST_CASE("network.Http.httpsReturnsTlsWithoutSslBackend") {
-    auto* net = eve::network::Network::create();
-    REQUIRE(net != nullptr);
-    net->setVerifySsl(false);
-    auto* http = net->newHttp("GET", "https://example.com/");
-    REQUIRE(http != nullptr);
-    http->setVerifySsl(true);  // request-level override is stored / resolved in submit()
-    REQUIRE(http->submit());
-
-    auto* ev = eve::platform_event::PlatformEvent::create();
-    REQUIRE(ev != nullptr);
-    bool gotTls = false;
-    for (int i = 0; i < 200 && !gotTls; ++i) {
-        net->pump();
-        while (auto msg = ev->pollOwned()) {
-            if (msg->name == "neterr" && msg->args.size() >= 2 && msg->args[1].s == "tls") gotTls = true;
-        }
-        if (!gotTls) std::this_thread::sleep_for(std::chrono::milliseconds(5));
-    }
-    CHECK(gotTls);
-    delete http;
-}
-
 TEST_CASE("network.NetWriterReaderRoundtrip") {
     eve::network::NetWriter w;
     w.writeU8(0xAB);
@@ -2641,6 +2623,9 @@ TEST_CASE("procgen.result.squirrelExecutionAndSchedulerShareProjection") {
         assert(graph.validateResult().ok);
         local result = graph.executeResult("source");
         assert(result.ok && result.hasValue && result.value.getCount() == 1);
+        result.value.setStringAttribute(0, "biome", "forest");
+        local prunedSnapshot = procgen.selfPrune(result.value, 0.1);
+        assert(prunedSnapshot.ok && prunedSnapshot.value.getStringAttribute(0, "biome", "") == "forest");
         local objectLayer = eve.ProcgenObjectBuildLayer();
         assert(objectLayer.addAsset("props/rock", 1.0).ok);
         objectLayer.setSeed(99);
@@ -2727,6 +2712,13 @@ TEST_CASE("procgen.result.squirrelExecutionAndSchedulerShareProjection") {
         assert(retry.ok && retry.value != null);
         assert(runtime.failGenerationJob(retry.value).ok);
         assert(!runtime.failGenerationJob(retry.value).ok);
+        graph = null;
+        collectgarbage();
+        assert(result.value.getCount() == 1);
+        assert(result.value.getStringAttribute(0, "biome", "") == "forest");
+        result = null;
+        collectgarbage();
+        assert(prunedSnapshot.value.getCount() == 1);
     )"));
 }
 

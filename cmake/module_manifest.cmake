@@ -32,6 +32,7 @@ set(EVE_TP_ORDER
     openal
     freetype
     poco_data
+    poco_ssl
     poco
     xxhash
     CACHE INTERNAL "Third-party groups, in link order")
@@ -56,6 +57,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/weapon.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/combat.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/scene.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/vehicle.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/warship.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/animation.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/daynight.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/decal.cmake)
@@ -83,6 +85,7 @@ include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/audio.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/editor.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/crowd.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/definitions.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/growth.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/dialogue.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/i18n.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/network.cmake)

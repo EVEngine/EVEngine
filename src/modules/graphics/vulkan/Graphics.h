@@ -279,6 +279,8 @@ struct GpuTexture {
     int height = 0;
     uint32_t mipLevels = 1;
     TextureSampler samplerState{};
+    /** @brief Globally unique identity of the last completed owned RGBA8 upload; zero is unavailable. */
+    uint64_t contentIdentity = 0;
     /** @brief Bindless texture-array slot (stage 0 GPU-driven path). */
     uint32_t bindlessIndex2D = kInvalidBindlessSlot;
     uint32_t bindlessIndexCube = kInvalidBindlessSlot;
@@ -755,6 +757,14 @@ public:
                                    const uint32_t *indices, int indexCount) override;
     /** @brief Return layout facts from the owned Vulkan mesh upload. */
     [[nodiscard]] eve::Result<eve::graphics::MeshBackendDescriptor> describeMesh(Mesh* mesh) const override;
+    /** @brief Return the current content identity of an owned, realized RGBA8 2D texture.
+     * @param texture Borrowed live facade; ownership is checked before inspecting its GPU handle.
+     * @return Globally unique value stable until a successful pixel write, or a structured error.
+     * @ownership No pointer is retained; releasing/replacing a texture never reuses its identity.
+     * @thread Render thread only; no callbacks or reentrancy. Does not realize deferred uploads.
+     * @cost Linear scan of owned texture registries; no GPU synchronization or pixel transfer.
+     */
+    [[nodiscard]] eve::Result<uint64_t> textureContentIdentity(const Texture *texture) const;
     bool bakeMeshMorph(Mesh *mesh) override;
     /** @brief Updates mesh vertices. */
     bool updateMeshVertices(Mesh *mesh, const float *posXYZ, const float *nrmXYZ, const float *uvST,
@@ -810,6 +820,12 @@ public:
     /** @brief Draws mesh shader. */
     void drawMeshShader(Mesh *mesh, const glm::mat4 &model, Texture *texture, const Color &tint,
                         Shader *shader) override;
+    /** @brief Native ordinary-material batching; see Graphics ownership and frame-fence contract. */
+    [[nodiscard]] bool supportsMeshInstancing() const override { return initialized; }
+    /** @brief Copy borrowed transforms into frame-owned storage and record one ordinary-material draw. */
+    [[nodiscard]] Result<void> drawMeshInstances(Mesh &mesh, std::span<const glm::mat4> models,
+                                                 OptionalRef<Texture> texture, const Color &tint) override;
+
     /** @brief Draws mesh shader instances. */
     [[nodiscard]] Result<void> drawMeshShaderInstances(Mesh &mesh, Shader &shader, const glm::mat4 &model,
                                                        const Color &tint, std::uint32_t first,
@@ -983,16 +999,15 @@ public:
     /** @brief Begins g buffer pass. */
     void beginGBufferPass(int width, int height) override;
     /** @brief Draws mesh g buffer. */
-    void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ,
-                         float farZ, Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f,
-                         float tintB = 1.f, float motionX = 0.f, float motionY = 0.f,
-                         float roughness = 0.45f, float metallic = 0.f) override;
+    void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                         Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+                         float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
+                         float tintA = 1.f) override;
     /** @brief Draws mesh g buffer alpha. */
-    void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ,
-                              float farZ, Texture *albedo = nullptr, float tintR = 1.f,
-                              float tintG = 1.f, float tintB = 1.f, float motionX = 0.f,
-                              float motionY = 0.f, float roughness = 0.45f,
-                              float metallic = 0.f) override;
+    void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
+                              Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
+                              float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
+                              float tintA = 1.f) override;
     /** @brief Ends g buffer pass. */
     void endGBufferPass() override;
 
@@ -1048,6 +1063,26 @@ public:
      * the same frame stream.
      */
     bool canRecordPostSceneGpuWork() const { return bool(presentRecording) && !sceneColorPassOpen; }
+    /** @brief True while the present frame command buffer is being recorded, including its render passes. */
+    bool hasOpenPresentFrame() const { return bool(presentRecording); }
+    /** @brief Actual swapchain present mode; render-thread query, valid after window initialization. */
+    vk::PresentModeKHR currentPresentMode() const { return swapchain.present_mode; }
+    /** @brief End the scene render pass before path commands; render thread, no submission or wait. */
+    void beginPathSceneOutput();
+    /** @brief Use borrowed path output for this frame's HDR resolve; valid through frame submission. */
+    void resolvePathSceneOutput(Texture *texture);
+    /** @brief Invalidate cached bindings before retiring completed path output; render thread only. */
+    void retirePathSceneOutput();
+    /** @brief Current recording identity, or zero outside a present recording.
+     * @lifetime Identities are monotonic for this Graphics lifetime; frame slots are not identities.
+     * @thread Render thread only; does not wait or submit work.
+     */
+    uint64_t recordingPresentSequence() const { return presentRecording ? presentSequence_ : 0; }
+    /** @brief Most recent successfully submitted present identity; zero before the first submission.
+     * @details Submission is not GPU completion. An abandoned recording never advances this value.
+     * @thread Render thread only; does not wait for the GPU.
+     */
+    uint64_t submittedPresentSequence() const { return submittedPresentSequence_; }
     /**
      * @brief Borrow the open present command buffer for post-scene recording.
      * @pre canRecordPostSceneGpuWork() is true.
@@ -1112,7 +1147,7 @@ public:
 
 private:
     void drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *texture, const Color &tint, Shader *shader,
-                             std::uint32_t first, std::uint32_t count);
+                             std::uint32_t first, std::uint32_t count, std::span<const glm::mat4> models);
     struct GpuParticleDrawRequest;
     struct GpuParticleResource;
 
@@ -1144,7 +1179,9 @@ private:
     std::unique_ptr<PbrResources, void (*)(PbrResources*)> pbrResources_{nullptr, &deletePbrResources};
     std::optional<PbrSurface>                              pbrSurface_;
     void                                                   destroyPbrResources();
-    void          drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint);
+    void                                                   destroyPbrGBufferResources();
+    struct GBufferDraw;
+    void drawPbrMesh(Mesh *mesh, const glm::mat4 &model, const Color &tint, GBufferDraw *gbuffer = nullptr);
     void createMesh3DPipeline();
     void createMesh3DClusteredPipeline();
     void                                                   createDeferredLightingPipeline();
@@ -1837,21 +1874,47 @@ private:
     // Screen-space G-buffer (normal / linear-depth / albedo + HW depth).
     struct GBufferPush {
         glm::mat4 mvp{1.f};
+        // The three rows hold the precomputed inverse-transpose normal matrix.
         glm::vec4 modelR0{1.f, 0.f, 0.f, 0.f};
         glm::vec4 modelR1{0.f, 1.f, 0.f, 0.f};
         glm::vec4 modelR2{0.f, 0.f, 1.f, 0.f};
         glm::vec4 clip{0.1f, 100.f, 0.f, 0.f};
+        /** @brief Describes the per-instance vertex binding. @param binding Binding index. @return Vulkan binding
+         * description. */
+        static vk::VertexInputBindingDescription getBindingDescription(uint32_t binding) {
+            return {binding, sizeof(GBufferPush), vk::VertexInputRate::eInstance};
+        }
+        /** @brief Describes the eight instance attributes. @param binding Binding index. @return Attribute
+         * descriptions.
+         *  @cost Allocates eight descriptions once when the G-buffer pipeline is created. */
+        static std::vector<vk::VertexInputAttributeDescription> getAttributeDescription(uint32_t binding) {
+            std::vector<vk::VertexInputAttributeDescription> attributes;
+            attributes.reserve(8);
+            for (uint32_t i = 0; i < 8; ++i)
+                attributes.push_back({7u + i, binding, vk::Format::eR32G32B32A32Sfloat, i * 16u});
+            return attributes;
+        }
     };
     static_assert(sizeof(GBufferPush) == 128, "GBuffer push constants must be 128 bytes");
     struct GBufferDraw {
         Mesh *mesh = nullptr;
         Texture *albedo = nullptr;
         GBufferPush push{};
+        // Immutable frame-slot resources prepared on the render thread; workers only bind them.
+        vk::Pipeline                   pbrPipeline{};
+        vk::PipelineLayout             pbrLayout{};
+        vk::DescriptorSet              pbrSet{};
+        vk::Buffer                     pbrUv{};
+        std::array<vk::DeviceSize, 11> pbrUvOffsets{};
+        glm::vec4                      pbrClip{};
+        glm::vec2                      pbrFactors{};
         bool alphaTest = false;  // use the alpha-cutout gbuffer pipeline
         vk::DescriptorSet skinSet{};
         uint32_t skinUboOffset = 0;
     };
     struct GBufferSlot {
+        vkb::GenericBuffer instanceBuffer;
+        size_t             instanceCapacity = 0;
         vkb::ColorTarget normal;
         vkb::ColorTarget depthColor;
         vkb::ColorTarget albedo;
@@ -1886,6 +1949,7 @@ private:
     vkb::BuiltRenderPass gbufferVisRenderPass{};
     vk::PipelineLayout gbufferPipelineLayout{};
     vk::Pipeline gbufferPipeline{};
+    vk::Pipeline             gbufferInstancedPipeline{};
     vk::Pipeline gbufferAlphaPipeline{};
     vk::Pipeline gbufferSkinPipeline{};
     vk::Pipeline gbufferSkinAlphaPipeline{};
@@ -1893,6 +1957,14 @@ private:
     bool gbufferPassActive = false;
     bool gbufferPending = false;
     std::vector<GBufferDraw> gbufferPassDraws;
+    struct GBufferInstancedBatch {
+        size_t         first = 0;
+        uint32_t       count = 0;
+        vk::Buffer     buffer{};
+        vk::DeviceSize offset = 0;
+    };
+    std::vector<GBufferInstancedBatch> gbufferInstancedBatches;
+    void                               prepareGBufferInstanceBatches();
     GBufferSlot *currentGBufferSlot();
 
     // Screen-space decal layer: box-projected decals write albedo/normal/params
@@ -2103,6 +2175,8 @@ private:
 
     vkb::Present presentModel;
     vkb::RecordingCmd presentRecording;
+    uint64_t               presentSequence_          = 0;
+    uint64_t               submittedPresentSequence_ = 0;
     vkb::InRenderPass swapchainPass;
     vkb::DepthStencilImage depthImage;
     vk::Format depthFormat = vk::Format::eD32Sfloat;
@@ -2307,6 +2381,11 @@ private:
     std::shared_ptr<InspectionService> inspectionService_;
     void                               pollEntityInspection();
     void                               destroyEntityInspection();
+    // Guide-capture service: offscreen silhouette/depth(/bone) AOVs from GuidePack cameras.
+    struct GuideCaptureService;
+    std::shared_ptr<GuideCaptureService> guideCaptureService_;
+    void                                 pollGuideCapture();
+    void                                 destroyGuideCapture();
 };
 
 }  // namespace eve::graphics::vulkan

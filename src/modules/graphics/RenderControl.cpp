@@ -1,9 +1,11 @@
 #include "graphics/RenderControl.h"
 
+#include "common/Capability.h"
 #include "common/Diagnostic.h"
 #include "graphics/AntiAliasing.h"
 #include "graphics/GlobalIllumination.h"
 #include "graphics/Graphics.h"
+#include "graphics/IRayTracing.h"
 #include "graphics/ScreenSpaceReflection.h"
 
 namespace eve::graphics {
@@ -26,7 +28,10 @@ const char* kKnownFeatures[] = {"depthTest",
                                 "ssr",
                                 "reflectionChain",
                                 "rtx",
+                                "pathTracing",
+                                "pathTemporal",
                                 "outline",
+                                "contactShadow",
                                 "gpuDriven",
                                 "visResolve",
                                 "frustumCull",
@@ -45,9 +50,9 @@ bool isKnownFeature(const std::string &feature) {
 
 bool requiresGBuffer(const std::string& feature) {
     return feature == "gbuffer" || feature == "gbufferAlbedo" || feature == "ao" || feature == "gi" ||
-           feature == "outline" || feature == "decal" || feature == "gpuDriven" || feature == "visResolve" ||
-           feature == "ssr" || feature == "rtgi" || feature == "reflectionChain" || feature == "rtx" ||
-           feature == "volumetricFog" || feature == "fogLocalVolumes" || feature == "fogTemporal";
+           feature == "outline" || feature == "contactShadow" || feature == "decal" || feature == "gpuDriven" ||
+           feature == "visResolve" || feature == "ssr" || feature == "rtgi" || feature == "reflectionChain" ||
+           feature == "rtx" || feature == "volumetricFog" || feature == "fogLocalVolumes" || feature == "fogTemporal";
 }
 
 }  // namespace
@@ -63,6 +68,7 @@ RenderControl::RenderControl() {
     features_["clusteredDeferred"] = false;
     features_["ao"] = true;
     features_["gi"] = true;
+    features_["contactShadow"]     = false;
     features_["rtgi"] = false;
     features_["aa"] = true;
     features_["taa"] = false;
@@ -87,10 +93,32 @@ RenderControl::RenderControl() {
 
 void RenderControl::attach(Graphics *gfx) {
     gfx_ = gfx;
+    pathProvider_ = eve::cap::query<IRayTracing>();
     gbuffer_.attach(gfx);
 }
 
 bool RenderControl::supports(const std::string &feature) const { return isKnownFeature(feature); }
+
+Result<void> RenderControl::setAutoInstancingPath(AutoInstancingPath path) {
+    if (path != AutoInstancingPath::Auto && path != AutoInstancingPath::Ordinary)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                       "unknown automatic instancing path",
+                                                       "graphics.RenderControl.autoInstancingPath"));
+    autoInstancingPath_ = path;
+    return Result<void>::success();
+}
+
+Result<void> RenderControl::setPathTracingSamples(uint32_t samples) {
+    if (samples == 0 || samples > 16)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                       "path tracing samples must be in [1, 16]",
+                                                       "graphics.RenderControl.pathSamples"));
+    if (pathSamples_ != samples) {
+        pathSamples_     = samples;
+        pathSampleIndex_ = 0;
+    }
+    return Result<void>::success();
+}
 
 void RenderControl::syncClusteredDeferredFeature() {
     features_["clusteredDeferred"] = lightingMode_ == LightingMode::Hybrid;
@@ -159,6 +187,16 @@ void RenderControl::setFeature(const std::string &feature, bool enabled) {
     const bool cur = it == features_.end() ? false : it->second;
     if (cur == enabled) return;
     features_[feature] = enabled;
+    if (feature == "pathTracing") {
+        pathTracingRequested_ = enabled;
+        pathTracingState_     = PathTracingFrameState::Disabled;
+        pathTracingDiagnostic_.clear();
+        pathSampleIndex_ = 0;
+    }
+    if (feature == "pathTemporal") {
+        pathTemporalRequested_ = enabled;
+        pathSampleIndex_       = 0;
+    }
     if (gfx_ && (feature == "ssr" || feature == "rtgi" || feature == "reflectionChain" || feature == "rtx")) {
         gfx_->pipelineScreenSpaceReflection()->invalidateHistory();
         gfx_->pipelineGlobalIllumination()->invalidateHistory();
@@ -270,7 +308,10 @@ void RenderControl::compile() {
     const bool wantHybrid   = lightingMode_ == LightingMode::Hybrid;
     const bool gbufferAvailable = gfx_ == nullptr || gfx_->supportsGBufferPost();
     const bool gbufferOn =
-        gbufferAvailable && (isEnabled("gbuffer") || isEnabled("gbufferAlbedo") || isEnabled("ao") || isEnabled("gi"));
+        gbufferAvailable &&
+        (isEnabled("gbuffer") || isEnabled("gbufferAlbedo") || isEnabled("ao") || isEnabled("gi") ||
+         isEnabled("contactShadow") || isEnabled("outline") || isEnabled("decal") || isEnabled("rtgi") ||
+         isEnabled("ssr") || isEnabled("reflectionChain") || isEnabled("rtx") || isEnabled("volumetricFog"));
     // GPU-driven opaque and visibility resolve belong to ForwardPlus. Preserve
     // the requested mode while exposing this explicit feature's priority in the
     // effective pass list instead of silently disabling it during rendering.

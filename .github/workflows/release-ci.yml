@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [minimal, 2d, 3d, procgen-core-only, physics-core-only, asset-core-only, headless, server]
+        profile: [minimal, 2d, 3d, procgen-core-only, physics-core-only, physics-bake-only, asset-core-only, headless, server]
     env:
       PROFILE: ${{ matrix.profile }}
       PROFILE_BUILD_ROOT: /tmp/evengine-profile-matrix
@@ -80,7 +80,7 @@ jobs:
         timeout-minutes: 60
         run: make profile/build
 
-      - name: Run independent capability smoke probes
+      - name: Run independent capability and profile playback smoke probes
         timeout-minutes: 10
         run: make profile/smoke
 
@@ -194,7 +194,9 @@ jobs:
             -R '^(map\.render\.orthoAndIsoPreview|spritestack\.render\.(pure2DStack|rotationChangesPixels)|model3d\.render\.gltfEmbeddedUvOrientation|animation\.skinned\.render\.bindPose|graphics\.frameRecording\.fxaaSlotReuseResizeAndPersistentCanvas|fluids\.ocean\.gpuSpectrumMatchesCpuAndRejectsStaleFrames|graphics\.resources\.customProgramsDoNotReserveUnusedMaterialSamplers|procgen\.roguelike\.bothLBendsConnectAllRooms)$'
 
       - name: Run native Intel macOS unit tests
-        timeout-minutes: 150
+        # Headroom for until-pass:2 after an occasional MoltenVK GPU hang
+        # (ErrorDeviceLost / AppleParavirtDevice) before the suite cascades.
+        timeout-minutes: 180
         env:
           CONFIGURATION: ${{ matrix.configuration }}
           ALSOFT_DRIVERS: "null"
@@ -203,8 +205,11 @@ jobs:
           if [ "$CONFIGURATION" = debug ]; then suffix="-debug"; fi
           # Share the virtual GPU between one test process at a time.
           # Bound a stalled case before it consumes the whole validation lane.
+          # Keep Makefile's default --repeat until-pass:2 so a single DeviceLost
+          # on GpuDriven.* can recover in a fresh process instead of poisoning
+          # the rest of the lane (see #701).
           make --old-file="build/macosx-x86_64${suffix}" "test/macosx-x86_64${suffix}" \
-            JOBS=4 CTEST_JOBS=1 CTEST_REPEAT='' LABEL_FILTER='' \
+            JOBS=4 CTEST_JOBS=1 LABEL_FILTER='' \
             CMAKE_EXTRA_ARGS="-DEVENGINE_THIRD_PARTY_MODE=PREBUILT -DEVENGINE_COMPILER_CACHE=OFF -DDART_TESTING_TIMEOUT=120"
 
       - name: Upload Intel macOS build diagnostics
@@ -523,7 +528,7 @@ jobs:
 
       - name: Setup Dawn generator Python
         timeout-minutes: 5
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
 
@@ -588,7 +593,7 @@ jobs:
           trap 'rm -rf "$XDG_RUNTIME_DIR"' EXIT
           xvfb-run -a -s "-screen 0 1280x800x24" \
             ctest --test-dir build/webgpu-native \
-              -R '^Graphics\.screenGetPixelAfterPresent$' \
+              -R '^(Graphics\.screenGetPixelAfterPresent|graphics\.pbr\.fileTextureBecomesResidentBeforeFirstFrame)$' \
               --no-tests=error --timeout 300 --output-on-failure
 
   windows-release:
@@ -619,7 +624,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: ./.github/actions/install-vulkan-sdk
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           install_runtime: true
@@ -686,7 +691,8 @@ jobs:
         env:
           ALSOFT_DRIVERS: "null"
         run: >-
-          make test/win32
+          make test/win32 JOBS="${NUMBER_OF_PROCESSORS:-8}"
+          CMAKE_EXTRA_ARGS="-DEVENGINE_COMPILER_CACHE=OFF -DEVENGINE_ENABLE_ASSERTS=ON ${{ steps.third-party-cache.outputs.cmake-args }}"
           LABEL_FILTER=''
 
       - name: Sample settlement release benchmark
@@ -1044,7 +1050,7 @@ jobs:
 
       - name: Download example smoke runtime
         timeout-minutes: 10
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: linux-example-smoke-runtime
           path: ${{ runner.temp }}/example-smoke-artifact
@@ -1119,7 +1125,7 @@ jobs:
           # GitHub-hosted ubuntu-24.04 images sometimes pin the retired
           # azure.archive.ubuntu.com mirror, which hangs instead of failing.
           # Normalize to the canonical mirror so apt has a reachable source.
-          sudo sed -i -E 's#https?://[^/]*archive\.ubuntu\.com/ubuntu#http://archive.ubuntu.com/ubuntu#g' \
+          sudo sed -i -E 's#https?://[^/]*archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' \
             /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
           printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | \
             sudo tee /etc/apt/apt.conf.d/90eve-timeouts >/dev/null
@@ -1218,7 +1224,11 @@ jobs:
         timeout-minutes: 30
         env:
           ALSOFT_DRIVERS: "null"
-        run: xvfb-run -a -s "-screen 0 1280x800x24" make test/linux
+        # Keep the build's configuration stamp and bounded compile parallelism
+        # when make checks that the test binary is up to date.
+        run: >-
+          xvfb-run -a -s "-screen 0 1280x800x24" make test/linux JOBS="$(nproc)"
+          CMAKE_EXTRA_ARGS="-DEVENGINE_COMPILER_CACHE=OFF -DEVENGINE_ENABLE_ASSERTS=ON ${{ steps.third-party-cache.outputs.cmake-args }}"
 
       - name: Sample settlement release benchmark
         id: settlement-benchmark
@@ -1261,7 +1271,7 @@ jobs:
         # Keep parity with the other full native Linux dependency installs.
         timeout-minutes: 15
         run: |
-          sudo sed -i -E 's#https?://[^/]*archive\.ubuntu\.com/ubuntu#http://archive.ubuntu.com/ubuntu#g' \
+          sudo sed -i -E 's#https?://[^/]*archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' \
             /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
           printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | \
             sudo tee /etc/apt/apt.conf.d/90eve-timeouts >/dev/null

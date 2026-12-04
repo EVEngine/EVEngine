@@ -2199,8 +2199,9 @@ std::string loadStartupThroughModuleValidation() {
     const std::filesystem::path path = std::filesystem::path(EVENGINE_SOURCE_DIR) / "src" / "scripts" / "load.nut";
     std::ifstream               input(path, std::ios::binary);
     std::string                 source(std::istreambuf_iterator<char>(input), {});
-    const std::string           marker = "validate_project_modules();";
-    const size_t                end    = source.find(marker);
+    // Top-level boot calls; rfind skips the same text inside apply_allow_globals().
+    const std::string marker = "validate_allow_globals();";
+    const size_t      end    = source.rfind(marker);
     if (end == std::string::npos) return {};
     source.resize(end + marker.size());
     return source;
@@ -2272,6 +2273,61 @@ TEST_CASE("scriptConfig.ensureModuleLoadsOmittedSlot") {
         "_ensured <- ensure_module(\"bar\") && has_module(\"bar\")\n",
         "config-ensure-test.nut");
     CHECK(runtime.vm().get<bool>("_ensured"));
+}
+
+TEST_CASE("scriptConfig.allowGlobalsRejectsUnknownName") {
+    Runtime runtime(1024, ssq::Libs::ALL);
+    configureRuntime(runtime);
+    bool rejected = false;
+    try {
+        runtime.runSource("config.allowGlobals <- [\"eval\"]\nvalidate_allow_globals()\n",
+                          "config-allow-unknown-test.nut");
+    } catch (const ScriptException& error) {
+        rejected = std::string(error.what()).find("config.allowGlobals unknown name: eval") != std::string::npos;
+    }
+    REQUIRE(rejected);
+}
+
+TEST_CASE("scriptConfig.allowGlobalsEmptyBlocksDofile") {
+    Runtime runtime(1024, ssq::Libs::ALL);
+    configureRuntime(runtime);
+    runtime.runSource(
+        "config.allowGlobals <- []\n"
+        "apply_allow_globals()\n"
+        "_blocked_ok <- false\n"
+        "try { dofile(\"missing.nut\") } catch (e) {\n"
+        "  _blocked_ok = (\"\" + e).find(\"not allowed by config.allowGlobals\") != null\n"
+        "}\n"
+        "_engine_still_callable <- typeof _engine_dofile == \"function\"\n",
+        "config-allow-empty-test.nut");
+    REQUIRE(runtime.vm().get<bool>("_blocked_ok"));
+    REQUIRE(runtime.vm().get<bool>("_engine_still_callable"));
+}
+
+TEST_CASE("scriptConfig.allowGlobalsCanKeepDofile") {
+    Runtime runtime(1024, ssq::Libs::ALL);
+    configureRuntime(runtime);
+    runtime.runSource(
+        "config.allowGlobals <- [\"dofile\"]\n"
+        "apply_allow_globals()\n"
+        "_dofile_ok <- typeof dofile == \"function\"\n"
+        "_loadfile_blocked <- false\n"
+        "try { loadfile(\"missing.nut\") } catch (e) {\n"
+        "  _loadfile_blocked = (\"\" + e).find(\"not allowed by config.allowGlobals\") != null\n"
+        "}\n",
+        "config-allow-keep-dofile-test.nut");
+    REQUIRE(runtime.vm().get<bool>("_dofile_ok"));
+    REQUIRE(runtime.vm().get<bool>("_loadfile_blocked"));
+}
+
+TEST_CASE("scriptConfig.allowGlobalsAbsentKeepsDofile") {
+    Runtime runtime(1024, ssq::Libs::ALL);
+    configureRuntime(runtime);
+    runtime.runSource(
+        "apply_allow_globals()\n"
+        "_dofile_ok <- typeof dofile == \"function\"\n",
+        "config-allow-absent-test.nut");
+    REQUIRE(runtime.vm().get<bool>("_dofile_ok"));
 }
 }  // namespace test_script_config
 
@@ -2381,6 +2437,39 @@ TEST_CASE("scriptModule.resolvesCachesAndInstantiatesDependencyGraph") {
     const auto metadata = runtime.scriptCompiler().metadata("game:/main.nut");
     REQUIRE(metadata.has_value());
     CHECK_EQ(metadata->get().dependencies, dependencies);
+}
+
+TEST_CASE("scriptModule.providerCanWithdrawDuringResolutionWithoutInvalidatingDispatch") {
+    bool               destroyed          = false;
+    bool               withdrewWhileAlive = false;
+    Runtime            runtime(512, ssq::Libs::ALL);
+    struct Withdrawing final : script::IScriptModuleProvider {
+        script::ScriptModuleResolver&            resolver;
+        bool&                                    destroyed;
+        bool&                                    withdrewWhileAlive;
+        script::ScriptModuleResolver::ProviderId id = 0;
+        Withdrawing(script::ScriptModuleResolver& resolver, bool& destroyed, bool& withdrewWhileAlive)
+            : resolver(resolver), destroyed(destroyed), withdrewWhileAlive(withdrewWhileAlive) {}
+        ~Withdrawing() override { destroyed = true; }
+        script::ScriptModuleStatus resolve(const script::ScriptModuleRequest&, std::string&, std::string&) override {
+            withdrewWhileAlive = resolver.unregisterProvider(id) && !destroyed;
+            return script::ScriptModuleStatus::NotHandled;
+        }
+        script::ScriptModuleStatus load(std::string_view, script::ScriptModuleSource&, std::string&) override {
+            return script::ScriptModuleStatus::NotHandled;
+        }
+    };
+    auto memory                          = std::make_shared<MemoryModuleProvider>();
+    memory->sources["mem:/snapshot.nut"] = "export const VALUE = 42\n";
+    REQUIRE(runtime.scriptModules().registerProvider(memory, 100) != 0);
+    auto withdrawing = std::make_shared<Withdrawing>(runtime.scriptModules(), destroyed, withdrewWhileAlive);
+    withdrawing->id  = runtime.scriptModules().registerProvider(withdrawing, 200);
+    REQUIRE(withdrawing->id != 0);
+    withdrawing.reset();
+    runtime.runSource("import { VALUE } from \"mem:/snapshot.nut\"\nsnapshot_result <- VALUE\n", "game:/main.nut");
+    CHECK(destroyed);
+    CHECK(withdrewWhileAlive);
+    CHECK_EQ(runtime.vm().get<int64_t>("snapshot_result"), int64_t{42});
 }
 
 TEST_CASE("scriptModule.rejectsCyclesBeforeExecution") {
