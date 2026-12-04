@@ -57,7 +57,8 @@ public:
      * Render-thread only; no callbacks. Failure preserves the previous material.
      */
     [[nodiscard]] Result<void> setPbrSurface(const PbrSurface& surface);
-    /** @brief Return an owning parameter snapshot; texture resources remain borrowed. */
+    /** @brief Return a parameter snapshot; texture resources remain borrowed.
+     * @lifetime Disk-stream textures expire on clear/reconfiguration or provider destruction. */
     PbrSurface pbrSurface() const {
         auto s  = pbr_;
         s.unlit = shadingModel_ == "unlit";
@@ -122,6 +123,7 @@ public:
      * @thread Render-thread affine; no callbacks or retained temporary data. */
     void setAlbedoTexture(Texture* texture) { pbr_.textures[0].texture = texture; }
     /** @brief Get the borrowed material texture.
+     * @remarks Disk-stream textures expire on clear/reconfiguration or provider destruction.
      * @ownership Graphics factory owns the resource.
      * @lifetime Keep alive through the material and every submitted draw; invalid after factory release.
      * @thread Render-thread affine; no callbacks or retained temporary data. */
@@ -171,6 +173,7 @@ public:
      * @thread Render-thread affine; no callbacks or retained temporary data. */
     void setNormalTexture(Texture* texture) { pbr_.textures[2].texture = texture; }
     /** @brief Get the borrowed material texture.
+     * @remarks Disk-stream textures expire on clear/reconfiguration or provider destruction.
      * @ownership Graphics factory owns the resource.
      * @lifetime Keep alive through the material and every submitted draw; invalid after factory release.
      * @thread Render-thread affine; no callbacks or retained temporary data. */
@@ -178,16 +181,31 @@ public:
 
     /** @brief Sets the height texture. */
     void     setHeightTexture(Texture* texture) { height_ = texture; }
-    /** @brief Returns the height texture. */
+    /** @brief Returns the borrowed height texture.
+     * @lifetime Disk-stream textures expire on clear/reconfiguration or provider destruction. */
     Texture* getHeightTexture() const { return height_; }
 
     /**
-     * @brief Author a layered virtual texture; residency is driven automatically on bind.
+     * @brief Configure layered composition or a cooked disk stream.
+     * @cost Disk setup reads a bounded index and coarse page; amortized per session.
+     * @remarks Disk mode requires explicit page demand and pre-draw prepareDiskVirtualTexture.
      * @param config Producer + streaming budgets owned by this material.
      * @return Success after replacing any previous virtual-texture session, or a validation failure.
      * @thread Render/authoring thread; no callbacks.
      */
     [[nodiscard]] eve::Result<void> enableVirtualTexture(const VirtualTextureStreamingConfig& config);
+    /** @brief Queue explicit mip-zero page demand for a configured virtual texture.
+     * @thread Material owner thread. @reentrancy No callbacks.
+     * @return InvalidArgument when no stream exists or coordinates are outside its domain.
+     */
+    [[nodiscard]] eve::Result<void> requestVirtualTexturePage(int x, int y);
+    /** @brief Advance disk streaming before recording any 3D draws for this frame.
+     * @return Conflict after 3D recording starts; failure preserves the last published mapping.
+     * @cost Polls bounded reads and synchronously uploads a bounded ready batch, per frame preparation.
+     * @thread Graphics owner thread; no callbacks. @ownership Borrowed gfx only for this call.
+     */
+    [[nodiscard]] Result<void> prepareDiskVirtualTexture(Graphics& gfx);
+
 
     /**
      * @brief Append one immutable source layer to the material-owned virtual texture.

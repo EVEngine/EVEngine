@@ -107,6 +107,7 @@ void main() {
       historyUV = previousClip.xy / previousClip.w * 0.5 + 0.5;
   }
   vec2 objectMotion = vec2(0.0);
+  bool surfaceHistoryValid = true;
   if (u.data[26] > 0.5 && linearDepth > 1e-5 && linearDepth < 0.9999) {
     vec4 nearestMotion = texture(MotionTex, fragUV);
     for (int y = -1; y <= 1; ++y) {
@@ -115,7 +116,8 @@ void main() {
         if (candidate.r < nearestMotion.r) nearestMotion = candidate;
       }
     }
-    objectMotion = (nearestMotion.gb - 0.5) * 2.0;
+    surfaceHistoryValid = nearestMotion.a > 0.5 && texture(MotionTex, fragUV).a > 0.5;
+    objectMotion = nearestMotion.gb;
     historyUV += objectMotion;
   }
   bool historyInBounds = all(greaterThanEqual(historyUV, vec2(0.0))) &&
@@ -139,7 +141,7 @@ void main() {
                                  abs(linearDepth - texture(MotionTex, fragUV).r));
   float reject = max(max(disocclusion, depthReject),
                      max(velocityReactive * 0.65, surfaceReactive));
-  if (!historyInBounds) reject = 1.0;
+  if (!historyInBounds || !surfaceHistoryValid) reject = 1.0;
   float currentWeight = mix(clamp(u.data[2], 0.0, 1.0), 1.0, reject);
   vec3 resolved = mix(clippedHistory, current, currentWeight);
   vec3 crossAverage =

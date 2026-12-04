@@ -150,15 +150,15 @@ void main() {
   float ndcZ = (farZ - nearZ * farZ / max(viewDepth, nearZ)) / (farZ - nearZ);
   vec4 previousClip = reprojection() * vec4(fragUV * 2.0 - 1.0, ndcZ, 1.0);
   vec2 historyUV = previousClip.xy / max(abs(previousClip.w), 1e-6) * 0.5 + 0.5;
-  historyUV += (motionDepth.gb - 0.5) * 2.0;
-  bool valid = all(greaterThanEqual(historyUV, vec2(0.0))) &&
+  historyUV += motionDepth.gb;
+  bool valid = motionDepth.a > 0.5 && all(greaterThanEqual(historyUV, vec2(0.0))) &&
                all(lessThanEqual(historyUV, vec2(1.0))) && previousClip.w > 0.0;
   vec4 history = temporalDecodeInput(
       sampleHistoryCatmullRom(clamp(historyUV, vec2(0.0), vec2(1.0))));
   history.rgb = decodeHdr(clamp(encodeHdr(history.rgb), lo, hi));
   history.a = clamp(history.a, 0.0, 1.0);
   float confidenceDelta = abs(current.a - history.a);
-  float velocity = length((motionDepth.gb - 0.5) * 2.0);
+  float velocity = length(motionDepth.gb);
   float historyDepth = texture(MotionTex, clamp(historyUV, vec2(0.0), vec2(1.0))).r;
   float depthGradient = max(
       max(abs(texture(MotionTex, fragUV + vec2(texel.x, 0.0)).r - motionDepth.r),

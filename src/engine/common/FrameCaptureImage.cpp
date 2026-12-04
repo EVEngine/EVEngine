@@ -53,6 +53,9 @@ Result<FramePixel> frameCapturePixel(const FrameCaptureBuffer& b, uint32_t x, ui
             p.labels[3] = "linearDepth01";
         }
     }
+    if (b.format == FramePixelFormat::Rgba16Float &&
+        (b.attachment == FrameAttachment::Velocity || b.attachment == FrameAttachment::Depth))
+        p.labels = {"linearDepth01", "motionUvX", "motionUvY", "unused"};
     return Result<FramePixel>::success(std::move(p));
 }
 Result<double> frameCaptureLinearDepth(const FrameCaptureBuffer& b, uint32_t x, uint32_t y,
