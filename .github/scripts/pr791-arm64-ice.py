@@ -92,18 +92,24 @@ def main() -> int:
         for i, body in enumerate(stages):
             compile_variant("signer-stage-" + str(i), ["asset_evpack"], replace_body(body))
 
-        assert original_text.count('EvpackSignature signature;') == original_text.count(return_value) == 1
-        direct = original_text.replace('EvpackSignature signature;', 'EvpackSignature signature{"test-digest", {}, {}};')
-        direct, count = re.subn(r'signature.algorithm\s*=\s*"test-digest";', '', direct)
-        assert count == 1
+        old_loop = "for (std::size_t i = 0; i < 64; ++i) signature.bytes[i] = digest[i % 32] ^ 0x5a;"
+        assert original_text.count(old_loop) == 1
+        transform = "std::transform(digest.begin(), digest.end(), signature.bytes.begin(), [](std::uint8_t b) { return static_cast<std::uint8_t>(b ^ 0x5a); });"
         candidates = {
-            "signature-direct": direct,
-            "algorithm-owned": re.sub(r'signature.algorithm\s*=\s*"test-digest";', 'signature.algorithm = std::string("test-digest");', original_text),
-            "algorithm-count": re.sub(r'signature.algorithm\s*=\s*"test-digest";', 'signature.algorithm.assign("test-digest", 11);', original_text),
-            "result-copy": original_text.replace(return_value, "return Result<EvpackSignature>::success(signature);"),
-            "result-named": original_text.replace(return_value, "auto result = Result<EvpackSignature>::success(std::move(signature));\n        return result;"),
-            "result-fields": original_text.replace(return_value, "return Result<EvpackSignature>::success(EvpackSignature{std::move(signature.algorithm), signature.keyId, signature.bytes});"),
+            "transform-copy": original_text.replace(old_loop, transform + "\n        std::copy_n(signature.bytes.begin(), digest.size(), signature.bytes.begin() + digest.size());"),
+            "transform-twice": original_text.replace(old_loop, transform + "\n        std::transform(digest.begin(), digest.end(), signature.bytes.begin() + digest.size(), [](std::uint8_t b) { return static_cast<std::uint8_t>(b ^ 0x5a); });"),
+            "encoded-two-halves": original_text.replace(old_loop, "for (std::size_t i = 0; i < 32; ++i) { const auto encoded = static_cast<std::uint8_t>(digest[i] ^ 0x5a); signature.bytes[i] = encoded; signature.bytes[i + 32] = encoded; }"),
+            "generate-repeat": original_text.replace(old_loop, "std::generate(signature.bytes.begin(), signature.bytes.end(), [digest, index = std::size_t{0}]() mutable { return static_cast<std::uint8_t>(digest[index++ % digest.size()] ^ 0x5a); });"),
+            "digest-snapshot": original_text.replace(old_loop, "std::array<std::uint8_t, 32> input{};\n        std::copy_n(digest.begin(), input.size(), input.begin());\n        for (std::size_t i = 0; i < 64; ++i) signature.bytes[i] = input[i % input.size()] ^ 0x5a;"),
+            "checked-output": original_text.replace(old_loop, old_loop.replace("signature.bytes[i]", "signature.bytes.at(i)")),
+            "bound-from-array": original_text.replace(old_loop, old_loop.replace("i < 64", "i < signature.bytes.size()").replace("i % 32", "i % digest.size()")),
         }
+        candidates["index-uint32"] = original_text.replace(old_loop, old_loop.replace("std::size_t i", "std::uint32_t i"))
+        candidates["index-int"] = original_text.replace(old_loop, old_loop.replace("std::size_t i", "int i"))
+        candidates["reverse-fill"] = original_text.replace(old_loop, "for (std::size_t i = 64; i-- > 0;) signature.bytes[i] = digest[i % 32] ^ 0x5a;")
+        helper = "std::array<std::uint8_t, 64> fixtureSignatureBytes(std::span<const std::uint8_t, 32> digest) { std::array<std::uint8_t, 64> bytes{}; for (std::size_t i = 0; i < bytes.size(); ++i) bytes[i] = digest[i % digest.size()] ^ 0x5a; return bytes; }\n"
+        candidates["array-helper"] = original_text[:class_start] + helper + original_text[class_start:]
+        candidates["array-helper"] = candidates["array-helper"].replace(old_loop, "signature.bytes = fixtureSignatureBytes(digest);")
         for name, text in candidates.items():
             assert text != original_text, name
             if compile_variant(name, ["asset_evpack"], text)["exit"] == 0:
