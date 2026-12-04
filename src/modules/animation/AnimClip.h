@@ -16,6 +16,22 @@ namespace eve::animation {
 class AnimPose;
 class AnimSkeleton;
 
+/** @brief Named source and target chains for offline FK/IK correction. */
+struct AnimRetargetChain {
+    std::string sourceRoot, sourceTip, targetRoot, targetTip;
+    float       fkWeight            = 1.f;
+    float       ikWeight            = 1.f;
+    float       speedPlantThreshold = 0.f;
+    float       strideScale         = 1.f;
+};
+
+/** @brief Position residuals measured against the same desired contact, in target pose units. */
+struct AnimRetargetChainReport {
+    std::string targetTip;
+    double      rmsBefore = 0., rmsAfter = 0.;
+    int         plantedFrames = 0;
+};
+
 /**
  * @brief Settings and diagnostics for offline skeletal animation retargeting.
  *
@@ -26,6 +42,16 @@ class AnimSkeleton;
  */
 class EVENGINE_API_WORLD AnimRetargetProfile {
 public:
+    /** @brief Register an offline chain, copying its names and weights. Replaces the same target tip.
+     * @return Invalid configuration leaves the profile unchanged.
+     */
+    [[nodiscard]] Result<void> addRetargetChain(const AnimRetargetChain& chain);
+    /** @brief Clear the chain configurations and their last published reports. */
+    void clearRetargetChains();
+    /** @brief Copy per-chain contact measurements from the most recent successful retarget.
+     * @cost Proportional to the number of configured chains and their name lengths.
+     */
+    [[nodiscard]] std::vector<AnimRetargetChainReport> getRetargetChainReports() const;
     /** @brief Map one source bone to one target bone; replaces an existing mapping for that target. */
     void addBoneMapping(const std::string& sourceBone, const std::string& targetBone);
     /** @brief Remove all explicit bone mappings. */
@@ -117,6 +143,8 @@ private:
     struct Mapping {
         std::string source, target;
     };
+    std::vector<AnimRetargetChain>       chains_;
+    std::vector<AnimRetargetChainReport> chainReports_;
     std::vector<Mapping>        mappings_;
     std::string                 sourceRoot_;
     std::string                 targetRoot_;
@@ -312,6 +340,10 @@ public:
      * fall back to bind pose; otherwise identity.
      */
     void sample(float time, AnimPose* out, const AnimSkeleton* skeleton = nullptr) const;
+    /** @brief Sample a non-wrapping timeline time, clamped to the clip duration.
+     * @ownership Pose and skeleton are borrowed for this synchronous call only.
+     */
+    void sampleTimeline(float seconds, AnimPose& pose, const AnimSkeleton& skeleton) const;
     /** @brief Sample only bones enabled for lodLevel; culled tracks use target bind pose. */
     void sampleLod(float time, AnimPose* out, const AnimSkeleton* skeleton, int lodLevel) const;
 

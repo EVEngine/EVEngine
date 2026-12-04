@@ -4,6 +4,7 @@
 
 #include "animation/AnimMath.h"
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -28,6 +29,11 @@ public:
      * @return bone index
      */
     int addBone(const std::string &name, int parentIndex = -1);
+
+    /** @brief Copy the complete hierarchy, bind pose and animation LOD metadata.
+     * @cost Linear in bones and name lengths.
+     */
+    [[nodiscard]] std::unique_ptr<AnimSkeleton> clone() const;
 
     /** @brief Returns the bone count. */
     int         getBoneCount() const { return static_cast<int>(bones_.size()); }
