@@ -7,5 +7,5 @@ It does not own HP, navigation, production queues, or behavior trees. Games fulf
 `spawnRequest` values through Production / an `ISpawnProvider`, then call
 `ackSpawnRequest` and `assignPost` / `addMember`.
 
-See the Chinese module guide [`docs/usr/modules/roster.md`](../../modules/roster.md)
+See the Chinese module guide [`docs/usr/modules/roster.md`](../../../usr/modules/roster.md)
 and `examples/post-patrol-reinforce` for the vertical cut.
