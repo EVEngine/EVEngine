@@ -279,8 +279,17 @@ bool AnimStateMachine::tryTransition() {
     return false;
 }
 
+std::string AnimStateMachine::getEventName(int index) const {
+    return index >= 0 && index < getEventCount() ? events_[static_cast<size_t>(index)].name : std::string{};
+}
+
+std::string AnimStateMachine::getEventPayload(int index) const {
+    return index >= 0 && index < getEventCount() ? events_[static_cast<size_t>(index)].payload : std::string{};
+}
+
 void AnimStateMachine::updateUnchecked(float dt) {
     if (dt < 0.f) throw Exception("AnimStateMachine.update: dt must be >= 0");
+    events_.clear();
     if (!started_) {
         if (!stateOrder_.empty())
             setEntry(stateOrder_.front());
@@ -289,11 +298,13 @@ void AnimStateMachine::updateUnchecked(float dt) {
     }
     if (currentState_.empty()) return;
 
+    const float previousTime = stateTime_;
     if (blending_) {
         blendElapsed_ += dt;
         stateTime_ += dt;
         const State &dst = states_.at(currentState_);
         dst.clip->sample(stateTime_, &toPose_, skeleton_);
+        dst.clip->collectNotifies(previousTime, stateTime_, dst.clip->getLoop(), events_);
         float t = blendDuration_ > 1e-8f ? blendElapsed_ / blendDuration_ : 1.f;
         if (t >= 1.f) {
             blending_ = false;
@@ -310,6 +321,7 @@ void AnimStateMachine::updateUnchecked(float dt) {
     stateTime_ += dt;
     const State &st = states_.at(currentState_);
     st.clip->sample(stateTime_, &pose_, skeleton_);
+    st.clip->collectNotifies(previousTime, stateTime_, st.clip->getLoop(), events_);
     tryTransition();
 }
 

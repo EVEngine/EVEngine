@@ -339,6 +339,108 @@ TEST_CASE("animation.graph.oneShotStartsOnTriggerAndCompletesAfterClip") {
     CHECK(!graph.isOneShotActive(oneShot));
 }
 
+TEST_CASE("animation.layers.maskTracksAppendedBones") {
+    AnimSkeleton skeleton;
+    const int    root = skeleton.addBone("root");
+    AnimBoneMask mask(&skeleton);
+    const int    child = skeleton.addBone("child", root);
+    CHECK_EQ(mask.getBoneCount(), 2);
+    CHECK_EQ(mask.getBoneWeight(child), 0.f);
+    REQUIRE(mask.setBoneAndChildren("root", .75f));
+    CHECK_EQ(mask.getBoneWeight(child), .75f);
+}
+
+TEST_CASE("animation.layers.rejectsCyclesAndRetriesPartialEvaluation") {
+    struct Source final : IAnimPoseSource {
+        explicit Source(AnimSkeleton& value) : skeleton(value), pose(value.getBoneCount()) {}
+        AnimSkeleton*       getSkeleton() const override { return &skeleton; }
+        AnimPose*           getPose() override { return &pose; }
+        bool                hasCurrentTick() const noexcept override { return calls != 0; }
+        eve::SimulationTick currentTick() const noexcept override { return last; }
+        eve::Result<void>   advance(const eve::SimulationStep& step) override {
+            if (blocked)
+                return eve::Result<void>::failure(
+                    eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "injected animation source failure"));
+            ++calls;
+            last = step.tick;
+            return eve::Result<void>::success();
+        }
+        AnimSkeleton&       skeleton;
+        AnimPose            pose;
+        eve::SimulationTick last{};
+        int                 calls   = 0;
+        bool                blocked = false;
+    };
+    AnimSkeleton skeleton;
+    skeleton.addBone("root");
+    AnimLayerMixer outer(&skeleton), inner(&skeleton), other(&skeleton);
+    REQUIRE(outer.setBaseSource(&inner).ok());
+    CHECK(!inner.setBaseSource(&outer).ok());
+    CHECK(!other.setBaseSource(&inner).ok());
+    Source base(skeleton), overlay(skeleton);
+    REQUIRE(inner.setBaseSource(&base).ok());
+    REQUIRE(outer.addPoseLayer("overlay", &overlay, nullptr, "override").ok());
+    overlay.blocked = true;
+    const eve::SimulationStep step{eve::SimulationTick(1), eve::Duration::fromNanoseconds(16'000'000)};
+    CHECK(!outer.advance(step).ok());
+    CHECK_EQ(base.calls, 1);
+    CHECK(!outer.hasCurrentTick());
+    CHECK(!outer.advance({eve::SimulationTick(2), step.delta}).ok());
+    overlay.blocked = false;
+    REQUIRE(outer.advance(step).ok());
+    CHECK_EQ(base.calls, 1);
+    CHECK_EQ(overlay.calls, 1);
+}
+
+TEST_CASE("animation.pose.tracksWorldFreshnessAndSkeletonTopology") {
+    AnimSkeleton skeleton;
+    skeleton.addBone("root");
+    AnimSkeleton different;
+    different.addBone("other");
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+    pose.computeWorld(&skeleton);
+    REQUIRE(pose.hasCurrentWorld());
+    pose.setLocalPosition(0, 7.f, 0.f, 0.f);
+    CHECK(!pose.hasCurrentWorld());
+    bool rejected = false;
+    try {
+        pose.computeWorld(&different);
+    } catch (const eve::Exception&) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    pose.computeWorld(&skeleton);
+    REQUIRE(pose.hasCurrentWorld());
+    close(pose.getWorldPositionX(0), 7.f);
+}
+
+TEST_CASE("animation.layers.forwardsStateNotificationsAndBaseRootMotion") {
+    AnimSkeleton skeleton;
+    skeleton.addBone("root");
+    AnimClip walk("walk"), gesture("gesture");
+    walk.setDuration(1.f);
+    walk.addPositionKey(0, 0.f, 0.f, 0.f, 0.f);
+    walk.addPositionKey(0, 1.f, 2.f, 0.f, 0.f);
+    gesture.setDuration(1.f);
+    gesture.addEvent(.125f, "contact", "left");
+    AnimPlayer player(&skeleton);
+    player.play(&walk);
+    player.setRootMotionBone(0);
+    AnimStateMachine state(&skeleton);
+    state.addState("gesture", &gesture);
+    state.setEntry("gesture");
+    AnimLayerMixer mixer(&skeleton);
+    REQUIRE(mixer.setBaseSource(&player).ok());
+    REQUIRE(mixer.addPoseLayer("upper", &state, nullptr, "override").ok());
+    REQUIRE(mixer.advance({eve::SimulationTick(1), eve::Duration::fromNanoseconds(250'000'000)}).ok());
+    CHECK_EQ(mixer.getEventCount(), 1);
+    CHECK_EQ(mixer.getEventLayer(0), "upper");
+    CHECK_EQ(mixer.getEventName(0), "contact");
+    CHECK_EQ(mixer.getEventPayload(0), "left");
+    close(mixer.getRootMotionDelta().px, .5f);
+}
+
 TEST_CASE("animation.layers.boneMaskOverrideAndAdditiveReferenceContract") {
     auto     skeleton = twoBoneSkeleton();
     auto     walk     = locomotionClip("walk", 1.f, 1.f);
