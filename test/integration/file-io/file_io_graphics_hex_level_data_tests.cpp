@@ -73,6 +73,32 @@
 #include "zeroerr/unittest.h"
 // SkyProfile.cpp
 namespace test_SkyProfile {
+TEST_CASE("daynight.sky profile accepts an independent celestial layer and rejects invalid bodies") {
+    std::ifstream file(std::string(EVENGINE_SOURCE_DIR) + "/examples/uds-sky/sky-otherworld.json");
+    REQUIRE(file.good());
+    const std::string text((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+    auto              parsed = eve::Value::fromJson(text);
+    REQUIRE(parsed.ok());
+    auto document = std::move(parsed).takeValue();
+    auto profile  = eve::daynight::SkyProfile::decode(document);
+    REQUIRE(profile.ok());
+    REQUIRE(profile.value().celestial() != nullptr);
+    REQUIRE(profile.value().celestial()->bodies.size() == 3);
+    CHECK(profile.value().starMapPath() == "otherworld-stars.rgba");
+    CHECK(profile.value().starMapWidth() == 128);
+
+    document.set("proceduralSeed", eve::Value{});
+    auto cloudless = eve::daynight::SkyProfile::decode(document);
+    REQUIRE(cloudless.ok());
+    CHECK(!cloudless.value().proceduralSeed());
+    CHECK(cloudless.value().wispsAsset().empty());
+
+    auto *bodies  = document.find("celestial")->find("bodies");
+    auto  invalid = bodies->at(0);
+    invalid.set("periodHours", 0);
+    document.find("celestial")->set("bodies", eve::Value::array({invalid}));
+    CHECK(!eve::daynight::SkyProfile::decode(document).ok());
+}
 TEST_CASE("daynight.sky profile validates the authored reference and owns imported values") {
     std::ifstream file(std::string(EVENGINE_SOURCE_DIR) + "/examples/uds-sky/sky.json");
     REQUIRE(file.good());
@@ -86,7 +112,7 @@ TEST_CASE("daynight.sky profile validates the authored reference and owns import
     REQUIRE(profile.value().settings().sunIrradiance[0] == 5);
     REQUIRE(profile.value().atmosphere().groundRadiusKm == 6360);
     auto rejected = document;
-    rejected.set("version", 7);
+    rejected.set("version", 8);
     REQUIRE(!eve::daynight::SkyProfile::decode(rejected).ok());
     auto withWisps = document;
     withWisps.set("version", 3);
