@@ -92,6 +92,9 @@ For complete contracts, use [API conventions](../API-CONVENTIONS.md), your SDK's
 
 The [HUD gallery](../../../../examples/hud-gallery/README.md) demonstrates a resource bar,
 damage trail, skill cooldowns and separate display-only/interactive hosts.
+Its `eve.UIComponent` panels configure their hosts when mounted and connect skill
+buttons with `bindClick`. Game code submits health and cooldown with `setProps()`,
+and the normal component update reconciles the HUD before rendering.
 `setHostHudCanvas(referenceWidth, referenceHeight, userScale)` opts a screen host into
 isotropic fit scaling. `setHostSafeArea(left, top, right, bottom)` uses display logical
 pixels; anchors follow the safe viewport. `clearHostHudCanvas()` restores pixel mode.
