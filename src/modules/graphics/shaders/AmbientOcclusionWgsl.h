@@ -4,6 +4,7 @@ namespace eve::graphics::shaders {
 
 // WebGPU uses a dynamic uniform buffer in place of Vulkan push constants.
 // Eight vec4s preserve the exact packed float[32] layout used by Shader.
+/** @brief AO shader helpers for the linear-depth G-buffer. @lifetime Immutable process-lifetime source. */
 inline constexpr const char *kAoCommon = R"wgsl(
 struct FSIn { @location(0) color: vec4f, @location(1) uv: vec2f };
 struct Externals { data: array<vec4f, 8> };
@@ -16,7 +17,10 @@ fn inv_vp() -> mat4x4f { return mat4x4f(u.data[0], u.data[1], u.data[2], u.data[
 fn depth(uv: vec2f) -> f32 { return textureSampleLevel(mainTex, mainSamp, clamp(uv, vec2f(0), vec2f(1)), 0).r; }
 fn normal_load(uv:vec2f)->vec3f{let d=textureDimensions(normalTex);let q=vec2i(clamp(uv,vec2f(0),vec2f(1))*vec2f(d));return textureLoad(normalTex,clamp(q,vec2i(0),vec2i(d)-1),0).xyz;}
 fn world(m: mat4x4f, uv: vec2f, z: f32) -> vec3f {
-  let h = m * vec4f(uv * 2 - 1, clamp(z, 0, 1), 1);
+  let nearZ=max(p(16),.001);let farZ=max(p(17),nearZ+.001);
+  let distance=mix(nearZ,farZ,clamp(z,0,1));
+  let ndc=farZ/(farZ-nearZ)-nearZ*farZ/((farZ-nearZ)*distance);
+  let h = m * vec4f(uv * 2 - 1, ndc, 1);
   return h.xyz / max(h.w, 0.000001);
 }
 fn hash12(q: vec2f) -> f32 {

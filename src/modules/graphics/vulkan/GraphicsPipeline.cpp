@@ -539,7 +539,11 @@ void Graphics::createMesh3DPipeline() {
             .image(1, vk::DescriptorType::eCombinedImageSampler, vk::ShaderStageFlagBits::eFragment, 1)
             .createUnique(device.instance);
     skinPassSetLayout = *skinPassSetLayoutUnique;
-    skinPassPipelineLayout = createPipelineLayout(device, skinPassSetLayout);
+    ensureTemporalSurfaceLayout();
+    const std::array             skinLayouts{skinPassSetLayout, temporalSurfaceSetLayout};
+    vk::PipelineLayoutCreateInfo skinPipelineInfo{};
+    skinPipelineInfo.setSetLayouts(skinLayouts);
+    skinPassPipelineLayout = device->createPipelineLayout(skinPipelineInfo);
 
     mesh3dPipelineLayout = createPipelineLayout(device, mesh3dSetLayout);
     const auto pcr =
@@ -657,6 +661,7 @@ void Graphics::destroyShadowResources() {
 void Graphics::destroyGBufferResources() {
     resetDeferredFrameGraphs();
     destroyPbrGBufferResources();
+    destroyGpuDrivenVisResources();
     gbufferPassActive = false;
     gbufferPending = false;
     gbufferPassDraws.clear();
@@ -678,6 +683,7 @@ void Graphics::destroyGBufferResources() {
             slot.visFramebuffer = vk::Framebuffer{};
         }
         destroySampler(device, slot.normalGpu.sampler);
+        if (slot.temporalPool) device->destroyDescriptorPool(slot.temporalPool);
         destroySampler(device, slot.depthColorGpu.sampler);
         destroySampler(device, slot.albedoGpu.sampler);
         destroySampler(device, slot.pbrParamsGpu.sampler);
@@ -941,25 +947,21 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
     const uint32_t h = uint32_t(gbufH);
     const vk::Format colorFmt = pickGBufferColorFormat(device);
     const vk::Format depthFmt = vk::Format::eD32Sfloat;
-    const vk::Format visIDFmt = vk::Format::eR32G32Uint;
-    const vk::Format visBaryFmt = vk::Format::eR16G16Sfloat;
 
     gbufferSlots.resize(kAsyncResourceCopies);
     for (auto &slot : gbufferSlots) {
         slot.normal = device.createColorTarget(w, h, colorFmt);
-        slot.depthColor = device.createColorTarget(w, h, colorFmt);
+        slot.depthColor = device.createColorTarget(w, h, vk::Format::eR16G16B16A16Sfloat);
         slot.albedo = device.createColorTarget(w, h, colorFmt);
         slot.pbrParams  = device.createColorTarget(w, h, colorFmt);
         slot.emissive   = device.createColorTarget(w, h, vk::Format::eR16G16B16A16Sfloat);
-        slot.visID = device.createColorTarget(w, h, visIDFmt);
-        slot.visBary = device.createColorTarget(w, h, visBaryFmt);
         slot.depth = device.createDepthTarget(w, h, depthFmt, true);
     }
 
     auto gbufferPass =
         device.createRenderPass()
             .addSampledColorAttachment(colorFmt)
-            .addSampledColorAttachment(colorFmt)
+            .addSampledColorAttachment(vk::Format::eR16G16B16A16Sfloat)
             .addSampledColorAttachment(colorFmt)
             .addSampledColorAttachment(colorFmt)
             .addSampledColorAttachment(vk::Format::eR16G16B16A16Sfloat)
@@ -991,12 +993,13 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
              slot.pbrParams.asAttachment(), slot.emissive.asAttachment(), slot.depth.asAttachment()});
     }
 
-    auto layoutBuilder = device.createPipelineLayout();
-    if (texSetLayout) layoutBuilder.set(texSetLayout);
-    gbufferPipelineLayout =
-        layoutBuilder
-            .push<GBufferPush>(vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment)
-            .build();
+    ensureTemporalSurfaceLayout();
+    const std::array             layouts{texSetLayout, temporalSurfaceSetLayout};
+    const vk::PushConstantRange  pushRange{vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment, 0,
+                                          sizeof(GBufferPush)};
+    vk::PipelineLayoutCreateInfo layoutInfo{};
+    layoutInfo.setSetLayouts(layouts).setPushConstantRanges(pushRange);
+    gbufferPipelineLayout = device->createPipelineLayout(layoutInfo);
 
     // All mesh G-buffer shaders emit zero emissive. Preserve the attachment's
     // black clear without redundant per-fragment writes when the enabled
@@ -1116,16 +1119,14 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
         tex.gpuHandle = &gpu;
     };
     for (auto &slot : gbufferSlots) {
+        uploadTemporalSurfaces(slot, {}, {});
         makeSampleTex(slot.normalGpu, slot.normalTex, slot.normal.imageView());
         makeSampleTex(slot.depthColorGpu, slot.depthColorTex, slot.depthColor.imageView());
         makeSampleTex(slot.albedoGpu, slot.albedoTex, slot.albedo.imageView());
         makeSampleTex(slot.pbrParamsGpu, slot.pbrParamsTex, slot.pbrParams.imageView());
         makeSampleTex(slot.emissiveGpu, slot.emissiveTex, slot.emissive.imageView());
-        makeSampleTex(slot.visIDGpu, slot.visIDTex, slot.visID.imageView());
-        makeSampleTex(slot.visBaryGpu, slot.visBaryTex, slot.visBary.imageView());
         makeSampleTex(slot.depthGpu, slot.depthTex, slot.depth.imageView());
     }
-    createGpuDrivenVisResources(gbufW, gbufH);
 }
 
 void Graphics::ensureDecalUnitBox() {

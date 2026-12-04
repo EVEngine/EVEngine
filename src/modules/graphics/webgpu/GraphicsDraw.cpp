@@ -374,7 +374,7 @@ void Graphics::flush2D(wgpu::RenderPassEncoder pass, int viewW, int viewH, WGPUT
         solidUploads.push_back(SolidUpload{sb.blend, offset, bytes});
     }
 
-    auto solidPipe = [&](BlendMode mode) -> wgpu::RenderPipeline { return get2DColorPipeline(mode, offscreen); };
+    auto solidPipe = [&](BlendMode mode) -> wgpu::RenderPipeline { return get2DColorPipeline(mode, format); };
 
     auto drawSolid = [&](uint32_t batchIndex, uint32_t first, uint32_t count) {
         if (batchIndex >= solidUploads.size()) return;
@@ -415,7 +415,13 @@ void Graphics::drawTexturedBatch(wgpu::RenderPassEncoder pass, TexturedBatch& tb
     Batcher ndc = tb.batch;
     ndc.toNDC(viewW, viewH);
     auto verts = ndc.vertices();
-    for (auto& v : verts) v.pos.y = -v.pos.y;
+    const bool  resolveScene = tb.sceneResolve && !offscreen;
+    const float encodeSrgb =
+        format == WGPUTextureFormat_BGRA8UnormSrgb || format == WGPUTextureFormat_RGBA8UnormSrgb ? 0.f : 1.f;
+    for (auto& v : verts) {
+        v.pos.y = -v.pos.y;
+        if (resolveScene) v.color.a = encodeSrgb;
+    }
     if (verts.empty()) return;
 
     std::vector<float> data;
@@ -466,13 +472,19 @@ void Graphics::drawTexturedBatch(wgpu::RenderPassEncoder pass, TexturedBatch& tb
     } else {
         switch (tb.blend) {
             case BlendMode::Additive:
-                pipe = offscreen ? offscreenTexturedAdditivePipeline : texturedAdditivePipeline;
+                pipe = format == WGPUTextureFormat_RGBA16Float
+                           ? hdrOffscreenTexturedAdditivePipeline
+                           : (offscreen ? offscreenTexturedAdditivePipeline : texturedAdditivePipeline);
                 break;
             case BlendMode::Premultiplied:
-                pipe = offscreen ? offscreenTexturedPremultipliedPipeline : texturedPremultipliedPipeline;
+                pipe = format == WGPUTextureFormat_RGBA16Float
+                           ? hdrOffscreenTexturedPremultipliedPipeline
+                           : (offscreen ? offscreenTexturedPremultipliedPipeline : texturedPremultipliedPipeline);
                 break;
             case BlendMode::Multiply:
-                pipe = offscreen ? offscreenTexturedMultiplyPipeline : texturedMultiplyPipeline;
+                pipe = format == WGPUTextureFormat_RGBA16Float
+                           ? hdrOffscreenTexturedMultiplyPipeline
+                           : (offscreen ? offscreenTexturedMultiplyPipeline : texturedMultiplyPipeline);
                 break;
             case BlendMode::Opaque:
                 pipe = format == WGPUTextureFormat_RGBA16Float
@@ -487,6 +499,7 @@ void Graphics::drawTexturedBatch(wgpu::RenderPassEncoder pass, TexturedBatch& tb
                 break;
         }
     }
+    if (resolveScene) pipe = sceneTonemapPipeline;
     if (!pipe) return;
     pass.SetPipeline(pipe);
     pass.SetBindGroup(0, bg, 1, offsets);
@@ -569,6 +582,7 @@ void Graphics::begin3DFrame() {
 
 
 void Graphics::begin3DFrameToCanvas(Canvas* canvas) {
+    if (active3DCanvas) throw Exception("begin3DFrameToCanvas: already open");
     if (!canvas) throw Exception("begin3DFrameToCanvas: null canvas");
     if (!device) throw Exception("begin3DFrameToCanvas: device not initialized");
     auto* offscreen = dynamic_cast<OffscreenCanvas*>(canvas);
@@ -636,7 +650,21 @@ void Graphics::end3DFrameToCanvas() {
         encoder.CopyBufferToBuffer(offscreenTimestampResolveBuffer, 0, timestampSlot->buffer, 0, sizeof(uint64_t) * 2);
     }
     wgpu::CommandBuffer command = encoder.Finish();
+    auto                completion = std::make_unique<std::shared_ptr<OffscreenCompletionState>>(offscreenCompletion_);
     queue.Submit(1, &command);
+    ++offscreenWorkStats_.submitted;
+    WGPUQueueWorkDoneCallbackInfo completed{};
+    completed.mode      = WGPUCallbackMode_AllowProcessEvents;
+    completed.userdata1 = completion.release();
+    completed.callback  = [](WGPUQueueWorkDoneStatus status, WGPUStringView, void* userdata1, void*) {
+        std::unique_ptr<std::shared_ptr<OffscreenCompletionState>> state(
+            static_cast<std::shared_ptr<OffscreenCompletionState>*>(userdata1));
+        if (status == WGPUQueueWorkDoneStatus_Success)
+            ++(*state)->completed;
+        else
+            ++(*state)->failed;
+    };
+    wgpuQueueOnSubmittedWorkDone(queue.Get(), completed);
     if (timestampSlot) {
         timestampSlot->pending = true;
         WGPUBufferMapCallbackInfo callback{};
@@ -664,6 +692,20 @@ void Graphics::end3DFrameToCanvas() {
     frameHad3D             = false;
 }
 
+void Graphics::abort3DFrameToCanvas() noexcept {
+    if (!active3DCanvas) return;
+    active3DCanvas = nullptr;
+    mesh3dDraws.clear();
+    primitive3DDraws.clear();
+    shadowPassDraws.clear();
+    for (auto& draws : shadowCascadeDraws) draws.clear();
+    voxelDraws.clear();
+    frame3DStarted      = false;
+    frameHad3DThisFrame = false;
+    frameHad3D          = false;
+    ++offscreenWorkStats_.cancelled;
+}
+
 void Graphics::setMesh3DViewProj(const glm::mat4& viewProj) { mesh3dViewProj = viewProj; }
 void Graphics::setMesh3DView(const glm::mat4& view) { mesh3dView = view; }
 void Graphics::setMesh3DClip(float nearZ, float farZ) {
@@ -671,7 +713,10 @@ void Graphics::setMesh3DClip(float nearZ, float farZ) {
     mesh3dFar  = farZ;
 }
 
-Texture* Graphics::getSceneColorTexture() { return sceneColorTexture; }
+Texture* Graphics::getSceneColorTexture() {
+    if (sceneColorSlots.empty()) return nullptr;
+    return &sceneColorSlots[frameHad3DThisFrame ? currentFrameSlot() : lastPresentSlot].colorTex;
+}
 
 Texture* Graphics::getSceneLinearDepthTexture() {
     GBuffer* gbuffer = renderControl_ ? renderControl_->getGBuffer() : nullptr;
@@ -891,13 +936,17 @@ void Graphics::beginGBufferPass(int width, int height) {
     gbufferPassActive  = true;
     gbufferPassPending = true;
     gbufferPassDraws.clear();
+    gbufferTemporalPalettes.clear();
 }
 
 void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
                                Texture* albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
-                               float roughness, float metallic, float tintA) {
+                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion& temporal) {
     if (!mesh || !mesh->gpuHandle) return;
     GbufferDraw d;
+    d.temporal           = appendTemporalSurface(temporal, {motionX, motionY},
+                                       mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                                 gbufferTemporalPalettes);
     d.mesh               = mesh;
     d.albedo             = albedo;
     d.mvp                = mvp;
@@ -905,7 +954,6 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
     d.nearZ              = nearZ;
     d.farZ               = farZ;
     d.tint               = glm::vec4(tintR, tintG, tintB, 1.f);
-    d.motion             = glm::vec2(motionX, motionY);
     d.roughness          = roughness;
     d.metallic           = metallic;
     d.skinInfluenceLimit = mesh3dSkinInfluenceLimit;
@@ -915,7 +963,7 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
         pbr.model              = model;
         pbr.tint               = Color(tintR, tintG, tintB, tintA);
         pbr.pbrSurface         = mesh3dPbrSurface;
-        pbr.gbufferClip        = glm::vec4(nearZ, farZ, motionX, motionY);
+        pbr.gbufferClip        = glm::vec4(nearZ, farZ, float(gbufferPassDraws.size() + 1), 0.f);
         pbr.gbufferMvp         = mvp;
         pbr.view               = mesh3dView;
         pbr.cameraPos          = mesh3dCameraPos;
@@ -931,9 +979,13 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
 
 void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
                                     Texture* albedo, float tintR, float tintG, float tintB, float motionX,
-                                    float motionY, float roughness, float metallic, float tintA) {
+                                    float motionY, float roughness, float metallic, float tintA,
+                                    const TemporalSurfaceMotion& temporal) {
     if (!mesh || !mesh->gpuHandle) return;
     GbufferDraw d;
+    d.temporal           = appendTemporalSurface(temporal, {motionX, motionY},
+                                       mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                                 gbufferTemporalPalettes);
     d.mesh               = mesh;
     d.albedo             = albedo;
     d.mvp                = mvp;
@@ -941,7 +993,6 @@ void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm:
     d.nearZ              = nearZ;
     d.farZ               = farZ;
     d.tint               = glm::vec4(tintR, tintG, tintB, 1.f);
-    d.motion             = glm::vec2(motionX, motionY);
     d.roughness          = roughness;
     d.metallic           = metallic;
     d.alphaTest          = true;
@@ -952,7 +1003,7 @@ void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm:
         pbr.model              = model;
         pbr.tint               = Color(tintR, tintG, tintB, tintA);
         pbr.pbrSurface         = mesh3dPbrSurface;
-        pbr.gbufferClip        = glm::vec4(nearZ, farZ, motionX, motionY);
+        pbr.gbufferClip        = glm::vec4(nearZ, farZ, float(gbufferPassDraws.size() + 1), 0.f);
         pbr.gbufferMvp         = mvp;
         pbr.view               = mesh3dView;
         pbr.cameraPos          = mesh3dCameraPos;
@@ -1087,7 +1138,7 @@ void Graphics::flush2DToCanvas(OffscreenCanvas* canvas) {
 
 Texture* Graphics::getTexture() {
     if (activeCanvas) return activeCanvas->getTexture();
-    return sceneColorTexture;
+    return getSceneColorTexture();
 }
 
 void Graphics::draw(eve::graphics::Graphics* gfx, const glm::mat4& matrix) const {

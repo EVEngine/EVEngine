@@ -54,27 +54,13 @@ bool Graphics::reloadTextureFromFile(const std::string &filename) {
 
     ensureFileTexturesReady();
     applyPendingResourceChanges();
-    // The provider hands back a cache-owned ImageData; the pin keeps it alive until
-    // the pixels have been copied out of it.
-    image::ImageData *data = nullptr;
-    eve::ResourcePin  keepAlive;
+    std::unique_ptr<image::ImageData> data;
     try {
-        auto reloaded = eve::ResourceManager::getInstance().reload(filename);
-        if (!reloaded.ok() || !reloaded.value()) return false;
-        auto *imgMod = image::Image::create();
-        data         = imgMod->newImageDataFromFile(filename);
-        if (data != nullptr) {
-            auto pinned = eve::ResourceManager::getInstance().pin(data);
-            if (!pinned.ok()) return false;
-            keepAlive = std::move(pinned).takeValue();
-            // The pin is the authority from here on; the borrowed pointer may have gone
-            // stale before the pin was taken.
-            data = static_cast<image::ImageData *>(keepAlive.get());
-        }
-    } catch (...) {
+        data = decodeFileTexture(key);
+    } catch (const std::exception&) {
         return false;
     }
-    if (!data) return false;
-    return replaceTexturePixels(it->second, data);
+
+    return replaceTexturePixels(it->second, data.get());
 }
 }  // namespace eve::graphics::vulkan

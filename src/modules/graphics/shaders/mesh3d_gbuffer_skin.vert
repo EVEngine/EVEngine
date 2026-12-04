@@ -1,4 +1,6 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
+#include "temporal_surface_vertex.glsl"
 
 layout(location = 0) in vec3 inPos;
 layout(location = 1) in vec3 inNormal;
@@ -32,6 +34,9 @@ void main() {
     if (weights.w != 0.0) skin += weights.w * skinPalette.bones[inJoints.w];
     vec4 hp = skinPass.mvp * skin * vec4(inPos, 1.0);
     gl_Position = hp;
+    uint temporalIndex=uint(skinPass.skinInfo.z);
+    vec4 previousPosition=temporalPreviousPosition(temporalIndex,vec4(inPos,1),inJoints,weights,uint(skinPass.skinInfo.x));
+    writeTemporalSurface(temporalIndex,skin*vec4(inPos,1),previousPosition);
     mat3 skinNormal = mat3(skin);
     mat3 modelNormal = transpose(inverse(mat3(skinPass.model)));
     vWorldNormal = normalize(modelNormal * skinNormal * inNormal);

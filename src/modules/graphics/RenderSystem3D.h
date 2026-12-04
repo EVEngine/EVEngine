@@ -7,6 +7,7 @@
 #include "graphics/GpuDrivenTypes.h"
 #include "graphics/Material.h"
 #include "graphics/MeshInstanceRange.h"
+#include "graphics/TemporalHistory.h"
 
 #include <array>
 #include <cstdint>
@@ -91,6 +92,7 @@ public:
     };
 
     COMPONENT(Data, data)
+    COMPONENT(TemporalCameraHistory, temporalHistory)
 
     /**
      * @brief Create an active camera in the current ECS table.
@@ -411,6 +413,7 @@ public:
 
     COMPONENT(Transform3D, transform)
     COMPONENT(MeshRenderer, meshRenderer)
+    COMPONENT(TemporalObjectHistory, temporalHistory)
 
     void setPosition(float x, float y, float z);
     /** @brief Return the table-local entity id used with getEntityGeneration(). */
