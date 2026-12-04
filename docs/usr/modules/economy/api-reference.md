@@ -7,34 +7,45 @@
 
 ## Collector
 
-- `destroy()` → `void`；[绑定实现 L129](../../../../src/modules/economy/Economy.cpp#L129)。
-- `isIdle()` → `bool`；[绑定实现 L133](../../../../src/modules/economy/Economy.cpp#L133)。
-- `resourceType()` → `string`；[绑定实现 L137](../../../../src/modules/economy/Economy.cpp#L137)。
-- `totalGathered()` → `int`；[绑定实现 L138](../../../../src/modules/economy/Economy.cpp#L138)。
+- `destroy()` → `void`；[绑定实现 L210](../../../../src/modules/economy/Economy.cpp#L210)。
+- `isIdle()` → `bool`；[绑定实现 L214](../../../../src/modules/economy/Economy.cpp#L214)。
+- `totalGathered()` → `int`；[绑定实现 L219](../../../../src/modules/economy/Economy.cpp#L219)。
 
 ## GatherNode
 
-- `amount()` → `int`；[绑定实现 L118](../../../../src/modules/economy/Economy.cpp#L118)。
-- `depleted()` → `bool`；[绑定实现 L120](../../../../src/modules/economy/Economy.cpp#L120)。
-- `destroy()` → `void`；[绑定实现 L116](../../../../src/modules/economy/Economy.cpp#L116)。
-- `freeSlots()` → `int`；[绑定实现 L121](../../../../src/modules/economy/Economy.cpp#L121)。
-- `regenTick()` → `void`；[绑定实现 L122](../../../../src/modules/economy/Economy.cpp#L122)。
-- `resourceType()` → `string`；[绑定实现 L117](../../../../src/modules/economy/Economy.cpp#L117)。
+- `amount()` → `int`；[绑定实现 L199](../../../../src/modules/economy/Economy.cpp#L199)。
+- `depleted()` → `bool`；[绑定实现 L201](../../../../src/modules/economy/Economy.cpp#L201)。
+- `destroy()` → `void`；[绑定实现 L197](../../../../src/modules/economy/Economy.cpp#L197)。
+- `freeSlots()` → `int`；[绑定实现 L202](../../../../src/modules/economy/Economy.cpp#L202)。
+- `regenTick()` → `void`；[绑定实现 L203](../../../../src/modules/economy/Economy.cpp#L203)。
 
 ## 接收者见绑定源码
 
-- `clearGameplayControls()` → `void`；[绑定实现 L193](../../../../src/modules/economy/Economy.cpp#L193)。
-- `clearTypes()` → `dynamic`；[绑定实现 L149](../../../../src/modules/economy/Economy.cpp#L149)。
-- `getCap(player: int, type: string)` → `int`；[绑定实现 L156](../../../../src/modules/economy/Economy.cpp#L156)。
-- `getEventPlayer(index: int)` → `dynamic`；[绑定实现 L163](../../../../src/modules/economy/Economy.cpp#L163)。
-- `getEventType(index: int)` → `dynamic`；[绑定实现 L164](../../../../src/modules/economy/Economy.cpp#L164)。
-- `getGameplayControlCount()` → `int`；[绑定实现 L194](../../../../src/modules/economy/Economy.cpp#L194)。
-- `getName()` → `string`；[绑定实现 L143](../../../../src/modules/economy/Economy.cpp#L143)。
-- `getStockMax(id: string)` → `dynamic`；[绑定实现 L152](../../../../src/modules/economy/Economy.cpp#L152)。
-- `getTypeId(index: int)` → `string`；[绑定实现 L166](../../../../src/modules/economy/Economy.cpp#L166)。
-- `hasType(id: string)` → `dynamic`；[绑定实现 L151](../../../../src/modules/economy/Economy.cpp#L151)。
-- `typeCount()` → `dynamic`；[绑定实现 L150](../../../../src/modules/economy/Economy.cpp#L150)。
-- `unpublishGameplay()` → `dynamic`；[绑定实现 L183](../../../../src/modules/economy/Economy.cpp#L183)。
+- `clearGameplayControls()` → `void`；[绑定实现 L326](../../../../src/modules/economy/Economy.cpp#L326)。
+- `clearMarkets()` → `dynamic`；[绑定实现 L270](../../../../src/modules/economy/Economy.cpp#L270)。
+- `clearTypes()` → `dynamic`；[绑定实现 L247](../../../../src/modules/economy/Economy.cpp#L247)。
+- `getCap(player: int, type: string)` → `int`；[绑定实现 L254](../../../../src/modules/economy/Economy.cpp#L254)。
+- `getEventPlayer(index: int)` → `dynamic`；[绑定实现 L261](../../../../src/modules/economy/Economy.cpp#L261)。
+- `getEventType(index: int)` → `dynamic`；[绑定实现 L262](../../../../src/modules/economy/Economy.cpp#L262)。
+- `getGameplayControlCount()` → `int`；[绑定实现 L327](../../../../src/modules/economy/Economy.cpp#L327)。
+- `getMarketCurrencyType(id: string)` → `dynamic`；[绑定实现 L277](../../../../src/modules/economy/Economy.cpp#L277)。
+- `getMarketId(index: int)` → `dynamic`；[绑定实现 L273](../../../../src/modules/economy/Economy.cpp#L273)。
+- `getMarketListingBasePrice(marketId: string, index: int)` → `dynamic`；[绑定实现 L289](../../../../src/modules/economy/Economy.cpp#L289)。
+- `getMarketListingCount(marketId: string)` → `dynamic`；[绑定实现 L284](../../../../src/modules/economy/Economy.cpp#L284)。
+- `getMarketListingResourceType(marketId: string, index: int)` → `dynamic`；[绑定实现 L286](../../../../src/modules/economy/Economy.cpp#L286)。
+- `getMarketNationId(id: string)` → `dynamic`；[绑定实现 L276](../../../../src/modules/economy/Economy.cpp#L276)。
+- `getMarketRegionId(id: string)` → `dynamic`；[绑定实现 L275](../../../../src/modules/economy/Economy.cpp#L275)。
+- `getMarketScope(id: string)` → `dynamic`；[绑定实现 L274](../../../../src/modules/economy/Economy.cpp#L274)。
+- `getMarketTariffBps(id: string)` → `dynamic`；[绑定实现 L278](../../../../src/modules/economy/Economy.cpp#L278)。
+- `getName()` → `string`；[绑定实现 L241](../../../../src/modules/economy/Economy.cpp#L241)。
+- `getStockMax(id: string)` → `dynamic`；[绑定实现 L250](../../../../src/modules/economy/Economy.cpp#L250)。
+- `getTypeId(index: int)` → `string`；[绑定实现 L264](../../../../src/modules/economy/Economy.cpp#L264)。
+- `hasMarket(id: string)` → `dynamic`；[绑定实现 L272](../../../../src/modules/economy/Economy.cpp#L272)。
+- `hasType(id: string)` → `dynamic`；[绑定实现 L249](../../../../src/modules/economy/Economy.cpp#L249)。
+- `isMarketEnabled(id: string)` → `dynamic`；[绑定实现 L279](../../../../src/modules/economy/Economy.cpp#L279)。
+- `marketCount()` → `dynamic`；[绑定实现 L271](../../../../src/modules/economy/Economy.cpp#L271)。
+- `typeCount()` → `dynamic`；[绑定实现 L248](../../../../src/modules/economy/Economy.cpp#L248)。
+- `unpublishGameplay(instanceId: string)` → `dynamic`；[绑定实现 L316](../../../../src/modules/economy/Economy.cpp#L316)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

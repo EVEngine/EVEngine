@@ -79,6 +79,7 @@ DOC_ALIASES = {
     "card": "cardgame",
     "data": "data",          # class DataModule
     "tensor": "tensor",      # class TF
+    "rpg_balance": "rpg-balance",
 }
 
 ADDFUNC_RE = re.compile(r'\badd(?:Func|Var)\(\s*"([^"]+)"')
@@ -128,6 +129,7 @@ FENCE_RE = re.compile(r"^```([^\n]*)\n(.*?)^```", re.DOTALL | re.MULTILINE)
 # disabled `// viewModel.addEditor(...)`, and animation.md records the C++-only
 # `spine.collectDrawItems` in a comment next to the script accessors that replace it.
 SQUIRREL_COMMENT_RE = re.compile(r"//[^\n]*")
+OPTIONAL_TWEEN_BINDING_RE = re.compile(r'\baddOptionalTweenFunc\(\s*\w+\s*,\s*"([^"]+)"')
 DOC_MEMBER_CALL_RE = re.compile(r"\b([a-z][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\s*\(")
 # Squirrel's own methods are not engine API, however they are spelled in a sample.
 SQUIRREL_BUILTINS = frozenset(
@@ -269,9 +271,9 @@ def declared_dirs() -> list[Path]:
     return out
 
 
-def doc_only_names() -> list[tuple[str, str]]:
+def doc_only_names(catalogue_names: set[str] | None = None) -> list[tuple[str, str]]:
     """(module, name) pairs the docs promise as script API but nothing defines."""
-    surface: set[str] = set()
+    surface = set(catalogue_names or ())
     directories = declared_dirs()
     roots = [directory for directory in directories
              if not any(parent != directory and parent in directory.parents for parent in directories)]
@@ -284,6 +286,8 @@ def doc_only_names() -> list[tuple[str, str]]:
         paths.update(path for path in ENGINE_CORE.rglob("*") if path.suffix in {".cpp", ".h", ".hpp"})
     for path in paths:
         text = path.read_text(encoding="utf-8", errors="replace")
+        # UI tween bindings register native closures through a local helper.
+        surface.update(OPTIONAL_TWEEN_BINDING_RE.findall(text))
         for pattern in SCRIPT_DEF_RES:
             surface.update(pattern.findall(text))
 
@@ -371,7 +375,7 @@ def main() -> int:
 
     # Doc-only names: the doc promises a script member that nothing defines. See
     # doc_only_names() for what counts as a promise and why the rest does not.
-    for module, name in doc_only_names():
+    for module, name in doc_only_names({contract.method for contract in extracted}):
         warnings.append(f"{module}: documented but not bound: {name}")
 
     for w in warnings:

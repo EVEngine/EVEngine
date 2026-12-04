@@ -136,9 +136,10 @@ void Graphics::ensureDeferredLightingClusteredUpload() {
         d.color     = mesh3dLighting.lights[0].color;
         dirs.push_back(d);
     }
-    ClusteredLightingUpload empty =
-        buildClusteredLighting({}, dirs, mesh3dView, mesh3dNear, mesh3dFar, std::max(1, sceneColorWidth),
-                               std::max(1, sceneColorHeight), /*fovYRad*/ 1.f, mesh3dLighting.ambient);
+    eve::graphics::ClusteredLightingUpload empty;
+    eve::graphics::buildClusteredLighting(empty, {}, dirs, mesh3dView, mesh3dNear, mesh3dFar,
+                                          std::max(1, sceneColorWidth), std::max(1, sceneColorHeight), /*fovYRad*/ 1.f,
+                                          mesh3dLighting.ambient);
     empty.active = true;
     setMesh3DClusteredLighting(empty);
 }
@@ -193,7 +194,7 @@ void Graphics::flushDeferredLighting(wgpu::RenderPassEncoder pass) {
     WGPUBindGroupEntry entries[14]{};
     entries[0].binding = 0;
     entries[0].buffer  = uboArena.buffer.Get();
-    entries[0].offset  = frameOffset;
+    entries[0].offset  = 0;  // The dynamic offset is applied by SetBindGroup.
     entries[0].size    = sizeof(DeferredLightingUBO);
 
     entries[1].binding     = 1;
@@ -221,7 +222,7 @@ void Graphics::flushDeferredLighting(wgpu::RenderPassEncoder pass) {
 
     entries[10].binding = 10;
     entries[10].buffer  = uboArena.buffer.Get();
-    entries[10].offset  = shadowOffset;
+    entries[10].offset  = 0;
     entries[10].size    = sizeof(ShadowUBO);
 
     entries[11].binding     = 11;

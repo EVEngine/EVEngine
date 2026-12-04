@@ -1,3 +1,3 @@
-// Close the existing catalog panel to show the simulated material grid.
-pixelworldEditor.closeCatalog();
-showDiagnostics = false;
+// Capture the furnace experiment while the initial reaction is visible.
+preset = 1;
+resetScene();
