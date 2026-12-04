@@ -125,3 +125,18 @@ required 实际只返回输入 Value 的子节点，现将同步使用的 key/pa
 容器只读挂载仓库源码、不联网；使用真实 common/zeroerr/插件源码编译后，25 个独立进程、138 条断言在 Linux GCC ASan/UBSan 下通过。
 执行设置与现有 ci.yml 相同：ASAN_OPTIONS=detect_leaks=0:halt_on_error=1、UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1；
 不将结果算作 LeakSanitizer 验证。完整 make check 也通过；完整 Linux 引擎构建结果仍以修复后的 CI 为准。
+
+## 2026-12-04：Android 消费者工具链环境隔离
+
+Release preview 47206010648 的九个 SDK 构建均通过。Linux 消费者在 lintVitalAnalyzeRelease
+报出 25.0.5.1，日志显示实际启动 runner 的 /usr/share/gradle-9.9.3/bin/gradle，
+而非 eve get 刚下载的 Gradle 8.5；其余两个失败检查是消费者失败导致的汇总阻断。
+源码确认 eve get 复用已有 JAVA_HOME，eve build 也优先采用已有 GRADLE_HOME；
+因此消费者测试继承了宿主工具链，而没有验证安装工具链的路径。Java 版本兼容性是该 lint 错误的判断依据。
+
+在三个宿主共用的消费者脚本中，于 get/build 前清除 JAVA_HOME 和 GRADLE_HOME，
+由 eve get 安装 JDK 17，并让 eve build 从 eve-android.env 读取安装后的工具链。
+保留工具链目录缓存、Release lint 和后续运行门禁，不改变用户命令的环境覆盖语义。
+增加工具链隔离顺序契约检查；9 项移动 SDK 门禁测试、bash -n、git diff --check 通过。
+完整 make check 通过（base=origin/dev）。
+完整 APK lint、打包和模拟器验收仍需推送后的 CI 确认；本次没有公开 API、模块边界或持久格式变更。
