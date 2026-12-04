@@ -63,74 +63,47 @@ def main() -> int:
         original_text = source.read_text(encoding="utf-8")
         masked = mask_cpp(original_text)
 
-        def spans(macro: str, text: str = masked) -> list[tuple[int, int, str]]:
-            found = []
-            for match in re.finditer(r"\b" + macro + r"\s*\([^)]*\)\s*\{", text):
-                depth = 1
-                end = match.end()
-                while depth:
-                    if text[end] == "{":
-                        depth += 1
-                    elif text[end] == "}":
-                        depth -= 1
-                    end += 1
-                found.append((match.start(), end, original_text[match.start():match.end() - 1].strip()))
-            return found
+        method = re.search(r"Result<EvpackSignature>\s+sign\([^)]*\)\s+const\s+override\s*\{", masked)
+        assert method is not None
+        body_start = method.end() - 1
+        body_end = method.end()
+        depth = 1
+        while depth:
+            if masked[body_end] == "{":
+                depth += 1
+            elif masked[body_end] == "}":
+                depth -= 1
+            body_end += 1
 
-        cases = spans("TEST_CASE")
-        evpack = [(i, c) for i, c in enumerate(cases) if 'TEST_CASE("EVPACK ' in c[2]]
-        subcases = spans("SUB_CASE")
+        def replace_body(body: str) -> str:
+            return original_text[:body_start + 1] + "\n" + body + "\n    " + original_text[body_end - 1:]
 
-        def selected_case(case_index: int, subcase_index: int | None = None) -> str:
-            omitted = [(a, b) for i, (a, b, _) in enumerate(cases) if i != case_index]
-            if subcase_index is not None:
-                a, b, _ = cases[case_index]
-                omitted += [(x, y) for i, (x, y, _) in enumerate(subcases) if a < x < y < b and i != subcase_index]
-            text = original_text
-            for a, b in sorted(omitted, reverse=True):
-                text = text[:a] + re.sub(r"[^\n]", " ", text[a:b]) + text[b:]
-            return text
+        class_start = original_text.index("class TestSigner final")
+        class_end = original_text.index("};", body_end) + 2
+        standalone = '#include "asset/Evpack.h"\nusing namespace eve;\nusing namespace eve::asset;\n' + original_text[class_start:class_end] + '\nstd::shared_ptr<EvpackSigner> pr791Signer() { return std::make_shared<TestSigner>(); }\n'
+        compile_variant("standalone-signer", None, standalone)
+        return_value = "return Result<EvpackSignature>::success(std::move(signature));"
+        stages = [
+            'return Result<EvpackSignature>::failure(Diagnostic::error(DiagnosticCode::CallbackFailure, "probe"));',
+            "EvpackSignature signature;\n        " + return_value,
+            'EvpackSignature signature;\n        signature.algorithm = "test-digest";\n        ' + return_value,
+            'EvpackSignature signature;\n        signature.algorithm = "test-digest";\n        signature.keyId.fill(0x2a);\n        ' + return_value,
+        ]
+        for i, body in enumerate(stages):
+            compile_variant("signer-stage-" + str(i), ["asset_evpack"], replace_body(body))
 
-        case_index = next(i for i, c in evpack if "compressed content and signature contract" in c[2])
-        subcase_index = next(i for i, c in enumerate(subcases) if "signature policy separates" in c[2])
-        sub_start, sub_end, _ = subcases[subcase_index]
-        body_start = masked.index("{", sub_start)
-        body_end = sub_end - 1
-        isolated = selected_case(case_index, subcase_index)
-        ends = []
-        depth = []
-        for pos in range(body_start + 1, body_end):
-            if masked[pos] in "({[":
-                depth.append(masked[pos])
-            elif masked[pos] in ")}]":
-                depth.pop()
-            elif masked[pos] == ";" and not depth:
-                ends.append(pos + 1)
-        previous = body_start + 1
-        for i, end in enumerate(ends):
-            print("PREFIX", i + 1, original_text[previous:end].strip()[:240], flush=True)
-            prefix = isolated[:end] + re.sub(r"[^\n]", " ", isolated[end:body_end]) + isolated[body_end:]
-            compile_variant("prefix-" + str(i + 1), ["asset_evpack"], prefix)
-            previous = end
-
-        verifier = "std::make_shared<TestVerifier>()"
-        signer = "std::make_shared<TestSigner>()"
-        ranged = "std::make_shared<CountingRangeSource>(signedBytes.value())"
-        assert original_text.count(verifier) == original_text.count(signer) == original_text.count(ranged) == 1
-        candidates = {
-            "verifier-owned": original_text.replace(verifier, "std::shared_ptr<TestVerifier>(std::make_unique<TestVerifier>())"),
-            "signer-owned": original_text.replace(signer, "std::shared_ptr<TestSigner>(std::make_unique<TestSigner>())"),
-            "range-owned": original_text.replace(ranged, "std::shared_ptr<CountingRangeSource>(std::make_unique<CountingRangeSource>(signedBytes.value()))"),
-            "trust-named": original_text.replace("EvpackTrust trust{EvpackSignaturePolicy::RequireTrustedSignature, " + verifier + "};", "auto verifier = " + verifier + ";\n        EvpackTrust trust{EvpackSignaturePolicy::RequireTrustedSignature, std::move(verifier)};"),
-            "signature-named": original_text.replace("REQUIRE(trusted.value().signature().has_value());", "const auto& signature = trusted.value().signature();\n        REQUIRE(signature.has_value());").replace("CHECK_EQ(trusted.value().signature()->algorithm,", "CHECK_EQ(signature->algorithm,"),
-            "range-copy-named": re.sub(r"auto source\s*=\s*std::make_shared<CountingRangeSource>\(signedBytes.value\(\)\);", "auto copiedBytes = signedBytes.value();\n        auto source = std::make_shared<CountingRangeSource>(std::move(copiedBytes));", original_text),
-        }
-        pattern = r"!std::all_of\(signature\.keyId\.begin\(\), signature\.keyId\.end\(\),\s*\[\]\(std::uint8_t value\) \{ return value == 0x2a; \}\)"
-        candidates["verifier-key-loop"], count = re.subn(pattern, "![&signature]() { for (std::uint8_t value : signature.keyId) { if (value != 0x2a) return false; } return true; }()", original_text)
+        assert original_text.count('EvpackSignature signature;') == original_text.count(return_value) == 1
+        direct = original_text.replace('EvpackSignature signature;', 'EvpackSignature signature{"test-digest", {}, {}};')
+        direct, count = re.subn(r'signature.algorithm\s*=\s*"test-digest";', '', direct)
         assert count == 1
-        old_loop = "for (std::size_t i = 0; i < 64; ++i) signature.bytes[i] = digest[i % 32] ^ 0x5a;"
-        assert original_text.count(old_loop) == 1
-        candidates["signer-two-halves"] = original_text.replace(old_loop, "for (std::size_t i = 0; i < 32; ++i) { signature.bytes[i] = digest[i] ^ 0x5a; signature.bytes[i + 32] = digest[i] ^ 0x5a; }")
+        candidates = {
+            "signature-direct": direct,
+            "algorithm-owned": re.sub(r'signature.algorithm\s*=\s*"test-digest";', 'signature.algorithm = std::string("test-digest");', original_text),
+            "algorithm-count": re.sub(r'signature.algorithm\s*=\s*"test-digest";', 'signature.algorithm.assign("test-digest", 11);', original_text),
+            "result-copy": original_text.replace(return_value, "return Result<EvpackSignature>::success(signature);"),
+            "result-named": original_text.replace(return_value, "auto result = Result<EvpackSignature>::success(std::move(signature));\n        return result;"),
+            "result-fields": original_text.replace(return_value, "return Result<EvpackSignature>::success(EvpackSignature{std::move(signature.algorithm), signature.keyId, signature.bytes});"),
+        }
         for name, text in candidates.items():
             assert text != original_text, name
             if compile_variant(name, ["asset_evpack"], text)["exit"] == 0:
