@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "video-module-interface",
+      "rule": "module-interface",
+      "scope": "src/modules/video/**",
+      "owner": "video::VideoPlayer",
+      "issue": "EVENGINE-ARCH-MODULE-INTERFACE",
+      "reason": "Native FFmpeg video/audio transport owns encoded bytes, incremental video decoder, immutable PCM, SDL output and RGBA publication; scripts copy independent ImageData.",
+      "expiry": "2027-12-31",
+      "evidence": [
+        "src/modules/video/VideoPlayer.h",
+        "src/modules/video/Video.cpp",
+        "docs/usr/modules/video.md",
+        "cmake/module_manifest/modules/video.cmake"
+      ],
+      "tests": [
+        "test/integration/video-playback/VideoPlayback.cpp",
+        "test/video/video_device_failure.cpp",
+        "test/integration/video-playback/VideoBindings.cpp",
+        "test/video/CMakeLists.txt",
+        "examples/video-playback/main.nut"
+      ],
+      "provides": [],
+      "requires": [],
+      "emits": [],
+      "observes": [
+        "Injected dt without output; SDL sample cursor and cycle count with output; decoded frame/PCM timestamps; no simulation wall clock or RNG"
+      ],
+      "binds": [
+        {
+          "script_class": "eve.Video",
+          "methods": [
+            "openFile"
+          ]
+        },
+        {
+          "script_class": "eve.VideoPlayer",
+          "methods": [
+            "play",
+            "pause",
+            "stop",
+            "seek",
+            "update",
+            "setLooping",
+            "newFrameImage",
+            "copyFrameTo",
+            "hasAudio",
+            "isAudioEnabled",
+            "getAudioPosition",
+            "setVolume"
+          ]
+        }
+      ],
+      "protocol": [],
+      "trim": {
+        "absent_profile": "video is an explicit native module opt-in; L2 focused test/video links/runs FFmpeg and SDL without filesystem, image, graphics or window; missing audio device fails explicitly"
+      },
+      "thread_affinity": "Public operations/destruction are owner-thread affine; owned SDL callback only reads immutable PCM and advances cursor under the device lock; close waits for callback; no unknown callbacks or retained foreign pointers",
+      "cost_notes": [
+        "Open scans encoded input and decodes audio within a PCM budget; video decode is incremental; enableAudio initializes one device; seek prepares separately; frame copies reuse ImageData; audio callback allocates nothing and loops without waiting for game frames"
+      ],
+      "hot_path": [
+        "src/modules/video/VideoPlayer.cpp",
+        "src/modules/video/VideoDecode.cpp",
+        "src/modules/video/VideoAudio.cpp"
+      ]
+    }
+  ]
+}

@@ -87,6 +87,11 @@ if(NOT _eve_test_src_text STREQUAL _eve_test_src_old)
 endif()
 list(REMOVE_ITEM all_test_cpp "${CMAKE_CURRENT_SOURCE_DIR}/demo.cpp")
 
+eve_module_enabled(video _eve_test_has_video)
+if(NOT _eve_test_has_video)
+  list(FILTER all_test_cpp EXCLUDE REGEX "/integration/video-playback/")
+endif()
+
 # The FBX success fixtures construct files with Assimp's native exporter.
 # Emscripten uses UnityFbx.cpp's explicit provider-absent implementation, covered
 # separately by test/asset_import/UnityFbxUnavailable.cpp.
