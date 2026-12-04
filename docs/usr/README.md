@@ -26,7 +26,8 @@ EVEngine 是一个以 Squirrel 脚本驱动的轻量游戏引擎，适合快速�
 |----------|----------|------|
 | Windows | `eve-sdk-win32-<版本>.zip` | Windows 10/11 x64 |
 | Linux | `eve-sdk-linux-<版本>.zip` | Ubuntu 20.04+ 等（需 Vulkan 驱动） |
-| macOS | `eve-sdk-macosx-<版本>.zip` | macOS 12+（Apple Silicon / Intel，内置 MoltenVK） |
+| macOS ARM64 | `eve-sdk-macosx-arm64-<版本>.zip` | macOS 13.3+，Apple Silicon（内置 MoltenVK） |
+| macOS x86_64 | `eve-sdk-macosx-x86_64-<版本>.zip` | macOS 13.3+，Intel（内置 MoltenVK） |
 | Android | `eve-sdk-android-<版本>.zip` | 在开发机上组装 arm64 APK |
 | iOS | `eve-sdk-ios-<版本>.zip` | 在 macOS 开发机上组装 arm64 .app |
 
