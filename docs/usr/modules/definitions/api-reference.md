@@ -7,32 +7,32 @@
 
 ## Definition
 
-- `getGeneration()` → `dynamic`；[绑定实现 L649](../../../../src/modules/definitions/Definitions.cpp#L649)。
-- `getId()` → `dynamic`；[绑定实现 L645](../../../../src/modules/definitions/Definitions.cpp#L645)。
-- `getType()` → `dynamic`；[绑定实现 L644](../../../../src/modules/definitions/Definitions.cpp#L644)。
-- `getVersion()` → `dynamic`；[绑定实现 L646](../../../../src/modules/definitions/Definitions.cpp#L646)。
+- `getGeneration()` → `dynamic`；[绑定实现 L723](../../../../src/modules/definitions/Definitions.cpp#L723)。
+- `getId()` → `dynamic`；[绑定实现 L719](../../../../src/modules/definitions/Definitions.cpp#L719)。
+- `getType()` → `dynamic`；[绑定实现 L718](../../../../src/modules/definitions/Definitions.cpp#L718)。
+- `getVersion()` → `dynamic`；[绑定实现 L720](../../../../src/modules/definitions/Definitions.cpp#L720)。
 
 ## DefinitionEvent
 
-- `getGeneration()` → `dynamic`；[绑定实现 L665](../../../../src/modules/definitions/Definitions.cpp#L665)。
-- `getId()` → `dynamic`；[绑定实现 L661](../../../../src/modules/definitions/Definitions.cpp#L661)。
-- `getName()` → `dynamic`；[绑定实现 L659](../../../../src/modules/definitions/Definitions.cpp#L659)。
-- `getSequence()` → `dynamic`；[绑定实现 L656](../../../../src/modules/definitions/Definitions.cpp#L656)。
-- `getType()` → `dynamic`；[绑定实现 L660](../../../../src/modules/definitions/Definitions.cpp#L660)。
-- `getVersion()` → `dynamic`；[绑定实现 L662](../../../../src/modules/definitions/Definitions.cpp#L662)。
+- `getGeneration()` → `dynamic`；[绑定实现 L739](../../../../src/modules/definitions/Definitions.cpp#L739)。
+- `getId()` → `dynamic`；[绑定实现 L735](../../../../src/modules/definitions/Definitions.cpp#L735)。
+- `getName()` → `dynamic`；[绑定实现 L733](../../../../src/modules/definitions/Definitions.cpp#L733)。
+- `getSequence()` → `dynamic`；[绑定实现 L730](../../../../src/modules/definitions/Definitions.cpp#L730)。
+- `getType()` → `dynamic`；[绑定实现 L734](../../../../src/modules/definitions/Definitions.cpp#L734)。
+- `getVersion()` → `dynamic`；[绑定实现 L736](../../../../src/modules/definitions/Definitions.cpp#L736)。
 
 ## DefinitionRegistry
 
-- `clearEvents()` → `void`；[绑定实现 L762](../../../../src/modules/definitions/Definitions.cpp#L762)。
-- `eventCount()` → `int`；[绑定实现 L758](../../../../src/modules/definitions/Definitions.cpp#L758)。
-- `generationOf(type: string, id: string)` → `dynamic`；[绑定实现 L783](../../../../src/modules/definitions/Definitions.cpp#L783)。
-- `handle(type: string, id: string)` → `dynamic`；[绑定实现 L772](../../../../src/modules/definitions/Definitions.cpp#L772)。
-- `remove(type: string, id: string)` → `dynamic`；[绑定实现 L696](../../../../src/modules/definitions/Definitions.cpp#L696)。
-- `size()` → `int`；[绑定实现 L750](../../../../src/modules/definitions/Definitions.cpp#L750)。
+- `clearEvents()` → `void`；[绑定实现 L836](../../../../src/modules/definitions/Definitions.cpp#L836)。
+- `eventCount()` → `int`；[绑定实现 L832](../../../../src/modules/definitions/Definitions.cpp#L832)。
+- `generationOf(type: string, id: string)` → `dynamic`；[绑定实现 L857](../../../../src/modules/definitions/Definitions.cpp#L857)。
+- `handle(type: string, id: string)` → `dynamic`；[绑定实现 L846](../../../../src/modules/definitions/Definitions.cpp#L846)。
+- `remove(type: string, id: string)` → `dynamic`；[绑定实现 L770](../../../../src/modules/definitions/Definitions.cpp#L770)。
+- `size()` → `int`；[绑定实现 L824](../../../../src/modules/definitions/Definitions.cpp#L824)。
 
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L801](../../../../src/modules/definitions/Definitions.cpp#L801)。
+- `getName()` → `string`；[绑定实现 L875](../../../../src/modules/definitions/Definitions.cpp#L875)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，
