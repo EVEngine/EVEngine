@@ -153,7 +153,27 @@ EOF
 export EVE_SDK_INSTALL_ROOT="${EVE_SDK_INSTALL_ROOT:-$WORK/eve-sdk-root}"
 export ANDROID_HOME="${ANDROID_HOME:-$WORK/android-sdk}"
 "$EVE" get android || fail "eve get android failed"
-"$EVE" build android "$GAME" -o "$WORK/apk-out" || fail "eve build android failed"
+
+# Gradle may disable Maven Central for the rest of the build after a transient
+# HTTP error. Start a fresh build attempt while retaining the dependency cache.
+build_android() {
+  local delay log="$WORK/android-build.log"
+  for delay in 30 60 0; do
+    if "$EVE" build android "$GAME" -o "$WORK/apk-out" 2>&1 | tee "$log"; then
+      return 0
+    fi
+    [ "$delay" -gt 0 ] || return 1
+    # Gradle can print the request URL and response status on adjacent lines.
+    awk '
+      /Could not (GET|HEAD) .*https:\/\/(repo\.maven\.apache\.org|repo1\.maven\.org)\// { request = NR }
+      request && NR - request <= 1 && /status code (429|500|502|503|504)([^0-9]|$)/ { found = 1 }
+      END { exit !found }
+    ' "$log" || return 1
+    echo "WARN: temporary Maven Central download failure. Retrying Android build in ${delay}s." >&2
+    sleep "$delay"
+  done
+}
+build_android || fail "eve build android failed"
 
 APK="$(find "$WORK/apk-out" -name '*.apk' | head -1)"
 [ -n "$APK" ] || fail "no APK produced"
