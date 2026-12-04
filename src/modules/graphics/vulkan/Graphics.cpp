@@ -1253,6 +1253,7 @@ void Graphics::present() {
         return;
     }
     flushBatch();
+    retireStreamTextures();
 }
 
 void Graphics::draw(eve::graphics::Graphics*, const glm::mat4&) const {}

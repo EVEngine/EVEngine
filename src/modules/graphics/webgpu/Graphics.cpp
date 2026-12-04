@@ -806,6 +806,7 @@ void Graphics::present() {
     active3DCanvas      = nullptr;
     gbufferPassPending  = false;
     deferredLightingPending_ = false;
+    retireStreamTextures();
 }
 
 // ---------------------------------------------------------------------------

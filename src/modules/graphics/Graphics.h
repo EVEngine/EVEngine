@@ -2423,6 +2423,16 @@ protected:
     Shader *prepareSceneColorResolveShader(Texture *scene);
     /** @brief Retire resource lifetime. */
     void    retireResourceLifetime() const;
+    friend class VirtualTextureStreaming;
+    struct StreamTextureRetirement {
+        std::weak_ptr<const void> owner;
+        Texture*                  texture = nullptr;
+    };
+    std::vector<StreamTextureRetirement> streamTextureRetirements_;
+
+protected:
+    /** @brief Retire expired stream leases after submitting this frame; backend release waits for GPU readers. */
+    void retireStreamTextures();
 };
 
 }  // namespace eve::graphics
