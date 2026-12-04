@@ -32,6 +32,7 @@
   ],
   "cases": {
     "render-offscreen": [
+      "daynight.sky celestial bodies render without clouds and follow independent periods",
       "daynight.sky runtime rejects updates after provider retirement without advancing state",
       "graphics.sky atmosphere survives graphics provider retirement"
     ],
@@ -2955,6 +2956,51 @@ TEST_CASE("daynight.sky runtime advances one clock and publishes solar lighting 
     REQUIRE(removed->getPixel(16, 16).b == 0);
 #endif
 }
+
+#if !defined(EVENGINE_WEBGPU) && defined(EVE_TEST_RESOURCE_VALIDATION)
+TEST_CASE("daynight.sky celestial bodies render without clouds and follow independent periods") {
+    using namespace eve::daynight;
+    using namespace eve::graphics;
+    REQUIRE(eve::image::Image::create() != nullptr);
+    GfxFixture         fixture(32, 32, true);
+    SkyRuntimeSettings settings;
+    settings.clock         = {0, 1};
+    settings.sunIrradiance = {0, 0, 0};
+    SkyCelestialLayer celestial;
+    SkyBody           moon;
+    moon.color         = {3, .2f, .1f};
+    moon.radiusDegrees = 12;
+    moon.phaseDegrees  = 30;
+    moon.periodHours   = 12;
+    moon.ambient       = 1;
+    celestial.bodies.push_back(moon);
+    auto prepared = SkyRuntime::prepare(*fixture.gfx, settings, {}, nullptr, &celestial);
+    REQUIRE(prepared.ok());
+    auto sky = std::move(prepared).takeValue();
+    REQUIRE(sky->attach().ok());
+
+    auto *camera = Camera3D::createCamera();
+    camera->setEye(0, 2, 0);
+    camera->setTarget(.866f, 2.5f, 0);
+    camera->setClipPlanes(.1f, 10000);
+    camera->setFov(50);
+    auto *canvas = fixture.gfx->newHDRCanvas(32, 32);
+    REQUIRE(canvas != nullptr);
+    const auto sample = [&] {
+        RenderSystem3D::renderToCanvas(*fixture.gfx, canvas, camera);
+        std::unique_ptr<eve::image::ImageData> pixels(canvas->newHDRImageData());
+        REQUIRE(pixels != nullptr);
+        return pixels->getPixel(16, 16).r;
+    };
+    const float first = sample();
+    CHECK(first > .1f);
+    CHECK(sample() == first);
+    REQUIRE(sky->advance(eve::Duration::fromNanoseconds(6000000000)).ok());
+    CHECK(sample() < first * .1f);
+    REQUIRE(sky->advance(eve::Duration::fromNanoseconds(6000000000)).ok());
+    CHECK(std::abs(sample() - first) < .01f);
+}
+#endif
 
 #if !defined(EVENGINE_WEBGPU) && defined(EVE_TEST_RESOURCE_VALIDATION)
 TEST_CASE("daynight.sky runtime rejects updates after provider retirement without advancing state") {
