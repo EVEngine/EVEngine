@@ -15,6 +15,11 @@
 
 ## 接收者见绑定源码
 
+- `applyBrush(heightmap: ProcgenHeightmap, centerX: float, centerY: float, radius: float, strength: float)` → `int`；[绑定实现 L109](../../../../src/modules/procgen/heightmap_target/HeightmapTargetModule.cpp#L109)。
+- `bind(session: EditorSession, target: HeightmapTarget)` → `void`；[绑定实现 L108](../../../../src/modules/procgen/heightmap_target/HeightmapTargetModule.cpp#L108)。
+- `decodeDocument(json: string, heightmap: ProcgenHeightmap)` → `dynamic`；[绑定实现 L125](../../../../src/modules/procgen/heightmap_target/HeightmapTargetModule.cpp#L125)。
+- `newMesh(heightmap: ProcgenHeightmap, cellSize: float, heightScale: float)` → `Mesh`；[绑定实现 L110](../../../../src/modules/procgen/heightmap_target/HeightmapTargetModule.cpp#L110)。
+- `newSmoothMesh(heightmap: ProcgenHeightmap, cellSize: float, heightScale: float)` → `Mesh`；[绑定实现 L112](../../../../src/modules/procgen/heightmap_target/HeightmapTargetModule.cpp#L112)。
 - `encodeDocument(heightmap: ProcgenHeightmap, spacingX: float, spacingZ: float)` → `dynamic`；[绑定实现 L211](../../../../src/modules/procgen/heightmap_target/HeightmapTargetModule.cpp#L211)。
 - `updateMesh(mesh: Mesh, graphics: Graphics, heightmap: ProcgenHeightmap, cellSize: float, heightScale: float)` → `Table<string, dynamic>`；[绑定实现 L196](../../../../src/modules/procgen/heightmap_target/HeightmapTargetModule.cpp#L196)。
 - `updateSmoothMesh(mesh: Mesh, graphics: Graphics, heightmap: ProcgenHeightmap, cellSize: float, heightScale: float)` → `Table<string, dynamic>`；[绑定实现 L205](../../../../src/modules/procgen/heightmap_target/HeightmapTargetModule.cpp#L205)。

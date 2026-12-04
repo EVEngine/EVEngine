@@ -72,7 +72,10 @@ TEST_CASE("physics_destruction_graphics.depthTracksCurrentSubmissionAndExpiresWi
         graphics->render3D();
         auto* texture = control->getGBuffer()->getDepthTexture();
         REQUIRE(texture != nullptr);
-        graphics->drawTexturedRect(texture, 0.f, 0.f, 128.f, 128.f, 1.f, 1.f, 1.f, 1.f);
+        // Packed depth alpha is temporal validity, not opacity. Read R without blending.
+        graphics->drawTexturedRectShaderUV(texture, nullptr, 0.f, 0.f, 128.f, 128.f, 0.f, 0.f, 1.f, 1.f,
+                                           eve::graphics::Color(1.f, 1.f, 1.f, 1.f), false,
+                                           eve::graphics::BlendMode::Opaque);
         graphics->present();
         return graphics->getPixel(64, 64).r;
     };

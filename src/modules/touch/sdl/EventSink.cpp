@@ -45,6 +45,11 @@ class TouchEventSink : public eve::platform_event::IPlatformEventSink {
 public:
     bool shouldConsumePlatformEvent(const void *nativeEvent) override {
         const auto &e = *static_cast<const SDL_Event *>(nativeEvent);
+        if (g_touch && ((e.type == SDL_WINDOWEVENT && e.window.event == SDL_WINDOWEVENT_FOCUS_LOST) ||
+                        e.type == SDL_APP_WILLENTERBACKGROUND)) {
+            g_touch->onFocusLost();
+            return false;
+        }
         if (e.type != SDL_FINGERDOWN && e.type != SDL_FINGERUP && e.type != SDL_FINGERMOTION)
             return false;
 

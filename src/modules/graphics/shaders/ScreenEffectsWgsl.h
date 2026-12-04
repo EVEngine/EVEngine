@@ -4,6 +4,7 @@
 
 namespace eve::graphics::shaders {
 
+/** @brief Screen-effect shader source. @lifetime Borrowed immutable source with process lifetime. */
 inline constexpr auto kScreenEffectCommonSource = prependViewProjection(R"wgsl(
 struct FSIn { @location(0) color: vec4f, @location(1) uv: vec2f };
 struct Externals { data: array<vec4f,8> };
@@ -16,7 +17,21 @@ struct Externals { data: array<vec4f,8> };
 @group(0) @binding(7) var albedoTex:texture_2d<f32>;
 @group(0) @binding(8) var albedoSamp:sampler;
 fn p(i:u32)->f32{return u.data[i/4u][i%4u];}
+// WebGPU samples the linear RGBA16F attachment, including its min/max pyramid.
+fn ndc_depth(linear:f32,n:f32,f:f32)->f32{let distance=mix(n,f,clamp(linear,0,1));return (f-n*f/max(distance,n))/(f-n);}
 fn invvp()->mat4x4f{return mat4x4f(u.data[0],u.data[1],u.data[2],u.data[3]);}
+// WGSL has no matrix inverse builtin. Adjugate of four homogeneous columns.
+fn inverse4(m:mat4x4f)->mat4x4f{
+ let a=m[0].xyz;let b=m[1].xyz;let c=m[2].xyz;let d=m[3].xyz;
+ let x=m[0].w;let y=m[1].w;let z=m[2].w;let w=m[3].w;
+ var s=cross(a,b);var t=cross(c,d);var u=a*y-b*x;var v=c*w-d*z;
+ let det=dot(s,v)+dot(t,u);
+ if abs(det)<1e-20{return mat4x4f(vec4f(0),vec4f(0),vec4f(0),vec4f(0));}
+ let scale=1/det;s*=scale;t*=scale;u*=scale;v*=scale;
+ return transpose(mat4x4f(vec4f(cross(b,v)+t*y,-dot(b,t)),
+  vec4f(cross(v,a)-t*x,dot(a,t)),vec4f(cross(d,u)+s*w,-dot(d,s)),
+  vec4f(cross(u,c)-s*z,dot(c,s))));
+}
 fn color_at(uv:vec2f)->vec3f{return textureSampleLevel(mainTex,samp,clamp(uv,vec2f(0),vec2f(1)),0).rgb;}
 fn depth_at(uv:vec2f)->f32{let d=textureDimensions(depthTex);let q=vec2i(clamp(uv,vec2f(0),vec2f(1))*vec2f(d));return textureLoad(depthTex,clamp(q,vec2i(0),vec2i(d)-1),0).r;}
 fn normal_at(uv:vec2f)->vec3f{return textureSampleLevel(normalTex,normalSamp,clamp(uv,vec2f(0),vec2f(1)),0).xyz*2-1;}
@@ -31,9 +46,10 @@ fn history_cubic(uv:vec2f)->vec4f{let size=vec2f(textureDimensions(depthTex));le
 /** @brief Borrowed shader text. @lifetime Owned by static storage for the process lifetime. */
 inline constexpr const char *kScreenEffectCommon = kScreenEffectCommonSource.data();
 
-inline constexpr const char *kSsgi = R"wgsl(
-fn gi_depth(uv:vec2f,useDepth:f32)->f32{if useDepth>.5{let levels=floor(floor(p(31))/8);let q=select(uv,vec2f(uv.x*.5,uv.y),levels>.5);return depth_at(q);}return textureSampleLevel(mainTex,samp,clamp(uv,vec2f(0),vec2f(1)),0).a;}
-fn gi_depth_range(uv0:vec2f,requested:i32)->vec2f{let uv=clamp(uv0,vec2f(0),vec2f(1));let levels=i32(floor(floor(p(31))/8));if levels<=0{return vec2f(depth_at(uv));}let mip=clamp(requested,0,levels-1);let atlas=textureDimensions(depthTex);var width=max(atlas.x/2u,1u);var height=max(atlas.y,1u);var offset=0u;for(var level=0;level<mip;level++){offset+=width;width=max(width/2u,1u);height=max(height/2u,1u);}let pixel=vec2u(clamp(floor(uv*vec2f(f32(width),f32(height))),vec2f(0),vec2f(f32(width-1u),f32(height-1u))));return textureLoad(depthTex,vec2i(vec2u(offset+pixel.x,pixel.y)),0).rg;}
+/** @brief Screen-effect shader source. @lifetime Borrowed immutable source with process lifetime. */
+inline constexpr const char* kSsgi = R"wgsl(
+fn gi_depth(uv:vec2f,useDepth:f32)->f32{if useDepth>.5{let levels=floor(floor(p(31))/8);let q=select(uv,vec2f(uv.x*.5,uv.y),levels>.5);return ndc_depth(depth_at(q),p(16),p(17));}return ndc_depth(textureSampleLevel(mainTex,samp,clamp(uv,vec2f(0),vec2f(1)),0).a,p(16),p(17));}
+fn gi_depth_range(uv0:vec2f,requested:i32)->vec2f{let uv=clamp(uv0,vec2f(0),vec2f(1));let levels=i32(floor(floor(p(31))/8));if levels<=0{return vec2f(ndc_depth(depth_at(uv),p(16),p(17)));}let mip=clamp(requested,0,levels-1);let atlas=textureDimensions(depthTex);var width=max(atlas.x/2u,1u);var height=max(atlas.y,1u);var offset=0u;for(var level=0;level<mip;level++){offset+=width;width=max(width/2u,1u);height=max(height/2u,1u);}let pixel=vec2u(clamp(floor(uv*vec2f(f32(width),f32(height))),vec2f(0),vec2f(f32(width-1u),f32(height-1u))));let range=textureLoad(depthTex,vec2i(vec2u(offset+pixel.x,pixel.y)),0).rg;return vec2f(ndc_depth(range.x,p(16),p(17)),ndc_depth(range.y,p(16),p(17)));}
 @fragment fn fs_main(i:FSIn)->@location(0) vec4f{let m=invvp();let radius=max(p(18),.0001);let intensity=max(p(19),0);let count=i32(clamp(p(20),4,32));let tw=max(p(27),.00001);let th=max(p(28),.00001);let useDepth=p(29);let z=gi_depth(i.uv,useDepth);
  if z>=select(.999,.9999,useDepth>.5)||intensity<.0001{return vec4f(0);}let pos=world(m,i.uv,z);let nh=m*vec4f(0,0,0,1);let fh=m*vec4f(0,0,1,1);let nc=nh.xyz/max(nh.w,.000001);let fc=fh.xyz/max(fh.w,.000001);let cam=nc-normalize(fc-nc)*max(p(16),.0001);
  let dr=gi_depth(i.uv+vec2f(tw,0),useDepth);let du=gi_depth(i.uv+vec2f(0,th),useDepth);var n=normalize(cross(world(m,i.uv+vec2f(tw,0),dr)-pos,world(m,i.uv+vec2f(0,th),du)-pos));let packed=normal_at(i.uv);let receiverMetal=select(0.0,metallic_at(i.uv),p(30)>.5);if p(30)>.5&&dot(packed,packed)>.25{n=normalize(packed);}if dot(n,cam-pos)<0{n=-n;}
@@ -42,8 +58,9 @@ fn gi_depth_range(uv0:vec2f,requested:i32)->vec2f{let uv=clamp(uv0,vec2f(0),vec2
  if weight<.0001{return vec4f(0);}let coverage=hitCount/max(f32(count),1);let receiverAlbedo=select(color_at(i.uv),textureSampleLevel(albedoTex,albedoSamp,i.uv,0).rgb,p(29)>.5&&p(30)>.5);bounce=bounce/weight*smoothstep(.08,.35,coverage)*intensity*receiverAlbedo*(1-receiverMetal);let alpha=clamp(max(bounce.r,max(bounce.g,bounce.b)),0,1);return vec4f(bounce/max(alpha,.0001),alpha)*i.color;}
 )wgsl";
 
-inline constexpr const char *kSsr = R"wgsl(
-fn ssr_depth_range(uv0:vec2f,requested:i32)->vec2f{let uv=clamp(uv0,vec2f(0),vec2f(1));if p(31)<.5{return vec2f(depth_at(uv));}let mip=clamp(requested,0,max(i32(floor(p(31)))-1,0));let atlas=textureDimensions(depthTex);var width=max(atlas.x/2u,1u);var height=max(atlas.y,1u);var offset=0u;for(var level=0;level<mip;level++){offset+=width;width=max(width/2u,1u);height=max(height/2u,1u);}let pixel=vec2u(clamp(floor(uv*vec2f(f32(width),f32(height))),vec2f(0),vec2f(f32(width-1u),f32(height-1u))));return textureLoad(depthTex,vec2i(vec2u(offset+pixel.x,pixel.y)),0).rg;}
+/** @brief Screen-effect shader source. @lifetime Borrowed immutable source with process lifetime. */
+inline constexpr const char* kSsr = R"wgsl(
+fn ssr_depth_range(uv0:vec2f,requested:i32)->vec2f{let uv=clamp(uv0,vec2f(0),vec2f(1));if p(31)<.5{return vec2f(ndc_depth(depth_at(uv),p(19),p(20)));}let mip=clamp(requested,0,max(i32(floor(p(31)))-1,0));let atlas=textureDimensions(depthTex);var width=max(atlas.x/2u,1u);var height=max(atlas.y,1u);var offset=0u;for(var level=0;level<mip;level++){offset+=width;width=max(width/2u,1u);height=max(height/2u,1u);}let pixel=vec2u(clamp(floor(uv*vec2f(f32(width),f32(height))),vec2f(0),vec2f(f32(width-1u),f32(height-1u))));let range=textureLoad(depthTex,vec2i(vec2u(offset+pixel.x,pixel.y)),0).rg;return vec2f(ndc_depth(range.x,p(19),p(20)),ndc_depth(range.y,p(19),p(20)));}
 fn ssr_depth(uv:vec2f)->f32{return ssr_depth_range(uv,0).r;}
 @fragment fn fs_main(i:FSIn)->@location(0) vec4f{if p(28)<.5{return vec4f(0);}let z=ssr_depth(i.uv);if z>.999{return vec4f(0);}let m=invvp();let vp=view_projection(m);let pos=world(m,i.uv,z);let tw=max(p(21),.00001);let th=max(p(22),.00001);let rough=roughness_at(i.uv);if rough>clamp(p(30),0,1){return vec4f(0);}
  var n=normal_at(i.uv);if dot(n,n)<.25{n=normalize(cross(world(m,i.uv+vec2f(tw,0),ssr_depth(i.uv+vec2f(tw,0)))-pos,world(m,i.uv+vec2f(0,th),ssr_depth(i.uv+vec2f(0,th)))-pos));}else{n=normalize(n);}let cam=vec3f(p(16),p(17),p(18));if dot(n,cam-pos)<0{n=-n;}let v=normalize(cam-pos);let metal=metallic_at(i.uv);let surface=color_at(i.uv);let r=reflect(-v,n);if dot(r,v)>.1{return vec4f(0);}
@@ -53,7 +70,7 @@ fn ssr_depth(uv:vec2f)->f32{return ssr_depth_range(uv,0).r;}
 )wgsl";
 
 /** @lifetime Shader source has static storage for the process lifetime. */
-inline constexpr const char *kSsrTemporal = R"wgsl(
+inline constexpr const char* kSsrTemporal = R"wgsl(
 fn ssr_reprojection()->mat4x4f{return mat4x4f(u.data[0],u.data[1],u.data[2],u.data[3]);}
 fn temporal_decode_input(v0:vec4f)->vec4f{var v=v0;if p(23)>.5{v=vec4f(v.rgb*v.a,v.a);}return v;}
 fn temporal_encode_output(v0:vec4f)->vec4f{var v=v0;if p(23)>.5{v=vec4f(v.rgb/max(v.a,.0001),v.a);}return v;}
@@ -67,8 +84,8 @@ fn temporal_hdr_decode(c:vec3f)->vec3f{let y=max(exp2(c.x)-1,0);let r=1+y;return
  let texel=vec2f(p(16),p(17));let currentEncoded=temporal_hdr_encode(current.rgb);var lo=currentEncoded;var hi=currentEncoded;var sum=vec3f(0);var sumSq=vec3f(0);
  for(var y=-1;y<=1;y++){for(var x=-1;x<=1;x++){let s=temporal_hdr_encode(temporal_decode_input(textureSampleLevel(mainTex,samp,i.uv+vec2f(f32(x)*texel.x,f32(y)*texel.y),0)).rgb);lo=min(lo,s);hi=max(hi,s);sum+=s;sumSq+=s*s;}}
  let mean=sum/9;let sigma=sqrt(max(sumSq/9-mean*mean,vec3f(0)));lo=max(lo,mean-sigma*1.5);hi=min(hi,mean+sigma*1.5);hi.x=min(hi.x,mean.x+3);current=vec4f(temporal_hdr_decode(clamp(currentEncoded,lo,hi)),current.a);
- let md=textureSampleLevel(normalTex,normalSamp,i.uv,0);let n=max(p(19),.0001);let f=max(p(20),n+.001);let vd=mix(n,f,md.r);let z=(f-n*f/max(vd,n))/(f-n);let pc=ssr_reprojection()*vec4f(i.uv*2-1,z,1);var huv=pc.xy/max(abs(pc.w),.000001)*.5+.5;huv+=(md.gb-vec2f(.5))*2;
- let valid=all(huv>=vec2f(0))&&all(huv<=vec2f(1))&&pc.w>0;var history=temporal_decode_input(history_cubic(clamp(huv,vec2f(0),vec2f(1))));history=vec4f(temporal_hdr_decode(clamp(temporal_hdr_encode(history.rgb),lo,hi)),clamp(history.a,0,1));let cd=abs(current.a-history.a);let velocity=length((md.gb-vec2f(.5))*2);let historyDepth=textureSampleLevel(normalTex,normalSamp,clamp(huv,vec2f(0),vec2f(1)),0).r;let depthGradient=max(max(abs(textureSampleLevel(normalTex,normalSamp,i.uv+vec2f(texel.x,0),0).r-md.r),abs(textureSampleLevel(normalTex,normalSamp,i.uv-vec2f(texel.x,0),0).r-md.r)),max(abs(textureSampleLevel(normalTex,normalSamp,i.uv+vec2f(0,texel.y),0).r-md.r),abs(textureSampleLevel(normalTex,normalSamp,i.uv-vec2f(0,texel.y),0).r-md.r)));let depthTolerance=max(.0015,depthGradient*2+velocity*.5);let depthReject=smoothstep(depthTolerance,depthTolerance*4,abs(historyDepth-md.r));var reject=max(depthReject,max(smoothstep(.08,.35,cd),smoothstep(.01,.08,velocity)));if !valid||current.a<.01{reject=1;}return temporal_encode_output(mix(history,current,mix(clamp(p(21),.02,1),1,reject)))*i.color;
+ let md=textureSampleLevel(normalTex,normalSamp,i.uv,0);let n=max(p(19),.0001);let f=max(p(20),n+.001);let vd=mix(n,f,md.r);let z=(f-n*f/max(vd,n))/(f-n);let pc=ssr_reprojection()*vec4f(i.uv*2-1,z,1);var huv=pc.xy/max(abs(pc.w),.000001)*.5+.5;huv+=md.gb;
+ let valid=md.a>.5&&all(huv>=vec2f(0))&&all(huv<=vec2f(1))&&pc.w>0;var history=temporal_decode_input(history_cubic(clamp(huv,vec2f(0),vec2f(1))));history=vec4f(temporal_hdr_decode(clamp(temporal_hdr_encode(history.rgb),lo,hi)),clamp(history.a,0,1));let cd=abs(current.a-history.a);let velocity=length(md.gb);let historyDepth=textureSampleLevel(normalTex,normalSamp,clamp(huv,vec2f(0),vec2f(1)),0).r;let depthGradient=max(max(abs(textureSampleLevel(normalTex,normalSamp,i.uv+vec2f(texel.x,0),0).r-md.r),abs(textureSampleLevel(normalTex,normalSamp,i.uv-vec2f(texel.x,0),0).r-md.r)),max(abs(textureSampleLevel(normalTex,normalSamp,i.uv+vec2f(0,texel.y),0).r-md.r),abs(textureSampleLevel(normalTex,normalSamp,i.uv-vec2f(0,texel.y),0).r-md.r)));let depthTolerance=max(.0015,depthGradient*2+velocity*.5);let depthReject=smoothstep(depthTolerance,depthTolerance*4,abs(historyDepth-md.r));var reject=max(depthReject,max(smoothstep(.08,.35,cd),smoothstep(.01,.08,velocity)));if !valid||current.a<.01{reject=1;}return temporal_encode_output(mix(history,current,mix(clamp(p(21),.02,1),1,reject)))*i.color;
 }
 )wgsl";
 

@@ -109,22 +109,19 @@ bool Graphics::updateMeshVertices(Mesh* mesh, const float* posXYZ, const float* 
                      [gpu](const std::unique_ptr<GpuMesh>& candidate) { return candidate.get() == gpu; });
     if (owned == ownedGpuMeshes.end()) return false;
 
-    auto& verts = gpu->updateVertices;
-    verts.clear();
-    verts.reserve(size_t(vertexCount) * 8u);
+    // Match creation and the pipeline stride, retaining color/skin attributes
+    // when the caller updates only positions, normals and UVs.
+    auto& verts = gpu->cpuVertices;
+    verts.resize(size_t(vertexCount));
     for (int i = 0; i < vertexCount; ++i) {
-        verts.insert(verts.end(), posXYZ + size_t(i) * 3u, posXYZ + size_t(i) * 3u + 3u);
-        if (nrmXYZ)
-            verts.insert(verts.end(), nrmXYZ + size_t(i) * 3u, nrmXYZ + size_t(i) * 3u + 3u);
-        else
-            verts.insert(verts.end(), {0.f, 0.f, 1.f});
-        if (uvST)
-            verts.insert(verts.end(), uvST + size_t(i) * 2u, uvST + size_t(i) * 2u + 2u);
-        else
-            verts.insert(verts.end(), {0.f, 0.f});
+        auto& vertex = verts[size_t(i)];
+        vertex.pos   = {posXYZ[i * 3], posXYZ[i * 3 + 1], posXYZ[i * 3 + 2]};
+        vertex.normal =
+            nrmXYZ ? glm::vec3(nrmXYZ[i * 3], nrmXYZ[i * 3 + 1], nrmXYZ[i * 3 + 2]) : glm::vec3(0.f, 0.f, 1.f);
+        vertex.uv = uvST ? glm::vec2(uvST[i * 2], uvST[i * 2 + 1]) : glm::vec2(0.f);
     }
 
-    const uint64_t vertexBytes = verts.size() * sizeof(float);
+    const uint64_t vertexBytes = verts.size() * sizeof(MeshVertex);
     if (vertexBytes > gpu->vertexCapacity) {
         WGPUBufferDescriptor desc{};
         desc.label          = sv("eve_mesh_dynamic_vb");
@@ -135,6 +132,7 @@ bool Graphics::updateMeshVertices(Mesh* mesh, const float* posXYZ, const float* 
     }
     queue.WriteBuffer(gpu->vertexBuffer, 0, verts.data(), vertexBytes);
     gpu->vertexCount = uint32_t(vertexCount);
+    gpu->vertexStride = sizeof(MeshVertex);
 
     if (indexCount > 0) {
         const wgpu::IndexFormat format = vertexCount <= 65535 ? wgpu::IndexFormat::Uint16 : wgpu::IndexFormat::Uint32;

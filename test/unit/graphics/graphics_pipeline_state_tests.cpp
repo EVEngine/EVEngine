@@ -118,8 +118,9 @@ ClusteredLightGpu point(float x, float y, float z, float radius) {
 }
 
 TEST_CASE("graphics.clusteredLighting.emptyFrameStillPublishesFixedGridAndDirectionalFallback") {
-    const auto upload =
-        buildClusteredLighting({}, {}, glm::mat4(1.f), 0.1f, 100.f, 0, 0, 1.f, glm::vec4(0.1f, 0.2f, 0.3f, 0.f));
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, {}, {}, glm::mat4(1.f), 0.1f, 100.f, 0, 0, 1.f,
+                                          glm::vec4(0.1f, 0.2f, 0.3f, 0.f));
     REQUIRE(upload.active);
     CHECK_EQ(upload.lights.size(), 0u);
     CHECK_EQ(upload.clusterTable.size(), std::size_t(ClusteredLightConfig::kClusterCount));
@@ -135,7 +136,8 @@ TEST_CASE("graphics.clusteredLighting.pointsPopulateFixedGridAndDirectionalInput
     ClusteredLightGpu sun = point(0.f, 1.f, 0.f, 0.f);
     sun.color             = {0.2f, 0.3f, 0.4f, 1.f};
     const auto view       = glm::lookAtRH(glm::vec3(0.f, 0.f, 3.f), glm::vec3(0.f), glm::vec3(0.f, 1.f, 0.f));
-    const auto upload     = buildClusteredLighting(points, {sun}, view, 0.1f, 100.f, 320, 240, 1.f, glm::vec4(0.1f));
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, points, {sun}, view, 0.1f, 100.f, 320, 240, 1.f, glm::vec4(0.1f));
     REQUIRE(upload.active);
     CHECK_EQ(upload.lights.size(), 32u);
     CHECK_EQ(upload.clusterTable.size(), std::size_t(ClusteredLightConfig::kClusterCount));
@@ -150,7 +152,8 @@ TEST_CASE("graphics.clusteredLighting.pointsPopulateFixedGridAndDirectionalInput
 TEST_CASE("graphics.clusteredLighting.frameAndClusterBudgetsCountDiscardedReferences") {
     std::vector<ClusteredLightGpu> points(300, point(0.f, 0.f, 0.f, 4.f));
     const auto view   = glm::lookAtRH(glm::vec3(0.f, 0.f, 3.f), glm::vec3(0.f), glm::vec3(0.f, 1.f, 0.f));
-    const auto upload = buildClusteredLighting(points, {}, view, 0.1f, 100.f, 1920, 1080, 1.f, glm::vec4(0.f));
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, points, {}, view, 0.1f, 100.f, 1920, 1080, 1.f, glm::vec4(0.f));
     REQUIRE(upload.active);
     CHECK_EQ(upload.lights.size(), std::size_t(ClusteredLightConfig::kMaxLights));
     CHECK_EQ(upload.truncatedLightCount, 44u);
@@ -159,6 +162,87 @@ TEST_CASE("graphics.clusteredLighting.frameAndClusterBudgetsCountDiscardedRefere
     for (const auto& entry : upload.clusterTable)
         CHECK_LE(entry.count, uint32_t(ClusteredLightConfig::kMaxLightsPerCluster));
 }
+
+TEST_CASE("graphics.clusteredLighting.projectedSphereSamplesNeverLoseTheirLight") {
+    constexpr float nearZ = 0.1f;
+    constexpr float farZ  = 30.f;
+    constexpr float fov   = 1.57079632679f;
+    // Large, off-axis, near-plane-crossing, and camera-containing spheres.
+    for (const auto sphere :
+         {glm::vec4(0, 0, -5, 3), glm::vec4(3, 1, -5, 2), glm::vec4(-0.4f, 0.2f, -0.3f, 0.5f), glm::vec4(0, 0, 0, 2)}) {
+        eve::graphics::ClusteredLightingUpload upload;
+        eve::graphics::buildClusteredLighting(upload, {point(sphere.x, sphere.y, sphere.z, sphere.w)}, {}, glm::mat4(1),
+                                              nearZ, farZ, 160, 160, fov, glm::vec4(0));
+        for (int latitude = 0; latitude <= 24; ++latitude) {
+            const float phi = float(latitude) * 3.14159265359f / 24.f;
+            for (int longitude = 0; longitude < 48; ++longitude) {
+                const float     theta = float(longitude) * 6.28318530718f / 48.f;
+                const glm::vec3 sample =
+                    glm::vec3(sphere) + sphere.w * glm::vec3(std::sin(phi) * std::cos(theta), std::cos(phi),
+                                                             std::sin(phi) * std::sin(theta));
+                const float depth = -sample.z;
+                if (depth < nearZ || depth >= farZ) continue;
+                const float u = (sample.x / depth + 1.f) * 0.5f;
+                const float v = (1.f - sample.y / depth) * 0.5f;
+                if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+                const int   x     = int(u * ClusteredLightConfig::kTilesX);
+                const int   y     = int(v * ClusteredLightConfig::kTilesY);
+                const int   z     = int((depth - nearZ) / (farZ - nearZ) * ClusteredLightConfig::kSlices);
+                const auto& entry = upload.clusterTable[size_t(
+                    (z * ClusteredLightConfig::kTilesY + y) * ClusteredLightConfig::kTilesX + x)];
+                REQUIRE_EQ(entry.count, 1u);
+                CHECK_EQ(upload.lightIndices[entry.offset], 0u);
+            }
+        }
+    }
+}
+
+TEST_CASE("graphics.clusteredLighting.offscreenSphereDoesNotConsumeEdgeClusterBudget") {
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, {point(100, 0, -5, 1)}, {}, glm::mat4(1), 0.1f, 30.f, 160, 160,
+                                          1.57079632679f, glm::vec4(0));
+    for (const auto& entry : upload.clusterTable) REQUIRE_EQ(entry.count, 0u);
+}
+
+TEST_CASE("graphics.clusteredLighting.overflowKeepsBrightestAndStableEqualIntensityOrder") {
+    std::vector<ClusteredLightGpu> points(40, point(0.f, 0.f, -5.f, 2.f));
+    points.back().color = glm::vec4(4.f);
+    eve::graphics::ClusteredLightingUpload upload;
+    eve::graphics::buildClusteredLighting(upload, points, {}, glm::mat4(1), 0.1f, 30.f, 160, 160, 1.57079632679f,
+                                          glm::vec4(0));
+    REQUIRE_GT(upload.overflowClusterCount, 0u);
+    for (const auto& entry : upload.clusterTable) {
+        if (entry.count == 0) continue;
+        REQUIRE_EQ(entry.count, 32u);
+        REQUIRE_EQ(upload.lightIndices[entry.offset], 39u);
+        for (uint32_t i = 1; i < entry.count; ++i) REQUIRE_EQ(upload.lightIndices[entry.offset + i], i - 1u);
+    }
+    CHECK_EQ(upload.droppedLightReferenceCount, upload.overflowClusterCount * 8u);
+}
+TEST_CASE("graphics.clusteredLighting.reusedOutputResetsStateWithoutGrowingCapacity") {
+    std::vector<ClusteredLightGpu> points(260, point(0, 0, -5, 8));
+    ClusteredLightingUpload        upload;
+    buildClusteredLighting(upload, points, {point(0, 1, 0, 0)}, glm::mat4(1), .1f, 30.f, 160, 160, 1.f, glm::vec4(1));
+    REQUIRE_GT(upload.overflowClusterCount, 0u);
+    const auto* lights  = upload.lights.data();
+    const auto* table   = upload.clusterTable.data();
+    const auto* indices = upload.lightIndices.data();
+    for (int i = 0; i < 4; ++i) {
+        buildClusteredLighting(upload, {}, {}, glm::mat4(1), .2f, 60.f, 80, 80, 1.f, glm::vec4(0));
+        REQUIRE_EQ(upload.truncatedLightCount, 0u);
+        REQUIRE_EQ(upload.overflowClusterCount, 0u);
+        REQUIRE_EQ(upload.droppedLightReferenceCount, 0u);
+        REQUIRE_EQ(upload.primaryDir.w, 0.f);
+        REQUIRE_EQ(upload.gridInfo.w, 0.f);
+        REQUIRE_EQ(upload.lightIndices.size(), 1u);
+        for (const auto& entry : upload.clusterTable) REQUIRE_EQ(entry.count, 0u);
+        buildClusteredLighting(upload, points, {}, glm::mat4(1), .1f, 30.f, 160, 160, 1.f, glm::vec4(0));
+        REQUIRE_EQ(upload.lights.data(), lights);
+        REQUIRE_EQ(upload.clusterTable.data(), table);
+        REQUIRE_EQ(upload.lightIndices.data(), indices);
+    }
+}
+
 }  // namespace test_clustered_lighting
 #endif
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_CubemapPrefilter)
@@ -4153,3 +4237,142 @@ TEST_CASE("graphics.inspectionSamples.endpointsAndLooping") {
     REQUIRE(slow.ok());
     ASSERT(slow.value().size() == 1);
 }
+
+#include "graphics/RenderSystem3D.h"
+#include "graphics/TemporalHistory.h"
+namespace test_temporal_history {
+TEST_CASE("graphics.temporalHistory.consecutiveFramesPartsAndInvalidation") {
+    using namespace eve::graphics;
+    TemporalHistoryClock  clock;
+    TemporalObjectHistory object;
+    glm::mat4             first(1.f), next(1.f);
+    next[3].x = 2.f;
+    REQUIRE(!object.sample(clock.stamp(), first).valid);
+    clock.advance();
+    auto sample = object.sample(clock.stamp(), next);
+    REQUIRE(sample.valid);
+    CHECK_EQ(sample.previous[3].x, 0.f);
+    CHECK_EQ(sample.current[3].x, 2.f);
+    // A second model part must not replace the previous frame with this frame.
+    CHECK_EQ(object.sample(clock.stamp(), next).previous[3].x, 0.f);
+    clock.invalidate();
+    REQUIRE(!object.sample(clock.stamp(), next).valid);
+    clock.advance();
+    REQUIRE(object.sample(clock.stamp(), next).valid);
+    clock.advance();
+    clock.advance();
+    REQUIRE(!object.sample(clock.stamp(), next).valid);
+}
+TEST_CASE("graphics.temporalHistory.ownerAndCameraReplacementRejectHistory") {
+    using namespace eve::graphics;
+    TemporalHistoryClock  first, replacement;
+    TemporalObjectHistory object;
+    TemporalCameraHistory camera, other;
+    REQUIRE(first.selectCamera(camera) == TemporalContinuity::Discontinuous);
+    REQUIRE(!object.sample(first.stamp(), glm::mat4(1.f)).valid);
+    first.advance();
+    REQUIRE(first.selectCamera(camera) == TemporalContinuity::Continuous);
+    REQUIRE(object.sample(first.stamp(), glm::mat4(1.f)).valid);
+    REQUIRE(first.selectCamera(other) == TemporalContinuity::Discontinuous);
+    first.advance();
+    REQUIRE(first.selectCamera(camera) == TemporalContinuity::Discontinuous);
+    REQUIRE(replacement.selectCamera(camera) == TemporalContinuity::Discontinuous);
+    REQUIRE(!object.sample(replacement.stamp(), glm::mat4(1.f)).valid);
+    TemporalObjectHistory clone(object);
+    REQUIRE(!clone.sample(replacement.stamp(), glm::mat4(1.f)).valid);
+    TemporalCameraHistory cameraClone(camera);
+    REQUIRE(replacement.selectCamera(cameraClone) == TemporalContinuity::Discontinuous);
+}
+TEST_CASE("graphics.temporalHistory.entityGenerationAndWorldDestructionDiscardSamples") {
+    using namespace eve::graphics;
+    TemporalHistoryClock clock;
+    {
+        ecs::Table world;
+        auto*      entity = Renderable3D::create(world);
+        const auto old    = ecs::handle_of(entity);
+        REQUIRE(!entity->temporalHistory()->sample(clock.stamp(), glm::mat4(1.f)).valid);
+        clock.advance();
+        REQUIRE(entity->temporalHistory()->sample(clock.stamp(), glm::mat4(1.f)).valid);
+        ecs::DestroyEntity(entity);
+        REQUIRE(ecs::try_get(old) == nullptr);
+        auto* replacement = Renderable3D::create(world);
+        REQUIRE(!replacement->temporalHistory()->sample(clock.stamp(), glm::mat4(1.f)).valid);
+    }
+    ecs::Table restored;
+    auto*      entity = Renderable3D::create(restored);
+    REQUIRE(!entity->temporalHistory()->sample(clock.stamp(), glm::mat4(1.f)).valid);
+}
+TEST_CASE("graphics.temporalHistory.paletteOwnershipAndGeometryReplacement") {
+    using namespace eve::graphics;
+    TemporalHistoryClock  clock;
+    TemporalObjectHistory history;
+    glm::mat4             identity(1.f), moved(1.f);
+    moved[3].x = 3.f;
+    std::vector<float> palette(&identity[0][0], &identity[0][0] + 16);
+    REQUIRE(!history.sampleSurface(clock.stamp(), identity, identity, 7, palette).valid);
+    clock.advance();
+    palette[12] = 5.f;
+    auto motion = history.sampleSurface(clock.stamp(), moved, identity, 7, palette);
+    REQUIRE(motion.valid);
+    CHECK_EQ(motion.previousMvp[3].x, 0.f);
+    CHECK_EQ(motion.staticPreviousMvp[3].x, 3.f);
+    CHECK_EQ(motion.previousPalette[12], 0.f);
+    std::vector<float> uploaded;
+    auto               gpu = appendTemporalSurface(motion, {}, 1, uploaded);
+    CHECK_EQ(gpu.info.z, 1.f);
+    CHECK_EQ(uploaded[12], 0.f);
+    // Backend copy survives component replacement; no deferred palette pointer.
+    history = TemporalObjectHistory{};
+    CHECK_EQ(uploaded[12], 0.f);
+    REQUIRE(!history.sampleSurface(clock.stamp(), moved, identity, 7, palette).valid);
+    clock.advance();
+    REQUIRE(!history.sampleSurface(clock.stamp(), moved, identity, 8, palette).valid);
+    clock.advance();
+    palette.resize(32, 0.f);
+    auto changed = history.sampleSurface(clock.stamp(), moved, identity, 8, palette);
+    REQUIRE(!changed.valid);
+    CHECK_EQ(appendTemporalSurface(changed, {}, 2, uploaded).info.z, -1.f);
+    clock.advance();
+    REQUIRE(history.sampleSurface(clock.stamp(), moved, identity, 8, palette).valid);
+    REQUIRE(!history.sampleSurface(clock.stamp(), moved, identity, 0, palette).valid);
+}
+}  // namespace test_temporal_history
+
+#include "graphics/FinalScenePlan.h"
+namespace test_final_scene_plan {
+TEST_CASE("graphics.finalScenePlan.allFeatureCombinationsHaveProducedInputsAndPreBloomMeter") {
+    using namespace eve::graphics;
+    for (unsigned mask = 0; mask < 32; ++mask) {
+        const FinalSceneOptions options{bool(mask & 1), bool(mask & 2), bool(mask & 4), bool(mask & 8),
+                                        bool(mask & 16)};
+        const auto              plan = FinalScenePlan::build(options);
+        std::array<bool, static_cast<size_t>(FinalSceneResource::Count)> produced{};
+        produced[static_cast<size_t>(FinalSceneResource::Scene)]  = true;
+        produced[static_cast<size_t>(FinalSceneResource::Motion)] = true;
+        produced[static_cast<size_t>(FinalSceneResource::Depth)]  = options.depthOfField;
+        unsigned           aaCount                                = 0;
+        FinalSceneResource beforeBloom                            = FinalSceneResource::Scene;
+        for (const auto& pass : plan.passes()) {
+            REQUIRE(produced[static_cast<size_t>(pass.input)]);
+            REQUIRE(produced[static_cast<size_t>(pass.auxiliary)]);
+            REQUIRE(!produced[static_cast<size_t>(pass.output)]);
+            CHECK(pass.input != pass.output);
+            produced[static_cast<size_t>(pass.output)] = true;
+            if (pass.operation == FinalSceneOperation::TemporalAA || pass.operation == FinalSceneOperation::SpatialAA) {
+                ++aaCount;
+                CHECK_EQ(pass.operation,
+                         options.temporal ? FinalSceneOperation::TemporalAA : FinalSceneOperation::SpatialAA);
+            }
+            if (pass.operation == FinalSceneOperation::Bloom) beforeBloom = pass.input;
+            if (pass.operation == FinalSceneOperation::Exposure) {
+                CHECK_EQ(pass.auxiliary, options.bloom ? beforeBloom : pass.input);
+                CHECK(pass.auxiliary != FinalSceneResource::Bloomed);
+                CHECK_EQ(pass.history, options.autoExposure ? FinalSceneHistory::Exposure : FinalSceneHistory::None);
+            }
+        }
+        CHECK_EQ(aaCount, options.temporal || options.spatial ? 1u : 0u);
+        REQUIRE(produced[static_cast<size_t>(FinalSceneResource::Exposure)]);
+        CHECK_EQ(plan.passes().back().operation, FinalSceneOperation::Exposure);
+    }
+}
+}  // namespace test_final_scene_plan

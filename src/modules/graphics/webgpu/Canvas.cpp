@@ -60,7 +60,9 @@ OffscreenCanvas::OffscreenCanvas(Graphics *gfx, int width, int height, bool hdr)
     colorTex.mipmapCount = 1;
 }
 
-OffscreenCanvas::~OffscreenCanvas() = default;
+OffscreenCanvas::~OffscreenCanvas() {
+    if (gfx && gfx->active3DCanvas == this) gfx->abort3DFrameToCanvas();
+}
 
 void OffscreenCanvas::clear(std::optional<Color> color, std::optional<int> /*stencil*/,
                             std::optional<double> /*depth*/) {

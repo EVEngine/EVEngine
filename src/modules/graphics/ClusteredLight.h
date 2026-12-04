@@ -52,14 +52,26 @@ struct ClusteredLightingUpload {
 };
 
 /**
- * @brief Build clustered tables for point lights in view space.
+ * @brief Rebuild clustered tables, reusing the caller-owned upload capacity.
+ * @param out Exclusive output storage, overwritten completely; must not alias points or dirs.
+ * @ownership Caller owns output and inputs; no references are retained by this operation.
+ * @thread No shared scratch state; independent outputs may be built concurrently.
+ * @cost CPU work grows with covered clusters and local lights; capacity growth allocates,
+ * while repeated calls within the previous high-water capacities allocate nothing.
  * @param points  world-space point lights (posRadius.w = radius > 0)
  * @param dirs    world-space directional lights (optional; first becomes primary)
+ * @param view World-to-view matrix, right-handed with forward along -Z.
+ * @param nearZ Positive camera near distance.
+ * @param farZ Camera far distance, greater than nearZ.
+ * @param screenW View width in pixels, clamped to at least one.
+ * @param screenH View height in pixels, clamped to at least one.
+ * @param fovYRad Vertical perspective field of view in radians, between zero and pi.
+ * @param ambient Linear ambient light color.
  */
-EVENGINE_API_BACKENDS ClusteredLightingUpload buildClusteredLighting(const std::vector<ClusteredLightGpu> &points,
-                                                                     const std::vector<ClusteredLightGpu> &dirs,
-                                                                     const glm::mat4 &view, float nearZ, float farZ,
-                                                                     int screenW, int screenH, float fovYRad,
-                                                                     const glm::vec4 &ambient);
+EVENGINE_API_BACKENDS void buildClusteredLighting(ClusteredLightingUpload&              out,
+                                                  const std::vector<ClusteredLightGpu>& points,
+                                                  const std::vector<ClusteredLightGpu>& dirs, const glm::mat4& view,
+                                                  float nearZ, float farZ, int screenW, int screenH, float fovYRad,
+                                                  const glm::vec4& ambient);
 
 }  // namespace eve::graphics

@@ -59,6 +59,7 @@ OffscreenCanvas::OffscreenCanvas(Graphics *owner, int width, int height, bool hd
 
 OffscreenCanvas::~OffscreenCanvas() {
     if (!owner) return;
+    if (owner->offscreen3DCanvas == this) owner->abort3DFrameToCanvas();
     auto &device = owner->getDevice();
     device->waitIdle();
     if (fb) {

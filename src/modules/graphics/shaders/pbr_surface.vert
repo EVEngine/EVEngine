@@ -1,4 +1,9 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
+#ifdef EVE_PBR_GBUFFER
+#define TEMPORAL_LOCATION_BASE 14
+#include "temporal_surface_vertex.glsl"
+#endif
 struct UvInfo { float rotation; uint offset; float present; float srgb; };
 struct Light { vec4 posRadius; vec4 color; vec4 spot; };
 layout(set=0,binding=0,std140) uniform Params {
@@ -68,8 +73,9 @@ layout(location=7) out vec2 texcoord10;
 layout(location=8) out vec2 normalBasisUv;
 layout(location=9) out vec3 worldTangent;
 layout(location=10) out vec3 worldBitangent;
-layout(location=11) out float motionHighlight;
-layout(location=12) out vec2 vegetationFactors;
+layout(location=12) out vec3 vegetationAndHighlight;
+#define vegetationFactors vegetationAndHighlight.xy
+#define motionHighlight vegetationAndHighlight.z
 layout(location=13) out vec3 vegetationDetail;
 vec2 materialUv(int slot, vec2 source) {
  vec2 t=texcoord;
@@ -196,6 +202,17 @@ void main() {
   worldBitangent=mat3(u.model*pose)*b;
  }
  gl_Position=u.mvp*p;
+#ifdef EVE_WEBGPU
+ gl_Position.y=-gl_Position.y;
+#endif
+#ifdef EVE_PBR_GBUFFER
+ uint temporalIndex=uint(u.lights[0].posRadius.z);
+ vec4 previousPosition=temporalPreviousPosition(temporalIndex,vec4(position,1),joints,weights,uint(u.misc.w));
+ writeTemporalSurface(temporalIndex,p,previousPosition);
+ // Procedural vegetation has no stored previous deformation field yet.
+ // Explicit rejection prevents stationary-history smearing on those surfaces.
+ if(u.motionInfo.y!=0u || u.vertexInfo.y!=0u) temporalPreviousClip.z=-1.0;
+#endif
  texcoord01=vec4(materialUv(0,sourceUv0),materialUv(1,sourceUv1));
  texcoord23=vec4(materialUv(2,sourceUv2),materialUv(3,sourceUv3));
  texcoord45=vec4(materialUv(4,sourceUv4),materialUv(5,sourceUv5));
