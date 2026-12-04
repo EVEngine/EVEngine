@@ -6,7 +6,8 @@ name: Release CI
 
 on:
   release:
-    types: [prereleased]
+    # Draft pre-releases emit published, not prereleased.
+    types: [published]
   workflow_dispatch:
     inputs:
       tag:
@@ -26,6 +27,7 @@ permissions:
 
 jobs:
   start:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.release.prerelease == true }}
     name: start (version + branch)
     runs-on: ubuntu-latest
     timeout-minutes: 15
