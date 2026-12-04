@@ -7,10 +7,12 @@
 #include <cstdint>
 #include <list>
 #include <memory>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
 namespace eve::graphics {
+class TexturePagePackage;
 
 /** @brief Backend-neutral configuration for a paged material-attribute texture. */
 struct VirtualTextureBlendConfig {
@@ -19,6 +21,8 @@ struct VirtualTextureBlendConfig {
     int         tileSize             = 128;
     int         borderSize           = 2;
     std::size_t residentPageCapacity = 64;
+    /** @brief Optional cooked linear RGBA8 page package; empty selects dynamic composition. */
+    std::string diskPackage;
 };
 
 /** @brief One immutable source layer copied into a VirtualTextureBlend. */
@@ -128,6 +132,7 @@ public:
     const VirtualTextureBlendConfig& config() const { return config_; }
 
 private:
+    friend class VirtualTextureStreaming;
     enum class Attribute : std::uint8_t { Albedo, Normal };
     struct PageKey {
         int       x                                      = 0;
@@ -151,6 +156,7 @@ private:
     std::shared_ptr<const image::ImageData>                            composePage(const PageKey& key) const;
     [[nodiscard]] eve::Result<std::unique_ptr<image::ImageData>>       bakeAttribute(Attribute attribute);
 
+    std::shared_ptr<TexturePagePackage>                  diskPackage_;
     VirtualTextureBlendConfig                            config_;
     std::vector<VirtualTextureBlendLayer>                layers_;
     std::list<PageKey>                                   lru_;

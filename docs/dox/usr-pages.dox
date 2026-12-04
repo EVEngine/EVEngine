@@ -7,7 +7,7 @@
  * @subpage mod_event
  * @subpage mod_rx
  * @subpage mod_timer
- * @subpage mod_system
+ * @subpage mod_os
  * @subpage mod_keyboard
  * @subpage mod_mouse
  * @subpage mod_touch

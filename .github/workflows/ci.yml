@@ -109,6 +109,18 @@ jobs:
           ref: ${{ inputs.ref || github.ref }}
           fetch-depth: 0
 
+      - name: Check generated EveScript API references
+        run: |
+          catalogue="$(mktemp)"
+          trap 'rm -f "$catalogue"' EXIT
+          python3 scripts/generate_binding_contracts.py --json-output "$catalogue"
+          if ! python3 scripts/generate_user_api_reference.py --catalogue "$catalogue" --check; then
+            echo "Regenerate references locally:"
+            echo "  python3 scripts/generate_binding_contracts.py --json-output eve-api.json"
+            echo "  python3 scripts/generate_user_api_reference.py --catalogue eve-api.json"
+            exit 1
+          fi
+
       - name: Install source-quality tools
         if: needs.change-scope.outputs.source_mode == 'full'
         run: |

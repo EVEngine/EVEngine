@@ -7,90 +7,100 @@
 
 ## EditorDock
 
-- `getRegionSize(region: string)` → `float`；[绑定实现 L492](../../../../src/modules/editor/Editor.cpp#L492)。
+- `getRegionSize(region: string)` → `float`；[绑定实现 L546](../../../../src/modules/editor/Editor.cpp#L546)。
+
+## EditorHost
+
+- `autoMount()` → `dynamic`；[绑定实现 L793](../../../../src/modules/editor/Editor.cpp#L793)。
+- `exportMcp()` → `dynamic`；[绑定实现 L809](../../../../src/modules/editor/Editor.cpp#L809)。
+- `focusUndoOwner(owner: string)` → `dynamic`；[绑定实现 L810](../../../../src/modules/editor/Editor.cpp#L810)。
+- `isMounted(owner: string)` → `dynamic`；[绑定实现 L805](../../../../src/modules/editor/Editor.cpp#L805)。
+- `unmount(owner: string)` → `dynamic`；[绑定实现 L803](../../../../src/modules/editor/Editor.cpp#L803)。
 
 ## EditorInspector
 
-- `addBool(id: string, label: string, value: bool)` → `void`；[绑定实现 L461](../../../../src/modules/editor/Editor.cpp#L461)。
-- `addString(id: string, label: string, value: string)` → `void`；[绑定实现 L462](../../../../src/modules/editor/Editor.cpp#L462)。
-- `clearAllDirty()` → `void`；[绑定实现 L486](../../../../src/modules/editor/Editor.cpp#L486)。
-- `getBool(id: string)` → `bool`；[绑定实现 L477](../../../../src/modules/editor/Editor.cpp#L477)。
-- `getChoice(id: string)` → `string`；[绑定实现 L481](../../../../src/modules/editor/Editor.cpp#L481)。
-- `getChoicesCsv(id: string)` → `string`；[绑定实现 L483](../../../../src/modules/editor/Editor.cpp#L483)。
-- `getFieldCount()` → `int`；[绑定实现 L464](../../../../src/modules/editor/Editor.cpp#L464)。
-- `getFieldId(index: int)` → `string`；[绑定实现 L466](../../../../src/modules/editor/Editor.cpp#L466)。
-- `getFieldKind(index: int)` → `string`；[绑定实现 L465](../../../../src/modules/editor/Editor.cpp#L465)。
-- `getFieldLabel(index: int)` → `string`；[绑定实现 L467](../../../../src/modules/editor/Editor.cpp#L467)。
-- `getFloat3X(id: string)` → `float`；[绑定实现 L473](../../../../src/modules/editor/Editor.cpp#L473)。
-- `getFloat3Y(id: string)` → `float`；[绑定实现 L474](../../../../src/modules/editor/Editor.cpp#L474)。
-- `getFloat3Z(id: string)` → `float`；[绑定实现 L475](../../../../src/modules/editor/Editor.cpp#L475)。
-- `getFloatMax(id: string)` → `float`；[绑定实现 L471](../../../../src/modules/editor/Editor.cpp#L471)。
-- `getFloatMin(id: string)` → `float`；[绑定实现 L470](../../../../src/modules/editor/Editor.cpp#L470)。
-- `getFloatStep(id: string)` → `float`；[绑定实现 L472](../../../../src/modules/editor/Editor.cpp#L472)。
-- `getString(id: string)` → `string`；[绑定实现 L479](../../../../src/modules/editor/Editor.cpp#L479)。
-- `isDirty(id: string)` → `bool`；[绑定实现 L484](../../../../src/modules/editor/Editor.cpp#L484)。
-- `pollChangedId()` → `string`；[绑定实现 L487](../../../../src/modules/editor/Editor.cpp#L487)。
-- `setChoice(id: string, value: string)` → `void`；[绑定实现 L482](../../../../src/modules/editor/Editor.cpp#L482)。
-- `setFloat3(id: string, x: float, y: float, z: float)` → `void`；[绑定实现 L476](../../../../src/modules/editor/Editor.cpp#L476)。
+- `addBool(id: string, label: string, value: bool)` → `void`；[绑定实现 L515](../../../../src/modules/editor/Editor.cpp#L515)。
+- `addString(id: string, label: string, value: string)` → `void`；[绑定实现 L516](../../../../src/modules/editor/Editor.cpp#L516)。
+- `clearAllDirty()` → `void`；[绑定实现 L540](../../../../src/modules/editor/Editor.cpp#L540)。
+- `getBool(id: string)` → `bool`；[绑定实现 L531](../../../../src/modules/editor/Editor.cpp#L531)。
+- `getChoice(id: string)` → `string`；[绑定实现 L535](../../../../src/modules/editor/Editor.cpp#L535)。
+- `getChoicesCsv(id: string)` → `string`；[绑定实现 L537](../../../../src/modules/editor/Editor.cpp#L537)。
+- `getFieldCount()` → `int`；[绑定实现 L518](../../../../src/modules/editor/Editor.cpp#L518)。
+- `getFieldId(index: int)` → `string`；[绑定实现 L520](../../../../src/modules/editor/Editor.cpp#L520)。
+- `getFieldKind(index: int)` → `string`；[绑定实现 L519](../../../../src/modules/editor/Editor.cpp#L519)。
+- `getFieldLabel(index: int)` → `string`；[绑定实现 L521](../../../../src/modules/editor/Editor.cpp#L521)。
+- `getFloat3X(id: string)` → `float`；[绑定实现 L527](../../../../src/modules/editor/Editor.cpp#L527)。
+- `getFloat3Y(id: string)` → `float`；[绑定实现 L528](../../../../src/modules/editor/Editor.cpp#L528)。
+- `getFloat3Z(id: string)` → `float`；[绑定实现 L529](../../../../src/modules/editor/Editor.cpp#L529)。
+- `getFloatMax(id: string)` → `float`；[绑定实现 L525](../../../../src/modules/editor/Editor.cpp#L525)。
+- `getFloatMin(id: string)` → `float`；[绑定实现 L524](../../../../src/modules/editor/Editor.cpp#L524)。
+- `getFloatStep(id: string)` → `float`；[绑定实现 L526](../../../../src/modules/editor/Editor.cpp#L526)。
+- `getString(id: string)` → `string`；[绑定实现 L533](../../../../src/modules/editor/Editor.cpp#L533)。
+- `isDirty(id: string)` → `bool`；[绑定实现 L538](../../../../src/modules/editor/Editor.cpp#L538)。
+- `pollChangedId()` → `string`；[绑定实现 L541](../../../../src/modules/editor/Editor.cpp#L541)。
+- `setChoice(id: string, value: string)` → `void`；[绑定实现 L536](../../../../src/modules/editor/Editor.cpp#L536)。
+- `setFloat3(id: string, x: float, y: float, z: float)` → `void`；[绑定实现 L530](../../../../src/modules/editor/Editor.cpp#L530)。
 
 ## GizmoManager
 
-- `getBoundEnabled()` → `bool`；[绑定实现 L430](../../../../src/modules/editor/Editor.cpp#L430)。
-- `getPositionEnabled()` → `bool`；[绑定实现 L427](../../../../src/modules/editor/Editor.cpp#L427)。
-- `getRotationEnabled()` → `bool`；[绑定实现 L428](../../../../src/modules/editor/Editor.cpp#L428)。
-- `getScaleEnabled()` → `bool`；[绑定实现 L429](../../../../src/modules/editor/Editor.cpp#L429)。
-- `isAttached()` → `bool`；[绑定实现 L433](../../../../src/modules/editor/Editor.cpp#L433)。
-- `isHovered()` → `bool`；[绑定实现 L439](../../../../src/modules/editor/Editor.cpp#L439)。
-- `setBoundEnabled(enabled: bool)` → `void`；[绑定实现 L426](../../../../src/modules/editor/Editor.cpp#L426)。
+- `getBoundEnabled()` → `bool`；[绑定实现 L484](../../../../src/modules/editor/Editor.cpp#L484)。
+- `getPositionEnabled()` → `bool`；[绑定实现 L481](../../../../src/modules/editor/Editor.cpp#L481)。
+- `getRotationEnabled()` → `bool`；[绑定实现 L482](../../../../src/modules/editor/Editor.cpp#L482)。
+- `getScaleEnabled()` → `bool`；[绑定实现 L483](../../../../src/modules/editor/Editor.cpp#L483)。
+- `isAttached()` → `bool`；[绑定实现 L487](../../../../src/modules/editor/Editor.cpp#L487)。
+- `isHovered()` → `bool`；[绑定实现 L493](../../../../src/modules/editor/Editor.cpp#L493)。
+- `setBoundEnabled(enabled: bool)` → `void`；[绑定实现 L480](../../../../src/modules/editor/Editor.cpp#L480)。
 
 ## TransformGizmo
 
-- `getActiveAxis()` → `string`；[绑定实现 L401](../../../../src/modules/editor/Editor.cpp#L401)。
-- `getBoundsMaxX()` → `float`；[绑定实现 L383](../../../../src/modules/editor/Editor.cpp#L383)。
-- `getBoundsMaxY()` → `float`；[绑定实现 L384](../../../../src/modules/editor/Editor.cpp#L384)。
-- `getBoundsMaxZ()` → `float`；[绑定实现 L385](../../../../src/modules/editor/Editor.cpp#L385)。
-- `getBoundsMinX()` → `float`；[绑定实现 L380](../../../../src/modules/editor/Editor.cpp#L380)。
-- `getBoundsMinY()` → `float`；[绑定实现 L381](../../../../src/modules/editor/Editor.cpp#L381)。
-- `getBoundsMinZ()` → `float`；[绑定实现 L382](../../../../src/modules/editor/Editor.cpp#L382)。
-- `getHoverAxis()` → `string`；[绑定实现 L402](../../../../src/modules/editor/Editor.cpp#L402)。
-- `getMatrix(index: int)` → `float`；[绑定实现 L394](../../../../src/modules/editor/Editor.cpp#L394)。
-- `getPartAxis(index: int)` → `string`；[绑定实现 L406](../../../../src/modules/editor/Editor.cpp#L406)。
-- `getPartColorA(index: int)` → `float`；[绑定实现 L410](../../../../src/modules/editor/Editor.cpp#L410)。
-- `getPartColorB(index: int)` → `float`；[绑定实现 L409](../../../../src/modules/editor/Editor.cpp#L409)。
-- `getPartColorG(index: int)` → `float`；[绑定实现 L408](../../../../src/modules/editor/Editor.cpp#L408)。
-- `getPartColorR(index: int)` → `float`；[绑定实现 L407](../../../../src/modules/editor/Editor.cpp#L407)。
-- `getPartDirX(index: int)` → `float`；[绑定实现 L414](../../../../src/modules/editor/Editor.cpp#L414)。
-- `getPartDirY(index: int)` → `float`；[绑定实现 L415](../../../../src/modules/editor/Editor.cpp#L415)。
-- `getPartDirZ(index: int)` → `float`；[绑定实现 L416](../../../../src/modules/editor/Editor.cpp#L416)。
-- `getPartLength(index: int)` → `float`；[绑定实现 L417](../../../../src/modules/editor/Editor.cpp#L417)。
-- `getPartOriginX(index: int)` → `float`；[绑定实现 L411](../../../../src/modules/editor/Editor.cpp#L411)。
-- `getPartOriginY(index: int)` → `float`；[绑定实现 L412](../../../../src/modules/editor/Editor.cpp#L412)。
-- `getPartOriginZ(index: int)` → `float`；[绑定实现 L413](../../../../src/modules/editor/Editor.cpp#L413)。
-- `getPartRadius(index: int)` → `float`；[绑定实现 L418](../../../../src/modules/editor/Editor.cpp#L418)。
-- `getPositionX()` → `float`；[绑定实现 L368](../../../../src/modules/editor/Editor.cpp#L368)。
-- `getPositionY()` → `float`；[绑定实现 L369](../../../../src/modules/editor/Editor.cpp#L369)。
-- `getPositionZ()` → `float`；[绑定实现 L370](../../../../src/modules/editor/Editor.cpp#L370)。
-- `getRotationX()` → `float`；[绑定实现 L372](../../../../src/modules/editor/Editor.cpp#L372)。
-- `getRotationY()` → `float`；[绑定实现 L373](../../../../src/modules/editor/Editor.cpp#L373)。
-- `getRotationZ()` → `float`；[绑定实现 L374](../../../../src/modules/editor/Editor.cpp#L374)。
-- `getScaleX()` → `float`；[绑定实现 L376](../../../../src/modules/editor/Editor.cpp#L376)。
-- `getScaleY()` → `float`；[绑定实现 L377](../../../../src/modules/editor/Editor.cpp#L377)。
-- `getScaleZ()` → `float`；[绑定实现 L378](../../../../src/modules/editor/Editor.cpp#L378)。
-- `getSize()` → `float`；[绑定实现 L366](../../../../src/modules/editor/Editor.cpp#L366)。
-- `getSnapRotate()` → `float`；[绑定实现 L392](../../../../src/modules/editor/Editor.cpp#L392)。
-- `getSnapScale()` → `float`；[绑定实现 L393](../../../../src/modules/editor/Editor.cpp#L393)。
-- `getSnapTranslateX()` → `float`；[绑定实现 L389](../../../../src/modules/editor/Editor.cpp#L389)。
-- `getSnapTranslateY()` → `float`；[绑定实现 L390](../../../../src/modules/editor/Editor.cpp#L390)。
-- `getSnapTranslateZ()` → `float`；[绑定实现 L391](../../../../src/modules/editor/Editor.cpp#L391)。
-- `getSpace()` → `string`；[绑定实现 L364](../../../../src/modules/editor/Editor.cpp#L364)。
-- `isHovered()` → `bool`；[绑定实现 L400](../../../../src/modules/editor/Editor.cpp#L400)。
-- `setSnapRotate(degrees: float)` → `void`；[绑定实现 L387](../../../../src/modules/editor/Editor.cpp#L387)。
-- `setSnapScale(s: float)` → `void`；[绑定实现 L388](../../../../src/modules/editor/Editor.cpp#L388)。
-- `setSnapTranslate(x: float, y: float, z: float)` → `void`；[绑定实现 L386](../../../../src/modules/editor/Editor.cpp#L386)。
+- `getActiveAxis()` → `string`；[绑定实现 L455](../../../../src/modules/editor/Editor.cpp#L455)。
+- `getBoundsMaxX()` → `float`；[绑定实现 L437](../../../../src/modules/editor/Editor.cpp#L437)。
+- `getBoundsMaxY()` → `float`；[绑定实现 L438](../../../../src/modules/editor/Editor.cpp#L438)。
+- `getBoundsMaxZ()` → `float`；[绑定实现 L439](../../../../src/modules/editor/Editor.cpp#L439)。
+- `getBoundsMinX()` → `float`；[绑定实现 L434](../../../../src/modules/editor/Editor.cpp#L434)。
+- `getBoundsMinY()` → `float`；[绑定实现 L435](../../../../src/modules/editor/Editor.cpp#L435)。
+- `getBoundsMinZ()` → `float`；[绑定实现 L436](../../../../src/modules/editor/Editor.cpp#L436)。
+- `getHoverAxis()` → `string`；[绑定实现 L456](../../../../src/modules/editor/Editor.cpp#L456)。
+- `getMatrix(index: int)` → `float`；[绑定实现 L448](../../../../src/modules/editor/Editor.cpp#L448)。
+- `getPartAxis(index: int)` → `string`；[绑定实现 L460](../../../../src/modules/editor/Editor.cpp#L460)。
+- `getPartColorA(index: int)` → `float`；[绑定实现 L464](../../../../src/modules/editor/Editor.cpp#L464)。
+- `getPartColorB(index: int)` → `float`；[绑定实现 L463](../../../../src/modules/editor/Editor.cpp#L463)。
+- `getPartColorG(index: int)` → `float`；[绑定实现 L462](../../../../src/modules/editor/Editor.cpp#L462)。
+- `getPartColorR(index: int)` → `float`；[绑定实现 L461](../../../../src/modules/editor/Editor.cpp#L461)。
+- `getPartDirX(index: int)` → `float`；[绑定实现 L468](../../../../src/modules/editor/Editor.cpp#L468)。
+- `getPartDirY(index: int)` → `float`；[绑定实现 L469](../../../../src/modules/editor/Editor.cpp#L469)。
+- `getPartDirZ(index: int)` → `float`；[绑定实现 L470](../../../../src/modules/editor/Editor.cpp#L470)。
+- `getPartLength(index: int)` → `float`；[绑定实现 L471](../../../../src/modules/editor/Editor.cpp#L471)。
+- `getPartOriginX(index: int)` → `float`；[绑定实现 L465](../../../../src/modules/editor/Editor.cpp#L465)。
+- `getPartOriginY(index: int)` → `float`；[绑定实现 L466](../../../../src/modules/editor/Editor.cpp#L466)。
+- `getPartOriginZ(index: int)` → `float`；[绑定实现 L467](../../../../src/modules/editor/Editor.cpp#L467)。
+- `getPartRadius(index: int)` → `float`；[绑定实现 L472](../../../../src/modules/editor/Editor.cpp#L472)。
+- `getPositionX()` → `float`；[绑定实现 L422](../../../../src/modules/editor/Editor.cpp#L422)。
+- `getPositionY()` → `float`；[绑定实现 L423](../../../../src/modules/editor/Editor.cpp#L423)。
+- `getPositionZ()` → `float`；[绑定实现 L424](../../../../src/modules/editor/Editor.cpp#L424)。
+- `getRotationX()` → `float`；[绑定实现 L426](../../../../src/modules/editor/Editor.cpp#L426)。
+- `getRotationY()` → `float`；[绑定实现 L427](../../../../src/modules/editor/Editor.cpp#L427)。
+- `getRotationZ()` → `float`；[绑定实现 L428](../../../../src/modules/editor/Editor.cpp#L428)。
+- `getScaleX()` → `float`；[绑定实现 L430](../../../../src/modules/editor/Editor.cpp#L430)。
+- `getScaleY()` → `float`；[绑定实现 L431](../../../../src/modules/editor/Editor.cpp#L431)。
+- `getScaleZ()` → `float`；[绑定实现 L432](../../../../src/modules/editor/Editor.cpp#L432)。
+- `getSize()` → `float`；[绑定实现 L420](../../../../src/modules/editor/Editor.cpp#L420)。
+- `getSnapRotate()` → `float`；[绑定实现 L446](../../../../src/modules/editor/Editor.cpp#L446)。
+- `getSnapScale()` → `float`；[绑定实现 L447](../../../../src/modules/editor/Editor.cpp#L447)。
+- `getSnapTranslateX()` → `float`；[绑定实现 L443](../../../../src/modules/editor/Editor.cpp#L443)。
+- `getSnapTranslateY()` → `float`；[绑定实现 L444](../../../../src/modules/editor/Editor.cpp#L444)。
+- `getSnapTranslateZ()` → `float`；[绑定实现 L445](../../../../src/modules/editor/Editor.cpp#L445)。
+- `getSpace()` → `string`；[绑定实现 L418](../../../../src/modules/editor/Editor.cpp#L418)。
+- `isHovered()` → `bool`；[绑定实现 L454](../../../../src/modules/editor/Editor.cpp#L454)。
+- `setSnapRotate(degrees: float)` → `void`；[绑定实现 L441](../../../../src/modules/editor/Editor.cpp#L441)。
+- `setSnapScale(s: float)` → `void`；[绑定实现 L442](../../../../src/modules/editor/Editor.cpp#L442)。
+- `setSnapTranslate(x: float, y: float, z: float)` → `void`；[绑定实现 L440](../../../../src/modules/editor/Editor.cpp#L440)。
 
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L797](../../../../src/modules/editor/Editor.cpp#L797)。
+- `getName()` → `string`；[绑定实现 L874](../../../../src/modules/editor/Editor.cpp#L874)。
+- `newHost(id: string, title: string)` → `dynamic`；[绑定实现 L885](../../../../src/modules/editor/Editor.cpp#L885)。
+- `registerAutomatedScriptCommand(id: string, displayName: string, category: string, panelCapability: string, panelContext: string, callback: dynamic)` → `bool`；[绑定实现 L915](../../../../src/modules/editor/Editor.cpp#L915)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

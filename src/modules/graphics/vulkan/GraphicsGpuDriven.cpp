@@ -108,7 +108,7 @@ void Graphics::createGpuDrivenVisResources(int width, int height) {
         gbufferVisRenderPass =
             device.createRenderPass()
                 .addSampledColorAttachment(colorFmt)
-                .addSampledColorAttachment(colorFmt)
+                .addSampledColorAttachment(vk::Format::eR16G16B16A16Sfloat)
                 .addSampledColorAttachment(colorFmt)
                 .addSampledColorAttachment(visIDFmt)
                 .addSampledColorAttachment(visBaryFmt)
@@ -1385,6 +1385,7 @@ void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const gl
     ensureFlatNormalTexture3D();
     ensureFlatHeightTexture3D();
     ensureDefaultEnvCubemap();
+    ensureDecalPlaceholders();
     // Per-frame bindless updates must happen BEFORE the set is bound to the
     // recording command buffer (no UPDATE_AFTER_BIND): updating it afterwards
     // invalidates the command buffer (VUID-vkCmdBindPipeline-commandBuffer-recording).

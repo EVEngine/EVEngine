@@ -1,5 +1,6 @@
 #include "graphics/VirtualTextureStreaming.h"
 
+#include <stdexcept>
 #include <utility>
 
 #include "graphics/Graphics.h"
@@ -78,7 +79,9 @@ eve::Result<std::unique_ptr<VirtualTextureStreaming>> VirtualTextureStreaming::c
 
 VirtualTextureStreaming::VirtualTextureStreaming(VirtualTextureStreamingConfig        config,
                                                  std::unique_ptr<VirtualTextureBlend> producer)
-    : config_(std::move(config)), producer_(std::move(producer)) {}
+    : config_(std::move(config)), producer_(std::move(producer)) {
+    config_.blend = producer_->config();
+}
 
 eve::Result<std::uint32_t> VirtualTextureStreaming::addLayer(const VirtualTextureBlendLayer& layer) {
     auto result = producer_->addLayer(layer);
@@ -97,6 +100,7 @@ eve::Result<std::uint32_t> VirtualTextureStreaming::addLayer(const VirtualTextur
 }
 
 eve::Result<void> VirtualTextureStreaming::initializePhysicalCache() {
+    if (!config_.blend.diskPackage.empty()) return initializeDisk();
     if (producer_->pageCountX() <= 0 || producer_->pageCountY() <= 0)
         return eve::Result<void>::failure(invalid("virtual texture producer has no pages"));
     auto bootstrap = producer_->buildResidentSet({});
@@ -217,6 +221,9 @@ eve::Result<void> VirtualTextureStreaming::recordFeedbackGrid(int gridW, int gri
 }
 
 eve::Result<void> VirtualTextureStreaming::invalidatePage(int pageX, int pageY, int mipLevel) {
+    if (!config_.blend.diskPackage.empty())
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Unsupported, "Disk package is immutable; replace the stream to reload"));
     auto ready = ensureInitialized();
     if (!ready.ok()) return ready;
     auto valid = validatePage(pageX, pageY, mipLevel);
@@ -229,6 +236,9 @@ eve::Result<void> VirtualTextureStreaming::invalidatePage(int pageX, int pageY, 
 }
 
 eve::Result<void> VirtualTextureStreaming::invalidateRect(float u0, float v0, float u1, float v1, int mipLevel) {
+    if (!config_.blend.diskPackage.empty())
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Unsupported, "Disk package is immutable; replace the stream to reload"));
     auto ready = ensureInitialized();
     if (!ready.ok()) return ready;
     if (!std::isfinite(u0) || !std::isfinite(v0) || !std::isfinite(u1) || !std::isfinite(v1))
@@ -347,6 +357,7 @@ eve::Result<void> VirtualTextureStreaming::decodeIntoSlot(PhysicalState& state, 
 }
 
 eve::Result<VirtualTextureStreamingStats> VirtualTextureStreaming::update() {
+    if (disk_) return updateDisk();
     auto ready = ensureInitialized();
     if (!ready.ok()) return eve::Result<VirtualTextureStreamingStats>::failure(ready.status());
     if (pending_.has_value())
@@ -480,6 +491,7 @@ VirtualTextureStreaming::PhysicalState VirtualTextureStreaming::cloneState(const
 }
 
 VirtualTextureStreamingStats VirtualTextureStreaming::stats() const {
+    if (disk_) return diskStats();
     VirtualTextureStreamingStats out = lifetime_;
     out.generation                   = generation_;
     out.residentPages                = initialized_ ? published_.pageToSlot.size() : 0;
@@ -490,9 +502,18 @@ VirtualTextureStreamingStats VirtualTextureStreaming::stats() const {
     return out;
 }
 
-const image::ImageData& VirtualTextureStreaming::albedoAtlas() const { return *published_.albedo; }
-const image::ImageData& VirtualTextureStreaming::normalAtlas() const { return *published_.normal; }
-const image::ImageData& VirtualTextureStreaming::pageTable() const { return *published_.pageTable; }
+const image::ImageData& VirtualTextureStreaming::albedoAtlas() const {
+    if (!published_.albedo) throw std::logic_error("CPU atlas access requires initialized dynamic composition");
+    return *published_.albedo;
+}
+const image::ImageData& VirtualTextureStreaming::normalAtlas() const {
+    if (!published_.normal) throw std::logic_error("CPU atlas access requires initialized dynamic composition");
+    return *published_.normal;
+}
+const image::ImageData& VirtualTextureStreaming::pageTable() const {
+    if (!published_.pageTable) throw std::logic_error("CPU atlas access requires initialized dynamic composition");
+    return *published_.pageTable;
+}
 
 int VirtualTextureStreaming::pageCountX() const { return producer_->pageCountX(); }
 int VirtualTextureStreaming::pageCountY() const { return producer_->pageCountY(); }
@@ -517,6 +538,7 @@ eve::Result<void> uploadRegions(Graphics& gfx, Texture* texture,
 }  // namespace
 
 eve::Result<void> VirtualTextureStreaming::syncToMaterial(Graphics& gfx, Material& material) {
+    if (disk_) return syncDisk(gfx, material);
     auto ready = ensureInitialized();
     if (!ready.ok()) return ready;
 

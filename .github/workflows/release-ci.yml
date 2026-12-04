@@ -636,7 +636,7 @@ jobs:
           trap 'rm -rf "$XDG_RUNTIME_DIR"' EXIT
           xvfb-run -a -s "-screen 0 1280x800x24" \
             ctest --test-dir build/webgpu-native \
-              -R '^Graphics\.screenGetPixelAfterPresent$' \
+              -R '^(Graphics\.screenGetPixelAfterPresent|graphics\.pbr\.fileTextureBecomesResidentBeforeFirstFrame)$' \
               --no-tests=error --timeout 300 --output-on-failure
 
   windows-release:

@@ -538,9 +538,54 @@
       window.eveEngineReady = engineUp; // C++ calls this after load.nut finishes
     })();
 
+    // The page remains alive after an Emscripten abort even though the engine cannot run UI.
+    var eveCrashDialog;
+    function showEveCrash() {
+      if (eveCrashDialog) return;
+      var report = {
+        schema: 'eve.native-crash/1',
+        platform: 'WebAssembly',
+        code: 'wasm_abort',
+        version: Module.eveCrashVersion,
+        time: new Date().toISOString()
+      };
+      var saved = false;
+      try {
+        localStorage.setItem('eve.latestCrash', JSON.stringify(report));
+        saved = true;
+      } catch (error) {}
+      var dialog = document.createElement('dialog');
+      eveCrashDialog = dialog;
+      var title = document.createElement('h2');
+      title.textContent = 'EVEngine 已崩溃';
+      var summary = document.createElement('p');
+      summary.textContent = (saved ? '错误报告已保存在本机。' : '') + '你可以在 GitHub 审阅错误摘要，再决定是否提交。';
+      var preview = document.createElement('a');
+      preview.textContent = '在 GitHub 中预览';
+      preview.target = '_blank';
+      preview.rel = 'noopener noreferrer';
+      var parameters = new URLSearchParams({
+        title: 'EVEngine crash on WebAssembly',
+        body: '## Crash summary\n- Platform: WebAssembly\n- Error code: wasm_abort\n' +
+          (report.version ? '- Engine version: ' + report.version + '\n' : '') + '\n## Steps to reproduce\n'
+      });
+      preview.href = 'https://github.com/EVEngine/EVEngine/issues/new?' + parameters.toString();
+      var close = document.createElement('button');
+      close.textContent = '关闭';
+      close.addEventListener('click', function () { dialog.close(); });
+      dialog.append(title, summary, preview, ' ', close);
+      document.body.append(dialog);
+      dialog.showModal();
+    }
+    window.addEventListener('error', function (event) {
+      if (event.error instanceof WebAssembly.RuntimeError &&
+          /wasm-function|wasm:\/\//.test(event.error.stack || '')) showEveCrash();
+    });
+
     // Module is consumed by the generated Emscripten script in the next block.
     var Module = {
       canvas: document.getElementById('canvas'),
+      onAbort: showEveCrash,
       locateFile: function (path) { return path; },
       print: function (text) { if (window.pgLog) window.pgLog('out', text); },
       printErr: function (text) { if (window.pgLog) window.pgLog('err', text); },
