@@ -1,16 +1,31 @@
 #include "animation/AnimClip.h"
+#include "animation/AnimFullBodyIK.h"
 #include "animation/AnimPose.h"
 #include "animation/AnimSkeleton.h"
 #include "animation/ControlRigInternal.h"
+
+#include <chrono>
+#include <ik/vec.hpp>
 
 namespace eve::animation {
 using namespace rig_detail;
 
 struct ControlRig::Impl {
+    struct Contact {
+        int   bone, control;
+        float weight;
+    };
+    struct FullBody {
+        AnimFullBodyOptions            options;
+        std::vector<AnimFullBodyJoint> joints;
+    };
     struct Node {
         RigOperation operation;
         int          control, bone, middle, tip;
-        float        weight;
+        float                   weight, tipRotationWeight;
+        std::vector<Contact>    contacts{};
+        size_t                  definitionIndex = 0;
+        std::optional<FullBody> fullBody{};
     };
     RigDefinition     definition;
     AnimSkeleton      skeleton;
@@ -18,6 +33,101 @@ struct ControlRig::Impl {
     std::vector<Node> nodes;
     std::vector<int>  jointControls;
 };
+
+namespace {
+using Point = ::ik::vec<double, 3>;
+
+Point point(const TransformTRS& t) { return {t.px, t.py, t.pz}; }
+
+TransformTRS axisRotation(Point axis, double angle) {
+    const double sine = std::sin(angle * .5);
+    TransformTRS rotation;
+    rotation.qx = float(axis[0] * sine);
+    rotation.qy = float(axis[1] * sine);
+    rotation.qz = float(axis[2] * sine);
+    rotation.qw = float(std::cos(angle * .5));
+    return rotation;
+}
+
+Point rotate(const TransformTRS& rotation, Point p) {
+    const Point q{rotation.qx, rotation.qy, rotation.qz};
+    const auto  t = ::ik::cross(q, p) * 2.0;
+    return p + t * double(rotation.qw) + ::ik::cross(q, t);
+}
+
+TransformTRS alignBaseline(Point from, Point to) {
+    constexpr double epsilon = 1e-9;
+    from                     = ::ik::normalize(from);
+    to                       = ::ik::normalize(to);
+    auto         normal      = ::ik::cross(from, to);
+    const double sine        = ::ik::length(normal);
+    const double cosine      = ::ik::dot(from, to);
+    if (sine > epsilon) return axisRotation(normal / sine, std::atan2(sine, cosine));
+    if (cosine >= 0.0) return TransformTRS::identity();
+    unsigned axis = 0;
+    for (unsigned i = 1; i < 3; ++i)
+        if (std::abs(from[i]) < std::abs(from[axis])) axis = i;
+    Point reference{0.0, 0.0, 0.0};
+    reference[axis] = 1.0;
+    return axisRotation(::ik::normalize(::ik::cross(from, reference)), std::acos(-1.0));
+}
+
+void moveBody(AnimPose& pose, const AnimSkeleton& skeleton, int bone, float alpha, const auto& contacts,
+              const std::vector<TransformTRS>& targets) {
+    Point  sourceCenter{0., 0., 0.}, targetCenter{0., 0., 0.};
+    double total = 0.0;
+    for (const auto& contact : contacts) {
+        sourceCenter = sourceCenter + point(pose.world(contact.bone)) * double(contact.weight);
+        targetCenter = targetCenter + point(targets[contact.control]) * double(contact.weight);
+        total += contact.weight;
+    }
+    sourceCenter = sourceCenter / total;
+    targetCenter = targetCenter / total;
+
+    // The strongest baseline fixes swing. All contacts then contribute twist about it.
+    Point  sourceAxis{0., 0., 0.}, targetAxis{0., 0., 0.};
+    double strongest = 0.0;
+    for (size_t i = 0; i < contacts.size(); ++i) {
+        for (size_t j = i + 1; j < contacts.size(); ++j) {
+            const auto&  a    = contacts[i];
+            const auto&  b    = contacts[j];
+            const Point  from = point(pose.world(b.bone)) - point(pose.world(a.bone));
+            const Point  to   = point(targets[b.control]) - point(targets[a.control]);
+            const double strength =
+                (a.weight / total) * (b.weight / total) * std::min(::ik::dot(from, from), ::ik::dot(to, to));
+            if (strength <= strongest) continue;
+            strongest  = strength;
+            sourceAxis = from;
+            targetAxis = to;
+        }
+    }
+    TransformTRS rotation;
+    if (strongest > 1e-12) {
+        rotation        = alignBaseline(sourceAxis, targetAxis);
+        const auto axis = ::ik::normalize(targetAxis);
+        double     sine = 0.0, cosine = 0.0;
+        for (const auto& contact : contacts) {
+            const auto from          = rotate(rotation, point(pose.world(contact.bone)) - sourceCenter);
+            const auto to            = point(targets[contact.control]) - targetCenter;
+            const auto projectedFrom = from - axis * ::ik::dot(from, axis);
+            const auto projectedTo   = to - axis * ::ik::dot(to, axis);
+            sine += (contact.weight / total) * ::ik::dot(axis, ::ik::cross(projectedFrom, projectedTo));
+            cosine += (contact.weight / total) * ::ik::dot(projectedFrom, projectedTo);
+        }
+        if (std::hypot(sine, cosine) > 1e-12)
+            rotation = detail::mulTRS(axisRotation(axis, std::atan2(sine, cosine)), rotation);
+    }
+    const auto& initial  = pose.world(bone);
+    auto        moved    = detail::mulTRS(rotation, initial);
+    const auto  position = targetCenter + rotate(rotation, point(initial) - sourceCenter);
+    moved.px             = float(position[0]);
+    moved.py             = float(position[1]);
+    moved.pz             = float(position[2]);
+    const int  parent    = skeleton.getParent(bone);
+    const auto local     = parent < 0 ? moved : relative(pose.world(parent), moved);
+    pose.local(bone)     = blendTRS(pose.local(bone), local, alpha);
+}
+}  // namespace
 
 ControlRig::ControlRig(std::unique_ptr<Impl> implementation) : impl_(std::move(implementation)) {}
 ControlRig::~ControlRig() = default;
@@ -45,13 +155,57 @@ Result<void> validateRigDefinition(const RigDefinition& d) {
     if (!order.ok()) return Result<void>::failure(order.status());
     names.clear();
     for (const auto& n : d.nodes) {
-        if (n.id.empty() || !names.insert(n.id).second || controlIndex(d, n.control) < 0 || n.bone.empty() ||
-            !std::isfinite(n.weight) || n.weight < 0 || n.weight > 1 ||
+        const bool multiGoal = n.operation == RigOperation::BodyMover || n.operation == RigOperation::FullBodyIK;
+        if (n.id.empty() || !names.insert(n.id).second || (!multiGoal && controlIndex(d, n.control) < 0) ||
+            n.bone.empty() || !std::isfinite(n.weight) || n.weight < 0 || n.weight > 1 ||
             (n.operation != RigOperation::FK && n.operation != RigOperation::Aim &&
-             n.operation != RigOperation::TwoBoneIK))
+             n.operation != RigOperation::TwoBoneIK && n.operation != RigOperation::Fabrik &&
+             n.operation != RigOperation::BodyMover && n.operation != RigOperation::FullBodyIK))
             return error<void>("invalid solve node: " + n.id);
+        if (!std::isfinite(n.tipRotationWeight) || n.tipRotationWeight < 0.f || n.tipRotationWeight > 1.f ||
+            (n.tipRotationWeight > 0.f && n.operation != RigOperation::TwoBoneIK &&
+             n.operation != RigOperation::Fabrik && n.operation != RigOperation::FullBodyIK))
+            return error<void>("invalid tip rotation weight: " + n.id);
+        if (n.operation == RigOperation::Fabrik && n.tip.empty())
+            return error<void>("FABRIK requires a tip bone: " + n.id);
         if (n.operation == RigOperation::TwoBoneIK && (n.middle.empty() || n.tip.empty()))
             return error<void>("IK requires middle and tip bones: " + n.id);
+        if (multiGoal) {
+            const size_t minimum = n.operation == RigOperation::BodyMover ? 2 : 1;
+            if (!n.control.empty() || n.contacts.size() < minimum || n.contacts.size() > 32)
+                return error<void>("invalid multi-goal contacts: " + n.id);
+            std::set<std::string> bones;
+            for (const auto& contact : n.contacts)
+                if (contact.bone.empty() || !bones.insert(contact.bone).second ||
+                    controlIndex(d, contact.control) < 0 || !std::isfinite(contact.weight) || contact.weight <= 0.f ||
+                    contact.weight > 1.f)
+                    return error<void>("invalid multi-goal contact: " + n.id);
+        } else if (!n.contacts.empty()) {
+            return error<void>("contacts require a multi-goal node: " + n.id);
+        }
+        if (n.fullBody.has_value() != (n.operation == RigOperation::FullBodyIK))
+            return error<void>("Full Body IK settings must match the operation: " + n.id);
+        if (n.fullBody) {
+            const auto& settings = *n.fullBody;
+            if (settings.iterations < 1 || settings.iterations > 256 || !std::isfinite(settings.maxRootOffset) ||
+                settings.maxRootOffset < 0.f || settings.joints.size() > 4096 ||
+                (settings.rootMode != AnimIKRootMode::Fixed && settings.rootMode != AnimIKRootMode::RotationOnly &&
+                 settings.rootMode != AnimIKRootMode::Free))
+                return error<void>("invalid Full Body IK options: " + n.id);
+            std::set<std::string> bones;
+            for (const auto& joint : settings.joints) {
+                if (joint.bone.empty() || !bones.insert(joint.bone).second || !std::isfinite(joint.stiffness) ||
+                    joint.stiffness < 0.f || joint.stiffness > 1.f || !std::isfinite(joint.preferenceWeight) ||
+                    joint.preferenceWeight < 0.f || joint.preferenceWeight > 1.f ||
+                    !std::all_of(joint.preferredAngles.begin(), joint.preferredAngles.end(),
+                                 [](float angle) { return std::isfinite(angle) && std::abs(angle) <= 180.f; }))
+                    return error<void>("invalid Full Body IK joint: " + joint.bone);
+                RigControlLimits limits;
+                limits.rotation = joint.limits;
+                auto valid      = constrainRigControl(limits, TransformTRS::identity());
+                if (!valid.ok()) return Result<void>::failure(valid.status());
+            }
+        }
         std::set<std::string> dependencies;
         for (const auto& dependency : n.after)
             if (!dependencies.insert(dependency).second) return error<void>("duplicate solve dependency: " + n.id);
@@ -149,7 +303,45 @@ Result<std::unique_ptr<ControlRig>> ControlRig::compile(const RigDefinition& d, 
             if (n.operation == RigOperation::TwoBoneIK &&
                 (middle < 0 || tip < 0 || skeleton.getParent(middle) != bone || skeleton.getParent(tip) != middle))
                 return error<std::unique_ptr<ControlRig>>("IK requires direct root-middle-tip chain: " + n.id);
-            p->nodes.push_back({n.operation, controlIndex(d, n.control), bone, middle, tip, n.weight});
+            if (n.operation == RigOperation::Fabrik) {
+                int ancestor = tip < 0 ? -1 : skeleton.getParent(tip);
+                while (ancestor >= 0 && ancestor != bone) ancestor = skeleton.getParent(ancestor);
+                if (ancestor != bone) return error<std::unique_ptr<ControlRig>>("invalid FABRIK chain: " + n.id);
+            }
+            Impl::Node node{n.operation, controlIndex(d, n.control), bone, middle, tip, n.weight, n.tipRotationWeight};
+            for (const auto& contact : n.contacts) {
+                const int end      = skeleton.findBone(contact.bone);
+                int       ancestor = n.fullBody ? end : end < 0 ? -1 : skeleton.getParent(end);
+                while (ancestor >= 0 && ancestor != bone) ancestor = skeleton.getParent(ancestor);
+                if (ancestor != bone)
+                    return error<std::unique_ptr<ControlRig>>("multi-goal effector must be in the root hierarchy: " +
+                                                              contact.bone);
+                node.contacts.push_back({end, controlIndex(d, contact.control), contact.weight});
+            }
+            if (n.fullBody) {
+                auto& fullBody                 = node.fullBody.emplace();
+                fullBody.options.rootMode      = n.fullBody->rootMode;
+                fullBody.options.iterations    = n.fullBody->iterations;
+                fullBody.options.maxRootOffset = n.fullBody->maxRootOffset;
+                for (const auto& authored : n.fullBody->joints) {
+                    const int  joint = skeleton.findBone(authored.bone);
+                    const bool active =
+                        joint >= 0 &&
+                        std::any_of(node.contacts.begin(), node.contacts.end(), [&](const auto& effector) {
+                            for (int ancestor = effector.bone; ancestor >= 0; ancestor = skeleton.getParent(ancestor)) {
+                                if (ancestor == joint) return true;
+                                if (ancestor == bone) break;
+                            }
+                            return false;
+                        });
+                    if (!active)
+                        return error<std::unique_ptr<ControlRig>>("Full Body IK joint is outside its goal paths");
+                    fullBody.joints.push_back({joint, authored.stiffness, authored.limits, authored.preferredAngles,
+                                               authored.preferenceWeight});
+                }
+            }
+            node.definitionIndex = static_cast<size_t>(&n - d.nodes.data());
+            p->nodes.push_back(std::move(node));
             ready.insert(n.id);
         }
     }
@@ -207,8 +399,21 @@ Result<std::vector<TransformTRS>> ControlRig::controlWorlds(const std::vector<Tr
 
 Result<void> ControlRig::evaluate(double seconds, const AnimPose& input, AnimPose& output,
                                   const std::vector<TransformTRS>& overrides) const {
-    if (!std::isfinite(seconds) || input.getBoneCount() != impl_->skeleton.getBoneCount())
-        return error<void>("pose/time mismatch");
+    return evaluateImpl(seconds, input, output, overrides, nullptr);
+}
+
+Result<std::vector<RigSolveMeasurement>> ControlRig::evaluateWithDiagnostics(
+    double seconds, const AnimPose& input, AnimPose& output, const std::vector<TransformTRS>& overrides) const {
+    std::vector<RigSolveMeasurement> measurements;
+    auto                             result = evaluateImpl(seconds, input, output, overrides, &measurements);
+    if (!result.ok()) return Result<std::vector<RigSolveMeasurement>>::failure(result.status());
+    return Result<std::vector<RigSolveMeasurement>>::success(std::move(measurements));
+}
+
+Result<void> ControlRig::evaluateImpl(double seconds, const AnimPose& input, AnimPose& output,
+                                      const std::vector<TransformTRS>&  overrides,
+                                      std::vector<RigSolveMeasurement>* measurements) const {
+    if (!std::isfinite(seconds) || !input.matchesSkeleton(impl_->skeleton)) return error<void>("pose/time mismatch");
     for (int i = 0; i < input.getBoneCount(); ++i)
         if (!validTRS(input.local(i))) return error<void>("invalid input bone TRS");
     auto sampled = overrides.empty() ? sampleControls(seconds) : Result<std::vector<TransformTRS>>::success(overrides);
@@ -221,18 +426,56 @@ Result<void> ControlRig::evaluate(double seconds, const AnimPose& input, AnimPos
     for (int i = 0; i < candidate.getBoneCount(); ++i)
         if (!validTRS(candidate.world(i))) return error<void>("input hierarchy overflow");
     for (const auto& n : impl_->nodes) {
-        if (n.weight == 0) continue;
-        const auto& target = worlds.value()[static_cast<size_t>(n.control)];
-        if (n.operation == RigOperation::FK) {
+        if (n.weight == 0 && n.tipRotationWeight == 0) continue;
+        const bool measure     = measurements && n.operation != RigOperation::FK && n.operation != RigOperation::Aim;
+        using Clock            = std::chrono::steady_clock;
+        const auto  start      = measure ? Clock::now() : Clock::time_point{};
+        int         iterations = n.weight > 0.f ? 1 : 0;
+        const auto& target = n.control < 0 ? TransformTRS::identity() : worlds.value()[static_cast<size_t>(n.control)];
+        if (n.operation == RigOperation::BodyMover) {
+            moveBody(candidate, impl_->skeleton, n.bone, n.weight, n.contacts, worlds.value());
+        } else if (n.fullBody) {
+            if (n.weight == 0.f) continue;
+            std::vector<AnimFullBodyGoal> goals;
+            goals.reserve(n.contacts.size());
+            for (const auto& contact : n.contacts) {
+                const auto& t = worlds.value()[static_cast<size_t>(contact.control)];
+                goals.push_back({contact.bone,
+                                 {-1, t.px, t.py, t.pz, t.qx, t.qy, t.qz, t.qw, 1.f, n.tipRotationWeight},
+                                 contact.weight});
+            }
+            AnimPose base;
+            if (n.weight < 1.f) base.copyFrom(&candidate);
+            auto solved =
+                solveFullBodyIK(candidate, impl_->skeleton, n.bone, goals, n.fullBody->joints, n.fullBody->options);
+            if (!solved.ok()) return Result<void>::failure(solved.status());
+            iterations = solved.value().iterations;
+            if (n.weight < 1.f)
+                for (int bone = 0; bone < candidate.getBoneCount(); ++bone)
+                    candidate.local(bone) = blendTRS(base.local(bone), candidate.local(bone), n.weight);
+        } else if (n.operation == RigOperation::FK) {
             const int parent        = impl_->skeleton.getParent(n.bone);
             auto      local         = parent < 0 ? target : relative(candidate.world(parent), target);
             candidate.local(n.bone) = blendTRS(candidate.local(n.bone), local, n.weight);
         } else if (n.operation == RigOperation::Aim) {
             if (!candidate.aimBone(&impl_->skeleton, n.bone, target.px, target.py, target.pz, n.weight))
                 return error<void>("aim target coincides with bone");
-        } else if (!candidate.solveTwoBoneIK(&impl_->skeleton, n.bone, n.middle, n.tip, target.px, target.py, target.pz,
-                                             n.weight)) {
-            return error<void>("degenerate IK chain");
+        } else {
+            AnimIKGoal goal;
+            goal.x              = target.px;
+            goal.y              = target.py;
+            goal.z              = target.pz;
+            goal.qx             = target.qx;
+            goal.qy             = target.qy;
+            goal.qz             = target.qz;
+            goal.qw             = target.qw;
+            goal.positionWeight = n.weight;
+            goal.rotationWeight = n.tipRotationWeight;
+            const auto status   = n.operation == RigOperation::Fabrik
+                                      ? candidate.solveFabrikGoalImpl(impl_->skeleton, n.bone, n.tip, goal, {},
+                                                                    measure ? &iterations : nullptr)
+                                      : candidate.solveTwoBoneIKGoal(impl_->skeleton, n.bone, n.middle, n.tip, goal, {});
+            if (status != AnimIKStatus::Applied) return error<void>("invalid or degenerate IK chain");
         }
         for (int bone = 0; bone < candidate.getBoneCount(); ++bone) {
             const int ci = impl_->jointControls[static_cast<size_t>(bone)];
@@ -243,9 +486,37 @@ Result<void> ControlRig::evaluate(double seconds, const AnimPose& input, AnimPos
             candidate.local(bone) = projected.value();
         }
         candidate.computeWorld(&impl_->skeleton);
+        if (measure) {
+            const double elapsed = std::chrono::duration<double, std::micro>(Clock::now() - start).count();
+            auto&        sample  = measurements->emplace_back();
+            sample.node          = impl_->definition.nodes[n.definitionIndex].id;
+            sample.operation     = n.operation;
+            sample.iterations    = iterations;
+            sample.microseconds  = elapsed;
+            const auto record    = [&](int bone, int control) {
+                auto& goal         = sample.goals.emplace_back();
+                goal.bone          = impl_->skeleton.getBoneName(bone);
+                goal.control       = impl_->definition.controls[static_cast<size_t>(control)].id;
+                goal.target        = worlds.value()[static_cast<size_t>(control)];
+                goal.actual        = candidate.world(bone);
+                goal.positionError = ::ik::length(point(goal.target) - point(goal.actual));
+                if (n.tipRotationWeight > 0.f) {
+                    const auto&  a = goal.actual;
+                    const auto&  b = goal.target;
+                    const double dot =
+                        double(a.qx) * b.qx + double(a.qy) * b.qy + double(a.qz) * b.qz + double(a.qw) * b.qw;
+                    goal.rotationErrorRadians = 2. * std::acos(std::clamp(std::abs(dot), 0., 1.));
+                }
+            };
+            if (n.operation == RigOperation::BodyMover || n.fullBody) {
+                for (const auto& contact : n.contacts) record(contact.bone, contact.control);
+            } else {
+                record(n.tip, n.control);
+            }
+        }
     }
     for (int i = 0; i < candidate.getBoneCount(); ++i)
-        if (!validTRS(candidate.local(i)) || !validTRS(candidate.world(i)))
+        if (!validTRS(std::as_const(candidate).local(i)) || !validTRS(candidate.world(i)))
             return error<void>("solve produced invalid transform");
     output = std::move(candidate);
     return Result<void>::success();

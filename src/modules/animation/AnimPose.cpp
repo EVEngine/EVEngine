@@ -1,9 +1,12 @@
 #include "animation/AnimPose.h"
 #include <array>
+#include <optional>
 #include "animation/AnimSkeleton.h"
 #include "animation/AnimTransformInternal.h"
 
 #include "common/Exception.h"
+
+#include <ik.hpp>
 
 #if defined(__SSE2__) || defined(_M_X64) || defined(_M_IX86_FP)
 #include <immintrin.h>
@@ -72,6 +75,38 @@ Quat worldToLocalRotation(const AnimSkeleton* skeleton, const AnimPose* pose, in
 void blendLocalRotation(TransformTRS& local, const Quat& target, float weight) {
     slerpQuat(local.qx, local.qy, local.qz, local.qw, target.x, target.y, target.z, target.w, clampf(weight, 0.f, 1.f),
               local.qx, local.qy, local.qz, local.qw);
+}
+
+struct ResolvedIKGoal {
+    Mat4  space;
+    float x, y, z;
+    Quat  rotation;
+};
+
+std::optional<ResolvedIKGoal> resolveIKGoal(AnimPose& pose, const AnimSkeleton& skeleton, const AnimIKGoal& goal) {
+    if (goal.spaceBone < -1 || goal.spaceBone >= pose.getBoneCount() || !std::isfinite(goal.positionWeight) ||
+        !std::isfinite(goal.rotationWeight))
+        return std::nullopt;
+    pose.computeWorld(&skeleton);
+    const auto&    space = goal.spaceBone == -1 ? TransformTRS::identity() : pose.world(goal.spaceBone);
+    ResolvedIKGoal resolved{Mat4::fromTRS(space), 0.f, 0.f, 0.f, {}};
+    resolved.space.transformPoint(goal.x, goal.y, goal.z, resolved.x, resolved.y, resolved.z);
+    if (!std::isfinite(resolved.x) || !std::isfinite(resolved.y) || !std::isfinite(resolved.z)) return std::nullopt;
+    if (goal.rotationWeight > 0.f) {
+        const double length =
+            std::hypot(std::hypot(double(goal.qx), double(goal.qy)), std::hypot(double(goal.qz), double(goal.qw)));
+        if (!std::isfinite(length) || length < 1e-7) return std::nullopt;
+        resolved.rotation = quatMul(
+            {space.qx, space.qy, space.qz, space.qw},
+            {float(goal.qx / length), float(goal.qy / length), float(goal.qz / length), float(goal.qw / length)});
+    }
+    return resolved;
+}
+
+void applyIKTipRotation(AnimPose& pose, const AnimSkeleton& skeleton, int tipBone, const Quat& target, float weight) {
+    if (weight <= 0.f) return;
+    blendLocalRotation(pose.local(tipBone), worldToLocalRotation(&skeleton, &pose, tipBone, target), weight);
+    pose.computeWorld(&skeleton);
 }
 
 
@@ -247,7 +282,8 @@ bool AnimPose::aimBone(const AnimSkeleton* skeleton, int boneIndex, float target
         return false;
     }
     const Quat desiredWorld = quatMul(delta, {bone.qx, bone.qy, bone.qz, bone.qw});
-    blendLocalRotation(local(boneIndex), worldToLocalRotation(skeleton, this, boneIndex, desiredWorld), weight);
+    const auto desiredLocal = worldToLocalRotation(skeleton, this, boneIndex, desiredWorld);
+    blendLocalRotation(local(boneIndex), desiredLocal, weight);
     computeWorld(skeleton);
     return true;
 }
@@ -259,12 +295,144 @@ bool AnimPose::solveTwoBoneIK(const AnimSkeleton* skeleton, int rootBone, int mi
     computeWorld(skeleton);
     const auto pole = world(midBone);
     return solveTwoBoneIKPoleImpl(skeleton, rootBone, midBone, tipBone, targetX, targetY, targetZ, pole.px, pole.py,
-                                  pole.pz, weight);
+                                  pole.pz, weight, {});
+}
+
+AnimIKStatus AnimPose::solveTwoBoneIKGoal(const AnimSkeleton& skeleton, int rootBone, int midBone, int tipBone,
+                                          const AnimIKGoal& goal, const AnimTwoBoneIKOptions& options) {
+    const auto validBone = [this](int bone) { return bone >= 0 && bone < getBoneCount(); };
+    if (!matchesSkeleton(skeleton) || !validBone(rootBone) || !validBone(midBone) || !validBone(tipBone) ||
+        skeleton.getParent(midBone) != rootBone || skeleton.getParent(tipBone) != midBone ||
+        !std::isfinite(options.startStretchRatio) || !std::isfinite(options.maxStretchRatio) ||
+        options.startStretchRatio < 0.f || options.startStretchRatio > 1.f || options.maxStretchRatio < 1.f)
+        return AnimIKStatus::InvalidInput;
+
+    const auto target = resolveIKGoal(*this, skeleton, goal);
+    if (!target) return AnimIKStatus::InvalidInput;
+    auto pole = world(midBone);
+    if (options.usePole)
+        target->space.transformPoint(options.poleX, options.poleY, options.poleZ, pole.px, pole.py, pole.pz);
+    for (float value : {pole.px, pole.py, pole.pz})
+        if (!std::isfinite(value)) return AnimIKStatus::InvalidInput;
+
+    if (goal.positionWeight > 0.f &&
+        !solveTwoBoneIKPoleImpl(&skeleton, rootBone, midBone, tipBone, target->x, target->y, target->z, pole.px,
+                                pole.py, pole.pz, goal.positionWeight, options))
+        return AnimIKStatus::DegenerateChain;
+
+    applyIKTipRotation(*this, skeleton, tipBone, target->rotation, goal.rotationWeight);
+    return AnimIKStatus::Applied;
+}
+
+AnimIKStatus AnimPose::solveFabrikGoal(const AnimSkeleton& skeleton, int rootBone, int tipBone, const AnimIKGoal& goal,
+                                       const AnimFabrikOptions& options) {
+    return solveFabrikGoalImpl(skeleton, rootBone, tipBone, goal, options, nullptr);
+}
+
+AnimIKStatus AnimPose::solveFabrikGoalImpl(const AnimSkeleton& skeleton, int rootBone, int tipBone,
+                                           const AnimIKGoal& goal, const AnimFabrikOptions& options, int* iterations) {
+    if (iterations) *iterations = 0;
+    const auto validBone = [this](int bone) { return bone >= 0 && bone < getBoneCount(); };
+    if (!matchesSkeleton(skeleton) || !validBone(rootBone) || !validBone(tipBone) || rootBone == tipBone ||
+        options.iterations < 1 || options.iterations > 256 || !std::isfinite(options.tolerance) ||
+        options.tolerance <= 0.f)
+        return AnimIKStatus::InvalidInput;
+
+    std::vector<int> chain;
+    for (int bone = tipBone; bone >= 0; bone = skeleton.getParent(bone)) {
+        chain.push_back(bone);
+        if (bone == rootBone) break;
+    }
+    if (chain.back() != rootBone) return AnimIKStatus::InvalidInput;
+    std::reverse(chain.begin(), chain.end());
+
+    const auto target = resolveIKGoal(*this, skeleton, goal);
+    if (!target) return AnimIKStatus::InvalidInput;
+    const auto position = [](const TransformTRS& t) -> ::ik::vec3 { return {t.px, t.py, t.pz}; };
+
+    if (goal.positionWeight > 0.f) {
+        ::ik::skeleton3d limb;
+        ::ik::ecs3d      state(static_cast<unsigned>(chain.size()));
+        auto*            segment = limb.root;
+        // Use chain-root-relative positions to keep the kernel independent of large parent translations.
+        const auto origin  = position(world(rootBone));
+        state.position_[0] = {0.f, 0.f, 0.f};
+        float chainLength  = 0.f;
+        for (size_t i = 1; i < chain.size(); ++i) {
+            state.position_[i] = position(world(chain[i])) - origin;
+            const auto  offset = state.position_[i] - state.position_[i - 1];
+            const float length = std::hypot(offset[0], offset[1], offset[2]);
+            if (!std::isfinite(length) || length < 1e-6f) return AnimIKStatus::DegenerateChain;
+            segment = segment->createBone(length);
+            chainLength += length;
+        }
+        const auto  desired       = ::ik::vec3{target->x, target->y, target->z} - origin;
+        const float desiredLength = std::hypot(desired[0], desired[1], desired[2]);
+        if (!std::isfinite(chainLength) || !std::isfinite(desiredLength)) return AnimIKStatus::InvalidInput;
+        // An exactly straight limb aimed along its own axis needs a bend seed to shorten.
+        if (chain.size() > 2 && desiredLength < chainLength - options.tolerance) {
+            const auto  axis    = ::ik::normalize(state.position_[1]);
+            const float epsilon = chainLength * 1e-5f;
+            const auto  onAxis  = [axis, epsilon](const ::ik::vec3& point) {
+                return ::ik::length(::ik::cross(axis, point)) <= epsilon;
+            };
+            if (onAxis(desired) && std::all_of(state.position_.begin() + 2, state.position_.end(), onAxis)) {
+                unsigned leastAligned = 0;
+                for (unsigned i = 1; i < 3; ++i)
+                    if (std::abs(axis[i]) < std::abs(axis[leastAligned])) leastAligned = i;
+                ::ik::vec3 reference{0.f, 0.f, 0.f};
+                reference[leastAligned] = 1.f;
+                const auto bend         = ::ik::normalize(::ik::cross(axis, reference));
+                state.position_[1]      = state.position_[1] + bend * (::ik::length(state.position_[1]) * .1f);
+            }
+        }
+        limb.topologicalSort();
+        ::ik::solver3d solver;
+        const auto     tip = static_cast<unsigned>(chain.size() - 1);
+        solver.setTolerance(options.tolerance).addTarget(tip, desired);
+        // The external solver exposes convergence but keeps its iteration counter private.
+        // Count one-pass solves only in the diagnostic path.
+        if (iterations) {
+            solver.setMaxIterations(1);
+            for (int pass = 0; pass < options.iterations; ++pass) {
+                ++*iterations;
+                if (solver.solveChain(limb, state, 0, tip)) break;
+            }
+        } else {
+            solver.setMaxIterations(static_cast<unsigned>(options.iterations));
+            solver.solveChain(limb, state, 0, tip);
+        }
+
+        std::vector<Quat> localRotations;
+        localRotations.reserve(chain.size() - 1);
+        Quat parentRotation;
+        if (const int parent = skeleton.getParent(rootBone); parent >= 0) {
+            const auto& t  = world(parent);
+            parentRotation = {t.qx, t.qy, t.qz, t.qw};
+        }
+        for (size_t i = 0; i + 1 < chain.size(); ++i) {
+            const auto& bone   = world(chain[i]);
+            const auto  before = position(world(chain[i + 1])) - position(bone);
+            const auto  after  = state.position_[i + 1] - state.position_[i];
+            Quat        delta;
+            if (!std::isfinite(after[0]) || !std::isfinite(after[1]) || !std::isfinite(after[2]) ||
+                !fromTo(before[0], before[1], before[2], after[0], after[1], after[2], delta))
+                return AnimIKStatus::DegenerateChain;
+            const Quat solved = quatMul(delta, {bone.qx, bone.qy, bone.qz, bone.qw});
+            localRotations.push_back(quatMul(quatInverse(parentRotation), solved));
+            parentRotation = solved;
+        }
+        for (size_t i = 0; i < localRotations.size(); ++i)
+            blendLocalRotation(local(chain[i]), localRotations[i], goal.positionWeight);
+        computeWorld(&skeleton);
+    }
+    applyIKTipRotation(*this, skeleton, tipBone, target->rotation, goal.rotationWeight);
+    return AnimIKStatus::Applied;
 }
 
 bool AnimPose::solveTwoBoneIKPoleImpl(const AnimSkeleton* skeleton, int rootBone, int midBone, int tipBone,
                                       float targetX, float targetY, float targetZ, float poleX, float poleY,
-                                      float poleZ, float weight) {
+                                      float poleZ, float weight, const AnimTwoBoneIKOptions& options) {
     if (!skeleton) throw Exception("AnimPose.solveTwoBoneIK: skeleton is null");
     requireBone(rootBone);
     requireBone(midBone);
@@ -284,7 +452,7 @@ bool AnimPose::solveTwoBoneIKPoleImpl(const AnimSkeleton* skeleton, int rootBone
     };
     const Vector a = position(world(rootBone)), b = position(world(midBone)), c = position(world(tipBone));
     const Vector ab = sub(b, a), bc = sub(c, b);
-    const double upper = std::sqrt(dot(ab, ab)), lower = std::sqrt(dot(bc, bc));
+    double       upper = std::sqrt(dot(ab, ab)), lower = std::sqrt(dot(bc, bc));
     if (upper < 1e-7 || lower < 1e-7) return false;
     Vector direction = sub(Vector{targetX, targetY, targetZ}, a);
     double distance  = std::sqrt(dot(direction, direction));
@@ -299,6 +467,11 @@ bool AnimPose::solveTwoBoneIKPoleImpl(const AnimSkeleton* skeleton, int rootBone
     for (auto& value : direction) value /= distance;
     const double requested =
         std::sqrt(dot(sub(Vector{targetX, targetY, targetZ}, a), sub(Vector{targetX, targetY, targetZ}, a)));
+    const double originalLength = upper + lower;
+    const double stretch        = std::min(double(options.maxStretchRatio),
+                                           1.0 + std::max(0.0, requested / originalLength - options.startStretchRatio));
+    upper *= stretch;
+    lower *= stretch;
     const double reach     = std::clamp(requested, std::max(std::abs(upper - lower), 1e-7), upper + lower);
     const double along     = (upper * upper - lower * lower + reach * reach) / (2 * reach);
     const double height    = std::sqrt(std::max(upper * upper - along * along, 0.0));
@@ -335,6 +508,15 @@ bool AnimPose::solveTwoBoneIKPoleImpl(const AnimSkeleton* skeleton, int rootBone
     const auto root = world(rootBone);
     const Quat rootRotation =
         worldToLocalRotation(skeleton, this, rootBone, quatMul(delta, {root.qx, root.qy, root.qz, root.qw}));
+    const auto originalTip = local(tipBone);
+    if (stretch > 1.0) {
+        for (int bone : {midBone, tipBone}) {
+            auto& transform = local(bone);
+            transform.px    = float(transform.px * stretch);
+            transform.py    = float(transform.py * stretch);
+            transform.pz    = float(transform.pz * stretch);
+        }
+    }
     blendLocalRotation(local(rootBone), rootRotation, 1.f);
     computeWorld(skeleton);
     const auto mid = world(midBone), end = world(tipBone);
@@ -347,6 +529,16 @@ bool AnimPose::solveTwoBoneIKPoleImpl(const AnimSkeleton* skeleton, int rootBone
     const auto solvedRoot = local(rootBone), solvedMid = local(midBone);
     local(rootBone) = originalRoot;
     local(midBone)  = originalMid;
+    local(tipBone)  = originalTip;
+    if (stretch > 1.0) {
+        const double blendedStretch = 1.0 + (stretch - 1.0) * clampf(weight, 0.f, 1.f);
+        for (int bone : {midBone, tipBone}) {
+            auto& transform = local(bone);
+            transform.px    = float(transform.px * blendedStretch);
+            transform.py    = float(transform.py * blendedStretch);
+            transform.pz    = float(transform.pz * blendedStretch);
+        }
+    }
     blendLocalRotation(local(rootBone), {solvedRoot.qx, solvedRoot.qy, solvedRoot.qz, solvedRoot.qw}, weight);
     blendLocalRotation(local(midBone), {solvedMid.qx, solvedMid.qy, solvedMid.qz, solvedMid.qw}, weight);
     computeWorld(skeleton);

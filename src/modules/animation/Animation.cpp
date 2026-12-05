@@ -40,6 +40,8 @@
 #include <Poco/JSON/Object.h>
 #include "common/Exception.h"
 #include "common/Profile.h"
+#include "common/SquirrelBindContext.h"
+#include "common/Value.h"
 #include "data/DataModule.h"
 #include "data/JsonDocument.h"
 #include "filesystem/FileData.h"
@@ -762,6 +764,30 @@ void Animation::expose(ssq::Table &table) {
 
     exposeAnimClipBindings(table);
 
+    auto ikGoal = table.addClass("AnimIKGoal", ssq::Class::Ctor<AnimIKGoal()>());
+    ikGoal.addVar("spaceBone", &AnimIKGoal::spaceBone);
+    ikGoal.addVar("x", &AnimIKGoal::x);
+    ikGoal.addVar("y", &AnimIKGoal::y);
+    ikGoal.addVar("z", &AnimIKGoal::z);
+    ikGoal.addVar("qx", &AnimIKGoal::qx);
+    ikGoal.addVar("qy", &AnimIKGoal::qy);
+    ikGoal.addVar("qz", &AnimIKGoal::qz);
+    ikGoal.addVar("qw", &AnimIKGoal::qw);
+    ikGoal.addVar("positionWeight", &AnimIKGoal::positionWeight);
+    ikGoal.addVar("rotationWeight", &AnimIKGoal::rotationWeight);
+
+    auto ikOptions = table.addClass("AnimTwoBoneIKOptions", ssq::Class::Ctor<AnimTwoBoneIKOptions()>());
+    ikOptions.addVar("usePole", &AnimTwoBoneIKOptions::usePole);
+    ikOptions.addVar("poleX", &AnimTwoBoneIKOptions::poleX);
+    ikOptions.addVar("poleY", &AnimTwoBoneIKOptions::poleY);
+    ikOptions.addVar("poleZ", &AnimTwoBoneIKOptions::poleZ);
+    ikOptions.addVar("startStretchRatio", &AnimTwoBoneIKOptions::startStretchRatio);
+    ikOptions.addVar("maxStretchRatio", &AnimTwoBoneIKOptions::maxStretchRatio);
+
+    auto fabrikOptions = table.addClass("AnimFabrikOptions", ssq::Class::Ctor<AnimFabrikOptions()>());
+    fabrikOptions.addVar("iterations", &AnimFabrikOptions::iterations);
+    fabrikOptions.addVar("tolerance", &AnimFabrikOptions::tolerance);
+
     auto pose = table.addClass<AnimPose>(
         "AnimPose", std::function<AnimPose *()>([]() -> AnimPose * { return nullptr; }), true);
     pose.addFunc("resize", &AnimPose::resize);
@@ -812,6 +838,8 @@ void Animation::expose(ssq::Table &table) {
     constraints.addFunc("getSkeleton", &AnimConstraintStack::getSkeleton);
     constraints.addFunc("addAim", &AnimConstraintStack::addAim);
     constraints.addFunc("addTwoBoneIK", &AnimConstraintStack::addTwoBoneIK);
+    constraints.addFunc("addTwoBoneIKGoal", &AnimConstraintStack::addTwoBoneIKGoal);
+    constraints.addFunc("addFabrikGoal", &AnimConstraintStack::addFabrikGoal);
     constraints.addFunc("addFootIK", &AnimConstraintStack::addFootIK);
     constraints.addFunc("apply", &AnimConstraintStack::apply);
 
@@ -924,6 +952,43 @@ void Animation::expose(ssq::Table &table) {
     graph.addFunc("addAdditive", &AnimGraph::addAdditive);
     graph.addFunc("addLayer", &AnimGraph::addLayer);
     graph.addFunc("addOneShot", &AnimGraph::addOneShot);
+    const script::BindContext graphBind{table.getHandle(), "animation.graph"};
+    graph.addFunc("addFullBodyIK", [graphBind](AnimGraph *self, int child, int root, const std::string &rootMode,
+                                               int iterations, float maxRootOffset) {
+        AnimFullBodyOptions options;
+        if (rootMode == "fixed")
+            options.rootMode = AnimIKRootMode::Fixed;
+        else if (rootMode == "rotationOnly")
+            options.rootMode = AnimIKRootMode::RotationOnly;
+        else if (rootMode == "free")
+            options.rootMode = AnimIKRootMode::Free;
+        else
+            return graphBind.failInvalid("unknown Full Body IK root mode");
+        options.iterations    = iterations;
+        options.maxRootOffset = maxRootOffset;
+        return script::projectResult(graphBind.vm(), self->addFullBodyIK(child, root, options),
+                                     [](int node) { return Value(std::int64_t(node)); });
+    });
+    graph.addFunc(
+        "setFullBodyIKGoal", [graphBind](AnimGraph *self, int node, int bone, const AnimIKGoal *goal, float influence) {
+            if (!goal) return graphBind.failInvalid("Full Body IK goal is required");
+            return script::projectResult(graphBind.vm(), self->setFullBodyIKGoal(node, bone, *goal, influence));
+        });
+    graph.addFunc("clearFullBodyIKGoals", [graphBind](AnimGraph *self, int node) {
+        return script::projectResult(graphBind.vm(), self->clearFullBodyIKGoals(node));
+    });
+    graph.addFunc("getFullBodyIKReport", [graphBind](AnimGraph *self, int node) {
+        return script::projectResult(graphBind.vm(), self->getFullBodyIKReport(node), [](AnimFullBodyReport report) {
+            auto goals = Value::array({});
+            for (const auto &goal : report.goals)
+                goals.pushBack(Value::object({{"bone", std::int64_t(goal.bone)},
+                                              {"positionError", goal.positionError},
+                                              {"rotationErrorRadians", goal.rotationErrorRadians}}));
+            return Value::object({{"iterations", std::int64_t(report.iterations)},
+                                  {"converged", report.converged},
+                                  {"goals", std::move(goals)}});
+        });
+    });
     graph.addFunc("addBlendSpace1D", &AnimGraph::addBlendSpace1D);
     graph.addFunc("addBlendSpace2D", &AnimGraph::addBlendSpace2D);
     graph.addFunc("addBlendSpace1DPoint", &AnimGraph::addBlendSpace1DPoint);

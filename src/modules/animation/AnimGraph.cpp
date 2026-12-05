@@ -86,6 +86,77 @@ int AnimGraph::addOneShot(int base, int shot, float fadeIn, float fadeOut) {
     n.fadeOut    = fadeOut;
     return id;
 }
+namespace {
+template <class T>
+Result<T> invalidFullBodyGraph(std::string message) {
+    return Result<T>::failure(
+        Diagnostic::error(DiagnosticCode::InvalidArgument, std::move(message), "AnimGraph.fullBodyIK"));
+}
+}  // namespace
+
+Result<int> AnimGraph::addFullBodyIK(int child, int rootBone, const AnimFullBodyOptions& options) {
+    if (child < 0 || child >= getNodeCount() || rootBone < 0 || rootBone >= skeleton_->getBoneCount() ||
+        options.iterations < 1 || options.iterations > 256 || !std::isfinite(options.positionTolerance) ||
+        options.positionTolerance <= 0.f || !std::isfinite(options.rotationTolerance) ||
+        options.rotationTolerance <= 0.f || !std::isfinite(options.maxRootOffset) || options.maxRootOffset < 0.f ||
+        (options.rootMode != AnimIKRootMode::Fixed && options.rootMode != AnimIKRootMode::RotationOnly &&
+         options.rootMode != AnimIKRootMode::Free))
+        return invalidFullBodyGraph<int>("invalid Full Body IK child, root or options");
+    auto state     = std::make_unique<FullBodyState>();
+    state->root    = rootBone;
+    state->options = options;
+    const int id   = addNode(Kind::FullBodyIK);
+    auto&     node = nodes_[static_cast<size_t>(id)];
+    node.a         = child;
+    node.fullBody  = std::move(state);
+    return Result<int>::success(id);
+}
+
+Result<void> AnimGraph::setFullBodyIKGoal(int node, int bone, const AnimIKGoal& target, float influence) {
+    if (node < 0 || node >= getNodeCount() || !nodes_[static_cast<size_t>(node)].fullBody)
+        return invalidFullBodyGraph<void>("node is not Full Body IK");
+    auto& state = *nodes_[static_cast<size_t>(node)].fullBody;
+    if (bone < 0 || bone >= skeleton_->getBoneCount() || target.spaceBone < -1 ||
+        target.spaceBone >= skeleton_->getBoneCount() || influence <= 0.f)
+        return invalidFullBodyGraph<void>("invalid Full Body IK goal bone, space or influence");
+    for (float value : {target.x, target.y, target.z, target.positionWeight, target.rotationWeight, influence})
+        if (!std::isfinite(value)) return invalidFullBodyGraph<void>("nonfinite Full Body IK goal");
+    if (target.rotationWeight > 0.f) {
+        const double length = std::hypot(std::hypot(double(target.qx), double(target.qy)),
+                                         std::hypot(double(target.qz), double(target.qw)));
+        if (!std::isfinite(length) || length < 1e-7) return invalidFullBodyGraph<void>("invalid goal rotation");
+    }
+    int parent = bone;
+    while (parent >= 0 && parent != state.root) parent = skeleton_->getParent(parent);
+    if (parent != state.root) return invalidFullBodyGraph<void>("effector must descend from the IK root");
+    const AnimFullBodyGoal goal{bone, target, influence};
+    auto                   existing =
+        std::find_if(state.goals.begin(), state.goals.end(), [bone](const auto& item) { return item.bone == bone; });
+    if (existing != state.goals.end()) {
+        *existing = goal;
+    } else {
+        if (state.goals.size() == 32) return invalidFullBodyGraph<void>("Full Body IK goal capacity exceeded");
+        state.goals.push_back(goal);
+    }
+    return Result<void>::success();
+}
+
+Result<void> AnimGraph::clearFullBodyIKGoals(int node) {
+    if (node < 0 || node >= getNodeCount() || !nodes_[static_cast<size_t>(node)].fullBody)
+        return invalidFullBodyGraph<void>("node is not Full Body IK");
+    nodes_[static_cast<size_t>(node)].fullBody->goals.clear();
+    return Result<void>::success();
+}
+
+Result<AnimFullBodyReport> AnimGraph::getFullBodyIKReport(int node) const {
+    if (node < 0 || node >= getNodeCount() || !nodes_[static_cast<size_t>(node)].fullBody)
+        return invalidFullBodyGraph<AnimFullBodyReport>("node is not Full Body IK");
+    const auto& state = *nodes_[static_cast<size_t>(node)].fullBody;
+    if (state.error) return Result<AnimFullBodyReport>::failure(*state.error);
+    if (!state.report) return invalidFullBodyGraph<AnimFullBodyReport>("Full Body IK node has not been evaluated");
+    return Result<AnimFullBodyReport>::success(*state.report);
+}
+
 int AnimGraph::addBlendSpace1D() { return addNode(Kind::BlendSpace1D); }
 int AnimGraph::addBlendSpace2D() { return addNode(Kind::BlendSpace2D); }
 
@@ -266,6 +337,28 @@ const AnimPose& AnimGraph::evaluate(int id) {
                 if (node.fadeIn > 0.f) w = std::min(w, node.time / node.fadeIn);
                 if (node.fadeOut > 0.f) w = std::min(w, (duration - node.time) / node.fadeOut);
                 blendMasked(node.cache, base, evaluate(node.b), clampf(w, 0.f, 1.f), &node.mask);
+            }
+            break;
+        }
+        case Kind::FullBodyIK: {
+            const auto& base  = evaluate(node.a);
+            auto&       state = *node.fullBody;
+            state.error.reset();
+            state.report.reset();
+            node.cache.copyFrom(&base);
+            if (node.weight <= 0.f || state.goals.empty()) {
+                state.report = AnimFullBodyReport{0, true, {}};
+                break;
+            }
+            auto solved = solveFullBodyIK(node.cache, *skeleton_, state.root, state.goals, {}, state.options);
+            if (solved.ok()) {
+                state.report = std::move(solved).takeValue();
+                if (node.weight < 1.f) {
+                    node.scratch.copyFrom(&node.cache);
+                    blendMasked(node.cache, base, node.scratch, node.weight, nullptr);
+                }
+            } else {
+                state.error = solved.status();
             }
             break;
         }
