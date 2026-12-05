@@ -1,4 +1,7 @@
 #pragma once
+
+#include <cstdint>
+#include <optional>
 #include "common/Export.h"
 
 
@@ -73,6 +76,12 @@ public:
      * World values readable via getWorld* after this call.
      */
     void computeWorld(const AnimSkeleton* skeleton);
+    /** @brief Check bone count and any known local-pose topology against a skeleton. */
+    [[nodiscard]] bool matchesSkeleton(const AnimSkeleton &skeleton) const noexcept;
+    /** @brief Whether world transforms are current for the last evaluated topology. */
+    [[nodiscard]] bool hasCurrentWorld() const noexcept { return worldCurrent_; }
+    /** @brief Fingerprint recorded by computeWorld(), meaningful when hasCurrentWorld(). */
+    [[nodiscard]] std::uint64_t worldTopologyFingerprint() const noexcept { return worldTopologyFingerprint_; }
 
     /**
      * @brief Rotate a bone so its local +Z axis aims at a world-space target.
@@ -137,7 +146,7 @@ public:
     /** @brief Write 16 floats (column-major) into out16 (must not be null). */
     void  getWorldMatrix(int boneIndex, float *out16) const;
 
-    /** @brief Local. */
+    /** @brief Edit local transform. Finish edits before computing world transforms again. */
     TransformTRS       &local(int boneIndex);
     /** @brief Local. */
     const TransformTRS &local(int boneIndex) const;
@@ -145,12 +154,17 @@ public:
     const TransformTRS &world(int boneIndex) const;
 
 private:
+    friend class AnimClip;
+    friend class AnimSkeleton;
+    std::optional<std::uint64_t> localTopologyFingerprint_;
     void requireBone(int boneIndex) const;
     bool solveTwoBoneIKPoleImpl(const AnimSkeleton* skeleton, int rootBone, int midBone, int tipBone, float targetX,
                                 float targetY, float targetZ, float poleX, float poleY, float poleZ, float weight);
 
     std::vector<TransformTRS> locals_;
     std::vector<TransformTRS> worlds_;
+    std::uint64_t             worldTopologyFingerprint_ = 0;
+    bool                      worldCurrent_             = false;
 };
 
 }  // namespace eve::animation

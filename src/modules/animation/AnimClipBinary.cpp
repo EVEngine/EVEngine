@@ -9,7 +9,7 @@
 #include "animation/AnimClip.h"
 #include "animation/AnimParallelInternal.h"
 #include "animation/AnimSkeleton.h"
-#include "common/Utf8Validation.h"
+#include "animation/AnimationBinaryReaderInternal.h"
 
 namespace eve::animation {
 class AnimClipBinaryAccess {
@@ -42,45 +42,7 @@ public:
         }
     }
 };
-namespace {
-class Reader {
-public:
-    explicit Reader(std::span<const std::byte> input) : data(input) {}
-    std::uint32_t integer() {
-        require(4);
-        std::uint32_t value = 0;
-        if constexpr (std::endian::native == std::endian::little) {
-            std::memcpy(&value, data.data() + offset, 4);
-            offset += 4;
-        } else {
-            for (int i = 0; i < 4; ++i) value |= std::to_integer<std::uint32_t>(data[offset++]) << (i * 8);
-        }
-        return value;
-    }
-    float number() {
-        const float value = std::bit_cast<float>(integer());
-        if (!std::isfinite(value)) throw std::runtime_error("nonfinite track value");
-        return value;
-    }
-    std::string string() {
-        const auto length = integer();
-        if (length == 0 || length > 4096) throw std::runtime_error("invalid track name length");
-        require(length);
-        std::string value(reinterpret_cast<const char*>(data.data() + offset), length);
-        offset += length;
-        if (!eve::isValidUtf8(value, eve::Utf8NullPolicy::Reject)) throw std::runtime_error("invalid UTF-8 name");
-        return value;
-    }
-    void require(std::size_t count) const {
-        if (count > data.size() - offset) throw std::runtime_error("truncated animation tracks");
-    }
-    bool finished() const { return offset == data.size(); }
-
-private:
-    std::span<const std::byte> data;
-    std::size_t                offset = 0;
-};
-}  // namespace
+using detail::AnimationBinaryReader;
 
 eve::Result<int> loadAnimationTrackBatch(std::span<const AnimationTrackInput> inputs, const AnimSkeleton& skeleton,
                                          int workerCount) {
@@ -97,6 +59,7 @@ eve::Result<int> loadAnimationTrackBatch(std::span<const AnimationTrackInput> in
                     throw std::runtime_error("duplicate animation batch destination");
         }
         std::vector<AnimClip> candidates(inputs.size());
+        for (std::size_t i = 0; i < inputs.size(); ++i) candidates[i].setName(inputs[i].destination.get().getName());
         const int             workers = detail::parallelAnimationItems(inputs.size(), workerCount, [&](std::size_t i) {
             auto loaded = loadAnimationTracks(candidates[i], inputs[i].bytes, skeleton);
             if (!loaded.ok()) throw std::runtime_error(loaded.status().describe());
@@ -112,8 +75,12 @@ eve::Result<int> loadAnimationTrackBatch(std::span<const AnimationTrackInput> in
 eve::Result<void> loadAnimationTracks(AnimClip& destination, std::span<const std::byte> bytes,
                                       const AnimSkeleton& skeleton) {
     try {
+        constexpr std::string_view cookedMagic("EVANIM\0\1", 8);
+        if (bytes.size() >= cookedMagic.size() &&
+            std::memcmp(bytes.data(), cookedMagic.data(), cookedMagic.size()) == 0)
+            return loadCookedAnimationClip(destination, bytes, skeleton, destination.getName());
         if (bytes.size() > 128 * 1024 * 1024) throw std::runtime_error("animation track file exceeds 128 MiB limit");
-        Reader reader(bytes);
+        AnimationBinaryReader reader(bytes);
         if (reader.integer() != 0x43415645 || reader.integer() != 1)
             throw std::runtime_error("unsupported animation track schema");
         const auto count = reader.integer();
@@ -159,6 +126,99 @@ eve::Result<void> loadAnimationTracks(AnimClip& destination, std::span<const std
     } catch (const std::exception& error) {
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, error.what(),
                                                                  "animation-tracks", {}, "animation"));
+    }
+}
+
+Result<std::unique_ptr<AnimSkeleton>> decodeCookedSkeleton(std::span<const std::byte> bytes) {
+    try {
+        constexpr std::string_view magic("EVSKEL\0\1", 8);
+        if (bytes.size() < 12 || bytes.size() > 128U * 1024U * 1024U ||
+            std::memcmp(bytes.data(), magic.data(), magic.size()) != 0)
+            throw std::runtime_error("unsupported cooked skeleton schema or size");
+        AnimationBinaryReader reader(bytes);
+        reader.skip(magic.size());
+        const auto count = reader.integer();
+        if (count == 0 || count > 65535U) throw std::runtime_error("invalid cooked skeleton bone count");
+        reader.require(static_cast<std::size_t>(count) * 49U);
+        auto skeleton = std::make_unique<AnimSkeleton>();
+        for (std::uint32_t index = 0; index < count; ++index) {
+            const auto parent = reader.integer();
+            if (parent != UINT32_MAX && parent >= index)
+                throw std::runtime_error("cooked skeleton parent must precede its child");
+            const int   bone = skeleton->addBone(reader.string(), parent == UINT32_MAX ? -1 : static_cast<int>(parent));
+            const float px = reader.number(), py = reader.number(), pz = reader.number();
+            const float qx = reader.number(), qy = reader.number(), qz = reader.number(), qw = reader.number();
+            const float sx = reader.number(), sy = reader.number(), sz = reader.number();
+            const float norm = qx * qx + qy * qy + qz * qz + qw * qw;
+            if (!std::isfinite(norm) || norm < 1e-12f) throw std::runtime_error("invalid cooked bind rotation");
+            skeleton->setBindPosition(bone, px, py, pz);
+            skeleton->setBindRotation(bone, qx, qy, qz, qw);
+            skeleton->setBindScale(bone, sx, sy, sz);
+        }
+        if (!reader.finished()) throw std::runtime_error("unexpected cooked skeleton data");
+        return Result<std::unique_ptr<AnimSkeleton>>::success(std::move(skeleton));
+    } catch (const std::exception& error) {
+        return Result<std::unique_ptr<AnimSkeleton>>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, error.what(), "animation.cooked-skeleton"));
+    }
+}
+
+Result<void> loadCookedAnimationClip(AnimClip& destination, std::span<const std::byte> bytes,
+                                     const AnimSkeleton& skeleton, std::string name) {
+    try {
+        constexpr std::string_view magic("EVANIM\0\1", 8);
+        if (bytes.size() < 28 || bytes.size() > 128U * 1024U * 1024U ||
+            std::memcmp(bytes.data(), magic.data(), magic.size()) != 0)
+            throw std::runtime_error("unsupported cooked animation schema or size");
+        AnimationBinaryReader reader(bytes);
+        reader.skip(magic.size());
+        const float duration = reader.number(), rate = reader.number();
+        const auto  loop = reader.integer(), markers = reader.integer(), tracks = reader.integer();
+        if (duration < 0.f || rate <= 0.f || loop > 1 || markers > 65535U ||
+            tracks > static_cast<std::uint32_t>(skeleton.getBoneCount()))
+            throw std::runtime_error("invalid cooked animation settings");
+        AnimClip candidate(std::move(name));
+        candidate.setDuration(duration);
+        candidate.setSampleRate(rate);
+        candidate.setLoop(loop != 0);
+        for (std::uint32_t i = 0; i < markers; ++i) {
+            const float time = reader.number();
+            if (time < 0.f || time > duration) throw std::runtime_error("invalid cooked marker time");
+            candidate.addSyncMarker(time, reader.string());
+        }
+        std::vector<bool> seen(static_cast<std::size_t>(skeleton.getBoneCount()));
+        for (std::uint32_t track = 0; track < tracks; ++track) {
+            const auto bone = reader.integer();
+            if (bone >= seen.size() || seen[bone]) throw std::runtime_error("invalid or duplicate cooked bone track");
+            seen[bone]                   = true;
+            const std::uint32_t counts[] = {reader.integer(), reader.integer(), reader.integer()};
+            for (int kind = 0; kind < 3; ++kind) {
+                const auto count    = counts[kind];
+                const bool rotation = kind == 1;
+                if (count > 1'000'000U) throw std::runtime_error("too many cooked animation keys");
+                reader.require(static_cast<std::size_t>(count) * (rotation ? 20U : 16U));
+                AnimClipBinaryAccess::resize(candidate, static_cast<int>(bone), kind, count);
+                float previous = -1.f;
+                for (std::uint32_t key = 0; key < count; ++key) {
+                    const float time = reader.number();
+                    if (time < 0.f || time > duration || time <= previous)
+                        throw std::runtime_error("invalid cooked key time order");
+                    previous      = time;
+                    const float x = reader.number(), y = reader.number(), z = reader.number();
+                    const float w    = rotation ? reader.number() : 1.f;
+                    const float norm = x * x + y * y + z * z + w * w;
+                    if (rotation && (!std::isfinite(norm) || norm < 1e-12f))
+                        throw std::runtime_error("invalid cooked key rotation");
+                    AnimClipBinaryAccess::write(candidate, static_cast<int>(bone), kind, key, time, x, y, z, w);
+                }
+            }
+        }
+        if (!reader.finished()) throw std::runtime_error("unexpected cooked animation data");
+        destination.adopt(candidate);
+        return Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
+    } catch (const std::exception& error) {
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, error.what(), "animation.cooked-clip"));
     }
 }
 }  // namespace eve::animation

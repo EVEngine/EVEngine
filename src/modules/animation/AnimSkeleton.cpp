@@ -26,6 +26,15 @@ int AnimSkeleton::addBone(const std::string &name, int parentIndex) {
     b.parent = parentIndex;
     b.bind   = TransformTRS::identity();
     bones_.push_back(b);
+    auto mix = [this](std::uint32_t value) {
+        for (int byte = 0; byte < 4; ++byte) {
+            topologyFingerprint_ ^= (value >> (8 * byte)) & 0xffu;
+            topologyFingerprint_ *= 1099511628211ull;
+        }
+    };
+    mix(static_cast<std::uint32_t>(parentIndex));
+    mix(static_cast<std::uint32_t>(name.size()));
+    for (unsigned char byte : name) mix(byte);
     return static_cast<int>(bones_.size()) - 1;
 }
 
@@ -132,6 +141,7 @@ const TransformTRS &AnimSkeleton::bindLocal(int boneIndex) const {
 void AnimSkeleton::applyBindPose(AnimPose *pose) const {
     if (!pose) throw Exception("AnimSkeleton.applyBindPose: pose is null");
     pose->resize(getBoneCount());
+    pose->localTopologyFingerprint_ = topologyFingerprint();
     for (int i = 0; i < getBoneCount(); ++i) {
         pose->local(i) = bones_[static_cast<size_t>(i)].bind;
     }
