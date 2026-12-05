@@ -92,7 +92,6 @@ CORE_SEEDS = {
         "orders",
         "schema",
         "social",
-        "statepatch",
         "tags",
         "transaction",
         "economy",
