@@ -1503,6 +1503,8 @@ TEST_CASE("editor.decal.properties_are_reversible_persistent_and_gizmo_ready") {
     REQUIRE(target.applyDomainOperation(undo).ok());
     CHECK_EQ(*target.value("projection.size")->getIf<double>(), 0.5);
     REQUIRE(set(target, "texture.albedo", "textures/scorch.png").ok());
+    REQUIRE(set(target, "receiver.mask", int64_t{4}).ok());
+    REQUIRE(set(target, "decal.sortOrder", int64_t{-25}).ok());
     auto gizmo = DecalGizmoPreviewService().build(target);
     CHECK_EQ(static_cast<int>(gizmo.status), static_cast<int>(EditorStatus::Applied));
     REQUIRE_EQ(gizmo.primitives.size(), static_cast<std::size_t>(2));
@@ -1510,6 +1512,8 @@ TEST_CASE("editor.decal.properties_are_reversible_persistent_and_gizmo_ready") {
     DecalDocumentTarget restored("copy");
     REQUIRE(restored.loadSnapshot(target.snapshotValue()).ok());
     CHECK_EQ(*restored.value("texture.albedo")->getIf<std::string>(), std::string("textures/scorch.png"));
+    CHECK_EQ(*restored.value("receiver.mask")->getIf<int64_t>(), int64_t{4});
+    CHECK_EQ(*restored.value("decal.sortOrder")->getIf<int64_t>(), int64_t{-25});
 }
 
 TEST_CASE("editor.decal.snapshot_is_atomic_and_rejects_projection_rules") {
@@ -1537,12 +1541,16 @@ TEST_CASE("editor.decal.v1_snapshot_migrates_with_pom_disabled") {
     values->erase("projection.parallaxScale");
     values->erase("projection.parallaxMinLayers");
     values->erase("projection.parallaxMaxLayers");
+    values->erase("receiver.mask");
+    values->erase("decal.sortOrder");
     DecalDocumentTarget restored("restored");
     REQUIRE(restored.loadSnapshot(legacy).ok());
     CHECK_EQ(*restored.value("projection.parallaxScale")->getIf<double>(), 0.0);
     CHECK_EQ(*restored.value("projection.parallaxMinLayers")->getIf<double>(), 8.0);
     CHECK_EQ(*restored.value("projection.parallaxMaxLayers")->getIf<double>(), 24.0);
     CHECK_EQ(*restored.value("projection.edgeFadeWidth")->getIf<double>(), 0.06);
+    CHECK_EQ(*restored.value("receiver.mask")->getIf<int64_t>(), int64_t{255});
+    CHECK_EQ(*restored.value("decal.sortOrder")->getIf<int64_t>(), int64_t{0});
 }
 
 TEST_CASE("editor.decal.v2_snapshot_accepts_world_projection_upgrade") {
@@ -1576,6 +1584,40 @@ TEST_CASE("editor.decal.v2_and_v3_snapshots_fill_missing_pom_fields") {
     }
 }
 
+TEST_CASE("editor.decal.mesh_references_roundtrip_and_v5_defaults_to_projection") {
+    DecalDocumentTarget document("mesh-decal");
+    auto legacy = document.snapshotValue();
+    auto* root = legacy.getIf<EditorValue::Object>();
+    (*root)["schemaVersion"] = int64_t{5};
+    auto* values = (*root)["values"].getIf<EditorValue::Object>();
+    values->erase("mesh.target");
+    for (const char* path : kMeshLodProperties) values->erase(path);
+
+    REQUIRE(document.loadSnapshot(legacy).ok());
+    CHECK(document.value("mesh.target")->getIf<std::string>()->empty());
+    CHECK(!set(document, "mesh.lod1", "meshes/scorch-low").ok());
+    REQUIRE(set(document, "mesh.target", "scene/car").ok());
+    REQUIRE(set(document, "mesh.lod1", "meshes/scorch-low").ok());
+    CHECK(!set(document, "mesh.target", "").ok());
+
+    DecalDocumentTarget restored("restored-mesh-decal");
+    REQUIRE(restored.loadSnapshot(document.snapshotValue()).ok());
+    CHECK_EQ(*restored.value("mesh.target")->getIf<std::string>(), std::string("scene/car"));
+    CHECK_EQ(*restored.value("mesh.lod1")->getIf<std::string>(), std::string("meshes/scorch-low"));
+    CHECK(restored.value("mesh.lod0")->getIf<std::string>()->empty());
+    CHECK(DecalGizmoPreviewService().build(restored).primitives.empty());
+
+    auto& manager = eve::decal::DecalManager::inst();
+    DecalRuntimeBinding binding(&manager, nullptr);
+    DecalPublishingTarget publishing("published-mesh", &binding);
+    REQUIRE(publishing.loadSnapshot(legacy).ok());
+    const int previousId = binding.runtimeId();
+    CHECK(!publishing.loadSnapshot(document.snapshotValue()).ok());
+    CHECK_EQ(binding.runtimeId(), previousId);
+    CHECK(publishing.authoringTarget().value("mesh.target")->getIf<std::string>()->empty());
+    REQUIRE(binding.clear().ok());
+}
+
 TEST_CASE("editor.decal.runtime_replacement_resolves_assets_before_atomic_generation_swap") {
     auto& manager = eve::decal::DecalManager::inst();
     manager.clearAll();
@@ -1601,6 +1643,8 @@ TEST_CASE("editor.decal.runtime_replacement_resolves_assets_before_atomic_genera
     REQUIRE(set(target, "projection.mode", "world").ok());
     REQUIRE(set(target, "projection.parallaxScale", 0.05).ok());
     REQUIRE(set(target, "projection.edgeFadeWidth", 0.12).ok());
+    REQUIRE(set(target, "receiver.mask", int64_t{12}).ok());
+    REQUIRE(set(target, "decal.sortOrder", int64_t{99}).ok());
     REQUIRE(binding.publish(target).ok());
     CHECK(binding.runtimeId() != first);
     CHECK_EQ(manager.count(), 1);
@@ -1608,6 +1652,8 @@ TEST_CASE("editor.decal.runtime_replacement_resolves_assets_before_atomic_genera
     CHECK_EQ(manager.instances()[0].projectionMode, 3);
     CHECK_EQ(manager.instances()[0].parallaxScale, 0.05f);
     CHECK_EQ(manager.instances()[0].edgeFadeWidth, 0.12f);
+    CHECK_EQ(manager.instances()[0].receiverMask, uint8_t{12});
+    CHECK_EQ(manager.instances()[0].sortOrder, 99);
     REQUIRE(binding.clear().ok());
     CHECK_EQ(manager.count(), 0);
 }

@@ -1,15 +1,17 @@
 #pragma once
 
+#include "common/ECS.h"
 #include "editing/EditingGizmo.h"
 #include "editing/EditingProperty.h"
 #include "editing/EditingTargetOperations.h"
 #include "editing/EditableTarget.h"
 
+#include <array>
 #include <map>
 #include <string>
 #include <utility>
 
-namespace eve::graphics { class Texture; }
+namespace eve::graphics { class Mesh; class Texture; }
 namespace eve::decal { class DecalManager; }
 
 namespace eve::decal_editing {
@@ -25,7 +27,9 @@ using editing::Result;
 using EditorStatus=editing::Status; using EditorValue=editing::Value; using EditorDiagnostic=editing::Diagnostic;
 using EditorGizmoSnapshot=editing::GizmoSnapshot; using EditorGizmoPrimitive=editing::GizmoPrimitive;
 
-/** @brief Stable, serializable authoring document for one projected decal. */
+inline constexpr std::array kMeshLodProperties{"mesh.lod0", "mesh.lod1", "mesh.lod2", "mesh.lod3"};
+
+/** @brief Stable, serializable authoring document for one decal. */
 class EVENGINE_API_DOMAINS DecalDocumentTarget final : public ::eve::editing::EditableTargetState,
                                                        public virtual IEditableTarget,
                                                        public IDomainOperationTarget,
@@ -62,9 +66,11 @@ public:
     const EditorValue* value(const std::string& path) const;
     /** @brief Validate projection geometry, fades, UVs and texture-channel rules. */
     std::vector<EditorDiagnostic> validate() const;
-    /** @brief Capture schema-version-two decal content. */
+    /** @brief Whether the document specifies authored decal geometry. */
+    [[nodiscard]] bool hasMeshGeometry() const;
+    /** @brief Capture decal content with its current schema version. */
     EditorValue snapshotValue() const;
-    /** @brief Atomically load v4 content or migrate v1-v3 content with compatible projection defaults. */
+    /** @brief Atomically load v5 content or migrate v1–v4 content with compatible defaults. */
     Result<void> loadSnapshot(const EditorValue& snapshot);
 private:
     /** @brief Matches. */
@@ -76,13 +82,23 @@ private:
     std::map<std::string,EditorValue> values_;
 };
 
-/** @brief Resolves every decal texture before a live generation is replaced. */
+/** @brief Resolves decal assets and stable scene object references before a live generation is replaced. */
 class IDecalRuntimeAssetResolver {
 public:
     /** @brief Releases IDecalRuntimeAssetResolver resources. */
     virtual ~IDecalRuntimeAssetResolver() = default;
     /** @brief Resolve a borrowed texture, returning NotFound for missing assets. */
     virtual Result<graphics::Texture*> texture(const std::string& asset) const = 0;
+    /** @brief Resolve a borrowed uploaded mesh whose lifetime covers publication. */
+    virtual Result<graphics::Mesh*> mesh(const std::string&) const {
+        return editing::failed<graphics::Mesh*>(EditorStatus::Unsupported, RuleId("editor.decal.mesh-resolver"),
+                                                "Decal mesh resolver is required");
+    }
+    /** @brief Resolve a stable scene object key to a renderable in the active world. */
+    virtual Result<ecs::EntityHandle> renderable(const std::string&) const {
+        return editing::failed<ecs::EntityHandle>(EditorStatus::Unsupported, RuleId("editor.decal.target-resolver"),
+                                                  "Decal renderable resolver is required");
+    }
 };
 
 /** @brief Atomic publication boundary for a complete decal candidate. */
@@ -134,6 +150,8 @@ public:
     std::unique_ptr<IDomainOperationTarget> cloneDomainState() const override;
     /** @brief Commits domain state. */
     Result<void> commitDomainState(std::unique_ptr<IDomainOperationTarget> candidate) override;
+    /** @brief Migrate and publish a persisted snapshot as a single edit. */
+    Result<void> loadSnapshot(const EditorValue& snapshot);
     /** @brief Mutable document used by the Inspector to plan operations. */
     DecalDocumentTarget& authoringTarget() { return document_; }
     /** @brief Immutable document used by previews and persistence. */

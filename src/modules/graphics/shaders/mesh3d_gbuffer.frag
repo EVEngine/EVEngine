@@ -52,5 +52,5 @@ void main() {
     outAlbedo = vec4(albedo * tint * vColor.rgb, linear01);
     // R=metallic G=roughness B=occlusion A=specularFactor (core PBR defaults).
     outPbrParams = vec4(metallic, roughness, 1.0, 1.0);
-    outEmissive = vec4(0.0);
+    outEmissive = vec4(0.0, 0.0, 0.0, pc.modelR0.w);
 }

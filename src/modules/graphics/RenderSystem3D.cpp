@@ -55,7 +55,8 @@ struct ShadowExtraDrawerEntry {
 };
 std::vector<ShadowExtraDrawerEntry>           g_shadowDrawers;
 uint64_t                                      g_nextShadowDrawerToken = 1;
-std::vector<RenderSystem3D::DecalExtraDrawer> g_decalDrawers;
+std::vector<RenderSystem3D::TargetedDecalDrawer> g_decalDrawers;
+bool g_hasTargetedDecalDrawer = false;
 struct CaptureExtraDrawerEntry {
     uint64_t                           token = 0;
     uint32_t                           mask  = 0;
@@ -656,7 +657,15 @@ void RenderSystem3D::removeShadowExtraDrawer(uint64_t token) {
 
 void RenderSystem3D::addDecalExtraDrawer(DecalExtraDrawer drawer) {
     if (!drawer) return;
+    g_decalDrawers.emplace_back(
+        [drawer = std::move(drawer)](Graphics& gfx, const Camera3D::Data& camera, const glm::mat4& vp,
+                                     float aspect, const DecalReceiverLookup&) { drawer(gfx, camera, vp, aspect); });
+}
+
+void RenderSystem3D::addTargetedDecalDrawer(TargetedDecalDrawer drawer) {
+    if (!drawer) return;
     g_decalDrawers.push_back(std::move(drawer));
+    g_hasTargetedDecalDrawer = true;
 }
 
 namespace {
@@ -803,6 +812,7 @@ struct CulledItem {
     bool                        useReflectionProbes = true;
     int                         lightProbeUsage = 0;
     int                         skinInfluenceLimit = 4;
+    int                         lodLevel = 0;
     float                       lodWeight = 1.f;
     bool                        lodFadeReverse = false;
     bool                        speedTreeFade = false;
@@ -1085,6 +1095,7 @@ void RenderSystem3D::render(Graphics& gfx) {
                 item.useReflectionProbes = !lodState || lodState->reflectionProbeUsage != 0;
                 item.lightProbeUsage = lodState ? lodState->lightProbeUsage : 0;
                 item.skinInfluenceLimit = lodState && lodState->skinQuality != 0 ? lodState->skinQuality : 4;
+                item.lodLevel = lodLevel;
                 item.lodWeight = std::clamp(lodWeight, 0.f, 1.f);
                 item.lodFadeReverse = lodFadeReverse;
                 item.speedTreeFade = mr->lodFadeMode == 1 && item.lodWeight < 0.9999f && !item.shader;
@@ -1241,6 +1252,8 @@ void RenderSystem3D::render(Graphics& gfx) {
     }
 
     // G-buffer fill (sampleable depth/normal) — before the forward swapchain pass.
+    std::unordered_map<const Renderable3D::MeshRenderer*, DecalReceiverView> decalReceivers;
+    uint16_t nextDecalReceiver = 1;
     if (doGBuffer && defaultCam &&
         (haveManager || !g_gbufferDrawers.empty() || !g_gpuOpaqueCollectors.empty())) {
         eve::debug::rtPassBegin("GBufferPass");
@@ -1253,7 +1266,7 @@ void RenderSystem3D::render(Graphics& gfx) {
         for (const auto& item : items) {
             // X-ray targets are skipped so their pixels record the occluder depth
             // behind them; the X-ray shader samples that to detect occlusion.
-            if (item.xray || item.mr->instances) continue;
+            if (item.xray || item.shadowsOnly || item.mr->instances) continue;
             if (item.surfaceMode == SurfaceMode::Transparent) continue;
             if (!item.inDefaultView) continue;
             Texture*    alb       = item.material ? item.material->getAlbedoTexture() : item.mr->texture;
@@ -1271,15 +1284,30 @@ void RenderSystem3D::render(Graphics& gfx) {
                 if (!reset) throw Exception("%s", reset.error()->message().c_str());
             }
             gfx.setMesh3DSkinInfluenceLimit(skinInfluenceLimit(item.skinInfluenceLimit));
+            const uint8_t decalLayer = !doDecal ? 0 : item.mr->receivesDecals ? item.mr->decalLayer
+                                                                              : kDisabledDecalReceiverLayer;
+            uint16_t receiver = 0;
+            if (doDecal && item.mr->receivesDecals && g_hasTargetedDecalDrawer &&
+                (nextDecalReceiver <= kMaxDecalReceiverIndex || decalReceivers.contains(item.mr))) {
+                auto& view = decalReceivers[item.mr];
+                // A transition can submit two LODs. Give each exact depth coverage its own receiver.
+                auto& sample = !view.primary.index || view.primary.lod == item.lodLevel
+                                   ? view.primary : view.secondary;
+                if (!sample.index && nextDecalReceiver <= kMaxDecalReceiverIndex)
+                    sample = {nextDecalReceiver++, item.lodLevel, item.mesh};
+                if (item.lodLevel < 0 && sample.poseMesh != item.mesh)
+                    sample.poseMesh = nullptr;
+                receiver = sample.index;
+            }
             eve::debug::rtDraw("drawMeshGBuffer", "gbuffer");
             if (item.surfaceMode == SurfaceMode::Masked)
                 gfx.drawMeshGBufferAlpha(item.mesh, cv.viewProj * item.model, item.model, cv.data->nearZ, cv.data->farZ,
                                          alb, tr, tg, tb, item.temporalMotion.x, item.temporalMotion.y, roughness,
-                                         metallic, tintA);
+                                         metallic, tintA, receiver, decalLayer);
             else
                 gfx.drawMeshGBuffer(item.mesh, cv.viewProj * item.model, item.model, cv.data->nearZ, cv.data->farZ, alb,
                                     tr, tg, tb, item.temporalMotion.x, item.temporalMotion.y, roughness, metallic,
-                                    tintA);
+                                    tintA, receiver, decalLayer);
         }
         auto resetGBufferMaterial = gfx.setMesh3DPbrSurface(nullptr);
         if (!resetGBufferMaterial) throw Exception("%s", resetGBufferMaterial.error()->message().c_str());
@@ -1292,9 +1320,7 @@ void RenderSystem3D::render(Graphics& gfx) {
     }
 
     // Screen-space decal layer: box-projected decals read the G-buffer
-    // depth/normal and write albedo/normal/params targets sampled by
-    // mesh3d.frag before lighting. Skipped when no decals are registered or
-    // the backend cannot run the pass (WebGPU).
+    // depth/normal and write albedo/normal/params targets used by both lighting paths.
     if (doDecal && defaultCam && !g_decalDrawers.empty() && gfx.supportsDecal()) {
         eve::debug::rtPassBegin("DecalPass");
         const CameraView& cv = cams[0];
@@ -1302,7 +1328,11 @@ void RenderSystem3D::render(Graphics& gfx) {
         const int         dh = std::max(1, gfx.getPixelHeight() > 0 ? gfx.getPixelHeight() : gfx.getHeight());
         gfx.beginDecalPass(dw, dh);
         gfx.setDecalCamera(cv.viewProj, cv.data->nearZ, cv.data->farZ);
-        for (const auto& drawer : g_decalDrawers) drawer(gfx, *cv.data, cv.viewProj, aspect);
+        const DecalReceiverLookup receiverFor = [&decalReceivers](Renderable3D& target) -> DecalReceiverView {
+            const auto found = decalReceivers.find(&*target.meshRenderer());
+            return found == decalReceivers.end() ? DecalReceiverView{} : found->second;
+        };
+        for (const auto& drawer : g_decalDrawers) drawer(gfx, *cv.data, cv.viewProj, aspect, receiverFor);
         gfx.endDecalPass();
         eve::debug::rtPassEnd("DecalPass");
     }
@@ -1425,11 +1455,8 @@ void RenderSystem3D::render(Graphics& gfx) {
     // skip their Forward+ draws. Custom shaders, extended PBR, unlit, instances,
     // light probes, and x-ray stay on the forward path.
     auto isDeferredCoreOpaque = [&](const CulledItem& item) -> bool {
-        if (!doDeferredLighting) return false;
-        // The core deferred shader has no environment/decal samplers or
-        // per-renderable shadow-receive policy. Keep those surfaces on the
-        // existing opaque ForwardPlus overwrite path, alongside custom PBR.
-        if (doDecal && !g_decalDrawers.empty()) return false;
+        if (!doDeferredLighting || !defaultCam || item.camIdx != 0) return false;
+        // Environment lighting and per-renderable shadow policy still use Forward+.
         const auto* camera = cams[size_t(item.camIdx)].data;
         if (camera->envMap && camera->envIntensity > 0.f) return false;
         if (!item.receiveShadow) return false;

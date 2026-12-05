@@ -11,10 +11,14 @@
 // Incomplete glm types suffice for const-reference / pointer parameters.
 #include <glm/fwd.hpp>
 
+#include "graphics/DecalReceiver.h"
+
 #include <cstdint>
 #include <string>
 
 namespace eve::graphics {
+
+
 
 /** @brief Number of strongest vertex influences retained by GPU skinning. */
 enum class SkinInfluenceLimit : int { One = 1, Two = 2, Four = 4 };
@@ -153,7 +157,8 @@ public:
     virtual void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                  Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                                  float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f,
-                                 float metallic = 0.f, float tintA = 1.f) = 0;
+                                 float metallic = 0.f, float tintA = 1.f, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) = 0;
     /** @brief Queue a masked GBuffer surface; bound PBR uses the material cutoff and tintA.
      * @ownership Mesh and texture are borrowed through GPU completion.
      * @thread Render-thread only; no callbacks.
@@ -161,7 +166,8 @@ public:
     virtual void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                       Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f,
                                       float tintB = 1.f, float motionX = 0.f, float motionY = 0.f,
-                                      float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f) = 0;
+                                      float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) = 0;
     /** @brief Ends g buffer pass. */
     virtual void endGBufferPass() = 0;
 

@@ -48,5 +48,5 @@ void main() {
     // A = linear depth so SSGI can sample albedo+depth with one sampler.
     outAlbedo = vec4(albedo * tint * vColor.rgb, linear01);
     outPbrParams = vec4(metallic, roughness, 1.0, 1.0);
-    outEmissive = vec4(0.0);
+    outEmissive = vec4(0.0, 0.0, 0.0, pc.modelR0.w);
 }

@@ -4,6 +4,7 @@ layout(location = 0) in vec3 vWorldNormal;
 layout(location = 2) in vec2 vUV;
 layout(location = 3) flat in vec4 vClip;
 layout(location = 4) in vec4 vColor;
+layout(location = 5) flat in float vDecalReceiver;
 
 layout(binding = 0) uniform sampler2D MainTex;
 
@@ -33,5 +34,5 @@ void main() {
                      float((packedTint >> 12) & 63u)) / 63.0;
     outAlbedo = vec4(albedo * tint * vColor.rgb, linear01);
     outPbrParams = vec4(metallic, roughness, 1.0, 1.0);
-    outEmissive = vec4(0.0);
+    outEmissive = vec4(0.0, 0.0, 0.0, vDecalReceiver);
 }

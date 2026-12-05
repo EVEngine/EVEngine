@@ -4,6 +4,7 @@
 
 #include "common/ECS.h"
 #include "common/Result.h"
+#include "graphics/DecalReceiver.h"
 #include "graphics/GpuDrivenTypes.h"
 #include "graphics/Material.h"
 #include "graphics/MeshInstanceRange.h"
@@ -321,6 +322,8 @@ public:
         float    parallaxMaxLayers     = 32.f;
         bool     visible               = true;
         int      layer                 = 0;
+        uint8_t  decalLayer            = 0;
+        bool     receivesDecals        = true;
         uint32_t reflectionCaptureMask = 1u;
         bool     receiveLight          = true;
         bool     castShadow            = true;
@@ -515,6 +518,15 @@ public:
     void setLayer(int layer);
     /** @brief Return this renderable's camera-culling layer. */
     int getLayer();
+
+    /** @brief Enable or disable world and model-attached projected decals on this model. */
+    void setReceivesDecals(bool receive);
+    /** @brief Whether this model receives projected decals. */
+    [[nodiscard]] bool getReceivesDecals();
+    /** @brief Set decal receiver layer 0 through 7 independently of the camera layer. */
+    [[nodiscard]] Result<void> setDecalLayer(int layer);
+    /** @brief Get the decal receiver layer. */
+    [[nodiscard]] int getDecalLayer();
     /** @brief Set the bit mask used to include this object in reflection-probe captures. */
     void setReflectionCaptureMask(int mask);
     /** @brief Return the reflection-probe capture bit mask. */
@@ -682,6 +694,18 @@ public:
         std::function<void(Graphics& gfx, const Camera3D::Data& cam, const glm::mat4& viewProj, float aspect)>;
     /** @brief Adds decal extra drawer. */
     static void addDecalExtraDrawer(DecalExtraDrawer drawer);
+
+    /** @brief Resolves a model to its receiver index in the current G-buffer, or zero when unavailable. */
+    using DecalReceiverLookup = std::function<DecalReceiverView(Renderable3D&)>;
+    /** @brief Decal drawer with access to G-buffer receiver indices for this view. */
+    using TargetedDecalDrawer = std::function<void(Graphics&, const Camera3D::Data&, const glm::mat4&, float,
+                                                 const DecalReceiverLookup&)>;
+    /**
+     * @brief Register a drawer for targeted projections.
+     * @param drawer Callback owned by RenderSystem3D; the receiver lookup is borrowed only during the call.
+     * @thread Register and invoke on the render/world owner thread.
+     */
+    static void addTargetedDecalDrawer(TargetedDecalDrawer drawer);
 
     /**
      * @brief Register a callback that casts shadows for geometry outside the

@@ -345,6 +345,7 @@ void Graphics::createDecalResources(int width, int height) {
 }
 
 void Graphics::destroyDecalResources() {
+    decalReady = false;
     decalSlots.clear();
     decalWidth  = 0;
     decalHeight = 0;
@@ -697,6 +698,7 @@ void Graphics::flushGbufferPass(wgpu::RenderPassEncoder pass) {
         ubo.clip                    = glm::vec4(d.nearZ, d.farZ, std::bit_cast<float>(packedTint), float(packedMotion));
         if (d.mesh->hasGpuSkinning()) ubo.skinInfo.x = static_cast<float>(d.mesh->getSkinPaletteCount());
         ubo.skinInfo.y        = static_cast<float>(d.skinInfluenceLimit);
+        ubo.skinInfo.z        = d.decalReceiver;
         const auto skinBuffer = uploadSkinPalette(d.mesh);
 
         uint32_t offset = uboArena.alloc(sizeof(SkinPassUBO), 256);
@@ -746,7 +748,7 @@ void Graphics::flushDecalPass(wgpu::RenderPassEncoder pass) {
     auto& uboArena = currentUboArena();
     ensureUboArena(uboArena, uboArena.used + decalPassDraws.size() * 512);
     GbufferSlot& gbuffer = gbufferSlots[lastGbufferSlot];
-    pass.SetPipeline(decalPipeline);
+    const auto identityPalette = uploadSkinPalette(nullptr);
     struct DecalUniforms {
         glm::mat4 invViewProj;
         glm::mat4 invModel;
@@ -772,12 +774,22 @@ void Graphics::flushDecalPass(wgpu::RenderPassEncoder pass) {
         uniforms.extraParams   = draw.extraParams;
         uniforms.surfaceParams = draw.surfaceParams;
         uniforms.texel         = glm::vec4(1.f / float(decalWidth), 1.f / float(decalHeight), 0.f, 0.f);
+        auto palette = identityPalette;
+        if (draw.patch) {
+            uniforms.invViewProj = decalViewProj;
+            uniforms.invModel = draw.model;
+            const bool skinned = draw.patch->hasGpuSkinning();
+            if (skinned) palette = uploadSkinPalette(draw.poseSource);
+            uniforms.surfaceParams = glm::vec4(0.0001f, skinned ? float(draw.poseSource->getSkinPaletteCount()) : 0.f,
+                                               0.f, 0.f);
+        }
+        pass.SetPipeline(draw.patch ? meshDecalPipeline : decalPipeline);
         uint32_t offset        = uboArena.alloc(256, 256);
         queue.WriteBuffer(uboArena.buffer, offset, &uniforms, sizeof(uniforms));
         GpuTexture*        albedo = gpuForTextureOrWhite(draw.albedo);
         GpuTexture*        normal = gpuForTextureOrWhite(draw.normal);
         GpuTexture*        params = gpuForTextureOrWhite(draw.params);
-        WGPUBindGroupEntry entries[7]{};
+        WGPUBindGroupEntry entries[9]{};
         entries[0].binding     = 0;
         entries[0].buffer      = uboArena.buffer.Get();
         entries[0].size        = sizeof(uniforms);
@@ -793,14 +805,31 @@ void Graphics::flushDecalPass(wgpu::RenderPassEncoder pass) {
         entries[5].textureView = gbuffer.normalView.Get();
         entries[6].binding     = 6;
         entries[6].sampler     = mainSampler.Get();
+        entries[7].binding     = 7;
+        entries[7].textureView = gbuffer.emissiveView.Get();
+        entries[8].binding = 8;
+        entries[8].buffer = palette.Get();
+        entries[8].size = palette.GetSize();
         WGPUBindGroupDescriptor descriptor{};
         descriptor.layout     = decalSetLayout.Get();
-        descriptor.entryCount = 7;
+        descriptor.entryCount = 9;
         descriptor.entries    = entries;
         wgpu::BindGroup group = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor*>(&descriptor));
         uint32_t        offsets[1] = {offset};
         pass.SetBindGroup(0, group, 1, offsets);
-        pass.Draw(3, 1, 0, 0);
+        if (draw.patch) {
+            const auto* mesh = static_cast<GpuMesh*>(draw.patch->gpuHandle);
+            pass.SetVertexBuffer(0, mesh->vertexBuffer, 0, uint64_t(mesh->vertexCount) * mesh->vertexStride);
+            if (mesh->indexBuffer) {
+                const uint64_t stride = mesh->indexFormat == wgpu::IndexFormat::Uint16 ? 2u : 4u;
+                pass.SetIndexBuffer(mesh->indexBuffer, mesh->indexFormat, 0, uint64_t(mesh->indexCount) * stride);
+                pass.DrawIndexed(mesh->indexCount, 1, 0, 0, 0);
+            } else {
+                pass.Draw(mesh->vertexCount, 1, 0, 0);
+            }
+        } else {
+            pass.Draw(3, 1, 0, 0);
+        }
     }
     decalPassDraws.clear();
     decalPassPending = false;
@@ -826,6 +855,7 @@ bool Graphics::flushGBufferPassInto(wgpu::CommandEncoder& encoder, bool runAo) {
     colorAtts[1].view       = slot.depthColorView.Get();
     colorAtts[2].view       = slot.albedoView.Get();
     colorAtts[3].view       = slot.pbrParamsView.Get();
+    colorAtts[4].clearValue = {0.f, 0.f, 0.f, 0.f};  // zero is an unassigned decal receiver
     colorAtts[4].view       = slot.emissiveView.Get();
     WGPURenderPassDepthStencilAttachment ds{};
     ds.view              = slot.depthView.Get();
@@ -887,6 +917,30 @@ bool Graphics::flushGBufferPassInto(wgpu::CommandEncoder& encoder, bool runAo) {
     return true;
 }
 
+void Graphics::recordDecalPass(wgpu::CommandEncoder encoder) {
+    if (!decalPassPending || decalSlots.empty() || gbufferSlots.empty()) return;
+    decalReady = false;
+    lastDecalSlot = currentFrameSlot();
+    DecalSlot& slot = decalSlots[lastDecalSlot];
+    WGPURenderPassColorAttachment colors[3]{};
+    for (auto& color : colors) {
+        color.depthSlice = WGPU_DEPTH_SLICE_UNDEFINED;
+        color.loadOp     = WGPULoadOp_Clear;
+        color.storeOp    = WGPUStoreOp_Store;
+        color.clearValue = {0.f, 0.f, 0.f, 0.f};
+    }
+    colors[0].view = slot.albedoView.Get();
+    colors[1].view = slot.normalView.Get();
+    colors[2].view = slot.paramsView.Get();
+    WGPURenderPassDescriptor descriptor{};
+    descriptor.colorAttachmentCount = 3;
+    descriptor.colorAttachments     = colors;
+    wgpu::RenderPassEncoder pass =
+        encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor*>(&descriptor));
+    flushDecalPass(pass);
+    pass.End();
+}
+
 void Graphics::submitPendingDeferredPasses() {
     if ((!gbufferPassPending || gbufferSlots.empty()) && (!decalPassPending || decalSlots.empty())) return;
     auto& uboArena = currentUboArena();
@@ -927,27 +981,7 @@ void Graphics::submitPendingDeferredPasses() {
         pass.End();
         gbufferDepthValid_ = true;
     }
-    if (decalPassPending && !decalSlots.empty() && !gbufferSlots.empty()) {
-        lastDecalSlot                      = currentFrameSlot();
-        DecalSlot&                    slot = decalSlots[lastDecalSlot];
-        WGPURenderPassColorAttachment colors[3]{};
-        for (auto& color : colors) {
-            color.depthSlice = WGPU_DEPTH_SLICE_UNDEFINED;
-            color.loadOp     = WGPULoadOp_Clear;
-            color.storeOp    = WGPUStoreOp_Store;
-            color.clearValue = {0.f, 0.f, 0.f, 0.f};
-        }
-        colors[0].view = slot.albedoView.Get();
-        colors[1].view = slot.normalView.Get();
-        colors[2].view = slot.paramsView.Get();
-        WGPURenderPassDescriptor descriptor{};
-        descriptor.colorAttachmentCount = 3;
-        descriptor.colorAttachments     = colors;
-        wgpu::RenderPassEncoder pass =
-            encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor*>(&descriptor));
-        flushDecalPass(pass);
-        pass.End();
-    }
+    recordDecalPass(encoder);
     wgpu::CommandBuffer command = encoder.Finish();
     queue.Submit(1, &command);
 }

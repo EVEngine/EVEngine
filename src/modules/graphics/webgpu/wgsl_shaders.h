@@ -821,12 +821,18 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
                          vec2<i32>(textureDimensions(decalAlbedoLayer)) - vec2<i32>(1));
     let decalA = textureLoad(decalAlbedoLayer, decalPos, 0);
     let decalCoverage = clamp(decalA.a, 0.0, 1.0);
-    if (decalCoverage > 0.001) {
-        albedo = mix(albedo, decalA.rgb, decalCoverage);
+    if (decalCoverage > 0.001 && !(ubo.surface.x > 1.5 && ubo.surface.x < 2.5)) {
+        // DecalLayer alpha-over blending already weights RGB by coverage.
+        albedo = albedo * (1.0 - decalCoverage) + decalA.rgb;
         let decalN = textureLoad(decalNormalLayer, decalPos, 0);
         let normalWeight = clamp(decalN.a, 0.0, 1.0);
         if (normalWeight > 0.001) {
-            n = normalize(mix(n, normalize(decalN.rgb * 2.0 - 1.0), normalWeight));
+            // Decode the accumulated, coverage-weighted world normal.
+            let decalNormal = 2.0 * decalN.rgb - vec3f(normalWeight);
+            let combinedNormal = n * (1.0 - normalWeight) + decalNormal;
+            if (dot(combinedNormal, combinedNormal) > 1e-6) {
+                n = normalize(combinedNormal);
+            }
         }
         let decalP = textureLoad(decalParamsLayer, decalPos, 0);
         let paramsWeight = clamp(decalP.a, 0.0, 1.0);
@@ -1349,12 +1355,18 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
                          vec2<i32>(textureDimensions(decalAlbedoLayer)) - vec2<i32>(1));
     let decalA = textureLoad(decalAlbedoLayer, decalPos, 0);
     let decalCoverage = clamp(decalA.a, 0.0, 1.0);
-    if (decalCoverage > 0.001) {
-        albedo = mix(albedo, decalA.rgb, decalCoverage);
+    if (decalCoverage > 0.001 && !(ubo.surface.x > 1.5 && ubo.surface.x < 2.5)) {
+        // DecalLayer alpha-over blending already weights RGB by coverage.
+        albedo = albedo * (1.0 - decalCoverage) + decalA.rgb;
         let decalN = textureLoad(decalNormalLayer, decalPos, 0);
         let normalWeight = clamp(decalN.a, 0.0, 1.0);
         if (normalWeight > 0.001) {
-            n = normalize(mix(n, normalize(decalN.rgb * 2.0 - 1.0), normalWeight));
+            // Decode the accumulated, coverage-weighted world normal.
+            let decalNormal = 2.0 * decalN.rgb - vec3f(normalWeight);
+            let combinedNormal = n * (1.0 - normalWeight) + decalNormal;
+            if (dot(combinedNormal, combinedNormal) > 1e-6) {
+                n = normalize(combinedNormal);
+            }
         }
         let decalP = textureLoad(decalParamsLayer, decalPos, 0);
         let paramsWeight = clamp(decalP.a, 0.0, 1.0);
@@ -1678,7 +1690,7 @@ fn fs_main(in: FSIn) -> GBufOut {
                      f32((packedTint >> 12u) & 63u)) / 63.0;
     out.albedo = vec4f(textureSample(albedoSampler, mainSamp, in.vUV).rgb * tint, linear);
     out.pbrParams = vec4f(metallic, roughness, 1.0, 1.0);
-    out.emissive = vec4f(0.0);
+    out.emissive = vec4f(0.0, 0.0, 0.0, pc.skinInfo.z);
     return out;
 }
 )wgsl";
@@ -1734,7 +1746,7 @@ fn fs_main(in: FSIn) -> GBufOut {
                      f32((packedTint >> 12u) & 63u)) / 63.0;
     out.albedo = vec4f(sampled.rgb * tint, linear);
     out.pbrParams = vec4f(metallic, roughness, 1.0, 1.0);
-    out.emissive = vec4f(0.0);
+    out.emissive = vec4f(0.0, 0.0, 0.0, pc.skinInfo.z);
     return out;
 }
 )wgsl";
@@ -1749,6 +1761,51 @@ fn vs_main(@builtin(vertex_index) vertexIndex: u32) -> @builtin(position) vec4f 
         vec2f(-1.0, -1.0), vec2f(3.0, -1.0), vec2f(-1.0, 3.0));
     /** @brief Vec 4 f. */
     return vec4f(positions[vertexIndex], 0.0, 1.0);
+}
+)wgsl";
+
+inline constexpr char kMeshDecalVertWgsl[] = R"wgsl(
+struct PatchUniforms {
+    viewProj: mat4x4f,
+    model: mat4x4f,
+    modelR0: vec4f,
+    modelR1: vec4f,
+    modelR2: vec4f,
+    uvRect: vec4f,
+    fadeParams: vec4f,
+    extraParams: vec4f,
+    surfaceParams: vec4f,
+    texel: vec4f,
+};
+@group(0) @binding(0) var<uniform> patchFrame: PatchUniforms;
+@group(0) @binding(8) var<storage, read> bones: array<mat4x4f>;
+
+struct PatchVertex {
+    @builtin(position) pos: vec4f,
+    @location(0) uv: vec2f,
+    @location(1) worldPos: vec3f,
+};
+
+@vertex
+fn vs_main(@location(0) position: vec3f, @location(2) uv: vec2f,
+           @location(3) joints: vec4u, @location(4) weights: vec4f) -> PatchVertex {
+    var local = vec4f(position, 1.0);
+    var posed = vec4f(0.0);
+    var total = 0.0;
+    let count = u32(patchFrame.surfaceParams.y);
+    for (var i = 0u; i < 4u; i++) {
+        if (weights[i] <= 0.0 || joints[i] >= count) { continue; }
+        posed += weights[i] * (bones[joints[i]] * local);
+        total += weights[i];
+    }
+    if (total > 1e-8) { local = posed / total; }
+    let world = patchFrame.model * local;
+    var result: PatchVertex;
+    result.pos = patchFrame.viewProj * world;
+    result.pos.y = -result.pos.y;
+    result.uv = uv;
+    result.worldPos = world.xyz;
+    return result;
 }
 )wgsl";
 
@@ -1779,6 +1836,7 @@ struct DecalOut {
 @group(0) @binding(4) var hwDepth: texture_depth_2d;
 @group(0) @binding(5) var gbNormal: texture_2d<f32>;
 @group(0) @binding(6) var mainSamp: sampler;
+@group(0) @binding(7) var gbEmissive: texture_2d<f32>;
 
 /** @brief Sample atlas. */
 fn sampleAtlas(tex: texture_2d<f32>, localUV: vec2f) -> vec4f {
@@ -1817,14 +1875,15 @@ fn parallaxUV(baseUV: vec2f, viewTS: vec3f, wrapMode: i32) -> vec2f {
     return currentUV;
 }
 
-fn worldNormalFromLocalBasis(packed: vec4f, tangentLocal: vec3f, bitangentLocal: vec3f,
-                             normalLocal: vec3f) -> vec3f {
+fn worldNormalFromLocalBasis(normalToWorld: mat3x3f, packed: vec4f, tangentLocal: vec3f,
+                             bitangentLocal: vec3f, normalLocal: vec3f) -> vec3f {
     let model3 = mat3x3f(u.modelR0.xyz, u.modelR1.xyz, u.modelR2.xyz);
-    let normalWorld = normalize(model3 * normalLocal);
+    let normalWorld = normalize(normalToWorld * normalLocal);
     var tangentWorld = normalize(model3 * tangentLocal);
     tangentWorld = normalize(tangentWorld - normalWorld * dot(normalWorld, tangentWorld));
-    var bitangentWorld = normalize(model3 * bitangentLocal);
-    if (dot(cross(tangentWorld, bitangentWorld), normalWorld) < 0.0) {
+    var bitangentWorld = model3 * bitangentLocal;
+    bitangentWorld = normalize(bitangentWorld - tangentWorld * dot(tangentWorld, bitangentWorld));
+    if (dot(cross(tangentLocal, bitangentLocal), normalLocal) < 0.0) {
         bitangentWorld = -bitangentWorld;
     }
     let tangentNormal = packed.xyz * 2.0 - 1.0;
@@ -1855,6 +1914,17 @@ fn edgeMask3(coordinates: vec3f) -> f32 {
     return edge.x * edge.y * edge.z;
 }
 
+fn matchesDecalReceiver(pixel: vec2i) -> bool {
+    let selection = u32(u.extraParams.y);
+    let receiver = (selection >> 1u) & 0xfffu;
+    let layerMask = selection >> 13u;
+    let encoded = pack2x16float(vec2f(textureLoad(gbEmissive, pixel, 0).a, 0.0));
+    let metadata = max(encoded, 0x400u) - 0x400u;
+    let layer = metadata % 9u;
+    return layer < 8u && (layerMask & (1u << layer)) != 0u &&
+           (receiver == 0u || metadata / 9u == receiver);
+}
+
 @fragment
 /** @brief Fs main. */
 fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
@@ -1862,6 +1932,7 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
     let texelPos = vec2<i32>(pos.xy);
     let ndcZ = textureLoad(hwDepth, texelPos, 0);
     if (ndcZ <= 0.0 || ndcZ >= 1.0) { discard; }
+    if (!matchesDecalReceiver(texelPos)) { discard; }
 
     let clip = vec4f(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, ndcZ, 1.0);
     let wp = u.invViewProj * clip;
@@ -1871,9 +1942,9 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
     if (any(abs(local) > vec3f(0.5))) { discard; }
 
     let surfaceN = textureLoad(gbNormal, texelPos, 0).xyz * 2.0 - 1.0;
-    let decalFwd = normalize(mat3x3f(u.modelR0.xyz, u.modelR1.xyz, u.modelR2.xyz) *
-                             /** @brief Vec 3 f. */
-                             vec3f(0.0, 0.0, 1.0));
+    let invR = mat3x3f(u.invModel[0].xyz, u.invModel[1].xyz, u.invModel[2].xyz);
+    let normalToWorld = transpose(invR);
+    let decalFwd = normalize(normalToWorld[2]);
     let projectionMode = i32(u.extraParams.z + 0.5);
     let useTriplanar = projectionMode == 1;
     let useSpherical = projectionMode == 2;
@@ -1892,7 +1963,6 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
     let nearClip = vec4f(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, 0.0, 1.0);
     let nearWorld = u.invViewProj * nearClip;
     let nearPos = nearWorld.xyz / max(abs(nearWorld.w), 1e-6);
-    let invR = mat3x3f(u.invModel[0].xyz, u.invModel[1].xyz, u.invModel[2].xyz);
     let viewWorld = normalize(nearPos - worldPos);
     let viewLocal = normalize(invR * viewWorld);
 
@@ -1901,13 +1971,14 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
         if (any(decalUV < vec2f(0.0)) || any(decalUV > vec2f(1.0))) { discard; }
         alb = sampleAtlas(decalAlbedo, decalUV);
         let sampledNormal = sampleAtlas(decalNormal, decalUV);
-        let normalWorld = worldNormalFromLocalBasis(sampledNormal, vec3f(1.0, 0.0, 0.0),
+        let normalWorld = worldNormalFromLocalBasis(normalToWorld, sampledNormal, vec3f(1.0, 0.0, 0.0),
                                                     vec3f(0.0, 1.0, 0.0), vec3f(0.0, 0.0, 1.0));
         nrm = vec4f(normalWorld * 0.5 + 0.5, sampledNormal.a);
         prm = sampleAtlas(decalParams, decalUV);
         edgeFade = edgeMask2(decalUV);
     } else if (useTriplanar) {
-        let nLocal = normalize(invR * surfaceN);
+        let model3 = mat3x3f(u.modelR0.xyz, u.modelR1.xyz, u.modelR2.xyz);
+        let nLocal = normalize(transpose(model3) * surfaceN);
         let sharpness = max(u.extraParams.w, 1.0);
         var w = pow(abs(nLocal), vec3f(sharpness));
         w = w / max(w.x + w.y + w.z, 1e-5);
@@ -1927,9 +1998,9 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
         let sy = select(1.0, -1.0, nLocal.y < 0.0);
         let sz = select(1.0, -1.0, nLocal.z < 0.0);
         let blendedNormal =
-            worldNormalFromLocalBasis(nrmX, vec3f(0.0, 1.0, 0.0), vec3f(0.0, 0.0, sx), vec3f(sx, 0.0, 0.0)) * w.x +
-            worldNormalFromLocalBasis(nrmY, vec3f(1.0, 0.0, 0.0), vec3f(0.0, 0.0, -sy), vec3f(0.0, sy, 0.0)) * w.y +
-            worldNormalFromLocalBasis(nrmZ, vec3f(1.0, 0.0, 0.0), vec3f(0.0, sz, 0.0), vec3f(0.0, 0.0, sz)) * w.z;
+            worldNormalFromLocalBasis(normalToWorld, nrmX, vec3f(0.0, 1.0, 0.0), vec3f(0.0, 0.0, sx), vec3f(sx, 0.0, 0.0)) * w.x +
+            worldNormalFromLocalBasis(normalToWorld, nrmY, vec3f(1.0, 0.0, 0.0), vec3f(0.0, 0.0, -sy), vec3f(0.0, sy, 0.0)) * w.y +
+            worldNormalFromLocalBasis(normalToWorld, nrmZ, vec3f(1.0, 0.0, 0.0), vec3f(0.0, sz, 0.0), vec3f(0.0, 0.0, sz)) * w.z;
         nrm = vec4f(normalize(blendedNormal) * 0.5 + 0.5,
                     nrmX.a * w.x + nrmY.a * w.y + nrmZ.a * w.z);
         prm = sampleAtlas(decalParams, uvYZ) * w.x +
@@ -1982,7 +2053,7 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
         if (decalUV.y < 0.0 || decalUV.y > 1.0) { discard; }
         alb = sampleAtlas(decalAlbedo, decalUV);
         let sampledNormal = sampleAtlas(decalNormal, decalUV);
-        let normalWorld = worldNormalFromLocalBasis(sampledNormal, tangent, bitangent, direction);
+        let normalWorld = worldNormalFromLocalBasis(normalToWorld, sampledNormal, tangent, bitangent, direction);
         nrm = vec4f(normalWorld * 0.5 + 0.5, sampledNormal.a);
         prm = sampleAtlas(decalParams, decalUV);
         let t = local + 0.5;
@@ -2000,6 +2071,44 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
     out.params = vec4f(prm.r * clamp(u.fadeParams.z, 0.0, 1.0),
                        prm.g * clamp(u.fadeParams.w, 0.0, 1.0),
                        prm.b * clamp(u.extraParams.x, 0.0, 1.0), coverage);
+    return out;
+}
+@fragment
+fn fs_mesh(@builtin(position) pos: vec4f, @location(0) patchUv: vec2f,
+           @location(1) worldPos: vec3f) -> DecalOut {
+    let uv = u.uvRect.xy + clamp(patchUv, vec2f(0.0), vec2f(1.0)) * u.uvRect.zw;
+    let dx = dpdx(uv);
+    let dy = dpdy(uv);
+    let worldDx = dpdx(worldPos);
+    let worldDy = dpdy(worldPos);
+    let pixel = vec2i(pos.xy);
+    let depth = textureLoad(hwDepth, pixel, 0);
+    if (depth <= 0.0 || depth >= 1.0 || abs(pos.z - depth) > u.surfaceParams.x ||
+        !matchesDecalReceiver(pixel)) { discard; }
+
+    let alb = textureSampleGrad(decalAlbedo, mainSamp, uv, dx, dy);
+    let coverage = alb.a * clamp(u.fadeParams.x, 0.0, 1.0);
+    if (coverage <= 0.001) { discard; }
+    let mapped = textureSampleGrad(decalNormal, mainSamp, uv, dx, dy).rgb * 2.0 - 1.0;
+    var n = normalize(textureLoad(gbNormal, pixel, 0).rgb * 2.0 - 1.0);
+    let determinant = dx.x * dy.y - dx.y * dy.x;
+    if (abs(determinant) > 1e-9) {
+        var tangent = (worldDx * dy.y - worldDy * dx.y) / determinant;
+        tangent -= n * dot(n, tangent);
+        if (dot(tangent, tangent) > 1e-9) {
+            tangent = normalize(tangent);
+            let across = cross(n, tangent);
+            let bitangent = (worldDy * dx.x - worldDx * dy.x) / determinant;
+            let signY = select(1.0, -1.0, dot(bitangent, across) < 0.0);
+            n = normalize(tangent * mapped.x + across * mapped.y * signY + n * mapped.z);
+        }
+    }
+    let params = textureSampleGrad(decalParams, mainSamp, uv, dx, dy);
+    var out: DecalOut;
+    out.albedo = vec4f(alb.rgb, coverage);
+    out.normal = vec4f(n * 0.5 + 0.5, coverage * clamp(u.fadeParams.y, 0.0, 1.0));
+    out.params = vec4f(params.rgb * clamp(vec3f(u.fadeParams.zw, u.extraParams.x), vec3f(0.0), vec3f(1.0)),
+                       coverage);
     return out;
 }
 )wgsl";
@@ -2250,6 +2359,9 @@ struct FSOut {
 @group(0) @binding(11) var shadowMap: texture_depth_2d_array;
 @group(0) @binding(12) var nearestSamp: sampler;
 @group(0) @binding(13) var shadowSamp: sampler_comparison;
+@group(0) @binding(14) var decalAlbedoLayer: texture_2d<f32>;
+@group(0) @binding(15) var decalNormalLayer: texture_2d<f32>;
+@group(0) @binding(16) var decalParamsLayer: texture_2d<f32>;
 
 const PI: f32 = 3.14159265359;
 
@@ -2366,16 +2478,40 @@ fn fs_main(in: FSIn) -> FSOut {
     let worldPos = worldH.xyz / max(worldH.w, 1e-6);
 
     var n = normalize(textureSample(gbNormal, nearestSamp, uv).xyz * 2.0 - 1.0);
-    let albedo = textureSample(gbAlbedo, nearestSamp, uv).rgb;
+    var albedo = textureSample(gbAlbedo, nearestSamp, uv).rgb;
     let pbr = textureSample(gbPbrParams, nearestSamp, uv);
-    let metallic = clamp(pbr.r, 0.0, 1.0);
-    let roughness = clamp(pbr.g, 0.04, 1.0);
+    var metallic = clamp(pbr.r, 0.0, 1.0);
+    var roughness = clamp(pbr.g, 0.04, 1.0);
     let occlusion = clamp(pbr.b, 0.0, 1.0);
     let specularFactor = clamp(pbr.a, 0.0, 1.0);
-    let emissive = textureSample(gbEmissive, nearestSamp, uv).rgb;
+    var emissive = textureSample(gbEmissive, nearestSamp, uv).rgb;
 
     var v = normalize(ubo.cameraPos.xyz - worldPos);
     if (dot(n, v) < 0.0) { n = -n; }
+
+    let decalA = textureSampleLevel(decalAlbedoLayer, nearestSamp, uv, 0.0);
+    let decalCoverage = clamp(decalA.a, 0.0, 1.0);
+    if (decalCoverage > 0.001) {
+        // DecalLayer alpha-over blending already weights RGB by coverage.
+        albedo = albedo * (1.0 - decalCoverage) + decalA.rgb;
+        let decalN = textureSampleLevel(decalNormalLayer, nearestSamp, uv, 0.0);
+        let normalWeight = clamp(decalN.a, 0.0, 1.0);
+        if (normalWeight > 0.001) {
+            // Decode the accumulated, coverage-weighted world normal.
+            let decalNormal = 2.0 * decalN.rgb - vec3f(normalWeight);
+            let combinedNormal = n * (1.0 - normalWeight) + decalNormal;
+            if (dot(combinedNormal, combinedNormal) > 1e-6) {
+                n = normalize(combinedNormal);
+            }
+        }
+        let decalP = textureSampleLevel(decalParamsLayer, nearestSamp, uv, 0.0);
+        let paramsWeight = clamp(decalP.a, 0.0, 1.0);
+        if (paramsWeight > 0.001) {
+            roughness = mix(roughness, decalP.r, paramsWeight);
+            metallic = mix(metallic, decalP.g, paramsWeight);
+            emissive += decalA.rgb * decalP.b;
+        }
+    }
 
     let viewPos = (ubo.view * vec4f(worldPos, 1.0)).xyz;
     let viewDepth = max(-viewPos.z, 0.0);

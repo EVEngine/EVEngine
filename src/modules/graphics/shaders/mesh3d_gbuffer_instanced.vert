@@ -17,6 +17,7 @@ layout(location = 0) out vec3 vWorldNormal;
 layout(location = 2) out vec2 vUV;
 layout(location = 3) flat out vec4 vClip;
 layout(location = 4) out vec4 vColor;
+layout(location = 5) flat out float vDecalReceiver;
 
 void main() {
     mat4 mvp = mat4(inMvp0, inMvp1, inMvp2, inMvp3);
@@ -29,4 +30,5 @@ void main() {
     vUV = inUV;
     vClip = inClip;
     vColor = inColor;
+    vDecalReceiver = inModelR0.w;
 }

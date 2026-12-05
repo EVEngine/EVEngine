@@ -38,5 +38,5 @@ void main() {
                      float((packedTint >> 12) & 63u)) / 63.0;
     outAlbedo = vec4(texture(MainTex, vUV).rgb * tint, linear01);
     outPbrParams = vec4(metallic, roughness, 1.0, 1.0);
-    outEmissive = vec4(0.0);
+    outEmissive = vec4(0.0, 0.0, 0.0, skinPass.skinInfo.z);
 }

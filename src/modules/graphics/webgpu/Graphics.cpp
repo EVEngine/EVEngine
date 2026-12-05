@@ -504,10 +504,11 @@ void Graphics::present() {
     // before the scene pass resolves material shading.
     recordGpuDrivenVisibility(encoder);
 
-    // Hybrid: GBuffer must be written before deferred lighting samples it into
-    // scene color. Forward+ keeps the historical order (GBuffer after scene).
+    // Both lighting paths need the decal layer before shading scene color.
     const bool wantDeferredLighting = deferredLightingPending_;
-    if (wantDeferredLighting) flushGBufferPassInto(encoder, aoActive);
+    const bool needGBufferBeforeScene = wantDeferredLighting || decalPassPending;
+    if (needGBufferBeforeScene) flushGBufferPassInto(encoder, aoActive);
+    recordDecalPass(encoder);
 
     // 2. Scene color pass (3D) into the offscreen target.
     wgpu::TextureView sceneView;
@@ -635,32 +636,8 @@ void Graphics::present() {
         }
     }
 
-    // 3. GBuffer pass (Forward+ / post-only path). Hybrid already flushed above.
-    if (!wantDeferredLighting) flushGBufferPassInto(encoder, aoActive);
-
-    // 3c. Screen-space decals consume the freshly written GBuffer depth and
-    // world normal, then write three transparent layer attachments.
-    if (decalPassPending && !decalSlots.empty() && !gbufferSlots.empty()) {
-        lastDecalSlot                      = currentFrameSlot();
-        DecalSlot&                    slot = decalSlots[lastDecalSlot];
-        WGPURenderPassColorAttachment colorAtts[3]{};
-        for (auto& attachment : colorAtts) {
-            attachment.depthSlice = WGPU_DEPTH_SLICE_UNDEFINED;
-            attachment.loadOp     = WGPULoadOp_Clear;
-            attachment.storeOp    = WGPUStoreOp_Store;
-            attachment.clearValue = {0.f, 0.f, 0.f, 0.f};
-        }
-        colorAtts[0].view = slot.albedoView.Get();
-        colorAtts[1].view = slot.normalView.Get();
-        colorAtts[2].view = slot.paramsView.Get();
-        WGPURenderPassDescriptor rp{};
-        rp.colorAttachmentCount = 3;
-        rp.colorAttachments     = colorAtts;
-        wgpu::RenderPassEncoder pass =
-            encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor*>(&rp));
-        flushDecalPass(pass);
-        pass.End();
-    }
+    // A G-buffer used only by post effects can still be written after scene color.
+    if (!needGBufferBeforeScene) flushGBufferPassInto(encoder, aoActive);
 
     // 4. Active canvas: flush 2D batches into the offscreen target instead.
     if (activeCanvas) {
@@ -749,6 +726,7 @@ void Graphics::present() {
 #endif
 
     frameIndex++;
+    decalReady          = false;
     frame3DStarted      = false;
     frameHad3DThisFrame = false;
     frameHad3D          = false;

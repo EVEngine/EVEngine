@@ -1,19 +1,38 @@
 #pragma once
+#include "common/ECS.h"
 #include "common/Export.h"
+#include "common/Result.h"
 
-// Incomplete glm::mat4 is enough for const-reference parameters.
-#include <glm/fwd.hpp>
+#include "graphics/DecalReceiver.h"
 
+#include <glm/mat4x4.hpp>
+
+#include <array>
 #include <cstdint>
+#include <functional>
+#include <optional>
 #include <string>
 #include <vector>
 
 namespace eve::graphics {
 class Graphics;
+class Mesh;
+class Renderable3D;
 class Texture;
 }  // namespace eve::graphics
 
 namespace eve::decal {
+
+/**
+ * @brief Runtime attachment owned by the decal instance.
+ * @ownership Holds a non-owning, generation-checked link to a Renderable3D in the active world.
+ * @lifetime Removing the decal releases the link; deleting the model suppresses rendering
+ * and the next update reclaims the decal. Runtime links are rebuilt by the caller on scene load.
+ */
+struct DecalModelAnchor {
+    ecs::EntityHandle target;
+    glm::mat4         localProjection{1.f};
+};
 
 /** @brief One live decal instance (CPU-side state; GPU draw happens per frame). */
 struct DecalInstance {
@@ -43,6 +62,14 @@ struct DecalInstance {
     float parallaxMaxLayers = 24.f;
     float edgeFadeWidth = 0.06f;
     std::string kind;  // quota group ("blood", "dirt", ...)
+    std::optional<DecalModelAnchor> anchor;
+    graphics::Mesh* meshPatch = nullptr;
+    static constexpr int kMeshLodCount = 4;
+    std::array<graphics::Mesh*, kMeshLodCount> meshLods{};
+    [[nodiscard]] bool hasMeshLods() const;
+    uint8_t receiverMask = graphics::kAllDecalReceiverLayers;
+    int sortOrder = 0;
+    int creationId = 0;  // Stable across replacement of a live authoring generation.
 };
 
 /**
@@ -93,6 +120,38 @@ public:
                 bool randomYaw, int seed, float fadeIn, float lifetime, float fadeOut,
                 float normalStrength, float roughnessStrength, float metalStrength,
                 float emissiveStrength);
+
+    /**
+     * @brief Preserve the current world projection and attach it to an active-world Renderable3D.
+     * @param id A live decal id.
+     * @param target The model's ECS handle; borrowed for resolution and stored by value.
+     * @return Success, or a diagnostic for a missing decal, stale target, or invalid transform.
+     * @thread Call on the active world's owner thread before rendering.
+     * @reentrancy Does not invoke scripts or callbacks.
+     * @cost Linear in the live decal count for id lookup.
+     */
+    [[nodiscard]] Result<void> attachToModel(int id, ecs::EntityHandle target);
+
+    /** @brief Set the eight-bit decal receiver mask; zero disables projection. */
+    [[nodiscard]] Result<void> setReceiverMask(int id, int mask);
+    /** @brief Set visual stacking priority; higher values are applied later. */
+    [[nodiscard]] Result<void> setSortOrder(int id, int order);
+    /**
+     * @brief Use an authored, model-local patch mesh and its UVs for an attached decal.
+     * @param id Live decal id with a model anchor.
+     * @param patch Borrowed Graphics mesh. Null restores the box projector.
+     * @lifetime The patch must outlive the decal instance and recorded draw submissions.
+     * @thread Active world's owner thread.
+     * @reentrancy Does not call scripts or callbacks.
+     * @return Success or a diagnostic for a missing decal, anchor or compatible pose source.
+     */
+    [[nodiscard]] Result<void> setMeshDecal(int id, graphics::Mesh* patch);
+    /** @brief Configure a matching receiver LOD (0–3). Null clears that slot. */
+    [[nodiscard]] Result<void> setMeshDecalLod(int id, int lod, graphics::Mesh* patch);
+    /** @brief Prepare an anchor on a candidate before atomic publication. */
+    [[nodiscard]] static Result<void> configureModelAnchor(DecalInstance& instance, ecs::EntityHandle target);
+    /** @brief Validate and assign a borrowed patch on a candidate before publication. */
+    [[nodiscard]] static Result<void> configureMeshLod(DecalInstance& instance, int lod, graphics::Mesh* patch);
 
     /** @brief Removes . */
     bool remove(int id);
@@ -145,9 +204,11 @@ public:
      * @param eyeZ Camera world-space Z coordinate.
      * @param viewProj Camera view-projection matrix.
      * @param aspect Viewport aspect ratio.
+     * @param receiverFor Optional frame-local lookup; anchored projections skip drawing without a valid index.
      */
     void drawAll(graphics::Graphics &gfx, float eyeX, float eyeY, float eyeZ,
-                 const glm::mat4 &viewProj, float aspect);
+                 const glm::mat4 &viewProj, float aspect,
+                 const std::function<graphics::DecalReceiverView(graphics::Renderable3D&)>& receiverFor = {});
 
     /** @brief Instances. */
     std::vector<DecalInstance> &instances() { return decals_; }

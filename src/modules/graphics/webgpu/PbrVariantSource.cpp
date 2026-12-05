@@ -100,6 +100,44 @@ void removeSampledResource(std::string& source, std::string_view base,
     eraseKeepalive(source, image);
     eraseKeepalive(source, sampler);
 }
+void addProjectedDecals(std::string& source) {
+    // The forward WGSL is generated from the canonical PBR shader without the
+    // optional decal bindings. Add the same material-input blend as the Vulkan variant.
+    const std::string declarations = R"wgsl(
+@group(0) @binding(56) var pbrDecalAlbedo: texture_2d<f32>;
+@group(0) @binding(57) var pbrDecalNormal: texture_2d<f32>;
+@group(0) @binding(58) var pbrDecalParams: texture_2d<f32>;
+@group(0) @binding(59) var pbrDecalDepth: texture_depth_2d;
+)wgsl";
+    // Leave shader directives, such as diagnostic(off, derivative_uniformity), first.
+    const auto firstFunction = source.find("fn main_inner(");
+    source.insert(firstFunction, declarations);
+    replaceAll(source, "fn main_inner(worldPosition", "fn main_inner(decalPosition: vec4f, worldPosition");
+    replaceAll(source, "fn main(@location(0u) worldPosition",
+               "fn main(@builtin(position) decalPosition: vec4f, @location(0u) worldPosition");
+    replaceAll(source, "  main_inner(worldPosition", "  main_inner(decalPosition, worldPosition");
+    replaceAll(source, "  specColor = u.specular.xyz;", R"wgsl(
+  let decalPixel = vec2i(decalPosition.xy);
+  if (all(decalPixel < vec2i(textureDimensions(pbrDecalDepth))) &&
+      abs(textureLoad(pbrDecalDepth, decalPixel, 0) - decalPosition.z) <= 1e-5) {
+    let decalA = textureLoad(pbrDecalAlbedo, decalPixel, 0);
+    if (decalA.a > 0.001) {
+      let color = base.rgb * (1.0 - decalA.a) + decalA.rgb;
+      base = vec4f(color, base.a);
+      let decalN = textureLoad(pbrDecalNormal, decalPixel, 0);
+      let blendedNormal = n * (1.0 - decalN.a) + 2.0 * decalN.rgb - vec3f(decalN.a);
+      if (decalN.a > 0.001 && dot(blendedNormal, blendedNormal) > 1e-6) {
+        n = normalize(blendedNormal);
+      }
+      let decalP = textureLoad(pbrDecalParams, decalPixel, 0);
+      roughness = clamp(mix(roughness, decalP.r, decalP.a), 0.045, 1.0);
+      metallic = mix(metallic, decalP.g, decalP.a);
+      emission += decalA.rgb * decalP.b;
+    }
+  }
+  specColor = u.specular.xyz;
+)wgsl");
+}
 }  // namespace
 
 PbrVariantSources pbrVariantBaseSources() {
@@ -107,7 +145,7 @@ PbrVariantSources pbrVariantBaseSources() {
             sourceView(pbr_surface_frag_wgsl, pbr_surface_frag_wgsl_count)};
 }
 
-PbrSpecializedSources specializePbrVariantSources(const PbrVariantPlan& plan, bool gbuffer) {
+PbrSpecializedSources specializePbrVariantSources(const PbrVariantPlan& plan, bool gbuffer, bool decals) {
     auto base = pbrVariantBaseSources();
     if (gbuffer) base.fragment = sourceView(pbr_gbuffer_frag_wgsl, pbr_gbuffer_frag_wgsl_count);
     PbrSpecializedSources result{std::string(base.vertex), std::string(base.fragment)};
@@ -146,6 +184,7 @@ PbrSpecializedSources specializePbrVariantSources(const PbrVariantPlan& plan, bo
     if ((plan.vertexFlags & PbrVertexField) == 0u) removeSampledResource(result.vertex, "vertexField");
     if ((plan.vertexFlags & PbrMotionField) == 0u) removeSampledResource(result.vertex, "motionField");
     if ((plan.vertexFlags & PbrMotionNoise) == 0u) removeSampledResource(result.vertex, "motionNoise");
+    if (decals && !gbuffer) addProjectedDecals(result.fragment);
     return result;
 }
 

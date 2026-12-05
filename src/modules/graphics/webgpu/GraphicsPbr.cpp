@@ -153,6 +153,9 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
     if (!pbrResources_) pbrResources_.reset(new PbrResources());
     auto& resources = *pbrResources_;
     const bool transparent = draw.surfaceMode == SurfaceMode::Transparent;
+    const bool decals = !gbuffer && !transparent && decalReady && lastDecalSlot < decalSlots.size() &&
+                        lastGbufferSlot < gbufferSlots.size() && decalWidth == gbufferWidth &&
+                        decalHeight == gbufferHeight && plan.fragmentTextures + 4u <= limits.sampledTexturesPerStage;
     const BlendMode blend = transparent ? draw.surfaceBlend : BlendMode::Opaque;
     const bool depthWrite = !transparent || draw.depthWrite;
     const auto cull = surface.cullMode == PbrCullMode::Inherit
@@ -160,13 +163,13 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
                           : surface.cullMode;
     const bool      alphaToCoverage = !gbuffer && surface.alphaToCoverage && draw.surfaceMode == SurfaceMode::Masked;
     const std::uint32_t samples = canvasTarget ? 1u : sceneColorSamples;
-    const auto          raster      = rasterKey(blend, depthWrite, cull, alphaToCoverage) | (gbuffer ? 256u : 0u);
+    const auto          raster      = rasterKey(blend, depthWrite, cull, alphaToCoverage) | (gbuffer ? 256u : 0u) | (decals ? 512u : 0u);
     auto found = std::find_if(resources.pipelines.begin(), resources.pipelines.end(), [&](const auto& candidate) {
         return candidate.plan == plan && candidate.format == format && candidate.samples == samples &&
                candidate.raster == raster;
     });
     if (found == resources.pipelines.end()) {
-        auto                   source = specializePbrVariantSources(plan, gbuffer);
+        auto                   source = specializePbrVariantSources(plan, gbuffer, decals);
         wgpu::ShaderSourceWGSL vertexWgsl{};
         vertexWgsl.code = source.vertex.c_str();
         wgpu::ShaderModuleDescriptor vertexDescriptor{};
@@ -267,6 +270,7 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
     if (gbuffer) {
         uniform.mvp                 = draw.gbufferMvp;
         uniform.lights[0].posRadius = *draw.gbufferClip;
+        uniform.lights[0].color.w   = draw.gbufferDecalReceiver;
     }
     const auto vertexCount = std::size_t(mesh.vertexCount);
     std::vector<float> uv(vertexCount * 22u, 0.f);
@@ -353,11 +357,14 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
         entry.size = size;
         entries.push_back(entry);
     };
-    const auto addTexture = [&](std::uint32_t binding, GpuTexture* texture) {
+    const auto addTextureView = [&](std::uint32_t binding, const wgpu::TextureView& view) {
         wgpu::BindGroupEntry entry{};
         entry.binding = binding;
-        entry.textureView = texture->view;
+        entry.textureView = view;
         entries.push_back(entry);
+    };
+    const auto addTexture = [&](std::uint32_t binding, GpuTexture* texture) {
+        addTextureView(binding, texture->view);
     };
     const auto addSampler = [&](std::uint32_t binding, const wgpu::Sampler& sampler) {
         wgpu::BindGroupEntry entry{};
@@ -427,6 +434,14 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
         auto* texture = gpuForTexture(surface.vegetationMotion.noise);
         addTexture(54, texture);
         addSampler(55, texture->sampler);
+    }
+
+    if (decals) {
+        const auto& slot = decalSlots[lastDecalSlot];
+        addTextureView(56, slot.albedoView);
+        addTextureView(57, slot.normalView);
+        addTextureView(58, slot.paramsView);
+        addTextureView(59, gbufferSlots[lastGbufferSlot].depthView);
     }
 
     wgpu::BindGroupDescriptor bindDescriptor{};
