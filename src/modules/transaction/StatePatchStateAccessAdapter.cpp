@@ -1,4 +1,4 @@
-#include "statepatch/StateAccessAdapter.h"
+#include "transaction/StatePatchStateAccessAdapter.h"
 #include "common/ValueRead.h"
 
 #include "transaction/Transaction.h"
@@ -113,20 +113,20 @@ eve::Result<eve::MutationReceipt> StatePatchStateAdapter::apply(std::span<const 
                     return failure(json.error() ? json.error()->code() : eve::DiagnosticCode::SerializationError,
                                    json.error() ? json.error()->message() : "state value cannot be serialized",
                                    path + ".value");
-                appended = batch->set(mutation.subject, key, json.value());
+                appended = batch->set(mutation.subject, key, json.value()) == PatchAppendStatus::Appended;
                 if (appended) pending[pendingKey] = mutation.value;
                 break;
             }
             case eve::MutationKind::Remove:
-                appended = batch->remove(mutation.subject, key);
+                appended = batch->remove(mutation.subject, key) == PatchAppendStatus::Appended;
                 if (appended) pending[pendingKey] = std::nullopt;
                 break;
             case eve::MutationKind::AddTag:
-                appended = batch->set(mutation.subject, key, "true");
+                appended = batch->set(mutation.subject, key, "true") == PatchAppendStatus::Appended;
                 if (appended) pending[pendingKey] = eve::Value(true);
                 break;
             case eve::MutationKind::RemoveTag:
-                appended = batch->remove(mutation.subject, key);
+                appended = batch->remove(mutation.subject, key) == PatchAppendStatus::Appended;
                 if (appended) pending[pendingKey] = std::nullopt;
                 break;
             case eve::MutationKind::AddNumber: {
@@ -147,7 +147,7 @@ eve::Result<eve::MutationReceipt> StatePatchStateAdapter::apply(std::span<const 
                 if (!json)
                     return failure(eve::DiagnosticCode::SerializationError, "AddNumber result cannot be serialized",
                                    path);
-                appended = batch->set(mutation.subject, key, json.value());
+                appended = batch->set(mutation.subject, key, json.value()) == PatchAppendStatus::Appended;
                 if (appended) pending[pendingKey] = result;
                 break;
             }

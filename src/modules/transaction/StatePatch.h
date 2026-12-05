@@ -78,7 +78,7 @@ struct PatchCommitInfo {
  * @compatibility Prefer `Store::commit` → `Result<PatchCommitInfo>` for C++.
  *                Kept for Squirrel `PatchBatch.result()` until script callers
  *                consume Result diagnostics for per-operation errors.
- * @owner statepatch
+ * @owner transaction
  * @issue api-dedup-P0.3
  * @reason Squirrel PatchResult/PatchError class surface still queries fields.
  * @expiry 2026-12-31
@@ -103,18 +103,22 @@ struct ChangeEvent {
     bool        removed = false;
 };
 
+/** @brief Input validation for a queued patch operation. Invalid operations are retained for commit diagnostics. */
+enum class PatchAppendStatus { Appended, InvalidJson };
+
 /** @brief Ordered collection of set and remove operations committed atomically. */
 class EVENGINE_API_FOUNDATION PatchBatch {
 public:
     /** @brief Appends an unconditional set operation. */
-    bool set(const std::string& subject, const std::string& key, const std::string& jsonValue);
+    PatchAppendStatus set(const std::string& subject, const std::string& key, const std::string& jsonValue);
     /** @brief Appends a set operation guarded by an expected current JSON value. */
-    bool setExpected(const std::string& subject, const std::string& key, const std::string& jsonValue,
-                     const std::string& expectedJson);
+    PatchAppendStatus setExpected(const std::string& subject, const std::string& key, const std::string& jsonValue,
+                                  const std::string& expectedJson);
     /** @brief Appends an unconditional remove operation. */
-    bool remove(const std::string& subject, const std::string& key);
+    PatchAppendStatus remove(const std::string& subject, const std::string& key);
     /** @brief Appends a remove operation guarded by an expected current JSON value. */
-    bool removeExpected(const std::string& subject, const std::string& key, const std::string& expectedJson);
+    PatchAppendStatus removeExpected(const std::string& subject, const std::string& key,
+                                     const std::string& expectedJson);
     /** @brief Removes every operation and resets the latest result. */
     void clear();
     /** @brief Returns the number of queued operations. */
@@ -188,7 +192,12 @@ public:
     void clearDirty();
     /** @brief Returns the number of retained change events. */
     int eventCount() const;
-    /** @brief Returns a retained change event, or nullptr. */
+    /**
+     * @brief Returns a retained change event.
+     * @ownership Borrowed from the Store.
+     * @lifetime Valid until the event list changes or the Store is released.
+     * @return The event, or nullptr if the index is out of range.
+     */
     const ChangeEvent* eventAt(int index) const;
     /** @brief Removes retained change events without resetting sequence allocation. */
     void clearEvents();
@@ -298,35 +307,38 @@ private:
 };
 
 /** @brief Script module factory for generic state patch stores. */
-class StatePatch : public Module {
+class StateStoreRegistry {
 public:
-    Module_REG(StatePatch);
-    /** @brief Constructs a StatePatch. */
-    StatePatch() = default;
+    /** @brief Constructs the Transaction module’s state-store registry. */
+    StateStoreRegistry();
     /** @brief Withdraw world-state capability listeners before owned stores are destroyed. */
-    ~StatePatch() override;
+    ~StateStoreRegistry();
 
     /**
      * @brief Allocates a state store and returns its ownership reference.
-     * @return A generation-qualified reference; the current StatePatch module owns the store.
+     * @return A generation-qualified reference; the current Transaction module owns the store.
      * @remarks The reference becomes stale after release, module unload, or reload.
      *          Each live store is also registered as an `IStateQuery` / `IStateMutation`
      *          listener so dialogue and other consumers can discover it via `cap::`.
      */
-    [[nodiscard]] static eve::Result<StateStoreHandleRef> newStore();
+    [[nodiscard]] eve::Result<StateStoreHandleRef> newStore();
+    /** @brief Registers script types for stores and patch batches. */
+    static void expose(ssq::Table& table);
+    /** @brief Adds the state store factory to the Transaction script class. */
+    static void expose(ssq::Class& cls);
     /** @brief Resolves a live store as a non-owning observation. */
-    [[nodiscard]] static eve::script::Borrowed<Store> resolve(StateStoreHandleRef reference) noexcept;
+    [[nodiscard]] eve::script::Borrowed<Store> resolve(StateStoreHandleRef reference) noexcept;
     /** @brief Releases a module-owned state store. */
-    [[nodiscard]] static eve::Result<void> release(StateStoreHandleRef reference);
+    [[nodiscard]] eve::Result<void> release(StateStoreHandleRef reference);
     /** @brief Reports whether a store reference is stale for the current module. */
-    [[nodiscard]] static bool isStale(StateStoreHandleRef reference) noexcept;
+    [[nodiscard]] bool isStale(StateStoreHandleRef reference) noexcept;
 
     /** @brief Resolves a store-qualified batch as a non-owning observation. */
-    [[nodiscard]] static eve::script::Borrowed<PatchBatch> resolveBatch(StateBatchHandleRef reference) noexcept;
+    [[nodiscard]] eve::script::Borrowed<PatchBatch> resolveBatch(StateBatchHandleRef reference) noexcept;
     /** @brief Releases a store-qualified patch batch. */
-    [[nodiscard]] static eve::Result<void> releaseBatch(StateBatchHandleRef reference);
+    [[nodiscard]] eve::Result<void> releaseBatch(StateBatchHandleRef reference);
     /** @brief Reports whether a store-qualified batch reference is stale. */
-    [[nodiscard]] static bool isBatchStale(StateBatchHandleRef reference) noexcept;
+    [[nodiscard]] bool isBatchStale(StateBatchHandleRef reference) noexcept;
 
 private:
     void attachWorldAdapter(Store& store);

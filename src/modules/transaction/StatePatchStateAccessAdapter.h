@@ -8,7 +8,7 @@
  */
 
 #include "common/StateAccess.h"
-#include "statepatch/StatePatch.h"
+#include "transaction/StatePatch.h"
 
 namespace eve::statepatch {
 

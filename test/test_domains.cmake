@@ -82,7 +82,6 @@ set(EVE_TEST_MODULE_DOMAIN
     "os;core"
     "thread;core"
     "property_access;core"
-    "statepatch;core"
     "profiler;core"
     "platform_event;core"
     "plugins;core"

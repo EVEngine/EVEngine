@@ -1,10 +1,10 @@
-#include "statepatch/StatePatch.h"
+#include "transaction/StatePatch.h"
 
 #include "common/Capability.h"
 #include "common/Json.h"
-#include "common/StateAccess.h"
 #include "common/SquirrelBinding.h"
-#include "statepatch/StateAccessAdapter.h"
+#include "common/StateAccess.h"
+#include "transaction/StatePatchStateAccessAdapter.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
@@ -18,33 +18,66 @@
 namespace eve::statepatch {
 namespace {
 
+eve::Result<void> staleOwner(const char* target) {
+    return eve::Result<void>::failure(eve::Diagnostic::error(
+        eve::DiagnosticCode::StaleHandle, "Transaction module is no longer loaded", target, {}, "statepatch.squirrel"));
+}
+
 /** @brief Script-owned handle proxy; the state store remains module-owned. */
 struct ScriptStateStore {
-    explicit ScriptStateStore(StateStoreHandleRef value) : reference(value) {}
-    ~ScriptStateStore() noexcept {
-        StatePatch::release(reference).ignore("script state-patch store proxy destruction");
+    ScriptStateStore(StateStoreHandleRef value, const std::shared_ptr<StateStoreRegistry>& registry)
+        : reference(value), owner(registry) {}
+    ~ScriptStateStore() noexcept { release().ignore("script state-patch store proxy destruction"); }
+
+    eve::script::Borrowed<Store> resolve() const noexcept {
+        auto registry = owner.lock();
+        return registry ? registry->resolve(reference) : eve::script::Borrowed<Store>();
     }
+    bool isStale() const noexcept {
+        auto registry = owner.lock();
+        return !registry || registry->isStale(reference);
+    }
+    eve::Result<void> release() const {
+        auto registry = owner.lock();
+        return registry ? registry->release(reference) : staleOwner("store");
+    }
+
     StateStoreHandleRef reference;
+    std::weak_ptr<StateStoreRegistry> owner;
 };
 
 /** @brief Script-owned batch proxy; the Store remains the authoritative owner. */
 struct ScriptStateBatch {
-    explicit ScriptStateBatch(StateBatchHandleRef value) : reference(value) {}
-    ~ScriptStateBatch() noexcept {
-        StatePatch::releaseBatch(reference).ignore("script state-patch batch proxy destruction");
+    ScriptStateBatch(StateBatchHandleRef value, const std::shared_ptr<StateStoreRegistry>& registry)
+        : reference(value), owner(registry) {}
+    ~ScriptStateBatch() noexcept { release().ignore("script state-patch batch proxy destruction"); }
+
+    eve::script::Borrowed<PatchBatch> resolve() const noexcept {
+        auto registry = owner.lock();
+        return registry ? registry->resolveBatch(reference) : eve::script::Borrowed<PatchBatch>();
     }
+    bool isStale() const noexcept {
+        auto registry = owner.lock();
+        return !registry || registry->isBatchStale(reference);
+    }
+    eve::Result<void> release() const {
+        auto registry = owner.lock();
+        return registry ? registry->releaseBatch(reference) : staleOwner("batch");
+    }
+
     StateBatchHandleRef reference;
+    std::weak_ptr<StateStoreRegistry> owner;
 };
 
-template <class Ref, class Proxy, class Release>
-ssq::Table makeOwnedProxy(HSQUIRRELVM vm, eve::Result<Ref>&& reference, Release&& release) {
+template <class Ref, class Proxy>
+ssq::Table makeOwnedProxy(HSQUIRRELVM vm, eve::Result<Ref>&& reference,
+                          const std::shared_ptr<StateStoreRegistry>& owner) {
     if (!reference) return eve::script::projectStatusResult(vm, reference.status());
     const Ref ref    = std::move(reference).takeValue();
-    auto      object = eve::script::makeOwnedSquirrelInstance<Proxy>(vm, std::make_unique<Proxy>(ref));
+    auto      object = eve::script::makeOwnedSquirrelInstance<Proxy>(vm, std::make_unique<Proxy>(ref, owner));
     if (!object) {
         const eve::Status status = object.status();
         object.ignore("failed to create owned state-patch proxy");
-        std::invoke(std::forward<Release>(release), ref).ignore("rollback failed owned state-patch allocation");
         return eve::script::projectStatusResult(vm, status);
     }
     ssq::Object owned = std::move(object).takeValue();
@@ -131,15 +164,15 @@ const eve::SnapshotMigrationChain& statePatchMigrations() {
 
 Store::Store(eve::PersistentId instanceId) : instanceId_(instanceId) {}
 
-bool PatchBatch::set(const std::string& subject, const std::string& key, const std::string& jsonValue) {
+PatchAppendStatus PatchBatch::set(const std::string& subject, const std::string& key, const std::string& jsonValue) {
     std::string value;
     const bool  valid = normalize(jsonValue, value);
     operations_.push_back({false, subject, key, value, std::nullopt, valid ? "" : "value must be valid JSON"});
-    return valid;
+    return valid ? PatchAppendStatus::Appended : PatchAppendStatus::InvalidJson;
 }
 
-bool PatchBatch::setExpected(const std::string& subject, const std::string& key, const std::string& jsonValue,
-                             const std::string& expectedJson) {
+PatchAppendStatus PatchBatch::setExpected(const std::string& subject, const std::string& key,
+                                          const std::string& jsonValue, const std::string& expectedJson) {
     std::string value;
     std::string expected;
     const bool  valueValid    = normalize(jsonValue, value);
@@ -149,19 +182,20 @@ bool PatchBatch::setExpected(const std::string& subject, const std::string& key,
     if (!expectedValid)
         error = error.empty() ? "expected value must be valid JSON" : error + "; expected value must be valid JSON";
     operations_.push_back({false, subject, key, value, expected, error});
-    return valueValid && expectedValid;
+    return valueValid && expectedValid ? PatchAppendStatus::Appended : PatchAppendStatus::InvalidJson;
 }
 
-bool PatchBatch::remove(const std::string& subject, const std::string& key) {
+PatchAppendStatus PatchBatch::remove(const std::string& subject, const std::string& key) {
     operations_.push_back({true, subject, key, {}, std::nullopt, {}});
-    return true;
+    return PatchAppendStatus::Appended;
 }
 
-bool PatchBatch::removeExpected(const std::string& subject, const std::string& key, const std::string& expectedJson) {
+PatchAppendStatus PatchBatch::removeExpected(const std::string& subject, const std::string& key,
+                                             const std::string& expectedJson) {
     std::string expected;
     const bool  valid = normalize(expectedJson, expected);
     operations_.push_back({true, subject, key, {}, expected, valid ? "" : "expected value must be valid JSON"});
-    return valid;
+    return valid ? PatchAppendStatus::Appended : PatchAppendStatus::InvalidJson;
 }
 
 void PatchBatch::clear() {
@@ -628,7 +662,9 @@ eve::Result<void> StoreTransactionParticipant::compensate(const transaction::Tra
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
-StatePatch::~StatePatch() {
+StateStoreRegistry::StateStoreRegistry() = default;
+
+StateStoreRegistry::~StateStoreRegistry() {
     for (auto& [store, adapter] : worldAdapters_) {
         (void)store;
         if (!adapter) continue;
@@ -638,7 +674,7 @@ StatePatch::~StatePatch() {
     worldAdapters_.clear();
 }
 
-void StatePatch::attachWorldAdapter(Store& store) {
+void StateStoreRegistry::attachWorldAdapter(Store& store) {
     if (worldAdapters_.contains(&store)) return;
     auto adapter = std::make_unique<StatePatchStateAdapter>(store);
     eve::cap::addListener<eve::IStateQuery>(static_cast<eve::IStateQuery*>(adapter.get()));
@@ -646,7 +682,7 @@ void StatePatch::attachWorldAdapter(Store& store) {
     worldAdapters_.emplace(&store, std::move(adapter));
 }
 
-void StatePatch::detachWorldAdapter(Store& store) {
+void StateStoreRegistry::detachWorldAdapter(Store& store) {
     const auto found = worldAdapters_.find(&store);
     if (found == worldAdapters_.end()) return;
     eve::cap::removeListener<eve::IStateQuery>(static_cast<eve::IStateQuery*>(found->second.get()));
@@ -654,71 +690,49 @@ void StatePatch::detachWorldAdapter(Store& store) {
     worldAdapters_.erase(found);
 }
 
-eve::Result<StateStoreHandleRef> StatePatch::newStore() {
-    StatePatch* module = StatePatch::create();
-    auto created = module->stores_.emplace(std::make_unique<Store>());
+eve::Result<StateStoreHandleRef> StateStoreRegistry::newStore() {
+    auto created = stores_.emplace(std::make_unique<Store>());
     if (!created) return created;
     auto ref = std::move(created).takeValue();
-    auto store = module->stores_.resolve(ref);
-    if (store.isBound()) module->attachWorldAdapter(*store);
+    auto store = stores_.resolve(ref);
+    if (store.isBound()) attachWorldAdapter(*store);
     return eve::Result<StateStoreHandleRef>::success(ref, eve::Status::success(eve::StatusCode::Applied));
 }
 
-eve::script::Borrowed<PatchBatch> StatePatch::resolveBatch(StateBatchHandleRef reference) noexcept {
-    StatePatch* module = ModuleManager::getInstance<StatePatch>("StatePatch");
-    if (!module) return {};
-    auto store = module->stores_.resolve(reference.store);
-    if (!store.isBound()) return {};
-    return store->resolveBatch(reference.batch);
+eve::script::Borrowed<PatchBatch> StateStoreRegistry::resolveBatch(StateBatchHandleRef reference) noexcept {
+    auto store = resolve(reference.store);
+    return store.isBound() ? store->resolveBatch(reference.batch) : eve::script::Borrowed<PatchBatch>();
 }
 
-eve::Result<void> StatePatch::releaseBatch(StateBatchHandleRef reference) {
-    StatePatch* module = ModuleManager::getInstance<StatePatch>("StatePatch");
-    if (!module)
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle,
-                                                                 "StatePatch module is no longer loaded", "batch", {},
-                                                                 "statepatch.squirrel"));
-    auto store = module->stores_.resolve(reference.store);
+eve::Result<void> StateStoreRegistry::releaseBatch(StateBatchHandleRef reference) {
+    auto store = resolve(reference.store);
     if (!store.isBound())
         return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::StaleHandle, "owning StatePatch store is stale", "store", {}, "statepatch.squirrel"));
+            eve::DiagnosticCode::StaleHandle, "owning state store is stale", "store", {}, "statepatch.squirrel"));
     return store->releaseBatch(reference.batch);
 }
 
-bool StatePatch::isBatchStale(StateBatchHandleRef reference) noexcept {
+bool StateStoreRegistry::isBatchStale(StateBatchHandleRef reference) noexcept {
     if (!reference.isValid()) return false;
-    StatePatch* module = ModuleManager::getInstance<StatePatch>("StatePatch");
-    if (!module) return true;
-    auto store = module->stores_.resolve(reference.store);
+    auto store = resolve(reference.store);
     return !store.isBound() || store->isBatchStale(reference.batch);
 }
 
-eve::script::Borrowed<Store> StatePatch::resolve(StateStoreHandleRef reference) noexcept {
-    StatePatch* module = ModuleManager::getInstance<StatePatch>("StatePatch");
-    if (!module) return {};
-    return module->stores_.resolve(reference);
+eve::script::Borrowed<Store> StateStoreRegistry::resolve(StateStoreHandleRef reference) noexcept {
+    return stores_.resolve(reference);
 }
 
-eve::Result<void> StatePatch::release(StateStoreHandleRef reference) {
-    StatePatch* module = ModuleManager::getInstance<StatePatch>("StatePatch");
-    if (!module)
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle,
-                                                                 "StatePatch module is no longer loaded", "store", {},
-                                                                 "statepatch.squirrel"));
-    auto store = module->stores_.resolve(reference);
-    if (store.isBound()) module->detachWorldAdapter(*store);
-    return module->stores_.erase(reference);
+eve::Result<void> StateStoreRegistry::release(StateStoreHandleRef reference) {
+    auto store = resolve(reference);
+    if (store.isBound()) detachWorldAdapter(*store);
+    return stores_.erase(reference);
 }
 
-bool StatePatch::isStale(StateStoreHandleRef reference) noexcept {
-    if (!reference.isValid()) return false;
-    StatePatch* module = ModuleManager::getInstance<StatePatch>("StatePatch");
-    return !module || module->stores_.isStale(reference);
+bool StateStoreRegistry::isStale(StateStoreHandleRef reference) noexcept {
+    return reference.isValid() && stores_.isStale(reference);
 }
 
-Module_IMPL(StatePatch, new StatePatch());
-
-void StatePatch::expose(ssq::Table& table) {
+void StateStoreRegistry::expose(ssq::Table& table) {
     const HSQUIRRELVM vm = table.getHandle();
     auto error = table.addClass<PatchError>("PatchError", std::function<PatchError*()>([] { return nullptr; }), false);
     error.addFunc("getOperationIndex", [](PatchError* e) { return e ? e->operationIndex : -1; });
@@ -750,10 +764,21 @@ void StatePatch::expose(ssq::Table& table) {
     event.addFunc("isRemoved", [](ChangeEvent* e) { return e && e->removed; });
 
     auto batch = table.addClass<PatchBatch>("PatchBatch", std::function<PatchBatch*()>([] { return nullptr; }), false);
-    batch.addFunc("set", &PatchBatch::set);
-    batch.addFunc("setExpected", &PatchBatch::setExpected);
-    batch.addFunc("remove", &PatchBatch::remove);
-    batch.addFunc("removeExpected", &PatchBatch::removeExpected);
+    batch.addFunc(
+        "set", [](PatchBatch* value, const std::string& subject, const std::string& key, const std::string& jsonValue) {
+            return value->set(subject, key, jsonValue) == PatchAppendStatus::Appended;
+        });
+    batch.addFunc("setExpected", [](PatchBatch* value, const std::string& subject, const std::string& key,
+                                    const std::string& jsonValue, const std::string& expectedJson) {
+        return value->setExpected(subject, key, jsonValue, expectedJson) == PatchAppendStatus::Appended;
+    });
+    batch.addFunc("remove", [](PatchBatch* value, const std::string& subject, const std::string& key) {
+        return value->remove(subject, key) == PatchAppendStatus::Appended;
+    });
+    batch.addFunc("removeExpected", [](PatchBatch* value, const std::string& subject, const std::string& key,
+                                       const std::string& expectedJson) {
+        return value->removeExpected(subject, key, expectedJson) == PatchAppendStatus::Appended;
+    });
     batch.addFunc("clear", &PatchBatch::clear);
     batch.addFunc("size", &PatchBatch::size);
     batch.addFunc("result",
@@ -768,44 +793,18 @@ void StatePatch::expose(ssq::Table& table) {
     ownedBatch.addFunc("handle", [](ScriptStateBatch* value) {
         return value ? static_cast<int64_t>(value->reference.packed()) : int64_t{0};
     });
-    ownedBatch.addFunc("isStale",
-                       [](ScriptStateBatch* value) { return !value || StatePatch::isBatchStale(value->reference); });
+    ownedBatch.addFunc("isStale", [](ScriptStateBatch* value) { return !value || value->isStale(); });
     ownedBatch.addFunc("release", [vm](ScriptStateBatch* value) {
         if (!value)
             return eve::script::projectResult(
                 vm, eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                       "owned state batch proxy must not be null",
                                                                       "batch", {}, "statepatch.squirrel")));
-        return eve::script::projectResult(vm, StatePatch::releaseBatch(value->reference));
+        return eve::script::projectResult(vm, value->release());
     });
     ownedBatch.addFunc("set", [vm](ScriptStateBatch* value, const std::string& subject, const std::string& key,
                                    const std::string& jsonValue) {
-        auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
-        if (!view.isBound())
-            return eve::script::projectResult(
-                vm,
-                eve::Result<bool>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::StaleHandle, std::string("owned state-patch ") + "batch" + " handle is stale",
-                    "batch", {}, "statepatch.squirrel")),
-                [](bool value) { return eve::Value(value); });
-        return eve::script::projectResult(vm, eve::Result<bool>::success(view->set(subject, key, jsonValue)),
-                                          [](bool value) { return eve::Value(value); });
-    });
-    ownedBatch.addFunc("remove", [vm](ScriptStateBatch* value, const std::string& subject, const std::string& key) {
-        auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
-        if (!view.isBound())
-            return eve::script::projectResult(
-                vm,
-                eve::Result<bool>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::StaleHandle, std::string("owned state-patch ") + "batch" + " handle is stale",
-                    "batch", {}, "statepatch.squirrel")),
-                [](bool value) { return eve::Value(value); });
-        return eve::script::projectResult(vm, eve::Result<bool>::success(view->remove(subject, key)),
-                                          [](bool value) { return eve::Value(value); });
-    });
-    ownedBatch.addFunc("setExpected", [vm](ScriptStateBatch* value, const std::string& subject, const std::string& key,
-                                           const std::string& jsonValue, const std::string& expectedJson) {
-        auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<PatchBatch>();
         if (!view.isBound())
             return eve::script::projectResult(
                 vm,
@@ -814,12 +813,11 @@ void StatePatch::expose(ssq::Table& table) {
                     "batch", {}, "statepatch.squirrel")),
                 [](bool value) { return eve::Value(value); });
         return eve::script::projectResult(
-            vm, eve::Result<bool>::success(view->setExpected(subject, key, jsonValue, expectedJson)),
-            [](bool result) { return eve::Value(result); });
+            vm, eve::Result<bool>::success(view->set(subject, key, jsonValue) == PatchAppendStatus::Appended),
+            [](bool value) { return eve::Value(value); });
     });
-    ownedBatch.addFunc("removeExpected", [vm](ScriptStateBatch* value, const std::string& subject,
-                                              const std::string& key, const std::string& expectedJson) {
-        auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
+    ownedBatch.addFunc("remove", [vm](ScriptStateBatch* value, const std::string& subject, const std::string& key) {
+        auto view = value ? value->resolve() : eve::script::Borrowed<PatchBatch>();
         if (!view.isBound())
             return eve::script::projectResult(
                 vm,
@@ -827,20 +825,51 @@ void StatePatch::expose(ssq::Table& table) {
                     eve::DiagnosticCode::StaleHandle, std::string("owned state-patch ") + "batch" + " handle is stale",
                     "batch", {}, "statepatch.squirrel")),
                 [](bool value) { return eve::Value(value); });
-        return eve::script::projectResult(vm,
-                                          eve::Result<bool>::success(view->removeExpected(subject, key, expectedJson)),
-                                          [](bool result) { return eve::Value(result); });
+        return eve::script::projectResult(
+            vm, eve::Result<bool>::success(view->remove(subject, key) == PatchAppendStatus::Appended),
+            [](bool value) { return eve::Value(value); });
+    });
+    ownedBatch.addFunc("setExpected", [vm](ScriptStateBatch* value, const std::string& subject, const std::string& key,
+                                           const std::string& jsonValue, const std::string& expectedJson) {
+        auto view = value ? value->resolve() : eve::script::Borrowed<PatchBatch>();
+        if (!view.isBound())
+            return eve::script::projectResult(
+                vm,
+                eve::Result<bool>::failure(eve::Diagnostic::error(
+                    eve::DiagnosticCode::StaleHandle, std::string("owned state-patch ") + "batch" + " handle is stale",
+                    "batch", {}, "statepatch.squirrel")),
+                [](bool value) { return eve::Value(value); });
+        return eve::script::projectResult(
+            vm,
+            eve::Result<bool>::success(view->setExpected(subject, key, jsonValue, expectedJson) ==
+                                       PatchAppendStatus::Appended),
+            [](bool result) { return eve::Value(result); });
+    });
+    ownedBatch.addFunc("removeExpected", [vm](ScriptStateBatch* value, const std::string& subject,
+                                              const std::string& key, const std::string& expectedJson) {
+        auto view = value ? value->resolve() : eve::script::Borrowed<PatchBatch>();
+        if (!view.isBound())
+            return eve::script::projectResult(
+                vm,
+                eve::Result<bool>::failure(eve::Diagnostic::error(
+                    eve::DiagnosticCode::StaleHandle, std::string("owned state-patch ") + "batch" + " handle is stale",
+                    "batch", {}, "statepatch.squirrel")),
+                [](bool value) { return eve::Value(value); });
+        return eve::script::projectResult(
+            vm,
+            eve::Result<bool>::success(view->removeExpected(subject, key, expectedJson) == PatchAppendStatus::Appended),
+            [](bool result) { return eve::Value(result); });
     });
     ownedBatch.addFunc("clear", [](ScriptStateBatch* value) {
-        auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<PatchBatch>();
         if (view.isBound()) view->clear();
     });
     ownedBatch.addFunc("size", [](ScriptStateBatch* value) {
-        auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<PatchBatch>();
         return view.isBound() ? view->size() : 0;
     });
     ownedBatch.addFunc("result", [](ScriptStateBatch* value) -> PatchResult* {
-        auto view = value ? StatePatch::resolveBatch(value->reference) : eve::script::Borrowed<PatchBatch>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<PatchBatch>();
         return view.isBound() ? const_cast<PatchResult*>(&view->result()) : nullptr;
     });
 
@@ -900,15 +929,14 @@ void StatePatch::expose(ssq::Table& table) {
     ownedStore.addFunc("handle", [](ScriptStateStore* value) {
         return value ? static_cast<int64_t>(value->reference.packed()) : int64_t{0};
     });
-    ownedStore.addFunc("isStale",
-                       [](ScriptStateStore* value) { return !value || StatePatch::isStale(value->reference); });
+    ownedStore.addFunc("isStale", [](ScriptStateStore* value) { return !value || value->isStale(); });
     ownedStore.addFunc("release", [vm](ScriptStateStore* value) {
         if (!value)
             return eve::script::projectResult(
                 vm, eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                       "owned state store proxy must not be null",
                                                                       "store", {}, "statepatch.squirrel")));
-        return eve::script::projectResult(vm, StatePatch::release(value->reference));
+        return eve::script::projectResult(vm, value->release());
     });
     ownedStore.addFunc("commit", [vm](ScriptStateStore* value, ScriptStateBatch* batch) {
         auto projectInfo = [](const PatchCommitInfo& info) {
@@ -922,8 +950,8 @@ void StatePatch::expose(ssq::Table& table) {
                         eve::DiagnosticCode::InvalidArgument, "owned state store/batch commit arguments are invalid",
                         "commit", {}, "statepatch.squirrel")),
                 projectInfo);
-        auto store  = StatePatch::resolve(value->reference);
-        auto staged = StatePatch::resolveBatch(batch->reference);
+        auto store  = value->resolve();
+        auto staged = batch->resolve();
         if (!store.isBound() || !staged.isBound())
             return eve::script::projectResult(
                 vm, eve::Result<PatchCommitInfo>::failure(eve::Diagnostic::error(
@@ -933,68 +961,68 @@ void StatePatch::expose(ssq::Table& table) {
         return eve::script::projectResult(vm, store->commit(staged.get()), projectInfo);
     });
     ownedStore.addFunc("revision", [](ScriptStateStore* value) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? static_cast<int64_t>(view->revision()) : int64_t{0};
     });
     ownedStore.addFunc("has", [](ScriptStateStore* value, const std::string& subject, const std::string& key) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() && view->has(subject, key);
     });
     ownedStore.addFunc("get", [](ScriptStateStore* value, const std::string& subject, const std::string& key) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->get(subject, key) : std::string{};
     });
     ownedStore.addFunc("valueRevision",
                        [](ScriptStateStore* value, const std::string& subject, const std::string& key) {
-                           auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+                           auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
                            return view.isBound() ? static_cast<int64_t>(view->valueRevision(subject, key)) : int64_t{0};
                        });
     ownedStore.addFunc("querySubjects", [](ScriptStateStore* value) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->querySubjects() : 0;
     });
     ownedStore.addFunc("queryKeys", [](ScriptStateStore* value, const std::string& subject) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->queryKeys(subject) : 0;
     });
     ownedStore.addFunc("queryAt", [](ScriptStateStore* value, int index) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->queryAt(index) : std::string{};
     });
     ownedStore.addFunc("queryDirty", [](ScriptStateStore* value) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->queryDirty() : 0;
     });
     ownedStore.addFunc("dirtySubjectAt", [](ScriptStateStore* value, int index) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->dirtySubjectAt(index) : std::string{};
     });
     ownedStore.addFunc("dirtyKeyAt", [](ScriptStateStore* value, int index) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->dirtyKeyAt(index) : std::string{};
     });
     ownedStore.addFunc("clearDirty", [](ScriptStateStore* value) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         if (view.isBound()) view->clearDirty();
     });
     ownedStore.addFunc("eventCount", [](ScriptStateStore* value) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->eventCount() : 0;
     });
     ownedStore.addFunc("eventAt", [](ScriptStateStore* value, int index) -> ChangeEvent* {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? const_cast<ChangeEvent*>(view->eventAt(index)) : nullptr;
     });
     ownedStore.addFunc("clearEvents", [](ScriptStateStore* value) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         if (view.isBound()) view->clearEvents();
     });
     ownedStore.addFunc("snapshotJson", [](ScriptStateStore* value) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         return view.isBound() ? view->snapshotJson() : std::string{};
     });
     ownedStore.addFunc("restoreJson", [vm](ScriptStateStore* value, const std::string& json) {
-        auto view = value ? StatePatch::resolve(value->reference) : eve::script::Borrowed<Store>();
+        auto view = value ? value->resolve() : eve::script::Borrowed<Store>();
         if (!view.isBound())
             return eve::script::projectResult(
                 vm, eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle,
@@ -1009,7 +1037,8 @@ void StatePatch::expose(ssq::Table& table) {
                                                                       "owned state store proxy must not be null",
                                                                       "store", {}, "statepatch.squirrel"))
                         .status());
-        auto store = StatePatch::resolve(value->reference);
+        auto owner = value->owner.lock();
+        auto store = owner ? owner->resolve(value->reference) : eve::script::Borrowed<Store>();
         if (!store.isBound())
             return eve::script::projectStatusResult(
                 vm, eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle,
@@ -1021,19 +1050,14 @@ void StatePatch::expose(ssq::Table& table) {
         const auto          batchRef = std::move(batch).takeValue();
         StateBatchHandleRef reference{value->reference, batchRef, batchRef.ownerEpoch};
         return makeOwnedProxy<StateBatchHandleRef, ScriptStateBatch>(
-            vm, eve::Result<StateBatchHandleRef>::success(reference),
-            [](StateBatchHandleRef ref) { return StatePatch::releaseBatch(ref); });
+            vm, eve::Result<StateBatchHandleRef>::success(reference), owner);
     });
-
-    auto cls = table.addClass(name, StatePatch::create, false);
-    expose(cls);
 }
 
-void StatePatch::expose(ssq::Class& cls) {
-    cls.addFunc("getName", &StatePatch::getName);
-    cls.addFunc("newStore", [vm = cls.getHandle()](StatePatch*) -> ssq::Table {
-        return makeOwnedProxy<StateStoreHandleRef, ScriptStateStore>(
-            vm, StatePatch::newStore(), [](StateStoreHandleRef ref) { return StatePatch::release(ref); });
+void StateStoreRegistry::expose(ssq::Class& cls) {
+    cls.addFunc("newStateStore", [vm = cls.getHandle()](transaction::Transaction* module) -> ssq::Table {
+        return makeOwnedProxy<StateStoreHandleRef, ScriptStateStore>(vm, module->stateStores_->newStore(),
+                                                                     module->stateStores_);
     });
 }
 
