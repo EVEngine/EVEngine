@@ -1,0 +1,222 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 程序化房屋（HouseGen）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">程序化房屋（HouseGen）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>程序化房屋（HouseGen）</h1>
+<p><b>所属模块：</b> <code>procgen</code></p>
+<p><b>脚本入口：</b> <code>eve.HouseGen()</code>（兼容入口，由 <code>eve.Procgen</code> 注册）</p>
+<p>数据驱动的程序化房屋生成：先加载组件库（墙体/屋顶/门窗），再按 <code>HouseRequest</code> （尺寸、层数、风格、地基、屋顶、入口）生成 <code>HouseLayout</code>（实例列表 + 诊断）， 最后把布局转成可见建筑（模型/方块/占位）。</p>
+<h2>基本用法</h2>
+<div class="fragment"><div class="line">hg &lt;- eve.HouseGen();</div>
+<div class="line">local components = hg.loadComponentsFromFile(&quot;components/house.json&quot;);   // 组件库（必需）</div>
+<div class="line">if (!components.ok) throw components.status.summary;</div>
+<div class="line"> </div>
+<div class="line">local req = hg.newRequest();</div>
+<div class="line">req.setSeed(20260822);</div>
+<div class="line">req.setPlot(12, 10);</div>
+<div class="line">req.setFloors(2);</div>
+<div class="line">req.setStyle(&quot;cottage&quot;);</div>
+<div class="line"> </div>
+<div class="line">local layout = hg.newLayout();</div>
+<div class="line">local generation = hg.generate(req, layout);</div>
+<div class="line">if (generation.ok) {</div>
+<div class="line">    local json = layout.toJson();</div>
+<div class="line">    print(&quot;instances=&quot; + layout.getInstanceCount() + &quot; diag=&quot; + layout.getDiagnosticCount() + &quot;\n&quot;);</div>
+<div class="line">} else {</div>
+<div class="line">    print(&quot;failed: &quot; + generation.status.summary + &quot;\n&quot;);</div>
+<div class="line">}</div>
+</div><!-- fragment --><h2>目标导向指南</h2>
+<h3>批量生成村庄</h3>
+<p>同 seed 同参数 → 相同布局：循环里换 <code>setSeed</code>/<code>setPlot</code> 即可稳定复现； <code>layout.toJson()</code> 可落盘存档，<code>fromJson</code> 读回后与渲染器对接。</p>
+<h3>接入体素/模型渲染</h3>
+<p>遍历 <code>toJson()</code> 的实例（墙/屋顶/门窗盒体），映射到 <code>voxel</code> 方块或 <code>Renderable3D</code> 立方体。参考 <code>test/integration/render-presentation/render_presentation_graphics_hex_level_simulation_tests.cpp</code> 的预览路径。</p>
+<h2>绑定与行为说明</h2>
+<h3><code>HouseGen</code>（模块）</h3>
+<p><code>getComponentCount()</code>。</p><ul>
+<li><code>newRequest()</code> / <code>newLayout()</code>。</li>
+<li><code>generate(request, layout)</code> → structured Result；失败原因在 Result 的诊断字段中。</li>
+<li>所有可能失败的脚本调用都返回统一 Result 投影：检查 <code>ok</code>，再读取 <code>code</code>、<code>status</code>、<code>diagnostics</code> 或 <code>value</code>；不存在 <code>lastError()</code> 旁路。</li>
+</ul>
+<h3>接入现有 procgen graph</h3>
+<p>不提供房屋专用 graph。<code>HouseLayout.writeFootprintGrid(grid)</code> 把占地写入 <code>Grid2D</code>，随后可绑定 <code>GridGraph</code> 的 <code>grid.input</code>；<code>HouseLayout.writeComponentPoints(points)</code> 把组件实例写入 <code>PointSet</code>， 随后可绑定 <code>PointGraph</code> 的 <code>input</code>。两个转换均为失败原子操作并返回统一 Result 投影。</p>
+<h3><code>HouseRequest</code></h3>
+<p><code>setRequiredRooms(csv)</code>、<code>setPerimeter(csv)</code>。</p>
+<h3><code>HouseLayout</code></h3>
+<ul>
+<li><code>toJson()</code>、<code>fromJson(json)</code> → structured Result、<code>getInstanceCount()</code>、 <code>getFootprintStyle()</code>、<code>getRoofStyle()</code>、<code>getRoomCount()</code>、<code>getDiagnosticCount()</code>。</li>
+<li><code>writeFootprintGrid(grid)</code> → <code>Grid2D</code>；<code>writeComponentPoints(points)</code> → <code>PointSet</code>。</li>
+</ul>
+<h2>生命周期</h2>
+<ul>
+<li>必须先加载组件库，否则 <code>generate</code> 返回失败 Result，并携带结构化诊断。</li>
+<li><code>HouseRequest</code> / <code>HouseLayout</code> 由脚本持有；<code>generate</code> 失败后可改参数重试。</li>
+<li>C++ <code>HouseLayout::instantiate</code> 返回 ECS <code>EntityHandle</code> 的 Result 集合；实体由 ECS world 所有，使用前必须通过 <code>ecs::try_get</code> 解析，不能缓存实体地址跨越 world mutation。 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

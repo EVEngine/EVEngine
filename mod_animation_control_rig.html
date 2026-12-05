@@ -1,0 +1,215 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Control Rig 制作</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Control Rig 制作</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Control Rig 制作</h1>
+<p>Control Rig 将控制器变换求解为原生 <code>AnimPose</code>。运行时属于 animation；文档和事务桥属于 animation/editing；UI 无关的编辑控制器属于 animation/editor。界面组装见 <code>examples/control-rig-editor</code>。</p>
+<h2>制作流程</h2>
+<ol type="1">
+<li>用 <code>AnimationEditorModule.createRig(targetId)</code> 创建脚本拥有的编辑器，检查 Result。</li>
+<li><code>initialize(skeleton)</code> 复制骨架并生成 FK 控制器，控制器局部变换以父控制器为参考。</li>
+<li>使用 <code>setControl</code> 或 <code>moveControl</code> 调整姿态；<code>previewMoveControl</code> 只更新派生预览，松开时再 <code>moveControl</code> 提交一次事务。调用 <code>seek</code> 可取消预览。</li>
+<li><code>addControl</code> 创建目标；<code>setNode</code> 创建 FK、Aim 或 TwoBoneIK 节点。节点 <code>after</code> 定义执行依赖，稳定声明顺序决定同优先级节点顺序。循环、缺失引用、非法链在发布前拒绝。</li>
+<li>用 <code>seek(seconds)</code> 设置时间；<code>setControl(..., key=true)</code> 插入或替换关键帧，<code>deleteKey</code> 删除当前精确时间的关键帧。平移/缩放线性插值，旋转走最短弧四元数插值，首尾之外保持端点。</li>
+<li><code>exportJson</code>/<code>importJson</code> 保存恢复 Rig 文档，<code>undo</code>/<code>redo</code> 使用既有本地编辑事务。</li>
+<li><code>keyFromPose(pose)</code> 将已有 Clip 采样姿态反向匹配到唯一满权重 FK 控制器，并在当前时间一次性记录所有控制器关键帧；一次撤销恢复整个导入。</li>
+<li><code>bakeInto(clip, sampleRate)</code> 完整生成候选 Clip 后原子替换目标。随后使用普通 <code>AnimPlayer</code>、<code>AnimLayerMixer</code> 和 <code>AnimSkin</code> 回放；烘焙 Clip 不依赖编辑器继续存在。</li>
+</ol>
+<p>示例保存于 <code>fs.getSaveDirectory()</code> 指定的原生用户保存目录，文件名 <code>knight.rig.json</code>；状态栏显示绝对路径。普通脚本热重载只持久化文档 JSON，经 <code>eve_after_reload</code> 重建预览，撤销历史属于当前编辑会话。</p>
+<p>所有会失败的方法都返回 <code>{ok, status, value?}</code>，必须先检查 <code>ok</code>。窗口和时间循环由调用者控制，不存在后台自增时钟。</p>
+<h2>C++ 组合</h2>
+<p><code>ControlRig::compile(definition, skeleton)</code> 返回拥有骨架副本的编译实例。<code>evaluate(seconds, mixedPose, output)</code> 可放在动画层混合后、蒙皮前；输入与输出可以是同一对象，失败时输出保持不变。求解热路径使用编译后的控制/骨骼索引，不按名字查询模块。</p>
+<p><code>ControlRigDocument</code> 复用 <code>IDomainOperationTargetStaging</code>、<code>LocalWorldAuthority</code> 与现有事务。<code><a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph()</a></code> 将节点/依赖投影为 <code>GraphDocumentData</code>；<code>replaceGraph()</code> 在回写前检查域、版本、文档 revision、节点与边。图是派生编辑视图，文档始终是权威状态。</p>
+<p>编译与烘焙为离线准备步骤，返回独立 owning artifact。编辑器不保留调用者的骨架、姿态、Clip 或 VM 临时地址。每个编辑器/运行实例由单线程使用；彼此独立的运行实例可并行求解。新文档重新编译，原实例仍拥有原快照，不产生悬空骨骼索引。</p>
+<h2>持久化与限制</h2>
+<ul>
+<li>文档：<code>eve.control-rig</code>，写入版本 2；版本 1 迁移为无限制，参考姿态取 initial。未知版本、未知字段、缺失字段、重复 ID、非有限值均拒绝。</li>
+<li>变换：单位四元数、正的均匀缩放（容许 <code>1e-5</code> 相对导入误差）。非均匀缩放/剪切会明确拒绝，避免错误的父空间转换。</li>
+<li>Aim 使用骨骼局部 +Z；TwoBoneIK 使用直接 root-middle-tip 链，保留现有弯曲平面，不可达目标夹至可达距离。</li>
+<li><code>matchFK</code> 只接受唯一、满权重 FK 绑定；它不是任意求解图的通用反解。</li>
+<li>首版空间切换保持未动画化 Rig 的初始模型空间姿态；带关键帧的空间切换明确拒绝。</li>
+<li>示例采用正视图 XY 拖动，Z 深度在 Inspector 调整；求解图面板可以创建、替换、删除节点和指定前置节点。</li>
+<li>时间采样同一平台确定；跨平台浮点验收容差为 <code>1e-4</code>。不承诺 UE Control Rig/RigVM 资产兼容或全身多链优化求解。</li>
+</ul>
+<h2>验证入口</h2>
+<p>原生测试：<code>animation.controlRig.*</code> 和 <code>editor.controlRig.*</code>；示例 smoke：<code>MIN_RUN_SECONDS=2 bash scripts/smoke_examples.sh control-rig-editor</code>。完整构建与截图的实际结果记录在开发实施方案中，源文件存在不等于运行验收完成。</p>
+<h2>Agent editing through the existing Editor MCP</h2>
+<p>After initialize, call <code>rig.enableAutomation()</code> (the example does this automatically). Discover the live <code>control-rig</code> target with <code>eve_editor_target_list</code>, then inspect it with <code>eve_editor_inspect</code>. The <code>target.snapshot</code> is the canonical <code>eve.control-rig/2</code> document. <code>eve_editor_commands</code> advertises <code>animation.rig.replace.v1</code> with its complete <code>inputSchema</code>. Use a modified snapshot as the command payload, preserving the documented TRS array order. Controls, keyframes and FK/Aim/TwoBoneIK nodes are replaced atomically as one undo step.</p>
+<p>Prefer <code>eve_editor_plan</code> with <code>expectedRevision</code> from inspection, then <code>eve_editor_commit</code>; a concurrent UI edit invalidates the plan. <code>eve_editor_execute</code> is the immediate path. Both Agent undo/redo and UI undo/redo use the same existing history, including edits made before automation was enabled. Compilation and pose evaluation precede publication; invalid bones, graph cycles, transforms or schema fields do not mutate the document. The UI refreshes its inspector, hierarchy, timeline and native skin on revision changes.</p>
+<p><code>disableAutomation()</code> removes discovery and invalidates retained plans without clearing the authoring history. Destroying the Rig unregisters it; destroying the host first expires its lifetime token. Re-enable against a new host to retain the same document/history. Reinitialization while registered is rejected; disable first. Automation is optional and returns an explicit unsupported result when no Editor host is available.</p>
+<p>The command uses the existing <code>PropertySchema</code> projection shared by host catalogues and MCP. Nested document schemas use its owned <code>documentSchema</code>, mutually exclusive with flat properties; validation remains the registered planner's responsibility.</p>
+<h2>控制点自由度与关节范围</h2>
+<p>每个 control 的 <code>limits</code> 与关键帧一起持久化、撤销。平移 XYZ、旋转 XYZ 和统一缩放支持 <code>free</code>、<code>locked</code>、<code>limited</code>；locked 锁在参考值，limited 使用 <code>min/max</code>。例如肘部可以锁定三个平移轴、两个旋转轴和缩放，仅开放一个弯曲轴。自由度由开放轴推导，不另存一个可能失配的计数。</p>
+<p><code>reference</code> 是独立校准 TRS（同样为 10 个数），普通姿态编辑不改变它。平移范围是相对 reference 位置的父局部偏移；旋转公式为 <code>q = reference.q * (qz * qy * qx)</code>，固定轴 XYZ，单位度，规范分支 X/Z 为 [-180,180]、Y 为 [-90,90]。这不支持多圈旋转；接近欧拉奇点的复杂肩关节应采用合适的参考姿态。limited 必须包含中立值：平移/角度为 0，缩放比例为 1。</p>
+<p><code>extension=true</code> 使用参考位置方向作为滑动轴，将位置投影成 <code>reference.position * ratio</code>，ratio 限于 <code>minLength/maxLength</code>；1 是原骨长，范围 [1,1] 即禁止伸缩。它要求非零参考位置，并且 translation 三轴为 free，避免相互矛盾的平移/长度约束。此功能控制父子骨关节的间距；统一缩放另由 scale 限制。锁定平移但放开祖先缩放，仍会改变模型空间骨长，应按需要同时锁定相关 scale。</p>
+<p>有效越界输入在保存时被投影，已有关键帧也随限位调整，整个修改可一次撤销。配置错误拒绝且不改变 revision、文档或预览。采样（含帧间插值）、拖拽预览、反向匹配与烘焙使用同一原生约束函数。FK 关联的受约束骨骼还在每个求解节点后受限，Aim/IK 不能绕过关节限位；因此 IK 目标可能无法精确到达。受约束 FK 必须是唯一满权重绑定，控制器父级对应骨骼父级，否则编译拒绝。重设父级前需解除限位，之后在新空间重新校准。</p>
+<p>示例点击 Solve 面板的 <b>Control degrees of freedom / limits**，滚动编辑各轴模式和范围，点击 **Apply limits**；**Hinge X preset</b> 可快速建立单轴铰链。脚本通过 <code>setLimitsJson(controlId, limitsJson)</code> 调用相同 codec 和事务，Agent 修改 snapshot 中的 limits 后使用原有 replace 命令。命令名 <code>.v1</code> 表示操作协议版本，文档 schema 版本为 2。</p>
+<p>实际流程测试：在示例运行时执行 <code>python agent_limits_demo.py --output ../../build/control-rig-limits</code>，覆盖越界平移/缩放、UI 设置铰链、Agent/UI 交叉撤销、非法范围原子拒绝及烘焙播放。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

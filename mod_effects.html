@@ -1,0 +1,250 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 通用效果模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">通用效果模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>通用效果模块</h1>
+<p><b>脚本入口：</b> <code>eve.Effects()</code></p>
+<p>Effects 按 <code>subject</code> 保存临时或永久效果。效果具有类型、来源、优先级、持续时间、 强度、堆叠键、标签和 JSON 载荷；容器还保留 applied/refreshed/removed/expired 事件，适合状态效果、政策修正和临时增益。容器由模块拥有，脚本拿到的是带世代的 句柄，不要跨模块重载保存内部 <code>Effect</code>、<code>EffectEvent</code> 或 <code>EffectPayload</code> 引用。</p>
+<h2>创建容器并施加效果</h2>
+<div class="fragment"><div class="line">local effectsResult = eve.Effects().newContainer();</div>
+<div class="line">if (!effectsResult.ok) throw effectsResult.status.summary;</div>
+<div class="line">local effects = effectsResult.value;</div>
+<div class="line"> </div>
+<div class="line">local idResult = effects.apply(&quot;hero:1&quot;, &quot;buff.speed&quot;, &quot;potion:7&quot;,</div>
+<div class="line">                               10, 8.0, &quot;speed-buff&quot;, &quot;refresh&quot;);</div>
+<div class="line">if (!idResult.ok) throw idResult.status.summary;</div>
+<div class="line">local effect = effects.find(idResult.value);</div>
+<div class="line">effect.addTag(&quot;positive&quot;);</div>
+<div class="line">effect.getPayload().setNumber(&quot;multiplier&quot;, 1.25);</div>
+</div><!-- fragment --><p><code>apply(subject, type, source, priority, duration, stackKey, policy)</code> 返回 Result。 <code>policy</code> 的可用值和堆叠行为由定义/运行时策略决定；不要把失败当作空 ID。 <code>applyCanonical(...)</code> 用已注册的效果定义创建效果。每帧调用 <code>update(dt)</code> 推进剩余 时间；消费完事件后调用 <code>clearEvents()</code>，否则事件会继续保留。</p>
+<h2>查询主体和标签</h2>
+<div class="fragment"><div class="line">effects.update(dt);</div>
+<div class="line">for (local i = 0; i &lt; effects.subjectCount(&quot;hero:1&quot;); ++i) {</div>
+<div class="line">    local e = effects.subjectAt(&quot;hero:1&quot;, i);</div>
+<div class="line">    print(e.getType() + &quot; remaining=&quot; + e.getRemaining() + &quot;\n&quot;);</div>
+<div class="line">}</div>
+<div class="line">for (local i = 0; i &lt; effects.taggedCount(&quot;positive&quot;); ++i)</div>
+<div class="line">    print(effects.taggedAt(&quot;positive&quot;, i).getId() + &quot;\n&quot;);</div>
+</div><!-- fragment --><p>查询返回借用引用：容器发生 <code>apply</code>、<code>remove</code>、<code>clear</code>、<code>update</code> 或释放后重新查询， 不要长期缓存。<code>release()</code> 会主动释放容器；<code>isStale()</code> 可检查句柄是否已经失效。</p>
+<h2>绑定与行为说明</h2>
+<h3><code>Effects</code> 与拥有型容器</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getName()</code>   </td><td class="markdownTableBodyNone">返回模块名。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>newContainer()</code>   </td><td class="markdownTableBodyNone">返回 <code>{ ok, value, status }</code>，其中 value 是模块拥有的容器。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>ownership()</code> / <code><a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle()</a></code> / <code>isStale()</code> / <code>release()</code>   </td><td class="markdownTableBodyNone">查询所有权和句柄、检测失效或提前释放。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>apply(...)</code> / <code>applyCanonical(...)</code>   </td><td class="markdownTableBodyNone">施加临时效果或按 canonical 定义施加效果，返回 Result。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>remove(id, reason)</code> / <code>clear()</code> / <code>update(dt)</code>   </td><td class="markdownTableBodyNone">删除、清空或推进效果时间。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>find(id)</code> / <code>effectCount()</code> / <code>effectAt(i)</code>   </td><td class="markdownTableBodyNone">按 ID 或稳定的当前索引查询效果。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>subjectCount(subject)</code> / <code>subjectAt(subject, i)</code>   </td><td class="markdownTableBodyNone">查询某主体的效果。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>taggedCount(tag)</code> / <code>taggedAt(tag, i)</code>   </td><td class="markdownTableBodyNone">查询带指定标签的效果。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>eventCount()</code> / <code>eventAt(i)</code> / <code>clearEvents()</code>   </td><td class="markdownTableBodyNone">读取并清空变更事件。   </td></tr>
+</table>
+<h3><code>Effect</code>、载荷与事件</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getId()</code> / <code>getSubject()</code> / <code>getType()</code> / <code>getSource()</code>   </td><td class="markdownTableBodyNone">效果身份和来源。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getStackKey()</code> / <code>getPriority()</code> / <code>getDuration()</code> / <code>getRemaining()</code>   </td><td class="markdownTableBodyNone">堆叠和时间信息。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getMagnitude()</code> / <code>getStackCount()</code> / <code>getPayload()</code>   </td><td class="markdownTableBodyNone">强度、层数和结构化载荷。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>addTag(tag)</code> / <code>removeTag(tag)</code> / <code>hasTag(tag)</code>   </td><td class="markdownTableBodyNone">修改或测试标签，修改操作返回 Result。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>tagCount()</code> / <code>tagAt(i)</code>   </td><td class="markdownTableBodyNone">枚举标签。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>setString()</code> / <code>setNumber()</code> / <code>setBool()</code> / <code>setNull()</code>   </td><td class="markdownTableBodyNone">设置载荷字段。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>setJson()</code> / <code>getJson()</code> / <code>toJson()</code>   </td><td class="markdownTableBodyNone">写入规范 JSON、读取单字段或序列化整个载荷。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>has()</code> / <code>erase()</code> / <code>clear()</code>   </td><td class="markdownTableBodyNone">测试、删除或清空载荷字段。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getSequence()</code> / <code>getKind()</code> / <code>getEffectId()</code> / <code>getReason()</code>   </td><td class="markdownTableBodyNone">事件序号、类型、效果 ID 和原因。事件也提供 <code>getSubject()</code>、<code>getType()</code>、<code>getSource()</code>。   </td></tr>
+</table>
+<h2>生命周期与确定性</h2>
+<ul>
+<li>容器是 <code>owned</code> 对象；模块卸载、显式 <code>release()</code> 或世代变化后句柄 stale。</li>
+<li><code>update(dt)</code> 的 <code>dt</code> 由游戏传入，回放时必须使用相同的模拟步长。</li>
+<li>遍历事件或效果时不要在循环中结构性修改容器；先记录 ID，再统一修改。</li>
+<li>Payload 接受 JSON 值而不是任意 Squirrel 对象；持久化时保存 canonical JSON。 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

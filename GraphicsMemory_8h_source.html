@@ -1,0 +1,230 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/graphics/GraphicsMemory.h 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_0f2af43e49f4758c00cbead1adc79623.html">graphics</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">GraphicsMemory.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="GraphicsMemory_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1graphics.html">eve::graphics</a> {</div>
+<div class="foldopen" id="foldopen00007" data-start="{" data-end="};">
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html">    7</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html">GraphicsMemoryHeap</a> {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#a2499cbbc8604251fe6f398d37d4f8ae4">    9</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#a2499cbbc8604251fe6f398d37d4f8ae4">allocationBytes</a> = 0;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#ade9b961ba40dd3f1355701dbd15c8680">   11</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#ade9b961ba40dd3f1355701dbd15c8680">blockBytes</a> = 0;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#ac345468e26d1d871be272d1b18ce1352">   13</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#ac345468e26d1d871be272d1b18ce1352">usageBytes</a> = 0;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#a4e158332719697713a61b3672aab4d21">   15</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#a4e158332719697713a61b3672aab4d21">budgetBytes</a> = 0;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html">   21</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html">GraphicsMemoryStats</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ab9a401bee54058af84917a7761a57f18">   24</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ab9a401bee54058af84917a7761a57f18">fileDecodeBytes</a> = 0;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ac6041c808319d5a6c23f22bad1c181ef">   27</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ac6041c808319d5a6c23f22bad1c181ef">fileDecodePeakBytes</a> = 0;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a66fdc0aeb11d6826cb42849fb15b9fd0">   29</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a66fdc0aeb11d6826cb42849fb15b9fd0">uploadedFileCount</a> = 0;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ac2287d4c2837d28e5fa227e8208f4877">   31</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ac2287d4c2837d28e5fa227e8208f4877">fileDecodeAsyncJobs</a> = 0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ad917d4a3934b56b57d7d473d2bb8cf34">   33</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ad917d4a3934b56b57d7d473d2bb8cf34">fileDecodeInlineJobs</a> = 0;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#acc4c49089e87a3c78dfb1e22edbc192e">   35</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#acc4c49089e87a3c78dfb1e22edbc192e">uploadStagingPeakBytes</a> = 0;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#aad66295727afe61210c4c8f509508c07">   37</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#aad66295727afe61210c4c8f509508c07">uploadBytes</a> = 0;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a49358bc376d4b4c56578643c8a38b74c">   39</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a49358bc376d4b4c56578643c8a38b74c">uploadBatches</a> = 0;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#afd9ff178b3ebbbc6765cb2a547772930">   41</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#afd9ff178b3ebbbc6765cb2a547772930">gbufferBytes</a> = 0;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a1a99e6496f8891672f7696cc643c5906">   43</a></span>    std::uint64_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a1a99e6496f8891672f7696cc643c5906">visibilityBytes</a> = 0;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a33d16e97cf3f64c528fffe06b990ead7">   45</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a33d16e97cf3f64c528fffe06b990ead7">uploadCountersAvailable</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a5bb827b8194cc8f0806336e2fd10bc49">   47</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a5bb827b8194cc8f0806336e2fd10bc49">gbufferCountersAvailable</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#aeba8813a8d85eb21dd0c16e1d18d5c81">   49</a></span>    std::uint32_t <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#aeba8813a8d85eb21dd0c16e1d18d5c81">heapCount</a> = 0;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a30a159544d3a1cb290d9f1b8eb9f7209">   51</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a30a159544d3a1cb290d9f1b8eb9f7209">heapBudgetEstimated</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a1fd023bd7d825c8fd4e10d9921c09288">   53</a></span>    std::array&lt;GraphicsMemoryHeap, 16&gt; <a class="code hl_variable" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a1fd023bd7d825c8fd4e10d9921c09288">heaps</a>{};</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>};</div>
+</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}  <span class="comment">// namespace eve::graphics</span></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html"><div class="ttname"><a href="namespaceeve_1_1graphics.html">eve::graphics</a></div><div class="ttdoc">卡牌游戏 UI 工具模块：工厂 + 脚本绑定入口。 功能参考 ycarowr/UiCard：扇形手牌布局、抽牌/洗牌、悬浮放大、拖拽到落牌区、 敌方手牌（背面/偷看）、费用不足置灰，以及可实时调节的布局...</div><div class="ttdef"><b>Definition</b> <a href="Animation_8h_source.html#l00025">Animation.h:25</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryHeap_html"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html">eve::graphics::GraphicsMemoryHeap</a></div><div class="ttdoc">One allocator heap snapshot; byte values may overlap host memory on UMA.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00007">GraphicsMemory.h:7</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryHeap_html_a2499cbbc8604251fe6f398d37d4f8ae4"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#a2499cbbc8604251fe6f398d37d4f8ae4">eve::graphics::GraphicsMemoryHeap::allocationBytes</a></div><div class="ttdeci">std::uint64_t allocationBytes</div><div class="ttdoc">Bytes occupied by allocator allocations.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00009">GraphicsMemory.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryHeap_html_a4e158332719697713a61b3672aab4d21"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#a4e158332719697713a61b3672aab4d21">eve::graphics::GraphicsMemoryHeap::budgetBytes</a></div><div class="ttdeci">std::uint64_t budgetBytes</div><div class="ttdoc">Allocator estimate of available heap budget.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00015">GraphicsMemory.h:15</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryHeap_html_ac345468e26d1d871be272d1b18ce1352"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#ac345468e26d1d871be272d1b18ce1352">eve::graphics::GraphicsMemoryHeap::usageBytes</a></div><div class="ttdeci">std::uint64_t usageBytes</div><div class="ttdoc">Allocator estimate of heap usage.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00013">GraphicsMemory.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryHeap_html_ade9b961ba40dd3f1355701dbd15c8680"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html#ade9b961ba40dd3f1355701dbd15c8680">eve::graphics::GraphicsMemoryHeap::blockBytes</a></div><div class="ttdeci">std::uint64_t blockBytes</div><div class="ttdoc">Bytes reserved in allocator memory blocks.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00011">GraphicsMemory.h:11</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html">eve::graphics::GraphicsMemoryStats</a></div><div class="ttdoc">Bounded graphics memory counters, not a process-wide physical-memory total. @ownership Owns all value...</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00021">GraphicsMemory.h:21</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_a1a99e6496f8891672f7696cc643c5906"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a1a99e6496f8891672f7696cc643c5906">eve::graphics::GraphicsMemoryStats::visibilityBytes</a></div><div class="ttdeci">std::uint64_t visibilityBytes</div><div class="ttdoc">Logical visibility target bytes retained in frame slots.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00043">GraphicsMemory.h:43</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_a1fd023bd7d825c8fd4e10d9921c09288"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a1fd023bd7d825c8fd4e10d9921c09288">eve::graphics::GraphicsMemoryStats::heaps</a></div><div class="ttdeci">std::array&lt; GraphicsMemoryHeap, 16 &gt; heaps</div><div class="ttdoc">Heap records are separate from logical resource counters; never sum both.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00053">GraphicsMemory.h:53</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_a30a159544d3a1cb290d9f1b8eb9f7209"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a30a159544d3a1cb290d9f1b8eb9f7209">eve::graphics::GraphicsMemoryStats::heapBudgetEstimated</a></div><div class="ttdeci">bool heapBudgetEstimated</div><div class="ttdoc">True: VK_EXT_memory_budget is not enabled; heap budget/usage are estimates.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00051">GraphicsMemory.h:51</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_a33d16e97cf3f64c528fffe06b990ead7"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a33d16e97cf3f64c528fffe06b990ead7">eve::graphics::GraphicsMemoryStats::uploadCountersAvailable</a></div><div class="ttdeci">bool uploadCountersAvailable</div><div class="ttdoc">Whether this backend instruments texture upload counters.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00045">GraphicsMemory.h:45</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_a49358bc376d4b4c56578643c8a38b74c"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a49358bc376d4b4c56578643c8a38b74c">eve::graphics::GraphicsMemoryStats::uploadBatches</a></div><div class="ttdeci">std::uint64_t uploadBatches</div><div class="ttdoc">Completed synchronous texture transfer batches.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00039">GraphicsMemory.h:39</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_a5bb827b8194cc8f0806336e2fd10bc49"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a5bb827b8194cc8f0806336e2fd10bc49">eve::graphics::GraphicsMemoryStats::gbufferCountersAvailable</a></div><div class="ttdeci">bool gbufferCountersAvailable</div><div class="ttdoc">Whether this backend instruments G-buffer target counters.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00047">GraphicsMemory.h:47</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_a66fdc0aeb11d6826cb42849fb15b9fd0"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a66fdc0aeb11d6826cb42849fb15b9fd0">eve::graphics::GraphicsMemoryStats::uploadedFileCount</a></div><div class="ttdeci">std::uint64_t uploadedFileCount</div><div class="ttdoc">Successful deferred file uploads since graphics creation.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00029">GraphicsMemory.h:29</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_aad66295727afe61210c4c8f509508c07"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#aad66295727afe61210c4c8f509508c07">eve::graphics::GraphicsMemoryStats::uploadBytes</a></div><div class="ttdeci">std::uint64_t uploadBytes</div><div class="ttdoc">Cumulative completed texture upload bytes.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00037">GraphicsMemory.h:37</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_ab9a401bee54058af84917a7761a57f18"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ab9a401bee54058af84917a7761a57f18">eve::graphics::GraphicsMemoryStats::fileDecodeBytes</a></div><div class="ttdeci">std::uint64_t fileDecodeBytes</div><div class="ttdoc">Pixels currently realized on graphics thread; excludes worker, compressed input, decoder/mip temporar...</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00024">GraphicsMemory.h:24</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_ac2287d4c2837d28e5fa227e8208f4877"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ac2287d4c2837d28e5fa227e8208f4877">eve::graphics::GraphicsMemoryStats::fileDecodeAsyncJobs</a></div><div class="ttdeci">std::uint64_t fileDecodeAsyncJobs</div><div class="ttdoc">Owning decode submissions accepted by the executor, which may execute inline per its contract.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00031">GraphicsMemory.h:31</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_ac6041c808319d5a6c23f22bad1c181ef"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ac6041c808319d5a6c23f22bad1c181ef">eve::graphics::GraphicsMemoryStats::fileDecodePeakBytes</a></div><div class="ttdeci">std::uint64_t fileDecodePeakBytes</div><div class="ttdoc">Largest deferred pixel payload on graphics thread; excludes prefetch worker and is not process peak m...</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00027">GraphicsMemory.h:27</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_acc4c49089e87a3c78dfb1e22edbc192e"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#acc4c49089e87a3c78dfb1e22edbc192e">eve::graphics::GraphicsMemoryStats::uploadStagingPeakBytes</a></div><div class="ttdeci">std::uint64_t uploadStagingPeakBytes</div><div class="ttdoc">Maximum host-visible texture upload slab, excluding driver buffers.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00035">GraphicsMemory.h:35</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_ad917d4a3934b56b57d7d473d2bb8cf34"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ad917d4a3934b56b57d7d473d2bb8cf34">eve::graphics::GraphicsMemoryStats::fileDecodeInlineJobs</a></div><div class="ttdeci">std::uint64_t fileDecodeInlineJobs</div><div class="ttdoc">Direct inline source decodes when no matching executor-submitted job is available.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00033">GraphicsMemory.h:33</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_aeba8813a8d85eb21dd0c16e1d18d5c81"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#aeba8813a8d85eb21dd0c16e1d18d5c81">eve::graphics::GraphicsMemoryStats::heapCount</a></div><div class="ttdeci">std::uint32_t heapCount</div><div class="ttdoc">Number of available allocator heap records; zero means unavailable.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00049">GraphicsMemory.h:49</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1GraphicsMemoryStats_html_afd9ff178b3ebbbc6765cb2a547772930"><div class="ttname"><a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#afd9ff178b3ebbbc6765cb2a547772930">eve::graphics::GraphicsMemoryStats::gbufferBytes</a></div><div class="ttdeci">std::uint64_t gbufferBytes</div><div class="ttdoc">Logical ordinary G-buffer bytes, excluding visibility targets.</div><div class="ttdef"><b>Definition</b> <a href="GraphicsMemory_8h_source.html#l00041">GraphicsMemory.h:41</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

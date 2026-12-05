@@ -1,0 +1,230 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 工厂物流（Logistics）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">工厂物流（Logistics）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>工厂物流（Logistics）</h1>
+<p><b>这篇解决什么</b></p>
+<ul>
+<li>在 2D 格点上放传送带、机器、源/汇，驱动离散物品流动与缓冲合成。</li>
+<li>需要大规模物品可视化时，把 <code>packItemSimFloats</code> 交给 <code>gpgpu</code> compute，而不是每件货一个 ECS 实体。</li>
+<li>**不要**用物理刚体模拟每件货；**不要**把传送带权威状态写进 graphics。</li>
+</ul>
+<p><b>脚本入口：</b> <code>eve.Logistics()</code>（根槽位 <code>logistics</code>）</p>
+<p>Logistics 拥有格点拓扑、物品 SoA、机器输入/输出缓冲与内置合成计时。 <code>machineOwnerId(i)</code> 返回稳定字符串（如 <code>machine:3</code>），可投影到 <code>production</code> WorkQueue 的 owner，由游戏脚本决定何时改用 Production 结算。</p>
+<p><code>configure(width, height, layers, cellSize, originX, originY)</code> 的 <code>layers</code> 为多层预留； 当前垂直切片只步进 layer 0。</p>
+<h2>最小流水线</h2>
+<div class="fragment"><div class="line">persist factory = null</div>
+<div class="line"> </div>
+<div class="line">eve_init &lt;- function() {</div>
+<div class="line">    if (factory == null) factory = eve.Logistics()</div>
+<div class="line">    local cfg = factory.configure(24, 10, 1, 24.0, 40.0, 80.0)</div>
+<div class="line">    if (!cfg.ok) throw cfg.status.summary</div>
+<div class="line">    eve.result.ignore(factory.registerRecipe({</div>
+<div class="line">        id = &quot;ingot&quot;, inputType = 1, inputCount = 1,</div>
+<div class="line">        outputType = 2, outputCount = 1, durationSec = 0.8</div>
+<div class="line">    }), &quot;recipe&quot;)</div>
+<div class="line">    eve.result.ignore(factory.placeSource(0, 4, 1, 2.0, 0), &quot;source&quot;)</div>
+<div class="line">    for (local x = 1; x &lt;= 6; x += 1)</div>
+<div class="line">        eve.result.ignore(factory.placeBelt(x, 4, 0, 0), &quot;belt&quot;)</div>
+<div class="line">    eve.result.ignore(factory.placeMachine(7, 4, 2, 2, &quot;ingot&quot;, 0), &quot;machine&quot;)</div>
+<div class="line">    for (local x = 9; x &lt;= 14; x += 1)</div>
+<div class="line">        eve.result.ignore(factory.placeBelt(x, 4, 0, 0), &quot;belt&quot;)</div>
+<div class="line">    eve.result.ignore(factory.placeSink(15, 4, 0), &quot;sink&quot;)</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">eve_update &lt;- function(dt) {</div>
+<div class="line">    local step = factory.advance(dt)</div>
+<div class="line">    if (!step.ok) throw step.status.summary</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>方向约定（屏幕 Y 向下）：<code>0=东(+X)</code>、<code>1=南(+Y)</code>、<code>2=西(-X)</code>、<code>3=北(-Y)</code>。 机器默认从西侧邻格拉入、向东侧邻格推出。</p>
+<p>完整可运行切片见 <code>examples/factory/</code>（含 GPU 位置解算）。</p>
+<h2>查询快照</h2>
+<p><code>getItem(i)</code> 返回 <code>LogisticsItemState</code>：<code>x</code> / <code>y</code>（世界坐标）、<code>type</code>、<code>cellX</code> / <code>cellY</code>、 <code>progress</code>（格内 0..1）、<code>dir</code>。</p>
+<p><code>getMachine(i)</code> 返回 <code>LogisticsMachineState</code>：<code>id</code>、<code>originX</code> / <code>originY</code>、<code>width</code> / <code>height</code>、 <code>recipeIndex</code>、<code>inputStored</code> / <code>outputStored</code>、<code>craftProgress</code>、<code>crafting</code>、<code>layer</code>。</p>
+<p><code>packItemSimFloats()</code> 输出 <code>[cellX, cellY, progress, dir, type, layer] * N</code>，供 compute 解算世界坐标。</p>
+<h2>与现有模块的边界</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">职责   </th><th class="markdownTableHeadNone">模块    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">格点占用 / 建造会话   </td><td class="markdownTableBodyNone"><code>building</code> + <code>grid</code>（放置 UX）；Logistics 自管运行时拓扑    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">定时生产 / 结算收据   </td><td class="markdownTableBodyNone"><code>production</code>（可选投影）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">背包堆叠事务   </td><td class="markdownTableBodyNone"><code>inventory</code>（工厂缓冲是机器本地计数，不是 Bag）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">GPU 位置 / 实例绘制   </td><td class="markdownTableBodyNone"><code>gpgpu</code> + <code>graphics</code>   </td></tr>
+</table>
+<h2>成本</h2>
+<ul>
+<li><code>advance</code>：<code>@cost</code> O(items + machines + sources)，每模拟 tick 一次。</li>
+<li><code>packItemSimFloats</code> / <code>packItemWorldFloats</code>：<code>@cost</code> O(items)，在上传或回读边界摊销。 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

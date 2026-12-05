@@ -1,0 +1,361 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/touch/Touch.cpp 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9b8e37117ed005293188d9c8e6056ca3.html">touch</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">Touch.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Touch_8cpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="Touch_8h.html">touch/Touch.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;SDL2/SDL_timer.h&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;simplesquirrel/simplesquirrel.hpp&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="Exception_8h.html">common/Exception.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="sdl_2Touch_8h.html">touch/sdl/Touch.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1touch.html">eve::touch</a> {</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="namespaceeve_1_1touch.html#ad5c62bcfc88be15a1e801d36a2640acb">    8</a></span><a class="code hl_define" href="Module_8h.html#a91ade12cb7684447c2302317e2203fc4">Module_IMPL</a>(<a class="code hl_class" href="classeve_1_1touch_1_1Touch.html">Touch</a>, <span class="keyword">new</span> <a class="code hl_class" href="classeve_1_1touch_1_1sdl_1_1Touch.html">sdl::Touch</a>());</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="}">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="classeve_1_1touch_1_1Touch.html#aaeb8afb7d5e99c36dc6ca4432de3fdce">   10</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#aaeb8afb7d5e99c36dc6ca4432de3fdce">Touch::getTouchX</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keyword">const</span> <span class="keyword">auto</span> &amp;touches = <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#acf2559ebcde3aa84f76701a65bde064f">getTouches</a>();</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keywordflow">if</span> (index &lt; 0 || index &gt;= <span class="keywordtype">int</span>(touches.size()))</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classeve_1_1Exception.html">Exception</a>(<span class="stringliteral">&quot;Touch index out of range&quot;</span>);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">return</span> touches[size_t(<a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)].x;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>}</div>
+</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classeve_1_1touch_1_1Touch.html#a9b0e2ca1909f82fa78108087fd83a2a4">   17</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#a9b0e2ca1909f82fa78108087fd83a2a4">Touch::getTouchY</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keyword">const</span> <span class="keyword">auto</span> &amp;touches = <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#acf2559ebcde3aa84f76701a65bde064f">getTouches</a>();</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">if</span> (index &lt; 0 || index &gt;= <span class="keywordtype">int</span>(touches.size()))</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classeve_1_1Exception.html">Exception</a>(<span class="stringliteral">&quot;Touch index out of range&quot;</span>);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">return</span> touches[size_t(<a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)].y;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classeve_1_1touch_1_1Touch.html#aed887ebfc9a6f4d51ac2a336da602847">   25</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#aed887ebfc9a6f4d51ac2a336da602847">Touch::updateGestures</a>() {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="GraphicsTextureMips_8cpp.html#ae2ee633a7768658281259907a29fc401">status</a> = gestures_.<a class="code hl_function" href="classeve_1_1touch_1_1GestureRecognizer.html#a6c11a5e5c0cce7f70f02c220bf1a09a0">advance</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(SDL_GetPerformanceCounter()) /</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>                                          <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(SDL_GetPerformanceFrequency()));</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="GraphicsTextureMips_8cpp.html#ae2ee633a7768658281259907a29fc401">status</a> != <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">TouchAdmission::Accepted</a>) <span class="keywordflow">throw</span> <a class="code hl_class" href="classeve_1_1Exception.html">Exception</a>(<span class="stringliteral">&quot;Invalid touch clock&quot;</span>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    gestureFrame_ = gestures_.<a class="code hl_function" href="classeve_1_1touch_1_1GestureRecognizer.html#ac80dfbcc1a60785e2ed47945aa548e30">drain</a>();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classeve_1_1touch_1_1Touch.html#a115964f8a97b506a70e7082e6e950aac">   31</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#a115964f8a97b506a70e7082e6e950aac">Touch::cancelGestures</a>() {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    gestures_.<a class="code hl_function" href="classeve_1_1touch_1_1GestureRecognizer.html#af6e56eebed92725c23456234d406eca3">cancel</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    joystick_.<a class="code hl_function" href="classeve_1_1touch_1_1TouchJoystick.html#a37c7547928d266d94e0250fb34b76c2b">cancel</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    button_.<a class="code hl_function" href="classeve_1_1touch_1_1TouchButton.html#ac51f22c85b17b94f38312fc7ac2dfa84">cancel</a>();</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classeve_1_1touch_1_1Touch.html#aeba0ddc6413ae0594d8de543af4761d6">   36</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#aeba0ddc6413ae0594d8de543af4761d6">Touch::enableControls</a>(<span class="keywordtype">bool</span> <a class="code hl_variable" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">if</span> (controlsEnabled_ == <a class="code hl_variable" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#a115964f8a97b506a70e7082e6e950aac">cancelGestures</a>();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    controlsEnabled_ = <a class="code hl_variable" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classeve_1_1touch_1_1Touch.html#a8951ee78b8462667858788801baa0a35">   41</a></span><a class="code hl_enumeration" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a> <a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#a8951ee78b8462667858788801baa0a35">Touch::submitContact</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1touch_1_1ContactSample.html">ContactSample</a>&amp; sample) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">if</span> (controlsEnabled_) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordflow">if</span> (joystick_.<a class="code hl_function" href="classeve_1_1touch_1_1TouchJoystick.html#a592bba49dd662979696ce1001bf6f4ef">submit</a>(sample) != <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#ab6af3d5963772da941dca3e3b417e5baad96143ba1b15645919cea00ec9d1be62">ControlResponse::Ignored</a>) <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">TouchAdmission::Accepted</a>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">if</span> (button_.<a class="code hl_function" href="classeve_1_1touch_1_1TouchButton.html#a8fb2ea142d612f89838d8f5833f43f0f">submit</a>(sample) != <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#ab6af3d5963772da941dca3e3b417e5baad96143ba1b15645919cea00ec9d1be62">ControlResponse::Ignored</a>) <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">TouchAdmission::Accepted</a>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">return</span> gestures_.<a class="code hl_function" href="classeve_1_1touch_1_1GestureRecognizer.html#afcb715e56668ce094fc73f56c9ad24fb">submit</a>(sample);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
+</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1touch_1_1GestureEvent.html">GestureEvent</a>&amp; eventAt(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1touch_1_1Touch.html">Touch</a>&amp; touch, <span class="keywordtype">int</span> <a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="ParticleBakeRecording_8cpp.html#a676caeba73b861771674a4de861084f5">events</a> = touch.<a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#ac966af418a34f59a498d750f11ac5d11">getGestures</a>();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a> &lt; 0 || <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) &gt;= <a class="code hl_variable" href="ParticleBakeRecording_8cpp.html#a676caeba73b861771674a4de861084f5">events</a>.size()) <span class="keywordflow">throw</span> <a class="code hl_class" href="classeve_1_1Exception.html">Exception</a>(<span class="stringliteral">&quot;Gesture index out of range&quot;</span>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="ParticleBakeRecording_8cpp.html#a676caeba73b861771674a4de861084f5">events</a>[<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)];</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}  <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keywordtype">void</span> Touch::expose(ssq::Table&amp; table) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a> = table.addClass(<a class="code hl_variable" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, Touch::create, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    expose(<a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> Touch::expose(ssq::Class&amp; <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getName&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">Touch::getName</a>);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;updateGestures&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#aed887ebfc9a6f4d51ac2a336da602847">Touch::updateGestures</a>);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;configureGestures&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">float</span> slop, <span class="keywordtype">float</span> tap, <span class="keywordtype">float</span> doubleTap, <span class="keywordtype">float</span> longTap,</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                                        <span class="keywordtype">float</span> swipeTime, <span class="keywordtype">float</span> swipeDistance) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;gestures().configure({slop, tap, doubleTap, longTap, swipeTime, swipeDistance}) !=</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">TouchAdmission::Accepted</a>)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            <span class="keywordflow">throw</span> <a class="code hl_enumvalue" href="namespaceeve_1_1dev.html#afc374bc56a9141195794b66f3d2a4a77ab0d4998a26f5b5742ad38c4af8817e32">Exception</a>(<span class="stringliteral">&quot;Invalid gesture thresholds&quot;</span>);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    });</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;cancelGestures&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#a115964f8a97b506a70e7082e6e950aac">Touch::cancelGestures</a>);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;enableControls&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#aeba0ddc6413ae0594d8de543af4761d6">Touch::enableControls</a>);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureCount&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;getGestures().<a class="code hl_variable" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>()); });</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureKind&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).kind); });</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGesturePhase&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).phase); });</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureX&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).position.x); });</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureY&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).position.y); });</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureDX&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).delta.x); });</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureDY&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).delta.y); });</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureVelocityX&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).velocity.x); });</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureVelocityY&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).velocity.y); });</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureScale&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).scale); });</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureAngle&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).angle); });</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getGestureCustomName&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> i) { <span class="keywordflow">return</span> eventAt(*<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, i).custom; });</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getDroppedGestureCount&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;gestures().droppedEvents()); });</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;defineGesture&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, std::string gestureName, std::string <a class="code hl_variable" href="OnnxGpgpu_8cpp.html#ac98a13023de54e01aa103efe550e5e8d">sequence</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="CableTextures_8cpp.html#a825c8b5fcb954eb72eccfea1f5ce4299">gap</a>) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        std::vector&lt;GestureKind&gt; kinds;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">for</span> (<span class="keywordtype">char</span> <a class="code hl_variable" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a> : <a class="code hl_variable" href="OnnxGpgpu_8cpp.html#ac98a13023de54e01aa103efe550e5e8d">sequence</a>) {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <span class="keywordflow">switch</span> (<a class="code hl_variable" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                <span class="keywordflow">case</span> <span class="charliteral">&#39;t&#39;</span>: kinds.push_back(<a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea73cf2f244bc0cb0d205b99c04fa13978">GestureKind::Tap</a>); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                <span class="keywordflow">case</span> <span class="charliteral">&#39;d&#39;</span>: kinds.push_back(<a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea8f3f96ab0875983edbc267d3cec4aed9">GestureKind::DoubleTap</a>); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                <span class="keywordflow">case</span> <span class="charliteral">&#39;l&#39;</span>: kinds.push_back(<a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea2e66a6dec6b73b39e9fad6ae5cc4ab49">GestureKind::LongTap</a>); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>                <span class="keywordflow">case</span> <span class="charliteral">&#39;s&#39;</span>: kinds.push_back(<a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea78076ce792c4640bf99c598c92bd69e7">GestureKind::Swipe</a>); <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                <span class="keywordflow">default</span>: <span class="keywordflow">throw</span> <a class="code hl_enumvalue" href="namespaceeve_1_1dev.html#afc374bc56a9141195794b66f3d2a4a77ab0d4998a26f5b5742ad38c4af8817e32">Exception</a>(<span class="stringliteral">&quot;Gesture sequence expects t/d/l/s&quot;</span>);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            }</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="GraphicsTextureMips_8cpp.html#ae2ee633a7768658281259907a29fc401">status</a> = <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;gestures().define(std::move(gestureName), std::move(kinds), <a class="code hl_variable" href="CableTextures_8cpp.html#a825c8b5fcb954eb72eccfea1f5ce4299">gap</a>);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="GraphicsTextureMips_8cpp.html#ae2ee633a7768658281259907a29fc401">status</a> != <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">TouchAdmission::Accepted</a>) <span class="keywordflow">throw</span> <a class="code hl_enumvalue" href="namespaceeve_1_1dev.html#afc374bc56a9141195794b66f3d2a4a77ab0d4998a26f5b5742ad38c4af8817e32">Exception</a>(<span class="stringliteral">&quot;Invalid, duplicate or full gesture definition&quot;</span>);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    });</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;removeGesture&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, std::string gestureName) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;gestures().removeDefinition(gestureName));</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    });</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;configureJoystick&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <span class="keywordtype">float</span> deadZone, <span class="keywordtype">bool</span> floating) {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;joystick().configure({<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="code hl_variable" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="code hl_variable" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>}, deadZone, floating) != <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">TouchAdmission::Accepted</a>)</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            <span class="keywordflow">throw</span> <a class="code hl_enumvalue" href="namespaceeve_1_1dev.html#afc374bc56a9141195794b66f3d2a4a77ab0d4998a26f5b5742ad38c4af8817e32">Exception</a>(<span class="stringliteral">&quot;Invalid joystick bounds or dead zone&quot;</span>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    });</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;configureButton&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;button().configure({x, y, w, h}) != <a class="code hl_enumvalue" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">TouchAdmission::Accepted</a>) <span class="keywordflow">throw</span> <a class="code hl_enumvalue" href="namespaceeve_1_1dev.html#afc374bc56a9141195794b66f3d2a4a77ab0d4998a26f5b5742ad38c4af8817e32">Exception</a>(<span class="stringliteral">&quot;Invalid button bounds&quot;</span>);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    });</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getJoystickX&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;joystick().axis().x); });</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getJoystickY&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;joystick().axis().y); });</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;isJoystickActive&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;joystick().active(); });</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;isButtonPressed&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) { <span class="keywordflow">return</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;button().isPressed(); });</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;takeButtonClicks&quot;</span>, [](Touch* <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;button().takeClicks()); });</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getTouchCount&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1touch_1_1Touch.html#af899f16ec8e30694578432a89a9227c6">Touch::getTouchCount</a>);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getTouchX&quot;</span>, [](Touch *<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> <a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) -&gt; <span class="keywordtype">float</span> {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a> ? float(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;getTouchX(<a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)) : 0.f;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    });</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getTouchY&quot;</span>, [](Touch *<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">int</span> <a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) -&gt; <span class="keywordtype">float</span> {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a> ? float(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>-&gt;getTouchY(<a class="code hl_variable" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)) : 0.f;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    });</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>}</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>}</div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_ab927965981178aa1fba979a37168db2a"><div class="ttname"><a href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_af88b946fb90d5f08b5fb740c70e98c10"><div class="ttname"><a href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aAnimClip_8cpp_html_a56eca241e2896b9f57a79589e76fd24b"><div class="ttname"><a href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a></div><div class="ttdeci">float w</div><div class="ttdef"><b>Definition</b> <a href="AnimClip_8cpp_source.html#l00768">AnimClip.cpp:768</a></div></div>
+<div class="ttc" id="aCableTextures_8cpp_html_a825c8b5fcb954eb72eccfea1f5ce4299"><div class="ttname"><a href="CableTextures_8cpp.html#a825c8b5fcb954eb72eccfea1f5ce4299">gap</a></div><div class="ttdeci">float gap</div><div class="ttdef"><b>Definition</b> <a href="CableTextures_8cpp_source.html#l00149">CableTextures.cpp:149</a></div></div>
+<div class="ttc" id="aECS_8cpp_html_a091d9c8332bbc20675859af3713a8283"><div class="ttname"><a href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a></div><div class="ttdeci">HSQOBJECT cls</div><div class="ttdef"><b>Definition</b> <a href="ECS_8cpp_source.html#l00039">ECS.cpp:39</a></div></div>
+<div class="ttc" id="aECS_8cpp_html_a9b45b3e13bd9167aab02e17e08916231"><div class="ttname"><a href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a></div><div class="ttdeci">std::string name</div><div class="ttdef"><b>Definition</b> <a href="ECS_8cpp_source.html#l00154">ECS.cpp:154</a></div></div>
+<div class="ttc" id="aException_8h_html"><div class="ttname"><a href="Exception_8h.html">Exception.h</a></div></div>
+<div class="ttc" id="aGraphicsTextureMips_8cpp_html_ae2ee633a7768658281259907a29fc401"><div class="ttname"><a href="GraphicsTextureMips_8cpp.html#ae2ee633a7768658281259907a29fc401">status</a></div><div class="ttdeci">wgpu::PopErrorScopeStatus status</div><div class="ttdef"><b>Definition</b> <a href="GraphicsTextureMips_8cpp_source.html#l00015">GraphicsTextureMips.cpp:15</a></div></div>
+<div class="ttc" id="aHexSphereTopology_8cpp_html_a6508ac0a45fccabd203a6f520c69dca8"><div class="ttname"><a href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a></div><div class="ttdeci">std::int32_t c</div><div class="ttdef"><b>Definition</b> <a href="HexSphereTopology_8cpp_source.html#l00076">HexSphereTopology.cpp:76</a></div></div>
+<div class="ttc" id="aImageData_8cpp_html_a16611451551e3d15916bae723c3f59f7"><div class="ttname"><a href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a></div><div class="ttdeci">int h</div><div class="ttdef"><b>Definition</b> <a href="ImageData_8cpp_source.html#l00690">ImageData.cpp:690</a></div></div>
+<div class="ttc" id="aModule_8h_html_a91ade12cb7684447c2302317e2203fc4"><div class="ttname"><a href="Module_8h.html#a91ade12cb7684447c2302317e2203fc4">Module_IMPL</a></div><div class="ttdeci">#define Module_IMPL(ModuleName, newExpr)</div><div class="ttdef"><b>Definition</b> <a href="Module_8h_source.html#l00027">Module.h:27</a></div></div>
+<div class="ttc" id="aOnnxGpgpu_8cpp_html_ac98a13023de54e01aa103efe550e5e8d"><div class="ttname"><a href="OnnxGpgpu_8cpp.html#ac98a13023de54e01aa103efe550e5e8d">sequence</a></div><div class="ttdeci">std::unique_ptr&lt; gpgpu::Sequence &gt; sequence</div><div class="ttdef"><b>Definition</b> <a href="OnnxGpgpu_8cpp_source.html#l00043">OnnxGpgpu.cpp:43</a></div></div>
+<div class="ttc" id="aParticleBakeRecording_8cpp_html_a676caeba73b861771674a4de861084f5"><div class="ttname"><a href="ParticleBakeRecording_8cpp.html#a676caeba73b861771674a4de861084f5">events</a></div><div class="ttdeci">std::vector&lt; particles::ParticleRecordEvent &gt; events</div><div class="ttdef"><b>Definition</b> <a href="ParticleBakeRecording_8cpp_source.html#l00019">ParticleBakeRecording.cpp:19</a></div></div>
+<div class="ttc" id="aPrototypeKit_8cpp_html_afea36502e9d227ff62c5fb2719a246f2"><div class="ttname"><a href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a></div><div class="ttdeci">float t</div><div class="ttdef"><b>Definition</b> <a href="PrototypeKit_8cpp_source.html#l00110">PrototypeKit.cpp:110</a></div></div>
+<div class="ttc" id="aTouch_8h_html"><div class="ttname"><a href="Touch_8h.html">Touch.h</a></div></div>
+<div class="ttc" id="aTreeMesh_8cpp_html_aa6ea9b07932df851a61fa72bd01761fe"><div class="ttname"><a href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a></div><div class="ttdeci">float size</div><div class="ttdef"><b>Definition</b> <a href="TreeMesh_8cpp_source.html#l00158">TreeMesh.cpp:158</a></div></div>
+<div class="ttc" id="aUnityVegetationScene_8cpp_html_aafd95f8c7a99b9189ede7cdf0871ebe8"><div class="ttname"><a href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a></div><div class="ttdeci">uint32_t index</div><div class="ttdef"><b>Definition</b> <a href="UnityVegetationScene_8cpp_source.html#l00933">UnityVegetationScene.cpp:933</a></div></div>
+<div class="ttc" id="aclasseve_1_1Exception_html"><div class="ttname"><a href="classeve_1_1Exception.html">eve::Exception</a></div><div class="ttdoc">EVENGINE_API_FOUNDATION public API.</div><div class="ttdef"><b>Definition</b> <a href="Exception_8h_source.html#l00013">Exception.h:13</a></div></div>
+<div class="ttc" id="aclasseve_1_1Module_html_ae00d561f21eef86f21d032b53ca84da0"><div class="ttname"><a href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">eve::Module::getName</a></div><div class="ttdeci">virtual std::string getName() const =0</div><div class="ttdoc">Returns the name.</div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1GestureRecognizer_html_a6c11a5e5c0cce7f70f02c220bf1a09a0"><div class="ttname"><a href="classeve_1_1touch_1_1GestureRecognizer.html#a6c11a5e5c0cce7f70f02c220bf1a09a0">eve::touch::GestureRecognizer::advance</a></div><div class="ttdeci">TouchAdmission advance(double seconds)</div><div class="ttdoc">Advance long-press timers; rejects non-monotonic or non-finite seconds.</div><div class="ttdef"><b>Definition</b> <a href="Gestures_8h_source.html#l00159">Gestures.h:159</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1GestureRecognizer_html_ac80dfbcc1a60785e2ed47945aa548e30"><div class="ttname"><a href="classeve_1_1touch_1_1GestureRecognizer.html#ac80dfbcc1a60785e2ed47945aa548e30">eve::touch::GestureRecognizer::drain</a></div><div class="ttdeci">std::vector&lt; GestureEvent &gt; drain()</div><div class="ttdoc">Transfer all queued events to the caller; each event is delivered once. @cost Linear in queued events...</div><div class="ttdef"><b>Definition</b> <a href="Gestures_8h_source.html#l00214">Gestures.h:214</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1GestureRecognizer_html_af6e56eebed92725c23456234d406eca3"><div class="ttname"><a href="classeve_1_1touch_1_1GestureRecognizer.html#af6e56eebed92725c23456234d406eca3">eve::touch::GestureRecognizer::cancel</a></div><div class="ttdeci">void cancel()</div><div class="ttdoc">Cancel every active gesture, reset sequence progress and tap history; retain queued events.</div><div class="ttdef"><b>Definition</b> <a href="Gestures_8h_source.html#l00174">Gestures.h:174</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1GestureRecognizer_html_afcb715e56668ce094fc73f56c9ad24fb"><div class="ttname"><a href="classeve_1_1touch_1_1GestureRecognizer.html#afcb715e56668ce094fc73f56c9ad24fb">eve::touch::GestureRecognizer::submit</a></div><div class="ttdeci">TouchAdmission submit(const ContactSample &amp;s)</div><div class="ttdoc">Admit one sample atomically; non-finite, stale and unmatched samples are rejected.</div><div class="ttdef"><b>Definition</b> <a href="Gestures_8h_source.html#l00079">Gestures.h:79</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1TouchButton_html_a8fb2ea142d612f89838d8f5833f43f0f"><div class="ttname"><a href="classeve_1_1touch_1_1TouchButton.html#a8fb2ea142d612f89838d8f5833f43f0f">eve::touch::TouchButton::submit</a></div><div class="ttdeci">ControlResponse submit(const ContactSample &amp;s)</div><div class="ttdoc">Capture one finger; return the routing outcome. Up inside increments pending clicks.</div><div class="ttdef"><b>Definition</b> <a href="Controls_8h_source.html#l00099">Controls.h:99</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1TouchButton_html_ac51f22c85b17b94f38312fc7ac2dfa84"><div class="ttname"><a href="classeve_1_1touch_1_1TouchButton.html#ac51f22c85b17b94f38312fc7ac2dfa84">eve::touch::TouchButton::cancel</a></div><div class="ttdeci">void cancel()</div><div class="ttdoc">Clear capture without generating a click.</div><div class="ttdef"><b>Definition</b> <a href="Controls_8h_source.html#l00118">Controls.h:118</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1TouchJoystick_html_a37c7547928d266d94e0250fb34b76c2b"><div class="ttname"><a href="classeve_1_1touch_1_1TouchJoystick.html#a37c7547928d266d94e0250fb34b76c2b">eve::touch::TouchJoystick::cancel</a></div><div class="ttdeci">void cancel()</div><div class="ttdoc">Release capture and return axis to neutral.</div><div class="ttdef"><b>Definition</b> <a href="Controls_8h_source.html#l00056">Controls.h:56</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1TouchJoystick_html_a592bba49dd662979696ce1001bf6f4ef"><div class="ttname"><a href="classeve_1_1touch_1_1TouchJoystick.html#a592bba49dd662979696ce1001bf6f4ef">eve::touch::TouchJoystick::submit</a></div><div class="ttdeci">ControlResponse submit(const ContactSample &amp;s)</div><div class="ttdoc">Route a sample; capture the first finger inside bounds and ignore other fingers.</div><div class="ttdef"><b>Definition</b> <a href="Controls_8h_source.html#l00036">Controls.h:36</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html">eve::touch::Touch</a></div><div class="ttdoc">Active touch-point query interface (positions in window pixels).</div><div class="ttdef"><b>Definition</b> <a href="Touch_8h_source.html#l00017">Touch.h:17</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_a115964f8a97b506a70e7082e6e950aac"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#a115964f8a97b506a70e7082e6e950aac">eve::touch::Touch::cancelGestures</a></div><div class="ttdeci">void cancelGestures()</div><div class="ttdoc">Cancel contacts and control capture on focus loss; no callbacks.</div><div class="ttdef"><b>Definition</b> <a href="Touch_8cpp_source.html#l00031">Touch.cpp:31</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_a8951ee78b8462667858788801baa0a35"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#a8951ee78b8462667858788801baa0a35">eve::touch::Touch::submitContact</a></div><div class="ttdeci">TouchAdmission submitContact(const ContactSample &amp;sample)</div><div class="ttdoc">Route a pixel-space sample through enabled controls, then gestures; main thread only.</div><div class="ttdef"><b>Definition</b> <a href="Touch_8cpp_source.html#l00041">Touch.cpp:41</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_a9b0e2ca1909f82fa78108087fd83a2a4"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#a9b0e2ca1909f82fa78108087fd83a2a4">eve::touch::Touch::getTouchY</a></div><div class="ttdeci">double getTouchY(int index) const</div><div class="ttdoc">Y pixel position at dense index; throws Exception if out of range.</div><div class="ttdef"><b>Definition</b> <a href="Touch_8cpp_source.html#l00017">Touch.cpp:17</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_aaeb8afb7d5e99c36dc6ca4432de3fdce"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#aaeb8afb7d5e99c36dc6ca4432de3fdce">eve::touch::Touch::getTouchX</a></div><div class="ttdeci">double getTouchX(int index) const</div><div class="ttdoc">X pixel position at dense index; throws Exception if out of range.</div><div class="ttdef"><b>Definition</b> <a href="Touch_8cpp_source.html#l00010">Touch.cpp:10</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_ac966af418a34f59a498d750f11ac5d11"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#ac966af418a34f59a498d750f11ac5d11">eve::touch::Touch::getGestures</a></div><div class="ttdeci">const std::vector&lt; GestureEvent &gt; &amp; getGestures() const</div><div class="ttdoc">Borrow this frame's event snapshot until next updateGestures; main thread only.</div><div class="ttdef"><b>Definition</b> <a href="Touch_8h_source.html#l00056">Touch.h:56</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_acf2559ebcde3aa84f76701a65bde064f"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#acf2559ebcde3aa84f76701a65bde064f">eve::touch::Touch::getTouches</a></div><div class="ttdeci">virtual const std::vector&lt; TouchInfo &gt; &amp; getTouches() const =0</div><div class="ttdoc">Gets all currently active touches.</div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_aeba0ddc6413ae0594d8de543af4761d6"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#aeba0ddc6413ae0594d8de543af4761d6">eve::touch::Touch::enableControls</a></div><div class="ttdeci">void enableControls(bool enabled)</div><div class="ttdoc">Enable or disable primary screen controls; changing mode cancels all active captures.</div><div class="ttdef"><b>Definition</b> <a href="Touch_8cpp_source.html#l00036">Touch.cpp:36</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_aed887ebfc9a6f4d51ac2a336da602847"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#aed887ebfc9a6f4d51ac2a336da602847">eve::touch::Touch::updateGestures</a></div><div class="ttdeci">void updateGestures()</div><div class="ttdoc">Sample platform input time and publish owning gesture events for this frame; owner thread only.</div><div class="ttdef"><b>Definition</b> <a href="Touch_8cpp_source.html#l00025">Touch.cpp:25</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1Touch_html_af899f16ec8e30694578432a89a9227c6"><div class="ttname"><a href="classeve_1_1touch_1_1Touch.html#af899f16ec8e30694578432a89a9227c6">eve::touch::Touch::getTouchCount</a></div><div class="ttdeci">int getTouchCount() const</div><div class="ttdoc">Number of currently active touches.</div><div class="ttdef"><b>Definition</b> <a href="Touch_8h_source.html#l00045">Touch.h:45</a></div></div>
+<div class="ttc" id="aclasseve_1_1touch_1_1sdl_1_1Touch_html"><div class="ttname"><a href="classeve_1_1touch_1_1sdl_1_1Touch.html">eve::touch::sdl::Touch</a></div><div class="ttdoc">SDL touch backend; touch state is updated from the event pump.</div><div class="ttdef"><b>Definition</b> <a href="sdl_2Touch_8h_source.html#l00010">Touch.h:10</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1dev_html_afc374bc56a9141195794b66f3d2a4a77ab0d4998a26f5b5742ad38c4af8817e32"><div class="ttname"><a href="namespaceeve_1_1dev.html#afc374bc56a9141195794b66f3d2a4a77ab0d4998a26f5b5742ad38c4af8817e32">eve::dev::PauseReason::Exception</a></div><div class="ttdeci">@ Exception</div></div>
+<div class="ttc" id="anamespaceeve_1_1touch_html"><div class="ttname"><a href="namespaceeve_1_1touch.html">eve::touch</a></div><div class="ttdef"><b>Definition</b> <a href="Controls_8h_source.html#l00004">Controls.h:4</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1touch_html_a0cd005b6028c35f1e49eea5ff5f0ebd9"><div class="ttname"><a href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">eve::touch::TouchAdmission</a></div><div class="ttdeci">TouchAdmission</div><div class="ttdoc">Explicit admission outcome. Rejected input never changes recognition state.</div><div class="ttdef"><b>Definition</b> <a href="Gestures_8h_source.html#l00024">Gestures.h:24</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1touch_html_a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678"><div class="ttname"><a href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">eve::touch::TouchAdmission::Accepted</a></div><div class="ttdeci">@ Accepted</div></div>
+<div class="ttc" id="anamespaceeve_1_1touch_html_aa34180aa6304f90b72cb688befb4b35ea2e66a6dec6b73b39e9fad6ae5cc4ab49"><div class="ttname"><a href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea2e66a6dec6b73b39e9fad6ae5cc4ab49">eve::touch::GestureKind::LongTap</a></div><div class="ttdeci">@ LongTap</div></div>
+<div class="ttc" id="anamespaceeve_1_1touch_html_aa34180aa6304f90b72cb688befb4b35ea73cf2f244bc0cb0d205b99c04fa13978"><div class="ttname"><a href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea73cf2f244bc0cb0d205b99c04fa13978">eve::touch::GestureKind::Tap</a></div><div class="ttdeci">@ Tap</div></div>
+<div class="ttc" id="anamespaceeve_1_1touch_html_aa34180aa6304f90b72cb688befb4b35ea78076ce792c4640bf99c598c92bd69e7"><div class="ttname"><a href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea78076ce792c4640bf99c598c92bd69e7">eve::touch::GestureKind::Swipe</a></div><div class="ttdeci">@ Swipe</div></div>
+<div class="ttc" id="anamespaceeve_1_1touch_html_aa34180aa6304f90b72cb688befb4b35ea8f3f96ab0875983edbc267d3cec4aed9"><div class="ttname"><a href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea8f3f96ab0875983edbc267d3cec4aed9">eve::touch::GestureKind::DoubleTap</a></div><div class="ttdeci">@ DoubleTap</div></div>
+<div class="ttc" id="anamespaceeve_1_1touch_html_ab6af3d5963772da941dca3e3b417e5baad96143ba1b15645919cea00ec9d1be62"><div class="ttname"><a href="namespaceeve_1_1touch.html#ab6af3d5963772da941dca3e3b417e5baad96143ba1b15645919cea00ec9d1be62">eve::touch::ControlResponse::Ignored</a></div><div class="ttdeci">@ Ignored</div></div>
+<div class="ttc" id="arpg_2Settlement_8cpp_html_a8740ba80e30dd75e71d09fa1dcf04f3d"><div class="ttname"><a href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a></div><div class="ttdeci">bool enabled</div><div class="ttdef"><b>Definition</b> <a href="rpg_2Settlement_8cpp_source.html#l00031">Settlement.cpp:31</a></div></div>
+<div class="ttc" id="asdl_2Touch_8h_html"><div class="ttname"><a href="sdl_2Touch_8h.html">Touch.h</a></div></div>
+<div class="ttc" id="astructeve_1_1touch_1_1ContactSample_html"><div class="ttname"><a href="structeve_1_1touch_1_1ContactSample.html">eve::touch::ContactSample</a></div><div class="ttdoc">Owning contact sample; time is injected monotonic seconds, never wall time.</div><div class="ttdef"><b>Definition</b> <a href="Gestures_8h_source.html#l00041">Gestures.h:41</a></div></div>
+<div class="ttc" id="astructeve_1_1touch_1_1GestureEvent_html"><div class="ttname"><a href="structeve_1_1touch_1_1GestureEvent.html">eve::touch::GestureEvent</a></div><div class="ttdoc">Owning event. Delta/velocity are pixels and pixels/s; scale is relative to pair start,...</div><div class="ttdef"><b>Definition</b> <a href="Gestures_8h_source.html#l00048">Gestures.h:48</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

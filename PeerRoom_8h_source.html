@@ -1,0 +1,314 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/network/multiplayer/PeerRoom.h 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_01fbf463d294056048b691191265bf7f.html">network</a></li><li class="navelem"><a class="el" href="dir_d5540a05b82aa8c20897882ea8f24b82.html">multiplayer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">PeerRoom.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="PeerRoom_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="Export_8h.html">common/Export.h</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="Result_8h.html">common/Result.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1network_1_1multiplayer.html">eve::network::multiplayer</a> {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">   16</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html#a1aab7c2352641996f3d47572a2c3c7cc">   17</a></span>    uint32_t <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html#a1aab7c2352641996f3d47572a2c3c7cc">value</a> = 0;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html#a6d98c75a688ca632ea190d12777216bb">   19</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html#a6d98c75a688ca632ea190d12777216bb">operator==</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a>&amp;) <span class="keyword">const</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>};</div>
+</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">   23</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">PlayerId</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#a81d111a1c4d6c70addcb99c2e7f1ef3b">   24</a></span>    uint64_t <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#a81d111a1c4d6c70addcb99c2e7f1ef3b">room</a>  = 0;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#ad59ef3b1fa250d18fefd903b928fb33d">   25</a></span>    uint32_t <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#ad59ef3b1fa250d18fefd903b928fb33d">value</a> = 0;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#ab91c2b02162e3139aeb6ea03bae7e41e">   27</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#ab91c2b02162e3139aeb6ea03bae7e41e">operator==</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">PlayerId</a>&amp;) <span class="keyword">const</span> = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>};</div>
+</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2">   31</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2">RoomState</a> : uint8_t { <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2ae599161956d626eda4cb0a5ffb85271c">Idle</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2af6807db4ae3a5c82b99bced82a0ca92b">Joining</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a0d4c3d1b3f0c14e4aae9e9598ed745db">Lobby</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2ac9dbb2b7c84159b632d71e512eba8428">Playing</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a03f4a47830f97377a35321051685071e">Closed</a> };</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627">   33</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627">RoomEventKind</a> : uint8_t { <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a7d50c09f1ad7d098e0a847bcdcab7efb">Joined</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a39b5d5a518b58db8e7ef2b4fa27e5413">RosterChanged</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a8428552d86c0d262a542a528af490afa">Started</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a4c2a8fe7eaf24721cc7a9f0175115bd4">Message</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a03f4a47830f97377a35321051685071e">Closed</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627ad37b1f6c0512e2118cee17fea015b699">Rejected</a> };</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84">   35</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84">RoomRejectReason</a> : uint8_t { <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84a6adf97f83acf6453d4a6a4b1070f3754">None</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84abbd47109890259c0127154db1af26c75">Full</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84a30d4a9e0d349de7c596b6bfc033e25ee">AlreadyPlaying</a> };</div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html">   37</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html">RoomMember</a> {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html#a4dedd058d72bb11473ed923c6a488092">   38</a></span>    <a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">PlayerId</a> <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html#a4dedd058d72bb11473ed923c6a488092">id</a>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html#a78c41c53f8d5b31c22daf4befa7ac908">   39</a></span>    <span class="keywordtype">bool</span>     <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html#a78c41c53f8d5b31c22daf4befa7ac908">ready</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html">   42</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html">RoomEvent</a> {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a6ed9d8a97cd2504f4924f7ef667377c4">   43</a></span>    <a class="code hl_enumeration" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627">RoomEventKind</a>          <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a6ed9d8a97cd2504f4924f7ef667377c4">kind</a> = <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a03f4a47830f97377a35321051685071e">RoomEventKind::Closed</a>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#adc4963755124478d75672f566125172b">   44</a></span>    <a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">PlayerId</a>               <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#adc4963755124478d75672f566125172b">sender</a>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a310c09351202ec2949ffd42faddb0093">   45</a></span>    uint64_t               <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a310c09351202ec2949ffd42faddb0093">tick</a> = 0;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a6375a8895b3dba2cade3f76d46fa5993">   46</a></span>    std::vector&lt;std::byte&gt; <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a6375a8895b3dba2cade3f76d46fa5993">payload</a>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a4685e2882b1fc3ee2abef4b384d3ad26">   47</a></span>    <a class="code hl_enumeration" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84">RoomRejectReason</a>       <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a4685e2882b1fc3ee2abef4b384d3ad26">rejection</a> = <a class="code hl_enumvalue" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84a6adf97f83acf6453d4a6a4b1070f3754">RoomRejectReason::None</a>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html">   50</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html">RoomPacket</a> {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html#a8c2e423c6ac28808c550a16087053638">   51</a></span>    <a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a>                 <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html#a8c2e423c6ac28808c550a16087053638">peer</a>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html#a8c6458815fd002b2e7ee4144eb878175">   52</a></span>    std::vector&lt;std::byte&gt; <a class="code hl_variable" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html#a8c6458815fd002b2e7ee4144eb878175">bytes</a>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="};">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">   67</a></span><span class="keyword">class </span><a class="code hl_define" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> <a class="code hl_class" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a> {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <a class="code hl_class" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a>();</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a707b9bfebe1c4d847f543cad6fbaee60">   72</a></span>    <a class="code hl_function" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a707b9bfebe1c4d847f543cad6fbaee60">~PeerRoom</a>();</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a66ff34d6b79728c6809dcebc02d247e9">   73</a></span>    <a class="code hl_function" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a66ff34d6b79728c6809dcebc02d247e9">PeerRoom</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a>&amp;)            = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ad41dd9030763f4cde2d8030a19dee6ca">   74</a></span>    <a class="code hl_class" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a>&amp; <a class="code hl_function" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ad41dd9030763f4cde2d8030a19dee6ca">operator=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    [[nodiscard]] <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> <a class="code hl_variable" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a>(uint64_t roomNonce, uint8_t <a class="code hl_variable" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    [[nodiscard]] <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> join(<a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> hostPeer, uint64_t requestNonce);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    [[nodiscard]] <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> receive(<a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> peer, std::span&lt;const std::byte&gt; <a class="code hl_variable" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    [[nodiscard]] <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> setReady(<span class="keywordtype">bool</span> ready);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    [[nodiscard]] <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    [[nodiscard]] <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> send(uint64_t <a class="code hl_variable" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, std::span&lt;const std::byte&gt; <a class="code hl_variable" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    [[nodiscard]] <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> disconnected(<a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> peer);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    [[nodiscard]] <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> close();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_enumeration" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2">RoomState</a> <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">PlayerId</a> localPlayer() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordtype">bool</span> isHost() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    std::vector&lt;RoomMember&gt; <a class="code hl_variable" href="UnityPackage_8cpp.html#a07d3cf07e7831b4b6c40d01c4c84ef5d">members</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordtype">size_t</span> pendingPackets() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    [[nodiscard]] std::optional&lt;RoomEvent&gt; pollEvent();</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    [[nodiscard]] std::optional&lt;RoomPacket&gt; pollPacket();</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1network_1_1multiplayer_1_1PeerRoom_1_1Impl.html">Impl</a>;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    std::unique_ptr&lt;Impl&gt; impl_;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>};</div>
+</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}  <span class="comment">// namespace eve::network::multiplayer</span></div>
+<div class="ttc" id="aActionTimelinePayloadEditor_8cpp_html_aa50532026e25d28aec12f8f0f8b0ebf5"><div class="ttname"><a href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a></div><div class="ttdeci">Value::Object payload</div><div class="ttdef"><b>Definition</b> <a href="ActionTimelinePayloadEditor_8cpp_source.html#l00020">ActionTimelinePayloadEditor.cpp:20</a></div></div>
+<div class="ttc" id="aActionTimelineWidget_8cpp_html_a49e8e0531d987839917d88f5cfa8385f"><div class="ttname"><a href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a></div><div class="ttdeci">Duration start</div><div class="ttdef"><b>Definition</b> <a href="ActionTimelineWidget_8cpp_source.html#l00030">ActionTimelineWidget.cpp:30</a></div></div>
+<div class="ttc" id="aActionTimelineWidget_8cpp_html_ab30ba07e2a0bd07a15e45a92c32db9c5"><div class="ttname"><a href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a></div><div class="ttdeci">bool state</div><div class="ttdef"><b>Definition</b> <a href="ActionTimelineWidget_8cpp_source.html#l00033">ActionTimelineWidget.cpp:33</a></div></div>
+<div class="ttc" id="aExport_8h_html"><div class="ttname"><a href="Export_8h.html">Export.h</a></div></div>
+<div class="ttc" id="aExport_8h_html_ae0f3ddf34dc12c944c03445c0bc3fee6"><div class="ttname"><a href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a></div><div class="ttdeci">#define EVENGINE_API_PLATFORM</div><div class="ttdef"><b>Definition</b> <a href="Export_8h_source.html#l00107">Export.h:107</a></div></div>
+<div class="ttc" id="aGraphicsParticles_8cpp_html_ac6929dd676d28e30e74a1624a9324cc7"><div class="ttname"><a href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a></div><div class="ttdeci">std::uint32_t capacity</div><div class="ttdef"><b>Definition</b> <a href="GraphicsParticles_8cpp_source.html#l00037">GraphicsParticles.cpp:37</a></div></div>
+<div class="ttc" id="aMcpRuntimeTools_8cpp_html_a3a00ca04c0ed87681f126e891122e276"><div class="ttname"><a href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a></div><div class="ttdeci">std::uint64_t bytes</div><div class="ttdef"><b>Definition</b> <a href="McpRuntimeTools_8cpp_source.html#l00157">McpRuntimeTools.cpp:157</a></div></div>
+<div class="ttc" id="aPeerRoom_8cpp_html_a2c38447b8253c8df855e3131c95941a1"><div class="ttname"><a href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a></div><div class="ttdeci">uint64_t tick</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8cpp_source.html#l00031">PeerRoom.cpp:31</a></div></div>
+<div class="ttc" id="aResult_8h_html"><div class="ttname"><a href="Result_8h.html">Result.h</a></div><div class="ttdoc">Move-only, checked operation results for the common layer.</div></div>
+<div class="ttc" id="aUIAutomationCapabilities_8cpp_html_a746317fdab8614a8048746f94bdacdab"><div class="ttname"><a href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a></div><div class="ttdeci">UIHostHandle host</div><div class="ttdef"><b>Definition</b> <a href="UIAutomationCapabilities_8cpp_source.html#l00240">UIAutomationCapabilities.cpp:240</a></div></div>
+<div class="ttc" id="aUnityPackage_8cpp_html_a07d3cf07e7831b4b6c40d01c4c84ef5d"><div class="ttname"><a href="UnityPackage_8cpp.html#a07d3cf07e7831b4b6c40d01c4c84ef5d">members</a></div><div class="ttdeci">std::map&lt; std::string, std::span&lt; const std::uint8_t &gt; &gt; members</div><div class="ttdef"><b>Definition</b> <a href="UnityPackage_8cpp_source.html#l00081">UnityPackage.cpp:81</a></div></div>
+<div class="ttc" id="aclasseve_1_1Result_html"><div class="ttname"><a href="classeve_1_1Result.html">eve::Result</a></div><div class="ttdoc">Move-only operation result carrying either a value or Status.</div><div class="ttdef"><b>Definition</b> <a href="Result_8h_source.html#l00176">Result.h:176</a></div></div>
+<div class="ttc" id="aclasseve_1_1network_1_1multiplayer_1_1PeerRoom_html"><div class="ttname"><a href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">eve::network::multiplayer::PeerRoom</a></div><div class="ttdoc">Host-mediated P2P room: the host also plays; clients connect only to the host. @ownership Owns member...</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00067">PeerRoom.h:67</a></div></div>
+<div class="ttc" id="aclasseve_1_1network_1_1multiplayer_1_1PeerRoom_html_a66ff34d6b79728c6809dcebc02d247e9"><div class="ttname"><a href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a66ff34d6b79728c6809dcebc02d247e9">eve::network::multiplayer::PeerRoom::PeerRoom</a></div><div class="ttdeci">PeerRoom(const PeerRoom &amp;)=delete</div></div>
+<div class="ttc" id="aclasseve_1_1network_1_1multiplayer_1_1PeerRoom_html_a707b9bfebe1c4d847f543cad6fbaee60"><div class="ttname"><a href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a707b9bfebe1c4d847f543cad6fbaee60">eve::network::multiplayer::PeerRoom::~PeerRoom</a></div><div class="ttdeci">~PeerRoom()</div><div class="ttdoc">Release state only; call close and flush packets before destruction for graceful notification.</div></div>
+<div class="ttc" id="aclasseve_1_1network_1_1multiplayer_1_1PeerRoom_html_ad41dd9030763f4cde2d8030a19dee6ca"><div class="ttname"><a href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ad41dd9030763f4cde2d8030a19dee6ca">eve::network::multiplayer::PeerRoom::operator=</a></div><div class="ttdeci">PeerRoom &amp; operator=(const PeerRoom &amp;)=delete</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html">eve::network::multiplayer</a></div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8cpp_source.html#l00008">PeerRoom.cpp:8</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a413fdc8640ad18559e28421a4d492b84"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84">eve::network::multiplayer::RoomRejectReason</a></div><div class="ttdeci">RoomRejectReason</div><div class="ttdoc">Stable join rejection codes; None for all non-rejection events.</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00035">PeerRoom.h:35</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a413fdc8640ad18559e28421a4d492b84a30d4a9e0d349de7c596b6bfc033e25ee"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84a30d4a9e0d349de7c596b6bfc033e25ee">eve::network::multiplayer::RoomRejectReason::AlreadyPlaying</a></div><div class="ttdeci">@ AlreadyPlaying</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a413fdc8640ad18559e28421a4d492b84a6adf97f83acf6453d4a6a4b1070f3754"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84a6adf97f83acf6453d4a6a4b1070f3754">eve::network::multiplayer::RoomRejectReason::None</a></div><div class="ttdeci">@ None</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a413fdc8640ad18559e28421a4d492b84abbd47109890259c0127154db1af26c75"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84abbd47109890259c0127154db1af26c75">eve::network::multiplayer::RoomRejectReason::Full</a></div><div class="ttdeci">@ Full</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a7b2688e56e89a81c4c5e2a056a823627"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627">eve::network::multiplayer::RoomEventKind</a></div><div class="ttdeci">RoomEventKind</div><div class="ttdoc">Owned notification; messages include the authenticated sender and caller-supplied simulation tick.</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00033">PeerRoom.h:33</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a7b2688e56e89a81c4c5e2a056a823627a03f4a47830f97377a35321051685071e"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a03f4a47830f97377a35321051685071e">eve::network::multiplayer::RoomEventKind::Closed</a></div><div class="ttdeci">@ Closed</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a7b2688e56e89a81c4c5e2a056a823627a39b5d5a518b58db8e7ef2b4fa27e5413"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a39b5d5a518b58db8e7ef2b4fa27e5413">eve::network::multiplayer::RoomEventKind::RosterChanged</a></div><div class="ttdeci">@ RosterChanged</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a7b2688e56e89a81c4c5e2a056a823627a4c2a8fe7eaf24721cc7a9f0175115bd4"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a4c2a8fe7eaf24721cc7a9f0175115bd4">eve::network::multiplayer::RoomEventKind::Message</a></div><div class="ttdeci">@ Message</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a7b2688e56e89a81c4c5e2a056a823627a7d50c09f1ad7d098e0a847bcdcab7efb"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a7d50c09f1ad7d098e0a847bcdcab7efb">eve::network::multiplayer::RoomEventKind::Joined</a></div><div class="ttdeci">@ Joined</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a7b2688e56e89a81c4c5e2a056a823627a8428552d86c0d262a542a528af490afa"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a8428552d86c0d262a542a528af490afa">eve::network::multiplayer::RoomEventKind::Started</a></div><div class="ttdeci">@ Started</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_a7b2688e56e89a81c4c5e2a056a823627ad37b1f6c0512e2118cee17fea015b699"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627ad37b1f6c0512e2118cee17fea015b699">eve::network::multiplayer::RoomEventKind::Rejected</a></div><div class="ttdeci">@ Rejected</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_afd0eb9798beb399080532b0c2328d4b2"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2">eve::network::multiplayer::RoomState</a></div><div class="ttdeci">RoomState</div><div class="ttdoc">One-way room lifecycle; a closed room must be replaced, never restored.</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00031">PeerRoom.h:31</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_afd0eb9798beb399080532b0c2328d4b2a03f4a47830f97377a35321051685071e"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a03f4a47830f97377a35321051685071e">eve::network::multiplayer::RoomState::Closed</a></div><div class="ttdeci">@ Closed</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_afd0eb9798beb399080532b0c2328d4b2a0d4c3d1b3f0c14e4aae9e9598ed745db"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a0d4c3d1b3f0c14e4aae9e9598ed745db">eve::network::multiplayer::RoomState::Lobby</a></div><div class="ttdeci">@ Lobby</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_afd0eb9798beb399080532b0c2328d4b2ac9dbb2b7c84159b632d71e512eba8428"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2ac9dbb2b7c84159b632d71e512eba8428">eve::network::multiplayer::RoomState::Playing</a></div><div class="ttdeci">@ Playing</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_afd0eb9798beb399080532b0c2328d4b2ae599161956d626eda4cb0a5ffb85271c"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2ae599161956d626eda4cb0a5ffb85271c">eve::network::multiplayer::RoomState::Idle</a></div><div class="ttdeci">@ Idle</div></div>
+<div class="ttc" id="anamespaceeve_1_1network_1_1multiplayer_html_afd0eb9798beb399080532b0c2328d4b2af6807db4ae3a5c82b99bced82a0ca92b"><div class="ttname"><a href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2af6807db4ae3a5c82b99bced82a0ca92b">eve::network::multiplayer::RoomState::Joining</a></div><div class="ttdeci">@ Joining</div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1PeerId_html"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">eve::network::multiplayer::PeerId</a></div><div class="ttdoc">Transport-local connection identity; zero is invalid. Never reuse within a room.</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00016">PeerRoom.h:16</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1PeerId_html_a1aab7c2352641996f3d47572a2c3c7cc"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1PeerId.html#a1aab7c2352641996f3d47572a2c3c7cc">eve::network::multiplayer::PeerId::value</a></div><div class="ttdeci">uint32_t value</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00017">PeerRoom.h:17</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1PeerId_html_a6d98c75a688ca632ea190d12777216bb"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1PeerId.html#a6d98c75a688ca632ea190d12777216bb">eve::network::multiplayer::PeerId::operator==</a></div><div class="ttdeci">bool operator==(const PeerId &amp;) const =default</div><div class="ttdoc">Compare transport identities within the same room.</div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1PeerRoom_1_1Impl_html"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1PeerRoom_1_1Impl.html">eve::network::multiplayer::PeerRoom::Impl</a></div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8cpp_source.html#l00065">PeerRoom.cpp:65</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1PlayerId_html"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">eve::network::multiplayer::PlayerId</a></div><div class="ttdoc">Logical player identity on the wire, scoped to a caller-generated unique room nonce.</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00023">PeerRoom.h:23</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1PlayerId_html_a81d111a1c4d6c70addcb99c2e7f1ef3b"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#a81d111a1c4d6c70addcb99c2e7f1ef3b">eve::network::multiplayer::PlayerId::room</a></div><div class="ttdeci">uint64_t room</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00024">PeerRoom.h:24</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1PlayerId_html_ab91c2b02162e3139aeb6ea03bae7e41e"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#ab91c2b02162e3139aeb6ea03bae7e41e">eve::network::multiplayer::PlayerId::operator==</a></div><div class="ttdeci">bool operator==(const PlayerId &amp;) const =default</div><div class="ttdoc">Compare logical identities including their room nonce.</div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1PlayerId_html_ad59ef3b1fa250d18fefd903b928fb33d"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html#ad59ef3b1fa250d18fefd903b928fb33d">eve::network::multiplayer::PlayerId::value</a></div><div class="ttdeci">uint32_t value</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00025">PeerRoom.h:25</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomEvent_html"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html">eve::network::multiplayer::RoomEvent</a></div><div class="ttdoc">Owned event, independent of room lifetime. Payload is game-defined binary data.</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00042">PeerRoom.h:42</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomEvent_html_a310c09351202ec2949ffd42faddb0093"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a310c09351202ec2949ffd42faddb0093">eve::network::multiplayer::RoomEvent::tick</a></div><div class="ttdeci">uint64_t tick</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00045">PeerRoom.h:45</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomEvent_html_a4685e2882b1fc3ee2abef4b384d3ad26"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a4685e2882b1fc3ee2abef4b384d3ad26">eve::network::multiplayer::RoomEvent::rejection</a></div><div class="ttdeci">RoomRejectReason rejection</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00047">PeerRoom.h:47</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomEvent_html_a6375a8895b3dba2cade3f76d46fa5993"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a6375a8895b3dba2cade3f76d46fa5993">eve::network::multiplayer::RoomEvent::payload</a></div><div class="ttdeci">std::vector&lt; std::byte &gt; payload</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00046">PeerRoom.h:46</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomEvent_html_a6ed9d8a97cd2504f4924f7ef667377c4"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#a6ed9d8a97cd2504f4924f7ef667377c4">eve::network::multiplayer::RoomEvent::kind</a></div><div class="ttdeci">RoomEventKind kind</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00043">PeerRoom.h:43</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomEvent_html_adc4963755124478d75672f566125172b"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html#adc4963755124478d75672f566125172b">eve::network::multiplayer::RoomEvent::sender</a></div><div class="ttdeci">PlayerId sender</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00044">PeerRoom.h:44</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomMember_html"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html">eve::network::multiplayer::RoomMember</a></div><div class="ttdoc">Immutable copied membership projection. Player 1 is the host.</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00037">PeerRoom.h:37</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomMember_html_a4dedd058d72bb11473ed923c6a488092"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html#a4dedd058d72bb11473ed923c6a488092">eve::network::multiplayer::RoomMember::id</a></div><div class="ttdeci">PlayerId id</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00038">PeerRoom.h:38</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomMember_html_a78c41c53f8d5b31c22daf4befa7ac908"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html#a78c41c53f8d5b31c22daf4befa7ac908">eve::network::multiplayer::RoomMember::ready</a></div><div class="ttdeci">bool ready</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00039">PeerRoom.h:39</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomPacket_html"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html">eve::network::multiplayer::RoomPacket</a></div><div class="ttdoc">Owned outbound packet; deliver once through a reliable ordered transport to peer.</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00050">PeerRoom.h:50</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomPacket_html_a8c2e423c6ac28808c550a16087053638"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html#a8c2e423c6ac28808c550a16087053638">eve::network::multiplayer::RoomPacket::peer</a></div><div class="ttdeci">PeerId peer</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00051">PeerRoom.h:51</a></div></div>
+<div class="ttc" id="astructeve_1_1network_1_1multiplayer_1_1RoomPacket_html_a8c6458815fd002b2e7ee4144eb878175"><div class="ttname"><a href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html#a8c6458815fd002b2e7ee4144eb878175">eve::network::multiplayer::RoomPacket::bytes</a></div><div class="ttdeci">std::vector&lt; std::byte &gt; bytes</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8h_source.html#l00052">PeerRoom.h:52</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

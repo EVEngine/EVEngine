@@ -1,0 +1,496 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Procgen PointSet 管线</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Procgen PointSet 管线</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>﻿# Procgen PointSet 管线</p>
+<p><a class="el" href="mod_procgen.html">返回模块概览</a></p>
+<h2>纯脚本 PointSet 管线</h2>
+<p>程序化世界编排使用普通 Squirrel 函数，不要求节点图。<code>PointSet</code> 是带位置、法线、 完整 pitch/yaw/roll 旋转、缩放、局部 bounds、RGBA 颜色、steepness、密度、独立 seed 和自定义属性的 3D 采样集合。旧脚本可继续使用 <code>setYaw/getYaw</code>；需要完整旋转时使用 <code>setRotation/getPitch/getYaw/getRoll</code>。Bounds、颜色和 steepness 分别由 <code>setBounds</code>、<code>setColor</code>、<code>setSteepness</code> 设置，并用对应的 <code>get*</code> 方法检查。 <code>sampleGrid</code>、 <code>filterHeight</code>、<code>filterDensity</code>、<code>excludeRadius</code>、<code>jitterPoints</code> 和 <code>selfPrune</code> 均返回新的集合，不修改输入，因此中间结果可以命名、检查、复用或分支：</p>
+<div class="fragment"><div class="line">local rootSeed = 42;</div>
+<div class="line">local candidatesResult = procgen.sampleGrid(32, 20, 2.0,</div>
+<div class="line">                                            procgen.deriveSeed(rootSeed, &quot;trees&quot;), 0.75);</div>
+<div class="line">if (!candidatesResult.ok) throw candidatesResult.status.summary;</div>
+<div class="line">local candidates = candidatesResult.value;</div>
+<div class="line">local outsideRoadResult = procgen.excludeRadius(candidates, 20.0, 12.0, 4.0);</div>
+<div class="line">if (!outsideRoadResult.ok) throw outsideRoadResult.status.summary;</div>
+<div class="line">local outsideRoad = outsideRoadResult.value;</div>
+<div class="line">local treesResult = procgen.selfPrune(outsideRoad, 1.8);</div>
+<div class="line">if (!treesResult.ok) throw treesResult.status.summary;</div>
+<div class="line">local trees = treesResult.value;</div>
+</div><!-- fragment --><p>空间约束也可继续用纯函数串接。<code>filterBox</code> / <code>excludeBox</code> 接受世界空间 AABB， <code>projectToHeightmap</code> 按 origin、cellSize 和 heightScale 把点投射到已有高度图并写入 地表法线，随后可用 <code>filterSlope</code> 按角度筛选：</p>
+<div class="fragment"><div class="line">local regionResult = procgen.filterBox(candidates, 0, -100, 0, 512, 100, 512);</div>
+<div class="line">if (!regionResult.ok) throw regionResult.status.summary;</div>
+<div class="line">local region = regionResult.value;</div>
+<div class="line">local groundResult = procgen.projectToHeightmap(region, terrain, 0, 0, 2.0, 80.0);</div>
+<div class="line">if (!groundResult.ok) throw groundResult.status.summary;</div>
+<div class="line">local ground = groundResult.value;</div>
+<div class="line">local buildableResult = procgen.filterSlope(ground, 0.0, 28.0);</div>
+<div class="line">if (!buildableResult.ok) throw buildableResult.status.summary;</div>
+<div class="line">local buildable = buildableResult.value;</div>
+<div class="line">local outsideTownResult = procgen.excludeBox(buildable, 120, -100, 120, 240, 100, 240);</div>
+<div class="line">if (!outsideTownResult.ok) throw outsideTownResult.status.summary;</div>
+<div class="line">local outsideTown = outsideTownResult.value;</div>
+</div><!-- fragment --><p>任意多边形和折线样条同样用 <code>PointSet</code> 表示控制点，不需要额外节点类型。 <code>filterPolygon</code> / <code>excludePolygon</code> 处理 XZ 平面的凹多边形； <code>filterSplineDistance</code> 以到最近线段的距离选择道路、河流或隔离带。 <code>sampleSpline</code> 按跨线段连续间距采样，并写入切线 yaw、稳定 point seed，可直接放置 路灯、护栏等资产：</p>
+<div class="fragment"><div class="line">local roadResult = procgen.newPointSet();</div>
+<div class="line">if (!roadResult.ok) throw roadResult.status.summary;</div>
+<div class="line">local road = roadResult.value;</div>
+<div class="line">road.add(0, 0, 0); road.add(80, 0, 30); road.add(140, 0, 120);</div>
+<div class="line">local reservedResult = procgen.filterSplineDistance(candidates, road, 0.0, 8.0);</div>
+<div class="line">if (!reservedResult.ok) throw reservedResult.status.summary;</div>
+<div class="line">local reserved = reservedResult.value;</div>
+<div class="line">local outsideRoadResult = procgen.filterSplineDistance(candidates, road, 8.0, 100000.0);</div>
+<div class="line">if (!outsideRoadResult.ok) throw outsideRoadResult.status.summary;</div>
+<div class="line">local outsideRoad = outsideRoadResult.value;</div>
+<div class="line">local lampsResult = procgen.sampleSpline(road, 12.0,</div>
+<div class="line">                                         procgen.deriveSeed(rootSeed, &quot;lamps&quot;), 0.0);</div>
+<div class="line">if (!lampsResult.ok) throw lampsResult.status.summary;</div>
+<div class="line">local lamps = lampsResult.value;</div>
+<div class="line"> </div>
+<div class="line">local townResult = procgen.newPointSet();</div>
+<div class="line">if (!townResult.ok) throw townResult.status.summary;</div>
+<div class="line">local town = townResult.value;</div>
+<div class="line">town.add(20, 0, 20); town.add(160, 0, 35); town.add(130, 0, 150); town.add(35, 0, 120);</div>
+<div class="line">local townCandidatesResult = procgen.filterPolygon(candidates, town);</div>
+<div class="line">if (!townCandidatesResult.ok) throw townCandidatesResult.status.summary;</div>
+<div class="line">local townCandidates = townCandidatesResult.value;</div>
+<div class="line">local wildernessResult = procgen.excludePolygon(candidates, town);</div>
+<div class="line">if (!wildernessResult.ok) throw wildernessResult.status.summary;</div>
+<div class="line">local wilderness = wildernessResult.value;</div>
+</div><!-- fragment --><p>不要让不同内容共享一个可变随机流。用 <code>deriveSeed(root, "trees")</code>、 <code>deriveSeed(root, "rocks")</code> 为分支派生稳定 seed；修改岩石管线不会扰动树木结果。</p>
+<h3>统一空间数据与集合运算</h3>
+<p><code>ProcgenSpatialData</code> 为点、体积和样条提供统一的世界空间查询。它不引用 scene 或 graphics，因此生成逻辑可以在无头测试、编辑器预览和运行时流送中复用。当前支持 Box、Sphere、Spline、Point Data，以及 Union、Intersection、Difference 三种组合； 组合对象会保存输入的不可变副本，调用方可以安全销毁原对象：</p>
+<div class="fragment"><div class="line">local worldResult = procgen.boxVolume(0.0, -20.0, 0.0, 512.0, 200.0, 512.0);</div>
+<div class="line">if (!worldResult.ok) throw worldResult.status.summary;</div>
+<div class="line">local world = worldResult.value;</div>
+<div class="line">local townResult = procgen.sphereVolume(256.0, 0.0, 256.0, 80.0);</div>
+<div class="line">if (!townResult.ok) throw townResult.status.summary;</div>
+<div class="line">local town = townResult.value;</div>
+<div class="line"> </div>
+<div class="line">local roadPointsResult = procgen.newPointSet();</div>
+<div class="line">if (!roadPointsResult.ok) throw roadPointsResult.status.summary;</div>
+<div class="line">local roadPoints = roadPointsResult.value;</div>
+<div class="line">roadPoints.add(20.0, 0.0, 30.0);</div>
+<div class="line">roadPoints.add(180.0, 0.0, 220.0);</div>
+<div class="line">roadPoints.add(480.0, 0.0, 420.0);</div>
+<div class="line">local roadResult = procgen.splineData(roadPoints, 8.0);</div>
+<div class="line">if (!roadResult.ok) throw roadResult.status.summary;</div>
+<div class="line">local road = roadResult.value;</div>
+<div class="line"> </div>
+<div class="line">local reservedResult = procgen.unionSpatial(town, road);</div>
+<div class="line">if (!reservedResult.ok) throw reservedResult.status.summary;</div>
+<div class="line">local reserved = reservedResult.value;</div>
+<div class="line">local wildernessResult = procgen.differenceSpatial(world, reserved);</div>
+<div class="line">if (!wildernessResult.ok) throw wildernessResult.status.summary;</div>
+<div class="line">local wilderness = wildernessResult.value;</div>
+<div class="line">local candidatesResult = procgen.sampleSpatial(wilderness, 16.0,</div>
+<div class="line">    procgen.deriveSeed(42, &quot;wilderness&quot;), 0.7);</div>
+<div class="line">if (!candidatesResult.ok) throw candidatesResult.status.summary;</div>
+<div class="line">local candidates = candidatesResult.value;</div>
+</div><!-- fragment --><p><code>sampleSpatial(spatial, spacing, seed, jitter)</code> 在空间包围盒内建立确定性三维格点， 然后使用真实空间查询剔除外部候选。相同输入会得到相同位置和 point seed。 <code>filterSpatial(points, spatial, false)</code> 保留内部点；最后一个参数为 <code>true</code> 时保留外部点。 可用 <code>getKind</code>、<code>contains</code>、<code>hasBounds</code>、<code>getMinX/Y/Z</code> 和 <code>getMaxX/Y/Z</code> 检查空间值。</p>
+<p>高度图可包装为 <code>surface.heightfield</code>，成为与体积、样条相同的一等空间输入。 <code>sampleSpatial</code> 对高度面只在 XZ 平面产生候选并自动写入高度和地表法线；已有点集可用 <code>projectToSpatial</code> 投影：</p>
+<div class="fragment"><div class="line">local surfaceResult = procgen.heightfieldData(heightmap, 0.0, 0.0, 2.0, 80.0);</div>
+<div class="line">if (!surfaceResult.ok) throw surfaceResult.status.summary;</div>
+<div class="line">local surface = surfaceResult.value;</div>
+<div class="line">local groundResult = procgen.sampleSpatial(surface, 8.0, 42, 0.5);</div>
+<div class="line">if (!groundResult.ok) throw groundResult.status.summary;</div>
+<div class="line">local ground = groundResult.value;</div>
+<div class="line">local projectedResult = procgen.projectToSpatial(importedPoints, surface);</div>
+<div class="line">if (!projectedResult.ok) throw projectedResult.status.summary;</div>
+<div class="line">local projected = projectedResult.value;</div>
+</div><!-- fragment --><p>常用 PCG 点处理以返回新值的纯函数提供：<code>mergePoints</code>、<code>transformPoints</code>、 <code>filterFloatAttribute</code>、<code>filterStringAttribute</code> 和 <code>densityCull</code>。属性过滤最后一个参数 是 invert；<code>densityCull(points, seed, multiplier)</code> 使用 point density 和稳定 seed， 不会因其它分支新增随机调用而改变结果。</p>
+<h3>分区、层级与运行时生成</h3>
+<p><code>newRuntimeGeneration(worldSeed)</code> 创建与场景/渲染解耦的流送调度器。每个 level 声明 cell size、生成半径和清理半径倍率；大格适合道路、山体和乔木，小格适合草、 碎石等近景细节。生成与清理使用不同半径以避免边界抖动：</p>
+<div class="fragment"><div class="line">local runtime = procgen.newRuntimeGeneration(42);</div>
+<div class="line">runtime.addLevel(256.0, 900.0, 1.25); // large shared work</div>
+<div class="line">runtime.addLevel(64.0, 260.0, 1.5);   // nearby details</div>
+<div class="line">runtime.setMaxGenerating(4);</div>
+<div class="line">runtime.setMaxActiveCells(2048); // active + in-flight resident budget</div>
+<div class="line">runtime.setMaxPointsPerCell(200000); // protect against pathological graph output</div>
+<div class="line">runtime.setMaxResidentPoints(4000000); // hard PointSet cache budget</div>
+<div class="line">runtime.setMaxGenerationRetries(3);</div>
+<div class="line">runtime.setDirectionWeight(0.35);</div>
+<div class="line">runtime.setFrameTimeBudget(3.0);</div>
+<div class="line">runtime.setRefreshWorkBudget(2048); // source planning candidates per call; 0 is synchronous</div>
+<div class="line"> </div>
+<div class="line">function updateRuntime(playerX, playerZ, forwardX, forwardZ) {</div>
+<div class="line">    runtime.updateSource(playerX, playerZ, forwardX, forwardZ);</div>
+<div class="line">    if (runtime.isRefreshPending()) {</div>
+<div class="line">        local advanced = runtime.continueGenerationRefresh();</div>
+<div class="line">        if (!advanced.ok) throw advanced.error;</div>
+<div class="line">    }</div>
+<div class="line">    runtime.beginFrame();</div>
+<div class="line">    for (local request = runtime.nextGenerate(); request != null;</div>
+<div class="line">         request = runtime.nextGenerate()) {</div>
+<div class="line">        try {</div>
+<div class="line">            local cell = buildCell(request.getLevel(), request.getMinX(), request.getMinZ(),</div>
+<div class="line">                                   request.getMaxX(), request.getMaxZ(), request.getSeed());</div>
+<div class="line">            if (!runtime.completeGeneration(request, cell)) throw &quot;stale PCG cell request&quot;;</div>
+<div class="line">        } catch (error) {</div>
+<div class="line">            runtime.failGeneration(request); // 保留相同 cell seed，稍后重试</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line">    for (local request = runtime.nextCleanup(); request != null;</div>
+<div class="line">         request = runtime.nextCleanup()) {</div>
+<div class="line">        removeCellInstances(request.getLevel(), request.getX(), request.getZ());</div>
+<div class="line">        runtime.completeCleanup(request);</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>队列按距离与视线朝向排序，同优先级使用 level/z/x 稳定打破平局，保证相同输入跨运行产生 相同发放顺序。<code>setMaxGenerating</code> 限制同时发出的请求，<code>setMaxActiveCells</code> 为 active 与 in-flight Cell 设置常驻硬上限（0 表示无限）， <code>setMaxPointsPerCell</code> 和 <code>setMaxResidentPoints</code> 分别限制单 Cell 与全部 active Cell 的点数； 超预算提交不会发布，调用方可缩减输出后重交同一 ticket，或调用 <code>failGeneration</code> 进入有界 重试。<code>getMaxPointsPerCell</code> / <code>getMaxResidentPoints</code> 返回当前配置，<code>getResidentPointCount</code> 与 <code>getRejectedOutputCount</code> 提供内存压力遥测，0 表示无限制。全局预算拒绝提交时，调度器会按 当前 source 距离/朝向优先级确定性地将最远 active Cell 放入 cleanup 队列；也可调用 <code>trimToResidentPoints(target)</code> 主动收缩缓存。被 trim 的 Cell 在清理完成前不会因 source 刷新而复活；其 PointSet 在 <code>completeCleanup</code> 确认前仍计入常驻预算，实际释放后原异步提交 才可安全重交。 <code>setFrameTimeBudget</code> / <code>beginFrame</code> 限制一帧内继续发放工作的 CPU 时间。每格拥有由 world seed、level、x、z 派生的独立 seed、revision 和 PointSet 输出缓存。每次异步生成或 清理还携带唯一 <code>getTicket()</code>；Cell 离开、重新进入调度范围后，旧任务即使 seed 相同也会 被 <code>completeGeneration</code> / <code>completeCleanup</code> 拒绝，避免大世界流送中的 ABA 陈旧提交。</p>
+<p>C++ worker 调度应优先使用值语义接口：owner thread 调用 <code>nextGenerationJob()</code> 取得可复制的 <code>ProcgenGenerationJob</code>，worker 只读取 job、生成 owning <code>PointSet</code>，并构造 <code>ProcgenGenerationCompletion</code>。completion 必须回到创建 <code>RuntimeGeneration</code> 的 owner thread， 再由 <code>completeGenerationJob()</code> 原子发布；这组 checked job 接口在非 owner thread 调用时返回结构化失败， 且不改变 cell 状态。其余 scheduler 查询和配置也只允许 owner thread 调用，并不因此成为线程安全 API。 <code>failGenerationJob()</code> 同样只能由 owner thread 应用重试策略。脚本的 <code>nextGenerate()</code>/<code>completeGeneration()</code> 是兼容投影，不是跨线程对象共享协议。 Job 同时携带私有的进程内 scheduler 身份和 cell ticket；另一 scheduler 即使 seed、坐标和 ticket 相同也不能接受它。Scheduler 不可复制或移动；销毁后 worker 仍可安全丢弃其 owning 数据， 但不能把旧 job 提交到新 scheduler。该身份不进入存档，也不参与确定性 seed。 Owner thread 必须存活至 scheduler 销毁，并在销毁前结束所有对 scheduler 的访问。丢弃 job 不会隐式 完成或取消生成；失败结果须回到 owner 调用 <code>failGenerationJob()</code>，或由 source 更新/clear 使 ticket 失效。</p>
+<p>所有 cell seed 都由 world seed、level 和 cell 坐标稳定派生。内置生成器不得使用共享或线程全局 随机状态；每个任务在自己的调用栈内创建并只消费由 job seed 初始化的 RNG，因此 worker 调度顺序 不会改变生成结果。 <code>cave.cellular</code> 保留旧 DTL 的采样与平滑顺序，但 RNG 改为每次调用独占；同一工具链下与旧 seed 输出一致。标准库概率分布不承诺跨标准库 bit-exact；本次未改变持久化格式或宣称 CPU/GPU 位级一致。 DTL 兼容头仍保留上游无 seed 的重载，但内置生成路径不调用它们；注册生成器须在启动 worker 前完成， 不能在 worker 读取 registry 时并发增删算法。本接口不创建线程池，也不把 PointGraph、VM 或图形对象交给 worker。 生成失败只按 <code>setMaxGenerationRetries</code> 有界重试，耗尽后进入 Failed 状态并从工作队列移除； 修复资产或外部依赖后用 <code>retryFailedCells()</code> 显式恢复，避免确定性错误形成 retry storm。 <code>getCellOutput</code> 返回缓存副本，<code>debugReport</code> 汇总 pending/generating/active/cleanup/failed。</p>
+<p><code>setRefreshWorkBudget(candidateCells)</code> 单独限制 source/frustum 刷新每次检查的包围网格候选数； 默认 0 保持同步兼容。正预算下，规划期间 <code>getPendingGenerateCount()</code> 等已发布队列保持不变， 完整 source 快照扫描结束后才原子切换。每帧调用 <code>continueGenerationRefresh()</code> 推进剩余工作， 返回本次检查数量；用 <code>isRefreshPending()</code> 判断完成。规划过程中到达的新 source 位置会合并为 下一快照，而不是重启当前扫描，因此持续移动不会让刷新永久饥饿； <code>getCommittedRefreshRevision()</code> 可用于观察已发布快照进度。该预算只覆盖调度规划，不替代 owner thread 在分阶段工作之间调用 <code>isRequestCurrent()</code>。后台 worker 不得读取 scheduler；过期的 completion 由 owner thread 提交时拒绝，当前 job 不提供可跨线程轮询的取消 token。 需要跨会话或跨 World Partition 回访复用时，<code>serializeCell(level,x,z)</code> 输出版本化、属性键 稳定排序的完整 Cell 缓存；<code>deserializeCell(definition)</code> 校验 world seed、level、数据上限和 完整输入后原子恢复，同时使同 Cell 的旧异步 ticket 失效。实例覆写或图版本应由调用方纳入 缓存文件名/外部 build key，避免把旧内容恢复到新图定义。</p>
+<p>调度器也支持多个命名 generation source。Cell 只生成一次，但只要仍在任意 source 的 cleanup radius 内就不会清理；<code>radiusScale</code> 可让任务目标使用比玩家更小的影响范围：</p>
+<div class="fragment"><div class="line">runtime.setGenerationSource(&quot;player&quot;, playerX, playerZ, forwardX, forwardZ, 1.0);</div>
+<div class="line">runtime.setGenerationSource(&quot;quest-target&quot;, questX, questZ, 0, 0, 0.5);</div>
+<div class="line">runtime.removeGenerationSource(&quot;quest-target&quot;);</div>
+</div><!-- fragment --><p><code>setFrustumCulling(true, halfAngleDegrees, behindRadius)</code> 只给视锥内远处 Cell 发放生成请求， 但 <code>behindRadius</code> 内的近处 Cell 无论朝向都会生成，避免玩家转身时看到空洞。已经 Active 的 Cell 不会仅因离开视锥立即消失，仍按所有 source 的 cleanup radius 使用迟滞清理。</p>
+<h3>发布到 Scene</h3>
+<p>当 scene 模块存在时，它通过 <code>IProcgenSceneSink</code> capability 接收实例批次；procgen 本身没有 scene include 或链接依赖。<code>publishInstances</code> 从 PointSet 的位置、yaw、scale 和稳定 seed 创建场景节点，并用指定 string attribute 选择资产名：</p>
+<div class="fragment"><div class="line">procgen.publishInstances(&quot;forest/manual&quot;, trees, &quot;asset&quot;, &quot;oak&quot;);</div>
+<div class="line">local count = procgen.getPublishedInstanceCount(&quot;forest/manual&quot;);</div>
+<div class="line">local reused = procgen.getPublishedReusedCount(&quot;forest/manual&quot;);</div>
+<div class="line">procgen.removeInstances(&quot;forest/manual&quot;);</div>
+</div><!-- fragment --><p>Scene 为每个批次建立 <code>__pcg/&lt;batchId&gt;</code> Host，节点带 <code>pcg</code>、<code>pcg.instance</code> 和 <code>pcg.asset:&lt;name&gt;</code> tag。同一批次再次发布会按稳定节点 id reconcile，生成失败不会先 破坏其它批次。默认实例 id 使用 point seed 的局部重复序号，因此插入其它 seed 的点不会 让整批对象失去池化身份；string metadata <code>instanceId</code> 可提供项目级稳定 id。发布前会拒绝 重复 id，失败时 Scene Sink 中的旧批次保持不变。 <code>getPublishedCreatedCount</code>、<code>getPublishedReusedCount</code> 和 <code>getPublishedRemovedCount</code> 返回最近一次成功 apply/remove 的实例池变化，可用于流送 profiler 和复用率告警。成员增删 导致 SceneNode arena 重排时，Scene 仍按稳定实例 id 恢复已挂接的渲染、物理和脚本对象， 避免把结构变化误当成整批资源重建。运行时 Cell 使用 <code>publishCellInstances(prefix, request, points, ...)</code> 和 <code>removeCellInstances(prefix, request)</code>，其批次 id 自动包含 level/x/z。</p>
+<p>流送边界同时更新多个 cell 时，<code>synchronizeCellInstancesAtomic(...)</code> 会把完整 cell 快照组成单次 <code>replaceBatches</code> 事务。Scene provider 在提交前构建所有 detached tree 和 元数据；任一 stale revision、重复 PointId、重复 batch 或 provider 错误都会使整组保持原状。 该事务必须在 Scene owning thread 同步调用，回调不能观察到部分提交状态。 对应的多 cell 卸载入口是 <code>removeCellInstancesAtomic(prefix, requests)</code>；它在所有 batch 都存在且 身份唯一时统一隐藏并清除 Scene 内容，随后才触发生命周期回调。调用方应在其成功后完成每个 runtime cleanup ticket；Scene 卸载失败时不得提前 <code>completeCleanup()</code>。 同一 scheduler 的多个有效 ticket 应通过 <code>completeCleanupsAtomic(requests)</code> 一次确认；空数组、重复 cell、stale ticket 或错误 scheduler 的 request 都会使整组保持原状。 需要同时变更两个 owner 时使用 <code>completeCellCleanupAtomic(prefix, runtimes, requests)</code>：Scene 先准备 全部 detached tree 和索引副本，在切换可见状态前提交所有已验证 runtime ticket，随后统一交换 Scene 状态。生命周期回调只会观察到 runtime cell 与 Scene batch 都已消失的最终状态。</p>
+<p>完整组合见 <code>examples/pcg-biome</code>：大 Cell 放置乔木，小 Cell 放置草和岩石，Spline 道路作为排除域，移动生成源会触发带迟滞的生成与清理。</p>
+<h3>Point Graph 与子图</h3>
+<p>需要数据驱动资产或可视化编辑器时，用 <code>newPointGraph()</code> 构建与 UE PCG Graph 类似的 惰性 DAG；普通项目仍可继续直接组合前述纯函数。节点以稳定字符串 id 标识，连接到 input slot 0/1，执行时自动拒绝缺失输入和环：</p>
+<blockquote class="doxtable">
+<p>&zwj;**工厂的返回形状**：<code>procgen.new*()</code> 一律返回**结果表**（<code>ok</code> / <code>value</code> / <code>ownership</code> / <code>ownerEpoch</code> / <code>handle</code>），实例在 <code>value</code> 里，所以取用要写 <code>.value</code>。生产代码应先看 <code>ok</code>，示例为可读性直接取 <code>value</code>。 </p>
+</blockquote>
+<div class="fragment"><div class="line">local graph = procgen.newPointGraph().value;</div>
+<div class="line">graph.addNode(&quot;sample&quot;, &quot;spatial.sample&quot;);</div>
+<div class="line">graph.setNodeSpatial(&quot;sample&quot;, forestVolume);</div>
+<div class="line">graph.setNodeFloat(&quot;sample&quot;, &quot;spacing&quot;, 12.0);</div>
+<div class="line">graph.setNodeFloat(&quot;sample&quot;, &quot;jitter&quot;, 0.7);</div>
+<div class="line">graph.setNodeInt(&quot;sample&quot;, &quot;seed&quot;, 42);</div>
+<div class="line"> </div>
+<div class="line">graph.addNode(&quot;road-exclusion&quot;, &quot;spatial.filter&quot;);</div>
+<div class="line">graph.setNodeSpatial(&quot;road-exclusion&quot;, roadSpatial);</div>
+<div class="line">graph.setNodeInt(&quot;road-exclusion&quot;, &quot;invert&quot;, 1);</div>
+<div class="line">graph.connect(&quot;sample&quot;, &quot;road-exclusion&quot;);</div>
+<div class="line"> </div>
+<div class="line">graph.addNode(&quot;prune&quot;, &quot;self.prune&quot;);</div>
+<div class="line">graph.setNodeFloat(&quot;prune&quot;, &quot;radius&quot;, 10.0);</div>
+<div class="line">graph.connect(&quot;road-exclusion&quot;, &quot;prune&quot;);</div>
+<div class="line">if (!graph.validate()) throw graph.getError();</div>
+<div class="line">local trees = graph.execute(&quot;prune&quot;);</div>
+</div><!-- fragment --><p>支持的 operation 可用 <code>getOperationCount/getOperationId</code> 枚举，包括： <code>input</code>、<code>spatial.sample/filter/project</code>、<code>mesh.sample</code>、<code>grid.sample</code>、<code>poisson.sample</code>、 <code>landscape.sample</code>、<code>texture.sample</code>、 <code>spline.sample</code>、 <code>spline.filter.distance</code>、<code>merge</code>、<code>points.union/intersect/difference</code>、<code>copy.points</code>、 <code>transform</code>、<code>bounds.modify</code>、<code>density.remap</code>、<code>density.from.normal</code>、 <code>attribute.math.float</code>、<code>attribute.copy/rename/delete/transfer</code>、<code>attribute.compare.float</code>、<code>attribute.select.float</code>、<code>filter.float/int/bool/string/slope</code>、<code>attribute.set.float/int/bool/vector/string</code>、 <code>spawn.mesh</code>、<code>density.cull</code>、<code>self.prune</code>、<code>jitter</code>、<code>debug.disable/inspect</code>、<code>get.spatial/landscape/spline/points/actor</code>、<code>attribute.partition</code>、<code>attribute.noise.float</code>、<code>attribute.math.int/vector</code>、<code>attribute.set.data.float/int/string</code>、 <code>biome.generate</code>、<code>grammar.generate</code>、<code>branch</code> 和 <code>subgraph</code>。</p>
+<p>相对 UE PCG 基础节点库，上述一等图节点覆盖了 Mesh/Spline Sampler、规则网格与 Poisson 蓝噪声采样、Landscape/Texture Sampler（把 heightfield / texture mask 连续值写回 <code>$Density</code> 或 float 属性）、点集布尔 （Difference/Union/Intersection）、Bounds Modifier、Normal→Density、Static Mesh 权重 Spawner，以及 Disable/Inspect 调试旁路。Landscape / Spline / Actor 源数据通过 图级命名绑定（<code>setBindingSpatial</code> / <code>setBindingPoints</code>）与零输入 Get 节点 （<code>get.landscape</code> / <code>get.spline</code> / <code>get.actor</code> / <code>get.spatial</code> / <code>get.points</code>）注入， 也仍可用 <code>setNodeSpatial</code> / <code>setNodePoints</code> 直接挂到消费节点；二者都不从关卡隐式拉对象。 <code>spawn.mesh</code> 写出的字符串属性可由编辑器侧 <code>PcgInstancePublisher</code> 发布到 Scene sink， 并带可撤销的 remove 逆操作。<code>inspectNode</code> 提供列/域/采样快照供 Attribute 面板使用。 完整 UE Attribute Domain Selector VM 仍不在对标范围内；封闭选择器现支持 <code>$Density</code> / <code>$Position.X</code>、组件重排（<code>$Position.ZYX.*</code>）、旋转基向量（<code>$Rotation.Forward/Right/Up.*</code>）、 以及 <code>@Data.</code> / <code>@Elements.</code> / <code>@Last.</code> 域前缀。<code>attribute.partition</code> / <code>attribute.noise.float</code> / <code>attribute.math.int|vector</code> / <code>attribute.set.data.*</code> 覆盖 Partition 与更丰富的 metadata 写入。</p>
+<p><code>mesh.sample</code> 要求绑定 <code>surface.mesh</code> 空间数据（<code>SpatialData::meshSurface</code>）；误绑 volume/heightfield 会在执行期失败。<code>grid.sample</code> / <code>poisson.sample</code> 为零输入生成节点， 分别对应脚本 <code>procgen.sampleGrid</code> 与 <code>procgen.poissonDisk</code>：在 XZ 平面生成规则网格或 Bridson 蓝噪声点集，并通过 <code>originX/Y/Z</code> 平移到世界坐标；二者都受 <code>setMaxNodeOutputPoints</code> 预算约束。<code>landscape.sample</code> 要求 <code>surface.heightfield</code>，可选择先 <code>project</code> 再把高度 重映射到 <code>$Density</code> 或任意 float 通道（<code>inputMin==inputMax</code> 时自动用 heightfield Y 范围）。 <code>texture.sample</code> 要求 <code>volume.texture_mask</code>，把 mask 标量重映射到同一通道。 <code>spline.sample</code> 以控制点 PointSet 为输入， <code>spline.filter.distance</code> 用第二输入作为样条控制点做距离筛选。<code>points.*</code> 按稳定 point id（legacy 回退到 position+seed）做集合运算，区别于 <code>merge</code> 的顺序拼接。 <code>spawn.mesh</code> 按权重写入字符串属性（默认 <code>mesh</code>），供 Scene sink / 实例化消费；编辑器可用 <code>PcgInstancePublisher::planPublish/applyPublish</code> 发布批次，并用 <code>apply</code>/<code>planRemove</code> 撤销； <code>debug.disable</code> 在 <code>enabled=0</code> 时输出空集，<code>debug.inspect</code> 为纯旁路以便叠加指标。</p>
+<p><code>biome.generate</code> 通过 <code>setNodeSpatial</code> 与 <code>setNodeBiomeRules</code> 绑定生成域和 Biome 规则， 反射 <code>spacing/seed/jitter</code>；<code>grammar.generate</code> 通过 <code>setNodeShapeGrammar</code> 绑定 Shape Grammar， 接收控制点输入并反射 <code>grammar/seed/acceptIncomplete</code>。setter 会复制规则资产，调用方销毁或 热重载原对象不会悬空；这些外部槽和 PointSet/SpatialData 一样不写入图定义，加载或 <code>instantiate()</code> 后必须重新绑定。</p>
+<p><code>copy.points</code> 对每个 target 实例化全部 source 点（稳定的 target-major 顺序），组合位置、 yaw、scale、density 与独立 seed；可继承 target metadata，冲突时 source metadata 胜出。 <code>maxPoints</code> 在笛卡尔积分配前实施硬上限，防止错误图造成编辑器或流式任务内存爆炸。 <code>density.remap</code> 线性映射 density 范围并可钳制输出；<code>attribute.math.float</code> 对 float metadata 或 <code>$Density</code> 等封闭点字段选择器执行 add/subtract/multiply/divide/min/max，可写入新属性或回写 选择器，并为缺失 metadata 提供确定性默认值。<code>attribute.copy</code> 可在 metadata 列之间复制，也可 在 <code>$</code> 选择器与 float 列之间搬运；<code>attribute.transfer</code> 按 index/id/nearest 从第二输入取属性； <code>attribute.compare.float</code> / <code>attribute.select.float</code> 提供比较与条件选择。零输入范围、非法 operation、未知选择器和除零会作为节点执行错误报告。</p>
+<p><code>execute(outputId)</code> 只求值该输出的祖先节点；没有配置变化时复用缓存。节点参数、输入或 空间数据变化时只失效该节点及其下游，未受影响的分支继续复用结果；<code>getRevision()</code> 提供 单调递增的资产/预览缓存版本。序列化会稳定排序参数键，等价图在不同平台产生相同定义字节。 <code>setNodeFloat</code>、<code>setNodeInt</code> 和 <code>setNodeString</code> 按 operation 反射 schema 校验参数名与类型； 未知参数或类型不匹配会被拒绝，资产反序列化也遵循同一规则并保持事务式失败。 大型图可用 <code>setExecutionNodeBudget(maxNodes)</code> 限制一次调用新求值的节点数；超出预算会保留 已经完成的上游缓存，下一次提高预算后可继续求值。<code>requestCancel()</code> / <code>resetCancellation()</code> 为编辑器预览和任务队列提供显式取消边界，<code>wasCancelled()</code> 区分预算/取消退出与数据错误。 <code>setMaxNodeOutputPoints(maxPoints)</code> 对每个节点实施统一硬上限；空间采样和 Biome 在分配前按 bounds/spacing 计算保守上界，其余节点在结果进入缓存前拒绝并释放超限输出。降低预算会清除 旧缓存，避免大结果通过 cache hit 绕过新限制；<code>getMaxNodeOutputPoints()</code> 返回当前上限。 图资产可用 <code>exposeParameter(name, nodeId, key)</code> 将节点参数公开为强类型图参数；运行时实例通过 <code>setParameterFloat/Int/String()</code> 覆写，<code>clearParameterOverride()</code> 恢复资产默认值。覆写不会写入 序列化资产，并且只失效目标节点及下游缓存，适合关卡实例、Biome 和流式 Cell 共享图定义。 <code>instantiate()</code> 从资产定义创建独立运行实例，不复制 PointSet/SpatialData/BiomeRules/ ShapeGrammar 外部输入、覆写、缓存、 metric 或取消状态；并行 Cell/后台任务应各自实例化并重新绑定输入，不能共享同一个可变实例。 <code>getNodeOutput</code> 可取得任意已执行节点的中间 PointSet；<code>getMetric*</code> 和 <code>debugReport</code> 提供逐节点输出数量、耗时及 cache hit。任意 node/edge/parameter/input 修改都会失效整图缓存，避免返回旧结果。 调试视图无需复制 PointSet 即可用 <code>getMetricMinX()</code>、<code>getMetricMinY()</code>、<code>getMetricMinZ()</code>、 <code>getMetricMaxX()</code>、<code>getMetricMaxY()</code>、<code>getMetricMaxZ()</code> 绘制节点 bounds，并用 <code>getMetricAverageDensity()</code> 显示密度热度；这些摘要在首次执行时计算并随节点 cache 保存， cache hit 不会再次遍历大型点集。</p>
+<h3>Vulkan / WebGPU Point Compute</h3>
+<p><code>ProcgenPointGraph.setComputePolicy("auto" | "gpu" | "cpu")</code> 控制点处理执行器。默认 <code>auto</code> 在输入达到 <code>setComputeMinimumPoints()</code>（默认 1024）后，将 <code>transform</code> 的位置、法线、旋转和 缩放批量打包到 storage buffer，通过单个 Sequence 完成上传、dispatch 和回读；Vulkan 使用 GLSL/SPIR-V，WebGPU 使用 WGSL。设备尚未初始化、shader 编译、提交或回读失败时会确定性地 回退现有 CPU 实现，<code>getComputeFallbackReason()</code> 返回原因。</p>
+<p><code>getMetricBackend(index)</code> 返回该节点实际使用的 <code>cpu</code>、<code>vulkan</code> 或 <code>webgpu</code>，<code>debugReport()</code> 也包含 <code>backend=</code>。这使编辑器和性能采集能够区分 GPU 命中与 CPU fallback。当前 GPU kernel 覆盖 <code>transform</code>；其余节点继续走 CPU，后续可在同一执行层扩展为连续节点融合，无需改变图资产。</p>
+<p>融合与传输统计由 <code>getComputeUploadCount()</code>、<code>getComputeDispatchCount()</code>、 <code>getComputeReadbackCount()</code>、<code>getComputeBufferReuseCount()</code>、<code>getComputePeakBufferBytes()</code> 和 <code>getLastFusedTransformCount()</code> 提供。计数属于图实例持有的 Compute 执行器并跨 <code>execute()</code> 累积， 可用执行前后差值验证一个图段是否只发生一次上传、dispatch 和回读。</p>
+<p><code>PointGraph</code> 会把指定输出的可达拓扑编译为内部不可变 execution plan；每个图最多缓存 16 个输出计划， 命中时更新最近使用顺序，超限时淘汰最久未使用的计划。计划记录稳定的拓扑序、 CPU 节点段与无分支的 GPU transform 段；脚本仍然只需要构造和执行 <code>PointGraph</code>，不需要管理另一种 公开图类型。参数或外部输入变化只失效受影响的节点结果缓存并复用计划；节点和连线变化只淘汰依赖 受影响节点的输出计划，不影响其他分支。编译失败不发布半成品，也不清除其他输出的有效计划。 计划不参与序列化；不可变计划不代表图实例线程安全，构图、执行与缓存管理仍由图所属线程负责。 <code>getCompiledSegmentCount()</code> 和 <code>getExecutionPlanBuildCount()</code> 可用于确认计划划分与复用情况。</p>
+<p>执行与验证的 C++ 主入口为 <code>executeResult(outputId) -&gt; Result&lt;PointSet&gt;</code> 与 <code>validateResult() -&gt; Result&lt;void&gt;</code>，都必须检查返回值。编译、递归求值与子图失败直接传播 结构化诊断，不从 <code>getError()</code> 文本反推错误。诊断携带节点 <code>path</code> 和 <code>procgen.pointGraph</code> 来源；缺失输出为 <code>NotFound</code>，环为 <code>Conflict</code>，配置或点数预算错误为 <code>InvalidArgument</code>， 取消及执行节点预算中止为 <code>Cancelled</code>。旧 biome/grammar 生成器失败在调用边界转成 <code>Failed</code>； 本次未改写这些生成器及 PointCompute 自身的历史接口。 成功结果独立拥有点数据；失败不返回部分输出，但已完成的中间节点缓存可以保留。 GPU 失败仍按已声明契约回退 CPU，并通过 <code>getComputeFallbackReason()</code> 保持可观察。</p>
+<p>Squirrel 同名入口返回公共 Result 表，<code>executeResult().value</code> 是 VM 拥有的 PointSet：</p>
+<div class="fragment"><div class="line">local execution = graph.executeResult(&quot;output&quot;);</div>
+<div class="line">if (!execution.ok) throw execution.status.summary;</div>
+<div class="line">local generated = execution.value;</div>
+</div><!-- fragment --><p><code>execute()/validate()/getError()</code> 仅作历史兼容投影；内部执行、子图和编辑器预览不依赖它们。 迁移跟踪为 PR #345，owner 为 procgen；本兼容窗口保留现有脚本及旧 C++ 调用点，待这些调用点 迁移且兼容测试退役后删除。它们不作为新代码的默认入口，<code>getError()</code> 只描述最近一次兼容调用。</p>
+<p>RuntimeGeneration 的主调度入口为 <code>nextGenerationJob</code>、<code>completeGenerationJob</code>、 <code>failGenerationJob</code>、<code>nextCleanupRequest</code>、<code>completeCleanupRequest</code>。C++ 返回带 <code>[[nodiscard]]</code> 的 Result；两个领取接口以成功的空 optional 表示暂时无工作，而错误线程返回失败。 清理 request 自持 ticket 和 scheduler 身份，复制不延长 scheduler 生命周期；重复、跨 scheduler 或过期提交失败且不删除 cell。所有领取与提交均在 owner thread，worker 只传递自持数据。 Squirrel 的五个同名方法返回公共 Result 表，成功但无工作为 <code>value == null</code>；生成提交与清理提交的 <code>value</code> 分别为十进制 revision 和清理数量字符串。旧 <code>nextGenerate/nextCleanup/completeGeneration/ failGeneration/completeCleanup</code> 是同一 PR #345 迁移窗口内的兼容投影，不是另一套调度实现。</p>
+<p>子图节点将首个输入写入嵌套图指定的 input node，并返回指定 output node：</p>
+<div class="fragment"><div class="line">local sub = procgen.newPointGraph().value;</div>
+<div class="line">sub.addNode(&quot;in&quot;, &quot;input&quot;);</div>
+<div class="line">sub.addNode(&quot;jitter&quot;, &quot;jitter&quot;);</div>
+<div class="line">sub.connect(&quot;in&quot;, &quot;jitter&quot;);</div>
+<div class="line">sub.setNodeInt(&quot;jitter&quot;, &quot;seed&quot;, 99);</div>
+<div class="line">sub.setNodeFloat(&quot;jitter&quot;, &quot;x&quot;, 2.0);</div>
+<div class="line">sub.setNodeFloat(&quot;jitter&quot;, &quot;z&quot;, 2.0);</div>
+<div class="line"> </div>
+<div class="line">graph.addNode(&quot;detail-subgraph&quot;, &quot;subgraph&quot;);</div>
+<div class="line">graph.connect(&quot;prune&quot;, &quot;detail-subgraph&quot;);</div>
+<div class="line">graph.setNodeSubgraph(&quot;detail-subgraph&quot;, sub, &quot;in&quot;, &quot;jitter&quot;);</div>
+</div><!-- fragment --><h3>Biome 规则</h3>
+<p><code>newBiomeRules()</code> 对应 UE PCG Biome Core 的数据驱动分布层。每个 layer 有空间域、 priority 和 density；重叠位置选择 priority 最大的层。全局 exclusion 在层选择前剔除 候选，资产表按 weight 稳定选择，并可设置随机 yaw 与缩放范围：</p>
+<div class="fragment"><div class="line">local biome = procgen.newBiomeRules().value;</div>
+<div class="line">biome.addLayer(&quot;forest&quot;, forestVolume, 10, 0.72);</div>
+<div class="line">biome.addAsset(&quot;forest&quot;, &quot;oak&quot;, 4.0, 0.8, 1.2, true);</div>
+<div class="line">biome.addAsset(&quot;forest&quot;, &quot;pine&quot;, 1.0, 0.9, 1.3, true);</div>
+<div class="line"> </div>
+<div class="line">biome.addLayer(&quot;town-park&quot;, parkVolume, 20, 0.45); // 覆盖 forest</div>
+<div class="line">biome.addAsset(&quot;town-park&quot;, &quot;maple&quot;, 1.0, 0.9, 1.1, true);</div>
+<div class="line">biome.addExclusion(roadSpatial);</div>
+<div class="line"> </div>
+<div class="line">local instances = biome.generate(cellDomain, 12.0, cellSeed, 0.65);</div>
+</div><!-- fragment --><p>输出点写入 <code>biome</code> 和 <code>asset</code> string attribute，并设置 density、uniform scale、yaw； 同一 domain/spacing/seed/rules 始终得到相同结果。规则对象复制传入的 SpatialData， 调用方销毁原对象不影响生成。<code>debugReport</code> 给出 layer、exclusion、candidate 和 output 数量。<code>examples/pcg-biome</code> 分别使用 coarse/detail 两套规则并把结果继续送入 PointGraph。</p>
+<h3>Shape Grammar 与 Assembly</h3>
+<p><code>newShapeGrammar()</code> 沿任意 3D polyline 连续拼装模块。一个 symbol 可以注册多个等长、 不同 weight 的资产变体；输出点携带 <code>module</code>、<code>asset</code> 和 <code>length</code> 属性，位置位于模块 中心，yaw 沿当前 Spline 切线：</p>
+<div class="fragment"><div class="line">local grammar = procgen.newShapeGrammar().value;</div>
+<div class="line">grammar.addModule(&quot;Wall&quot;, &quot;stone-wall-a&quot;, 4.0, 3.0);</div>
+<div class="line">grammar.addModule(&quot;Wall&quot;, &quot;stone-wall-b&quot;, 4.0, 1.0);</div>
+<div class="line">grammar.addModule(&quot;Post&quot;, &quot;stone-post&quot;, 1.0, 1.0);</div>
+<div class="line">grammar.addModule(&quot;Gate&quot;, &quot;gate&quot;, 6.0, 1.0);</div>
+<div class="line"> </div>
+<div class="line">local fence = grammar.generate(&quot;Post,[Wall,Post]*,Gate&quot;, roadSpline, 42, true);</div>
+<div class="line">procgen.publishInstances(&quot;assembly/fence&quot;, fence, &quot;asset&quot;, &quot;stone-wall-a&quot;);</div>
+</div><!-- fragment --><p>语法支持 <code>A,B</code> 顺序、<code>[A,B]</code> 分组、<code>A3</code> 固定重复、<code>A*</code> 尽量填充和 <code>A+</code> 至少一次后尽量填充。<code>acceptIncomplete=false</code> 时必选模块放不下会失败；设为 true 则只输出完整放得下的模块，绝不产生被截断的实例。<code>validate</code> 可在编辑器保存前报告 未知 symbol、未闭合分组和非法 token。</p>
+<h3>Graph 资产保存</h3>
+<p><code>serializeDefinition()</code> 返回带版本头的确定性图定义，保存 topology、edge、float/int/ string 参数以及递归嵌套子图。<code>deserializeDefinition()</code> 事务式加载：格式、edge 或环校验 失败时保留当前图不变。</p>
+<p>PointSet 和 SpatialData 被视为项目/关卡提供的外部资源槽，不内嵌进图定义；加载后通过 <code>setNodePoints</code> / <code>setNodeSpatial</code> 重新绑定。这样同一图资产可以用于不同 Cell、地形或 关卡输入，也不会把大型运行时点缓存重复写入资产文件。</p>
+<p>启用 <code>procgen_editor</code> 时，<code>ProcgenScriptEditor</code> 托管封装的 Squirrel 生成器模块 （schema + <code>generate(params, ctx)</code>）。参数事务与 PointSet 预览拷贝在原生侧； 脚本在 <code>update</code> 里重建并 <code>publishPreview</code>。示例见 <code>examples/procgen-script-editor</code>。</p>
+<p>editor 与 procgen 同时启用时提供 <code>PcgPointGraphDomain</code>（domain id <code>procgen.point</code>）。 它使用运行时 operation schema 自动创建通用 <code>GraphNodeRecord</code> 的 typed pins 和默认 properties，经现有 <code>GraphDocument</code> 编辑、revision 和 persistence 流程后编译成上述 PointGraph 定义。非法 pin 类型、重复节点、坏 edge 和 cycle 会产生 editor diagnostic； procgen 被裁剪时 <code>EditorPcgGraph.cpp</code> 自动从 editor 模块源列表排除。 编译器拒绝不支持的 <code>schemaVersion</code>、未知 property、类型不匹配、非有限浮点和超出运行时 整数/浮点范围的值，避免拼写或反序列化错误静默进入运行时资产。 <code>PcgPointGraphDomain::migrate()</code> 提供事务式 schema 升级；当前迁移链把 v0 资产升级到 v1， 按运行时反射补齐新增默认 property、规范化 node pin id，并同步重写 edge 端点，同时保留 document revision 与稳定 node/edge id。<code>compile()</code> 会自动执行迁移并返回 <code>editor.pcg.migrated-v0-v1</code> 信息诊断；未知 operation、重复 legacy pin 或非法 properties 会以稳定 rule id 拒绝，输入资产保持不变，便于批量升级、撤销和版本控制审查。 <code>PcgPointGraphDomain::preview()</code> 在隔离的运行时图上绑定临时 PointSet 并只执行指定 output 的 祖先节点，不会污染资产缓存或参数覆写。结果携带 document revision、最终点数，以及每个已 执行节点的耗时、输出点数、cache hit、XYZ 包围盒和平均 density，可直接驱动 graph badge、 viewport bounds 与性能热区覆盖；无效输入、绑定失败、执行失败和取消使用稳定 diagnostic。 预览默认对单节点输出实施 100,000 点硬上限；调用方可通过 <code>pointBudget</code> 调低或显式传 0 关闭限制。超限结果在进入预览 metric/cache 前释放并返回稳定 execution-failed diagnostic。 <code>GraphDocument::setParameters()</code> 接受 <code>{ publicName: { node: nodeId, key: parameterKey } }</code> 黑板对象；编译器校验节点、反射参数类型和重复目标，并把绑定写入 PointGraph 资产，运行时 实例随后可通过 <code>setParameterFloat/Int/String()</code> 覆写。</p>
+<h3>事务式 hot reload</h3>
+<p>命名 <code>ProcgenContext</code> 是一次完整重建的 staging 区。<code>publish</code> 会复制输出， <code>commitSystem</code> 成功后才原子替换该系统的上次快照；<code>fail</code>、<code>abortSystem</code>、脚本异常或 未提交的 context 都不会破坏旧结果：</p>
+<div class="fragment"><div class="line">function rebuildForest(seed) {</div>
+<div class="line">    local contextResult = procgen.beginSystem(&quot;forest&quot;, seed);</div>
+<div class="line">    if (!contextResult.ok) throw contextResult.status.summary;</div>
+<div class="line">    local ctx = contextResult.value;</div>
+<div class="line">    try {</div>
+<div class="line">        local pointsResult = procgen.sampleGrid(32, 20, 2.0, ctx.seedFor(&quot;trees&quot;), 0.8);</div>
+<div class="line">        if (!pointsResult.ok) throw pointsResult.status.summary;</div>
+<div class="line">        local points = pointsResult.value;</div>
+<div class="line">        local treesResult = procgen.selfPrune(points, 1.8);</div>
+<div class="line">        if (!treesResult.ok) throw treesResult.status.summary;</div>
+<div class="line">        local trees = treesResult.value;</div>
+<div class="line">        ctx.trace(&quot;self prune&quot;, points.getCount(), trees.getCount(), 0.0);</div>
+<div class="line">        if (!ctx.publish(&quot;trees&quot;, trees)) throw ctx.getError();</div>
+<div class="line">        local commitResult = procgen.commitSystem(ctx);</div>
+<div class="line">        if (!commitResult.ok) throw commitResult.status.summary;</div>
+<div class="line">    } catch (error) {</div>
+<div class="line">        ctx.fail(error.tostring());</div>
+<div class="line">        local rollbackResult = procgen.commitSystem(ctx);</div>
+<div class="line">        if (!rollbackResult.ok) throw rollbackResult.status.summary;</div>
+<div class="line">        // 失败并关闭 staging；旧快照仍然有效</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">eve_reload &lt;- function() { rebuildForest(42); };</div>
+</div><!-- fragment --><p><code>getSystemOutput</code> 返回已提交输出的副本；<code>getSystemRevision</code> 可判断是否成功换代； <code>getSystemDebugReport</code> 输出 seed、revision、命名阶段点数/耗时和最终输出点数。</p>
+<h3>按输入复用已提交结果</h3>
+<p>对昂贵管线可用 <code>beginCachedSystem(name, seed, buildKey)</code>。已有快照的 seed 和 buildKey 都相同时，context 的 <code>isCacheHit()</code> 为 true 且无需执行或提交；key 变化 时则是普通 active staging，成功提交后才更新缓存身份：</p>
+<div class="fragment"><div class="line">local key = &quot;forest-layout-v2:size=&quot; + worldSize;</div>
+<div class="line">local contextResult = procgen.beginCachedSystem(&quot;forest&quot;, seed, key);</div>
+<div class="line">if (!contextResult.ok) throw contextResult.status.summary;</div>
+<div class="line">local ctx = contextResult.value;</div>
+<div class="line">if (ctx.isCacheHit()) {</div>
+<div class="line">    local cachedKey = ctx.getBuildKey();</div>
+<div class="line">    return procgen.getSystemOutput(&quot;forest&quot;, &quot;trees&quot;);</div>
+<div class="line">}</div>
+<div class="line">// 构建并 publish，然后 commitSystem(ctx)</div>
+<div class="line">local committedKey = procgen.getSystemBuildKey(&quot;forest&quot;);</div>
+</div><!-- fragment --><p>buildKey 应包含所有影响输出的参数和一段显式 recipe 版本；修改生成代码时同步提升 该版本。缓存命中不会增加 revision。普通 <code>beginSystem</code> 始终强制重建。</p>
+<h3>阶段级增量重建</h3>
+<p>完整系统需要重建但部分昂贵阶段输入未变化时，用 <code>reuseStage</code> / <code>cacheStage</code> 做细粒度 缓存。阶段缓存属于系统快照的一部分：只有 <code>commitSystem</code> 成功才更新，失败重建仍能 在下次尝试中读取上次成功版本。</p>
+<div class="fragment"><div class="line">local lotsKey = &quot;lots-v3:terrain=&quot; + terrainRevision + &quot;:density=&quot; + density;</div>
+<div class="line">local lots = ctx.reuseStage(&quot;lots&quot;, lotsKey);</div>
+<div class="line">if (lots == null) {</div>
+<div class="line">    lots = buildLots();</div>
+<div class="line">    if (!ctx.cacheStage(&quot;lots&quot;, lotsKey, lots)) throw ctx.getError();</div>
+<div class="line">}</div>
+<div class="line">local hits = ctx.getStageCacheHitCount();</div>
+<div class="line">local misses = ctx.getStageCacheMissCount();</div>
+</div><!-- fragment --><p>每个 key 应覆盖该阶段的直接输入和实现版本。下游阶段把上游 key 纳入自己的 key， 即可用普通脚本明确表达依赖传播，而不需要隐藏的节点图执行器。</p>
+<h3>场景内检查中间结果</h3>
+<p><code>ctx.captureDebug(name, points)</code> 会把命名 <code>PointSet</code> 复制进本次事务。它和正式 输出一起原子提交，因此失败的重建不会让调试视图与场景结果错位。脚本可用 <code>getSystemDebugStageCount/Name</code> 枚举阶段，或用 <code>getSystemDebugStage</code> 取得副本后 通过 <code>gfx</code> 自行选择颜色、大小和投影视图：</p>
+<div class="fragment"><div class="line">ctx.captureDebug(&quot;candidates&quot;, candidates);</div>
+<div class="line">ctx.captureDebug(&quot;after road exclusion&quot;, outsideRoad);</div>
+<div class="line">local stagedCount = ctx.getDebugStageCount();</div>
+<div class="line">local stagedName = ctx.getDebugStageName(0);</div>
+<div class="line">local stagedPoints = ctx.getDebugStage(stagedName);</div>
+<div class="line">// commitSystem(ctx) 成功后：</div>
+<div class="line">local preview = procgen.getSystemDebugStage(&quot;forest&quot;, &quot;candidates&quot;);</div>
+<div class="line">local count = procgen.getSystemDebugStageCount(&quot;forest&quot;);</div>
+<div class="line">local firstName = procgen.getSystemDebugStageName(&quot;forest&quot;, 0);</div>
+</div><!-- fragment --><p>这种方式保留纯代码编排，同时让每个命名中间值都能在游戏场景中检查。调试数据 不直接依赖 graphics 模块，裁剪构建和无头测试仍可使用同一套生成脚本。 可运行示例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/procgen-script-pipeline/README.md"><code>examples/procgen-script-pipeline</code></a>。</p>
+<h3>自动记录阶段耗时</h3>
+<p>用 <code>beginTrace(name, inputCount)</code> 和 <code>endTrace(outputCount)</code> 包住普通脚本调用， 引擎会使用单调时钟记录耗时并写入系统调试报告，不需要脚本自行读取计时器：</p>
+<div class="fragment"><div class="line">if (!ctx.beginTrace(&quot;self prune&quot;, candidates.getCount())) throw ctx.getError();</div>
+<div class="line">local treesResult = procgen.selfPrune(candidates, 32.0);</div>
+<div class="line">if (!treesResult.ok) throw treesResult.status.summary;</div>
+<div class="line">local trees = treesResult.value;</div>
+<div class="line">if (!ctx.endTrace(trees.getCount())) throw ctx.getError();</div>
+</div><!-- fragment --><p>计时器采用后进先出顺序，因此可以嵌套。<code>getOpenTraceCount()</code> 可用于脚本断言； 存在未结束的计时器时，<code>commitSystem</code> 会拒绝提交并保留上一个快照。仍可使用 <code><a class="el" href="Agent_8cpp.html#ae975eceec8a4bdcc279a02759aada6b7">trace(name, inputCount, outputCount, milliseconds)</a></code> 导入外部测得的阶段数据。</p>
+<h3>对比热重载前后的结果</h3>
+<p>每次成功提交会额外保留上一版已提交快照。用 <code>getPreviousSystemDebugStage(system, stage)</code> 取得上一版点集，与 <code>getSystemDebugStage</code> 的当前点集叠加绘制；<code>getPreviousSystemRevision(system)</code> 返回 对应 revision。<code>getSystemDebugDiffReport(system)</code> 会列出每个调试阶段的当前点数和 相对上一版的增减，新增和移除的阶段也会明确显示。失败事务不会覆盖这组对比基线。</p>
+<div class="fragment"><div class="line">local before = procgen.getPreviousSystemDebugStage(&quot;forest&quot;, &quot;trees&quot;);</div>
+<div class="line">local after = procgen.getSystemDebugStage(&quot;forest&quot;, &quot;trees&quot;);</div>
+<div class="line">print(procgen.getSystemDebugDiffReport(&quot;forest&quot;) + &quot;\n&quot;);</div>
+</div><!-- fragment --><h2>脚本基础 API 索引</h2>
+<p><code>PointSet</code> 的生产语义包括局部包围盒 <code>getBoundsMinX</code>、<code>getBoundsMinY</code>、 <code>getBoundsMinZ</code>、<code>getBoundsMaxX</code>、<code>getBoundsMaxY</code>、<code>getBoundsMaxZ</code>，线性色彩 <code>getColorR</code>、<code>getColorG</code>、<code>getColorB</code>、<code>getColorA</code>，以及归一化坡度 <code>getSteepness</code>。</p>
+<p>每个新采样点都有稳定的非零身份。脚本使用 <code>getPointId(index)</code> 读取十进制字符串， 避免 64 位身份在 Squirrel 数值转换中丢失精度。旧缓存或手工构造的点可能返回 <code>"0"</code>； 可调用 <code>assignPointIds(namespace)</code>，其中 <code>namespace</code> 是非零十进制字符串，为缺失身份的点 确定性补齐 ID。已有重复 ID 时操作会失败且不会部分修改集合。过滤和变换保留身份， <code>copyPoints</code> 为每个 source/target 组合派生新的稳定身份。</p>
+<p>点元数据支持 <code>setIntAttribute</code>、<code>getIntAttribute</code>、<code>hasIntAttribute</code>， <code>setBoolAttribute</code>、<code>getBoolAttribute</code>、<code>hasBoolAttribute</code>，以及 <code>setVectorAttribute</code>、<code>getVectorAttributeX</code>、<code>getVectorAttributeY</code>、 <code>getVectorAttributeZ</code>、<code>hasVectorAttribute</code>；<code>getAttributeType</code> 返回 <code>float</code>、<code>int</code>、<code>bool</code>、<code>vector</code>、<code>string</code> 或空字符串。</p>
+<p>点集合组合使用 <code>unionPoints</code>、<code>intersectPoints</code>、<code>differencePoints</code>； <code>copyPoints</code> 按 target-major 顺序复制源点，<code>transformPoints3D</code> 应用完整 pitch/yaw/roll、平移和非均匀缩放。<code>remapDensity</code> 重映射密度， <code>mathFloatAttribute</code> 对浮点元数据执行受检的标量运算。</p>
+<p><code>excludeGridMask(points, mask, originX, originZ, cellSize, semantic, clearance,
+maximumChecks)</code> 从 owned <code>PointSet</code> 中排除被 owned <code>Grid2D</code> 指定语义覆盖的点； <code>clearance</code> 以世界单位扩张排除区，<code>maximumChecks</code> 为硬工作量上限，结果仍保留其余点的稳定 ID 和属性。</p>
+<p>运行时 cell 热重载使用 <code>applyCellUpdate(level, x, z, revision, points)</code>；<code>revision</code> 以非零十进制字符串传入，返回的 Result <code>value</code> 也是字符串。提交成功后可通过 <code>getCellDelta()</code> 获取 <code>ProcgenPointDelta</code>，并用 <code>getAdded()</code>、<code>getUpdated()</code>、 <code>getAddedCount()</code>、<code>getUpdatedCount()</code>、<code>getRemovedCount()</code>、<code>getRemovedId()</code>、 <code>getTargetCount()</code>、<code>getTargetId()</code>、<code>getBaseFingerprint()</code> 和 <code>getTargetFingerprint()</code> 驱动局部场景更新。旧 cell 可先调用 <code>migrateCellPointIds()</code>；过期 revision、重复/缺失 ID、schema 冲突或点预算超限均返回 失败 Result，且不会修改 cell 快照或递增 revision。</p>
+<p>首次把 cell 发布到 Scene 时调用 <code>publishCellInstances(prefix, request, points, assetAttribute, defaultAsset)</code>；Scene batch 从 revision 1 开始。后续 <code>applyCellUpdate</code> 成功并取得 <code>getCellDelta()</code> 后，调用 <code>publishCellInstanceDelta(prefix, request, delta, targetRevision, assetAttribute, defaultAsset)</code>，其中 <code>targetRevision</code> 使用 <code>applyCellUpdate</code> 返回的十进制字符串。该调用按 PointId 原子处理新增、更新、 删除和精确顺序；即使 <code>instanceId</code> 属性发生改名，也仍以 PointId 找到原实例。Scene revision 过期、PointId 缺失或重复、目标顺序不完整、实例 ID 冲突时返回失败 Result，原 Scene batch 保持不变。增量路径要求所有参与点具有非零稳定 ID；旧数据应先完成 <code>migrateCellPointIds()</code>。</p>
+<p>Scene 漏掉一个或多个中间 revision 后，不应继续重放不完整的最后一个 delta。改用 <code>publishCellSnapshot(prefix, request, points, targetRevision, assetAttribute, defaultAsset)</code> 将 <code>getCellOutput()</code> 返回的完整有序快照原子发布到明确的 RuntimeGeneration revision。该入口允许 从较旧 Scene revision 直接前进到较新的 cell revision，同时拒绝相同或更旧 revision；因此可用于 provider 暂时失败后的追赶、存档恢复和 Scene 重建，而不会通过反复整批发布猜测 revision。</p>
+<p>常规 streaming 循环优先调用 <code>synchronizeCellInstances(prefix, runtime, request, assetAttribute, defaultAsset)</code>。它把 <code>RuntimeGeneration</code> 视为 authoritative owner：Scene revision 已相同时幂等成功，恰好落后一个且存在 最新 delta 时走增量，首次发布、漏掉多个 revision、迁移后没有 delta 时自动走完整快照；如果 Scene revision 反而更高则返回冲突，不会用旧 RuntimeGeneration 状态覆盖新场景。返回的成功值是已同步的 十进制 revision，可用于日志和监控，不再要求脚本复制 revision 分支策略。</p>
+<p>相邻 cell 必须作为同一可见更新提交时，使用 <code>synchronizeCellInstancesAtomic(prefix, runtimes, requests, assetAttribute, defaultAsset)</code>。 <code>runtimes[i]</code> 与 <code>requests[i]</code> 一一对应；函数先从每个 <code>RuntimeGeneration</code> 取得当前完整快照， 再通过 Scene capability 离线准备全部目标树。只有所有 cell 的 PointId、batch id 和 revision 都通过校验后才统一提交。返回值是实际更新的 cell 数；返回失败时没有任何参与 batch 被修改。 这一入口刻意使用脚本数组表达事务集合，不引入 UE 风格的公开 PCG 图 DSL。</p>
+<p>cleanup 边界同时退出多个 cell 时，先调用 <code>completeCellCleanupAtomic(prefix, runtimes, requests)</code>。它先验证所有 Scene batch 和 scheduler ticket， 再在 Scene 尚未切换可见状态的 prepare 窗口内一次提交各 RuntimeGeneration，最后以不可失败步骤 切换 Scene 并发送生命周期回调。任一 Scene 准备、stale ticket、重复 cell、错误 scheduler 或 provider 失败都会使 Scene 与全部 runtime 保持原状。<code>removeCellInstancesAtomic</code> 和 <code>RuntimeGeneration.completeCleanupsAtomic</code> 仍可用于只管理单一 owner 的底层流程。</p>
+<p>大半径、多 level 或多个 source 不应让 <code>refreshGenerationSources()</code> 一次扫描完整覆盖区域。 设置 <code>setRefreshWorkBudget(candidateCells)</code> 后，source 更新会启动稳定快照规划；脚本逐帧调用 <code>continueGenerationRefresh()</code>，并用 <code>isRefreshPending()</code> 与 <code>getCommittedRefreshRevision()</code> 观察进度。 规划完成前生成/清理队列保持旧快照，完成后统一切换；规划期间的新 source 更新合并到下一快照， 不会不断重启当前工作。预算 0 保留原同步语义。</p>
+<p>owner thread 上分阶段生成取得 <code>nextGenerate()</code> request 后，应在昂贵阶段之间调用 <code>isRequestCurrent(request)</code>。视点、frustum 或 source 集合变化使 cell 不再需要时，scheduler 会立即 换发 ticket；查询随即返回 false，调度方可停止后续噪声、网格或资产构建。后台 worker 只持有值语义 job， 不得直接读取 scheduler；即使后台计算继续，最终 <code>completeGeneration()</code> 仍会拒绝过时 ticket。<code>getCancelledGenerationCount()</code> 和 <code>debugReport()</code> 中的 <code>cancelledGeneration</code> 用于观察这类被提前淘汰的在途工作。</p>
+<p>空间数据构造器包括 <code>polygonVolume</code>、<code>textureMaskData</code> 和 <code>meshSurfaceData</code>。 它们可继续传给统一的 spatial union/intersection/difference、采样、过滤和投射 API。 <code>projectToWorld</code> 通过可选 <code>IProcgenWorldQuery</code> capability 做垂直世界表面查询； provider 缺失或执行失败返回失败 Result，正常未命中则遵循 <code>keepUnmatched</code>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

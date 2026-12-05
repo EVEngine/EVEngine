@@ -1,0 +1,248 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 数据库（Database）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">数据库（Database）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>数据库（Database）</h1>
+<p><b>脚本入口：</b> <code>eve.Database()</code></p>
+<p>基于 <a class="el" href="namespacePoco.html">Poco</a> Data + SQLite 的关系型数据库访问：原始 SQL、JSON 行接口和 轻量 ORM（<code>Model</code>）。适合游戏存档、配置表和批量数据导入。</p>
+<h2>基本用法</h2>
+<div class="fragment"><div class="line">db &lt;- eve.Database();</div>
+<div class="line">local conn = db.connectSQLite(&quot;game.db&quot;);</div>
+<div class="line">conn.execute(&quot;CREATE TABLE IF NOT EXISTS actors (id INTEGER, name TEXT, hp REAL)&quot;);</div>
+<div class="line">conn.insertJson(&quot;actors&quot;, @&quot;{&quot;&quot;id&quot;&quot;:1,&quot;&quot;name&quot;&quot;:&quot;&quot;hero&quot;&quot;,&quot;&quot;hp&quot;&quot;:100}&quot;);</div>
+<div class="line">local rows = conn.queryJson(&quot;SELECT * FROM actors ORDER BY id&quot;);</div>
+<div class="line">local decoded = eve.json.decode(rows);</div>
+<div class="line">if (decoded.ok) foreach (row in decoded.value) print(row.id + &quot; &quot; + row.name + &quot;\n&quot;);</div>
+<div class="line">conn.close();</div>
+</div><!-- fragment --><h2>目标导向指南</h2>
+<h3>保存 / 读取玩家进度</h3>
+<p>用 <code>updateJson("actors", "{...}", "id=1")</code> 局部更新字段，<code>findJson</code>/<code>firstJson</code> 读取；多行写入用 <code>begin</code>/<code>commit</code>（或 <code>upsertJson</code>）保证原子性。</p>
+<h3>批量查询与分页</h3>
+<p>链式 <code>Query</code> 支持投影、JOIN、AND/OR/<code>whereAny</code>、IN/BETWEEN/NULL、GROUP BY/HAVING 与分页：</p>
+<div class="fragment"><div class="line">local q = conn.from(&quot;officers&quot;);</div>
+<div class="line">q.select(&quot;officers.name&quot;);</div>
+<div class="line">q.select(&quot;forces.name&quot;);</div>
+<div class="line">q.select(&quot;officers.leadership&quot;);</div>
+<div class="line">q.innerJoin(&quot;forces&quot;, &quot;officers.force_id&quot;, &quot;forces.id&quot;);</div>
+<div class="line">q.where(&quot;officers.force_id&quot;, &quot;=&quot;, &quot;\&quot;wei\&quot;&quot;);</div>
+<div class="line">q.whereAny(@&quot;[</div>
+<div class="line">  {&quot;&quot;column&quot;&quot;:&quot;&quot;war&quot;&quot;,&quot;&quot;op&quot;&quot;:&quot;&quot;&gt;=&quot;&quot;,&quot;&quot;value&quot;&quot;:90},</div>
+<div class="line">  {&quot;&quot;column&quot;&quot;:&quot;&quot;leadership&quot;&quot;,&quot;&quot;op&quot;&quot;:&quot;&quot;&gt;=&quot;&quot;,&quot;&quot;value&quot;&quot;:95}</div>
+<div class="line">]&quot;);</div>
+<div class="line">q.orderBy(&quot;officers.leadership&quot;, false);</div>
+<div class="line">q.limit(20);</div>
+<div class="line">local page = q.allJson();</div>
+<div class="line">local total = q.count();</div>
+</div><!-- fragment --><p><code>where</code> / <code>orWhere</code> / <code>whereBetween</code> 的第三个参数是 <b>JSON 标量文本</b> （数字写 <code>"90"</code>，字符串写 <code>"\"wei\""</code>）。<code>whereIn</code> / <code>selectJson</code> / <code>groupByJson</code> / <code>whereAny</code> 吃 JSON 数组。</p>
+<p>聚合示例：</p>
+<div class="fragment"><div class="line">local g = conn.from(&quot;cities&quot;);</div>
+<div class="line">g.select(&quot;nation_id&quot;);</div>
+<div class="line">g.selectExpr(&quot;SUM(gold)&quot;, &quot;treasury&quot;);</div>
+<div class="line">g.selectExpr(&quot;COUNT(*)&quot;, &quot;city_count&quot;);</div>
+<div class="line">g.groupBy(&quot;nation_id&quot;);</div>
+<div class="line">g.having(&quot;COUNT(*)&quot;, &quot;&gt;=&quot;, &quot;1&quot;);</div>
+<div class="line">g.orderBy(&quot;nation_id&quot;, true);</div>
+<div class="line">local rows = g.allJson();</div>
+</div><!-- fragment --><p>复杂到构建器表达不了时，仍用 <code>queryJson("SELECT …")</code> 逃生舱。</p>
+<h2>绑定与行为说明</h2>
+<h3><code>Database</code>（模块）</h3>
+<ul>
+<li><code>getName()</code>：模块名（"Database"）。</li>
+<li><code>connect(connector, connectionString)</code> / <code>connectSQLite(path)</code> → <code>Connection</code>。</li>
+</ul>
+<h3><code>Connection</code></h3>
+<ul>
+<li><code>isConnected()</code>、<code>close()</code>。</li>
+<li><code>beginTransaction()</code> / <code>commitTransaction()</code> / <code>rollbackTransaction()</code> / <code>isInTransaction()</code>： 嵌套计数事务（<code>Result</code>）；<code>begin</code>/<code>commit</code>/<code>rollback</code>/<code>inTransaction</code> 为兼容布尔门面。</li>
+<li><code>execute(sql)</code>：任意 DDL/DML。</li>
+<li><code>queryJson(sql)</code>：返回行数组的 JSON 字符串（再用 <code>eve.json.decode</code>）。</li>
+<li><code>insertJson</code> / <code>upsertJson</code> / <code>updateJson</code> / <code>remove</code>。</li>
+<li><code><a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model(table, pk)</a></code> → <code>Model</code>；<code><a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from(table)</a></code> → <code>Query</code>。</li>
+</ul>
+<h3><code>Query</code></h3>
+<ul>
+<li>投影：<code>select(column)</code>、<code>selectExpr(expr, alias)</code>、<code>selectJson(array)</code>、<code>distinct(bool)</code>。</li>
+<li>连接：<code>innerJoin(table, leftCol, rightCol)</code>、<code>leftJoin(...)</code>（列可用 <code>table.column</code>）。</li>
+<li>过滤：<code>where</code> / <code>orWhere</code>、<code>whereIn</code> / <code>whereNotIn</code>、<code>whereBetween</code>、 <code>whereNull</code> / <code>whereNotNull</code>、<code>whereAny</code> / <code>orWhereAny</code>。</li>
+<li>分组：<code>groupBy</code> / <code>groupByJson</code>、<code>having</code>。</li>
+<li>排序分页：<code>orderBy(column, ascending)</code>、<code>limit</code>、<code>offset</code>。</li>
+<li>结果：<code>allJson()</code> / <code>firstJson()</code> / <code><a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count()</a></code>。</li>
+</ul>
+<h3><code>Model</code></h3>
+<ul>
+<li><code>insertJson</code> / <code>allJson</code> / <code>findJson</code> / <code>updateJson</code> / <code>remove</code> / <code>query()</code> → <code>Query</code>。</li>
+</ul>
+<h2>生命周期</h2>
+<ul>
+<li><code>Connection</code> 由脚本持有，<code>close()</code> 后不可再用；模块不缓存连接。</li>
+<li>SQLite 文件路径走引擎虚拟文件系统（写目录见 <code>filesystem.setupWriteDirectory</code>）。</li>
+<li>热重载脚本时若反复建表，用 <code>IF NOT EXISTS</code> 保证幂等。 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

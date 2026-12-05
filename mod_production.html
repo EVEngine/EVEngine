@@ -1,0 +1,256 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 生产队列模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">生产队列模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>生产队列模块</h1>
+<p><b>脚本入口：</b> <code>eve.Production()</code></p>
+<p>Production 是按 owner 分组的确定性连续进度队列。每个 owner 有独立并行槽位；任务 按优先级和入队顺序调度，并保留终态记录及事件。队列不解释 kind、product 或 context， 实际扣资源和生成实体应由领域系统在事务中完成。</p>
+<p>C++ 领域适配器可以使用 <code>ProductionRequest</code> 固定 generation-qualified definition、保存 外部资源预留凭证，并要求显式结算。此类任务完成工作量后进入 <code>ReadyToSettle</code>，只有 领域系统成功发布科技、单位或物品并提交唯一 <code>ProductionSettlementReceipt</code> 后才进入 <code>Completed</code>。失败可保留为 <code>SettlementFailed</code> 并显式重试；重复提交同一 receipt 是幂等 NoOp。旧式脚本 <code>enqueue</code> 保持自动结算兼容。</p>
+<p>非空 reservation 依次经过 Reserved、Started、Consumed 或 Released。取消/失败后， 领域适配器调用 <code>releaseReservation(taskId, releaseId)</code> 获取原始预留载荷和退款千分比， 再在自己的库存或经济事务中执行退款；相同 release ID 重试返回 NoOp，因此队列不会重复 授权回滚。Production 只拥有生命周期与释放凭证，不越权修改领域账户。</p>
+<p>RPG 不另建生产包：<code><a class="el" href="Crafting_8h.html" title="RPG recipe adapter over the shared production and inventory protocols.">rpg/Crafting.h</a></code> 的 <code>Crafting</code> 适配器把配方投影到同一队列。 <code>Crafting::begin</code> 在一个事务中扣除背包材料并入队，<code>process</code> 可填写 <code>craft</code>、 <code>alchemy</code>、<code>brewing</code>、<code>medicine</code>、<code>cooking</code> 等领域分类；队列只负责耗时和状态， 不硬编码这些玩法。<code>Crafting::settle</code> 从任务内保存的预留载荷发布全部产物；目标背包 容量不足时任务进入可重试的 <code>SettlementFailed</code>，相同任务重复结算不会重复发放物品。 <code>CraftingRequest::batchSize</code> 会在同一原子事务中同时放大材料成本和最终产物，并在任何 整数溢出前拒绝请求，因此批量不是只用于 UI 展示的任务元数据。</p>
+<p>装备强化走同一队列上的 <code><a class="el" href="EquipmentUpgrade_8h.html" title="RPG adapter that pays materials and upgrades one inventory item instance.">rpg/EquipmentUpgrade.h</a></code>：扣材料后把 <code>process=upgrade</code> 任务 入队，结算时就地改写目标实例的 <code>enhance</code> 属性（保留 <code>instanceId</code>），而不是发放新 物品。脚本侧可用 <code>eve.RPGForge()</code>（<code>ForgeBench</code>）把 Crafting + Upgrade 绑到同一背包； 示例见 <code>examples/emberforge/</code>。经济账本（<code>economy</code>）仍只负责货币支付，不拥有配方或 强化等级。</p>
+<p>C++ <code>ProductionRequest::dependencies</code> 可以组成小型、向后引用的确定性 DAG：<code>AllOf</code> 等待全部前置成功，<code>AnyOf</code> 在任一前置成功后放行，<code>blocks</code> 则在指定任务进入终态前 禁止并发执行。依赖可以跨 owner；任何任务完成、取消或失败后，队列都会按稳定 owner 顺序重新调度。<code>blockReason(taskId)</code> 提供不修改队列的阻塞原因查询。依赖 ID 必须在入队 时已经存在，因此正常 API 不可能创建环；快照恢复仍会重新检查悬空引用、自引用和环。 <code>requiredDefinitions</code> 按完整 definition generation 匹配，避免热重载后误用旧科技或配方； <code>requiredTags</code> 使用 owner 的精确标签事实。领域系统通过 <code>setDefinitionAvailable</code> 和 <code>setTagAvailable</code> 发布或撤回这些事实，变更会立即触发稳定重调度，并随快照保存。</p>
+<p>C++ 请求还可声明 <code>batchSize</code>、千分比 <code>efficiencyPermille</code> 和命名资源需求。批次数量属于 产出契约，不会复制任务；固定步按整数效率缩放工作量，<code>contribute</code> 可注入工人、英雄或 设施提供的额外确定性工作量。命名资源只在 Running 期间占用，适合表达炼金坩埚、研究员、 装配线等能力容量。取消和失败分别使用显式退款策略；任务记录 0..1000 的可退款比例，领域 适配器再依据原始 reservation 执行一次性退款，Production 不直接修改领域库存。</p>
+<p>高级确定性执行同样留在本模块：<code>OutputRandomProvenance</code> 固定命名随机流、seed 和 draw 区间，领域结算据此重放随机产出；repeat policy 支持有限周期、continuous 和外部库存回报 驱动的 maintain-stock。每个 owner 可选 Priority、FIFO 或 ShortestRemaining 调度。 <code>predict</code> 在不修改队列的前提下返回剩余工作量、最早开始/完成估计及是否精确； <code>advanceTo</code> 只有在完整 tick 距离不超过 <code>maxSteps</code> 时才追帧，预算不足不会部分推进。 任务、事件和 <code>diagnose</code> 共享稳定 correlation ID，便于跨 RTS、RPG 和工具链定位同一订单。</p>
+<h2>入队和固定步推进</h2>
+<div class="fragment"><div class="line">local result = eve.Production().newWorkQueue();</div>
+<div class="line">if (!result.ok) throw result.status.summary;</div>
+<div class="line">local queue = result.value;</div>
+<div class="line">queue.setSlotCount(&quot;factory:north&quot;, 2);</div>
+<div class="line">local taskResult = queue.enqueue(&quot;factory:north&quot;, &quot;vehicle&quot;, &quot;tank&quot;,</div>
+<div class="line">                                 &quot;{\&quot;armor\&quot;:100}&quot;, 8.0, 5);</div>
+<div class="line">if (!taskResult.ok) throw taskResult.status.summary;</div>
+<div class="line"> </div>
+<div class="line">// tick 必须严格递增，dt 使用固定模拟秒数：</div>
+<div class="line">queue.advance(simulationTick, fixedDt);</div>
+</div><!-- fragment --><p>脚本 binding 的 <code>advance(tick, dt)</code> 要求 tick 严格递增；不要使用墙钟。duration 必须为 正数，context 必须是合法 JSON。暂停任务不占运行槽；恢复后重新参与确定性调度。</p>
+<h2>绑定与行为说明</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">对象   </th><th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>Production</code>   </td><td class="markdownTableBodyNone"><code>getName()</code> / <code>newWorkQueue()</code>   </td><td class="markdownTableBodyNone">查询模块名或创建模块拥有的队列 Result。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">拥有型队列   </td><td class="markdownTableBodyNone"><code>ownership()</code> / <code>ownerEpoch()</code> / <code><a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle()</a></code> / <code>isStale()</code> / <code>release()</code>   </td><td class="markdownTableBodyNone">查询句柄生命周期或释放队列。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue   </td><td class="markdownTableBodyNone"><code>enqueue(owner,kind,product,context,duration,priority)</code>   </td><td class="markdownTableBodyNone">入队并返回稳定 task ID Result。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Queue   </td><td class="markdownTableBodyNone"><code>pause()</code> / <code>resume()</code> / <code>cancel()</code> / <code>fail()</code>   </td><td class="markdownTableBodyNone">改变非终态任务；操作返回 Result。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>settle()</code> / <code>failSettlement()</code> / <code>retrySettlement()</code>   </td><td class="markdownTableBodyNone">领域产物的幂等提交和可重试失败。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>releaseReservation(taskId,releaseId)</code>   </td><td class="markdownTableBodyNone">幂等领取取消/失败任务的领域回滚凭证。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue   </td><td class="markdownTableBodyNone"><code>advance(tick,dt)</code> / <code>getTick()</code>   </td><td class="markdownTableBodyNone">注入一个确定性模拟步或查询最后 tick。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Queue   </td><td class="markdownTableBodyNone"><code>setSlotCount(owner,n)</code> / <code>slotCount(owner)</code> / <code>runningCount(owner)</code>   </td><td class="markdownTableBodyNone">配置和查询 owner 的并发槽。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>blockReason(taskId)</code>   </td><td class="markdownTableBodyNone">只读查询依赖或互斥任务造成的确定性阻塞原因。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>setDefinitionAvailable()</code> / <code>setTagAvailable()</code>   </td><td class="markdownTableBodyNone">发布 owner 的定义版本和标签条件事实。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>contribute(taskId,work)</code>   </td><td class="markdownTableBodyNone">按整数效率追加外部工作量。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>setResourceCapacity(owner,name,n)</code> / <code>resourceCapacity()</code>   </td><td class="markdownTableBodyNone">配置命名生产资源容量。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>setSchedulerStrategy()</code> / <code>schedulerStrategy()</code>   </td><td class="markdownTableBodyNone">配置 owner 的稳定调度策略。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>reportStock()</code> / <code>predict()</code> / <code>diagnose()</code>   </td><td class="markdownTableBodyNone">驱动维持库存并查询预测或结构化诊断。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue（C++）   </td><td class="markdownTableBodyNone"><code>advanceTo(target,dt,maxSteps)</code>   </td><td class="markdownTableBodyNone">在显式预算内执行固定步追帧。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Queue   </td><td class="markdownTableBodyNone"><code>find(id)</code> / <code>taskCount()</code> / <code>taskAt(i)</code>   </td><td class="markdownTableBodyNone">查询任务或按入队顺序枚举。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue   </td><td class="markdownTableBodyNone"><code>ownerTaskCount()</code> / <code>ownerTaskAt()</code>   </td><td class="markdownTableBodyNone">枚举指定 owner 的任务。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Queue   </td><td class="markdownTableBodyNone"><code>eventCount()</code> / <code>eventAt(i)</code> / <code>clearEvents()</code>   </td><td class="markdownTableBodyNone">读取并清空生命周期事件。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Queue   </td><td class="markdownTableBodyNone"><code>snapshot()</code> / <code>restore(json)</code> / <code>clear()</code>   </td><td class="markdownTableBodyNone">快照、事务性恢复或完全重置。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Task   </td><td class="markdownTableBodyNone"><code>getId()</code> / <code>getOwner()</code> / <code>getKind()</code> / <code>getProduct()</code>   </td><td class="markdownTableBodyNone">任务身份和领域分类。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Task   </td><td class="markdownTableBodyNone"><code>getContext()</code> / <code>getDuration()</code> / <code>getProgress()</code>   </td><td class="markdownTableBodyNone">owning context 表、总时长和已完成秒数。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Task   </td><td class="markdownTableBodyNone"><code>getPriority()</code> / <code>getState()</code>   </td><td class="markdownTableBodyNone">调度优先级与 queued/running/paused/terminal 状态。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Event   </td><td class="markdownTableBodyNone"><code>getSequence()</code> / <code>getTick()</code> / <code>getKind()</code>   </td><td class="markdownTableBodyNone">事件顺序、模拟 tick 和类型。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Event   </td><td class="markdownTableBodyNone"><code>getTaskId()</code> / <code>getOwner()</code> / <code>getTaskKind()</code> / <code>getProduct()</code>   </td><td class="markdownTableBodyNone">事件关联任务。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Event   </td><td class="markdownTableBodyNone"><code>getReason()</code>   </td><td class="markdownTableBodyNone">cancelled/failed 等事件原因。   </td></tr>
+</table>
+<h2>生命周期、事务与确定性</h2>
+<ul>
+<li>Queue 是模块拥有对象；Task/Event 是即时借用，队列修改、restore 或 release 后重查。</li>
+<li><code>restore</code> 先验证完整快照再替换，失败时保持原状态；成功后旧借用引用全部失效。</li>
+<li>完成事件本身不生成产品；先验证并提交资源/实体事务，再确认对外可见的产品状态。</li>
+<li>回放必须保持相同 tick、dt、入队顺序、优先级和槽位变更序列。 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

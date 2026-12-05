@@ -1,0 +1,285 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 战舰系统模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">战舰系统模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>战舰系统模块</h1>
+<p><b>这篇解决什么</b></p>
+<ul>
+<li>需要**战舰 / 帆船 / 航母 / 星际战舰**这类**巨型载具**：尺度远大于 <code>vehicle</code>，内部舱段可重新排布并改变舰船能力。</li>
+<li>入口：<code>eve.Warship()</code>。观察实体：<code>eve.view(eve.WarshipEntity)</code>。</li>
+<li>不要用本模块替代 <code>vehicle</code> 的轮胎/座位/炮塔 FPS 面；也不要用 ArchSpace 冒充战舰玩法权威——ArchSpace 可后续做室内可视化投影。</li>
+</ul>
+<p>Warship 拥有船体定义、舱段功能目录、布局权威与简易机动。挂点火力、海洋渲染、物理刚体留给与 <code>weapon</code> / <code>fluids</code> / <code>physics</code> 的组合。</p>
+<p>完整示例见 <code>examples/warship</code>（表现层用仓库 <code>assets/models/type055</code> 做自定义 3D 视图；仿真仍只走本模块）。设计见 <code>docs/dev/通用战舰系统设计.md</code>。</p>
+<h2>快速用法</h2>
+<div class="fragment"><div class="line">local warship = eve.Warship();</div>
+<div class="line"> </div>
+<div class="line">local fn = warship.registerFunctionsFromJson(@&quot;[</div>
+<div class="line">  {&quot;&quot;id&quot;&quot;:&quot;&quot;bridge&quot;&quot;,&quot;&quot;powerDraw&quot;&quot;:2,&quot;&quot;crewCapacity&quot;&quot;:8},</div>
+<div class="line">  {&quot;&quot;id&quot;&quot;:&quot;&quot;reactor&quot;&quot;,&quot;&quot;powerProvide&quot;&quot;:12},</div>
+<div class="line">  {&quot;&quot;id&quot;&quot;:&quot;&quot;engine&quot;&quot;,&quot;&quot;powerDraw&quot;&quot;:4,&quot;&quot;thrustBonus&quot;&quot;:0.25},</div>
+<div class="line">  {&quot;&quot;id&quot;&quot;:&quot;&quot;hangar&quot;&quot;,&quot;&quot;powerDraw&quot;&quot;:3,&quot;&quot;hangarCapacity&quot;&quot;:6}</div>
+<div class="line">]&quot;);</div>
+<div class="line">if (!fn.ok) throw fn.status.summary;</div>
+<div class="line"> </div>
+<div class="line">local hulls = warship.registerHullsFromJson(@&quot;[</div>
+<div class="line">  {&quot;&quot;id&quot;&quot;:&quot;&quot;destroyer&quot;&quot;,&quot;&quot;category&quot;&quot;:&quot;&quot;warship&quot;&quot;,&quot;&quot;mobility&quot;&quot;:&quot;&quot;surface&quot;&quot;,</div>
+<div class="line">   &quot;&quot;length&quot;&quot;:140,&quot;&quot;beam&quot;&quot;:24,&quot;&quot;maxSpeed&quot;&quot;:48,&quot;&quot;maxHealth&quot;&quot;:900,</div>
+<div class="line">   &quot;&quot;grid&quot;&quot;:{&quot;&quot;cols&quot;&quot;:4,&quot;&quot;rows&quot;&quot;:2,&quot;&quot;decks&quot;&quot;:1},</div>
+<div class="line">   &quot;&quot;defaultLayout&quot;&quot;:[</div>
+<div class="line">     {&quot;&quot;deck&quot;&quot;:0,&quot;&quot;row&quot;&quot;:0,&quot;&quot;col&quot;&quot;:0,&quot;&quot;function&quot;&quot;:&quot;&quot;bridge&quot;&quot;},</div>
+<div class="line">     {&quot;&quot;deck&quot;&quot;:0,&quot;&quot;row&quot;&quot;:0,&quot;&quot;col&quot;&quot;:1,&quot;&quot;function&quot;&quot;:&quot;&quot;reactor&quot;&quot;},</div>
+<div class="line">     {&quot;&quot;deck&quot;&quot;:0,&quot;&quot;row&quot;&quot;:1,&quot;&quot;col&quot;&quot;:0,&quot;&quot;function&quot;&quot;:&quot;&quot;engine&quot;&quot;}</div>
+<div class="line">   ]}</div>
+<div class="line">]&quot;);</div>
+<div class="line">if (!hulls.ok) throw hulls.status.summary;</div>
+<div class="line"> </div>
+<div class="line">local ship = warship.newWarship(&quot;destroyer&quot;, 80.0, 200.0, 0.0, &quot;blue&quot;);</div>
+<div class="line">warship.moveTo(ship, 700.0, 200.0);</div>
+<div class="line"> </div>
+<div class="line">// 改装机库：失败时布局不变</div>
+<div class="line">local place = warship.placeCompartment(ship, 0, 1, 1, &quot;hangar&quot;);</div>
+<div class="line">if (!place.ok) print(place.status.summary + &quot;\n&quot;);</div>
+<div class="line"> </div>
+<div class="line">warship.update(dt);</div>
+<div class="line">print(&quot;power=&quot; + warship.getPowerNet(ship) + &quot; hangar=&quot; + warship.getHangarCapacity(ship) + &quot;\n&quot;);</div>
+</div><!-- fragment --><h2>绑定与行为说明</h2>
+<h3>目录与生成</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>registerHullsFromJson</code> / <code>registerFunctionsFromJson</code>   </td><td class="markdownTableBodyNone">注册船体或舱段功能；返回 Result（<code>ok</code> + <code>value</code> 计数）。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>clearHullDefinitions</code> / <code>clearFunctionDefinitions</code>   </td><td class="markdownTableBodyNone">清空目录（测试/演示）。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>hasHullDefinition</code> / <code>hasFunctionDefinition</code>   </td><td class="markdownTableBodyNone">查询是否已注册。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getHullDefinitionCategory</code> / <code>getHullDefinitionMobility</code>   </td><td class="markdownTableBodyNone">查询模板元数据。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>newWarship(defId,x,y,heading,faction)</code>   </td><td class="markdownTableBodyNone">生成舰体并应用 <code>defaultLayout</code>；未知模板返回 null。   </td></tr>
+</table>
+<h3>舱段重组</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>placeCompartment(ship,deck,row,col,functionId)</code>   </td><td class="markdownTableBodyNone">放置/替换一格功能。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>clearCompartment</code> / <code>swapCompartments</code>   </td><td class="markdownTableBodyNone">清空或交换两格。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>rearrangeFromJson(ship,jsonArray)</code>   </td><td class="markdownTableBodyNone">原子替换整船布局；失败不改写。   </td></tr>
+</table>
+<p>| <code>getCompartmentFunction</code> / <code>getGridCols|Rows|Decks</code> | 查询格子与网格尺寸。 | | <code>getPowerNet</code> / <code>getThrustMul</code> / <code>getHangarCapacity</code> / <code>getWeaponBayCount</code> / <code>getCrewCapacity</code> / <code>getSailPower</code> / <code>isUnderpowered</code> | 读取布局投影能力。 |</p>
+<h3>机动与状态</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>moveTo</code> / <code>stop</code> / <code>setInput</code> / <code>update(dt)</code>   </td><td class="markdownTableBodyNone">命令移动、停车、直接舵令与步进。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getX/Y/Heading/Speed</code> / <code>getLength/Beam</code>   </td><td class="markdownTableBodyNone">位置与船体尺度。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getHealth</code> / <code>applyDamage</code> / <code>isDestroyed</code>   </td><td class="markdownTableBodyNone">生命值。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getEventCount</code> / <code>getEventType</code> / <code>clearEvents</code>   </td><td class="markdownTableBodyNone">轮询 <code>arrived</code> / <code>layout_changed</code> / <code>damaged</code> / <code>destroyed</code> / <code>underpowered</code>。   </td></tr>
+</table>
+<h2>生命周期与所有权</h2>
+<ul>
+<li>Warship 拥有舰体 ECS 状态与舱段布局权威；不拥有武器、物理世界或 ArchSpace 文档。</li>
+<li>推荐固定步长调用 <code>update(dt)</code>。</li>
+<li>消费完事件再 <code>clearEvents()</code>；不要在 <code>eve.view</code> 遍历中创建或销毁舰体。</li>
+</ul>
+<h2>船体 category / mobility 约定</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">category   </th><th class="markdownTableHeadNone">典型用途    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>warship</code>   </td><td class="markdownTableBodyNone">水面作战舰    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>sailship</code>   </td><td class="markdownTableBodyNone">帆船 / 风帆时代舰    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>carrier</code>   </td><td class="markdownTableBodyNone">航母 / 载机平台    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>starship</code>   </td><td class="markdownTableBodyNone">星际舰艇   </td></tr>
+</table>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">mobility   </th><th class="markdownTableHeadNone">行为    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>surface</code>   </td><td class="markdownTableBodyNone">默认水面机动    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>sail</code>   </td><td class="markdownTableBodyNone">受 <code>sailPower</code> 加成    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>carrier</code>   </td><td class="markdownTableBodyNone">更慢、转向更钝    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>space</code>   </td><td class="markdownTableBodyNone">更高加减速   </td></tr>
+</table>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

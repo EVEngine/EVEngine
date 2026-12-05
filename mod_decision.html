@@ -1,0 +1,203 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 决策：黑板、状态机和空间权重</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">决策：黑板、状态机和空间权重</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>决策：黑板、状态机和空间权重</h1>
+<p><b>入口：</b> <code>eve.Decision()</code>，槽位 <code>decision</code>（由 <code>npc_ai</code> 模块托管；独立 <code>decision</code> 模块已撤消）。<code>newContext()</code> 返回 Result，其 value 是 owned proxy；context 的权威状态在 模块 handle pool，脚本代理不保留临时裸指针。本 API 不自动读取输入、模拟时间或玩家坐标， 由游戏提供事实。</p>
+<p>共享条件树见 <a class="el" href="mod_condition.html">条件树</a>（<code><a class="el" href="classeve_1_1condition_1_1Condition.html" title="Immutable condition AST node.">eve::condition::Condition</a></code>，位于 <code>common</code>，非独立模块）。</p>
+<p>共享条件树 <code>decision::Condition</code> 只保留 <code>All</code>/<code>Any</code>/<code>Not</code>/<code>Compare</code>/<code>PolicyCall</code>。 tag / attribute / resource / state / authority 通过 <code><a class="el" href="ConditionKeys_8h.html" title="Canonical Compare key prefixes and PolicyCall names for thin conditions.">ConditionKeys.h</a></code> 的 key 前缀与 <code>authority.allow</code> 策略约定表达；作者面旧叶子（<code>has_tag</code> 等）由统一 codec 展开。</p>
+<h2>任务一：巡逻状态机</h2>
+<p>放在初始化或关卡加载阶段；项目需启用 <code>npc_ai</code>（以获得 <code>decision</code> 槽位）。</p>
+<div class="fragment"><div class="line">function decision_value(result) {</div>
+<div class="line">    if (!result.ok) throw result.status.summary;</div>
+<div class="line">    return result.value;</div>
+<div class="line">}</div>
+<div class="line">local brain = decision_value(decision.newContext());</div>
+<div class="line">decision_value(brain.setState(&quot;guard&quot;, &quot;idle&quot;));</div>
+<div class="line">decision_value(brain.addTransition(&quot;guard&quot;, &quot;idle&quot;, &quot;enemy_seen&quot;, &quot;alert&quot;));</div>
+<div class="line">decision_value(brain.set(&quot;facts&quot;, &quot;enemy_distance&quot;, &quot;12.5&quot;)); // JSON scalar 文本</div>
+<div class="line">assert(brain.get(&quot;facts&quot;, &quot;enemy_distance&quot;, &quot;null&quot;) == &quot;12.5&quot;);</div>
+<div class="line">local fired = decision_value(brain.trigger(&quot;guard&quot;, &quot;enemy_seen&quot;));</div>
+<div class="line">assert(fired &amp;&amp; brain.state(&quot;guard&quot;) == &quot;alert&quot;);</div>
+</div><!-- fragment --><p>黑板值是 JSON scalar，不是任意脚本表；对象或数组输入会被拒绝。board、key 与 machine 名称属于明确领域，不在每帧热路径无限产生字符串键。触发返回 Result&lt;bool&gt;：<code>ok</code> 表示 操作有效，<code>value</code> 才表示有没有实际转移；NoOp 不是失败。</p>
+<h2>任务二：保存并恢复 AI 进度</h2>
+<div class="fragment"><div class="line">local saved = brain.snapshotJson();</div>
+<div class="line">decision_value(brain.setState(&quot;guard&quot;, &quot;idle&quot;));</div>
+<div class="line">decision_value(brain.restoreJson(saved));</div>
+<div class="line">assert(brain.state(&quot;guard&quot;) == &quot;alert&quot;);</div>
+<div class="line">decision_value(brain.release());</div>
+<div class="line">assert(brain.isStale());</div>
+</div><!-- fragment --><p>恢复必须检查结果，坏快照不能把半份黑板暴露给运行中的 AI。release 后不再更新代理， 模块先销毁时代理也可能 stale；ownerEpoch/handle 是诊断，不是可跨进程复用的对象身份。 重新加载关卡时重建 context 与所属对象的关系。</p>
+<h2>选择空间目标</h2>
+<p><code>newGrid(name,width,height,cellSize,originX,originY)</code> 创建权重网格；setCell/addCell 修改， sample 按世界坐标读取并提供 fallback。游戏决定何时更新权重，不能假定这自动完成 导航或避障。utility/choose 接收本模块定义的 JSON 格式；复杂 AI 组织优先参考 <a class="el" href="mod_npc_ai.html">NpcAi</a>，不要把黑板、动作执行与路径服务塞进一个万能 context。</p>
+<p>源码：<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/npc_ai/Decision.cpp">Decision.cpp</a>，语义测试： <a href="https://github.com/EVEngine/EVEngine/blob/dev/test/unit/npc_ai/decision_context_tests.cpp">decision_context_tests.cpp</a>。验证合法/非法 scalar、无转移、非法网格、坏快照和失效代理，确定性由输入事实及游戏的模拟 tick 顺序保证。</p>
+<h2>补充绑定参考</h2>
+<p>参数与接收者见 <a class="el" href="mod_decision_api_reference.html">源码生成参考</a>，使用前先确认本章的前置条件与生命周期。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

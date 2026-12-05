@@ -1,0 +1,196 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 植被风场</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">植被风场</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>植被风场</h1>
+<p><a class="el" href="mod_graphics.html">返回图形渲染模块</a></p>
+<h3>Native vegetation wind reference (C++)</h3>
+<p><code>VegetationWindState</code> holds caller-owned direction, strength, published <code>phase</code> and private-source-equivalent <code>updatePhase</code>. Normally callers use the checked operations rather than editing either phase directly. <code>advanceVegetationWind(state, forward, strength, dt)</code> follows Pcg WindManager's smoothed globals, downward direction component and phase advance; dt is explicit. The phase subtracts 100 once when greater than 100, matching the source rather than silently applying a different modulo rule. Invalid or overflowing results preserve state.</p>
+<p><code>evaluateVegetationWind(input, state)</code> implements PW_GeneralWind distance attenuation, main/branch/leaf flex, object scale/orientation compensation and source volume normalization. <code>VegetationWindInput</code> includes position, world offset, camera, object transform, width/height, flex/frequency, maximum distance, injected sin(time/4) and sin(time), and enabled/billboard/alphaTest switches. The root's source 0/0 normalization resolves to zero displacement. A singular transform, invalid dimensions/globals or unrepresentable result returns a diagnostic. Double intermediates and float output define tolerance-based behavior, not GPU bit equality.</p>
+<p>These functions provide the CPU reference. The same deformation is now implemented in grass vertex shaders, with typed state/profile and checked Squirrel operations. No wall clock, callbacks, scene references or global state are retained. Caller serializes access to the single mutable state owner.</p>
+<p><code>VegetationWindProfile</code> separates material controls from vertex inputs and defaults to disabled. <code>packVegetationWind(state, profile, seconds)</code> returns a validated 14-float snapshot intended for slots 18–31 of the grass shader: direction, strength, phase, signed distance, flex, frequency, sin(seconds/4) and sin(seconds). Zero distance encodes disabled wind; negative distance selects the source billboard branch. Disabling alphaTest zeros leaf flex without changing alpha discard. The calculation is pure and validates disabled profiles too. Grass shaders reserve slots 18–31: <code>windGlobals</code> vec4 at 18, <code>windPhaseDistance</code> vec2 at 22, <code>windFlex</code> vec3 at 24, <code>windFrequency</code> vec3 at 27, and <code>windSineTime</code> vec2 at 30. Defaults disable motion. <code>applyGrassWind(shader, state, profile, seconds)</code> checks the complete wind schema and packet before publishing any uniform bytes. Invalid input/schema leaves the prior shader storage intact. It performs no GPU allocation and retains no references. Call on the Graphics owner thread outside draw/capture callbacks. Re-baking resets shader defaults; reapply the caller-owned snapshot afterward. The terrain-stamping example uses this API with <code>terrainGrass.getShader()</code> and an explicit clock.</p>
+<p><code>GrassFoliageSettings</code> selects the static PW/Pcg foliage surface profile. Its script fields are <code>baseR</code>, <code>baseG</code>, <code>baseB</code>, <code>alphaCutoff</code>, <code>normalStrength</code>, <code>renderDistance</code>, <code>fadeRange</code>, <code>hardRenderDistance</code>, <code>density</code>, <code>snowMinimumHeight</code>, <code>snowFadeDistance</code>, <code>snowProgress</code>, <code>snowR</code>, <code>snowG</code>, and <code>snowB</code>. The profile consumes albedo, tangent normal and packed metallic/occlusion/thickness/smoothness maps; the renderer applies distance alpha fade, height snow, native directional/ambient lighting and shadows.</p>
+<p><code>TerrainDetailOverwriteSettings</code> ports Pcg's terrain detail override without merging its three controls: <code>pcgDetailDistance</code> starts the shader fade, <code>pcgFadeoutDistance</code> is the fade span, <code>unityDetailDistance</code> is the outer hard cutoff, and <code>unityDetailDensity</code> deterministically thins instances. <code>detailResolutionPerPatch</code> is classified with Pcg's exact 2/4/8/16/32 quality mapping and all other values fall back to VeryLow64. Apply it with <code>GrassField.setTerrainDetailOverwrite(settings)</code>; the checked Result value is the quality ordinal (VeryLow64=0 through Ultra2=5). The call requires an uploaded foliage profile, copies its settings, publishes all shader values atomically, and retains no references. The getters <code>getTerrainDetailHardDistance()</code> and <code>getTerrainDetailDensity()</code> expose the applied runtime state.</p>
+<p>The vertex path deforms the camera-facing card in world-relative coordinates, uses the effective instance up scale for the source width/height compensation, and converts back to object space. World/view positions follow deformation while the root varying remains unchanged. Both GLSL and WGSL contain the formula. Vulkan runtime screenshots verified time-dependent movement and exact restoration after disabling wind. Native Dawn/WebGPU runtime also accepted and executed the WGSL; fixed two- and four-second captures differ, while repeated disabled captures are byte-identical. Lighting/material output still differs across the backends, so this establishes deformation behavior rather than cross-backend pixel identity. The terrain-detail adapter also transports deterministic healthy/dry RGB coloring; PBR foliage and the remaining original material effects remain outside this path.</p>
+<h3>Squirrel wind controls</h3>
+<p><code>eve.VegetationWindState()</code> owns <code>strength</code> and <code>phase</code> fields, <code>setDirection(x,y,z)</code>, <code>getDirectionX()</code>, <code>getDirectionY()</code> and <code>getDirectionZ()</code>. <code>eve.VegetationWindProfile()</code> exposes <code>maximumDistance</code>, <code>enabled</code>, <code>billboard</code>, <code>alphaTest</code>, <code>setFlex(x,y,z)</code> and <code>setFrequency(x,y,z)</code>. Configuration is mutable; checked operations validate complete snapshots.</p>
+<p><code>eve.advanceVegetationWind(state,x,y,z,strength,dt)</code> updates the state from a forward direction and explicit nonnegative dt, returning the standard Result table. Invalid values preserve state. <code>eve.initializeVegetationWind(state,x,y,z,strength)</code> implements Pcg's distinct <code>InstantWindApply</code> path: direction and clamped strength change immediately, and phase becomes <code>pow(strength*0.5+0.5,3)*0.1</code>. It preserves <code>updatePhase</code>, matching Pcg's private <code>m_windTime</code>; the next advance resumes that accumulator and republishes it. It does not reuse smoothing or read a hidden clock. <code>eve.applyGrassWind(shader,state,profile,seconds)</code> applies the snapshot without advancing it, returning a Result table and preserving shader storage on invalid values/schema. Squirrel uses its native float clock argument. Null or wrong object types fail VM argument conversion with a type exception before entering the operation. Caller owns state/profile; Graphics owns the grass shader.</p>
+<div class="fragment"><div class="line">local windState = eve.VegetationWindState();</div>
+<div class="line">local windProfile = eve.VegetationWindProfile();</div>
+<div class="line">windProfile.enabled = true;</div>
+<div class="line">assert(eve.initializeVegetationWind(windState,1.0,0.0,0.2,0.5).ok);</div>
+<div class="line">// dt and seconds are injected by the caller&#39;s update loop.</div>
+<div class="line">assert(eve.advanceVegetationWind(windState,1.0,0.0,0.2,0.5,dt).ok);</div>
+<div class="line">assert(eve.applyGrassWind(field.getShader(),windState,windProfile,seconds).ok);</div>
+</div><!-- fragment --><h3>Tree prototype vertex wind</h3>
+<p><code>gfx.newTreeWindShader()</code> creates a backend-native Mesh3D vertex shader and reuses the engine's default PBR fragment stage. Vulkan consumes embedded SPIR-V; WebGPU consumes matching WGSL. The generic <code>newMeshShaderFromSpv</code> and <code>newMeshShaderFromWgsl</code> contract treats either empty stage as the corresponding default Mesh3D stage.</p>
+<p><code>eve.TreeWindProfile()</code> owns <code>bendFactor</code> and <code>setDimensions(width,height)</code>. Dimensions are the unscaled source prototype crown width and height. <code>eve.applyTreeWind(shader,state,vegetation,tree,seconds)</code> validates the complete 16-float schema before publishing wind values and dimensions. Pcg bend scales all three flex channels. Invalid input or shader layout preserves all prior parameter bytes.</p>
+<p>The vertex shader keeps the prototype origin fixed and applies PW main-stem, branch and leaf motion in world-relative coordinates. Graphics owns the shader; state/profile objects remain caller-owned. No wall clock or scene link is retained. Call on the Graphics owner thread outside draw callbacks. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

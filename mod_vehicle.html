@@ -1,0 +1,314 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 载具系统模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">载具系统模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>载具系统模块</h1>
+<p><b>脚本入口：</b> <code>eve.Vehicle()</code>（武器挂点还需要 <code>eve.Weapon()</code>）</p>
+<p>Vehicle 提供数据驱动的载具定义、移动命令、座位、玩家控制、装甲伤害以及可选的 Box2D/Box3D 连接。载具是 <code>VehicleEntity</code> ECS 实体，可以通过 <code>eve.view(eve.VehicleEntity)</code> 观察；模块负责创建、命令和逐帧更新。</p>
+<p>完整的 2D 驾驶、RTS 移动和炮塔示例见 <code>examples/vehicle</code>。</p>
+<h2>RTS 移动与攻击</h2>
+<div class="fragment"><div class="line">local vehicle = eve.Vehicle();</div>
+<div class="line">vehicle.registerVehiclesFromJson(@&quot;[</div>
+<div class="line">  {&quot;&quot;id&quot;&quot;:&quot;&quot;scout&quot;&quot;, &quot;&quot;mobility&quot;&quot;:&quot;&quot;kinematic&quot;&quot;, &quot;&quot;maxSpeed&quot;&quot;:20,</div>
+<div class="line">   &quot;&quot;accel&quot;&quot;:8, &quot;&quot;turnRate&quot;&quot;:120, &quot;&quot;maxHealth&quot;&quot;:100}</div>
+<div class="line">]&quot;);</div>
+<div class="line">local scout = vehicle.newVehicle(&quot;scout&quot;, 0.0, 0.0, 0.0, &quot;blue&quot;);</div>
+<div class="line">vehicle.moveTo(scout, 30.0, 10.0);</div>
+<div class="line"> </div>
+<div class="line">// 每个固定模拟步调用：</div>
+<div class="line">vehicle.update(dt);</div>
+<div class="line">if (vehicle.isArrived(scout)) vehicle.hold(scout);</div>
+</div><!-- fragment --><p><code>moveTo</code>、<code>attackMove</code>、<code>attack</code>、<code>hold</code> 和 <code>stop</code> 写入/替换命令队列；用 <code>orderCount</code> 和 <code>getCurrentOrderType</code> 显示状态。Weapon 和 Vehicle 都需要更新时， 每个模拟步各更新一次。</p>
+<h2>座位、玩家输入和物理</h2>
+<div class="fragment"><div class="line">local car = vehicle.newVehicle(&quot;car&quot;, 100.0, 80.0, 0.0, &quot;player&quot;);</div>
+<div class="line">if (!vehicle.attachPhysics2D(car, physicsWorld))</div>
+<div class="line">    print(&quot;attach physics failed\n&quot;);</div>
+<div class="line">vehicle.enterSeat(car, 0, 1001);</div>
+<div class="line">vehicle.setPlayerControls(1001, throttle, steer, brake, fire, aimYaw, aimPitch);</div>
+</div><!-- fragment --><p>一个 player ID 同时只能占用受实现约束的座位；离开时用 <code>exitSeat</code> 或 <code>exitSeatByPlayer</code>。物理 World 必须比载具活得久；销毁 World 或切换空间前先调用 <code>detachPhysics</code>。不要跨帧保存 <code>getMount</code> / <code>getSeatMount</code> 返回的借用引用。</p>
+<h2>绑定与行为说明</h2>
+<h3>定义、创建与移动</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>registerVehiclesFromJson(json)</code> / <code>clearVehicleDefinitions()</code>   </td><td class="markdownTableBodyNone">注册或清除载具定义。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getVehicleDefinitionCount()</code> / <code>hasVehicleDefinition(id)</code>   </td><td class="markdownTableBodyNone">查询 definition catalogue。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getVehicleDefinitionMobility(id)</code> / <code>getVehicleDefinitionMaxHealth(id)</code>   </td><td class="markdownTableBodyNone">查询机动模型和最大生命值。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getMobilityCount()</code>   </td><td class="markdownTableBodyNone">当前可用原生 mobility 实现数量。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>newVehicle(defId,x,y,heading,faction)</code>   </td><td class="markdownTableBodyNone">创建载具；未知 definition 返回 null。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>moveTo(v,x,y)</code> / <code>attackMove(v,x,y)</code> / <code>attack(v,x,y,targetId)</code>   </td><td class="markdownTableBodyNone">下达移动或攻击命令。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>stop(v)</code> / <code>hold(v)</code> / <code>clearOrders(v)</code>   </td><td class="markdownTableBodyNone">停车、原地待命或清空命令。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>orderCount(v)</code> / <code>getCurrentOrderType()</code> / <code>isArrived(v)</code>   </td><td class="markdownTableBodyNone">查询命令和到达状态。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>update(dt)</code>   </td><td class="markdownTableBodyNone">推进命令、机动、座位控制和事件。   </td></tr>
+</table>
+<h3>位置、阵营和生命值</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getId()</code> / <code>getDefId()</code>   </td><td class="markdownTableBodyNone">实体和 definition ID。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getX()</code> / <code>getY()</code> / <code>getHeading()</code> / <code>getSpeed()</code> / <code>getHeight()</code>   </td><td class="markdownTableBodyNone">世界位置、朝向、速度和高度。朝向单位为度。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>setPosition(v,x,y)</code> / <code>setHeading(v,degrees)</code>   </td><td class="markdownTableBodyNone">在无物理冲突的安全点设置 transform。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getFaction()</code> / <code>setFaction()</code>   </td><td class="markdownTableBodyNone">查询或修改阵营标签。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getHealth()</code> / <code>getMaxHealth()</code> / <code>setHealth()</code>   </td><td class="markdownTableBodyNone">当前和最大生命值。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>applyDamage(v,amount,zone,sourceId)</code>   </td><td class="markdownTableBodyNone">对指定装甲区施加伤害。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getArmorZoneMult(v,zone)</code> / <code>isDestroyed(v)</code>   </td><td class="markdownTableBodyNone">查询装甲倍率或销毁状态。   </td></tr>
+</table>
+<h3>座位、挂点与控制</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getSeatCount()</code> / <code>getSeatName()</code> / <code>getSeatCameraMode()</code>   </td><td class="markdownTableBodyNone">枚举定义中的座位。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>isSeatOccupied()</code> / <code>getSeatOccupant()</code> / <code>getSeatMount()</code>   </td><td class="markdownTableBodyNone">查询占用者和座位武器挂点。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>enterSeat()</code> / <code>exitSeat()</code> / <code>exitSeatByPlayer()</code>   </td><td class="markdownTableBodyNone">管理玩家与座位关系。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>setPlayerControls(playerId,throttle,steer,brake,fire,yaw,pitch)</code>   </td><td class="markdownTableBodyNone">写入指定玩家本模拟步的控制。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>setInput(v,throttle,steer,brake)</code>   </td><td class="markdownTableBodyNone">直接写入载具控制输入。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getMountCount()</code> / <code>getMount(v,i)</code>   </td><td class="markdownTableBodyNone">枚举载具定义创建的 WeaponMountEntity。   </td></tr>
+</table>
+<h3>物理与事件</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>attachPhysics2D(v,world)</code> / <code>attachPhysics3D(v,world)</code>   </td><td class="markdownTableBodyNone">将载具连接到对应物理空间；返回是否成功。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>detachPhysics(v)</code> / <code>hasPhysics(v)</code> / <code>getPhysicsSpace(v)</code>   </td><td class="markdownTableBodyNone">断开或查询物理连接。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getEventCount()</code> / <code>getEventType(i)</code> / <code>clearEvents()</code>   </td><td class="markdownTableBodyNone">枚举并清空载具事件。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getEventVehicleId()</code> / <code>getEventDefId()</code>   </td><td class="markdownTableBodyNone">事件关联载具和 definition。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getEventOrderType()</code> / <code>getEventX()</code> / <code>getEventY()</code>   </td><td class="markdownTableBodyNone">事件的命令类型和目标位置。   </td></tr>
+</table>
+<h2>生命周期、阶段和所有权</h2>
+<ul>
+<li>Vehicle 拥有载具 ECS 状态，但不拥有 Physics World、玩家或 Weapon 模块。</li>
+<li>物理连接是显式跨域 Link：两个销毁顺序都应先 <code>detachPhysics</code>，热重载后重新建立。</li>
+<li>推荐固定步长调用 <code>update(dt)</code>；不同 dt 序列可能产生不同的到达时刻和转向轨迹。</li>
+<li>消费完事件再 <code>clearEvents()</code>；不要在 <code>eve.view</code> 遍历过程中创建载具或改变 ECS 结构。</li>
+</ul>
+<h2>2D 顶视轮胎驱动</h2>
+<p>连接 2D 物理世界的 <code>wheel</code> 移动现在通过轮胎接触力驱动刚体。 车速、朝向来自物理求解器；转向由前轮侧向力及其偏心力矩产生。 <code>ship</code>、履带保留各自移动路径；3D Box3D 射线悬架也接入同一轮胎提交/回执协议。</p>
+<p>模型位于 XY 顶视平面：局部 +X 前进、+Y 侧向，安装点 <code>x/y</code> 和轮胎半径使用米，<code>z</code> 必须为 0。 它不把 XY 世界重力当成法向载荷，而用 <code>车身质量 * supportAcceleration2D / 轮数</code> 分配虚拟承重。 将该加速度设为 0 时轮胎离地，驱动仍能使轮子空转，但不向车身传递接触力。 真实墙体碰撞仍由原生求解器处理；虚拟地面不另建碰撞形状，不重复计算同一地面接触摩擦。</p>
+<p><code>suspension.wheels</code> 可指定安装点、<code>radius</code>、<code>drive</code>、<code>steer</code>。 未配置时使用前后两轮，位于车身半径的正负 0.7 倍，只有前轮转向；默认轮胎半径为 车身半径换算为米后的一半，限制在 0.05 到 0.5 米。下面参数位于 <code>suspension</code>：</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">参数   </th><th class="markdownTableHeadNone">默认值   </th><th class="markdownTableHeadNone">单位或含义    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>wheelInertia</code>   </td><td class="markdownTableBodyNone">0.01   </td><td class="markdownTableBodyNone">每轮正转动惯量，kg·m²    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>tireFriction</code>   </td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">联合滑移摩擦圆系数    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>longitudinalStiffness</code> / <code>corneringStiffness</code>   </td><td class="markdownTableBodyNone">10000 / 10000   </td><td class="markdownTableBodyNone">纵向单位滑移 / 侧偏弧度对应的 N    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>rollingResistance</code>   </td><td class="markdownTableBodyNone">0.015   </td><td class="markdownTableBodyNone">滚阻系数    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>brakeTorque</code>   </td><td class="markdownTableBodyNone">1000   </td><td class="markdownTableBodyNone">每轮最大制动力矩，Nm    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>maxSteerAngle</code>   </td><td class="markdownTableBodyNone">0.6   </td><td class="markdownTableBodyNone">转向轮最大偏角，rad，范围 [0, 1.4]    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>supportAcceleration2D</code>   </td><td class="markdownTableBodyNone">9.81   </td><td class="markdownTableBodyNone">顶视虚拟承重加速度，m/s²   </td></tr>
+</table>
+<p>油门产生的总牵引力上限为 <code>min(driveForce, mass * accel / worldMeter)</code>，按驱动轮均分为力矩。 <code>maxSpeed</code> 保持像素/秒配置，在达到油门对应目标速度时停止继续加驱动力矩；不会强行截断碰撞或外力产生的车速。 <code>turnRate</code> 不再作为物理轮式车的强制角速度，转向轮使用 <code>maxSteerAngle</code>；<code>lateralGrip</code> 仍供旧 3D 路径使用。 偏心接触采用覆盖纵横耦合与多轮共享车身响应的保守对角上界，增加隐式阻尼以避免高刚度低速增能， 不是精确的多接触同时求解。<code>slipRatio/slipAngle</code> 是该隐式轮胎步的诊断值，下步会重新读取实际刚体点速度。</p>
+<p>C++ 固定步顺序：</p>
+<ol type="1">
+<li><code>VehiclePhysics::synchronizeWheelState(vehicle)</code> 发布上一已完成物理步的轮速和接触诊断。</li>
+<li><code>VehiclePhysics::submitWheelStep(vehicle, step)</code> 准备并提交当前步轮胎力，返回 <code>Result&lt;VehiclePhysicsStatus&gt;</code>。</li>
+<li>调用相同 tick 和 duration 的 <code>world.step(step)</code>，检查结果；失败时重试世界步，不重新施力。</li>
+<li>再调用 <code>synchronizeWheelState</code> 发布完成状态。</li>
+</ol>
+<p><code>Pending</code> 时完成状态不变；相同待处理步重复提交不会重复施力，不同待处理步会返回失败。 目标销毁或世界 restore 后，绑定失效，未发布候选被取消。仅 <code>Unavailable</code> 可以进入无物理的 kinematic 回退， <code>Pending/Rejected/Cancelled</code> 不得触发另一套移动。 旧 <code>Vehicle.update(dt)</code> 路径自动执行发布与提交，仍需由调用方按相同 dt 推进物理世界。 调用和状态访问都在仿真 owner 线程完成，不支持 solver 回调内重入。</p>
+<p><code>SuspensionState::wheels</code> 是已完成轮速的唯一权威；binding 只持有待完成候选和只读回执。 轮胎运行态尚未纳入 VehicleDefinitionRuntime 的存档格式，完整轮胎恢复仍属于后续验收项。</p>
+<h3>3D 射线悬架的后端与数值边界</h3>
+<p>Box3D 的轮式/悬架车辆使用射线接触、弹簧阻尼法向力和联合滑移轮胎力。 局部 +Z 前进、+X 侧向、+Y 向上，轮安装点和半径使用米。 接触点相对速度包含车身和地面的角速度，以及材质传送带速度；动态地面承受等大反向力。</p>
+<p>一次提交固定接触几何，并用 64 次有界 Jacobi 迭代预测多个车轮对共享刚体的作用。 每次迭代从原轮速计算候选，驱动/制动力矩每个物理步只积分一次。 这是固定步游戏模型，并非接触拓扑随迭代更新的精确求解器；仍需按车辆尺度选择子步。 坡道驻车、动态地面、移动地面自转以及提交失败的回执行为均有独立回归测试。</p>
+<p>当前 3D 轮胎适配需要 Box3D；Jolt 返回结构化 Unsupported，不进入运动学回退。 这不限制 Jolt 使用通用 ForceBatch、力场或翼面气动力。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/graphics/FinalScenePlan.h 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_0f2af43e49f4758c00cbead1adc79623.html">graphics</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">FinalScenePlan.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="FinalScenePlan_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1graphics.html">eve::graphics</a> {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1c">   13</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1c">FinalSceneResource</a> { <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca9ead0d38e06ec253ca0ecbf6ea56e59b">Scene</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca8226588f03da49b857e5ddf8c508dd2d">Motion</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca675056ad1441b6375b2c5abd48c27ef1">Depth</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1caf691f042a559b1c1a4f89826c6f75760">Resolved</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1caa2e08e1fbbc3e1489d688eba112f7964">Focused</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca9768fd7ad8094a9069a30e53447ec98c">Bloomed</a>, <a class="code hl_class" href="classeve_1_1graphics_1_1Exposure.html">Exposure</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1cae93f994f01c537c4e2f7d8528c3eb5e9">Count</a> };</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966e">   15</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966e">FinalSceneOperation</a> { <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea8cf1f11ba81e5c9593cdd5ebf39c7b47">TemporalAA</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea31d30405ef055430bc63fb709eac8807">SpatialAA</a>, <a class="code hl_class" href="classeve_1_1graphics_1_1DepthOfField.html">DepthOfField</a>, <a class="code hl_class" href="classeve_1_1graphics_1_1Bloom.html">Bloom</a>, <a class="code hl_class" href="classeve_1_1graphics_1_1Exposure.html">Exposure</a> };</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3">   17</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3">FinalSceneHistory</a> { <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3a6adf97f83acf6453d4a6a4b1070f3754">None</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea8cf1f11ba81e5c9593cdd5ebf39c7b47">TemporalAA</a>, <a class="code hl_class" href="classeve_1_1graphics_1_1Exposure.html">Exposure</a> };</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalSceneOptions.html">   20</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1graphics_1_1FinalSceneOptions.html">FinalSceneOptions</a> {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalSceneOptions.html#a4b5de627c2f747dbe9347fa52403d60c">   21</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalSceneOptions.html#a4b5de627c2f747dbe9347fa52403d60c">temporal</a>     = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalSceneOptions.html#afa0ef481c4baca792f3e1988ff710341">   22</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalSceneOptions.html#afa0ef481c4baca792f3e1988ff710341">spatial</a>      = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalSceneOptions.html#a638dcc317dadead8f6507f9ef8d9a99b">   23</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalSceneOptions.html#a638dcc317dadead8f6507f9ef8d9a99b">depthOfField</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalSceneOptions.html#ae4ba9e34a39949d7ee6ca900b6e18eeb">   24</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalSceneOptions.html#ae4ba9e34a39949d7ee6ca900b6e18eeb">bloom</a>        = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalSceneOptions.html#a164d23ae843aa2236434f8821d464c83">   25</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalSceneOptions.html#a164d23ae843aa2236434f8821d464c83">autoExposure</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>};</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalScenePass.html">   29</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1graphics_1_1FinalScenePass.html">FinalScenePass</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalScenePass.html#a5531d042a47d6efbb8a1b1da78c8c13a">   30</a></span>    <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966e">FinalSceneOperation</a> <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalScenePass.html#a5531d042a47d6efbb8a1b1da78c8c13a">operation</a>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalScenePass.html#a82fb232a42c2415ad36be07adee2f1c2">   31</a></span>    <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1c">FinalSceneResource</a>  <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalScenePass.html#a82fb232a42c2415ad36be07adee2f1c2">input</a>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalScenePass.html#a6016e09017e268faacf027f1deed69af">   32</a></span>    <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1c">FinalSceneResource</a>  <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalScenePass.html#a6016e09017e268faacf027f1deed69af">auxiliary</a>;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalScenePass.html#adbb981f9b25338428371e184acdd4a1d">   33</a></span>    <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1c">FinalSceneResource</a>  <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalScenePass.html#adbb981f9b25338428371e184acdd4a1d">output</a>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structeve_1_1graphics_1_1FinalScenePass.html#a4a4480f48c1bf9a571abd4bdb25cbdc3">   34</a></span>    <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3">FinalSceneHistory</a>   <a class="code hl_variable" href="structeve_1_1graphics_1_1FinalScenePass.html#a4a4480f48c1bf9a571abd4bdb25cbdc3">history</a> = <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3a6adf97f83acf6453d4a6a4b1070f3754">FinalSceneHistory::None</a>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classeve_1_1graphics_1_1FinalScenePlan.html">   42</a></span><span class="keyword">class </span><a class="code hl_class" href="classeve_1_1graphics_1_1FinalScenePlan.html">FinalScenePlan</a> {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classeve_1_1graphics_1_1FinalScenePlan.html#a5af91eae5fff4ae7b3cf85f58b04aa2a">   47</a></span>    <span class="keyword">static</span> <a class="code hl_class" href="classeve_1_1graphics_1_1FinalScenePlan.html">FinalScenePlan</a> <a class="code hl_function" href="classeve_1_1graphics_1_1FinalScenePlan.html#a5af91eae5fff4ae7b3cf85f58b04aa2a">build</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1graphics_1_1FinalSceneOptions.html">FinalSceneOptions</a>&amp; <a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>) {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <a class="code hl_class" href="classeve_1_1graphics_1_1FinalScenePlan.html">FinalScenePlan</a> plan;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keyword">auto</span>           <a class="code hl_variable" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a> = <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca9ead0d38e06ec253ca0ecbf6ea56e59b">FinalSceneResource::Scene</a>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keyword">const</span> <span class="keyword">auto</span> append = [&amp;](<a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966e">FinalSceneOperation</a> <a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1c">FinalSceneResource</a> auxiliary, <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1c">FinalSceneResource</a> <a class="code hl_variable" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                                <a class="code hl_enumeration" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3">FinalSceneHistory</a> history = <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3a6adf97f83acf6453d4a6a4b1070f3754">FinalSceneHistory::None</a>) {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            plan.passes_[plan.count_++] = {<a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="code hl_variable" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>, auxiliary, <a class="code hl_variable" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, history};</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            <a class="code hl_variable" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>                      = <a class="code hl_variable" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        };</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>.temporal)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            append(<a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea8cf1f11ba81e5c9593cdd5ebf39c7b47">FinalSceneOperation::TemporalAA</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca8226588f03da49b857e5ddf8c508dd2d">FinalSceneResource::Motion</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1caf691f042a559b1c1a4f89826c6f75760">FinalSceneResource::Resolved</a>,</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                   <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3a8cf1f11ba81e5c9593cdd5ebf39c7b47">FinalSceneHistory::TemporalAA</a>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>.spatial)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            append(<a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea31d30405ef055430bc63fb709eac8807">FinalSceneOperation::SpatialAA</a>, <a class="code hl_variable" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1caf691f042a559b1c1a4f89826c6f75760">FinalSceneResource::Resolved</a>);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>.depthOfField)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            append(<a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea66a45ffadda29d57e51bc9e5ebb34364">FinalSceneOperation::DepthOfField</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca675056ad1441b6375b2c5abd48c27ef1">FinalSceneResource::Depth</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1caa2e08e1fbbc3e1489d688eba112f7964">FinalSceneResource::Focused</a>);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keyword">const</span> <span class="keyword">auto</span> meter = <a class="code hl_variable" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>.bloom) append(<a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966eae57cdfbc09f4e0f7445c279d9f580bdd">FinalSceneOperation::Bloom</a>, <a class="code hl_variable" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca9768fd7ad8094a9069a30e53447ec98c">FinalSceneResource::Bloomed</a>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        append(<a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966eadf10da7c5d1f4a5550d5f410cb949a5d">FinalSceneOperation::Exposure</a>, meter, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1cadf10da7c5d1f4a5550d5f410cb949a5d">FinalSceneResource::Exposure</a>,</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>               <a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>.autoExposure ? <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3adf10da7c5d1f4a5550d5f410cb949a5d">FinalSceneHistory::Exposure</a> : <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3a6adf97f83acf6453d4a6a4b1070f3754">FinalSceneHistory::None</a>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">return</span> plan;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
+</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classeve_1_1graphics_1_1FinalScenePlan.html#abcfc39c209ee846ff36bbd13a6fbcd09">   70</a></span>    std::span&lt;const FinalScenePass&gt; <a class="code hl_function" href="classeve_1_1graphics_1_1FinalScenePlan.html#abcfc39c209ee846ff36bbd13a6fbcd09">passes</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> {passes_.data(), count_}; }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    std::array&lt;FinalScenePass, 4&gt; passes_{};</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">size_t</span>                        count_ = 0;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>};</div>
+</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}  <span class="comment">// namespace eve::graphics</span></div>
+<div class="ttc" id="aActionNotifyRegistry_8cpp_html_a1d8330996490721964918f24590a398b"><div class="ttname"><a href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a></div><div class="ttdeci">ActionParameterOperation operation</div><div class="ttdef"><b>Definition</b> <a href="ActionNotifyRegistry_8cpp_source.html#l00152">ActionNotifyRegistry.cpp:152</a></div></div>
+<div class="ttc" id="aAssetCommand_8cpp_html_a69da28b7f372dd6b6fffa28d0214e4de"><div class="ttname"><a href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a></div><div class="ttdeci">std::string output</div><div class="ttdef"><b>Definition</b> <a href="AssetCommand_8cpp_source.html#l00169">AssetCommand.cpp:169</a></div></div>
+<div class="ttc" id="aScriptStructure_8cpp_html_aa035d90db0e334b2f2f53e55a79e621f"><div class="ttname"><a href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a></div><div class="ttdeci">std::string_view source</div><div class="ttdef"><b>Definition</b> <a href="ScriptStructure_8cpp_source.html#l00020">ScriptStructure.cpp:20</a></div></div>
+<div class="ttc" id="aSquirrelBinding_8cpp_html_abebf9d839cc4bbffbf6bb3cf6c4b1038"><div class="ttname"><a href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a></div><div class="ttdeci">const SquirrelValueOptions &amp; options</div><div class="ttdef"><b>Definition</b> <a href="SquirrelBinding_8cpp_source.html#l00091">SquirrelBinding.cpp:91</a></div></div>
+<div class="ttc" id="aclasseve_1_1graphics_1_1Bloom_html"><div class="ttname"><a href="classeve_1_1graphics_1_1Bloom.html">eve::graphics::Bloom</a></div><div class="ttdoc">Linear-HDR bloom pyramid with selectable Karis/tent or Gaussian/scatter reconstruction.</div><div class="ttdef"><b>Definition</b> <a href="Bloom_8h_source.html#l00042">Bloom.h:42</a></div></div>
+<div class="ttc" id="aclasseve_1_1graphics_1_1DepthOfField_html"><div class="ttname"><a href="classeve_1_1graphics_1_1DepthOfField.html">eve::graphics::DepthOfField</a></div><div class="ttdoc">Separable Gaussian depth-of-field for the final HDR scene.</div><div class="ttdef"><b>Definition</b> <a href="DepthOfField_8h_source.html#l00018">DepthOfField.h:18</a></div></div>
+<div class="ttc" id="aclasseve_1_1graphics_1_1Exposure_html"><div class="ttname"><a href="classeve_1_1graphics_1_1Exposure.html">eve::graphics::Exposure</a></div><div class="ttdoc">GPU percentile metering, eye adaptation, and linear HDR pre-exposure.</div><div class="ttdef"><b>Definition</b> <a href="Exposure_8h_source.html#l00014">Exposure.h:14</a></div></div>
+<div class="ttc" id="aclasseve_1_1graphics_1_1FinalScenePlan_html"><div class="ttname"><a href="classeve_1_1graphics_1_1FinalScenePlan.html">eve::graphics::FinalScenePlan</a></div><div class="ttdoc">Value-only final scene graph, built on the render thread and consumed synchronously....</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00042">FinalScenePlan.h:42</a></div></div>
+<div class="ttc" id="aclasseve_1_1graphics_1_1FinalScenePlan_html_a5af91eae5fff4ae7b3cf85f58b04aa2a"><div class="ttname"><a href="classeve_1_1graphics_1_1FinalScenePlan.html#a5af91eae5fff4ae7b3cf85f58b04aa2a">eve::graphics::FinalScenePlan::build</a></div><div class="ttdeci">static FinalScenePlan build(const FinalSceneOptions &amp;options)</div><div class="ttdoc">Build the complete ordered chain from resolved feature/provider availability.</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00047">FinalScenePlan.h:47</a></div></div>
+<div class="ttc" id="aclasseve_1_1graphics_1_1FinalScenePlan_html_abcfc39c209ee846ff36bbd13a6fbcd09"><div class="ttname"><a href="classeve_1_1graphics_1_1FinalScenePlan.html#abcfc39c209ee846ff36bbd13a6fbcd09">eve::graphics::FinalScenePlan::passes</a></div><div class="ttdeci">std::span&lt; const FinalScenePass &gt; passes() const</div><div class="ttdoc">Borrow the ordered declarations until this value is destroyed or assigned.</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00070">FinalScenePlan.h:70</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html"><div class="ttname"><a href="namespaceeve_1_1graphics.html">eve::graphics</a></div><div class="ttdoc">卡牌游戏 UI 工具模块：工厂 + 脚本绑定入口。 功能参考 ycarowr/UiCard：扇形手牌布局、抽牌/洗牌、悬浮放大、拖拽到落牌区、 敌方手牌（背面/偷看）、费用不足置灰，以及可实时调节的布局...</div><div class="ttdef"><b>Definition</b> <a href="Animation_8h_source.html#l00025">Animation.h:25</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a18555b49ef46d427873d8f6eff4dc6a3"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3">eve::graphics::FinalSceneHistory</a></div><div class="ttdeci">FinalSceneHistory</div><div class="ttdoc">Persistent effect state read and updated by a pass.</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00017">FinalScenePlan.h:17</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a18555b49ef46d427873d8f6eff4dc6a3a6adf97f83acf6453d4a6a4b1070f3754"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3a6adf97f83acf6453d4a6a4b1070f3754">eve::graphics::FinalSceneHistory::None</a></div><div class="ttdeci">@ None</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a18555b49ef46d427873d8f6eff4dc6a3a8cf1f11ba81e5c9593cdd5ebf39c7b47"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3a8cf1f11ba81e5c9593cdd5ebf39c7b47">eve::graphics::FinalSceneHistory::TemporalAA</a></div><div class="ttdeci">@ TemporalAA</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a18555b49ef46d427873d8f6eff4dc6a3adf10da7c5d1f4a5550d5f410cb949a5d"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a18555b49ef46d427873d8f6eff4dc6a3adf10da7c5d1f4a5550d5f410cb949a5d">eve::graphics::FinalSceneHistory::Exposure</a></div><div class="ttdeci">@ Exposure</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a68118b3edde495cd393ed0ded8aa966e"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966e">eve::graphics::FinalSceneOperation</a></div><div class="ttdeci">FinalSceneOperation</div><div class="ttdoc">Executable operations in the final scene chain.</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00015">FinalScenePlan.h:15</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a68118b3edde495cd393ed0ded8aa966ea31d30405ef055430bc63fb709eac8807"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea31d30405ef055430bc63fb709eac8807">eve::graphics::FinalSceneOperation::SpatialAA</a></div><div class="ttdeci">@ SpatialAA</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a68118b3edde495cd393ed0ded8aa966ea66a45ffadda29d57e51bc9e5ebb34364"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea66a45ffadda29d57e51bc9e5ebb34364">eve::graphics::FinalSceneOperation::DepthOfField</a></div><div class="ttdeci">@ DepthOfField</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a68118b3edde495cd393ed0ded8aa966ea8cf1f11ba81e5c9593cdd5ebf39c7b47"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966ea8cf1f11ba81e5c9593cdd5ebf39c7b47">eve::graphics::FinalSceneOperation::TemporalAA</a></div><div class="ttdeci">@ TemporalAA</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a68118b3edde495cd393ed0ded8aa966eadf10da7c5d1f4a5550d5f410cb949a5d"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966eadf10da7c5d1f4a5550d5f410cb949a5d">eve::graphics::FinalSceneOperation::Exposure</a></div><div class="ttdeci">@ Exposure</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a68118b3edde495cd393ed0ded8aa966eae57cdfbc09f4e0f7445c279d9f580bdd"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a68118b3edde495cd393ed0ded8aa966eae57cdfbc09f4e0f7445c279d9f580bdd">eve::graphics::FinalSceneOperation::Bloom</a></div><div class="ttdeci">@ Bloom</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1c"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1c">eve::graphics::FinalSceneResource</a></div><div class="ttdeci">FinalSceneResource</div><div class="ttdoc">Logical resources in the final scene chain, never GPU handles or layout state. Scene/motion/depth are...</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00013">FinalScenePlan.h:13</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1ca675056ad1441b6375b2c5abd48c27ef1"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca675056ad1441b6375b2c5abd48c27ef1">eve::graphics::FinalSceneResource::Depth</a></div><div class="ttdeci">@ Depth</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1ca8226588f03da49b857e5ddf8c508dd2d"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca8226588f03da49b857e5ddf8c508dd2d">eve::graphics::FinalSceneResource::Motion</a></div><div class="ttdeci">@ Motion</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1ca9768fd7ad8094a9069a30e53447ec98c"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca9768fd7ad8094a9069a30e53447ec98c">eve::graphics::FinalSceneResource::Bloomed</a></div><div class="ttdeci">@ Bloomed</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1ca9ead0d38e06ec253ca0ecbf6ea56e59b"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1ca9ead0d38e06ec253ca0ecbf6ea56e59b">eve::graphics::FinalSceneResource::Scene</a></div><div class="ttdeci">@ Scene</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1caa2e08e1fbbc3e1489d688eba112f7964"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1caa2e08e1fbbc3e1489d688eba112f7964">eve::graphics::FinalSceneResource::Focused</a></div><div class="ttdeci">@ Focused</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1cadf10da7c5d1f4a5550d5f410cb949a5d"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1cadf10da7c5d1f4a5550d5f410cb949a5d">eve::graphics::FinalSceneResource::Exposure</a></div><div class="ttdeci">@ Exposure</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1cae93f994f01c537c4e2f7d8528c3eb5e9"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1cae93f994f01c537c4e2f7d8528c3eb5e9">eve::graphics::FinalSceneResource::Count</a></div><div class="ttdeci">@ Count</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a7c3d3225d1cf6347ec45a14174acdc1caf691f042a559b1c1a4f89826c6f75760"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a7c3d3225d1cf6347ec45a14174acdc1caf691f042a559b1c1a4f89826c6f75760">eve::graphics::FinalSceneResource::Resolved</a></div><div class="ttdeci">@ Resolved</div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalSceneOptions_html"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalSceneOptions.html">eve::graphics::FinalSceneOptions</a></div><div class="ttdoc">Frame-local feature selection after resolving optional input availability.</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00020">FinalScenePlan.h:20</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalSceneOptions_html_a164d23ae843aa2236434f8821d464c83"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalSceneOptions.html#a164d23ae843aa2236434f8821d464c83">eve::graphics::FinalSceneOptions::autoExposure</a></div><div class="ttdeci">bool autoExposure</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00025">FinalScenePlan.h:25</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalSceneOptions_html_a4b5de627c2f747dbe9347fa52403d60c"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalSceneOptions.html#a4b5de627c2f747dbe9347fa52403d60c">eve::graphics::FinalSceneOptions::temporal</a></div><div class="ttdeci">bool temporal</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00021">FinalScenePlan.h:21</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalSceneOptions_html_a638dcc317dadead8f6507f9ef8d9a99b"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalSceneOptions.html#a638dcc317dadead8f6507f9ef8d9a99b">eve::graphics::FinalSceneOptions::depthOfField</a></div><div class="ttdeci">bool depthOfField</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00023">FinalScenePlan.h:23</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalSceneOptions_html_ae4ba9e34a39949d7ee6ca900b6e18eeb"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalSceneOptions.html#ae4ba9e34a39949d7ee6ca900b6e18eeb">eve::graphics::FinalSceneOptions::bloom</a></div><div class="ttdeci">bool bloom</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00024">FinalScenePlan.h:24</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalSceneOptions_html_afa0ef481c4baca792f3e1988ff710341"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalSceneOptions.html#afa0ef481c4baca792f3e1988ff710341">eve::graphics::FinalSceneOptions::spatial</a></div><div class="ttdeci">bool spatial</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00022">FinalScenePlan.h:22</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalScenePass_html"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalScenePass.html">eve::graphics::FinalScenePass</a></div><div class="ttdoc">Immutable pass dependencies; auxiliary is motion, depth or the pre-bloom meter input.</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00029">FinalScenePlan.h:29</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalScenePass_html_a4a4480f48c1bf9a571abd4bdb25cbdc3"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalScenePass.html#a4a4480f48c1bf9a571abd4bdb25cbdc3">eve::graphics::FinalScenePass::history</a></div><div class="ttdeci">FinalSceneHistory history</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00034">FinalScenePlan.h:34</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalScenePass_html_a5531d042a47d6efbb8a1b1da78c8c13a"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalScenePass.html#a5531d042a47d6efbb8a1b1da78c8c13a">eve::graphics::FinalScenePass::operation</a></div><div class="ttdeci">FinalSceneOperation operation</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00030">FinalScenePlan.h:30</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalScenePass_html_a6016e09017e268faacf027f1deed69af"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalScenePass.html#a6016e09017e268faacf027f1deed69af">eve::graphics::FinalScenePass::auxiliary</a></div><div class="ttdeci">FinalSceneResource auxiliary</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00032">FinalScenePlan.h:32</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalScenePass_html_a82fb232a42c2415ad36be07adee2f1c2"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalScenePass.html#a82fb232a42c2415ad36be07adee2f1c2">eve::graphics::FinalScenePass::input</a></div><div class="ttdeci">FinalSceneResource input</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00031">FinalScenePlan.h:31</a></div></div>
+<div class="ttc" id="astructeve_1_1graphics_1_1FinalScenePass_html_adbb981f9b25338428371e184acdd4a1d"><div class="ttname"><a href="structeve_1_1graphics_1_1FinalScenePass.html#adbb981f9b25338428371e184acdd4a1d">eve::graphics::FinalScenePass::output</a></div><div class="ttdeci">FinalSceneResource output</div><div class="ttdef"><b>Definition</b> <a href="FinalScenePlan_8h_source.html#l00033">FinalScenePlan.h:33</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

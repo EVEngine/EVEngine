@@ -1,0 +1,540 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Tactics（战棋）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Tactics（战棋）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Tactics（战棋）</h1>
+<p><code>tactics</code> 是无渲染依赖的回合制战棋领域模块。它负责战局、阵营、单位占位、回合阶段、 行动资源、确定性寻路、移动提交、反应窗口和胜负目标；生命、伤害、技能、动画与 UI 由其他模块组合。</p>
+<h2>Squirrel 快速开始</h2>
+<div class="fragment"><div class="line">local created = eve.Tactics().newBattle(</div>
+<div class="line">    &quot;00000000-0000-0000-0000-000000001000&quot;, 42);</div>
+<div class="line">if (!created.ok) throw created.status.summary;</div>
+<div class="line">local battle = created.value;</div>
+<div class="line">battle.addCell(0, 0, 0, 100);</div>
+<div class="line">battle.addCell(1, 0, 0, 100);</div>
+<div class="line">battle.addSide(&quot;00000000-0000-0000-0000-000000001001&quot;);</div>
+<div class="line">battle.addUnit(&quot;00000000-0000-0000-0000-000000001002&quot;,</div>
+<div class="line">               &quot;00000000-0000-0000-0000-000000001001&quot;,</div>
+<div class="line">               &quot;game:hero&quot;, 0, 0, 0, 1, 100, 1, 20);</div>
+<div class="line">battle.start(&quot;initiative&quot;);</div>
+<div class="line">battle.advance(1, 1);</div>
+<div class="line">battle.advance(2, 1);</div>
+<div class="line">battle.advance(3, 1);</div>
+<div class="line">local moved = battle.move(&quot;00000000-0000-0000-0000-000000001002&quot;, 1, 0, 0);</div>
+</div><!-- fragment --><p><code>newBattle</code> 返回统一 Result table，其 <code>value</code> 是 script-owned <code>TacticsBattle</code> 代理。 代理内部只保存带 module epoch 的 generation handle；<code>release()</code> 或模块卸载后，后续写操作返回 <code>StaleHandle</code>。脚本不会接触 ECS handle 或跨帧裸指针。</p>
+<p><code>Tactics.getName()</code> 返回模块名；<code>battleCount()</code>、<code>sideCount()</code> 和 <code>unitCount()</code> 返回当前存活的 战局、阵营与单位数量。战局代理的 <code>ownership()</code> 返回 <code>"owned"</code>，<code>isStale()</code> 用于在调用其他 战局方法前显式检查代理是否已因 <code>release()</code> 或模块 epoch 变化而失效。</p>
+<p>可用的战局操作包括 <code>setTopology/addCell/addEdge/addSide/addUnit/start/advance/move/face/wait/endTurn/useAbility/finish/defeatUnit</code>， 预检与查询包括 <code>previewMove/previewFace/previewWait/reachable/cellsInRange/unitResources/edge/hasEdge</code>， 反应包括 <code>openReaction/acceptReaction/declineReaction</code>， 状态查询包括 <code>status/phase/activeUnit/unitCell/revision/eventCount/eventAt</code>。所有可能失败的写操作都返回统一 <code>{ok, code, status, diagnostics, value}</code> 结构。</p>
+<p><code>endTurn(actor)</code> 在不产生 <code>wait</code> 行动的前提下结束当前行动者的回合并进入 <code>turn_end</code>（事件 <code>turn.completed</code>）；<code>finish()</code> 结束一个仍在 <code>running</code> 的战局并进入 <code>battle_end</code> （事件 <code>battle.ended</code>）。已结束的战局再次 <code>finish()</code> 会返回失败，不会静默成功。</p>
+<h3>预检、可达范围与行动资源（只读）</h3>
+<p>**预检与提交共用同一套 validator**，因此 UI 显示的"可点"与提交结果一致：</p>
+<div class="fragment"><div class="line">local preview = battle.previewMove(actorId, 1, 0, 0);   // 与 move 同形：{cost, path, remainingMovePoints}</div>
+<div class="line">battle.previewFace(actorId, 2);</div>
+<div class="line">battle.previewWait(actorId);</div>
+<div class="line"> </div>
+<div class="line">// 可达范围（纯查询：不预留资源、不推进随机流）</div>
+<div class="line">local reach = battle.reachable(actorId, 100);</div>
+<div class="line">// reach.value.cells = [{ cell = {x,y,layer}, cost }, ...]</div>
+<div class="line"> </div>
+<div class="line">// 逻辑距离枚举；metric 取 &quot;manhattan&quot; / &quot;chebyshev&quot; / &quot;hex&quot;</div>
+<div class="line">local range = battle.cellsInRange(0, 0, 0, 1, 2, &quot;hex&quot;);</div>
+<div class="line">// range.value = [{x,y,layer}, ...]</div>
+<div class="line"> </div>
+<div class="line">// 每回合资源的读取侧（含此前只写不可读的 acted，以及调度充电 charge）</div>
+<div class="line">local r = battle.unitResources(actorId).value;</div>
+<div class="line">// r = {actionPoints, movePoints, reactionPoints, roundActionPoints, roundMovePoints,</div>
+<div class="line">//      roundReactionPoints, initiative, alive, acted, charge}</div>
+</div><!-- fragment --><p><code>reachable</code> / <code>cellsInRange</code> 的返回值是**该次查询所观察到的棋盘版本的投影**， 不代表预留；状态改变后必须重算。<code>preview*</code> 成功也不代表占用或资源已被预留。</p>
+<h3>行动经济与技能声明</h3>
+<p><code>useAbility(actor, action, x, y, layer, target, payload)</code> 只做**声明**：它扣一点行动力、发出 <code>action.declared</code> 事件、并把 <code>use_ability</code> 命令写入命令日志。**伤害与效果结算不属于 tactics**—— 由 RPG 或游戏适配层接收声明后处理，因此脚本无法借这个调用夹带伤害：</p>
+<div class="fragment"><div class="line">// target 传 &quot;&quot; 表示只指定格子；payload 是不透明字符串，tactics 原样保存与回放</div>
+<div class="line">local declared = battle.useAbility(actorId, &quot;tactics:strike&quot;, 1, 0, 0, targetUnitId, &quot;{\&quot;power\&quot;:3}&quot;);</div>
+<div class="line">// declared.value = {actor, action, targetCell, targetUnit, remainingActionPoints}</div>
+<div class="line"> </div>
+<div class="line">// 提交前预检：与 useAbility 共用同一个 validator，拒绝时诊断码完全一致</div>
+<div class="line">local preview = battle.previewAbility(actorId, &quot;tactics:strike&quot;, 1, 0, 0, targetUnitId, &quot;{\&quot;power\&quot;:3}&quot;);</div>
+<div class="line">// preview 不扣点、不发事件、不记命令；preview.value.remainingActionPoints == 本回合剩下的点数 - 1</div>
+<div class="line"> </div>
+<div class="line">// 行动力就是可用次数：耗尽后被拒绝（PreconditionViolation），且不扣不记</div>
+<div class="line">local resources = battle.unitResources(actorId).value;   // actionPoints 已减 1</div>
+</div><!-- fragment --><p><code>target</code>（被指定的单位）与 <code>cell</code>（目标格）**互相独立**：一个技能可以指向范围中心格 + 主目标单位， 框架不会替你二选一。<code>payload</code> 是**调用方自己的效果数据**，tactics 只做两件事：原样存入命令日志 （回放时原样交回）与限制大小（<code>kMaxAbilityPayloadBytes = 4096</code>）。它的 schema 与版本属于调用方契约—— 在 tactics 里再解释一遍就会变成第二个真值来源。</p>
+<p><code>action.declared</code> 事件只带行动者；**技能 id、两个目标与 payload 的唯一权威是它写入命令日志的那条记录**， 消费者用事件里的 <code>causationCommand</code>（形如 <code>"tactics:&lt;sequence&gt;"</code>）去 <code>commandsFrom</code> 里取。这样声明 只有一份，不会被复制成第二种形状。</p>
+<p>拒绝条件与诊断码（拒绝**不改变任何状态**）：</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">条件   </th><th class="markdownTableHeadNone">DiagnosticCode    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">不在 <code>running</code> / <code>acting</code>，或没有 active unit   </td><td class="markdownTableBodyNone"><code>PreconditionViolation</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>action</code> 不是合法 <code>LogicalId</code>   </td><td class="markdownTableBodyNone"><code>InvalidArgument</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>actor</code> 不拥有当前回合   </td><td class="markdownTableBodyNone"><code>PreconditionViolation</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>actionPoints</code> 已为 0   </td><td class="markdownTableBodyNone"><code>PreconditionViolation</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">目标层与行动者所在层不同，或该格不存在   </td><td class="markdownTableBodyNone"><code>InvalidArgument</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>target</code> 不是本战局单位   </td><td class="markdownTableBodyNone"><code>NotFound</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>target</code> 已被击败   </td><td class="markdownTableBodyNone"><code>PreconditionViolation</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>payload</code> 超过大小上限   </td><td class="markdownTableBodyNone"><code>InvalidArgument</code>   </td></tr>
+</table>
+<p><code>use_ability</code> 命令因此进入快照 schema **v4**（v6 起还携带 <code>targetUnit</code> 与 <code>payload</code>）；v1–v3 快照仍可 恢复，但 v3 及更早的快照**不得**携带 <code>use_ability</code>（会被判为 <code>ParseError</code>），否则旧版本读者会读到 无法解释的命令种类。</p>
+<p>MCP / devtools 控制面同样暴露了这个协议：<code>availableGameplayActions</code> 在 <code>acting</code> 阶段额外给出 <code>tactics:use-ability</code>，参数为 <code>{action, x, y, layer, targetUnit, payload}</code>（<code>targetUnit</code> 与 <code>payload</code> 可省略），提交后回执的 <code>details</code> 是 <code>{action, target, remainingActionPoints}</code>。</p>
+<h3>命令日志（只读）</h3>
+<p><code>commandsFrom(revision)</code> 返回**该 revision 之后被接受的命令**——这是回放的基质， 脚本可以读、不能追加，因此重放权威始终留在仿真侧：</p>
+<div class="fragment"><div class="line">local all = battle.commandsFrom(0);</div>
+<div class="line">// all.value = [{ sequence, kind, actor, cell, facing, policyId, action, triggerSequence }, ...]</div>
+<div class="line">// kind 是稳定协议字符串：start / advance / move / face / wait / end_turn / finish /</div>
+<div class="line">//   open_reaction / accept_reaction / decline_reaction / defeat_unit / roll_random / use_ability</div>
+<div class="line"> </div>
+<div class="line">local newer = battle.commandsFrom(battle.revision().tointeger());</div>
+</div><!-- fragment --><p><code>revision</code> 为负会返回 InvalidArgument；大于当前 revision 时返回空数组（不是错误）。 <code>kind</code> 与 <code>eventAt</code> 的事件 <code>type</code> 都是**稳定协议拼写**，脚本不应依赖枚举的数值。</p>
+<h3>有向边（方向性通行事实）</h3>
+<p>格描述"从任意方向进入这一格的代价"；**边**只细化**某一个方向**。因此"单向落差""只往一边开的门" "比正交更贵的对角"都不需要复制格事实：</p>
+<div class="fragment"><div class="line">// spec 省略或传 &quot;&quot; 表示 passable=true / extraCost=0 / tags=[]</div>
+<div class="line">local wall = battle.addEdge(0, 0, 0, 1, 0, 0, &quot;{\&quot;passable\&quot;:false,\&quot;tags\&quot;:[\&quot;door\&quot;]}&quot;);</div>
+<div class="line">// 反向没有声明 —— 这就是&quot;单向&quot;</div>
+<div class="line">local oneWay = battle.hasEdge(0, 0, 0, 1, 0, 0);   // true</div>
+<div class="line">local back   = battle.hasEdge(1, 0, 0, 0, 0, 0);   // false</div>
+<div class="line"> </div>
+<div class="line">// 非对称代价：出向 +50，回向 +250</div>
+<div class="line">battle.addEdge(2, 0, 0, 3, 0, 0, &quot;{\&quot;extraCost\&quot;:50}&quot;);</div>
+<div class="line">battle.addEdge(3, 0, 0, 2, 0, 0, &quot;{\&quot;extraCost\&quot;:250}&quot;);</div>
+<div class="line"> </div>
+<div class="line">local declared = battle.edge(0, 0, 0, 1, 0, 0);</div>
+<div class="line">// declared.value = {passable, extraCost, tags}</div>
+</div><!-- fragment --><p>规则：</p>
+<ul>
+<li>两个端点都必须已存在且**相邻**（按当前 topology），否则失败；重复声明同一方向返回 Conflict。</li>
+<li>边的 <code>extraCost</code> 与目标格的 <code>moveCost</code> **相加**，且只在该方向生效；<code>reachable</code>、<code>pathTo</code> 与 <code>move</code> 提交读的是同一份边事实。</li>
+<li>只能在该格**方向性**地阻断；要禁止一个格被从任何方向进入，应改用 <code>addCell(..., passable=false)</code>。</li>
+<li>与格一样**只能在 setup 阶段声明**，并同样推进 revision。</li>
+<li>快照 schema 因此升到 **v2**；v1 快照仍可恢复（按"所有方向均未声明"迁移）， 未知版本仍被拒绝。</li>
+</ul>
+<h3>球面与显式图拓扑</h3>
+<p><code>battle.setTopology("graph")</code> 在 setup 阶段、添加边之前选择显式图。 此时 <code>addCell(id, 0, 0, moveCost)</code> 中的坐标只是身份，只有 <code>addEdge</code> 声明的 出向边才是邻接；反向通行必须另加反向边。允许球面五边形、跨层连接，拒绝自环。 规则网格的边仍只修饰原有网格邻接，省略反向边不会阻断反向通行。</p>
+<p><code>reachable</code>、<code>previewMove</code>、<code>move</code> 继续使用同一权威棋盘、占用和移动点。 <code>face</code>、坐标 <code>cellsInRange</code>、默认网格视线与掩体在图模式返回 Unsupported， 不能把图节点编号解释成平面距离；空间视线须提供专用策略。 图棋盘快照使用 schema 7，网格棋盘保持 schema 6。恢复支持原有版本 1–6 及版本 7；旧 schema 中出现图拓扑、未知新版本或非法图朝向都会在发布前被拒绝。</p>
+<p>完整接入例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/hex-planet/README.md">hex-planet</a>。</p>
+<h3>回合策略（可插拔）</h3>
+<p>回合顺序不再写死在核心里：战局只存一个**稳定字符串 id**，行为由 <code>TurnPolicyRegistry</code> 解析。</p>
+<div class="fragment"><div class="line">local ids = battle.policyIds();   // 已注册 id，按字典序</div>
+<div class="line">battle.start(&quot;initiative&quot;);       // 未注册的 id 会被拒绝，诊断里列出已注册集合</div>
+<div class="line">local active = battle.policyId(); // 当前战局实际采用的 id</div>
+</div><!-- fragment --><ul>
+<li>内建三种：<code>"side_alternating"</code>（按阵营分组）、<code>"initiative"</code>（按 initiative 降序） 与 <code>"charge_time_battle"</code>（CTB/ATB，见下）。</li>
+<li>策略只回答"两个单位谁先动"，**并列时由调用方按 canonical subject 排序决胜**， 因此任何策略在等键上自动确定，且不需要自己重述这条规则。</li>
+<li>策略收到的是**值投影**（initiative、sideIndex、charge），不是 ECS handle——它无法解析单位、 修改状态或依赖调用方没有提供的数据。</li>
+<li>C++ 侧可用 <code>TurnPolicyRegistry::add</code> 注册项目策略（<code><a class="el" href="TurnPolicy_8h.html" title="Pluggable deterministic turn-scheduling policies.">tactics/TurnPolicy.h</a></code>）； 战局数据里只留 id 字符串，因此快照与命令日志不绑定具体实现。</li>
+<li>该 id 进入快照，schema 因此升到 **v3**；v1/v2 的数值枚举会按冻结的映射迁移 （<code>0 → side_alternating</code>，<code>1 → initiative</code>）。</li>
+</ul>
+<h3>充电时间轴（CTB / ATB）</h3>
+<p>纯排序策略里**每个单位每轮恰好行动一次**，所以"快"只体现在顺序上。要让 initiative 真正决定**行动频率**，策略需要状态：充电。这正是 <code>"charge_time_battle"</code> 做的事，而状态由 每个单位的 <code>TurnResources::charge</code> 拥有（不是策略对象持有——策略必须保持无状态，否则存档后 排期会变）：</p>
+<div class="fragment"><div class="line">battle.start(&quot;charge_time_battle&quot;);</div>
+<div class="line">local r = battle.unitResources(actorId).value;</div>
+<div class="line">// r.charge 是当前累计量；阈值是内建常量 100（kChargeTimeBattleThreshold）</div>
+</div><!-- fragment --><p>规则（<code>ITurnPolicy::chargeModel</code> 声明，回合机执行）：</p>
+<ul>
+<li>每个排期轮开始时，每个存活单位 <code>charge += initiativeGain × initiative</code>（内建模型 <code>initiativeGain = 1</code>）。</li>
+<li><code>charge ≥ threshold</code> 的单位才进入本轮的行动队列；队列按 charge 降序、再按 initiative 降序。</li>
+<li>进入队列的单位在**本轮开始时**一次性扣除 <code>cost</code>（内建模型 <code>cost = threshold</code>）， 因此一个 2 倍 initiative 的单位行动频率就是 2 倍。</li>
+<li>**本轮无人达标时**：<code>advance</code> 报告该轮为 **<code>NoOp</code> 且 phase 不变**（仍是 <code>round_start</code>）。 轮数与每轮资源刷新照常发生，调用方据此区分"时间过去了"与"有人行动了"， 而不用为一个只有某种策略才会出现的状态新造 phase。</li>
+<li>若某策略声明的充电规则**永远无法让任何单位达标**（例如 <code>initiativeGain = 0</code> 而 <code>threshold &gt; 0</code>，或全部单位 initiative 为 0），<code>start</code> 直接拒绝 （<code>PreconditionViolation</code>）并让战局留在 <code>setup</code>；不会退化成无尽的空轮。</li>
+</ul>
+<p>项目策略可以声明自己的模型（<code>ChargeModel{initiativeGain, cost, threshold}</code>）， 回合机不需要任何改动；<code>{0, 0, 0}</code> 是默认值，语义就是"无充电模型：每个存活单位每轮都就绪"， 因此排序型策略的行为与加充电模型之前完全一致。</p>
+<h3>反应窗口</h3>
+<p>反击、机会攻击与限时打断共用同一个反应栈。窗口的候选由脚本以 JSON 提供， 但**排序与合法性判定仍由 C++ 决定**（<code>priority</code> 降序、<code>initiative</code> 降序、 <code>SubjectRef</code> canonical key 升序）：</p>
+<div class="fragment"><div class="line">local trigger = battle.eventAt(battle.eventCount() - 1);   // 取触发事件</div>
+<div class="line">local opened = battle.openReaction(trigger.value.sequence.tointeger(),</div>
+<div class="line">    &quot;[{\&quot;reactor\&quot;:\&quot;&lt;uuid&gt;\&quot;,\&quot;action\&quot;:\&quot;tactics:counter\&quot;,&quot; +</div>
+<div class="line">    &quot;\&quot;priority\&quot;:1,\&quot;initiative\&quot;:20}]&quot;);</div>
+<div class="line">// opened.value == 反应栈深度</div>
+<div class="line"> </div>
+<div class="line">local accepted = battle.acceptReaction(&quot;&lt;uuid&gt;&quot;, &quot;tactics:counter&quot;);</div>
+<div class="line">// accepted.value = { triggerSequence, reactor, action, remainingReactionPoints }</div>
+<div class="line"> </div>
+<div class="line">battle.declineReaction();   // 关闭栈顶窗口且不消耗资源</div>
+</div><!-- fragment --><p><code>openReaction</code> 的 <code>reactor</code> 与 <code>action</code> 为必填字符串；<code>priority</code> 与 <code>initiative</code> 缺省为 <code>0</code>。JSON 里任何一项不合法都会返回带 <code>candidatesJson[i]</code> 路径的诊断。 事件里的 <code>sequence</code> / <code>causationCommand</code> / <code>correlationCommand</code> 与 <code>roll</code> 的结果一样， 都是**十进制字符串**（64 位值不经浮点通道）。</p>
+<p><code>roll("namespace:stream")</code> 只允许在运行中的战局提交路径调用，返回十进制字符串形式的 64 位结果。 每个具名 stream 独立保存 state/rollIndex 并进入快照和命令日志；预览与查询不会推进随机流。</p>
+<p>脚本可通过 <code>addEliminateObjective</code>、<code>addSurviveObjective</code> 和 <code>addOccupyObjectiveJson</code> 注册三个 内建 objective；占领目标的 JSON 格式是 <code>[[x,y,layer], ...]</code>。</p>
+<h2>当前 C++ API</h2>
+<p>通过 <code><a class="el" href="classeve_1_1tactics_1_1Tactics.html" title="Owns tactics short-root entities and coordinates checked battle setup.">eve::tactics::Tactics</a></code> 创建和持有战局实体：</p>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classeve_1_1tactics_1_1Tactics.html">eve::tactics::Tactics</a> tactics;</div>
+<div class="line"><span class="keyword">auto</span> battle = tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#a66db0ff3e8f587c70f19d922c1d2fb70">newBattle</a>(battleSubject, 42);</div>
+<div class="line"><span class="keyword">auto</span> side = tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#abde6b00bb06971a9f941688aaaedcd9d">newSide</a>(battle.value(), sideSubject);</div>
+<div class="line">tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#acec09bf53d79adb81468b734e3e19fe2">addCell</a>(battle.value(), {0, 0, 0});</div>
+<div class="line">tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#acec09bf53d79adb81468b734e3e19fe2">addCell</a>(battle.value(), {1, 0, 0});</div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_variable" href="TacticsPersistence_8cpp.html#a5b77101175f979d95b9601fe99c12994">unit</a> = tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#a0b713e573cf1d39239bf1d747562be7e">newUnit</a>(battle.value(), side.value(), unitSubject,</div>
+<div class="line">                            unitDefinition, {0, 0, 0},</div>
+<div class="line">                            {.actionPoints = 1, .movePoints = 100,</div>
+<div class="line">                             .reactionPoints = 1, .initiative = 20});</div>
+<div class="ttc" id="aTacticsPersistence_8cpp_html_a5b77101175f979d95b9601fe99c12994"><div class="ttname"><a href="TacticsPersistence_8cpp.html#a5b77101175f979d95b9601fe99c12994">unit</a></div><div class="ttdeci">TacticalUnit * unit</div><div class="ttdef"><b>Definition</b> <a href="TacticsPersistence_8cpp_source.html#l00143">TacticsPersistence.cpp:143</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html">eve::tactics::Tactics</a></div><div class="ttdoc">Owns tactics short-root entities and coordinates checked battle setup.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8h_source.html#l00052">Tactics.h:52</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html_a0b713e573cf1d39239bf1d747562be7e"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html#a0b713e573cf1d39239bf1d747562be7e">eve::tactics::Tactics::newUnit</a></div><div class="ttdeci">Result&lt; ecs::EntityHandle &gt; newUnit(ecs::EntityHandle battle, ecs::EntityHandle side, SubjectRef subject, LogicalId definition, Cell cell, TurnResourceSpec resources={})</div><div class="ttdoc">Create, register and place a tactical unit atomically.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00764">Tactics.cpp:764</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html_a66db0ff3e8f587c70f19d922c1d2fb70"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html#a66db0ff3e8f587c70f19d922c1d2fb70">eve::tactics::Tactics::newBattle</a></div><div class="ttdeci">Result&lt; ecs::EntityHandle &gt; newBattle(SubjectRef subject, std::uint64_t seed=0)</div><div class="ttdoc">Create a battle root with a valid stable subject and explicit seed.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00724">Tactics.cpp:724</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html_abde6b00bb06971a9f941688aaaedcd9d"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html#abde6b00bb06971a9f941688aaaedcd9d">eve::tactics::Tactics::newSide</a></div><div class="ttdeci">Result&lt; ecs::EntityHandle &gt; newSide(ecs::EntityHandle battle, SubjectRef subject)</div><div class="ttdoc">Create and register a side with a module-owned setup battle.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00743">Tactics.cpp:743</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html_acec09bf53d79adb81468b734e3e19fe2"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html#acec09bf53d79adb81468b734e3e19fe2">eve::tactics::Tactics::addCell</a></div><div class="ttdeci">Result&lt; void &gt; addCell(ecs::EntityHandle battle, Cell cell, CellState state={})</div><div class="ttdoc">Add one authoritative cell to a module-owned setup battle.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00803">Tactics.cpp:803</a></div></div>
+</div><!-- fragment --><p>开始战局后，每次 <code>advance</code> 只跨越一个可观察阶段。调用方必须提供单调递增的 <code>SimulationStep</code>，不使用墙上时钟：</p>
+<div class="fragment"><div class="line">tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#adc387fdc608b4851b0aefa378ebb842d">start</a>(battle.value(), <a class="code hl_variable" href="namespaceeve_1_1tactics.html#a07e86f14fad06b3aa07eb0a9141f57e2">eve::tactics::kInitiativePolicyId</a>);</div>
+<div class="line">tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#ae574e813153cc8e7491c5f7c54a1fe33">advance</a>(battle.value(), step1); <span class="comment">// battle_start -&gt; round_start</span></div>
+<div class="line">tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#ae574e813153cc8e7491c5f7c54a1fe33">advance</a>(battle.value(), step2); <span class="comment">// round_start -&gt; turn_start</span></div>
+<div class="line">tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#ae574e813153cc8e7491c5f7c54a1fe33">advance</a>(battle.value(), step3); <span class="comment">// turn_start -&gt; acting</span></div>
+<div class="line"><span class="keyword">auto</span> moved = tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#a7aaa6425b8b61e6717411656f9ee0e1f">moveUnit</a>(battle.value(), unitSubject, {1, 0, 0});</div>
+<div class="line"><span class="keyword">auto</span> declared = tactics.<a class="code hl_function" href="classeve_1_1tactics_1_1Tactics.html#a5bed47c9cdbb9aed1ad4e963ed347aca">useAbility</a>(battle.value(), unitSubject, *<a class="code hl_function" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse</a>(<span class="stringliteral">&quot;tactics:strike&quot;</span>),</div>
+<div class="line">                                   {1, 0, 0});</div>
+<div class="ttc" id="aclasseve_1_1LogicalId_html_a3d7ec7fe9744fb14a31f90d7759de528"><div class="ttname"><a href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse</a></div><div class="ttdeci">static std::optional&lt; LogicalId &gt; parse(std::string_view text)</div><div class="ttdoc">Parses a scoped logical name.</div><div class="ttdef"><b>Definition</b> <a href="Identity_8cpp_source.html#l00037">Identity.cpp:37</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html_a5bed47c9cdbb9aed1ad4e963ed347aca"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html#a5bed47c9cdbb9aed1ad4e963ed347aca">eve::tactics::Tactics::useAbility</a></div><div class="ttdeci">Result&lt; AbilityReceipt &gt; useAbility(ecs::EntityHandle battle, SubjectRef actor, const LogicalId &amp;action, Cell targetCell, SubjectRef targetUnit={}, std::string payload={})</div><div class="ttdoc">Declare an ability activation for the active unit.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00863">Tactics.cpp:863</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html_a7aaa6425b8b61e6717411656f9ee0e1f"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html#a7aaa6425b8b61e6717411656f9ee0e1f">eve::tactics::Tactics::moveUnit</a></div><div class="ttdeci">Result&lt; MoveReceipt &gt; moveUnit(ecs::EntityHandle battle, SubjectRef actor, Cell destination)</div><div class="ttdoc">Validate and commit movement for the active unit.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00882">Tactics.cpp:882</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html_adc387fdc608b4851b0aefa378ebb842d"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html#adc387fdc608b4851b0aefa378ebb842d">eve::tactics::Tactics::start</a></div><div class="ttdeci">Result&lt; void &gt; start(ecs::EntityHandle battle, std::string_view policyId)</div><div class="ttdoc">Start a module-owned battle with a registered turn policy.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00841">Tactics.cpp:841</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1Tactics_html_ae574e813153cc8e7491c5f7c54a1fe33"><div class="ttname"><a href="classeve_1_1tactics_1_1Tactics.html#ae574e813153cc8e7491c5f7c54a1fe33">eve::tactics::Tactics::advance</a></div><div class="ttdeci">Result&lt; BattlePhase &gt; advance(ecs::EntityHandle battle, const SimulationStep &amp;step)</div><div class="ttdoc">Advance one automatic phase using injected deterministic time.</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00848">Tactics.cpp:848</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1tactics_html_a07e86f14fad06b3aa07eb0a9141f57e2"><div class="ttname"><a href="namespaceeve_1_1tactics.html#a07e86f14fad06b3aa07eb0a9141f57e2">eve::tactics::kInitiativePolicyId</a></div><div class="ttdeci">constexpr std::string_view kInitiativePolicyId</div><div class="ttdoc">Stable id of the built-in per-unit initiative turn policy.</div><div class="ttdef"><b>Definition</b> <a href="TacticsTypes_8h_source.html#l00066">TacticsTypes.h:66</a></div></div>
+</div><!-- fragment --><p>移动预检和提交使用同一套 <code>PathQuery</code> 规则。共享 <code>action::ActionRuntime</code> 可通过 <code>MoveActionExecutor</code> 和 <code>makeMoveRequest</code> 接入 <code>tactics:move</code>。</p>
+<p><code>PathQuery::cellsInRange</code> 支持 Manhattan、Chebyshev 和 axial hex 三种逻辑距离。 内建 objective 包括 <code>EliminateSide</code>、<code>SurviveRounds</code> 和 <code>OccupyCells</code>。RPG 或游戏结算不应直接 修改棋盘；确认死亡后调用 <code>defeatUnit</code>，由 tactics 原子更新存活状态、占位、objective 和战局状态。</p>
+<h2>棋盘交互状态机（C++ 接口，无渲染依赖）</h2>
+<p><code><a class="el" href="Interaction_8h.html" title="Board interaction state machine that returns intents instead of mutating.">tactics/Interaction.h</a></code> 解决的是"同一个规则被实现两遍"的问题：UI 通常自己维护选中/高亮状态， 于是"这个单位能不能走到那格"既有高亮版本、又有提交版本。这里的状态机只读一份**不可变投影**， 回答的是**意图**值，从不改战局：</p>
+<div class="fragment"><div class="line"><span class="comment">// C++：调用方先用自己的权威查询（reachable / cellsInRange / observe）拼出投影</span></div>
+<div class="line"><a class="code hl_struct" href="structeve_1_1tactics_1_1InteractionContext.html">eve::tactics::InteractionContext</a> <a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>;</div>
+<div class="line"><a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>.<a class="code hl_variable" href="structeve_1_1tactics_1_1InteractionContext.html#aabd66c31fa52d3acbdb83649b3b84529">status</a> = BattleStatus::Running;</div>
+<div class="line"><a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>.phase = BattlePhase::Acting;</div>
+<div class="line"><a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>.activeUnit = controlled;          <span class="comment">// 现在轮到谁</span></div>
+<div class="line"><a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>.controlledUnit = controlled;      <span class="comment">// 这个会话驱动谁</span></div>
+<div class="line"><a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>.controlledCell = {0, 0, 0};</div>
+<div class="line"><a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>.reachableCells = reachableCells;  <span class="comment">// 由调用方算好，状态机不重算</span></div>
+<div class="line"><a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>.unitsByCell = { {{2, 0, 0}, enemy} };</div>
+<div class="line"><a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>.revision = observed.revision;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_variable" href="Tactics_8cpp.html#ad90318a38ed68f1263089ced773f975e">session</a> = <a class="code hl_function" href="classeve_1_1tactics_1_1InteractionSession.html#a436fe8326a53af415a03b81462d32974">eve::tactics::InteractionSession::create</a>(<a class="code hl_variable" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>);</div>
+<div class="line"><span class="comment">// InteractionState: blocked / await_selection / unit_selected / targeting / resolving / ended</span></div>
+<div class="line"><span class="comment">// InteractionIntentKind: none / select_unit / move_to / use_ability_on / cancel / confirm / end_turn</span></div>
+<div class="ttc" id="aTactics_8cpp_html_ad90318a38ed68f1263089ced773f975e"><div class="ttname"><a href="Tactics_8cpp.html#ad90318a38ed68f1263089ced773f975e">session</a></div><div class="ttdeci">std::optional&lt; InteractionSession &gt; session</div><div class="ttdef"><b>Definition</b> <a href="Tactics_8cpp_source.html#l00039">Tactics.cpp:39</a></div></div>
+<div class="ttc" id="aVegetationPreset_8cpp_html_aa677a20ed09a5d6c839a3d7a4d53cb9c"><div class="ttname"><a href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a></div><div class="ttdeci">const VegetationPresetContext &amp; context</div><div class="ttdef"><b>Definition</b> <a href="VegetationPreset_8cpp_source.html#l00094">VegetationPreset.cpp:94</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1InteractionSession_html_a436fe8326a53af415a03b81462d32974"><div class="ttname"><a href="classeve_1_1tactics_1_1InteractionSession.html#a436fe8326a53af415a03b81462d32974">eve::tactics::InteractionSession::create</a></div><div class="ttdeci">static InteractionSession create(InteractionContext context)</div><div class="ttdoc">Start a session from an immutable context.</div><div class="ttdef"><b>Definition</b> <a href="Interaction_8cpp_source.html#l00061">Interaction.cpp:61</a></div></div>
+<div class="ttc" id="astructeve_1_1tactics_1_1InteractionContext_html"><div class="ttname"><a href="structeve_1_1tactics_1_1InteractionContext.html">eve::tactics::InteractionContext</a></div><div class="ttdoc">Immutable projection of everything the interaction machine is allowed to know.</div><div class="ttdef"><b>Definition</b> <a href="Interaction_8h_source.html#l00098">Interaction.h:98</a></div></div>
+<div class="ttc" id="astructeve_1_1tactics_1_1InteractionContext_html_aabd66c31fa52d3acbdb83649b3b84529"><div class="ttname"><a href="structeve_1_1tactics_1_1InteractionContext.html#aabd66c31fa52d3acbdb83649b3b84529">eve::tactics::InteractionContext::status</a></div><div class="ttdeci">BattleStatus status</div><div class="ttdef"><b>Definition</b> <a href="Interaction_8h_source.html#l00099">Interaction.h:99</a></div></div>
+</div><!-- fragment --><p>规则：</p>
+<ul>
+<li>**<code>create</code> 不会因为"还没轮到它"而失败**：会话照常存在，用会话状态 <code>blocked</code> 表达， 因此 UI 可以跨回合持有一个会话，而不是每回合防御性重建。</li>
+<li>点击**无法到达的格子**返回 <code>kind == none</code>（正常情况，不是错误）；**结构性非法**（战局未在 <code>acting</code>、已结束、会话被阻塞、已有待提交意图）返回带诊断的失败。</li>
+<li>意图带回 <code>actor</code>、<code>cell</code>、<code>action</code>、<code>targetUnit</code> 与**决策时所依据的 <code>expected</code> revision**， 所以调用方能在提交前发现世界已经变化，而不是拿过期观察去提交。</li>
+<li><code>armAbility</code> 允许传入**空的合法目标集**：UI 可以显示"这个技能现在没有合法目标"， 每次点击都得到 <code>none</code>，而不必凭空造一个失败。</li>
+<li>把格子解析成**格子上的单位**由状态机做（<code>unitsByCell</code>），因为"点到了哪一格 → 打谁" 写错正是这类 bug 的高发区。</li>
+<li>提交后把会话解析回 <code>await_selection</code>；提交进行中再次点击是 <code>Conflict</code>， 不会把互相矛盾的意图排队。</li>
+</ul>
+<p>脚本出口：交互会话由脚本自己持有（会话状态属于**客户端**，不属于战局）：</p>
+<div class="fragment"><div class="line">// 用当前 revision 的投影建一个会话；状态变化后要重建（它是值，不是订阅）</div>
+<div class="line">local ix = battle.newInteraction(unitId).value;</div>
+<div class="line">ix.state();                 // blocked / await_selection / unit_selected / targeting / resolving / ended</div>
+<div class="line">ix.expectedRevision();      // 该投影依据的 revision</div>
+<div class="line">ix.reachableCells().value;  // 可移动到的格子（与提交用的是同一套查询）</div>
+<div class="line"> </div>
+<div class="line">local intent = ix.click(0, 0, 0);   // {kind, actor, cell, action, targetUnit, expectedRevision}</div>
+<div class="line">// kind = none / select_unit / move_to / use_ability_on / cancel / confirm / end_turn</div>
+<div class="line">ix.armAbility(&quot;test:strike&quot;, &quot;[[2,0,0]]&quot;);   // 目标格由调用方按自己的规则算好</div>
+<div class="line">ix.armedAction();           // 当前已武装的技能 id，未武装时是空字符串</div>
+<div class="line">ix.cancel();</div>
+<div class="line">ix.endTurn();</div>
+<div class="line">ix.resolve();               // 提交或放弃拿到的意图后回到 await_selection</div>
+</div><!-- fragment --><ul>
+<li><code>click</code> 落在没有意义的格子上返回 <code>kind == "none"</code>（正常情况）；会话根本无法接受输入 （被阻塞、已结束、已有待提交意图）才返回带诊断的失败，UI 可以区分两者。</li>
+<li>意图带回 <code>expectedRevision</code>：脚本能在提交前发现世界已经变化。</li>
+<li>不是自己回合时 <code>newInteraction</code> 仍然成功，<code><a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state()</a></code> 返回 <code>blocked</code>——UI 不需要每回合重建会话。</li>
+<li>会话状态不进入快照：它属于客户端，重新构建的成本就是一次投影查询。</li>
+</ul>
+<h2>表现意图与显式回退契约</h2>
+<p><code><a class="el" href="Presentation_8h.html" title="Presentation intents derived from the battle event stream, with an explicit undo.">tactics/Presentation.h</a></code> 把战局事件投影成**数据**，而不是去改视图对象（TBSF 的 <code>MarkAsSelected/MarkAsAttacking/...</code>）。这样做的关键差别是**每条意图都说明自己何时失效、 以及怎么撤销**——"卡住的高亮"就是因为原框架没有任何东西负责撤销：</p>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classeve_1_1tactics_1_1PresentationProjector.html">eve::tactics::PresentationProjector</a> projector;</div>
+<div class="line"><a class="code hl_struct" href="structeve_1_1tactics_1_1PresentationFrame.html">eve::tactics::PresentationFrame</a> <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>;         <span class="comment">// revision + 每个单位的&quot;静止状态&quot;</span></div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_variable" href="VegetationPreset_8cpp.html#a9adc8157fafdeebb0f2a513f628b4f87">commands</a> = projector.<a class="code hl_function" href="classeve_1_1tactics_1_1PresentationProjector.html#af8a188d894db8ad9c739cd6bf8ce2be6">project</a>(event, command, <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>);</div>
+<div class="line"><span class="comment">// commands[i] = { intent, revert }</span></div>
+<div class="line"><span class="comment">// intent = {sequence, subject, other, state, from, to, path, revision, tick, expiresAtTick}</span></div>
+<div class="line"><span class="comment">// state  = idle / friendly / selected / finished / targetable / attacking / defending / moving / destroyed</span></div>
+<div class="line"><span class="comment">// revert = {restingState, trigger, sequence}</span></div>
+<div class="line"><span class="comment">// trigger = never / on_expiry / on_next_turn / on_round_start</span></div>
+<div class="ttc" id="aOceanRenderBindings_8cpp_html_ae29508736a722b546230738c4e54294d"><div class="ttname"><a href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a></div><div class="ttdeci">ssq::Object frame</div><div class="ttdef"><b>Definition</b> <a href="OceanRenderBindings_8cpp_source.html#l00041">OceanRenderBindings.cpp:41</a></div></div>
+<div class="ttc" id="aVegetationPreset_8cpp_html_a9adc8157fafdeebb0f2a513f628b4f87"><div class="ttname"><a href="VegetationPreset_8cpp.html#a9adc8157fafdeebb0f2a513f628b4f87">commands</a></div><div class="ttdeci">std::vector&lt; VegetationPresetCommand &gt; commands</div><div class="ttdef"><b>Definition</b> <a href="VegetationPreset_8cpp_source.html#l00096">VegetationPreset.cpp:96</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1PresentationProjector_html"><div class="ttname"><a href="classeve_1_1tactics_1_1PresentationProjector.html">eve::tactics::PresentationProjector</a></div><div class="ttdoc">Projects authoritative events into bounded, revertible presentation intents.</div><div class="ttdef"><b>Definition</b> <a href="Presentation_8h_source.html#l00163">Presentation.h:163</a></div></div>
+<div class="ttc" id="aclasseve_1_1tactics_1_1PresentationProjector_html_af8a188d894db8ad9c739cd6bf8ce2be6"><div class="ttname"><a href="classeve_1_1tactics_1_1PresentationProjector.html#af8a188d894db8ad9c739cd6bf8ce2be6">eve::tactics::PresentationProjector::project</a></div><div class="ttdeci">Result&lt; std::vector&lt; PresentationCommand &gt; &gt; project(const BattleEvent &amp;event, const BattleCommand *command, const PresentationFrame &amp;frame) const</div><div class="ttdoc">Project one authoritative event into presentation commands.</div><div class="ttdef"><b>Definition</b> <a href="Presentation_8cpp_source.html#l00072">Presentation.cpp:72</a></div></div>
+<div class="ttc" id="astructeve_1_1tactics_1_1PresentationFrame_html"><div class="ttname"><a href="structeve_1_1tactics_1_1PresentationFrame.html">eve::tactics::PresentationFrame</a></div><div class="ttdoc">What the projector knows about the battle beyond the event itself.</div><div class="ttdef"><b>Definition</b> <a href="Presentation_8h_source.html#l00148">Presentation.h:148</a></div></div>
+</div><!-- fragment --><p>规则：</p>
+<ul>
+<li><code>never</code> = **持久状态**（<code>destroyed</code>；跨回合的 <code>finished</code> 用 <code>on_round_start</code>）， 其撤销许可为 false；撤销一次持久状态会被拒绝并返回 <code>Unsupported</code>——不允许"撤销一次阵亡" 把视图改成与战局不符。</li>
+<li>瞬时状态必须带 <code>expiresAtTick</code>（0 只用于持久状态），<code>on_expiry</code> 的消费者在超过该 tick 后 必须撤销或丢弃，因此表现层不会留下过期高亮。</li>
+<li>几何信息（<code>from</code>/<code>to</code>/<code>path</code>）来自**事件指向的那条已被接受的命令**，不是从事件里猜的： 事件流只带 <code>sequence</code> 与 <code>type</code>，命令日志才是位移与目标的权威。调用方拿不到命令时， 意图照常产生但**不带几何**（而不是编一个目的地）。</li>
+<li>与表现无关的事件（随机数、objective 结算）投影为**空列表**，这是正常答案。</li>
+<li>全部是值：投影可以在快照/serve 之后逐字节重算，测试与渲染只是两个消费者。</li>
+</ul>
+<p>脚本出口（表现与视线都是**纯查询投影**，所以直接以函数形式暴露，不需要脚本侧状态）：</p>
+<div class="fragment"><div class="line">// 视线感知的射程查询：注册了 ILineOfSightPolicy 就用它，否则用内建网格规则</div>
+<div class="line">local visible = battle.visibleCellsInRange(0, 0, 0, 1, 3, &quot;chebyshev&quot;); // [{x,y,layer}, ...]</div>
+<div class="line">local algo = battle.lineOfSightAlgorithm();                            // 当前实际生效的策略 id</div>
+<div class="line"> </div>
+<div class="line">// 表现意图：从 afterSequence 之后的事件投影，带上显式回退契约</div>
+<div class="line">local intents = battle.presentationIntents(before, 5);   // 5 = 瞬时状态的存活 tick</div>
+<div class="line">// intents.value[i] = {sequence, subject, other, state, from, to, path,</div>
+<div class="line">//                     revision, tick, expiresAtTick,</div>
+<div class="line">//                     revert = {restingState, trigger, sequence}}</div>
+<div class="line">// state  = idle / friendly / selected / finished / targetable / attacking / defending / moving / destroyed</div>
+<div class="line">// trigger = never / on_expiry / on_next_turn / on_round_start</div>
+</div><!-- fragment --><p><code>presentationIntents</code> 的几何来自事件指向的**已接受命令**，所以脚本拿到的 <code>to</code>/<code>other</code> 与仿真一致， 而不是从事件类型猜出来的。</p>
+<h2>视线与掩体策略（C++ 接口，无渲染依赖）</h2>
+<p><code><a class="el" href="LineOfSight_8h.html" title="Injectable line-of-sight and cover policies over the tactical board.">tactics/LineOfSight.h</a></code> 把"能不能看见""这一格有多少掩体"做成**可注入策略 + 具名 capability**， 而不是写进技能结算里——后者正是参考框架的做法，结果是规则无法单测、无法复用、也无法换棋盘形状。</p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> sight = <a class="code hl_function" href="namespaceeve_1_1tactics.html#a9b390cc88bf047721fcf5d16492b3222">eve::tactics::gridLineOfSightPolicy</a>();   <span class="comment">// 内建：按棋盘自身拓扑直线追踪</span></div>
+<div class="line"><span class="keyword">auto</span> cover = <a class="code hl_function" href="namespaceeve_1_1tactics.html#afde99d4ffa1be62ce6d904f614d06520">eve::tactics::gridCoverPolicy</a>();         <span class="comment">// 内建：目标周围/来向的阻挡</span></div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_variable" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a> = sight-&gt;visible(<a class="code hl_variable" href="TacticsPersistence_8cpp.html#afa74608efad845cb4247c533f215f71b">board</a>, <a class="code hl_variable" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="code hl_variable" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>);       <span class="comment">// Result&lt;bool&gt;</span></div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_variable" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a> = cover-&gt;cover(<a class="code hl_variable" href="TacticsPersistence_8cpp.html#afa74608efad845cb4247c533f215f71b">board</a>, attacker, <a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>);   <span class="comment">// Result&lt;CoverLevel&gt;</span></div>
+<div class="ttc" id="aActionNotifyRegistry_8cpp_html_a16c9300acaea4db7696fb24b3802bfa5"><div class="ttname"><a href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a></div><div class="ttdeci">LogicalId target</div><div class="ttdef"><b>Definition</b> <a href="ActionNotifyRegistry_8cpp_source.html#l00151">ActionNotifyRegistry.cpp:151</a></div></div>
+<div class="ttc" id="aMcpArchitectureTools_8cpp_html_a1a0f314681a0bdd1f642ba1855b31a0a"><div class="ttname"><a href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a></div><div class="ttdeci">std::string to</div><div class="ttdef"><b>Definition</b> <a href="McpArchitectureTools_8cpp_source.html#l00021">McpArchitectureTools.cpp:21</a></div></div>
+<div class="ttc" id="aMcpArchitectureTools_8cpp_html_ad1b6861c9cfa34da8ef12c5bb1cf2114"><div class="ttname"><a href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a></div><div class="ttdeci">std::string from</div><div class="ttdef"><b>Definition</b> <a href="McpArchitectureTools_8cpp_source.html#l00021">McpArchitectureTools.cpp:21</a></div></div>
+<div class="ttc" id="aModuleAssembly_8cpp_html_acf4d33ee4cff36f69b924471174dcb11"><div class="ttname"><a href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a></div><div class="ttdeci">int level</div><div class="ttdef"><b>Definition</b> <a href="ModuleAssembly_8cpp_source.html#l00024">ModuleAssembly.cpp:24</a></div></div>
+<div class="ttc" id="aTacticsPersistence_8cpp_html_afa74608efad845cb4247c533f215f71b"><div class="ttname"><a href="TacticsPersistence_8cpp.html#afa74608efad845cb4247c533f215f71b">board</a></div><div class="ttdeci">BoardState board</div><div class="ttdef"><b>Definition</b> <a href="TacticsPersistence_8cpp_source.html#l00153">TacticsPersistence.cpp:153</a></div></div>
+<div class="ttc" id="aTileConfig_8cpp_html_aa54a57ae048476d840caf6d4d2c47aa3"><div class="ttname"><a href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a></div><div class="ttdeci">bool visible</div><div class="ttdef"><b>Definition</b> <a href="TileConfig_8cpp_source.html#l00788">TileConfig.cpp:788</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1tactics_html_a9b390cc88bf047721fcf5d16492b3222"><div class="ttname"><a href="namespaceeve_1_1tactics.html#a9b390cc88bf047721fcf5d16492b3222">eve::tactics::gridLineOfSightPolicy</a></div><div class="ttdeci">std::shared_ptr&lt; ILineOfSightPolicy &gt; gridLineOfSightPolicy()</div><div class="ttdoc">The process-wide built-in line-of-sight policy.</div><div class="ttdef"><b>Definition</b> <a href="LineOfSight_8cpp_source.html#l00182">LineOfSight.cpp:182</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1tactics_html_afde99d4ffa1be62ce6d904f614d06520"><div class="ttname"><a href="namespaceeve_1_1tactics.html#afde99d4ffa1be62ce6d904f614d06520">eve::tactics::gridCoverPolicy</a></div><div class="ttdeci">std::shared_ptr&lt; ICoverPolicy &gt; gridCoverPolicy()</div><div class="ttdoc">The process-wide built-in cover policy (same ownership remarks as above).</div><div class="ttdef"><b>Definition</b> <a href="LineOfSight_8cpp_source.html#l00187">LineOfSight.cpp:187</a></div></div>
+</div><!-- fragment --><p>规则：</p>
+<ul>
+<li>**阻挡读的是格子的 tag**（<code>kSightBlockerTag = "sight_blocker"</code>），不是 <code>passable</code>： "能不能走进去"和"能不能看穿"是两件事（矮墙、烟雾挡视线但不挡路）， 因此视线成为独立事实，且**不需要新的快照版本**。</li>
+<li>追踪只算**两端点之间**的格：站在烟雾里仍能看出去，目标格上的阻挡保护目标但不隐藏它。</li>
+<li>棋盘上**不存在的格按阻挡处理**——没铺格子的地方不是免费射界。</li>
+<li>追踪从**canonical 格序**计算后按查询方向翻转，所以 <code><a class="el" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible(a,b)</a></code> 与 <code><a class="el" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible(b,a)</a></code> 由构造保证一致， 而不是靠两份实现碰巧相同；测试对 5×5 棋盘**全部 625 个有序对**做了对称性扫描（§5.14 的空白）。</li>
+<li>三种拓扑都支持（Square4/Square8 用 supercover 走法，HexAxial 用 cube 直线插值）。</li>
+<li>跨层与不存在的格返回结构化拒绝（<code>Unsupported</code> / <code>NotFound</code>），而不是"看不见"。</li>
+<li>掩体分三档：<code>full</code>（直线被挡，伤害被吸收）、<code>half</code>（目标旁边有阻挡但不在来向上）、 <code>none</code>。"看不见"和"看得见但被吸收"是不同玩法，所以视线与掩体是**两个接口**，不是一个合并结果。</li>
+<li><code>visibleCellsInRange(board, policy, origin, min, max, metric)</code> 把既有 <code>cellsInRange</code> 与视线组合起来 ——正好是填 <code>InteractionContext::targetableCells</code> 需要的那个查询；它**不重新实现射程或视线**， 两个规则各自只有一个所有者。</li>
+<li>换棋盘（例如带自己投影的六边形大地图）时注册自己的 provider：</li>
+</ul>
+<div class="fragment"><div class="line"><span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* capabilityName;   <span class="comment">// &quot;eve.tactics.ILineOfSightPolicy&quot; / &quot;..ICoverPolicy&quot;</span></div>
+<div class="line">eve::cap::provide&lt;eve::tactics::ILineOfSightPolicy&gt;(myPolicy.get());</div>
+</div><!-- fragment --><p>**provider 缺失时 <code>query</code> 返回空指针**，由调用方显式处理，不会有一个静默的默认实现替它回答。</p>
+<h3>让 <code>sensing</code> 的瞄准管线也能用这套视线</h3>
+<p><code>tactics</code> 导入即向 <code>sensing::LineOfSightRouter</code> **认领 <code>Grid2D</code> 与 <code>Grid3D</code>**（<code>TacticsLineOfSightAdapter</code>）， 于是 <code>sensing::TargetingResolver</code> 的 <code>LineOfSightMode::Required</code> 在战棋里真正可用——而世界坐标空间仍归 <code>physics</code>，两者不再按加载顺序互相顶掉。</p>
+<ul>
+<li>适配器**同时只服务一个棋盘**：<code>Tactics</code> 的 attach/detach（C++ 接口，与 physics 注册 World3D 的做法对称） 绑定/解绑；绑定第二个不同战局返回 <code>Conflict</code>，因为"谁生效"必须由调用方明确指定。</li>
+<li>绑定的战局以 **ECS handle 保存、不用指针**：战局被释放后 handle 解析不到，查询返回 <code>Unsupported</code> 而不是读取已释放的棋盘。</li>
+<li>**什么都没绑定**时查询也返回 <code>Unsupported</code>（不是"看不见"）；<code>Unsupported</code> 与"不可见"是两个不同的 可观察结果，瞄准管线据此区分"没有 provider"和"被挡住"。</li>
+<li>阻挡事实就是单元格子上的 <code>sight_blocker</code> tag，与模块自己的射程查询读同一份数据，**不引入第二套阻挡模型**。</li>
+<li><code>blocker</code> 字段保持为空：内建网格策略回答的是"可见性"，不是"谁挡住的"；能识别阻挡者的策略可以自行填充。</li>
+</ul>
+<h2>快照与回放的脚本出口</h2>
+<p>战局可以整份存档、读回并回放——**跨脚本边界的都是 JSON 文本**，因为信封与命令日志都是自描述的 （schema、版本、实例、revision、tick、摘要都在文档里），读的一侧不需要额外的上下文：</p>
+<div class="fragment"><div class="line">local baselineRev = battle.revision();          // 回放日志必须锚定的 revision</div>
+<div class="line">local doc = battle.snapshotJson();              // 完整存档（含摘要），value 是 JSON 字符串</div>
+<div class="line">local log = battle.commandLogJson(baselineRev); // 该 revision 之后被接受的命令（同样是 JSON）</div>
+<div class="line">local algo = battle.snapshotAlgorithm();        // 当前生效的摘要算法 id，可随存档一起记录</div>
+<div class="line"> </div>
+<div class="line">// ...继续打...</div>
+<div class="line"> </div>
+<div class="line">battle.restoreJson(doc.value);                  // 校验摘要 → 解析 → 一次性提交，失败不改状态</div>
+<div class="line">battle.replayJson(log.value);                   // 用 restore 的同一个命令编解码器回放</div>
+</div><!-- fragment --><p>规则：</p>
+<ul>
+<li>**<code>restoreJson</code> 先校验摘要在先、再验证完整候选状态、最后一次性提交**：文档损坏、版本未知、 实例不符、哈希不符、单位缺失都不会留下半恢复的战局。</li>
+<li>**回放日志锚定在它的起点**：<code>commandLogJson(revision)</code> 产出的日志必须以该 revision 为 <code>expectedRevision</code> 开始，否则 <code>replayJson</code> 直接拒绝——把别处接受的命令应用到当前状态上， 是比失败更糟的结果。日志里的 <code>nextSequence</code> 也随命令一起保存，回放会校验它。</li>
+<li>**回放与恢复共用同一个命令编解码器**（命令的记录形状只有一个所有者）， 因此回放不可能与存档格式漂移；<code>restore</code> + <code>replay</code> 之后的快照与直接打出来的快照**逐字节相同**。</li>
+<li><code>snapshotJson</code> / <code>commandLogJson</code> 的输出是**规范 JSON 文本**，可以直接写文件或过网； 脚本不需要理解信封内部结构。</li>
+</ul>
+<p>摘要算法的选择是**可注入、且不伪装**的：</p>
+<ul>
+<li>引擎内建一个摘要实现，其 id 就叫 <code>fnv1a64x2-noncrypto</code>，并如实报告 <code>NonCryptographic</code>——它用于**完整性/身份**校验（发现损坏或错配），**不是安全边界**。</li>
+<li>需要密码学保证时，注册 <code>ISnapshotContentHasher</code> capability 即可；引擎宿主启动时只在 <b>尚无 provider</b> 的情况下注册内建实现（已有 provider 不会被顶掉）。</li>
+<li><code>snapshotAlgorithm</code> 让调用方**观察**当前用的是哪个算法并把它记在数据旁边， 因此"用了弱摘要"是可见事实而不是隐含假设。</li>
+</ul>
+<h2>快照约定</h2>
+<p><code>TacticsPersistence</code> 使用引擎统一的 <code>SnapshotEnvelope</code>，schema 为 <code>tactics:battle</code>、 当前版本为 **6**。快照保存稳定 <code>SubjectRef</code>，不保存 ECS handle。恢复只适用于身份集合相同的 目标战局：实现会先解析并验证完整候选状态，再一次性提交；哈希错误、未知版本、缺失单位或 非法占位均不会修改目标。payload 覆盖棋盘、单位资源/朝向、回合、seed、事件序列、反应栈、 objective 和已接受命令日志。</p>
+<p>版本与迁移（每加一个字段就加一行，且门槛一律写成"该版本及其之后"）：</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">版本   </th><th class="markdownTableHeadNone">新增   </th><th class="markdownTableHeadNone">更早版本的迁移    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">v1   </td><td class="markdownTableBodyNone">棋盘 + 单位 + 回合 + 事件/反应/命令/objective/随机   </td><td class="markdownTableBodyNone">——    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">v2   </td><td class="markdownTableBodyNone"><code>board.edges</code> 有向边集合   </td><td class="markdownTableBodyNone">v1 按"所有方向均未声明"迁移    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">v3   </td><td class="markdownTableBodyNone"><code>policy</code> 由数值枚举改为稳定 id 字符串   </td><td class="markdownTableBodyNone">v1/v2 按冻结映射迁移（<code>0 → side_alternating</code>，<code>1 → initiative</code>）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">v4   </td><td class="markdownTableBodyNone"><code>use_ability</code> 命令种类   </td><td class="markdownTableBodyNone">v3 及更早**不得**携带该种类（<code>ParseError</code>）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">v5   </td><td class="markdownTableBodyNone">单位 <code>charge</code> 与回合 <code>schedule</code>（本轮行动队列）   </td><td class="markdownTableBodyNone">v1–v4 按"充电为 0、名册即队列"迁移    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">v6   </td><td class="markdownTableBodyNone">命令记录的 <code>targetUnit</code> 与 <code>payload</code>   </td><td class="markdownTableBodyNone">v1–v5 按"无目标单位、payload 为空"迁移   </td></tr>
+</table>
+<p><code>charge</code> 只在充电型策略下非零；<code>schedule</code> 是**本轮的行动队列**（名册的子集，按行动顺序）， 不能靠 restore 重算——产生它的充电已经扣掉了，所以它必须随快照保存。命令日志里的 <code>advance</code> 命令与 <code>NoOp</code> 轮一起进入回放基质，因此"空轮"也是可回放的确定性事实。 <code>useAbility</code> 写入的 <code>targetUnit</code> 与 <code>payload</code> 同样进入命令记录：<code>replay</code> 会把它们原样重新声明， 否则读回放日志的效果层会拿到与实时不同的声明。</p>
+<p><code>BattleReplay::commandsFrom</code> 提取指定 revision 之后的命令；<code>replay</code> 会逐条验证 command sequence、 expected revision 和 resulting revision。相同起始快照与命令序列应产生字节相同的最终 payload/hash。</p>
+<p>哈希算法由宿主通过 <code>SnapshotHashProvider</code> 注入；模块不会把非加密散列伪装成安全摘要。</p>
+<h2>确定性规则</h2>
+<ul>
+<li>路径成本使用整数，所有相同成本选择以格坐标稳定排序。</li>
+<li>initiative 相同时以 <code>SubjectRef</code> canonical UUID 排序。</li>
+<li>充电累计在 <code>int</code> 上**饱和**而非回绕（否则排期会不确定）；充电不会为负。</li>
+<li>本轮无人就绪时 phase 不变、状态为 <code>NoOp</code>，轮数与每轮资源刷新照常推进。</li>
+<li>反应候选按 priority、initiative、reactor、action 排序，窗口按 LIFO 处理。</li>
+<li>事件带 command causation/correlation；嵌套反应沿根 command correlation 串联。</li>
+<li>命令、快照和跨域事件只使用稳定身份，不跨帧保存裸指针。</li>
+</ul>
+<p>可运行示例位于 <code>examples/tactics/</code>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

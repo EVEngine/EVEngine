@@ -1,0 +1,235 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 截面旋转器皿生成器</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">截面旋转器皿生成器</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>截面旋转器皿生成器</h1>
+<p><code>mesh.vessel</code> 将径向截面绕 Y 轴旋转，生成有内外壁、实心底及圆口沿的 CPU 三角网格。单位与场景一致，底面 Y=0。支持花盆 <code>planter</code>、缸 <code>jar</code>、碗 <code>bowl</code>、盘 <code>plate</code>、碟 <code>saucer</code>、直筒 <code>cylinder</code>。</p>
+<h2>EveScript</h2>
+<div class="fragment"><div class="line">local pr = procgen.newParams();</div>
+<div class="line">if (!pr.ok) throw pr.status.summary;</div>
+<div class="line">local p = pr.value;</div>
+<div class="line">p.setString(&quot;shape&quot;, &quot;jar&quot;);</div>
+<div class="line">p.setFloat(&quot;vesselHeight&quot;, 1.5);</div>
+<div class="line">p.setFloat(&quot;radius0&quot;, 0.45);</div>
+<div class="line">p.setFloat(&quot;radius1&quot;, 1.2);</div>
+<div class="line">p.setFloat(&quot;radius2&quot;, 1.1);</div>
+<div class="line">p.setFloat(&quot;radius3&quot;, 0.6);</div>
+<div class="line">p.setFloat(&quot;wallThickness&quot;, 0.04);</div>
+<div class="line">p.setFloat(&quot;bottomThickness&quot;, 0.06);</div>
+<div class="line">p.setString(&quot;material&quot;, &quot;celadon&quot;);</div>
+<div class="line">local result = procgen.generateMesh(&quot;mesh.vessel&quot;, p, gfx);</div>
+<div class="line">if (!result.ok) throw result.status.summary;</div>
+<div class="line">// Retain result.value, create Renderable3D, and assign a generated PBR material.</div>
+</div><!-- fragment --><p>外壁为三次 Bézier：<code><a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r(t)</a>=(1-t)^3 radius0 + 3(1-t)^2 t radius1 + 3(1-t)t^2 radius2 + t^3 radius3</code>，<code><a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y(t)</a>=vesselHeight*t</code>。四个控制半径与高度 缺省或为 0 时采用器形预设；其他无效值报错。可生成鼓腹、收口、直壁、外撇等轮廓。 <code>curveSegments</code> 默认 48，范围 4–256；<code>radialSegments</code> 默认 96，范围 3–512。</p>
+<p><code>wallThickness</code> 默认 0.045，是同一曲线参数位置的**径向偏移**，不是沿法线的 恒定厚度；内壁高度从 <code>bottomThickness</code>（默认 0.05）到 <code>vesselHeight</code>。 口沿以半径 <code>wallThickness/2</code> 的半圆连接，因此总高额外增加半个壁厚。 壁厚必须小于所有控制半径；底厚必须小于高度。自交截面会被拒绝，失败不覆盖旧网格。 当前不生成排水孔、把手或非旋转对称装饰。</p>
+<h2>自定义完整截面（C++）</h2>
+<p><code>revolveVesselSection(section, radialSegments)</code> 接受自己采样的任意折线截面， 可由多段 Bézier、样条或手工轮廓生成。顺序是底面轴点、外壁、口沿、内壁、内底轴点， 在 <code>(radius,height)</code> 平面逆时针，沿轴闭合；中间点必须离开轴。不允许自交、重复边或 反向截面。返回 <code>Result&lt;MeshBuild&gt;</code>，失败码为 <code>InvalidArgument</code>，消息前缀 <code>VesselSectionInvalid</code>。输入仅在调用期间借用，输出独立拥有数据；无回调，可重入。 没有 ECS、Link、持久化协议或随机状态。时间无关；跨平台三角函数允许浮点误差。 CPU 生成与 GPU 上传分两步，复杂度为 O(P² + P×S)，应生成后复用，不应每帧生成。</p>
+<h2>材质</h2>
+<p>五套纹理同时注册为 <code>tex.*</code> 和 <code>pbr.*</code>：<code>terracotta</code>（粗糙红陶）、 <code>glazed_ceramic</code>（蓝釉陶瓷）、<code>porcelain</code>（白瓷）、<code>celadon</code>（开片青瓷）、<code>stoneware</code>（棕色粗陶瓦罐）。 PBR 输出包含 albedo、normal、roughness、metallic、height、AO；均为非金属， 每类材质使用独立表面模型：红陶的随机气孔和砂粒、蓝釉的斑驳与流釉、 白瓷的细微橘皮、青瓷的 Voronoi 开片、粗陶的窑烧色斑与拉坯纹。 同一个高度场同步生成颜色、法线、粗糙度和 AO，凹陷处颜色较深、粗糙度较高。 釉裂仅影响表面贴图，不切开网格，也不模拟真实烧制过程。</p>
+<p><code>Params.setSeed</code> 决定随机分布，相同 seed 与参数可重复生成；更换 seed 可获得 不同表面。示例为每件器皿使用不同 seed，纹理提升至 512×512、64 色阶。 可通过 <code>setSize</code>、<code>scale</code>、<code>normalStrength</code>、<code>roughnessLow/High</code> 调整精度、 纹理尺度、凹凸强度及光泽；不要每帧重新生成。正方形纹理与整数 <code>scale</code> 下，无缝模式沿 U/V 周期平铺，包括法线的环绕采样；非整数尺度不保证周期闭合。 <code>material=auto</code> 为花盆推荐陶土、其他器形推荐白瓷；CPU 网格 metadata <code>materialRecipe</code> 保存推荐 ID，不创建渲染资源。</p>
+<p>使用 <code>procgen.applyPbrRecipeDefaults</code> 然后 <code>procgen.generatePbrMaterial</code> 生成对应材质； 检查每个 Result。示例将 albedo、normal、roughness 分别打包成双层图集，供高度混合 shader 同步采样。 metallic、height、AO 仍保留在生成数据中；该示例的非金属 shader 没有额外绑定这些通道。 资源与实体应在应用层保留至最后一次绘制完成。见 <code>examples/pottery</code>。</p>
+<p>现有 MeshRecipeRegistry 的 bool/error 回调仅作为兼容注册适配；内部构建使用 Result&lt;MeshBuild&gt;，公共 C++ 截面 API 同样返回 Result，不引入新的 lastError 状态。</p>
+<h3>实物参考</h3>
+<ul>
+<li><a href="https://theme.npm.edu.tw/exh104/Celadons/en/page-4.html">故宫博物院：青瓷的开片</a>：不规则釉裂及染色裂纹。</li>
+<li><a href="https://www.clevelandart.org/print/art/1946.96.b">Cleveland Museum of Art: Stoneware Jar (lid)</a>：斑驳釉色、颗粒与露胎。</li>
+<li><a href="https://collections.lacma.org/object/70079">LACMA: Covered Jar with Crackle Glaze</a>：釉面开片的器皿实例。</li>
+</ul>
+<p>这些参考用于选择可程序化的视觉特征；本实现不复制藏品纹样或使用其照片作贴图。</p>
+<h2>按局部高度混合材质的 Shader</h2>
+<p><code>examples/pottery/shaders/pottery_height.{vert,frag}</code> 是可直接复用的静态 Mesh3D 着色器，随示例提交预编译 SPIR-V，不需要运行时 GLSL 编译器。默认以随机红陶 作为底层，以每件器皿选择的材质作为上层：底足露胎、器身逐渐施釉、口沿积釉。 颜色、切线法线和粗糙度共用同一混合权重，口沿略微变深并降低粗糙度。</p>
+<p>顶点阶段传递局部坐标，脚本从 <b>实际生成网格</b> 测量 minimumY / heightRange， 不重复维护各器形高度表。模型平移、旋转、非均匀缩放后，区域仍附着在器皿上。 按整个实心网格高度归一化，内外壁处在同一局部高度时使用相同的分层规则。 噪声在局部三维位置采样，因此不会沿圆周 UV 接缝突然跳变。</p>
+<p>每件器皿拥有独立 shader 参数；所有纹理、材质和 shader 由示例持有至绘制结束。 生成、图集拼接与上传只在初始化执行；逐帧只更新相机。<code>H</code> 键循环切换正常材质、 混合权重诊断、归一化高度诊断；空格暂停/恢复相机环绕。shader 参数修改只在输入事件发生时提交。</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Uniform   </th><th class="markdownTableHeadNone">语义    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">minimumY / heightRange   </td><td class="markdownTableBodyNone">从实际 CPU 网格测得的最低点与总高    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">baseEnd   </td><td class="markdownTableBodyNone">露胎到施釉的归一化高度，示例按器形设置    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">blendWidth   </td><td class="markdownTableBodyNone">过渡半宽，默认 0.07    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">rimStart   </td><td class="markdownTableBodyNone">口沿积釉起点，默认 0.91    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">noiseAmount / noiseScale / seed   </td><td class="markdownTableBodyNone">不规则边界的扰动幅度、局部空间频率与随机种子    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">rimDarkening / rimStrength   </td><td class="markdownTableBodyNone">积釉压色程度与作用强度；粗陶的作用较弱    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">debugView   </td><td class="markdownTableBodyNone">0 正常、1 权重、2 局部高度   </td></tr>
+</table>
+<p>图集每层有一像素环绕边框，采用双线性、无 mip 采样以防止跨层渗色；此布局面向 近距离材质展示。颜色、法线、粗糙度图集分别使用现有 Mesh3D binding 1、2、6。 **binding 6 在本 shader 中承载粗糙度，不是位移高度图**。法线在切线空间归一化 混合后再转换到世界空间，粗糙度直接参与非金属 GGX 高光。 这是示例自己的直接光/环境光着色路径，标准材质路径与其它示例不受影响。</p>
+<p>重编译并验证（SDK bin 在 PATH 中）：</p>
+<div class="fragment"><div class="line">glslc shaders/pottery_height.vert -o shaders/pottery_height.vert.spv</div>
+<div class="line">glslc shaders/pottery_height.frag -o shaders/pottery_height.frag.spv</div>
+<div class="line">spirv-val shaders/pottery_height.vert.spv</div>
+<div class="line">spirv-val shaders/pottery_height.frag.spv</div>
+</div><!-- fragment --><p>在 <code>examples/pottery/</code> 目录执行上述命令。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

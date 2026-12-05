@@ -1,0 +1,358 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 对话与剧情（Dialogue）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">对话与剧情（Dialogue）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>对话与剧情（Dialogue）</h1>
+<p><b>脚本入口：</b> <code>eve.Dialogue()</code></p>
+<p>视觉小说式对话舞台：角色注册、打字机台词、选项分支、口型（lip-sync）、表情与 动作转发。**剧情继续用 Squirrel 写**（函数 / generator），不发明第二套 DSL。 文案可走 <code>i18n</code> 翻译表。</p>
+<p><b>AI 生图尺寸：</b> 立绘 / 背景不要自拟比例。asset kit <code>visual-novel.dialogue</code> 约定 立绘源图 **1024×1536**（2:3，透明 PNG，显示 256×384）、背景 **1920×1080**（16:9）。 MCP <code>eve_asset_kit_get</code>，或 <a href="https://github.com/EVEngine/EVEngine/blob/dev/cmake/sdk/asset-kits/README.md"><code>cmake/sdk/asset-kits/</code></a>。</p>
+<h2>基本用法</h2>
+<div class="fragment"><div class="line">dlg &lt;- eve.Dialogue();</div>
+<div class="line">dlg.registerCharacter(&quot;alice&quot;, &quot;爱丽丝&quot;);</div>
+<div class="line">dlg.bindAvatar(&quot;alice&quot;, aliceAv);       // Avatar 实例</div>
+<div class="line">dlg.show(&quot;alice&quot;, &quot;left&quot;);              // 舞台槽位 left|center|right</div>
+<div class="line">dlg.say(&quot;alice&quot;, &quot;你好，冒险者。&quot;);</div>
+<div class="line">dlg.update(dt);                         // 每帧驱动打字机</div>
+<div class="line">if (dlg.isWaitingAdvance()) dlg.advance();</div>
+</div><!-- fragment --><h2>目标导向指南</h2>
+<h3>带选项的剧情分支</h3>
+<div class="fragment"><div class="line">dlg.clearChoices();</div>
+<div class="line">dlg.addChoice(&quot;yes&quot;, &quot;接受委托&quot;);</div>
+<div class="line">dlg.addChoice(&quot;no&quot;, &quot;再想想&quot;);</div>
+<div class="line">dlg.presentChoices();</div>
+<div class="line">// 每帧：if (dlg.isWaitingChoice() &amp;&amp; 按下1/2) dlg.selectChoice(index);</div>
+<div class="line">if (dlg.getSelectedChoiceId() == &quot;yes&quot;) { /* 分支 A */ }</div>
+</div><!-- fragment --><h3>用 generator 写整段剧情</h3>
+<p><code>dlg.say(...)</code> 后 <code>yield "wait"</code>，选项阶段 <code>yield "choice"</code>——驱动循环消费 generator 的 yield 值。完整可运行示例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/dialogue/main.nut"><code>examples/dialogue</code></a>（含 i18n + 口型 + Avatar）。</p>
+<h2>绑定与行为说明</h2>
+<h3><code>Dialogue</code>（模块）</h3>
+<ul>
+<li><code>getName()</code>：模块名（"Dialogue"）。</li>
+<li>角色：<code>registerCharacter(id, displayName)</code>、<code>hasCharacter</code>、<code>getDisplayName</code>、 <code>getCharacterCount</code>、<code>getCharacterId</code>、<code>bindAvatar(id, avatar)</code>、<code>getAvatar(id)</code>。</li>
+<li>舞台：<code>show(id, slot)</code>、<code>hide</code>、<code>isShown</code>、<code>getSlot</code>、<code>setSlotX/getSlotX</code>、 <code>setExpression</code>、<code>setMotion</code>、<code>syncStage()</code>。</li>
+<li>台词：<code>say(speakerId, text)</code>、<code>narrate(text)</code>、<code>setTypeSpeed/getTypeSpeed</code>、 <code>getSpeakerId/getSpeakerName/getFullText/getVisibleText/getPhase</code>。</li>
+<li>口型：<code>setLipSyncEnabled/isLipSyncEnabled</code>、<code>setLipSyncParameter/getLipSyncParameter</code>、 <code>setLipSyncAmplitude/getLipSyncAmplitude/getLipSyncValue</code>。</li>
+<li>选项：<code>clearChoices/addChoice(id, label)/presentChoices/isWaitingChoice</code>、 <code>getChoiceCount/getChoiceId/getChoiceLabel/selectChoice/getSelectedChoiceId</code>。</li>
+<li>变量：<code>setVar/getVarType/getVarInt/getVarFloat/getVarBool/getVarString/hasVar/clearVar/clearVars</code>。</li>
+<li>条件：<code>registerCondition(name, fn)/unregisterCondition/evalCondition</code>。</li>
+<li>台词池运行时：pool 内容只由 <code>DialogueFlow.loadDnutChecked/loadDnutFileChecked</code> 的统一工作区提交； <code>getCurrentLineId/getCurrentLineMeta/getCurrentLineTags</code>。</li>
+<li>驱动：<code>update(dt)</code>、<code>reset()</code>。</li>
+</ul>
+<h3><code>DialogueUX</code>（默认呈现辅助）</h3>
+<p>构建包含 <code>dialogue</code> 时，根表同时提供 <code>dialogueUX</code>。它不强制使用某一种 UI， 但为官方 <code>DefaultDialogueUI</code> 和自定义 UI 保存一致的呈现状态：</p>
+<ul>
+<li>历史：<code>record</code>、<code>clearHistory</code>、<code>getHistoryCount</code>、 <code>getHistoryLineId/getHistorySpeaker/getHistoryText</code>。</li>
+<li>富文本：<code>plainText</code> 去除 <code>[pause]</code>、<code>[speed]</code>、<code>[color]</code>、<code>[shake]</code> 控制标签； <code>getTextActionCount</code> 返回控制动作数。</li>
+<li>自动播放：<code>setAutoMode/isAutoMode</code>、<code>setAutoDelay/getAutoDelay</code>、 <code>updateAuto(dt, voicePlaying)</code>、<code>resetAutoTimer</code>。</li>
+<li>跳过：<code>setSkipMode("off"|"read"|"all")</code>、<code>getSkipMode</code>、 <code>markRead/isRead/shouldSkip</code>。</li>
+</ul>
+<p><code>make_default_dialogue_ui(dialogue, dialogueUX, ui)</code> 创建可直接挂载的默认 UI； 调用返回对象的 <code>mount()</code>、每帧 <code>update(dt)</code> 和 <code>render()</code> 即可。项目可以完全替换 这个脚本视图，而继续复用 <code>DialogueUX</code> 的历史、已读和自动推进状态。</p>
+<h3>皮肤、显示位置与脚本绘制</h3>
+<p><code>DefaultDialogueUI</code> 随引擎启动脚本一起打包，不需要游戏引用源码目录。 Dialogue 只拥有台词、打字进度和选项；视图仅保存可丢弃的显示配置。 因此切换视图时调用 <code>setPresentation(options)</code> 和 <code>mount()</code>，不调用 <code>dlg.reset()</code>。</p>
+<div class="fragment"><div class="line">local view = make_default_dialogue_ui(dialogue, dialogueUX, ui, &quot;conversation&quot;);</div>
+<div class="line">// Keep the image decoder/provider alive while using image-backed UI skins.</div>
+<div class="line">local skinImages = eve.Image();</div>
+<div class="line">view.setPresentation({</div>
+<div class="line">    skin = &quot;skins/moonlight.9.png&quot;,</div>
+<div class="line">    x = 40.0, y = 330.0, width = 864.0, height = 184.0,</div>
+<div class="line">    hint = &quot;Space: continue&quot;</div>
+<div class="line">});</div>
+<div class="line">view.mount();</div>
+<div class="line">// Update after dialogue.update(dt). Consume clicks before rebuilding the view.</div>
+<div class="line">local selected = view.consumeChoice(); // -1 means no choice click</div>
+<div class="line">if (selected &gt;= 0) {</div>
+<div class="line">    if (dialogue.selectChoice(selected)) resumeStory();</div>
+<div class="line">} else if (view.update(dt, voicePlaying)) {</div>
+<div class="line">    resumeStory(); // UX auto/skip already advanced Dialogue once.</div>
+<div class="line">}</div>
+<div class="line">view.render(); // Call once in the frame&#39;s rendering phase.</div>
+</div><!-- fragment --><ul>
+<li><code>skin</code> 使用现有 UI 的原始 Android <code>.9.png</code> 支持：一像素透明标记框， 上／左黑线标记拉伸区，下／右黑线标记内容区。每条边只支持一段连续标记， 不接受 Android 编译后的二进制 nine-patch。角不随面板拉伸，文字在内容边距内布局。 无效资源会抛出包含路径的错误，不替换已挂载的 UI 树；修正配置后重新 <code>mount()</code>。</li>
+<li>省略 <code>skin</code> 使用透明布局容器，不带窗口标题栏。<code>x/y</code> 是 UI 屏幕像素位置； <code>width</code> 控制文字换行，皮肤的 <code>height</code> 控制内容滚动区域。 默认按钮按实际选项数量生成，没有八项上限。</li>
+<li><code><a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout(frame)</a></code> 可逐帧返回 <code>{x, y}</code>，用于说话人气泡或跟随世界投影点。 投影、屏幕边缘约束由游戏决定。尺寸改变时重新挂载。</li>
+<li><code>drawBackground(frame)</code> 在标准 UI 渲染前同步执行，适合用 <code>gfx</code> 画动态边框、 波形、尾巴或入场效果；文字与可点击选项仍由 UI 负责。</li>
+<li><code><a class="el" href="MeshVfxRenderBatch_8cpp.html#a90ba9e50cca44205ade0c723c61f20ad">draw(frame)</a></code> 接管整个绘制过程，不调用默认 UI 渲染；此时可传 <code>uiInstance = null</code>。 自定义绘制器负责字体、换行、选项绘制、命中测试及键盘／触屏输入。 <code>consumeChoice()</code> 在此模式返回 -1，游戏将自己的输入交给 Dialogue。</li>
+</ul>
+<div class="fragment"><div class="line">view.setPresentation({</div>
+<div class="line">    draw = function(frame) {</div>
+<div class="line">        paintSpeechBubble(frame.speakerId, frame.speaker, frame.text);</div>
+<div class="line">        foreach (choice in frame.choices)</div>
+<div class="line">            paintChoice(choice.index, choice.id, choice.label);</div>
+<div class="line">    }</div>
+<div class="line">});</div>
+<div class="line">view.mount();</div>
+</div><!-- fragment --><p><code>frame</code> 是独立快照，字段为 <code>speakerId/speaker/text/typing/waitingAdvance/idle/choices</code>； <code>choices</code> 包含 <code>index/id/label</code>。文字已通过 <code>DialogueUX.plainText</code> 去掉控制标签。 回调修改快照不会修改剧情；需要富文本效果的绘制器可直接查询 Dialogue/DialogueUX。 <code>draw</code> 优先于 <code>drawBackground</code> 与 <code>layout</code>。回调异常直接传播，不能静默吞掉。</p>
+<p>所有视图操作及回调在游戏主线程同步执行，不持有引擎锁；回调不得递归调用视图生命周期方法。 游戏拥有 Dialogue、UX、UI、字体与纹理资源，它们必须覆盖视图使用期。 离开场景调用 <code>unmount()</code> 隐藏宿主并释放回调引用；皮肤缓存仍由 UI 拥有。 不要把视图、回调或 GPU 资源写入剧情存档：恢复后从配置重建视图。 不提供 UI 模块的构建可以只使用 <code>draw</code>，不引入 Dialogue 到 UI/Graphics 的原生依赖。</p>
+<p><code>examples/dialogue</code> 提供月夜圆角皮肤、信笺边框皮肤与脚本通讯面板；按 4／5／6 切换，保留当前台词和选项。选项支持鼠标按钮与原有数字键。 皮肤源码位于 <code>examples/dialogue/skins/generate.py</code>，可确定性重新生成。</p>
+<h3><code>DialogueVoice</code>（语音与音频口型）</h3>
+<p>根表 <code>dialogueVoice</code> 管理按 <code>lineId + locale</code> 定位的语音。项目先用 <code>sound.newSoundDataFromFile</code> 与 <code>audio.newSource</code> 创建 Source，再调用 <code>bindSource(lineId, locale, source)</code>；无音频设备的测试也可用 <code>registerClip(lineId, locale, duration, envelopeCsv)</code> 注册时长和振幅轨。</p>
+<ul>
+<li>资产：<code>registerClip</code>、<code>bindSource</code>、<code>hasClip</code>、<code>clear</code>。</li>
+<li>播放：<code>play(lineId, locale)</code>、<code>stop</code>、<code>update(dt)</code>、<code>isPlaying</code>、 <code>getTime/getDuration/getCurrentLineId</code>。</li>
+<li>自动推进：<code>shouldAutoAdvance()</code> 在语音达到结尾后返回 true。</li>
+<li>口型：<code>getAmplitude()</code> 读取预计算振幅包络，采样率由 <code>setEnvelopeRate/getEnvelopeRate</code> 控制。可把返回值传给 Avatar 参数。</li>
+</ul>
+<p>locale 精确匹配失败时回退到空 locale 的默认语音。Source 的生命周期仍由游戏持有， 切换台词或销毁 <code>DialogueVoice</code> 时会停止当前 Source。</p>
+<h3><code>DialogueFlow</code>（参数化流程与内容工具）</h3>
+<p><code>dialogueFlow</code> 将 <code>.dnut</code> 中的 <code>conversation</code> 块编译为带稳定 node ID 的资产，并用 可保存的显式 Runner 执行。台词池与 conversation 块可以共存于同一文件。</p>
+<div class="fragment"><div class="line">schema &quot;eve.dnut&quot;</div>
+<div class="line">version 1</div>
+<div class="line">conversation common.greeting version=1 entry=decide {</div>
+<div class="line">parameter speaker string required</div>
+<div class="line">parameter listener string required</div>
+<div class="line">parameter location string required</div>
+<div class="line">node decide branch {</div>
+<div class="line">route friendly when=&quot;score(speaker, listener, location) &gt;= threshold(speaker.personality)&quot; target=friendly</div>
+<div class="line">route formal target=formal</div>
+<div class="line">}</div>
+<div class="line">node friendly line speaker=speaker pool=greeting.friendly i18n=dialogue.greeting.friendly next=end</div>
+<div class="line">node formal line speaker=speaker text=&quot;Good day, {listener.name}.&quot; next=end</div>
+<div class="line">node end end</div>
+<div class="line">}</div>
+</div><!-- fragment --><p><code>command</code> 节点和 <code>choice</code> route 可重复声明结构化世界状态变更，例如 <code>mutation(subject="player", key="quest.accepted", kind="set", value=true, persistent=true)</code>。 <code>kind</code> 支持 <code>set/remove/addTag/removeTag/addNumber</code>；未知字段、缺失 subject/key、类型错误以及 不适用于该 kind 的 value 都是编译错误，不会降级或静默忽略。</p>
+<ul>
+<li>内容：<code>loadDnutChecked/loadDnutFileChecked</code>、<code>importYarnChecked/importTweeChecked</code>、<code>clear</code>、 <code>getConversationCount()</code>、<code>getConversationId(index)</code>、<code>hasConversation</code>；失败详情通过诊断查询 API 获取。</li>
+<li>外部格式：Yarn Spinner 节点和 Twine Twee 3 passages 会转换为相同的稳定节点模型； 角色前缀、参数占位符、双向 Twine 链接、Yarn shortcut options、<code>jump/stop/wait/call/set</code> 命令以及 <code>#line:/#voice:</code> 标签都会保留，并进入统一的引用校验流程。Twee 的 <code>StoryTitle/StoryData</code> 元数据 passages 会自动忽略。</li>
+<li>校验：<code>getDiagnosticCount</code>、<code>getDiagnosticSeverity/getDiagnosticCode/getDiagnosticPath/getDiagnosticLine/getDiagnosticColumn/getDiagnosticAssetPath/getDiagnosticMessage</code>；编译检查 重复或缺失 ID、无效引用，并报告不可达节点。</li>
+<li>工具链：相同 source ID、相同内容的 <code>loadDnutChecked</code> 会命中内存增量缓存， <code>getLastLoadChanged()</code> 可判断是否重编译；<code>removeSourceChecked(path)</code> 卸载该来源产生的资产； <code>lintAllChecked()</code> 批量检查全库并验证跨文件 call；<code>renameConversationChecked/renameNodeChecked</code> 自动改写引用， 同时提升资产版本以显式拒绝不兼容的旧执行游标。</li>
+<li>热重载：<code>reloadDnutChecked(source, sourceId)</code> 在临时工作区编译并执行全库跨文件引用校验； 编译、引用校验或活动游标迁移任一失败时，会保留旧资产和旧执行位置。成功时则结合 <code>registerMigrationChecked</code> 恢复当前对话和全部调用栈。普通 <code>loadDnutChecked</code> 仍允许按任意顺序初次 装入互相引用的文件，全部装入后用 <code>lintAllChecked()</code> 做一次完整校验。</li>
+<li>本地化：<code>exportLocalizationCsv()</code> 返回带 conversation/node 稳定 ID、i18n key、 speaker、源文和 voice key 的 RFC4180 CSV。</li>
+<li>回导与配音：<code>importLocalizationCsvChecked(csv, defaultLocale)</code> 接受 <code>i18n_key/locale/translation</code> 以及可选的 <code>voice/status/duration</code> 列；<code>setLocale/getLocale</code> 控制当前语言，读取当前 <code>getText/getVoice</code> 时按精确 locale、语言代码、默认 locale 依次回退。 <code>exportMissingLocalizationCsv(locale)</code> 生成待翻译清单， <code>exportVoiceRecordingCsv(locale)</code> 生成并可再次回导的录音清单，包含角色、源文、译文、 voice key、录制状态和时长；当前行可用 <code>getVoiceStatus/getVoiceDuration</code> 读取回导结果， 将时长直接交给 <code>dialogueVoice.registerVoice</code> 即可驱动语音结束自动推进。</li>
+<li>内容包提交前可调用 <code>validateLocalization(i18n, locale)</code>，逐节点验证 <code>i18n</code> 引用在指定 精确语言中存在；该检查故意不接受默认语言回退，并返回结构化 Result 和节点路径。</li>
+<li>执行：产品路径使用 <code>startChecked(id, bindings)</code>、<code>advanceChecked()</code> 和 <code>select(routeId)</code> 的 结构化 Result；<code><a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start(id, bindings)</a></code> / <code>advance()</code> 仅作兼容投影；<code>isActive/isBlocked</code>、 <code>getActiveConversationId/getNodeId/getNodeKind</code>。</li>
+<li>异步命令：command handler 返回 blocked 后，用 <code>getPendingCommandRequestId()</code> 保存当前稳定 request ID；完成时调用 <code>resumeCommandChecked(requestId, value)</code>。错误、过期或重复的 ID 会返回结构化冲突诊断且不移动游标；等待命令期间 <code>advanceChecked()</code> 不会越过该节点。</li>
+<li>当前节点：<code>getSpeaker/getText/getPool/getI18nKey/getVoice</code>、 <code>getRouteCount/getRouteId/getRouteText</code>。route ID 是稳定控制标识，显示文本与 i18n key 独立。</li>
+<li>手动异步桥：<code>setManualCommandMode(true)</code> 让没有原生 handler 的 command 明确进入 blocked， 供脚本在外部工作完成后用 <code>resumeCommandChecked</code> 恢复；关闭后缺失 handler 仍是运行错误。</li>
+<li>复杂条件：<code>setExpressionEvaluatorChecked(fn)</code> 注册纯计算函数，fn 接收 <code>{ expression, bindings, locals }</code> 并返回 bool 或结构化值； <code>clearExpressionEvaluator</code> 解除注册。表达式文本不会被编译器限制成简单比较式。</li>
+<li>脚本存档：<code>captureStateJsonChecked()</code> 返回包含 JSON 的结构化 Result； <code>restoreStateJsonChecked(json)</code> 恢复当前节点、参数、局部值、pending command 和完整调用栈。 资产升级后用 <code>registerMigrationChecked(oldAssetId, oldVersion, currentAssetId, nodeMap)</code> 显式登记迁移，其中 <code>nodeMap</code> 是逗号分隔的 <code>old:new</code> 对；未改名的稳定节点无需列出。 迁移会事务式覆盖当前帧和全部调用帧，任何缺失规则或目标节点都会拒绝恢复； <code>clearMigrations()</code> 清除规则。</li>
+<li>参数化文本：本地化回退完成后，<code>getText()</code> 会以 locals 优先、bindings 次之的顺序 渲染 <code>{speaker.name}</code> 等路径；支持 <code>{path??fallback}</code>，以及 <code>|upper</code>、<code>|lower</code>、 <code>|capitalize</code> 修饰。找不到且没有默认文本的占位符会原样保留，便于内容 QA 发现缺参。</li>
+<li>人物语气：<code>addToneRule(expression, prefix, suffix, find, replacement)</code> 添加有序规则； expression 复用 <code>setExpressionEvaluatorChecked</code>，因此可以读取人物性格、关系、疲劳或剧情状态， 对渲染后的文本加前后缀或做词语替换。多个命中规则依次叠加， <code>clearToneRules()</code> 可在场景或角色配置切换时清空。</li>
+<li>发布给 MCP / 玩法协议：<code>publishGameplay(instanceId, ownerId)</code> 把本运行器交给共享玩法协议 （<code>eve_gameplay</code> 工具的 <code>observe/actions/submit/advance/events</code>），返回 <code>{ ok, message }</code>。 <code>instanceId</code> / <code>ownerId</code> 必须是规范持久 id（UUID 文本）。运行器一次只跑一个对话， 所以重复发布返回 <code>conflict</code> 并报出已占用它的实例；<code>unpublishGameplay(instanceId)</code> 取消发布， <code>clearGameplayControls()</code> 一次清空，<code>getGameplayControlCount()</code> 读取当前发布数量（0 或 1）。 发布后的动作词表就是本模块自己的操作：<code>dialogue:start{conversation}</code>、 <code>dialogue:advance</code>、<code>dialogue:select{route}</code>；观察结果给出当前节点、说话人、文本与 **路由词表**（<code>routes</code>），agent 据此挑 route id 而不必猜。自动化启动没有 Squirrel 调用帧， 因此以空绑定表开始（观察结果里 <code>bindings</code> 为 <code>empty</code>），读取 bindings 的条件按"缺失"求值。</li>
+</ul>
+<p>Runner 在 line、choice、wait 和异步 command 边界暂停；C++ API 的 <code>captureStateChecked/restoreStateChecked</code> 保存资产版本、node ID、bindings、locals 和子对话调用栈。</p>
+<h3>用脚本提供世界状态（条件与写入，都不用写 C++）</h3>
+<p>对话的条件求值与状态写入都走"由消费者拥有的"两个契约，它们**都可以由脚本对象回答**：</p>
+<div class="fragment"><div class="line">class WorldState {</div>
+<div class="line">    // 六个问询方法名与接口一致；只需要实现你真正负责的那几类。</div>
+<div class="line">    function state(subject, key) {</div>
+<div class="line">        if (key == &quot;gold&quot;) return goldOf(subject)</div>
+<div class="line">        return null            // null = &quot;这一问不归我&quot;，调用方会继续问下一个 provider</div>
+<div class="line">    }</div>
+<div class="line">    function hasTag(subject, tag) { return tag == &quot;wanted&quot; }   // 布尔；null 表示不拥有</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">class WorldWrites {</div>
+<div class="line">    // 返回值 = 实际改了几条（0 条 → NoOp）；要么整批生效，要么在改动前抛错。</div>
+<div class="line">    function applyStateMutations(payload) {</div>
+<div class="line">        // payload.transactionId / correlationId / causationId</div>
+<div class="line">        // payload.mutations[i] = { subject, key, value, kind = &quot;set&quot;|&quot;remove&quot;|&quot;addTag&quot;|&quot;removeTag&quot;|&quot;addNumber&quot;, persistent }</div>
+<div class="line">        local changed = 0</div>
+<div class="line">        foreach (m in payload.mutations) { if (applyOne(m)) changed += 1 }</div>
+<div class="line">        return changed</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">eve.provider.publishFor(&quot;eve.state.IStateQuery&quot;, &quot;game.world-state&quot;, WorldState())</div>
+<div class="line">eve.provider.publishFor(&quot;eve.state.IStateMutation&quot;, &quot;game.world-writes&quot;, WorldWrites())</div>
+</div><!-- fragment --><ul>
+<li>**查询 provider 不会顶掉别人**：条件求值先问单实现、再按优先级问 listener，第一个给出非空答案的赢。 所以脚本补的是"原生 provider 不拥有的那些键"，<code>null</code> 与"已知 false"是两件事。</li>
+<li>**写入 provider 是单实现槽位**：发布它会顶掉当前实现，并在 <code>eve.log</code> 里留一行 <code>warn</code>。</li>
+<li>失败不静默：查询接口本身没有失败通道（<code>null</code> 的语义是"不拥有"），所以脚本抛错或答案形状不对时 按"不拥有"返回**并计数 + 上报**（C++ 侧 <code><a class="el" href="namespaceeve_1_1dialogue.html#ab5b86c7fc79b5390772aa775923ef71a" title="脚本 state query **失败**（抛错或答案形状不对）的累计次数。">eve::dialogue::scriptStateQueryFailures()</a></code>）；写入的失败 直接以结构化 <code>Result</code> 传出（抛错 = <code>Failed</code>，返回值不是"改了几条" = <code>Rejected</code>），消费方靠它判断 写入成没成功。</li>
+</ul>
+<h3><code>ConversationDocument</code>（可组合编辑数据）</h3>
+<p>引擎不内置固定的对话编辑器。<code>dialogueFlow.newDocument(id)</code> 创建 UI 无关的可变图文档， <code>getDocument(id)</code> 返回运行资产的可编辑副本；项目可用任意 MVVM/UI 组件组合节点列表、 画布、Inspector、诊断面板与游戏内剧情工具。只有 <code>applyDocumentChecked(document)</code> 校验整个工作区 成功后才事务式替换运行资产。</p>
+<div class="fragment"><div class="line">local doc = dialogueFlow.newDocument(&quot;quest.intro&quot;);</div>
+<div class="line">doc.addNode(&quot;welcome&quot;, &quot;line&quot;);</div>
+<div class="line">doc.setEntry(&quot;welcome&quot;);</div>
+<div class="line">doc.setField(&quot;welcome&quot;, &quot;text&quot;, &quot;Welcome, {player.name}.&quot;);</div>
+<div class="line">doc.setField(&quot;welcome&quot;, &quot;next&quot;, &quot;end&quot;);</div>
+<div class="line"> </div>
+<div class="line">// Inspector 不硬编码字段：按 node kind 的 schema 动态生成控件。</div>
+<div class="line">for (local i = 0; i &lt; doc.getFieldCount(&quot;welcome&quot;); ++i) {</div>
+<div class="line">    local key = doc.getFieldName(&quot;welcome&quot;, i);</div>
+<div class="line">    local hint = doc.getFieldKind(&quot;welcome&quot;, i); // string|multiline|node|asset|json</div>
+<div class="line">    // viewModel.addEditor(key, hint, doc.getField(&quot;welcome&quot;, key));</div>
+<div class="line">}</div>
+<div class="line">if (doc.validate()) dialogueFlow.applyDocumentChecked(doc);</div>
+</div><!-- fragment --><ul>
+<li>文档：<code>getId/setId</code>、<code>getVersion/setVersion</code>、<code>getEntry/setEntry</code>、 <code>getParameterCount/getParameter/addParameter/removeParameter</code>。</li>
+<li>节点：<code>getNodeCount/getNodeId/hasNode/addNode/removeNode/renameNode</code>、 <code>getNodeKind/setNodeKind</code>。节点类型为 <code>line|branch|choice|call|command|wait|end</code>。</li>
+<li>反射式 Inspector：<code>getFieldCount/getFieldName/getFieldKind/getField/setField</code>； <code>arguments</code> 字段以 JSON object 编辑，其余字段为字符串或资源/节点引用。</li>
+<li>连线：<code>getRouteCount/getRouteLabel/getRouteTarget/addRoute/setRoute/removeRoute</code>； route 适用于 branch 与 choice，节点改名或删除会同步维护引用。</li>
+<li>结构化诊断：<code>validate</code>、<code>getDiagnosticCount/getDiagnosticSeverity/getDiagnosticCode/getDiagnosticPath</code> <code>/getDiagnosticLine/getDiagnosticColumn/getDiagnosticAssetPath/getDiagnosticMessage</code>。</li>
+<li>Registry 桥接：<code>DialogueFlow.newDocument/getDocument/applyDocumentChecked</code>。文档只是数据类， 不依赖 editor 或 ui 模块，因此同一资产可被桌面编辑器、游戏内工具、自动化生成器和测试复用。</li>
+</ul>
+<h2>生命周期</h2>
+<ul>
+<li>角色注册幂等（重复注册覆盖显示名）；<code>bindAvatar</code> 接受 <code>avatar.newImageAvatar()</code> 等任何 <code>AvatarInstance</code>。</li>
+<li><code>update(dt)</code> 推进打字机/口型/舞台同步；选项选择前先 <code>isWaitingChoice()</code> 判空。</li>
+<li><code>.dnut</code> 只通过 <code>DialogueFlow</code> 的 checked API 编译；pool 与 conversation 共享一次解析、校验和原子提交。 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

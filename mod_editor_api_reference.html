@@ -1,0 +1,272 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: editor：补充绑定参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">editor：补充绑定参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>editor：补充绑定参考</h1>
+<p>本页由当前源码的绑定目录生成，补充主章尚未逐项解释的入口。先读主章的任务流程、 初始化条件和生命周期，再查本页；本页不代表每个设备或平台都已执行这些 API。 <code>dynamic</code> 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。</p>
+<h2>EditorDock</h2>
+<ul>
+<li><code>getRegionSize(region: string)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L546">绑定实现 L546</a>。</li>
+</ul>
+<h2>EditorHost</h2>
+<ul>
+<li><code>autoMount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L793">绑定实现 L793</a>。</li>
+<li><code>exportMcp()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L809">绑定实现 L809</a>。</li>
+<li><code>focusUndoOwner(owner: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L810">绑定实现 L810</a>。</li>
+<li><code>isMounted(owner: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L805">绑定实现 L805</a>。</li>
+<li><code>unmount(owner: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L803">绑定实现 L803</a>。</li>
+</ul>
+<h2>EditorInspector</h2>
+<ul>
+<li><code>addBool(id: string, label: string, value: bool)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L515">绑定实现 L515</a>。</li>
+<li><code>addString(id: string, label: string, value: string)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L516">绑定实现 L516</a>。</li>
+<li><code>clearAllDirty()</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L540">绑定实现 L540</a>。</li>
+<li><code>getBool(id: string)</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L531">绑定实现 L531</a>。</li>
+<li><code>getChoice(id: string)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L535">绑定实现 L535</a>。</li>
+<li><code>getChoicesCsv(id: string)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L537">绑定实现 L537</a>。</li>
+<li><code>getFieldCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L518">绑定实现 L518</a>。</li>
+<li><code>getFieldId(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L520">绑定实现 L520</a>。</li>
+<li><code>getFieldKind(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L519">绑定实现 L519</a>。</li>
+<li><code>getFieldLabel(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L521">绑定实现 L521</a>。</li>
+<li><code>getFloat3X(id: string)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L527">绑定实现 L527</a>。</li>
+<li><code>getFloat3Y(id: string)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L528">绑定实现 L528</a>。</li>
+<li><code>getFloat3Z(id: string)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L529">绑定实现 L529</a>。</li>
+<li><code>getFloatMax(id: string)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L525">绑定实现 L525</a>。</li>
+<li><code>getFloatMin(id: string)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L524">绑定实现 L524</a>。</li>
+<li><code>getFloatStep(id: string)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L526">绑定实现 L526</a>。</li>
+<li><code>getString(id: string)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L533">绑定实现 L533</a>。</li>
+<li><code>isDirty(id: string)</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L538">绑定实现 L538</a>。</li>
+<li><code>pollChangedId()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L541">绑定实现 L541</a>。</li>
+<li><code>setChoice(id: string, value: string)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L536">绑定实现 L536</a>。</li>
+<li><code>setFloat3(id: string, x: float, y: float, z: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L530">绑定实现 L530</a>。</li>
+</ul>
+<h2>GizmoManager</h2>
+<ul>
+<li><code>getBoundEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L484">绑定实现 L484</a>。</li>
+<li><code>getPositionEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L481">绑定实现 L481</a>。</li>
+<li><code>getRotationEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L482">绑定实现 L482</a>。</li>
+<li><code>getScaleEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L483">绑定实现 L483</a>。</li>
+<li><code>isAttached()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L487">绑定实现 L487</a>。</li>
+<li><code>isHovered()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L493">绑定实现 L493</a>。</li>
+<li><code>setBoundEnabled(enabled: bool)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L480">绑定实现 L480</a>。</li>
+</ul>
+<h2>TransformGizmo</h2>
+<ul>
+<li><code>getActiveAxis()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L455">绑定实现 L455</a>。</li>
+<li><code>getBoundsMaxX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L437">绑定实现 L437</a>。</li>
+<li><code>getBoundsMaxY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L438">绑定实现 L438</a>。</li>
+<li><code>getBoundsMaxZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L439">绑定实现 L439</a>。</li>
+<li><code>getBoundsMinX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L434">绑定实现 L434</a>。</li>
+<li><code>getBoundsMinY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L435">绑定实现 L435</a>。</li>
+<li><code>getBoundsMinZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L436">绑定实现 L436</a>。</li>
+<li><code>getHoverAxis()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L456">绑定实现 L456</a>。</li>
+<li><code>getMatrix(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L448">绑定实现 L448</a>。</li>
+<li><code>getPartAxis(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L460">绑定实现 L460</a>。</li>
+<li><code>getPartColorA(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L464">绑定实现 L464</a>。</li>
+<li><code>getPartColorB(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L463">绑定实现 L463</a>。</li>
+<li><code>getPartColorG(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L462">绑定实现 L462</a>。</li>
+<li><code>getPartColorR(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L461">绑定实现 L461</a>。</li>
+<li><code>getPartDirX(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L468">绑定实现 L468</a>。</li>
+<li><code>getPartDirY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L469">绑定实现 L469</a>。</li>
+<li><code>getPartDirZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L470">绑定实现 L470</a>。</li>
+<li><code>getPartLength(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L471">绑定实现 L471</a>。</li>
+<li><code>getPartOriginX(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L465">绑定实现 L465</a>。</li>
+<li><code>getPartOriginY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L466">绑定实现 L466</a>。</li>
+<li><code>getPartOriginZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L467">绑定实现 L467</a>。</li>
+<li><code>getPartRadius(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L472">绑定实现 L472</a>。</li>
+<li><code>getPositionX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L422">绑定实现 L422</a>。</li>
+<li><code>getPositionY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L423">绑定实现 L423</a>。</li>
+<li><code>getPositionZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L424">绑定实现 L424</a>。</li>
+<li><code>getRotationX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L426">绑定实现 L426</a>。</li>
+<li><code>getRotationY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L427">绑定实现 L427</a>。</li>
+<li><code>getRotationZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L428">绑定实现 L428</a>。</li>
+<li><code>getScaleX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L430">绑定实现 L430</a>。</li>
+<li><code>getScaleY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L431">绑定实现 L431</a>。</li>
+<li><code>getScaleZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L432">绑定实现 L432</a>。</li>
+<li><code>getSize()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L420">绑定实现 L420</a>。</li>
+<li><code>getSnapRotate()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L446">绑定实现 L446</a>。</li>
+<li><code>getSnapScale()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L447">绑定实现 L447</a>。</li>
+<li><code>getSnapTranslateX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L443">绑定实现 L443</a>。</li>
+<li><code>getSnapTranslateY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L444">绑定实现 L444</a>。</li>
+<li><code>getSnapTranslateZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L445">绑定实现 L445</a>。</li>
+<li><code>getSpace()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L418">绑定实现 L418</a>。</li>
+<li><code>isHovered()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L454">绑定实现 L454</a>。</li>
+<li><code>setSnapRotate(degrees: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L441">绑定实现 L441</a>。</li>
+<li><code>setSnapScale(s: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L442">绑定实现 L442</a>。</li>
+<li><code>setSnapTranslate(x: float, y: float, z: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L440">绑定实现 L440</a>。</li>
+</ul>
+<h2>接收者见绑定源码</h2>
+<ul>
+<li><code>getName()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L874">绑定实现 L874</a>。</li>
+<li><code>newHost(id: string, title: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L885">绑定实现 L885</a>。</li>
+<li><code>registerAutomatedScriptCommand(id: string, displayName: string, category: string, panelCapability: string, panelContext: string, callback: dynamic)</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/editor/Editor.cpp#L915">绑定实现 L915</a>。</li>
+</ul>
+<p>重建：<code>python3 scripts/generate_binding_contracts.py --json-output eve-api.json</code>， 再运行 <code>python3 scripts/generate_user_api_reference.py --catalogue eve-api.json</code>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

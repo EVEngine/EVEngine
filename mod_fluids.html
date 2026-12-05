@@ -1,0 +1,193 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 流体：选择求解器并维护模拟/表现边界</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">流体：选择求解器并维护模拟/表现边界</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>流体：选择求解器并维护模拟/表现边界</h1>
+<p><b>入口：</b> <code>eve.Fluids()</code>，槽位 <code>fluids</code>；三维完整脚本工作流见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/usr/fluid3d.md">Fluid3D</a>。历史二维入口可能在 Physics facade 中，先查当前 SDK 绑定， 不要假定 Fluid3D 是二维 Fluid 的同名替换。</p>
+<h2>任务一：创建液体与发射器</h2>
+<p>按 Fluid3D 示例从 volumeDefaults 取得受验证的默认描述，再 newVolumeSimulator。 创建 VolumeFluidEmitter，取得 volumeEmissionDefaults，设置 origin/direction、 prototype.life 等字段，在固定模拟 tick 调用 emitter.advance。所有易失败操作先读 result.ok，再取 value；以 admitted 数量和求解器状态确认真的注入了粒子。</p>
+<h2>任务二：表现与失效处理</h2>
+<p>求解器拥有粒子/相状态，屏幕空间 surface renderer 只消费输出。先完成模拟，再同步 表现；渲染器不能反过来改权威粒子位置。液体、气体、颗粒和 multiphase 的参数范围与 质量档按明确 schema 校验，不能把任意巨大粒子数当廉价 setter。</p>
+<p>发射器不保留求解器引用，允许任一实例先销毁，但游戏必须停止后续 advance 调用。 计算在模拟线程，GPU/屏幕表现只能在对应设备 owner 线程。固定 dt、发射种子与命令顺序 决定复现条件；backend 比较需要同样输入与明确容差，不声称不同求解器天然逐位一致。</p>
+<p>性能验证记录粒子数、solver step、邻域/约束成本与 surface 渲染成本，先预热再比较。 完整 Result 示例与对象所有权见 Fluid3D；源码见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/">fluids</a>，性能接线证据见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/test/fluids_volume_profiler.cpp">fluids_volume_profiler.cpp</a>。</p>
+<h2>任务三：浅水方程交互水面</h2>
+<p><code>eve.Fluids().newShallowWater(resX, resZ, cellSize)</code> 创建 GPU 优先的 Saint-Venant 高度场求解器（无加速器时回退 CPU）。权威状态是格子上的水深 <code>h</code> 与水平动量 <code>(hu, hv)</code>；<code>buildSurfaceMesh</code> / 场纹理 / 着色只消费输出，不能回写求解器。</p>
+<p><code>copyFieldToImage(image, velocityScale, depthContrast=0)</code> 把格子打成 RGBA8 <b>数据**场纹理 （宽=<code>resX</code>，高=<code>resZ</code>）：**R</b>=水深（<code>depthContrast&lt;=0</code> 时为 <code>h/maxDepth</code>，否则 crest heat）， <b>G/B</b>=水平速度（0.5 静止），**A**=速率掩码。成品水面应把仿真网格接到透明 <code>gfx.newWater()</code> 着色器（折射 / 深浅 / foam），场纹理只作 debug/图例，不要当湖面 albedo。 <code>copyShadedAlbedoToImage</code> / <code>copyNormalToImage</code> 另写可视化反照率与斜率法线。 <code>buildSurfaceMesh</code> 可选顶点色使用同一套 R/G/B/A 通道语义。</p>
+<p>角色腿部用 <code>setColliderCapsule(label, x, y, z, halfHeight, radius, vx, vy, vz, …)</code> 每帧采样，再 <code><a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step(dt)</a></code>。左键/脚本冲击用 <code>addImpulse</code>。可运行示例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/interactive-shallow-water/">interactive-shallow-water</a>。</p>
+<h2>补充绑定参考</h2>
+<p>参数与接收者见 <a class="el" href="mod_fluids_api_reference.html">源码生成参考</a>，使用前先确认本章的前置条件与生命周期。</p>
+<h2>任务四：把岸坡接入浅水求解</h2>
+<p><code>field.setBed(beds)</code> 接收 <code>resolutionX*resolutionZ</code> 个有限床面高度，按 Z 行、X 列排列。 它复制数组，失败不修改床面。随后调用 <code>field.fillSurface(surfaceY)</code>，按 <code>max(surfaceY-bed,0)</code> 初始化水深并清零动量，高于水位的岸地保持干燥。 两者返回 Result；初始化和重置时执行，不能每帧重灌床面/水位。 <code>fillDepth(depth)</code> 保留原有统一水深语义，不适合在斜坡上建立水平静水面。</p>
+<div class="fragment"><div class="line">requireOk(field.setBed(beds), &quot;shore bed&quot;);</div>
+<div class="line">requireOk(field.fillSurface(0.55), &quot;level lake&quot;);</div>
+</div><!-- fragment --><p>高度与水平动量仍由 ShallowWaterField 单独拥有。CPU 与 GPU 使用相同的静水重构和 侧向压力修正，支持干湿前沿；固定输入与步长的后端对比按容差验证，不承诺逐位相同。 <code>buildSurfaceMesh</code> 的显示增益相对于最后一次填充的每格参考水深，保持斜坡静水面的水平。</p>
+<p><code>interactive-shallow-water</code> 共用同一 <code>pondBed</code> 生成沙床和物理床面；水边的可见范围读取 真实水深，泡沫根据浅水流速、速度收敛和表面坡度生成。泡沫是表现代理，未模拟气泡、 翻卷或三维飞溅；动量回传人物也不在这个单向耦合例子的范围内。</p>
+<p><code>field.syncSurfaceMesh(gfx, mesh, visualHeightGain)</code> 是设备线程上的同步表现桥：先创建 Graphics 网格，再按帧把当前场同步到该网格。调用中临时借用 gfx/mesh，不保存指针，不修改物理状态； 返回 Result，参数或上传失败须检查。成本与网格顶点数线性相关，明显高于点查询，按呈现帧 摊销一次；内部拥有临时几何缓冲，避免 <code>buildSurfaceMesh</code> 的脚本数组导出/再导入成本。 需要 CPU 网格数据的工具仍使用 <code>buildSurfaceMesh</code>，两者分别承担数据导出与渲染同步。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

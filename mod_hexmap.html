@@ -1,0 +1,356 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 六边形立体地图（Hex Map）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">六边形立体地图（Hex Map）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>六边形立体地图（Hex Map）</h1>
+<p><b>脚本入口：</b> <code>hexmap</code>（<code>eve.HexMap</code>，模块槽位 <code>hexmap</code>）</p>
+<p><code>hexmap</code> 是引擎的**可编辑 3D 六边形地图**层：持有尖顶（pointy-top）六边形格网、 按 5×5 分块、按面（terrain / water / river / road）生成 CPU 网格并上传 GPU，同时 提供世界坐标拾取、邻居查询与笔刷编辑。参考实现是 Catlike Coding 的 <a href="https://catlikecoding.com/unity/hex-map/">Hex Map</a> 工程；坐标、高程台地、悬崖、 水面与河道几何均与之一致。</p>
+<h2>布局与常量</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">项   </th><th class="markdownTableHeadNone">值   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">朝向   </td><td class="markdownTableBodyNone">尖顶   </td><td class="markdownTableBodyNone">XZ 平面，+X 向东，+Z 向北，Y 为上    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>outerRadius</code>   </td><td class="markdownTableBodyNone">10   </td><td class="markdownTableBodyNone">六边形外接圆半径    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>innerRadius</code>   </td><td class="markdownTableBodyNone">8.66025404   </td><td class="markdownTableBodyNone"><code>outerRadius * √3/2</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>elevationStep</code>   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">每级高程的世界高度    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>solidFactor</code> / <code>waterFactor</code>   </td><td class="markdownTableBodyNone">0.8 / 0.6   </td><td class="markdownTableBodyNone">实心区与水面内缩因子    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>terracesPerSlope</code>   </td><td class="markdownTableBodyNone">2（<code>terraceSteps</code> = 5）   </td><td class="markdownTableBodyNone">斜坡台地级数    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>kChunkSizeX/Z</code>   </td><td class="markdownTableBodyNone">5 / 5   </td><td class="markdownTableBodyNone">分块尺寸；地图尺寸必须是它的整数倍    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">地面扰动   </td><td class="markdownTableBodyNone">XZ ±4，Y ±1.5   </td><td class="markdownTableBodyNone"><code>HexNoise</code>（种子决定，无需贴图资源）   </td></tr>
+</table>
+<p>偏移坐标到轴坐标：<code>axial = offset - (z/2, 0)</code>（<code>z/2</code> 向下取整）。世界坐标： <code>x = (axialX + 0.5·axialZ) · innerDiameter</code>，<code>z = axialZ · outerRadius · 1.5</code>。 <code>HexCoordinates::fromWorldPosition</code> 是其精确逆变换（含立方体取整修正）。</p>
+<h2>绑定与行为说明</h2>
+<h3><code>HexMetrics</code>（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexMetrics.h">HexMetrics.h</a>）</h3>
+<p>常量与角点/边采样助手：<code>firstCorner</code> / <code>firstSolidCorner</code> / <code>firstWaterCorner</code> / 以及 <code>elevationY</code> / <code>streamBedY</code> / <code>waterSurfaceY</code>。<code>EdgeVertices</code> 是边上 5 个 采样点（v1…v5）。</p>
+<h3><code>HexCoordinates</code>（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexCoordinates.h">HexCoordinates.h</a>）</h3>
+<p>轴坐标 <code>(x, z)</code>，<code>y = -x - z</code>。<code><a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step(direction, distance)</a></code>、<code>distanceTo</code>、 <code>toWorldPosition</code> / <code>fromWorldPosition</code>。</p>
+<h3><code>HexMap</code>（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexMap.h">HexMap.h</a>）</h3>
+<p>值类型格网，<code>reset(cellCountX, cellCountZ, seed)</code> 建立地图（尺寸必须是 5 的倍数）。</p>
+<ul>
+<li>拓扑：<code>contains</code> / <code>indexOf</code> / <code>coordinatesAt</code> / <code>tryGetNeighbor</code> / <code>edgeTypeTo</code></li>
+<li>分块：<code>chunkIndexOf</code> / <code>chunkColumnOf</code> / <code>chunkRowOf</code> / <code>chunkCenter</code> /</li>
+<li>拾取：<code>pickCell(rayOrigin, rayDirection)</code> —— 无碰撞体，改为在候选格高程平面上 迭代求交并二分收敛</li>
+<li>查询：<code>elevation</code> / <code>waterLevel</code> / <code>terrainType</code> / <code>urbanLevel</code> / <code>farmLevel</code> /</li>
+<li>编辑：<code>setElevation</code> / <code>setWaterLevel</code> / <code>setTerrainType</code> / <code>setUrbanLevel</code> /</li>
+<li>笔刷：<code>editElevation</code> / <code>editWaterLevel</code> / <code>editTerrainType</code> / <code>editFeatureLevel</code> （六边形圆盘，<code>collectBrush</code> 可单独枚举）</li>
+</ul>
+<p>跨格约束与参考工程一致：河流只能顺坡或从湖面流出；道路不能跨两级以上高程、 不能穿过河流中段、城市/特殊地物会移除道路；特殊地物在有河时被忽略。</p>
+<h3>网格生成（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexMapMesh.h">HexMapMesh.h</a>）</h3>
+<p><code>buildChunkSurfaceMesh(map, chunkIndex, surface, out)</code>，<code>surface</code> 取 <code>HexSurface::{Terrain, Water, River, Road}</code>。生成物是 <code>HexMeshData</code> （position / normal / uv / index，三角形不共享顶点，<code>finalize()</code> 写平面法线）。</p>
+<p>分块所有权与参考工程一致：地面扇形按本块 25 格生成，**只有 NE / E / SE** 方向的混合带、台地与悬崖归属本块，其余由邻块生成，因此块与块之间不会重复或漏缝。</p>
+<p>顶点只有两个纹理坐标，地形三层信息按 <code>u = layerA + layerB·8 + layerC·64</code>、<code>v = weightB + weightC·16</code> 打包；这是当前 顶点布局的**兼容桥**，不是地形数据格式。</p>
+<p><code>HexSurface::Fog</code>（值 4）是唯一不能由 <code>buildChunkSurfaceMesh</code> 生成的流，因为它 除了格子还需要可见性计数器，由 <code>buildFogMesh(map, visibility, chunkIndex, out)</code> 生成：每个"当前不可见"的格子输出一根六棱柱（顶面 + 侧裙），裙脚垂到最低可编辑 高程之下，因此迷雾边界上的悬崖立面也会被覆盖；第一纹理坐标 <code>u</code> 承载明暗 （<code>0</code> = 曾经探索过但此刻无人看见，<code>1</code> = 从未探索）。迷雾流在可见性跨越 0/1 时 自动把所在块标脏。</p>
+<p>另外两条流由 <a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexFeatures.h">HexFeatures.h</a> 生成，也不走 <code>buildChunkSurfaceMesh</code>：<code>HexSurface::Wall</code>（值 5，<code>buildWallMesh</code>）输出城墙、墙塔 与桥梁，<code>HexSurface::Feature</code>（值 6，<code>buildFeatureMesh</code>）输出 urban / farm / plant / special 地物。两者共用一条片元着色器，因为第一纹理坐标已经标明了部件种类：</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"><code>u</code>   </th><th class="markdownTableHeadNone">0   </th><th class="markdownTableHeadNone">1   </th><th class="markdownTableHeadNone">2   </th><th class="markdownTableHeadNone">3   </th><th class="markdownTableHeadNone">4   </th><th class="markdownTableHeadNone">5   </th><th class="markdownTableHeadNone">6    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">部件   </td><td class="markdownTableBodyNone">城墙   </td><td class="markdownTableBodyNone">墙塔   </td><td class="markdownTableBodyNone">桥梁   </td><td class="markdownTableBodyNone">urban   </td><td class="markdownTableBodyNone">farm   </td><td class="markdownTableBodyNone">plant   </td><td class="markdownTableBodyNone">special   </td></tr>
+</table>
+<p>城墙的归属规则与地形一致：只有当 <code>d ∈ {NE, E, SE}</code> 或该方向已经在网格之外时， 才由本块生成该边的城墙——这样每条内部边恰好被一侧生成，而地图边界仍然闭合。 道路横穿城墙边界时会开出城门（只生成两侧外段 + 两个端帽）；高程差产生楔形挡墙。</p>
+<h3>地物与城墙（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexFeatures.h">HexFeatures.h</a>）</h3>
+<p>参考工程实例化 prefab 模型；本引擎不携带资源，因此 <code><a class="el" href="HexFeatures_8cpp.html" title="Walls, towers, bridges and decorations of one hex chunk.">HexFeatures.cpp</a></code> 用程序化几何 替代（墙＝两侧面 + 顶盖，塔/桥/建筑＝盒体，plant＝压扁八面体，special＝锥形柱）。 <code>HexHashGrid</code> 是参考工程 <code>hashGrid</code> 表的确定性替代：由 <code>(gridX, gridZ, seed, channel)</code> 的整数哈希直接导出五个分量，因此不需要分配表、也没有全局状态，同一地图 种子永远得到同一套地物布局。<code>featureThreshold(level, index)</code> 返回参考工程的 三级阈值表 <code>{0,0,0.4} / {0,0.4,0.6} / {0.4,0.6,0.8}</code>，越界参数被钳制。</p>
+<p>拾取规则与参考工程一致：urban / farm / plant 三个集合各自用格子哈希判定是否 命中，命中的里面哈希最小者胜出；<code>specialIndex</code> 非零时该格不生成普通地物。</p>
+<h3>地图生成（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexMapGenerator.h">HexMapGenerator.h</a>）</h3>
+<p><code>generateHexMap(map, settings)</code> 把参考工程 <code>MapGenerator</code> 的流水线移植为纯 CPU 步骤：</p>
+<ol type="1">
+<li>全部格子初始化到 <code>elevationMinimum</code>；</li>
+<li><code>regionCount</code> 个陆地区域从种子格生长（抖动、随机抬升/下沉，遵守地图与区域边界）；</li>
+<li>海岸线侵蚀直至陆地占比接近 <code>landPercentage</code>；</li>
+<li>顺坡开凿河流（含湖泊概率与已有的汇流判定）；</li>
+<li>40 轮下风向水汽传输（蒸发、降水、坡面径流、下渗），得到湿度与温度；</li>
+<li>按参考工程的生物群系表写地形类型与植被等级。</li>
+</ol>
+<p>可复现性只依赖 <code>settings.seed</code> 与网格本身：不使用时间、<code>random_device</code> 或可变静态 状态。<code>elevationMaximum</code> 会被钳制到 <code>HexMetrics::kMaxElevation</code>；不合法或放不下的 区域参数在改动地图之前就以 <code>InvalidArgument</code> 拒绝。生成后的地图**全部格子未探索**， 因此调用方必须重新放置单位并重建全部块。</p>
+<p>脚本不直接调用 <code>generateHexMap</code>。<code>procgen.generateHexTerrain(params)</code> 在临时网格上 跑同一条流水线，产出 <code>hex.terrain</code> bake（<code>kind</code>、尺寸、seed、按格子打包的 <code>values</code>/<code>flags</code>）；<code>hexmap.applyTerrain(gfx, bake)</code> 把 bake 写进活动地图并丢掉 单位与迷雾。C++ 测试与工具仍可直接调用 <code>generateHexMap</code>。</p>
+<h3>地形 Bake（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexTerrainBake.h">HexTerrainBake.h</a>）</h3>
+<p><code>HexTerrainBake</code> 是 hexmap 的消费契约：格子快照，不是生成算法。<code>snapshotHexTerrain</code> / <code>snapshotHexSphereTerrain</code> 从已填好的地图取出格子；<code>hexTerrainBakeToValue</code> / <code>hexTerrainBakeFromValue</code> 把 payload 编成脚本 Value；<code>applyHexTerrain</code> / <code>applyHexSphereTerrain</code> 写回活动地图。打包格式是每格 8 字节小端 <code>HexValues</code> 然后 <code>HexFlags</code>。</p>
+<h3>搜索与寻路（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexSearch.h">HexSearch.h</a>）</h3>
+<ul>
+<li><code>HexSearchContext</code>：可复用的搜索草稿（每格一条 <code>HexSearchData</code> + 按优先级分桶 的前沿队列）。用**相位**（<code>beginPhase()</code>，每次 +2）代替"清空 visited"，因此一次 搜索不付全图重置的代价。</li>
+<li><code>isValidDestination(map, c, occupied)</code>：<code>explored &amp;&amp; explorable &amp;&amp; !underwater &amp;&amp; !occupied</code>；地形部分由 <code><a class="el" href="HexCell_8h.html" title="Packed per-cell state records of the hex map.">HexCell.h</a></code> 的 <code>canHoldUnit()</code> 单点定义。</li>
+<li><code>moveCost(map, from, to, direction, occupied)</code>：悬崖与墙界不可通行；起点有路 = 1， 否则平地 5 / 斜坡 10，再加目标格的 urban+farm+plant 等级。返回**负数**表示阻断。</li>
+<li><code>findPath(map, scratch, from, to, rules, occupied) -&gt; Result&lt;HexPath&gt;</code>：A*（启发式 为六边形距离），代价按 <code>speed</code> 折算成"回合"，<code>HexPath::turns</code> 给出每个格子到达 时的回合数。目标不可进入时返回 <code>NotFound</code>，端点越界或 scratch 尺寸不匹配返回 <code>InvalidArgument</code>。</li>
+<li><code>collectVisibleCells(map, scratch, from, range, out)</code>：视线可达格（距离 + 目标格 <code>viewElevation</code> 与 <code>range + 起点 viewElevation</code> 比较，且不超过直接六边形距离）。</li>
+</ul>
+<h3>可见性与迷雾（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexVisibility.h">HexVisibility.h</a>）</h3>
+<p><code>HexVisibility</code> 是**引用计数**而非布尔：多个观察者重叠时，只有最后一个离开才让格子 转回不可见；某格第一次被看见时同时把地图上的 <code>explored</code> **单向闩锁**置位，此后不再 回落。<code>increase</code> / <code>decrease</code> / <code>clear</code> / <code>resetVisibility</code>（按当前单位重算全图）。</p>
+<h3>单位（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexUnits.h">HexUnits.h</a>）</h3>
+<p><code>HexUnitRegistry</code> 持有单位、寻路占用与视野贡献：</p>
+<ul>
+<li><code>addUnit</code> 立即授予视野；<code>unitIdAt</code> / <code>isOccupied</code> 用于寻路占用谓词 （<code>occupancyQuery()</code> 返回借用 <code>*this</code> 的可调用对象）。</li>
+<li>单位 id 就是注册表下标，删除会让后面的 id 前移；调用方不要跨删除缓存 id。</li>
+<li>移动沿二次贝塞尔曲线（Unity 参考工程的转角做法），<code>advance(map, visibility,
+  scratch, id, dt)</code> 既推进动画又返回**当前位姿样本**（世界坐标已含高程与扰动）， <code>dt &lt;= 0</code> 表示只读不推进。**目的地自 <code>beginTravel</code> 起即被占用**，视野则跟着 实际走过的格子移动（<code>visionIndex</code>）。</li>
+<li><code>restore</code> 先清空再校验，被拒绝的载荷不会留下"半恢复"的注册表。</li>
+</ul>
+<h3>存档（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexSerializer.h">HexSerializer.h</a>）</h3>
+<p><code>saveHexMap(map, units, out)</code> / <code>loadHexMap(bytes, map, units)</code>：小端、显式逐字节 写出的自描述载荷（magic <code>EVEHEX\0\0</code> + 版本 + 尺寸 + 种子 + 每格 <code>HexValues</code> / <code>HexFlags</code> + 单位表）。版本不匹配会**拒绝**而不是猜测；载荷在触碰输出前整体校验 （长度、magic、版本、尺寸上限 512 且为 5 的倍数、单位格在界内、单位格可站立、 单位不重复），因此被拒绝的载荷不会留下部分写入的地图。修订号字段只作诊断。</p>
+<h3>球面后端（<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexSphereTopology.h">HexSphereTopology.h</a>、<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexSphereMap.h">HexSphereMap.h</a>、<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexSphereMesh.h">HexSphereMesh.h</a>、<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/hexmap/HexSphereGenerator.h">HexSphereGenerator.h</a>）</h3>
+<p>前面所有小节都是**平面**地图：单元身份是 <code>HexCoordinates</code>，邻居是固定的整数方向偏移。 球面后端复用同一套单元记录（<code>HexCellData</code> / <code>HexValues</code> / <code>HexFlags</code>）、同一套几何常量 （<code>HexMetrics</code>）、同一个 <code>HexMeshData</code> 与同一份顶点编码，只替换这两件事——因为在闭合 球面上它们才真正不成立：</p>
+<ul>
+<li>**单元身份**是稠密的 <code>HexSphereCell</code>（<code>int32</code>），来自**二十面体（Goldberg）拓扑**： 二十面体按 <code>f = 2^subdivision</code> 细分后的**顶点**就是单元，于是 <code>cellCount = 10f² + 2</code>，其中恰好 12 个是五边形（恒为 <code>[0, 12)</code>，因为中点细分从不 重编号原始顶点）；<code>edgeCount = 30f²</code>，<code>cornerCount = 20f²</code>，每个角点恰好被 3 格共享。</li>
+<li>**邻居关系**来自半边表。**方向不是算术**：六条边的方位逐格变化，而五边形只有五条边， 因此不存在处处成立的 <code>opposite(direction)</code>——所有跨边查询走 <code>directionOf(cell, other)</code>。方向 <code>d</code> 的边位于 <code>corner(d)</code> 与 <code>corner(d+1)</code> 之间， 这两个角点由该边两侧的单元**以相反顺序**共享。</li>
+</ul>
+<p><code>HexSphereMap</code> 是 <code>HexMap</code> 的球面对应物：持有单元存储、<code>HexNoise</code>、**逐格**脏标记 （球面没有分块网格，拓扑已经给每格一个全局稳定 id）、拾取、距离、刷子与全套编辑接口。 高程是**径向**的：<code>surfaceRadius = sphereRadius + elevation · elevationStep</code>。 <code>elevationStep</code> 默认取半径的 <code>0.006</code>，而不是平面的 <code>HexMetrics::kElevationStep</code> （3 世界单位）——后者在半径 100 的星球上会让 13 级高程跨越 39% 半径。<code>HexFlags</code> 的 道路/河流 6 个 bit 槽直接由方向索引寻址，五边形上槽 5 永不置位。</p>
+<p><code>buildSphereTerrainMesh</code> / <code>buildSphereWaterMesh</code> 沿用平面构建器的角点矩阵方案，顶点 编码（<code>HexTerrainVertexCode</code>）完全一致，因此地形着色器的读法不变。三处平面假设被替换：</p>
+<ol type="1">
+<li><b>边数**不是 6（五边形是 5 条），没有任何循环可以写死 <code>kHexDirectionCount</code>；</b></li>
+<li><b>**边归属**：平面版靠分块网格（<code>direction &lt;= SE</code>）保证每条共享边只发一次，球面改用 **较小的单元 id</b> 拥有该边——同一组边上的全序，同样保证恰好一次；</li>
+<li>**"垂直"是径向**：坡度台地沿**弧**走水平步、沿**半径**走垂直步。</li>
+</ol>
+<p>平面版的梯田带用弦 <code>v1 → v5</code> 跨越整条边，这在平面上安全**只因为**它的 5 个采样点共线； 球面上采样点在弧上，弦会在每条带坡度或崖壁的边留下 T 型接缝，因此球面版按扇形同样的 4 段拆分。地形顶点扰动也改为**切向**并把结果投影回原半径：切向偏移会以 <code>O(d²/r)</code> 改变 半径，而这里扰动量是单元尺寸的可观比例。</p>
+<p><code>generateSphereMap</code> 采样**三维**值噪声：<code>HexNoise</code> 是 XZ 平面场，用单元方向去采样会在 两极塌缩（方向的 XZ 投影趋零）、在经度回绕处接缝。海平面由噪声自身的分位数确定，因此 <code>landPercentage</code> 真正决定陆地占比，而不是听任噪声分布。输出是 <code>(seed, 拓扑, 半径)</code> 的纯函数。</p>
+<h2>脚本 API（<code>hexmap</code>）</h2>
+<div class="fragment"><div class="line">hexmap.newGrid(gfx, cellCountX, cellCountZ, seed)   // -&gt; Result</div>
+<div class="line">hexmap.hasGrid() / cellCountX() / cellCountZ() / chunkCountX() / chunkCountZ() / chunkCount() / seed()</div>
+<div class="line">hexmap.surfaceCount()                               // -&gt; 7，见下面的 surface 编号表</div>
+<div class="line"> </div>
+<div class="line">hexmap.takeDirtyChunk()                             // -&gt; 脏块索引，-1 表示没有</div>
+<div class="line">hexmap.rebuildChunk(gfx, chunkIndex)                // -&gt; 生成出几何的面数</div>
+<div class="line">hexmap.rebuildDirtyChunks(gfx)                      // -&gt; 重建全部脏块，返回面数合计</div>
+<div class="line">hexmap.chunkMeshAt(chunkIndex, surface)             // -&gt; Mesh（借用），无几何时为 null</div>
+<div class="line">hexmap.releaseMeshes(gfx)                           // 释放本模块创建的全部网格</div>
+<div class="line"> </div>
+<div class="line">hexmap.elevation(x, z) / waterLevel(x, z) / terrainType(x, z) / urbanLevel(x, z) / ...</div>
+<div class="line">hexmap.isUnderwater(x, z) / hasRiver(x, z) / hasRoad(x, z) / isWalled(x, z)</div>
+<div class="line">hexmap.specialIndex(x, z) / farmLevel(x, z) / plantLevel(x, z)</div>
+<div class="line">hexmap.setElevation(x, z, v) / setWaterLevel(x, z, v) / setTerrainType(x, z, v) / ...</div>
+<div class="line">hexmap.setUrbanLevel(x, z, v) / setFarmLevel(x, z, v) / setPlantLevel(x, z, v) / setSpecialIndex(x, z, v)</div>
+<div class="line">hexmap.setWalled(x, z, v) / setOutgoingRiver(x, z, direction) / removeRiver(x, z)</div>
+<div class="line">hexmap.addRoad(x, z, direction) / removeRoads(x, z)</div>
+<div class="line">hexmap.editElevation(x, z, radius, delta) / editWaterLevel(x, z, radius, delta)</div>
+<div class="line">hexmap.editTerrainType(x, z, radius, terrainType) / editFeatureLevel(x, z, radius, feature, delta)</div>
+<div class="line"> </div>
+<div class="line">// 世界坐标（含高程与扰动）；同一坐标系的逐分量版本，供脚本直接喂给 renderable</div>
+<div class="line">hexmap.cellPositionX(x, z) / cellPositionY(x, z) / cellPositionZ(x, z)</div>
+<div class="line">hexmap.chunkCenterX(chunkIndex) / chunkCenterY(chunkIndex) / chunkCenterZ(chunkIndex)</div>
+<div class="line">hexmap.pickCell(ox, oy, oz, dx, dy, dz)             // -&gt; {ok, value=[x, z]}</div>
+<div class="line"> </div>
+<div class="line">// 迷雾</div>
+<div class="line">hexmap.isExplored(x, z) / isExplorable(x, z) / setExplored(x, z, v) / setExplorable(x, z, v)</div>
+<div class="line">hexmap.isCellVisible(x, z) / visibleCellCount() / resetVisibility()</div>
+<div class="line"> </div>
+<div class="line">// 单位</div>
+<div class="line">hexmap.unitCount() / addUnit(x, z, orientation) / removeUnit(id) / removeAllUnits()</div>
+<div class="line">hexmap.unitIdAt(x, z)</div>
+<div class="line">hexmap.unitSample(id)   // -&gt; {ok, value=[cellX, cellZ, worldX, worldY, worldZ, yaw, traveling]}</div>
+<div class="line">hexmap.travelUnit(id, path) / advanceUnits(dt)</div>
+<div class="line"> </div>
+<div class="line">// 寻路 / 存档 / 生成</div>
+<div class="line">hexmap.findPath(fx, fz, tx, tz)   // -&gt; {ok, value=[[x, z, turn], ...]}</div>
+<div class="line">hexmap.saveMap()                  // -&gt; {ok, value=&lt;二进制安全字符串&gt;}</div>
+<div class="line">hexmap.loadMap(gfx, blob)         // -&gt; Result</div>
+<div class="line">hexmap.applyTerrain(gfx, bake)    // -&gt; Result；bake 来自 procgen.generateHexTerrain</div>
+<div class="line"> </div>
+<div class="line">// 球面（与平面地图相互独立，可同时存在）</div>
+<div class="line">hexmap.newSphere(gfx, subdivision, radius, seed)     // -&gt; Result；重建拓扑并释放上一颗星球的网格</div>
+<div class="line">hexmap.sphereReady() / sphereCellCount() / spherePentagonCount() / sphereSubdivision()</div>
+<div class="line">hexmap.sphereRadius() / sphereElevationStep() / sphereCellSpacing()</div>
+<div class="line">hexmap.sphereIsPentagon(cell) / sphereNeighborCount(cell) / sphereNeighbor(cell, direction)</div>
+<div class="line">hexmap.sphereDirection(cell) / sphereCornerDirection(cell, corner) / sphereCornerCount(cell)</div>
+<div class="line">hexmap.sphereElevation(cell) / sphereWaterLevel(cell) / sphereTerrainType(cell) / sphereIsUnderwater(cell)</div>
+<div class="line">hexmap.sphereCellAt(x, y, z) / sphereDistance(a, b)</div>
+<div class="line">hexmap.spherePickCell(ox, oy, oz, dx, dy, dz)        // -&gt; {ok, value=&lt;cell&gt;}</div>
+<div class="line">hexmap.sphereSetElevation(cell, v) / sphereSetTerrainType(cell, v)</div>
+<div class="line">hexmap.sphereEditElevation(cell, radius, delta) / sphereEditTerrainType(cell, radius, terrainType)</div>
+<div class="line">hexmap.applySphereTerrain(gfx, bake)                 // -&gt; Result；bake 来自 procgen.generateHexSphere，写入单元并重建两个网格</div>
+<div class="line">hexmap.rebuildSphere(gfx)                            // -&gt; Result；批量编辑后重建</div>
+<div class="line">hexmap.sphereTerrainMesh() / sphereWaterMesh()       // -&gt; Mesh（借用），无几何时为 null</div>
+<div class="line">hexmap.sphereReleaseMeshes(gfx)</div>
+</div><!-- fragment --><p><code>surface</code> 取 <code>0=Terrain, 1=Water, 2=River, 3=Road, 4=Fog, 5=Wall, 6=Feature</code>。 <code>x, z</code> 是偏移坐标（列、行）——<code>pickCell</code> 的返回值同样是偏移坐标，与 <code>elevation</code> / <code>editElevation</code> / <code>cellPositionX</code> 等所有格子接口同一坐标系，因此拾取结果可以直接回喂 给它们（<code>findPath</code> 与 <code>unitSample</code> 返回的格子也已经是偏移坐标）。<code>unitSample</code> 复用 <code>advance(dt=0)</code>，因此返回的是含高程与扰动的插值位姿，不是地格中心。<code>applyTerrain</code> 按 bake 的尺寸与种子重建网格，会丢弃全部单位与迷雾状态，调用方必须在成功后重新放置单位 并重建全部块。</p>
+<p>球面接口用 <code>cell</code>（稠密 id，<code>0 .. sphereCellCount()-1</code>），与平面接口的偏移坐标 <code>(x, z)</code> 是**两套互不相通的地址空间**：不要拿平面坐标去喂球面接口，反之亦然。<code>sphereDirection</code> 与 <code>sphereCornerDirection</code> 返回 <code>[x, y, z]</code> 单位向量。<code>newSphere</code> 只重建拓扑， <code>applySphereTerrain</code> 才写入单元并重建网格；两者都会释放上一颗星球的网格，因此调用方必须在 成功后重新绑定 renderable。<code>rebuildSphere</code> 是批量编辑后的重建入口——球面是**整张一个 网格**（没有分块），每次重建都是全量，应当攒够一批编辑再调一次，而不是每改一格就调。</p>
+<h2>生命周期与所有权</h2>
+<ul>
+<li>模块**只持有一张活动地图**（参考工程的编辑器同样只编辑一张格子）；<code>newGrid</code> 会释放上一张地图生成的全部 GPU 网格。</li>
+<li>模块拥有 <code>HexMap</code> 与它创建的每个 <code>graphics::Mesh</code>；<code>chunkMeshAt</code> 返回**借用** 指针，<code>Renderable3D</code> 只能在模块存活且未换图期间引用它。</li>
+<li>某面在一张地图内可能从"有几何"变为"无几何"（例如最后一条道路被擦掉）：此时 该面的 GPU 网格**延迟释放**（保留到下次 <code>newGrid</code>），<code>chunkMeshAt</code> 返回 <code>null</code>，调用方据此隐藏 renderable，不会出现悬垂指针。</li>
+<li><code>loadMap</code> 走 <code>adoptGrid</code>：先释放旧网格、接管已解码的地图、重建搜索草稿与迷雾 计数器，再恢复单位。**调用方必须在成功后重建全部块并重新绑定 renderable**， 因为所有块都是脏的且没有任何 renderable 指向新网格。</li>
+<li>主/渲染线程亲和；不调用未知回调，不跨外部调用持锁。</li>
+</ul>
+<h2>示例</h2>
+<p><code>examples/hex-terrain-3d</code> 是本模块的完整示例（与之无关的 <code>examples/hex-terrain</code> 是 <code>mesh.hexterrain</code> 配方，保持原样）：<code>WASD</code> 平移、<code>Q/E</code> 旋转、滚轮缩放， <code>1</code>–<code>5</code> 切换高程/水面/地形/河流/道路模式，<code>[</code>/<code>]</code> 调整笔刷半径，<code>,</code>/<code>.</code> 切换地形 调色板，左右键升降或拖拽绘制河流与道路，<code>R</code> 换种子、<code>F</code> 换地图尺寸、<code>N</code> 重建。 第二轮补上战争迷雾、单位与寻路、存档：<code>tab</code> 切换选中单位，<code>g</code> 规划到光标格的路径， <code>space</code> 出发，<code>escape</code> 取消预览，<code>t</code>/<code>y</code> 增删单位，<code>F5</code>/<code>F9</code> 存档与读档。第三轮补上 城墙/桥梁/地物与地图生成器：<code>m</code> 按当前尺寸生成一张程序化地图（重新随机种子）。</p>
+<p>存档载荷经 <code>eve.Filesystem().writeText()</code> 落到保存目录，读回时先整体校验再接管 网格，因此损坏的文件不会破坏当前地图。</p>
+<p><code>examples/hex-planet</code> 是**球面后端**的示例：轨道相机绕星球旋转，<code>LMB</code> 拖拽改变 方位角/仰角，滚轮缩放，<code>space</code> 自动旋转，<code>R</code> 换种子，<code>[</code>/<code>]</code> 切换细分级别，<code>-</code>/<code>=</code> 调整陆地占比，<code>F5</code> 抓帧。默认姿态是静止的，所以两次运行抓到的画面几乎逐像素 一致（仅 <a class="el" href="namespaceImGui.html">ImGui</a> 覆盖层有像素级差异）。它自带两个片元着色器：平面地形着色器把 <code>vWorldPos.y</code> 当海拔、<code>N.y</code> 当"上"、细节噪声投影到 XZ、远处用距离雾——这四件事在球面上 都不成立，因此球面版保留调色板与 BRDF、只替换这四处。另外宿主会在片元输出之后再套一层 Reinhard 风格的 tonemap（调试着色器输出常量 <code>1.0</code> 到达帧缓冲是 <code>224/255</code>，即 <code>y = x/(x+0.139)</code>），两个球面着色器都用 <code>hostTonemapInverse</code> 反解这条曲线，否则颜色会被 压缩两次且无法调参。</p>
+<p>相机方面示例做了一个必要的修正：<code>eve.Camera3D()</code> 的默认裁剪范围是 <code>0.1..100</code>， 比一张地图的跨度还小，超过 100 世界单位的地形会被静默裁掉，远端的缩放档位因此只 能看到空屏。示例现在每帧按地图跨度推导远裁剪面，并让最远缩放距离随之放大 （<code>ZOOM_FAR_MARGIN</code>），所以任何地图尺寸都能完整入画。</p>
+<h2>已知边界（尚未实现）</h2>
+<p>瀑布与河口（estuary）几何尚未移植；河道是等宽中心线带，未做 7 分支交汇解算；迷雾按 "已探索 / 当前可见"两态渲染（不区分"当前可见"之外的中间态透明度），且迷雾柱顶取 自身与邻居的最高面，因此在高差极大的边界上会比参考工程略"鼓"；地物是程序化几何 而非参考工程的 prefab 比例。</p>
+<p>水面与参考工程逐方向对齐：邻居是水就发一个中心三角形 + 桥接四边形（桥接只由 NE/E/SE 侧发，避免水/水边界重复），邻居是陆地就发四个细分楔形三角形 + 四段岸带； 岸带**平铺在水面高度**，只借用邻格的实体角点平面位置，不借用它的高程——倾斜到岸顶的 写法会在每条六边形边上留下一条亮带。<code>HexSurface::Water</code> 因此完全水平，测试 <code>hexmap.mesh.waterSurfaceIsFlatAtAShore</code> 会断言所有水面顶点同高、所有法线朝 +Y。</p>
+<p>地图生成器的两处刻意偏离参考工程（均已在源码中注释）：侵蚀取共享搜索前沿中最低的 格子，而参考工程是均匀随机挑选可侵蚀格；温度抖动使用私有的值噪声，而参考工程采样 噪声贴图。生成器的 <code>HemisphereMode</code> 只实现参考工程的 <code>North</code> 映射。</p>
+<p>球面后端的已知边界：球面**没有**河流、道路、城墙、地物、迷雾与单位的网格与查询接口 （<code>HexFlags</code> 的位可以设置，但没有对应的球面几何与寻路）；海洋是每格一个六边形盖面， 没有浅滩、折射与岸线浪花，且按模块自身的规则 <code>waterLevel == elevation</code> 不算淹没， 所以海平面上的格子会露出；崖壁是径向直墙，没有悬垂或侵蚀细节；球面生成器没有河流、 侵蚀与板块构造——平面的 <code>HexMapGenerator</code> 没有移植过来。球面地图也**没有存档格式**。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Agent</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Agent</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Agent</h1>
+<p><b>脚本入口：</b> <code>eve.Agent()</code>，默认槽位 <code><a class="el" href="namespaceeve_1_1agent.html">eve.agent</a></code>。C++ 命名空间 <code><a class="el" href="namespaceeve_1_1agent.html">eve::agent</a></code>，库 <code>EVAgent</code>。</p>
+<p>Agent 面向游戏自动操作、决策策略学习、仿真优化与自动测试。默认优化领域返回的累计奖励；覆盖率和失败奖励默认都是零，测试场景自行开启。</p>
+<p>技能、装备、职业等配置的自动调参使用原生 <a class="el" href="mod_agent_balance.html">`BalanceSearch`</a>： 先配置参数范围和指标区间，再用游戏自己的评估器搜索，输出独立种子验证报告。 完整演示见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/rpg-balance/README.md"><code>examples/rpg-balance</code></a>。</p>
+<p>算法为进化 rollout 搜索加策略蒸馏：种群采样、精英选择、动作变异，以及两层 tanh MLP 的 masked-softmax 交叉熵训练。这不是严格的多温度 MCMC。保留均匀随机策略用于基线比较。</p>
+<h2>从脚本创建 agent</h2>
+<p>实现 <code>reset(seed)</code> 与 <code><a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step(action, dt)</a></code> 即可接入领域。回调返回观察表；执行错误可抛出脚本异常，绑定转换为 CallbackFailure Result。</p>
+<div class="fragment"><div class="line">local brain = eve.Agent();</div>
+<div class="line">local environment = {</div>
+<div class="line">    x = 0,</div>
+<div class="line">    observe = function(reward) {</div>
+<div class="line">        return {features=[x / 3.0], legalActions=[0,1], reward=reward,</div>
+<div class="line">                outcome=x == 3 ? &quot;success&quot; : &quot;running&quot;};</div>
+<div class="line">    },</div>
+<div class="line">    reset = function(seed) { x = 0; return observe(0.0); },</div>
+<div class="line">    step = function(action, dt) {</div>
+<div class="line">        local before = x;</div>
+<div class="line">        x += action == 0 ? 1 : -1;</div>
+<div class="line">        if (x &lt; 0) x = 0;</div>
+<div class="line">        if (x &gt; 3) x = 3;</div>
+<div class="line">        return observe((x - before).tofloat());</div>
+<div class="line">    }</div>
+<div class="line">};</div>
+<div class="line">local trained = brain.run({featureCount=1, actionCount=2,</div>
+<div class="line">    population=8, elites=2, generations=4, horizon=8}, environment);</div>
+<div class="line">if (!trained.ok) throw trained.code;</div>
+<div class="line">local chosen = brain.act(trained.value.policy, environment.reset(&quot;42&quot;));</div>
+<div class="line">if (!chosen.ok) throw chosen.code;</div>
+<div class="line">local next = environment.step(chosen.value, 1.0 / 60.0);</div>
+</div><!-- fragment --><p>完整脚本见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/agent/train.nut">train.nut</a>。<code>act</code> 只选择合法动作，不直接改变游戏；领域是状态和操作的唯一权威。</p>
+<h2>观察与配置</h2>
+<p>观察表字段：</p>
+<ul>
+<li><code>features</code>：有限数值数组，长度等于 featureCount，建议归一化到 <code>[-1,1]</code>。</li>
+<li><code>legalActions</code>：无重复整数动作 ID，范围 <code>[0,actionCount)</code>，Running 时必须非空。</li>
+<li><code>reward</code>：本步增量奖励，默认零；初始观察奖励必须为零。</li>
+<li><code>outcome</code>：<code>running</code>、<code>success</code>、<code>failure</code>，默认 running。</li>
+<li><code>coverage</code>：可选语义覆盖标签数组。</li>
+<li><code>finding</code>：稳定失败编号；failure 时必须非空。</li>
+</ul>
+<p>配置均可省略以使用 Config 默认值，未知字段拒绝：</p>
+<ul>
+<li>网络：<code>featureCount</code>、<code>actionCount</code>、<code>hiddenWidth</code>。</li>
+<li>搜索：<code>population</code>、<code>generations</code>、<code>horizon</code>、<code>elites</code>、<code>mutationProbability</code>、<code>randomProbability</code>。</li>
+<li>训练：<code>trainingEpochs</code>、<code>learningRate</code>。</li>
+<li>时间与随机源：<code>dt</code>、<code>environmentSeed</code>、<code>searchSeed</code>、<code>learningSeed</code>。</li>
+<li>策略：<code>strategy="evolution"</code> 或 <code>"random"</code>；<code>backend="cpu"</code>、<code>"tensor"</code> 或 <code>"gpu"</code>。</li>
+<li>测试目标：<code>coverageWeight</code>、<code>failureWeight</code>、<code>maxFindings</code>。</li>
+</ul>
+<p>seed 可用非负整数或十进制字符串；reset 回调收到**十进制字符串**，避免完整 uint64 seed 失真。每个候选回合使用同一 environment seed；搜索和权重初始化使用独立 seed。多个场景需显式运行多个 environment seed。</p>
+<h2>使用 tensor</h2>
+<div class="fragment"><div class="line">local tensorProvider = eve.AgentTensor(); // 构建需包含 agent_tensor</div>
+<div class="line">local trained = brain.run({featureCount=1, actionCount=2, backend=&quot;tensor&quot;,</div>
+<div class="line">    population=8, elites=2, generations=4, horizon=8}, environment);</div>
+<div class="line">if (!trained.ok) throw trained.code;</div>
+<div class="line">local decision = brain.actTensor(trained.value.policy, environment.reset(&quot;42&quot;));</div>
+<div class="line">if (!decision.ok) throw decision.code;</div>
+</div><!-- fragment --><p><code>agent_tensor</code> 位于 <code>agent/tensor</code>，依赖 agent 和 tensor；核心 agent 不反向依赖 tensor。provider 随模块构造注册，析构前撤销。缺少 provider 时，显式 tensor 请求返回 Unsupported，不隐式切换后端。</p>
+<p><code>backend="tensor"</code> 使用生产 Tensor 的 eager CPU 算子，报告 <code>backend="tensor-cpu"</code>、<code>trainingBackend="cpu-sgd"</code>。<code>backend="cpu"</code> 使用核心 double 网络。</p>
+<h3>GPU 推理与训练</h3>
+<p>在 Graphics 设备完成初始化后（例如 <code>eve_init</code>），创建 <code>eve.AgentTensor()</code>，将上例配置改为 <code>backend="gpu"</code>，并使用 <code>brain.actGpu(policy, observation)</code> 或 <code>brain.inferGpu(policy, observation)</code>。</p>
+<p>GPU 模式把两层 tanh、masked softmax、交叉熵反向传播、逐参数梯度裁剪及 SGD 更新编译成 tensor GPU 图，通过 Gpgpu 提交。报告为 <code>backend="tensor-gpu"</code>、<code>trainingBackend="tensor-gpu-sgd"</code>。搜索、环境回调、精英选择和随机采样仍在 CPU；没有引入通用自动微分 API。</p>
+<p>网络形状不变时复用推理/训练图。Policy 的 owning 权重仍为唯一权威，每次调用上传输入并下载结果；失败不发布部分更新。未注册 provider、设备未就绪或计算图不支持时返回错误，**不会静默退回 CPU**。<code>getBackends</code> 报告设备就绪状态，具体网络的编译仍可能失败。</p>
+<p>GPU 使用 FP32，CPU 使用 double，按数值容差比较；小差异可能改变后续随机动作，因此不承诺跨设备逐位相同的训练轨迹。已在 Vulkan 上验证生产生成 shader 的推理和 SGD；尚未验证 WebGPU。单个小网络可能受提交/读回开销影响，不承诺比 CPU 更快，当前未提供端到端加速比。</p>
+<p>AgentTensor 拥有缓存图和设备资源，必须在 Graphics 设备销毁或重建前销毁；设备重建后重新创建 provider。不要在环境回调内销毁设备。所有 GPU 操作在设备 owner 线程同步完成，无异步资源借用。</p>
+<h2>测试与回放</h2>
+<p>测试时显式设置 <code>coverageWeight=1.0</code>、<code>failureWeight=100.0</code> 等领域目标。评分为累计奖励加本回合不同覆盖点数乘 coverageWeight，再加终止失败奖励。达到 maxFindings 后不保留更多失败轨迹，但失败计数继续增长。</p>
+<p>报告包含 <code>policy</code>、<code>best</code>、去重 <code>findings</code>、<code>coverage</code>、<code>episodes</code>、<code>steps</code>、<code>failures</code>、<code>trainingSamples</code>、<code>bestScore</code>、<code>backend</code> 和 <code>trainingBackend</code>。best 是评分最高的轨迹，也可能为 horizon 截断的 Running，不保证成功。</p>
+<div class="fragment"><div class="line">foreach (trace in trained.value.findings) {</div>
+<div class="line">    local reproduced = brain.replay(trace, environment, 0.00001);</div>
+<div class="line">    if (!reproduced.ok) throw reproduced.code;</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>回放使用实际动作和初始 seed，比较每步观察、合法动作、覆盖与终止状态，不依赖训练策略。数值使用显式 tolerance，其余字段精确匹配。</p>
+<h2>绑定与行为说明</h2>
+<ul>
+<li><code>getName()</code>：模块名。</li>
+<li><code>getBackends()</code>：Result，value 为实际可用后端标签数组。</li>
+<li><code><a class="el" href="OnnxGpgpu_8cpp.html#a44260daa4d99c43fcd192f493566a5a3">run(config, environment)</a></code>：Result，value 为训练/搜索报告。</li>
+<li><code>infer(policy, observation)</code>：Result，value 为 CPU 合法动作概率数组。</li>
+<li><code>inferTensor(policy, observation)</code>：相同契约，使用 tensor provider。</li>
+<li><code>inferGpu(policy, observation)</code>：相同概率契约，使用 GPU 计算图，无 CPU fallback。</li>
+<li><code>act(policy, observation)</code>：Result，value 为最大概率合法动作 ID；平分时取合法目录中较早动作。</li>
+<li><code>actTensor(policy, observation)</code>：相同决策规则，使用 tensor provider。</li>
+<li><code>actGpu(policy, observation)</code>：相同决策规则，使用 GPU 计算图。</li>
+<li><code>replay(trace, environment, tolerance)</code>：无 value 的 Result；明确返回执行错误或 divergence。</li>
+</ul>
+<p>C++ 使用 run/infer/replay 和 Backend。<code><a class="el" href="Codec_8h.html">Codec.h</a></code> 统一处理 Config/Observation/Policy/Trace 与 owning Value 的转换，脚本和 JSON 保存共用；例如 <code>encodePolicy(policy).toJson()</code>、<code>decodePolicy(value)</code>。Policy、Trace、Report 的 schema 为 <code>evengine.agent.policy/trace/report</code>，版本 1；未知字段/版本拒绝，无旧的已发布版本需迁移。不提供原始内存存档或自动文件写入。</p>
+<h2>生命周期与限制</h2>
+<p>环境由调用方拥有，在 owner 线程同步执行。绑定仅在调用期间 root 回调表，返回数据独立拥有。run/replay 嵌套调用返回 Conflict；每次回调恢复 VM 栈，抛错后模块可再次使用。runner 不持锁调用未知代码，不缓存领域对象或 provider 指针到下一次环境回调。</p>
+<p>reset 必须重建领域句柄、事件队列和 RNG。完成或失败后环境停留在最后执行状态，不自动恢复调用前状态。长回合会阻塞当前线程；实时帧推进、进程隔离、native 崩溃和卡死超时需要外部宿主。输入和预算有上限；Squirrel 公共 Value 转换最多 100000 个元素，超限返回失败，不发布 ok + null。</p>
+<p>C++ 示例覆盖生产 grid 与 UI layout 算法；布局数值测试不代表 UI 点击分派或渲染验收。学习不保证在所有领域优于随机策略，应按多个 seed 比较。</p>
+<h2>构建</h2>
+<p>依赖初始化后运行 <code>make check/agent</code>。Windows 用 MSVC 环境，或包裹 CMake：</p>
+<div class="fragment"><div class="line">.\cmake\with-msvc.cmd cmake -S test/agent -B build/agent -G Ninja -DCMAKE_BUILD_TYPE=Debug</div>
+<div class="line">.\cmake\with-msvc.cmd cmake --build build/agent -j 4</div>
+<div class="line">ctest --test-dir build/agent --output-on-failure</div>
+</div><!-- fragment --><p>专用工程支持 EVE_ZEROERR_SOURCE、EVE_ECS_SOURCE、EVE_THIRD_PARTY_SOURCE。<code>EVE_AGENT_TENSOR=OFF</code> 验证缺少 tensor 的脚本路径；再关闭 EVE_AGENT_SCRIPT、EVE_AGENT_COMPOSITION 可验证纯核心。主引擎模块由 manifest 接线。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

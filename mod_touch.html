@@ -1,0 +1,226 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 触摸模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">触摸模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>触摸模块</h1>
+<p>脚本入口 <code>eve.Touch()</code>，全部操作在主线程执行。坐标为窗口像素，Y 向下；不将鼠标自动转换为触摸。 原始触点 <code>getTouchCount()</code>、<code>getTouchX(index)</code>、<code>getTouchY(index)</code> 保留。 索引只在当前输入快照有效，越界抛异常；不要跨帧保存触点引用。</p>
+<h2>标准手势</h2>
+<p>每次平台事件泵完成后，在 <code>eve_update</code> 中调用一次 <code>updateGestures()</code>，再遍历 <code>getGestureCount()</code>。本次快照在下次 update 前有效。两帧间完整的按下/抬起也会被识别。</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"><code>getGestureKind(i)</code>   </th><th class="markdownTableHeadNone">手势   </th><th class="markdownTableHeadNone">行为    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyNone">Tap   </td><td class="markdownTableBodyNone">位移未超过 12px，持续不超过 0.3s    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">DoubleTap   </td><td class="markdownTableBodyNone">两次 tap 抬起间隔不超过 0.35s，距离不超过 24px    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">2   </td><td class="markdownTableBodyNone">LongTap   </td><td class="markdownTableBodyNone">持续 0.6s 且未移动超过 12px，仅触发一次    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">Pan   </td><td class="markdownTableBodyNone">超过位移阈值后开始拖动    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">Swipe   </td><td class="markdownTableBodyNone">0.5s 内净位移至少 60px，抬起时触发    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">5   </td><td class="markdownTableBodyNone">Zoom   </td><td class="markdownTableBodyNone">双指距离相对开始距离的比例    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Rotate   </td><td class="markdownTableBodyNone">双指方向累计旋转弧度，正值为屏幕顺时针    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">7   </td><td class="markdownTableBodyNone">Custom   </td><td class="markdownTableBodyNone">用户定义的组合完成   </td></tr>
+</table>
+<p><code>getGesturePhase(i)</code>：0 Began、1 Changed、2 Ended、3 Cancelled、4 Completed。 Tap/DoubleTap/LongTap/Swipe/Custom 为离散 Completed 事件。双击会同时产生第二次 Tap 和 DoubleTap，第一次 Tap 不延迟；业务需要延迟单击时应自行协调。 长按后不再产生 tap/swipe/pan。Pan 与 Swipe 可以在同一次操作中出现。</p>
+<p><code>getGestureX/Y(i)</code> 为当前触点/双指中心；<code>getGestureDX/DY(i)</code> 是 pan 的本次位移， Swipe 的总位移；<code>getGestureVelocityX/Y(i)</code> 是 px/s（pan 为事件间速度，swipe 为全程平均）。 <code>getGestureScale(i)</code> 为双指开始以来的总缩放，不能逐帧累乘； <code>getGestureAngle(i)</code> 是累计弧度。<code>getGestureCustomName(i)</code> 返回自定义名称。</p>
+<p><code>configureGestures(slop, tapSeconds, doubleTapSeconds, longTapSeconds, swipeSeconds, swipeDistance)</code> 调整阈值；参数须正且有限，longTapSeconds 必须大于 tapSeconds。成功会取消当前识别，保留已排队事件； 非法配置抛异常且不修改状态。核心 C++ 返回 <code>[[nodiscard]] TouchAdmission</code> 强枚举。</p>
+<p>多指加入后取消已有单指 pan，所有参与触点不再产生单指手势。取按下顺序的前两指； 其中一指释放后结束旧 pair 并以剩余两指重新建立比例/角度基准。重合触点等分开后才建立 pair。 焦点丢失、进入后台或 <code>cancelGestures()</code> 会取消当前手势与控件捕获，清除单击历史及自定义进度。</p>
+<h2>自定义组合</h2>
+<div class="fragment"><div class="line">local touch = eve.Touch();</div>
+<div class="line">touch.defineGesture(&quot;tap then swipe&quot;, &quot;ts&quot;, 1.0);</div>
+<div class="line">// 在 eve_update 中：</div>
+<div class="line">touch.updateGestures();</div>
+<div class="line">for (local i = 0; i &lt; touch.getGestureCount(); ++i) {</div>
+<div class="line">    if (touch.getGestureKind(i) == 7)</div>
+<div class="line">        print(touch.getGestureCustomName(i) + &quot;\n&quot;);</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>字符 t/d/l/s 分别是 Tap/DoubleTap/LongTap/Swipe；按标准离散完成事件顺序匹配， 相邻匹配间隔不得超过 maxGap，其他手势会重启匹配（派生 DoubleTap 在当前不期待 d 时忽略）。 支持 1..16 步、最多 64 个唯一命名组合，名称 1..128 UTF-8 字节。错误、重名、容量超限抛异常， 不改变已有定义。这里只识别组合序列，不进行任意自由笔画模板匹配。 <code>removeGesture(name)</code> 返回强状态的整数投影：0 Removed，1 NotFound。 C++ 使用 <code>GestureRecognizer::define/removeDefinition</code>，定义由识别器拥有，不保留调用方容器。</p>
+<h2>屏幕控件</h2>
+<div class="fragment"><div class="line">touch.configureJoystick(24.0, 400.0, 192.0, 192.0, 0.15, false);</div>
+<div class="line">touch.configureButton(760.0, 440.0, 144.0, 112.0);</div>
+<div class="line">touch.enableControls(true);</div>
+<div class="line">// eve_update：</div>
+<div class="line">local axisX = touch.getJoystickX();</div>
+<div class="line">local axisY = touch.getJoystickY();</div>
+<div class="line">local moving = touch.isJoystickActive();</div>
+<div class="line">local held = touch.isButtonPressed();</div>
+<div class="line">local clicks = touch.takeButtonClicks(); // 消费一次；按下不等于点击</div>
+</div><!-- fragment --><p>脚本模块拥有一个主摇杆和一个主按钮，默认禁用；C++ 可创建多个 <code>TouchJoystick</code> / <code>TouchButton</code> 值对象并自行路由、布局与绘制。矩形区域、固定/浮动中心、径向死区及死区外重映射均支持。 摇杆轴长度最多为 1。浮动中心取初始按下位置。控件捕获一根手指直到抬起或取消，滑出不丢失捕获； 按钮在区域外释放或被取消不计点击。其他手指可同时操作其他控件/场景。 重叠时摇杆先于按钮、控件先于手势；被控件捕获的样本不进入手势识别，原始触点仍可查询。 配置成功重置该控件，非法参数不修改状态；切换 enableControls 会取消现有操作。</p>
+<h2>C++、时间与生命周期</h2>
+<p><code><a class="el" href="Gestures_8h.html">Gestures.h</a></code> 与 <code><a class="el" href="Controls_8h.html">Controls.h</a></code> 是不依赖 SDL/图形模块的值类型核心。<code>submit(ContactSample)</code> 接收 Down/Move/Up/Cancel、触点 ID、像素位置和注入的单调秒；<code>advance(seconds)</code> 驱动静止长按。 非法/倒退时间、重复 Down、未知 Move/Up、非有限/绝对值超过 1e9 的坐标均通过强枚举拒绝且不改变状态。 <code>drain()</code> 转移 owning 事件，一次消费；不执行脚本或回调、不持锁。线程不安全，限单 owner 线程。</p>
+<p>SDL 适配器在输入时用 performance counter 采样输入时钟，<code>updateGestures()</code> 用同一时基驱动长按。 这是实时用户输入时间，暂停游戏模拟不会暂停长按；确定性回放直接向核心注入录制时间。 相同输入顺序产生相同事件顺序；浮点计算容差为 1e-6，不承诺跨平台位精确。 触点 ID 只在一次按压中有效；不保存外部指针，无 ECS/Link、持久化 schema 或异步回调。 销毁 owner 释放所有识别、定义和控件状态，重载后从空状态开始。</p>
+<p>最多 16 个活动触点、256 个待消费事件；超限丢弃最旧事件并累计 <code>getDroppedGestureCount()</code> / <code>droppedEvents()</code>，业务应每帧消费。自定义注册在初始化执行， 输入热路径按有界序列比较，不做字符串键查询。不依赖可选渲染 provider；绘制由调用方负责。</p>
+<p>运行示例：<code>make run/win32-debug GAME=examples/touch-gestures</code>。 测试：<code>test/unit/touch/touch_gestures.cpp</code>、<code>test/integration/touch-input/touch_gestures_runtime.cpp</code>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

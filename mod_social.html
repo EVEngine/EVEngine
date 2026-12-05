@@ -1,0 +1,239 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 社会关系图模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">社会关系图模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>社会关系图模块</h1>
+<p><b>脚本入口：</b> <code>eve.Social()</code></p>
+<p>Social 保存四类事实：实体 owner、实体 controller、主体在目标上的角色指派，以及 <code>source -&gt; target</code> 的具名数值关系。它不拥有游戏实体，只保存稳定 ID；删除实体时调用 <code>removeEntity</code>，以同时清理两端索引。完整组合示例见 <code>examples/composable-rebellion</code>。</p>
+<h2>所有权、角色和关系</h2>
+<div class="fragment"><div class="line">local social = eve.Social();</div>
+<div class="line">social.setOwner(&quot;base:north&quot;, &quot;faction:crown&quot;);</div>
+<div class="line">social.setController(&quot;army:first&quot;, &quot;general:arden&quot;);</div>
+<div class="line">social.assign(&quot;general:arden&quot;, &quot;governor&quot;, &quot;base:north&quot;);</div>
+<div class="line">social.setRelation(&quot;officer:vela&quot;, &quot;general:arden&quot;, &quot;support&quot;, 0.8);</div>
+<div class="line"> </div>
+<div class="line">local owner = social.ownerOf(&quot;base:north&quot;);</div>
+<div class="line">local support = social.relation(&quot;officer:vela&quot;, &quot;general:arden&quot;, &quot;support&quot;);</div>
+</div><!-- fragment --><p>字符串 ID 与整数 ID 属于不同命名空间；需要整数实体 ID 时使用 <code>*Int</code> API， <code>idFromInt</code> 可取得其规范字符串形式，不能直接用 <code>"7"</code> 替代整数 7。</p>
+<h2>绑定与行为说明</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">分类   </th><th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">模块   </td><td class="markdownTableBodyNone"><code>getName()</code> / <code>clear()</code>   </td><td class="markdownTableBodyNone">查询名称或清空全部事实、索引和事件。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Owner   </td><td class="markdownTableBodyNone"><code>setOwner()</code> / <code>setOwnerInt()</code>   </td><td class="markdownTableBodyNone">设置实体 owner。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Owner   </td><td class="markdownTableBodyNone"><code>ownerOf()</code> / <code>ownerOfInt()</code>   </td><td class="markdownTableBodyNone">查询 owner。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Owner   </td><td class="markdownTableBodyNone"><code>ownedCount(owner)</code> / <code>ownedAt(owner,i)</code>   </td><td class="markdownTableBodyNone">按稳定顺序枚举 owner 拥有的实体。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Controller   </td><td class="markdownTableBodyNone"><code>setController()</code> / <code>setControllerInt()</code>   </td><td class="markdownTableBodyNone">设置实体 controller。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Controller   </td><td class="markdownTableBodyNone"><code>controllerOf()</code> / <code>controllerOfInt()</code>   </td><td class="markdownTableBodyNone">查询 controller。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Controller   </td><td class="markdownTableBodyNone"><code>controlledCount()</code> / <code>controlledAt()</code>   </td><td class="markdownTableBodyNone">枚举 controller 控制的实体。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Assignment   </td><td class="markdownTableBodyNone"><code>assign()</code> / <code>assignInt()</code> / <code>unassign()</code>   </td><td class="markdownTableBodyNone">添加或删除 <code>(assignee, role, target)</code> 指派。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Assignment   </td><td class="markdownTableBodyNone"><code>isAssigned()</code> / <code>assigneeCount()</code> / <code>assigneeAt()</code>   </td><td class="markdownTableBodyNone">测试或枚举目标上的角色成员。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Assignment   </td><td class="markdownTableBodyNone"><code>targetCount()</code> / <code>targetAt()</code>   </td><td class="markdownTableBodyNone">枚举某主体以指定 role 指向的目标。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Relation   </td><td class="markdownTableBodyNone"><code>setRelation()</code> / <code>setRelationInt()</code>   </td><td class="markdownTableBodyNone">设置具名有向关系值。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Relation   </td><td class="markdownTableBodyNone"><code>addRelation()</code> / <code>removeRelation()</code> / <code>hasRelation()</code> / <code><a class="el" href="McpArchitectureTools_8cpp.html#a601aad5df3cdf2d5f042aa150837f975">relation()</a></code>   </td><td class="markdownTableBodyNone">累加、删除、测试或读取关系。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Relation   </td><td class="markdownTableBodyNone"><code>relationSourceCount()</code> / <code>relationSourceAt()</code>   </td><td class="markdownTableBodyNone">按 target、type 和阈值反查 source。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Relation   </td><td class="markdownTableBodyNone"><code>relationTargetCount()</code> / <code>relationTargetAt()</code>   </td><td class="markdownTableBodyNone">按 source、type 和阈值查询 target。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Link   </td><td class="markdownTableBodyNone"><code><a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link()</a></code>   </td><td class="markdownTableBodyNone">写入通用的具名实体 Link。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">清理   </td><td class="markdownTableBodyNone"><code>removeEntity()</code> / <code>removeEntityInt()</code>   </td><td class="markdownTableBodyNone">清除该 ID 作为任一关系端点的事实。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ID   </td><td class="markdownTableBodyNone"><code>idFromInt()</code>   </td><td class="markdownTableBodyNone">将整数域 ID 转成无碰撞的规范 ID。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Event   </td><td class="markdownTableBodyNone"><code>eventCount()</code> / <code>clearEvents()</code>   </td><td class="markdownTableBodyNone">查询或清除变更事件。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Event   </td><td class="markdownTableBodyNone"><code>eventSequence()</code> / <code>eventAction()</code> / <code>eventType()</code>   </td><td class="markdownTableBodyNone">事件顺序、动作和关系/指派类型。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Event   </td><td class="markdownTableBodyNone"><code>eventSource()</code> / <code>eventTarget()</code>   </td><td class="markdownTableBodyNone">事件两端稳定 ID。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Event   </td><td class="markdownTableBodyNone"><code>eventOldValue()</code> / <code>eventNewValue()</code>   </td><td class="markdownTableBodyNone">关系修改前后的数值。   </td></tr>
+</table>
+<h2>所有权与一致性</h2>
+<ul>
+<li>Social 只权威拥有关系事实，不拥有 ID 指向的实体；实体销毁者负责调用 <code>removeEntity</code>。</li>
+<li>所有枚举结果只保证在下一次 Social 修改前有效，不要边枚举边增删关系。</li>
+<li>同一事实只在 Social 中维护；不要再建立一份无法同步的 owner/controller 表。</li>
+<li>关系方向有意义，<code><a class="el" href="McpArchitectureTools_8cpp.html#a601aad5df3cdf2d5f042aa150837f975">relation(a,b,type)</a></code> 不隐含 <code><a class="el" href="McpArchitectureTools_8cpp.html#a601aad5df3cdf2d5f042aa150837f975">relation(b,a,type)</a></code>。 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 动作 RPG 宿主接线</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">动作 RPG 宿主接线</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>动作 RPG 宿主接线</h1>
+<p><b>这篇解决什么：</b> 用现有 <code>action</code> / <code>combat</code> / <code>settlement</code> / <code>rpg</code> / <code>inventory</code> 搭单机动作 RPG 时，宿主必须遵守的身份、时序、失败语义与存档边界。 <br  />
+ <b>首选入口：</b> <code>eve.RPGActionEncounter()</code>（双参与者闭环）或原生 <code><a class="el" href="classeve_1_1rpg_1_1ActionEncounter.html" title="Two-participant action encounter with generation-safe links and retryable kill delivery....">eve::rpg::ActionEncounter</a></code> / <code>RPGActionDamageSink</code>。 <br  />
+ <b>不要：</b> 新建 CombatActor / ARPG 总管模块；不要用第二次 <code>rpg.update(0)</code>「刷新一切」； 不要双写 HP（CombatState 与 Vitals 并行提交）。</p>
+<p>可玩参考：<a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/arpg-loop/"><code>examples/arpg-loop</code></a>。 <br  />
+ 交付阶段见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/superpowers/plans/2026-11-06-动作RPG交付计划.md"><code>docs/dev/superpowers/plans/2026-11-06-动作RPG交付计划.md</code></a>。</p>
+<h2>Host Checklist</h2>
+<ol type="1">
+<li>每个生命有不可复用的 <code>SubjectRef</code>（UUID）；ECS Handle 带 generation。</li>
+<li>每目标至多一个 accepting <code>IActionDamageSink</code>，且属于当前遭遇。</li>
+<li>固定仿真步（如 60 Hz）拥有判定；渲染帧率不参与伤害。</li>
+<li>每步顺序固定：意图 → ability/timeline → hit windows → settlement → 奖励/事件 poll → 表现。</li>
+<li>**每个 runtime 每个 tick 只 <code>advance</code> / <code>step</code> 一次**（<code>AbilityRuntime</code>、<code>CombatLoopRuntime</code>）。</li>
+<li>死亡 receipt 认领失败可重试；成功后身份消费不可逆。</li>
+<li>掉落缓存与击杀奖励分事务；满包不吞缓存。</li>
+<li>换装后 <code>syncEquipModifiers</code>；生命上限下降有明确夹取规则。</li>
+<li>存档前：无敌人、无 <code>hasPendingReward</code>、玩家存活；读档后重建映射并清理瞬时战斗态。 写档顺序：<code>snapshotJson</code> → <code>validateSnapshotJson</code> → <code>writeTextAtomic</code>；读档先 validate 再 restore。 <code>contentVersion</code> 固定为 <code>arpg-loop-v1</code>（未来版本默认拒绝，见 <a class="el" href="usr_save.html">SAVE</a>）。</li>
+<li>观察面只读；Agent 验证不走 <code>eve_eval</code> 改权威状态。</li>
+</ol>
+<h2><code>eve.RPGActionEncounter</code> 用法</h2>
+<div class="fragment"><div class="line">local duel = eve.RPGActionEncounter();</div>
+<div class="line">local bound = duel.bind(hero, enemy, heroLifeUuid, enemyLifeUuid);</div>
+<div class="line">if (!bound.ok) throw bound.status.summary;</div>
+<div class="line"> </div>
+<div class="line">local hit = duel.hit(true, 25.0, tick);   // playerAttacks, amount, injected tick</div>
+<div class="line">if (!hit.ok) { /* 见失败矩阵；HP 未变 */ }</div>
+<div class="line">else {</div>
+<div class="line">    local applied = hit.value;</div>
+<div class="line">    if (duel.hasPendingReward()) {</div>
+<div class="line">        local claimed = duel.claim(gameState, tracker, &quot;encounter.wolf&quot;);</div>
+<div class="line">        if (!claimed.ok) { /* 保留 pending，稍后重试 */ }</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">if (restartOrLoad) duel.close();   // 放弃瞬时遭遇；读档后重新 bind</div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">方法   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>bind</code>   </td><td class="markdownTableBodyNone">绑定两个 <code>RPGActor</code> 与各自生命 UUID；有 pending 时 Conflict    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>hit</code>   </td><td class="markdownTableBodyNone">经 action <code>combat:damage</code> → RPG Vitals；返回实际伤害    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>claim</code>   </td><td class="markdownTableBodyNone">把 pending 击杀交给 <code>ActionKillReward</code>；失败保留 receipt    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>close</code>   </td><td class="markdownTableBodyNone">立即撤销 provider；丢弃 pending（重启/读档）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>hasPendingReward</code>   </td><td class="markdownTableBodyNone">有待发奖时禁止安全点存档    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>isClosed</code> / <code>isBound</code> / <code>lastTick</code>   </td><td class="markdownTableBodyNone">宿主观测；不改变权威状态   </td></tr>
+</table>
+<p>权威：脚本可拥有位置与攻击窗口；**HP 只在 RPG Vitals**；奖励去重在 <code>GameState</code>；物品在 <code>inventory</code>。</p>
+<h3>消耗与表现边界（竖切）</h3>
+<ul>
+<li>**<code>examples/arpg-loop</code>**：攻击/重击/闪避的冷却与准入由脚本固定步拥有，**不**走 Ability <code>CostSpec</code> 资源扣费。需要正式能量/法力事务时，改用 <code>action</code> Ability + resource provider （见 <code>examples/combat-arena</code> 的说明：示例可自管 energy，取消不自动退费）。</li>
+<li>**表现**：伤害数字、hitstop、闪光只读 settlement / encounter 结果；失败不回滚已提交 HP。 参考 <code>examples/impact-arena</code> 的 DamageNumbers 接线，不要在 HUD 再存一份血量。</li>
+</ul>
+<h2>失败语义矩阵</h2>
+<p>宿主应对 <code>Result</code> 的 <code>status</code>，失败时权威状态不变。</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">操作   </th><th class="markdownTableHeadNone">条件   </th><th class="markdownTableHeadNone">典型 <code>DiagnosticCode</code>   </th><th class="markdownTableHeadNone">状态影响    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>bind</code>   </td><td class="markdownTableBodyNone">非法/相同 UUID、相同 actor   </td><td class="markdownTableBodyNone"><code>InvalidArgument</code>   </td><td class="markdownTableBodyNone">不变    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>bind</code>   </td><td class="markdownTableBodyNone">仍有 pending 奖励   </td><td class="markdownTableBodyNone"><code>Conflict</code>   </td><td class="markdownTableBodyNone">不变    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>hit</code>   </td><td class="markdownTableBodyNone">遭遇已 <code>close</code>   </td><td class="markdownTableBodyNone"><code>PreconditionViolation</code>   </td><td class="markdownTableBodyNone">不变    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>hit</code>   </td><td class="markdownTableBodyNone">tick 倒退、非正伤害、非有限   </td><td class="markdownTableBodyNone"><code>InvalidArgument</code>   </td><td class="markdownTableBodyNone">不变    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>hit</code>   </td><td class="markdownTableBodyNone">有 pending 未 claim   </td><td class="markdownTableBodyNone"><code>Conflict</code>   </td><td class="markdownTableBodyNone">不变    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>hit</code>   </td><td class="markdownTableBodyNone">参与者已销毁 / generation 失效   </td><td class="markdownTableBodyNone"><code>StaleHandle</code>   </td><td class="markdownTableBodyNone">不变    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>hit</code>   </td><td class="markdownTableBodyNone">任一方 HP≤0   </td><td class="markdownTableBodyNone"><code>PreconditionViolation</code>   </td><td class="markdownTableBodyNone">不变    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>hit</code>   </td><td class="markdownTableBodyNone">目标有 ≠1 个 owning sink   </td><td class="markdownTableBodyNone"><code>Conflict</code>   </td><td class="markdownTableBodyNone">不变（含重叠遭遇）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>claim</code>   </td><td class="markdownTableBodyNone">无 pending   </td><td class="markdownTableBodyNone"><code>NoOp</code> 成功   </td><td class="markdownTableBodyNone">不变    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>claim</code>   </td><td class="markdownTableBodyNone">模板/任务前置失败   </td><td class="markdownTableBodyNone">结构化失败   </td><td class="markdownTableBodyNone"><b>保留</b> pending    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>claim</code>   </td><td class="markdownTableBodyNone">重复生命身份   </td><td class="markdownTableBodyNone"><code>NoOp</code> 成功   </td><td class="markdownTableBodyNone">去重，清 pending    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Ability <code>step</code> / CombatLoop <code>advance</code>   </td><td class="markdownTableBodyNone">同一 tick 再次推进   </td><td class="markdownTableBodyNone"><code>Conflict</code>   </td><td class="markdownTableBodyNone">冷却/位移/命中不二次结算   </td></tr>
+</table>
+<p>多遭遇可同时存在，只要**目标集合不相交**。误绑同一目标时，任一方 <code>hit</code> 在提交前失败。</p>
+<h2>命中去重范围</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">范围   </th><th class="markdownTableHeadNone">规则    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>RPGActionEncounter::hit</code>   </td><td class="markdownTableBodyNone">同一 tick **允许多次**命中（多段技）；tick 不得倒退    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Action notify <code>combat:damage</code>   </td><td class="markdownTableBodyNone">不按 <code>executionId</code> 去重；同 execution 多段合法    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">单次挥击扫掠   </td><td class="markdownTableBodyNone">由宿主 / <code>MeleeHitRuntime</code> 在 hitbox 侧决定是否对同一目标重复结算    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">持续区域   </td><td class="markdownTableBodyNone">宿主自管 period；每次 admitted hit 仍走唯一 sink   </td></tr>
+</table>
+<p>不要用「禁止同 tick 第二次 <code>hit</code>」代替多段去重；那会误伤合法多段技。</p>
+<h2>与其它模块的分工</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">模块   </th><th class="markdownTableHeadNone">宿主用法    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="mod_action.html">action</a>   </td><td class="markdownTableBodyNone">Ability / timeline；每 tick 一次 <code>advanceAbilities</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="mod_combat.html">combat</a>   </td><td class="markdownTableBodyNone">可选 <code>CombatLoopRuntime</code>；每 tick 一次 <code>advance</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="mod_combat.html">combat_navigation</a>（可选卫星）   </td><td class="markdownTableBodyNone">阻挡格 <code>navigateTo</code> 接近敌人；见下节    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="mod_settlement.html">settlement</a>   </td><td class="markdownTableBodyNone">伤害提交；表现只读 <code>applied</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="mod_rpg.html">rpg</a>   </td><td class="markdownTableBodyNone">Vitals、任务、Encounter、存档、LootSystem    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="mod_inventory.html">inventory</a>   </td><td class="markdownTableBodyNone">掉落与装备    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="usr_save.html">SAVE</a>   </td><td class="markdownTableBodyNone"><code>RPGSaveSession</code> 安全点   </td></tr>
+</table>
+<h2>可选：阻挡格接近（<code>combat_navigation</code>）</h2>
+<p><code>examples/arpg-loop</code> 的哨兵 AI 仍是脚本直线接近（无格子地图）。需要绕障接近时，**不要**再写第二套 寻路 AI：在 C++ 宿主安装 <code>combat_navigation</code> 的 <code>PathfinderCombatNavigationProvider</code>，对敌人位姿 调用 <code>CombatLocomotionRuntime::navigateTo</code>。</p>
+<div class="fragment"><div class="line">map::Pathfinder pathfinder(<a class="code hl_variable" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="code hl_variable" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>);</div>
+<div class="line">pathfinder.setTopology(<span class="stringliteral">&quot;ortho4&quot;</span>);</div>
+<div class="line">pathfinder.setBlocked(wallX, wallY, <span class="keyword">true</span>);</div>
+<div class="line"><span class="keyword">auto</span> navigation = combat::navigation::PathfinderCombatNavigationProvider::create(</div>
+<div class="line">    pathfinder, {{originX, originZ}, cellSize});</div>
+<div class="line">CombatLocomotionRuntime locomotion(*navigation.value());</div>
+<div class="line">locomotion.registerSubject({<a class="code hl_variable" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, startPose, maxSpeed, accel});</div>
+<div class="line">locomotion.navigateTo(<a class="code hl_variable" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, {{enemyX, enemyZ}, acceptanceRadius});</div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a> = locomotion.advance({<a class="code hl_variable" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, <a class="code hl_variable" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>});</div>
+<div class="line"><span class="comment">// frame 失败且 DiagnosticCode::NotFound → 整帧不发布；位置不变（无部分移动）</span></div>
+<div class="ttc" id="aAnimSmr_8cpp_html_aaca3fbd883cca67884738545312b4752"><div class="ttname"><a href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a></div><div class="ttdeci">int subject</div><div class="ttdef"><b>Definition</b> <a href="AnimSmr_8cpp_source.html#l00163">AnimSmr.cpp:163</a></div></div>
+<div class="ttc" id="aImageImporter_8cpp_html_adfe1b51744835d88ff3bcd45411d2c53"><div class="ttname"><a href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a></div><div class="ttdeci">std::uint32_t height</div><div class="ttdef"><b>Definition</b> <a href="ImageImporter_8cpp_source.html#l00014">ImageImporter.cpp:14</a></div></div>
+<div class="ttc" id="aImageImporter_8cpp_html_ae951d664b90216c2e6e17442f85ba01c"><div class="ttname"><a href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a></div><div class="ttdeci">std::uint32_t width</div><div class="ttdef"><b>Definition</b> <a href="ImageImporter_8cpp_source.html#l00013">ImageImporter.cpp:13</a></div></div>
+<div class="ttc" id="aOceanRenderBindings_8cpp_html_a1c82e23b3363a0cded2d2bdf7abfb5c8"><div class="ttname"><a href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a></div><div class="ttdeci">std::shared_ptr&lt; OceanGpuSpectrum &gt; owner</div><div class="ttdef"><b>Definition</b> <a href="OceanRenderBindings_8cpp_source.html#l00022">OceanRenderBindings.cpp:22</a></div></div>
+<div class="ttc" id="aOceanRenderBindings_8cpp_html_ae29508736a722b546230738c4e54294d"><div class="ttname"><a href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a></div><div class="ttdeci">ssq::Object frame</div><div class="ttdef"><b>Definition</b> <a href="OceanRenderBindings_8cpp_source.html#l00041">OceanRenderBindings.cpp:41</a></div></div>
+<div class="ttc" id="aOceanSprayBindings_8cpp_html_a03e28be41881b703c836edbfe9b51b17"><div class="ttname"><a href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a></div><div class="ttdeci">double dt</div><div class="ttdef"><b>Definition</b> <a href="OceanSprayBindings_8cpp_source.html#l00020">OceanSprayBindings.cpp:20</a></div></div>
+<div class="ttc" id="aPeerRoom_8cpp_html_a2c38447b8253c8df855e3131c95941a1"><div class="ttname"><a href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a></div><div class="ttdeci">uint64_t tick</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8cpp_source.html#l00031">PeerRoom.cpp:31</a></div></div>
+</div><!-- fragment --><p>契约验收（已有组合测试，勿重复造轮子）：</p>
+<ul>
+<li><code>combatNavigation.pathfinderRoutesAroundBlockedCells</code></li>
+<li><code>combatNavigation.locomotionFollowsDetourAndArrives</code></li>
+<li><code>combatNavigation.unreachableGoalAbortsLocomotionAtomically</code>（NotFound + 位置不变）</li>
+</ul>
+<p>脚本 <code>eve.Combat().newRuntime()</code> 默认仍是 <code>DirectCombatNavigationProvider</code>（无障碍 arena）。 <code>CombatEnemyIntentSource</code> 的 Mid/Far 接近也是直线 intent，**不是**本卫星。</p>
+<h2>验证</h2>
+<ul>
+<li>原生：<code>test/integration/rpg-action/</code>（扣血、击杀奖励、遭遇冲突、失败矩阵、满包未领缓存存档、死亡宿主门闩）</li>
+<li>存档失败注入：<code>rpg.saveSession.roundTripAndCrossParticipantRollback</code>（损坏档）、 <code>rpg.saveSession.arpgLoopContentVersionRejectsFutureAndMigratesCompatible</code>（版本过新 / 兼容迁移）</li>
+<li>阻挡接近：<code>combatNavigation.unreachableGoalAbortsLocomotionAtomically</code> 等（见上节）</li>
+<li>掉落扩展：<code>Loot weighted…</code> / <code>Loot unique…</code> / <code>Loot luck…</code>（<code>test/integration/rpg-loot/</code>）</li>
+<li>双推进：<code>action.ability.rejectsDuplicateStepOnSameTick</code>、<code>combatLoop.rejectsDuplicateAdvanceOnSameTick</code></li>
+<li>示例：<code>MIN_RUN_SECONDS=2 bash scripts/smoke_examples.sh arpg-loop</code></li>
+<li>一键 Agent：<code>make check/arpg-loop</code>（或 <code>bash scripts/verify_arpg_loop.sh</code>；无显示时用 <code>xvfb-run -a</code>）</li>
+<li>手动 Agent（先起 MCP 示例）：<code>python3 examples/arpg-loop/agent_check.py &lt;port&gt; &lt;evidence-dir&gt;</code>（禁止 <code>eve_eval</code> 改 HP）</li>
+<li>竖切覆盖：camp/arena 切换、scout 支线 claim、商店失败/成功、三杀成长、营地存档去重</li>
+</ul>
+<p>发版 checklist 建议勾选：上述原生用例绿 + <code>arpg-loop</code> smoke PASS + <code>make check/arpg-loop</code>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

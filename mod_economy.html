@@ -1,0 +1,240 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 资源经济：账本、消费与采集</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">资源经济：账本、消费与采集</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>资源经济：账本、消费与采集</h1>
+<p>原生游戏的多资源支付、卡牌与 RTS 生产联动见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/usr/GAMEPLAY_PAYMENT_COMPOSITION.md">玩法支付组合</a>，包含事务回滚与累计收支溢出契约。</p>
+<p><b>入口：</b> <code>eve.Economy()</code>，配置槽位 <code>economy</code>。玩家账本由 EconomySystem 拥有； HUD、建筑和生产只能查询/消费该账本，不能各自复制一份余额。金额是整数，玩家参数是本域 整数 ID，不是跨系统 UUID。模块 facade 不等于彼此隔离的账户数据库。</p>
+<h2>任务一：发放资源并购买物品</h2>
+<p>以下放在游戏初始化阶段，配置需包含 <code>economy</code>。<code>credit</code> 返回实际入账数量，<code>debit</code> 返回是否成功，不是 Result 表。注册资源类型必须先于入账；此例的类别是项目自定义字符串。</p>
+<div class="fragment"><div class="line">local wallet = eve.Economy();</div>
+<div class="line">if (!wallet.registerResourceType(&quot;tutorial_gold&quot;, &quot;currency&quot;, 100, &quot;finite&quot;))</div>
+<div class="line">    throw &quot;cannot register gold&quot;;</div>
+<div class="line">local received = wallet.credit(1, &quot;tutorial_gold&quot;, 80);</div>
+<div class="line">assert(received == 80);</div>
+<div class="line">if (!wallet.debit(1, &quot;tutorial_gold&quot;, 30)) throw &quot;not enough gold&quot;;</div>
+<div class="line">assert(wallet.get(1, &quot;tutorial_gold&quot;) == 50);</div>
+<div class="line">assert(!wallet.debit(1, &quot;tutorial_gold&quot;, 60));</div>
+<div class="line">assert(wallet.get(1, &quot;tutorial_gold&quot;) == 50);</div>
+</div><!-- fragment --><p>只有扣款成功后才能给物品。正式购买若还包含背包容量、库存等可能失败的参与者，必须用 业务域的事务入口；“先扣钱，再 try 加物品”不自动原子，见<a class="el" href="mod_transaction.html">事务</a>及 <a href="https://github.com/EVEngine/EVEngine/blob/dev/test/integration/gameplay-composition/gameplay_composition_graphics_procgen_road_editing_tests.cpp">商店集成测试</a>。</p>
+<h2>任务二：配置地区市场与全国市场</h2>
+<p>市场配置是静态挂牌表，不结算成交、不改玩家账本。<code>scope</code> 只能是 <code>regional</code> （必须有 <code>regionId</code>，可挂靠 <code>nationId</code>）或 <code>national</code>（必须有 <code>nationId</code>，且不得设 <code>regionId</code>）。JSON schema 为 <code>eve.economy.market</code> v1；买入价 = <code>basePrice * (10000 + buyPremiumBps) / 10000</code>（至少 1），卖出价 = <code>basePrice * (10000 - sellDiscountBps) / 10000</code>。</p>
+<div class="fragment"><div class="line">local wallet = eve.Economy();</div>
+<div class="line">local loaded = wallet.registerMarketsFromJson(@&quot;[</div>
+<div class="line">  {</div>
+<div class="line">    &quot;&quot;schemaId&quot;&quot;: &quot;&quot;eve.economy.market&quot;&quot;,</div>
+<div class="line">    &quot;&quot;schemaVersion&quot;&quot;: 1,</div>
+<div class="line">    &quot;&quot;id&quot;&quot;: &quot;&quot;mkt.jiangnan&quot;&quot;,</div>
+<div class="line">    &quot;&quot;scope&quot;&quot;: &quot;&quot;regional&quot;&quot;,</div>
+<div class="line">    &quot;&quot;regionId&quot;&quot;: &quot;&quot;jiangnan&quot;&quot;,</div>
+<div class="line">    &quot;&quot;nationId&quot;&quot;: &quot;&quot;song&quot;&quot;,</div>
+<div class="line">    &quot;&quot;tariffBps&quot;&quot;: 250,</div>
+<div class="line">    &quot;&quot;listings&quot;&quot;: [</div>
+<div class="line">      {&quot;&quot;resourceType&quot;&quot;: &quot;&quot;rice&quot;&quot;, &quot;&quot;basePrice&quot;&quot;: 100, &quot;&quot;buyPremiumBps&quot;&quot;: 1000, &quot;&quot;sellDiscountBps&quot;&quot;: 500}</div>
+<div class="line">    ]</div>
+<div class="line">  },</div>
+<div class="line">  {</div>
+<div class="line">    &quot;&quot;schemaId&quot;&quot;: &quot;&quot;eve.economy.market&quot;&quot;,</div>
+<div class="line">    &quot;&quot;schemaVersion&quot;&quot;: 1,</div>
+<div class="line">    &quot;&quot;id&quot;&quot;: &quot;&quot;mkt.song&quot;&quot;,</div>
+<div class="line">    &quot;&quot;scope&quot;&quot;: &quot;&quot;national&quot;&quot;,</div>
+<div class="line">    &quot;&quot;nationId&quot;&quot;: &quot;&quot;song&quot;&quot;,</div>
+<div class="line">    &quot;&quot;listings&quot;&quot;: [</div>
+<div class="line">      {&quot;&quot;resourceType&quot;&quot;: &quot;&quot;rice&quot;&quot;, &quot;&quot;basePrice&quot;&quot;: 90, &quot;&quot;buyPremiumBps&quot;&quot;: 500, &quot;&quot;sellDiscountBps&quot;&quot;: 250}</div>
+<div class="line">    ]</div>
+<div class="line">  }</div>
+<div class="line">]&quot;);</div>
+<div class="line">assert(loaded.ok);</div>
+<div class="line">assert(loaded.value == 2);</div>
+<div class="line">assert(wallet.findRegionalMarket(&quot;jiangnan&quot;) == &quot;mkt.jiangnan&quot;);</div>
+<div class="line">assert(wallet.findNationalMarket(&quot;song&quot;) == &quot;mkt.song&quot;);</div>
+<div class="line">local buy = wallet.quoteBuyPrice(&quot;mkt.jiangnan&quot;, &quot;rice&quot;);</div>
+<div class="line">assert(buy.ok &amp;&amp; buy.value == 110);</div>
+<div class="line">local sell = wallet.quoteSellPrice(&quot;mkt.jiangnan&quot;, &quot;rice&quot;);</div>
+<div class="line">assert(sell.ok &amp;&amp; sell.value == 95);</div>
+</div><!-- fragment --><p><code>tariffBps</code> 只保存跨市场关税配置，本模块不自动把关税打进报价；成交、库存与跨市场 物流留给游戏脚本或后续贸易系统。</p>
+<h2>任务三：处理满仓与采集</h2>
+<div class="fragment"><div class="line">local accepted = wallet.credit(1, &quot;tutorial_gold&quot;, 80);</div>
+<div class="line">assert(accepted == 50); // 从 50 到上限 100</div>
+<div class="line">assert(wallet.getWasted(1, &quot;tutorial_gold&quot;) == 30);</div>
+<div class="line">for (local i = 0; i &lt; wallet.getEventCount(); ++i)</div>
+<div class="line">    print(wallet.getEventAction(i) + &quot;: &quot; + wallet.getEventAmount(i) + &quot;\n&quot;);</div>
+</div><!-- fragment --><p><code>getIncome</code>/<code>getExpense</code> 和 waste 事件用于解释账本变化。事件消费完再由指定所有者清理， 多个 UI/AI 消费者不能互相抢先 <code>clearEvents</code>。</p>
+<p>采集使用 <code>eve.GatherNode(type, capacity, slots, regen)</code> 与 <code>eve.Collector(carryCapacity, rate, travel)</code>：先注册类型 → 创建节点/采集者 → 检查 <code>assign(node)</code> → 固定 tick 调用 <code>collector.tick(player)</code> → 读取 cargo、stateName、 trips 与账本。清理前调用 <code>clearAssignment</code>，停止 tick，再按对象接口释放节点和采集者。 <code>tick</code> 不是 <code>dt</code> 秒；不能每个渲染帧随意推进。完整行为及满仓案例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/test/integration/script-api/script_api_graphics_dap_tests.cpp">economy.cpp</a>。</p>
+<h2>与 RTS、Agent 组合</h2>
+<p>RTS 的阵营与资源命令走 RTS 域接口，不直接把其 UUID 当 Economy 的整数玩家参数。 <code>publishGameplay(instanceId, ownerId, player)</code> 把账本接到玩法观察/动作协议，需规范 UUID 并检查返回 <code>ok</code>；普通玩家不能借该入口随意 credit。采集仍走真实领域 tick， 不是通过调试器改余额。退出前取消发布，避免留下过期控制实例。</p>
+<h2>检查与证据</h2>
+<p>测试余额不足不扣款、满仓浪费、多个采集者、定义缺失、事件顺序与停止后的对象寿命， 以及地区/全国市场 JSON 校验与买卖报价。 源码：<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/economy/Economy.cpp">Economy.cpp</a>、 <a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/economy/Market.cpp">Market.cpp</a>；单元测试： <a href="https://github.com/EVEngine/EVEngine/blob/dev/test/unit/economy/economy_unit.cpp">economy_unit.cpp</a>。 按类参数参考见本章末尾，不从 C++ 默认实参推断脚本参数可省略。</p>
+<h2>补充绑定参考</h2>
+<p>参数与接收者见 <a class="el" href="mod_economy_api_reference.html">源码生成参考</a>，使用前先确认本章的前置条件与生命周期。</p>
+<h2>脚本事务组合</h2>
+<p><code>economy.stagePayment(batch, playerId, costJson)</code> 提交玩家账本支付，可与任意领域参与者组合。账本重置会使旧账户适配器失效。</p>
+<p>生命周期、费用合并与完整示例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/usr/GAMEPLAY_PAYMENT_COMPOSITION.md#script-composition">玩法事务组合</a>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

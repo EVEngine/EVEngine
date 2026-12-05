@@ -1,0 +1,1698 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: pixelworld::PixelWorld::Impl结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>pixelworld</b></li><li class="navelem"><b>PixelWorld</b></li><li class="navelem"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">pixelworld::PixelWorld::Impl结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a3e01dcdddc28d3e8f7b40472037b3924" id="r_a3e01dcdddc28d3e8f7b40472037b3924"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a3e01dcdddc28d3e8f7b40472037b3924">Impl</a> (MaterialCatalog ownedCatalog=MaterialCatalog::builtIn())</td></tr>
+<tr class="separator:a3e01dcdddc28d3e8f7b40472037b3924"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af62af7c9e6358066722d5a25f53388e7" id="r_af62af7c9e6358066722d5a25f53388e7"><td class="memItemLeft" align="right" valign="top">const Chunk *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#af62af7c9e6358066722d5a25f53388e7">findChunk</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const noexcept</td></tr>
+<tr class="separator:af62af7c9e6358066722d5a25f53388e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0546c5e9a156dbe7b9221fae422223ef" id="r_a0546c5e9a156dbe7b9221fae422223ef"><td class="memItemLeft" align="right" valign="top">Chunk *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a0546c5e9a156dbe7b9221fae422223ef">findChunk</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) noexcept</td></tr>
+<tr class="separator:a0546c5e9a156dbe7b9221fae422223ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a637f40be7e05bc0e87281db40dff82fe" id="r_a637f40be7e05bc0e87281db40dff82fe"><td class="memItemLeft" align="right" valign="top">Chunk &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a637f40be7e05bc0e87281db40dff82fe">ensureChunk</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="separator:a637f40be7e05bc0e87281db40dff82fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07a63b2a4c7e1e8c83b9d0d0b8e733e5" id="r_a07a63b2a4c7e1e8c83b9d0d0b8e733e5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a07a63b2a4c7e1e8c83b9d0d0b8e733e5">isMobile</a> (MaterialId <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>) const noexcept</td></tr>
+<tr class="separator:a07a63b2a4c7e1e8c83b9d0d0b8e733e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5b22b50cba72ead115d857bbd57c413" id="r_ab5b22b50cba72ead115d857bbd57c413"><td class="memItemLeft" align="right" valign="top">MaterialState&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ab5b22b50cba72ead115d857bbd57c413">materialState</a> (MaterialId <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>) const noexcept</td></tr>
+<tr class="separator:ab5b22b50cba72ead115d857bbd57c413"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49aec9d75576c398cdd54d14706d34f1" id="r_a49aec9d75576c398cdd54d14706d34f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a49aec9d75576c398cdd54d14706d34f1">rebuildMaterialRuntimeTables</a> ()</td></tr>
+<tr class="separator:a49aec9d75576c398cdd54d14706d34f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a680c886624941610eae5bfaafdd9f914" id="r_a680c886624941610eae5bfaafdd9f914"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a680c886624941610eae5bfaafdd9f914">canDisplace</a> (MaterialId <a class="el" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>, MaterialId <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>) const noexcept</td></tr>
+<tr class="separator:a680c886624941610eae5bfaafdd9f914"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4086a2f1ceccce080a72e8b3c6c8577b" id="r_a4086a2f1ceccce080a72e8b3c6c8577b"><td class="memItemLeft" align="right" valign="top">std::span&lt; const std::size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a4086a2f1ceccce080a72e8b3c6c8577b">reactionRules</a> (MaterialId <a class="el" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>, MaterialId <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>) const noexcept</td></tr>
+<tr class="separator:a4086a2f1ceccce080a72e8b3c6c8577b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e5c4da8f04c97f3fa1d296c20751160" id="r_a7e5c4da8f04c97f3fa1d296c20751160"><td class="memItemLeft" align="right" valign="top">std::uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a7e5c4da8f04c97f3fa1d296c20751160">thermalConductivity</a> (MaterialId <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>) const noexcept</td></tr>
+<tr class="separator:a7e5c4da8f04c97f3fa1d296c20751160"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace71a9cc68cdce905a99f5a77583abbc" id="r_ace71a9cc68cdce905a99f5a77583abbc"><td class="memItemLeft" align="right" valign="top">std::uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ace71a9cc68cdce905a99f5a77583abbc">heatCapacity</a> (MaterialId <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>) const noexcept</td></tr>
+<tr class="separator:ace71a9cc68cdce905a99f5a77583abbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f12bcfa914de6262c65461407225e71" id="r_a4f12bcfa914de6262c65461407225e71"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a4f12bcfa914de6262c65461407225e71">addActivity</a> (Chunk &amp;chunk, const PixelCell &amp;<a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>) const noexcept</td></tr>
+<tr class="separator:a4f12bcfa914de6262c65461407225e71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7f67350eab6f781f5b15fcc572219a8" id="r_af7f67350eab6f781f5b15fcc572219a8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#af7f67350eab6f781f5b15fcc572219a8">removeActivity</a> (Chunk &amp;chunk, const PixelCell &amp;<a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>) const noexcept</td></tr>
+<tr class="separator:af7f67350eab6f781f5b15fcc572219a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a136574977ec47ecb9cf0129d96c85f79" id="r_a136574977ec47ecb9cf0129d96c85f79"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a136574977ec47ecb9cf0129d96c85f79">rebuildActivity</a> (Chunk &amp;chunk) const noexcept</td></tr>
+<tr class="separator:a136574977ec47ecb9cf0129d96c85f79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41f3e51117b1482011bf2e9487c0f813" id="r_a41f3e51117b1482011bf2e9487c0f813"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a41f3e51117b1482011bf2e9487c0f813">refreshTemperatureBounds</a> (Chunk &amp;chunk) const noexcept</td></tr>
+<tr class="separator:a41f3e51117b1482011bf2e9487c0f813"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30ac1c8e0a25f5db867c5c22b86ef89f" id="r_a30ac1c8e0a25f5db867c5c22b86ef89f"><td class="memItemLeft" align="right" valign="top">PixelCell&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a30ac1c8e0a25f5db867c5c22b86ef89f">get</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const noexcept</td></tr>
+<tr class="separator:a30ac1c8e0a25f5db867c5c22b86ef89f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8aec52d1fca0df2350fe6f473c10d6c" id="r_ac8aec52d1fca0df2350fe6f473c10d6c"><td class="memItemLeft" align="right" valign="top">PixelCell&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ac8aec52d1fca0df2350fe6f473c10d6c">normalizeCell</a> (PixelCell <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>) const noexcept</td></tr>
+<tr class="separator:ac8aec52d1fca0df2350fe6f473c10d6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d48bfa95a4708cc1df0e6a5c0c5cd82" id="r_a8d48bfa95a4708cc1df0e6a5c0c5cd82"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a8d48bfa95a4708cc1df0e6a5c0c5cd82">updatedAt</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const noexcept</td></tr>
+<tr class="separator:a8d48bfa95a4708cc1df0e6a5c0c5cd82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c7bb36ce4a5c9da3f8c4039dbde90d3" id="r_a5c7bb36ce4a5c9da3f8c4039dbde90d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a5c7bb36ce4a5c9da3f8c4039dbde90d3">wakeAround</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="separator:a5c7bb36ce4a5c9da3f8c4039dbde90d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73bca0407037bd2be1f90af4b7c28c8b" id="r_a73bca0407037bd2be1f90af4b7c28c8b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a73bca0407037bd2be1f90af4b7c28c8b">put</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, PixelCell <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, std::uint64_t updatedTick, bool markUpdated=true)</td></tr>
+<tr class="separator:a73bca0407037bd2be1f90af4b7c28c8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f0f1cf4609d9bb16d5123cc64fc3071" id="r_a1f0f1cf4609d9bb16d5123cc64fc3071"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a1f0f1cf4609d9bb16d5123cc64fc3071">putNormalizedWithinChunk</a> (Chunk &amp;chunk, std::size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, const PixelCell &amp;<a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, std::uint64_t updatedTick, bool markUpdated=true)</td></tr>
+<tr class="separator:a1f0f1cf4609d9bb16d5123cc64fc3071"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6340f438d2c4b853ca88f3f15ace51fe" id="r_a6340f438d2c4b853ca88f3f15ace51fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a6340f438d2c4b853ca88f3f15ace51fe">putWithinChunk</a> (Chunk &amp;chunk, std::size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, PixelCell <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, std::uint64_t updatedTick, bool markUpdated=true)</td></tr>
+<tr class="separator:a6340f438d2c4b853ca88f3f15ace51fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac31b8d9ebfd0056b0c200b5ec4d007ef" id="r_ac31b8d9ebfd0056b0c200b5ec4d007ef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ac31b8d9ebfd0056b0c200b5ec4d007ef">moveOrSwap</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int tx, int ty, std::uint64_t currentTick)</td></tr>
+<tr class="separator:ac31b8d9ebfd0056b0c200b5ec4d007ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75c2d1a2415a5a20ab45afe81203eac7" id="r_a75c2d1a2415a5a20ab45afe81203eac7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a75c2d1a2415a5a20ab45afe81203eac7">moveOrSwapKnownSource</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, PixelCell <a class="el" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>, int tx, int ty, std::uint64_t currentTick)</td></tr>
+<tr class="separator:a75c2d1a2415a5a20ab45afe81203eac7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61ef6cd4b8e137bea264fe9ac7d68a98" id="r_a61ef6cd4b8e137bea264fe9ac7d68a98"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a61ef6cd4b8e137bea264fe9ac7d68a98">moveOrSwapWithinChunk</a> (ChunkCoord coord, Chunk &amp;chunk, int <a class="el" href="StylizeAttackVfx_8cpp.html#a6f6449d4d452c98a760ccdc08492f977">sourceX</a>, int sourceY, PixelCell <a class="el" href="ScriptStructure_8cpp.html#aa035d90db0e334b2f2f53e55a79e621f">source</a>, int <a class="el" href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a>, int targetY, std::uint64_t currentTick)</td></tr>
+<tr class="separator:a61ef6cd4b8e137bea264fe9ac7d68a98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa720ad8cf679fd095a9b78a2fe62600b" id="r_aa720ad8cf679fd095a9b78a2fe62600b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#aa720ad8cf679fd095a9b78a2fe62600b">pseudoBit</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, std::uint64_t currentTick) const noexcept</td></tr>
+<tr class="separator:aa720ad8cf679fd095a9b78a2fe62600b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:acfd5574b5bdd4da38ae5b9ca8ba27715" id="r_acfd5574b5bdd4da38ae5b9ca8ba27715"><td class="memItemLeft" align="right" valign="top">static std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#acfd5574b5bdd4da38ae5b9ca8ba27715">reactionPairKey</a> (MaterialId <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, MaterialId <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>) noexcept</td></tr>
+<tr class="separator:acfd5574b5bdd4da38ae5b9ca8ba27715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a398cee64c5903a79d7c75d61c6a6afc1" id="r_a398cee64c5903a79d7c75d61c6a6afc1"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; ChunkCoord, Chunk, ChunkCoordHash &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a398cee64c5903a79d7c75d61c6a6afc1">chunks</a></td></tr>
+<tr class="separator:a398cee64c5903a79d7c75d61c6a6afc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64b894e4683b0f29824f71f3cfcb29e6" id="r_a64b894e4683b0f29824f71f3cfcb29e6"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; ChunkCoord, std::uint64_t, ChunkCoordHash &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a64b894e4683b0f29824f71f3cfcb29e6">removedChunks</a></td></tr>
+<tr class="separator:a64b894e4683b0f29824f71f3cfcb29e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc11d245e47a5562140734799acadee3" id="r_acc11d245e47a5562140734799acadee3"><td class="memItemLeft" align="right" valign="top">MaterialCatalog&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#acc11d245e47a5562140734799acadee3">catalog</a></td></tr>
+<tr class="separator:acc11d245e47a5562140734799acadee3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee795ebbaa62296e161ff18c39be8b05" id="r_aee795ebbaa62296e161ff18c39be8b05"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::uint16_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#aee795ebbaa62296e161ff18c39be8b05">materialDensities</a></td></tr>
+<tr class="separator:aee795ebbaa62296e161ff18c39be8b05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a745328aa3375b50ce0d31ee668e50b17" id="r_a745328aa3375b50ce0d31ee668e50b17"><td class="memItemLeft" align="right" valign="top">std::vector&lt; MaterialState &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a745328aa3375b50ce0d31ee668e50b17">materialStates</a></td></tr>
+<tr class="separator:a745328aa3375b50ce0d31ee668e50b17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3aaf10bfb55ab31ca2a6e4356382fe7f" id="r_a3aaf10bfb55ab31ca2a6e4356382fe7f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a3aaf10bfb55ab31ca2a6e4356382fe7f">thermalConductivities</a></td></tr>
+<tr class="separator:a3aaf10bfb55ab31ca2a6e4356382fe7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1c3d85b4138ccced36e7e2e9c61a240" id="r_ac1c3d85b4138ccced36e7e2e9c61a240"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::uint16_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ac1c3d85b4138ccced36e7e2e9c61a240">heatCapacities</a></td></tr>
+<tr class="separator:ac1c3d85b4138ccced36e7e2e9c61a240"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5495cfc24936a9581cb97779f7cfb5f6" id="r_a5495cfc24936a9581cb97779f7cfb5f6"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; std::uint32_t, std::vector&lt; std::size_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a5495cfc24936a9581cb97779f7cfb5f6">reactionRulesByPair</a></td></tr>
+<tr class="separator:a5495cfc24936a9581cb97779f7cfb5f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75a4c5639981d8554fee1b3faac0adf5" id="r_a75a4c5639981d8554fee1b3faac0adf5"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a75a4c5639981d8554fee1b3faac0adf5">seed</a> = 1</td></tr>
+<tr class="separator:a75a4c5639981d8554fee1b3faac0adf5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad543e76e46f1f49baf84db4f3b95e830" id="r_ad543e76e46f1f49baf84db4f3b95e830"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ad543e76e46f1f49baf84db4f3b95e830">revision</a> = 0</td></tr>
+<tr class="separator:ad543e76e46f1f49baf84db4f3b95e830"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a081dbb6a95c9cb64e97a1fc97f617097" id="r_a081dbb6a95c9cb64e97a1fc97f617097"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a081dbb6a95c9cb64e97a1fc97f617097">tick</a> = 0</td></tr>
+<tr class="separator:a081dbb6a95c9cb64e97a1fc97f617097"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae68ceacf438cedb77e410221dc076f31" id="r_ae68ceacf438cedb77e410221dc076f31"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ae68ceacf438cedb77e410221dc076f31">lastEditSequence</a> = 0</td></tr>
+<tr class="separator:ae68ceacf438cedb77e410221dc076f31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af891f3d386a4eb5649265127c135909e" id="r_af891f3d386a4eb5649265127c135909e"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#af891f3d386a4eb5649265127c135909e">worldId</a> = nextPixelWorldId.fetch_add(1, std::memory_order_relaxed)</td></tr>
+<tr class="separator:af891f3d386a4eb5649265127c135909e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae347412b41dd219e1a02cfad42e8b35b" id="r_ae347412b41dd219e1a02cfad42e8b35b"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ae347412b41dd219e1a02cfad42e8b35b">epoch</a> = 1</td></tr>
+<tr class="separator:ae347412b41dd219e1a02cfad42e8b35b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00daf78829a6654a054cb0837a07b7b4" id="r_a00daf78829a6654a054cb0837a07b7b4"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a00daf78829a6654a054cb0837a07b7b4">nextFragmentId</a> = 1</td></tr>
+<tr class="separator:a00daf78829a6654a054cb0837a07b7b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d93b71bd4c0ce959fb157904c7c12a6" id="r_a6d93b71bd4c0ce959fb157904c7c12a6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a6d93b71bd4c0ce959fb157904c7c12a6">paused</a> = false</td></tr>
+<tr class="separator:a6d93b71bd4c0ce959fb157904c7c12a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock">
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00091">91</a> 行定义.</p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a3e01dcdddc28d3e8f7b40472037b3924" name="a3e01dcdddc28d3e8f7b40472037b3924"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e01dcdddc28d3e8f7b40472037b3924">&#9670;&#160;</a></span>Impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pixelworld::PixelWorld::Impl::Impl </td>
+          <td>(</td>
+          <td class="paramtype">MaterialCatalog&#160;</td>
+          <td class="paramname"><em>ownedCatalog</em> = <code>MaterialCatalog::builtIn()</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00092">92</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00099">pixelworld::PixelWorld::Impl::catalog</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00144">pixelworld::PixelWorld::Impl::rebuildMaterialRuntimeTables()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a4f12bcfa914de6262c65461407225e71" name="a4f12bcfa914de6262c65461407225e71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f12bcfa914de6262c65461407225e71">&#9670;&#160;</a></span>addActivity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::addActivity </td>
+          <td>(</td>
+          <td class="paramtype">Chunk &amp;&#160;</td>
+          <td class="paramname"><em>chunk</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const PixelCell &amp;&#160;</td>
+          <td class="paramname"><em>cell</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00191">191</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="TacticsPath_8cpp_source.html#l00016">cell</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00126">pixelworld::PixelWorld::Impl::isMobile()</a> , 以及 <a class="el" href="PathSceneCapture_8cpp_source.html#l00031">material</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00287">pixelworld::PixelWorld::Impl::put()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00304">pixelworld::PixelWorld::Impl::putNormalizedWithinChunk()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00219">pixelworld::PixelWorld::Impl::rebuildActivity()</a>.</p>
+
+</div>
+</div>
+<a id="a680c886624941610eae5bfaafdd9f914" name="a680c886624941610eae5bfaafdd9f914"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a680c886624941610eae5bfaafdd9f914">&#9670;&#160;</a></span>canDisplace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pixelworld::PixelWorld::Impl::canDisplace </td>
+          <td>(</td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>target</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00165">165</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ScriptStructure_8cpp_source.html#l00020">source</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp_source.html#l00151">target</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00328">pixelworld::PixelWorld::Impl::moveOrSwapKnownSource()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00338">pixelworld::PixelWorld::Impl::moveOrSwapWithinChunk()</a>.</p>
+
+</div>
+</div>
+<a id="a637f40be7e05bc0e87281db40dff82fe" name="a637f40be7e05bc0e87281db40dff82fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a637f40be7e05bc0e87281db40dff82fe">&#9670;&#160;</a></span>ensureChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Chunk &amp; pixelworld::PixelWorld::Impl::ensureChunk </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00124">124</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00287">pixelworld::PixelWorld::Impl::put()</a>.</p>
+
+</div>
+</div>
+<a id="af62af7c9e6358066722d5a25f53388e7" name="af62af7c9e6358066722d5a25f53388e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af62af7c9e6358066722d5a25f53388e7">&#9670;&#160;</a></span>findChunk() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const Chunk * pixelworld::PixelWorld::Impl::findChunk </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00114">114</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="RpgDialect_8cpp_source.html#l00331">found</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00243">pixelworld::PixelWorld::Impl::get()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00273">pixelworld::PixelWorld::Impl::updatedAt()</a>.</p>
+
+</div>
+</div>
+<a id="a0546c5e9a156dbe7b9221fae422223ef" name="a0546c5e9a156dbe7b9221fae422223ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0546c5e9a156dbe7b9221fae422223ef">&#9670;&#160;</a></span>findChunk() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Chunk * pixelworld::PixelWorld::Impl::findChunk </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00119">119</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="RpgDialect_8cpp_source.html#l00331">found</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="a30ac1c8e0a25f5db867c5c22b86ef89f" name="a30ac1c8e0a25f5db867c5c22b86ef89f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30ac1c8e0a25f5db867c5c22b86ef89f">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">PixelCell pixelworld::PixelWorld::Impl::get </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00243">243</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00114">pixelworld::PixelWorld::Impl::findChunk()</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00323">pixelworld::PixelWorld::Impl::moveOrSwap()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00328">pixelworld::PixelWorld::Impl::moveOrSwapKnownSource()</a>.</p>
+
+</div>
+</div>
+<a id="ace71a9cc68cdce905a99f5a77583abbc" name="ace71a9cc68cdce905a99f5a77583abbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace71a9cc68cdce905a99f5a77583abbc">&#9670;&#160;</a></span>heatCapacity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint16_t pixelworld::PixelWorld::Impl::heatCapacity </td>
+          <td>(</td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>material</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00186">186</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a> , 以及 <a class="el" href="PathSceneCapture_8cpp_source.html#l00031">material</a>.</p>
+
+</div>
+</div>
+<a id="a07a63b2a4c7e1e8c83b9d0d0b8e733e5" name="a07a63b2a4c7e1e8c83b9d0d0b8e733e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07a63b2a4c7e1e8c83b9d0d0b8e733e5">&#9670;&#160;</a></span>isMobile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pixelworld::PixelWorld::Impl::isMobile </td>
+          <td>(</td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>material</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00126">126</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a>, <a class="el" href="PathSceneCapture_8cpp_source.html#l00031">material</a> , 以及 <a class="el" href="ActionTimelineWidget_8cpp_source.html#l00033">state</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00191">pixelworld::PixelWorld::Impl::addActivity()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00205">pixelworld::PixelWorld::Impl::removeActivity()</a>.</p>
+
+</div>
+</div>
+<a id="ab5b22b50cba72ead115d857bbd57c413" name="ab5b22b50cba72ead115d857bbd57c413"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5b22b50cba72ead115d857bbd57c413">&#9670;&#160;</a></span>materialState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">MaterialState pixelworld::PixelWorld::Impl::materialState </td>
+          <td>(</td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>material</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00133">133</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a> , 以及 <a class="el" href="PathSceneCapture_8cpp_source.html#l00031">material</a>.</p>
+
+</div>
+</div>
+<a id="ac31b8d9ebfd0056b0c200b5ec4d007ef" name="ac31b8d9ebfd0056b0c200b5ec4d007ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac31b8d9ebfd0056b0c200b5ec4d007ef">&#9670;&#160;</a></span>moveOrSwap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pixelworld::PixelWorld::Impl::moveOrSwap </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>tx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ty</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>currentTick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00323">323</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00243">pixelworld::PixelWorld::Impl::get()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00328">pixelworld::PixelWorld::Impl::moveOrSwapKnownSource()</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00020">source</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="a75c2d1a2415a5a20ab45afe81203eac7" name="a75c2d1a2415a5a20ab45afe81203eac7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75c2d1a2415a5a20ab45afe81203eac7">&#9670;&#160;</a></span>moveOrSwapKnownSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pixelworld::PixelWorld::Impl::moveOrSwapKnownSource </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PixelCell&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>tx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ty</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>currentTick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00328">328</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00165">pixelworld::PixelWorld::Impl::canDisplace()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00243">pixelworld::PixelWorld::Impl::get()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00287">pixelworld::PixelWorld::Impl::put()</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00020">source</a>, <a class="el" href="ActionNotifyRegistry_8cpp_source.html#l00151">target</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00278">pixelworld::PixelWorld::Impl::wakeAround()</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00323">pixelworld::PixelWorld::Impl::moveOrSwap()</a>.</p>
+
+</div>
+</div>
+<a id="a61ef6cd4b8e137bea264fe9ac7d68a98" name="a61ef6cd4b8e137bea264fe9ac7d68a98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61ef6cd4b8e137bea264fe9ac7d68a98">&#9670;&#160;</a></span>moveOrSwapWithinChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pixelworld::PixelWorld::Impl::moveOrSwapWithinChunk </td>
+          <td>(</td>
+          <td class="paramtype">ChunkCoord&#160;</td>
+          <td class="paramname"><em>coord</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Chunk &amp;&#160;</td>
+          <td class="paramname"><em>chunk</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sourceX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sourceY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PixelCell&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>targetX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>targetY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>currentTick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00338">338</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00165">pixelworld::PixelWorld::Impl::canDisplace()</a>, <a class="el" href="AudioSourcePreview_8cpp_source.html#l00027">revision</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00020">source</a>, <a class="el" href="StylizeAttackVfx_8cpp_source.html#l00245">sourceX</a>, <a class="el" href="ActionNotifyRegistry_8cpp_source.html#l00151">target</a>, <a class="el" href="StylizeAttackVfx_8cpp_source.html#l00246">targetX</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00278">pixelworld::PixelWorld::Impl::wakeAround()</a>.</p>
+
+</div>
+</div>
+<a id="ac8aec52d1fca0df2350fe6f473c10d6c" name="ac8aec52d1fca0df2350fe6f473c10d6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8aec52d1fca0df2350fe6f473c10d6c">&#9670;&#160;</a></span>normalizeCell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">PixelCell pixelworld::PixelWorld::Impl::normalizeCell </td>
+          <td>(</td>
+          <td class="paramtype">PixelCell&#160;</td>
+          <td class="paramname"><em>cell</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00248">248</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="GraphicsParticles_8cpp_source.html#l00037">capacity</a>, <a class="el" href="TacticsPath_8cpp_source.html#l00016">cell</a> , 以及 <a class="el" href="HexTerrain_8cpp_source.html#l00032">temperature</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00287">pixelworld::PixelWorld::Impl::put()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00318">pixelworld::PixelWorld::Impl::putWithinChunk()</a>.</p>
+
+</div>
+</div>
+<a id="aa720ad8cf679fd095a9b78a2fe62600b" name="aa720ad8cf679fd095a9b78a2fe62600b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa720ad8cf679fd095a9b78a2fe62600b">&#9670;&#160;</a></span>pseudoBit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pixelworld::PixelWorld::Impl::pseudoBit </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>currentTick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00362">362</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="TreeMesh_8cpp_source.html#l00276">seed</a>, <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00016">value</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="a73bca0407037bd2be1f90af4b7c28c8b" name="a73bca0407037bd2be1f90af4b7c28c8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73bca0407037bd2be1f90af4b7c28c8b">&#9670;&#160;</a></span>put()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::put </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PixelCell&#160;</td>
+          <td class="paramname"><em>cell</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>updatedTick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>markUpdated</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00287">287</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00191">pixelworld::PixelWorld::Impl::addActivity()</a>, <a class="el" href="TacticsPath_8cpp_source.html#l00016">cell</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00124">pixelworld::PixelWorld::Impl::ensureChunk()</a>, <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00248">pixelworld::PixelWorld::Impl::normalizeCell()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00205">pixelworld::PixelWorld::Impl::removeActivity()</a>, <a class="el" href="AudioSourcePreview_8cpp_source.html#l00027">revision</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00328">pixelworld::PixelWorld::Impl::moveOrSwapKnownSource()</a>.</p>
+
+</div>
+</div>
+<a id="a1f0f1cf4609d9bb16d5123cc64fc3071" name="a1f0f1cf4609d9bb16d5123cc64fc3071"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f0f1cf4609d9bb16d5123cc64fc3071">&#9670;&#160;</a></span>putNormalizedWithinChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::putNormalizedWithinChunk </td>
+          <td>(</td>
+          <td class="paramtype">Chunk &amp;&#160;</td>
+          <td class="paramname"><em>chunk</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const PixelCell &amp;&#160;</td>
+          <td class="paramname"><em>cell</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>updatedTick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>markUpdated</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00304">304</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00191">pixelworld::PixelWorld::Impl::addActivity()</a>, <a class="el" href="TacticsPath_8cpp_source.html#l00016">cell</a>, <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00205">pixelworld::PixelWorld::Impl::removeActivity()</a> , 以及 <a class="el" href="AudioSourcePreview_8cpp_source.html#l00027">revision</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00318">pixelworld::PixelWorld::Impl::putWithinChunk()</a>.</p>
+
+</div>
+</div>
+<a id="a6340f438d2c4b853ca88f3f15ace51fe" name="a6340f438d2c4b853ca88f3f15ace51fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6340f438d2c4b853ca88f3f15ace51fe">&#9670;&#160;</a></span>putWithinChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::putWithinChunk </td>
+          <td>(</td>
+          <td class="paramtype">Chunk &amp;&#160;</td>
+          <td class="paramname"><em>chunk</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PixelCell&#160;</td>
+          <td class="paramname"><em>cell</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>updatedTick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>markUpdated</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00318">318</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="TacticsPath_8cpp_source.html#l00016">cell</a>, <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00248">pixelworld::PixelWorld::Impl::normalizeCell()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00304">pixelworld::PixelWorld::Impl::putNormalizedWithinChunk()</a>.</p>
+
+</div>
+</div>
+<a id="acfd5574b5bdd4da38ae5b9ca8ba27715" name="acfd5574b5bdd4da38ae5b9ca8ba27715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfd5574b5bdd4da38ae5b9ca8ba27715">&#9670;&#160;</a></span>reactionPairKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::uint32_t pixelworld::PixelWorld::Impl::reactionPairKey </td>
+          <td>(</td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>second</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00138">138</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="HexSphereTopology_8cpp_source.html#l00088">first</a> , 以及 <a class="el" href="HexSphereTopology_8cpp_source.html#l00089">second</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00175">pixelworld::PixelWorld::Impl::reactionRules()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00144">pixelworld::PixelWorld::Impl::rebuildMaterialRuntimeTables()</a>.</p>
+
+</div>
+</div>
+<a id="a4086a2f1ceccce080a72e8b3c6c8577b" name="a4086a2f1ceccce080a72e8b3c6c8577b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4086a2f1ceccce080a72e8b3c6c8577b">&#9670;&#160;</a></span>reactionRules()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const std::size_t &gt; pixelworld::PixelWorld::Impl::reactionRules </td>
+          <td>(</td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>target</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00175">175</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="RpgDialect_8cpp_source.html#l00331">found</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00138">pixelworld::PixelWorld::Impl::reactionPairKey()</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00020">source</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp_source.html#l00151">target</a>.</p>
+
+</div>
+</div>
+<a id="a136574977ec47ecb9cf0129d96c85f79" name="a136574977ec47ecb9cf0129d96c85f79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a136574977ec47ecb9cf0129d96c85f79">&#9670;&#160;</a></span>rebuildActivity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::rebuildActivity </td>
+          <td>(</td>
+          <td class="paramtype">Chunk &amp;&#160;</td>
+          <td class="paramname"><em>chunk</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00219">219</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00191">pixelworld::PixelWorld::Impl::addActivity()</a> , 以及 <a class="el" href="TacticsPath_8cpp_source.html#l00016">cell</a>.</p>
+
+</div>
+</div>
+<a id="a49aec9d75576c398cdd54d14706d34f1" name="a49aec9d75576c398cdd54d14706d34f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49aec9d75576c398cdd54d14706d34f1">&#9670;&#160;</a></span>rebuildMaterialRuntimeTables()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::rebuildMaterialRuntimeTables </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00144">144</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="EnvironmentQuery_8cpp_source.html#l00035">definition</a>, <a class="el" href="LDrawImporter_8cpp_source.html#l00074">definitions</a>, <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00138">pixelworld::PixelWorld::Impl::reactionPairKey()</a> , 以及 <a class="el" href="TacticsPersistence_8cpp_source.html#l00173">reactions</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00092">pixelworld::PixelWorld::Impl::Impl()</a>.</p>
+
+</div>
+</div>
+<a id="a41f3e51117b1482011bf2e9487c0f813" name="a41f3e51117b1482011bf2e9487c0f813"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41f3e51117b1482011bf2e9487c0f813">&#9670;&#160;</a></span>refreshTemperatureBounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::refreshTemperatureBounds </td>
+          <td>(</td>
+          <td class="paramtype">Chunk &amp;&#160;</td>
+          <td class="paramname"><em>chunk</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00231">231</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="TacticsPath_8cpp_source.html#l00016">cell</a>.</p>
+
+</div>
+</div>
+<a id="af7f67350eab6f781f5b15fcc572219a8" name="af7f67350eab6f781f5b15fcc572219a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7f67350eab6f781f5b15fcc572219a8">&#9670;&#160;</a></span>removeActivity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::removeActivity </td>
+          <td>(</td>
+          <td class="paramtype">Chunk &amp;&#160;</td>
+          <td class="paramname"><em>chunk</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const PixelCell &amp;&#160;</td>
+          <td class="paramname"><em>cell</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00205">205</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="TacticsPath_8cpp_source.html#l00016">cell</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00126">pixelworld::PixelWorld::Impl::isMobile()</a> , 以及 <a class="el" href="PathSceneCapture_8cpp_source.html#l00031">material</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00287">pixelworld::PixelWorld::Impl::put()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00304">pixelworld::PixelWorld::Impl::putNormalizedWithinChunk()</a>.</p>
+
+</div>
+</div>
+<a id="a7e5c4da8f04c97f3fa1d296c20751160" name="a7e5c4da8f04c97f3fa1d296c20751160"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e5c4da8f04c97f3fa1d296c20751160">&#9670;&#160;</a></span>thermalConductivity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint8_t pixelworld::PixelWorld::Impl::thermalConductivity </td>
+          <td>(</td>
+          <td class="paramtype">MaterialId&#160;</td>
+          <td class="paramname"><em>material</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00181">181</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a> , 以及 <a class="el" href="PathSceneCapture_8cpp_source.html#l00031">material</a>.</p>
+
+</div>
+</div>
+<a id="a8d48bfa95a4708cc1df0e6a5c0c5cd82" name="a8d48bfa95a4708cc1df0e6a5c0c5cd82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d48bfa95a4708cc1df0e6a5c0c5cd82">&#9670;&#160;</a></span>updatedAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t pixelworld::PixelWorld::Impl::updatedAt </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00273">273</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelWorld_8cpp_source.html#l00114">pixelworld::PixelWorld::Impl::findChunk()</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="a5c7bb36ce4a5c9da3f8c4039dbde90d3" name="a5c7bb36ce4a5c9da3f8c4039dbde90d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c7bb36ce4a5c9da3f8c4039dbde90d3">&#9670;&#160;</a></span>wakeAround()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pixelworld::PixelWorld::Impl::wakeAround </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00278">278</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="CardTypes_8cpp_source.html#l00036">cx</a>, <a class="el" href="CardTypes_8cpp_source.html#l00037">cy</a>, <a class="el" href="RpgDialect_8cpp_source.html#l00331">found</a>, <a class="el" href="UrbanCrossField_8cpp_source.html#l00021">ox</a>, <a class="el" href="UrbanCrossField_8cpp_source.html#l00022">oy</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00328">pixelworld::PixelWorld::Impl::moveOrSwapKnownSource()</a> , 以及 <a class="el" href="PixelWorld_8cpp_source.html#l00338">pixelworld::PixelWorld::Impl::moveOrSwapWithinChunk()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="acc11d245e47a5562140734799acadee3" name="acc11d245e47a5562140734799acadee3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc11d245e47a5562140734799acadee3">&#9670;&#160;</a></span>catalog</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MaterialCatalog pixelworld::PixelWorld::Impl::catalog</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00099">99</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelWorld_8cpp_source.html#l00092">pixelworld::PixelWorld::Impl::Impl()</a>.</p>
+
+</div>
+</div>
+<a id="a398cee64c5903a79d7c75d61c6a6afc1" name="a398cee64c5903a79d7c75d61c6a6afc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a398cee64c5903a79d7c75d61c6a6afc1">&#9670;&#160;</a></span>chunks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;ChunkCoord, Chunk, ChunkCoordHash&gt; pixelworld::PixelWorld::Impl::chunks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00097">97</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae347412b41dd219e1a02cfad42e8b35b" name="ae347412b41dd219e1a02cfad42e8b35b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae347412b41dd219e1a02cfad42e8b35b">&#9670;&#160;</a></span>epoch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t pixelworld::PixelWorld::Impl::epoch = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00110">110</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ac1c3d85b4138ccced36e7e2e9c61a240" name="ac1c3d85b4138ccced36e7e2e9c61a240"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1c3d85b4138ccced36e7e2e9c61a240">&#9670;&#160;</a></span>heatCapacities</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::uint16_t&gt; pixelworld::PixelWorld::Impl::heatCapacities</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00103">103</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae68ceacf438cedb77e410221dc076f31" name="ae68ceacf438cedb77e410221dc076f31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae68ceacf438cedb77e410221dc076f31">&#9670;&#160;</a></span>lastEditSequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t pixelworld::PixelWorld::Impl::lastEditSequence = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00108">108</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aee795ebbaa62296e161ff18c39be8b05" name="aee795ebbaa62296e161ff18c39be8b05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee795ebbaa62296e161ff18c39be8b05">&#9670;&#160;</a></span>materialDensities</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::uint16_t&gt; pixelworld::PixelWorld::Impl::materialDensities</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00100">100</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a745328aa3375b50ce0d31ee668e50b17" name="a745328aa3375b50ce0d31ee668e50b17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a745328aa3375b50ce0d31ee668e50b17">&#9670;&#160;</a></span>materialStates</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;MaterialState&gt; pixelworld::PixelWorld::Impl::materialStates</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00101">101</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a00daf78829a6654a054cb0837a07b7b4" name="a00daf78829a6654a054cb0837a07b7b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00daf78829a6654a054cb0837a07b7b4">&#9670;&#160;</a></span>nextFragmentId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t pixelworld::PixelWorld::Impl::nextFragmentId = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00111">111</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6d93b71bd4c0ce959fb157904c7c12a6" name="a6d93b71bd4c0ce959fb157904c7c12a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d93b71bd4c0ce959fb157904c7c12a6">&#9670;&#160;</a></span>paused</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool pixelworld::PixelWorld::Impl::paused = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00112">112</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a5495cfc24936a9581cb97779f7cfb5f6" name="a5495cfc24936a9581cb97779f7cfb5f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5495cfc24936a9581cb97779f7cfb5f6">&#9670;&#160;</a></span>reactionRulesByPair</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;std::uint32_t, std::vector&lt;std::size_t&gt; &gt; pixelworld::PixelWorld::Impl::reactionRulesByPair</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00104">104</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a64b894e4683b0f29824f71f3cfcb29e6" name="a64b894e4683b0f29824f71f3cfcb29e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64b894e4683b0f29824f71f3cfcb29e6">&#9670;&#160;</a></span>removedChunks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;ChunkCoord, std::uint64_t, ChunkCoordHash&gt; pixelworld::PixelWorld::Impl::removedChunks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00098">98</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad543e76e46f1f49baf84db4f3b95e830" name="ad543e76e46f1f49baf84db4f3b95e830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad543e76e46f1f49baf84db4f3b95e830">&#9670;&#160;</a></span>revision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t pixelworld::PixelWorld::Impl::revision = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00106">106</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a75a4c5639981d8554fee1b3faac0adf5" name="a75a4c5639981d8554fee1b3faac0adf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75a4c5639981d8554fee1b3faac0adf5">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t pixelworld::PixelWorld::Impl::seed = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00105">105</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a3aaf10bfb55ab31ca2a6e4356382fe7f" name="a3aaf10bfb55ab31ca2a6e4356382fe7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3aaf10bfb55ab31ca2a6e4356382fe7f">&#9670;&#160;</a></span>thermalConductivities</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::uint8_t&gt; pixelworld::PixelWorld::Impl::thermalConductivities</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00102">102</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a081dbb6a95c9cb64e97a1fc97f617097" name="a081dbb6a95c9cb64e97a1fc97f617097"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a081dbb6a95c9cb64e97a1fc97f617097">&#9670;&#160;</a></span>tick</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t pixelworld::PixelWorld::Impl::tick = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00107">107</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af891f3d386a4eb5649265127c135909e" name="af891f3d386a4eb5649265127c135909e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af891f3d386a4eb5649265127c135909e">&#9670;&#160;</a></span>worldId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t pixelworld::PixelWorld::Impl::worldId = nextPixelWorldId.fetch_add(1, std::memory_order_relaxed)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a> 第 <a class="el" href="PixelWorld_8cpp_source.html#l00109">109</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/pixelworld/<a class="el" href="PixelWorld_8cpp_source.html">PixelWorld.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

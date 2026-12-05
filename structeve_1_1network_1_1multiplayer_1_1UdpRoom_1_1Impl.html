@@ -1,0 +1,530 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::network::multiplayer::UdpRoom::Impl结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1network.html">network</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1network_1_1multiplayer.html">multiplayer</a></li><li class="navelem"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1UdpRoom.html">UdpRoom</a></li><li class="navelem"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::network::multiplayer::UdpRoom::Impl结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl_1_1Incoming.html">Incoming</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ad4d39db47ec060afb352eb887b12c976" id="r_ad4d39db47ec060afb352eb887b12c976"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#ad4d39db47ec060afb352eb887b12c976">Impl</a> (<a class="el" href="classeve_1_1network_1_1Network.html">Network</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>)</td></tr>
+<tr class="separator:ad4d39db47ec060afb352eb887b12c976"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a986c9fe6a75b35cc32166d8c03a9d55b" id="r_a986c9fe6a75b35cc32166d8c03a9d55b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#a986c9fe6a75b35cc32166d8c03a9d55b">message</a> (<a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> peer, <a class="el" href="classeve_1_1network_1_1UdpLink.html#a8d820e72b9d4521e74ad987817144cf0">UdpLink::MsgType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, uint8_t channel, const char *data, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>)</td></tr>
+<tr class="separator:a986c9fe6a75b35cc32166d8c03a9d55b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f04cc97cee396c5281e1f487e50f8ed" id="r_a7f04cc97cee396c5281e1f487e50f8ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#a7f04cc97cee396c5281e1f487e50f8ed">lost</a> (<a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> peer)</td></tr>
+<tr class="separator:a7f04cc97cee396c5281e1f487e50f8ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdd3b890bc70d2f8e909d4c545de95e0" id="r_abdd3b890bc70d2f8e909d4c545de95e0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#abdd3b890bc70d2f8e909d4c545de95e0">flush</a> ()</td></tr>
+<tr class="separator:abdd3b890bc70d2f8e909d4c545de95e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a1885d4413ac57cdaa73eab033fc24e56" id="r_a1885d4413ac57cdaa73eab033fc24e56"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1network_1_1Network.html">Network</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#a1885d4413ac57cdaa73eab033fc24e56">network</a></td></tr>
+<tr class="separator:a1885d4413ac57cdaa73eab033fc24e56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9553be6f8af310039b4dcd67e0d20f98" id="r_a9553be6f8af310039b4dcd67e0d20f98"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#a9553be6f8af310039b4dcd67e0d20f98">room</a></td></tr>
+<tr class="separator:a9553be6f8af310039b4dcd67e0d20f98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3793f2eda5ba826d6936f8a1d05533f" id="r_ad3793f2eda5ba826d6936f8a1d05533f"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1network_1_1NetHost.html">NetHost</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#ad3793f2eda5ba826d6936f8a1d05533f">host</a></td></tr>
+<tr class="separator:ad3793f2eda5ba826d6936f8a1d05533f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f6001cfb82ba75a5404518b3562f90d" id="r_a2f6001cfb82ba75a5404518b3562f90d"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1network_1_1UdpSocket.html">UdpSocket</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#a2f6001cfb82ba75a5404518b3562f90d">socket</a></td></tr>
+<tr class="separator:a2f6001cfb82ba75a5404518b3562f90d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a015b7b265ee400c7de68dc744e0feef3" id="r_a015b7b265ee400c7de68dc744e0feef3"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1network_1_1UdpLink.html">UdpLink</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#a015b7b265ee400c7de68dc744e0feef3">link</a></td></tr>
+<tr class="separator:a015b7b265ee400c7de68dc744e0feef3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9db5379897423bf33c77f8ba17c6a74" id="r_af9db5379897423bf33c77f8ba17c6a74"><td class="memItemLeft" align="right" valign="top">std::deque&lt; <a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl_1_1Incoming.html">Incoming</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#af9db5379897423bf33c77f8ba17c6a74">incoming</a></td></tr>
+<tr class="separator:af9db5379897423bf33c77f8ba17c6a74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec1821b309ae256b9830bfa5896a2402" id="r_aec1821b309ae256b9830bfa5896a2402"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html">RoomPacket</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#aec1821b309ae256b9830bfa5896a2402">outgoing</a></td></tr>
+<tr class="separator:aec1821b309ae256b9830bfa5896a2402"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae83c0269603e8a1e287c66983c33d000" id="r_ae83c0269603e8a1e287c66983c33d000"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#ae83c0269603e8a1e287c66983c33d000">overflow</a> = false</td></tr>
+<tr class="separator:ae83c0269603e8a1e287c66983c33d000"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:addbbbaed1bac5c68673abe4913ff2d20" id="r_addbbbaed1bac5c68673abe4913ff2d20"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl.html#addbbbaed1bac5c68673abe4913ff2d20">closedObserved</a> = false</td></tr>
+<tr class="separator:addbbbaed1bac5c68673abe4913ff2d20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock">
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00019">19</a> 行定义.</p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="ad4d39db47ec060afb352eb887b12c976" name="ad4d39db47ec060afb352eb887b12c976"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4d39db47ec060afb352eb887b12c976">&#9670;&#160;</a></span>Impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::network::multiplayer::UdpRoom::Impl::Impl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1network_1_1Network.html">Network</a> &amp;&#160;</td>
+          <td class="paramname"><em>owner</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="abdd3b890bc70d2f8e909d4c545de95e0" name="abdd3b890bc70d2f8e909d4c545de95e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdd3b890bc70d2f8e909d4c545de95e0">&#9670;&#160;</a></span>flush()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::UdpRoom::Impl::flush </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00057">57</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a03f4a47830f97377a35321051685071e">eve::network::multiplayer::Closed</a>, <a class="el" href="UdpRoom_8cpp_source.html#l00035">closedObserved</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="Package_8cpp_source.html#l00174">error</a>, <a class="el" href="UdpRoom_8cpp_source.html#l00024">host</a>, <a class="el" href="UdpRoom_8cpp_source.html#l00026">link</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="UdpRoom_8cpp_source.html#l00033">outgoing</a>, <a class="el" href="UdpLink_8h_source.html#l00071">eve::network::UdpLink::pendingReliable()</a>, <a class="el" href="PeerRoom_8cpp_source.html#l00132">eve::network::multiplayer::PeerRoom::pollPacket()</a>, <a class="el" href="classeve_1_1network_1_1UdpLink.html#a8d820e72b9d4521e74ad987817144cf0a84fcf5d37086f2a93953734ce8f385b6">eve::network::UdpLink::Reliable</a>, <a class="el" href="UdpRoom_8cpp_source.html#l00022">room</a>, <a class="el" href="UdpLink_8cpp_source.html#l00165">eve::network::UdpLink::send()</a>, <a class="el" href="PeerRoom_8cpp_source.html#l00117">eve::network::multiplayer::PeerRoom::state()</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a7f04cc97cee396c5281e1f487e50f8ed" name="a7f04cc97cee396c5281e1f487e50f8ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f04cc97cee396c5281e1f487e50f8ed">&#9670;&#160;</a></span>lost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::network::multiplayer::UdpRoom::Impl::lost </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a>&#160;</td>
+          <td class="paramname"><em>peer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00050">50</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="UdpRoom_8cpp_source.html#l00032">incoming</a> , 以及 <a class="el" href="UdpRoom_8cpp_source.html#l00034">overflow</a>.</p>
+
+</div>
+</div>
+<a id="a986c9fe6a75b35cc32166d8c03a9d55b" name="a986c9fe6a75b35cc32166d8c03a9d55b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a986c9fe6a75b35cc32166d8c03a9d55b">&#9670;&#160;</a></span>message()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::network::multiplayer::UdpRoom::Impl::message </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a>&#160;</td>
+          <td class="paramname"><em>peer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1network_1_1UdpLink.html#a8d820e72b9d4521e74ad987817144cf0">UdpLink::MsgType</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>channel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00037">37</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ScriptStructure_8cpp_source.html#l00013">begin</a>, <a class="el" href="AudioCapabilities_8cpp_source.html#l00411">data</a>, <a class="el" href="UdpRoom_8cpp_source.html#l00032">incoming</a>, <a class="el" href="UdpRoom_8cpp_source.html#l00034">overflow</a>, <a class="el" href="classeve_1_1network_1_1UdpLink.html#a8d820e72b9d4521e74ad987817144cf0a84fcf5d37086f2a93953734ce8f385b6">eve::network::UdpLink::Reliable</a>, <a class="el" href="TreeMesh_8cpp_source.html#l00158">size</a> , 以及 <a class="el" href="ActionTimelinePayloadEditor_8cpp_source.html#l00016">type</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="addbbbaed1bac5c68673abe4913ff2d20" name="addbbbaed1bac5c68673abe4913ff2d20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addbbbaed1bac5c68673abe4913ff2d20">&#9670;&#160;</a></span>closedObserved</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::network::multiplayer::UdpRoom::Impl::closedObserved = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00035">35</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="UdpRoom_8cpp_source.html#l00057">flush()</a>.</p>
+
+</div>
+</div>
+<a id="ad3793f2eda5ba826d6936f8a1d05533f" name="ad3793f2eda5ba826d6936f8a1d05533f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3793f2eda5ba826d6936f8a1d05533f">&#9670;&#160;</a></span>host</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1network_1_1NetHost.html">NetHost</a>&gt; eve::network::multiplayer::UdpRoom::Impl::host</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00024">24</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="UdpRoom_8cpp_source.html#l00057">flush()</a>.</p>
+
+</div>
+</div>
+<a id="af9db5379897423bf33c77f8ba17c6a74" name="af9db5379897423bf33c77f8ba17c6a74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9db5379897423bf33c77f8ba17c6a74">&#9670;&#160;</a></span>incoming</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::deque&lt;<a class="el" href="structeve_1_1network_1_1multiplayer_1_1UdpRoom_1_1Impl_1_1Incoming.html">Incoming</a>&gt; eve::network::multiplayer::UdpRoom::Impl::incoming</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00032">32</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="UdpRoom_8cpp_source.html#l00050">lost()</a> , 以及 <a class="el" href="UdpRoom_8cpp_source.html#l00037">message()</a>.</p>
+
+</div>
+</div>
+<a id="a015b7b265ee400c7de68dc744e0feef3" name="a015b7b265ee400c7de68dc744e0feef3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a015b7b265ee400c7de68dc744e0feef3">&#9670;&#160;</a></span>link</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1network_1_1UdpLink.html">UdpLink</a>&gt; eve::network::multiplayer::UdpRoom::Impl::link</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00026">26</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="UdpRoom_8cpp_source.html#l00057">flush()</a>.</p>
+
+</div>
+</div>
+<a id="a1885d4413ac57cdaa73eab033fc24e56" name="a1885d4413ac57cdaa73eab033fc24e56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1885d4413ac57cdaa73eab033fc24e56">&#9670;&#160;</a></span>network</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1network_1_1Network.html">Network</a>&amp; eve::network::multiplayer::UdpRoom::Impl::network</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00021">21</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aec1821b309ae256b9830bfa5896a2402" name="aec1821b309ae256b9830bfa5896a2402"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec1821b309ae256b9830bfa5896a2402">&#9670;&#160;</a></span>outgoing</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html">RoomPacket</a>&gt; eve::network::multiplayer::UdpRoom::Impl::outgoing</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00033">33</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="UdpRoom_8cpp_source.html#l00057">flush()</a>.</p>
+
+</div>
+</div>
+<a id="ae83c0269603e8a1e287c66983c33d000" name="ae83c0269603e8a1e287c66983c33d000"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae83c0269603e8a1e287c66983c33d000">&#9670;&#160;</a></span>overflow</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::network::multiplayer::UdpRoom::Impl::overflow = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00034">34</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="UdpRoom_8cpp_source.html#l00050">lost()</a> , 以及 <a class="el" href="UdpRoom_8cpp_source.html#l00037">message()</a>.</p>
+
+</div>
+</div>
+<a id="a9553be6f8af310039b4dcd67e0d20f98" name="a9553be6f8af310039b4dcd67e0d20f98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9553be6f8af310039b4dcd67e0d20f98">&#9670;&#160;</a></span>room</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a> eve::network::multiplayer::UdpRoom::Impl::room</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00022">22</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="UdpRoom_8cpp_source.html#l00057">flush()</a>.</p>
+
+</div>
+</div>
+<a id="a2f6001cfb82ba75a5404518b3562f90d" name="a2f6001cfb82ba75a5404518b3562f90d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f6001cfb82ba75a5404518b3562f90d">&#9670;&#160;</a></span>socket</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1network_1_1UdpSocket.html">UdpSocket</a>&gt; eve::network::multiplayer::UdpRoom::Impl::socket</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a> 第 <a class="el" href="UdpRoom_8cpp_source.html#l00025">25</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/network/multiplayer/<a class="el" href="UdpRoom_8cpp_source.html">UdpRoom.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

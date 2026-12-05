@@ -1,0 +1,638 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: physics：补充绑定参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.1</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">physics：补充绑定参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>physics：补充绑定参考</h1>
+<p>本页由当前源码的绑定目录生成，补充主章尚未逐项解释的入口。先读主章的任务流程、 初始化条件和生命周期，再查本页；本页不代表每个设备或平台都已执行这些 API。 <code>dynamic</code> 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。</p>
+<h2>Body</h2>
+<ul>
+<li><code>applyAngularImpulse(impulse: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L506">绑定实现 L506</a>。</li>
+<li><code>applyForceAt(fx: float, fy: float, x: float, y: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L504">绑定实现 L504</a>。</li>
+<li><code>getAngle()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L493">绑定实现 L493</a>。</li>
+<li><code>getAngularVelocity()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L502">绑定实现 L502</a>。</li>
+<li><code>getLinearSpeed()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L497">绑定实现 L497</a>。</li>
+<li><code>getLinearVelocityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L495">绑定实现 L495</a>。</li>
+<li><code>getLinearVelocityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L496">绑定实现 L496</a>。</li>
+<li><code>getType()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L508">绑定实现 L508</a>。</li>
+<li><code>getWorldCenterY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L500">绑定实现 L500</a>。</li>
+<li><code>getY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L491">绑定实现 L491</a>。</li>
+<li><code>isActive()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L512">绑定实现 L512</a>。</li>
+<li><code>isAwake()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L516">绑定实现 L516</a>。</li>
+<li><code>isBullet()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L514">绑定实现 L514</a>。</li>
+<li><code>isFixedRotation()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L510">绑定实现 L510</a>。</li>
+<li><code>newCircleFixture(radius: float, density: float, friction: float, restitution: float)</code> → <code>Fixture</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L519">绑定实现 L519</a>。</li>
+<li><code>newRectangleFixtureAt(width: float, height: float, offsetX: float, offsetY: float, density: float, friction: float, restitution: float)</code> → <code>Fixture</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L518">绑定实现 L518</a>。</li>
+<li><code>setActive(active: bool)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L511">绑定实现 L511</a>。</li>
+<li><code>setAngle(radians: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L492">绑定实现 L492</a>。</li>
+<li><code>setAngularVelocity(omega: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L501">绑定实现 L501</a>。</li>
+<li><code>setAwake(awake: bool)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L515">绑定实现 L515</a>。</li>
+<li><code>setLinearVelocity(vx: float, vy: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L494">绑定实现 L494</a>。</li>
+<li><code>setPosition(x: float, y: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L489">绑定实现 L489</a>。</li>
+<li><code>setType(bodyType: string)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L507">绑定实现 L507</a>。</li>
+</ul>
+<h2>Body3D</h2>
+<ul>
+<li><code>applyAngularImpulse(ix: float, iy: float, iz: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L575">绑定实现 L575</a>。</li>
+<li><code>applyForceAt(fx: float, fy: float, fz: float, x: float, y: float, z: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L571">绑定实现 L571</a>。</li>
+<li><code>getAngularDamping()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L586">绑定实现 L586</a>。</li>
+<li><code>getAngularVelocityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L561">绑定实现 L561</a>。</li>
+<li><code>getAngularVelocityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L562">绑定实现 L562</a>。</li>
+<li><code>getAngularVelocityZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L563">绑定实现 L563</a>。</li>
+<li><code>getGravityScale()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L588">绑定实现 L588</a>。</li>
+<li><code>getInertiaXY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L606">绑定实现 L606</a>。</li>
+<li><code>getInertiaXZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L607">绑定实现 L607</a>。</li>
+<li><code>getInertiaYY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L604">绑定实现 L604</a>。</li>
+<li><code>getInertiaYZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L608">绑定实现 L608</a>。</li>
+<li><code>getInertiaZZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L605">绑定实现 L605</a>。</li>
+<li><code>getLinearDamping()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L584">绑定实现 L584</a>。</li>
+<li><code>getLinearVelocityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L556">绑定实现 L556</a>。</li>
+<li><code>getLinearVelocityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L557">绑定实现 L557</a>。</li>
+<li><code>getLinearVelocityZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L558">绑定实现 L558</a>。</li>
+<li><code>getLocalCenterY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L610">绑定实现 L610</a>。</li>
+<li><code>getLocalCenterZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L611">绑定实现 L611</a>。</li>
+<li><code>getRotW()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L554">绑定实现 L554</a>。</li>
+<li><code>getRotY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L552">绑定实现 L552</a>。</li>
+<li><code>getRotZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L553">绑定实现 L553</a>。</li>
+<li><code>getSleepThreshold()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L592">绑定实现 L592</a>。</li>
+<li><code>getType()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L616">绑定实现 L616</a>。</li>
+<li><code>getWorldCenterY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L613">绑定实现 L613</a>。</li>
+<li><code>getWorldCenterZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L614">绑定实现 L614</a>。</li>
+<li><code>getY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L548">绑定实现 L548</a>。</li>
+<li><code>getZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L549">绑定实现 L549</a>。</li>
+<li><code>isActive()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L620">绑定实现 L620</a>。</li>
+<li><code>isAngularXLocked()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L597">绑定实现 L597</a>。</li>
+<li><code>isAngularYLocked()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L598">绑定实现 L598</a>。</li>
+<li><code>isAngularZLocked()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L599">绑定实现 L599</a>。</li>
+<li><code>isAwake()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L624">绑定实现 L624</a>。</li>
+<li><code>isBullet()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L622">绑定实现 L622</a>。</li>
+<li><code>isFixedRotation()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L618">绑定实现 L618</a>。</li>
+<li><code>isLinearXLocked()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L594">绑定实现 L594</a>。</li>
+<li><code>isLinearYLocked()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L595">绑定实现 L595</a>。</li>
+<li><code>isLinearZLocked()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L596">绑定实现 L596</a>。</li>
+<li><code>isSleepEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L590">绑定实现 L590</a>。</li>
+<li><code>setActive(active: bool)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L619">绑定实现 L619</a>。</li>
+<li><code>setAngularVelocity(wx: float, wy: float, wz: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L560">绑定实现 L560</a>。</li>
+<li><code>setAwake(awake: bool)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L623">绑定实现 L623</a>。</li>
+<li><code>setLinearVelocity(vx: float, vy: float, vz: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L555">绑定实现 L555</a>。</li>
+<li><code>setPosition(x: float, y: float, z: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L546">绑定实现 L546</a>。</li>
+<li><code>setSleepThreshold(threshold: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L591">绑定实现 L591</a>。</li>
+<li><code>setType(bodyType: string)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L615">绑定实现 L615</a>。</li>
+</ul>
+<h2>DeformBakeRecording</h2>
+<ul>
+<li><code>frameCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L128">绑定实现 L128</a>。</li>
+<li><code>sampleCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L129">绑定实现 L129</a>。</li>
+<li><code>save(path: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L130">绑定实现 L130</a>。</li>
+</ul>
+<h2>DistanceField3D</h2>
+<ul>
+<li><code>didMoverHitWall()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L485">绑定实现 L485</a>。</li>
+<li><code>getCollisionX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L463">绑定实现 L463</a>。</li>
+<li><code>getCollisionZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L465">绑定实现 L465</a>。</li>
+<li><code>getDepth()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L437">绑定实现 L437</a>。</li>
+<li><code>getMoverGroundSnap()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L459">绑定实现 L459</a>。</li>
+<li><code>getMoverNormalY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L480">绑定实现 L480</a>。</li>
+<li><code>getMoverNormalZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L481">绑定实现 L481</a>。</li>
+<li><code>getMoverSkinWidth()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L457">绑定实现 L457</a>。</li>
+<li><code>getMoverStepHeight()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L461">绑定实现 L461</a>。</li>
+<li><code>getNormalY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L447">绑定实现 L447</a>。</li>
+<li><code>getNormalZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L448">绑定实现 L448</a>。</li>
+<li><code>getOriginY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L441">绑定实现 L441</a>。</li>
+<li><code>getOriginZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L442">绑定实现 L442</a>。</li>
+<li><code>getOutsideDistance()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L443">绑定实现 L443</a>。</li>
+<li><code>getPenetrationDepth()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L472">绑定实现 L472</a>。</li>
+<li><code>getShapeContactX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L469">绑定实现 L469</a>。</li>
+<li><code>getShapeContactZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L471">绑定实现 L471</a>。</li>
+<li><code>getSurfaceX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L466">绑定实现 L466</a>。</li>
+<li><code>getSurfaceZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L468">绑定实现 L468</a>。</li>
+<li><code>sampleNormal(x: float, y: float, z: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L445">绑定实现 L445</a>。</li>
+</ul>
+<h2>Fixture</h2>
+<ul>
+<li><code>getBodyId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L788">绑定实现 L788</a>。</li>
+<li><code>getCategoryBits()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L783">绑定实现 L783</a>。</li>
+<li><code>getDensity()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L779">绑定实现 L779</a>。</li>
+<li><code>getFriction()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L775">绑定实现 L775</a>。</li>
+<li><code>getGroupIndex()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L787">绑定实现 L787</a>。</li>
+<li><code>getMaskBits()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L785">绑定实现 L785</a>。</li>
+<li><code>getRestitution()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L777">绑定实现 L777</a>。</li>
+<li><code>getTag()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L781">绑定实现 L781</a>。</li>
+<li><code>isSensor()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L773">绑定实现 L773</a>。</li>
+<li><code>setDensity(density: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L778">绑定实现 L778</a>。</li>
+</ul>
+<h2>Fluid2D</h2>
+<ul>
+<li><code>clearBounds()</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L994">绑定实现 L994</a>。</li>
+<li><code>getCapacity()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L1002">绑定实现 L1002</a>。</li>
+<li><code>getGravityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L979">绑定实现 L979</a>。</li>
+<li><code>getGravityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L980">绑定实现 L980</a>。</li>
+<li><code>getIterations()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L992">绑定实现 L992</a>。</li>
+<li><code>getNearPressureStiffness()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L988">绑定实现 L988</a>。</li>
+<li><code>getParticleCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L1003">绑定实现 L1003</a>。</li>
+<li><code>getParticleSize()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L1000">绑定实现 L1000</a>。</li>
+<li><code>getParticleVx(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L1006">绑定实现 L1006</a>。</li>
+<li><code>getParticleVy(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L1007">绑定实现 L1007</a>。</li>
+<li><code>getParticleY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L1005">绑定实现 L1005</a>。</li>
+<li><code>getPressureStiffness()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L986">绑定实现 L986</a>。</li>
+<li><code>getRestDensity()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L984">绑定实现 L984</a>。</li>
+<li><code>getSmoothingRadius()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L982">绑定实现 L982</a>。</li>
+<li><code>getViscosity()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L990">绑定实现 L990</a>。</li>
+<li><code>setNearPressureStiffness(k: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L987">绑定实现 L987</a>。</li>
+</ul>
+<h2>Joint2D</h2>
+<ul>
+<li><code>getBodyAId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L152">绑定实现 L152</a>。</li>
+<li><code>getBodyBId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L153">绑定实现 L153</a>。</li>
+<li><code>getCollideConnected()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L155">绑定实现 L155</a>。</li>
+<li><code>getDistanceDampingRatio()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L160">绑定实现 L160</a>。</li>
+<li><code>getDistanceFrequency()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L159">绑定实现 L159</a>。</li>
+<li><code>getDistanceLength()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L157">绑定实现 L157</a>。</li>
+<li><code>getGearJoint1()</code> → <code>Joint2D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L185">绑定实现 L185</a>。</li>
+<li><code>getGearJoint2()</code> → <code>Joint2D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L186">绑定实现 L186</a>。</li>
+<li><code>getGearRatio()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L184">绑定实现 L184</a>。</li>
+<li><code>getMotorAngularOffset()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L182">绑定实现 L182</a>。</li>
+<li><code>getMotorLinearOffsetX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L180">绑定实现 L180</a>。</li>
+<li><code>getMotorLinearOffsetY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L181">绑定实现 L181</a>。</li>
+<li><code>getRevoluteAngle()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L163">绑定实现 L163</a>。</li>
+<li><code>getRevoluteMotorTorque()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L165">绑定实现 L165</a>。</li>
+<li><code>getRevoluteSpeed()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L164">绑定实现 L164</a>。</li>
+<li><code>getWeldDampingRatio()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L172">绑定实现 L172</a>。</li>
+<li><code>getWeldFrequency()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L171">绑定实现 L171</a>。</li>
+<li><code>getWheelSpeed()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L176">绑定实现 L176</a>。</li>
+<li><code>getWheelTranslation()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L175">绑定实现 L175</a>。</li>
+<li><code>setDistanceLength(lengthPixels: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L156">绑定实现 L156</a>。</li>
+<li><code>setMotorAngularOffset(radians: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L178">绑定实现 L178</a>。</li>
+<li><code>setMotorLimits(maxForcePixels: float, maxTorque: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L179">绑定实现 L179</a>。</li>
+<li><code>setMotorLinearOffset(xPixels: float, yPixels: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L177">绑定实现 L177</a>。</li>
+<li><code>setWheelMotor(enabled: bool, speed: float, maxTorque: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L174">绑定实现 L174</a>。</li>
+<li><code>setWheelSpring(frequencyHz: float, dampingRatio: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/mechanics/Joint2DBindings.cpp#L173">绑定实现 L173</a>。</li>
+</ul>
+<h2>Joint3D</h2>
+<ul>
+<li><code>getAngularSeparation()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L694">绑定实现 L694</a>。</li>
+<li><code>getBodyAId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L679">绑定实现 L679</a>。</li>
+<li><code>getBodyBId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L680">绑定实现 L680</a>。</li>
+<li><code>getCollideConnected()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L682">绑定实现 L682</a>。</li>
+<li><code>getConstraintForceX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L687">绑定实现 L687</a>。</li>
+<li><code>getConstraintForceY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L688">绑定实现 L688</a>。</li>
+<li><code>getConstraintForceZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L689">绑定实现 L689</a>。</li>
+<li><code>getConstraintTorqueX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L690">绑定实现 L690</a>。</li>
+<li><code>getConstraintTorqueY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L691">绑定实现 L691</a>。</li>
+<li><code>getConstraintTorqueZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L692">绑定实现 L692</a>。</li>
+<li><code>getDistanceLength()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L696">绑定实现 L696</a>。</li>
+<li><code>getForceThreshold()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L684">绑定实现 L684</a>。</li>
+<li><code>getLinearSeparation()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L693">绑定实现 L693</a>。</li>
+<li><code>getMotorAngularVelocityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L740">绑定实现 L740</a>。</li>
+<li><code>getMotorAngularVelocityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L741">绑定实现 L741</a>。</li>
+<li><code>getMotorAngularVelocityZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L742">绑定实现 L742</a>。</li>
+<li><code>getMotorLinearVelocityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L737">绑定实现 L737</a>。</li>
+<li><code>getMotorLinearVelocityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L738">绑定实现 L738</a>。</li>
+<li><code>getMotorLinearVelocityZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L739">绑定实现 L739</a>。</li>
+<li><code>getParallelDampingRatio()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L745">绑定实现 L745</a>。</li>
+<li><code>getParallelHertz()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L744">绑定实现 L744</a>。</li>
+<li><code>getParallelMaxTorque()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L746">绑定实现 L746</a>。</li>
+<li><code>getRevoluteAngle()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L704">绑定实现 L704</a>。</li>
+<li><code>getRevoluteMotorTorque()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L705">绑定实现 L705</a>。</li>
+<li><code>getSphericalConeAngle()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L715">绑定实现 L715</a>。</li>
+<li><code>getSphericalTwistAngle()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L716">绑定实现 L716</a>。</li>
+<li><code>getTorqueThreshold()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L686">绑定实现 L686</a>。</li>
+<li><code>getWeldAngularDampingRatio()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L731">绑定实现 L731</a>。</li>
+<li><code>getWeldAngularHertz()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L730">绑定实现 L730</a>。</li>
+<li><code>getWeldLinearDampingRatio()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L729">绑定实现 L729</a>。</li>
+<li><code>getWeldLinearHertz()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L728">绑定实现 L728</a>。</li>
+<li><code>setDistanceLength(length: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L695">绑定实现 L695</a>。</li>
+<li><code>setMotorAngularSpring(hertz: float, dampingRatio: float, maxTorque: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L736">绑定实现 L736</a>。</li>
+<li><code>setMotorAngularVelocity(wx: float, wy: float, wz: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L733">绑定实现 L733</a>。</li>
+<li><code>setMotorLinearSpring(hertz: float, dampingRatio: float, maxForce: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L735">绑定实现 L735</a>。</li>
+<li><code>setMotorLinearVelocity(vx: float, vy: float, vz: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L732">绑定实现 L732</a>。</li>
+<li><code>setMotorVelocityLimits(maxForce: float, maxTorque: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L734">绑定实现 L734</a>。</li>
+<li><code>setParallelSpring(hertz: float, dampingRatio: float, maxTorque: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L743">绑定实现 L743</a>。</li>
+</ul>
+<h2>Mechanism2D</h2>
+<ul>
+<li><code>clearDrive()</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L536">绑定实现 L536</a>。</li>
+<li><code>getCrankPinJoint()</code> → <code>Joint2D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L529">绑定实现 L529</a>。</li>
+<li><code>getRatchetDirection()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L539">绑定实现 L539</a>。</li>
+<li><code>getRatchetEngagementTorque()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L541">绑定实现 L541</a>。</li>
+<li><code>getSliderJoint()</code> → <code>Joint2D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L531">绑定实现 L531</a>。</li>
+<li><code>getSliderPinJoint()</code> → <code>Joint2D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L530">绑定实现 L530</a>。</li>
+<li><code>isDriveEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L537">绑定实现 L537</a>。</li>
+<li><code>setRatchetDirection(direction: int)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L538">绑定实现 L538</a>。</li>
+<li><code>setRatchetEngagementTorque(torque: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L540">绑定实现 L540</a>。</li>
+</ul>
+<h2>Mechanism3D</h2>
+<ul>
+<li><code>clearDrive()</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L762">绑定实现 L762</a>。</li>
+<li><code>getCrankPinJoint()</code> → <code>Joint3D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L755">绑定实现 L755</a>。</li>
+<li><code>getRatchetDirection()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L765">绑定实现 L765</a>。</li>
+<li><code>getRatchetEngagementTorque()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L767">绑定实现 L767</a>。</li>
+<li><code>getSliderJoint()</code> → <code>Joint3D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L757">绑定实现 L757</a>。</li>
+<li><code>getSliderPinJoint()</code> → <code>Joint3D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L756">绑定实现 L756</a>。</li>
+<li><code>isDriveEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L763">绑定实现 L763</a>。</li>
+<li><code>setRatchetDirection(direction: int)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L764">绑定实现 L764</a>。</li>
+<li><code>setRatchetEngagementTorque(torque: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L766">绑定实现 L766</a>。</li>
+</ul>
+<h2>RigidBakeRecording</h2>
+<ul>
+<li><code>bindBody2D(world: dynamic, body: dynamic, id: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L87">绑定实现 L87</a>。</li>
+<li><code>bindBody3D(world: dynamic, body: dynamic, id: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L91">绑定实现 L91</a>。</li>
+<li><code>bindingCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L101">绑定实现 L101</a>。</li>
+<li><code>capture2D(world: dynamic, seconds: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L95">绑定实现 L95</a>。</li>
+<li><code>capture3D(world: dynamic, seconds: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L98">绑定实现 L98</a>。</li>
+<li><code>frameCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L102">绑定实现 L102</a>。</li>
+<li><code>sampleCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L104">绑定实现 L104</a>。</li>
+<li><code>save(path: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/bake_recording/PhysicsBakeRecording.cpp#L106">绑定实现 L106</a>。</li>
+</ul>
+<h2>Shape3D</h2>
+<ul>
+<li><code>areHitEventsEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L799">绑定实现 L799</a>。</li>
+<li><code>getBoxDepth()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L871">绑定实现 L871</a>。</li>
+<li><code>getBoxHeight()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L870">绑定实现 L870</a>。</li>
+<li><code>getCategoryBits()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L908">绑定实现 L908</a>。</li>
+<li><code>getDensity()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L905">绑定实现 L905</a>。</li>
+<li><code>getFriction()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L887">绑定实现 L887</a>。</li>
+<li><code>getFrictionCombineMode()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L901">绑定实现 L901</a>。</li>
+<li><code>getGroupIndex()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L913">绑定实现 L913</a>。</li>
+<li><code>getHeightFieldCellSizeZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L866">绑定实现 L866</a>。</li>
+<li><code>getHeightFieldCountZ()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L864">绑定实现 L864</a>。</li>
+<li><code>getHeightFieldGlobalMax()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L868">绑定实现 L868</a>。</li>
+<li><code>getLocalRotW()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L883">绑定实现 L883</a>。</li>
+<li><code>getLocalRotX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L880">绑定实现 L880</a>。</li>
+<li><code>getLocalRotY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L881">绑定实现 L881</a>。</li>
+<li><code>getLocalRotZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L882">绑定实现 L882</a>。</li>
+<li><code>getLocalX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L877">绑定实现 L877</a>。</li>
+<li><code>getLocalY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L878">绑定实现 L878</a>。</li>
+<li><code>getLocalZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L879">绑定实现 L879</a>。</li>
+<li><code>getMaskBits()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L911">绑定实现 L911</a>。</li>
+<li><code>getMaterialId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L897">绑定实现 L897</a>。</li>
+<li><code>getRestitution()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L889">绑定实现 L889</a>。</li>
+<li><code>getRestitutionCombineMode()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L903">绑定实现 L903</a>。</li>
+<li><code>getRollingResistance()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L891">绑定实现 L891</a>。</li>
+<li><code>getTag()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L797">绑定实现 L797</a>。</li>
+<li><code>getTangentVelocityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L893">绑定实现 L893</a>。</li>
+<li><code>getTangentVelocityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L894">绑定实现 L894</a>。</li>
+<li><code>getTangentVelocityZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L895">绑定实现 L895</a>。</li>
+<li><code>getTriangleMeshMaterialCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L844">绑定实现 L844</a>。</li>
+<li><code>getTriangleMeshMaterialFriction(slot: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L846">绑定实现 L846</a>。</li>
+<li><code>getTriangleMeshMaterialId(slot: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L849">绑定实现 L849</a>。</li>
+<li><code>getTriangleMeshMaterialIndex(triangleIndex: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L843">绑定实现 L843</a>。</li>
+<li><code>getTriangleMeshMaterialRestitution(slot: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L847">绑定实现 L847</a>。</li>
+<li><code>getTriangleMeshMaterialRollingResistance(slot: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L848">绑定实现 L848</a>。</li>
+<li><code>isSensor()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L885">绑定实现 L885</a>。</li>
+<li><code>setDensity(density: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L904">绑定实现 L904</a>。</li>
+</ul>
+<h2>SoftBody3D</h2>
+<ul>
+<li><code>clearBounds()</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L943">绑定实现 L943</a>。</li>
+<li><code>getCollideWorld()</code> → <code>World3D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L955">绑定实现 L955</a>。</li>
+<li><code>getDamping()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L930">绑定实现 L930</a>。</li>
+<li><code>getGrabIndex()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L951">绑定实现 L951</a>。</li>
+<li><code>getGravityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L922">绑定实现 L922</a>。</li>
+<li><code>getGravityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L923">绑定实现 L923</a>。</li>
+<li><code>getGravityZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L924">绑定实现 L924</a>。</li>
+<li><code>getIterations()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L928">绑定实现 L928</a>。</li>
+<li><code>getParticleCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L960">绑定实现 L960</a>。</li>
+<li><code>getParticleMass()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L934">绑定实现 L934</a>。</li>
+<li><code>getParticleY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L962">绑定实现 L962</a>。</li>
+<li><code>getParticleZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L963">绑定实现 L963</a>。</li>
+<li><code>getSelfCollision()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L941">绑定实现 L941</a>。</li>
+<li><code>isGrabbing()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L950">绑定实现 L950</a>。</li>
+<li><code>isPinned(index: int)</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L946">绑定实现 L946</a>。</li>
+<li><code>setParticlePosition(index: int, x: float, y: float, z: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L964">绑定实现 L964</a>。</li>
+</ul>
+<h2>World</h2>
+<ul>
+<li><code>destroyBody(body: Body)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L108">绑定实现 L108</a>。</li>
+<li><code>getBeginContactBodyAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L123">绑定实现 L123</a>。</li>
+<li><code>getBeginContactBodyBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L124">绑定实现 L124</a>。</li>
+<li><code>getBeginContactFixtureATag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L125">绑定实现 L125</a>。</li>
+<li><code>getBeginContactFixtureBTag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L126">绑定实现 L126</a>。</li>
+<li><code>getBeginTriggerSensorBodyId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L133">绑定实现 L133</a>。</li>
+<li><code>getBeginTriggerSensorFixtureTag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L135">绑定实现 L135</a>。</li>
+<li><code>getBeginTriggerVisitorBodyId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L134">绑定实现 L134</a>。</li>
+<li><code>getBeginTriggerVisitorFixtureTag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L136">绑定实现 L136</a>。</li>
+<li><code>getEndContactBodyAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L128">绑定实现 L128</a>。</li>
+<li><code>getEndContactBodyBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L129">绑定实现 L129</a>。</li>
+<li><code>getEndContactFixtureATag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L130">绑定实现 L130</a>。</li>
+<li><code>getEndContactFixtureBTag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L131">绑定实现 L131</a>。</li>
+<li><code>getEndTriggerSensorBodyId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L138">绑定实现 L138</a>。</li>
+<li><code>getEndTriggerSensorFixtureTag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L140">绑定实现 L140</a>。</li>
+<li><code>getEndTriggerVisitorBodyId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L139">绑定实现 L139</a>。</li>
+<li><code>getEndTriggerVisitorFixtureTag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L141">绑定实现 L141</a>。</li>
+<li><code>getGravityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L93">绑定实现 L93</a>。</li>
+<li><code>getGravityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L94">绑定实现 L94</a>。</li>
+<li><code>getImpactBodyAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L143">绑定实现 L143</a>。</li>
+<li><code>getImpactBodyBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L144">绑定实现 L144</a>。</li>
+<li><code>getImpactCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L142">绑定实现 L142</a>。</li>
+<li><code>getImpactFixtureATag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L145">绑定实现 L145</a>。</li>
+<li><code>getImpactFixtureBTag(index: int)</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L146">绑定实现 L146</a>。</li>
+<li><code>getImpactNormalImpulse(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L152">绑定实现 L152</a>。</li>
+<li><code>getImpactNormalX(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L149">绑定实现 L149</a>。</li>
+<li><code>getImpactNormalY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L150">绑定实现 L150</a>。</li>
+<li><code>getImpactPointX(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L147">绑定实现 L147</a>。</li>
+<li><code>getImpactPointY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L148">绑定实现 L148</a>。</li>
+<li><code>getImpactRelativeNormalSpeed(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L151">绑定实现 L151</a>。</li>
+<li><code>getImpactTangentImpulse(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L153">绑定实现 L153</a>。</li>
+<li><code>getRayHitBodyId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L113">绑定实现 L113</a>。</li>
+<li><code>getRayHitFraction()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L118">绑定实现 L118</a>。</li>
+<li><code>getRayHitNormalX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L116">绑定实现 L116</a>。</li>
+<li><code>getRayHitNormalY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L117">绑定实现 L117</a>。</li>
+<li><code>getRayHitX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L114">绑定实现 L114</a>。</li>
+<li><code>getRayHitY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L115">绑定实现 L115</a>。</li>
+<li><code>hasRayHit()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L112">绑定实现 L112</a>。</li>
+<li><code>updateFull(dt: float, velocityIterations: int, positionIterations: int)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L91">绑定实现 L91</a>。</li>
+</ul>
+<h2>World3D</h2>
+<ul>
+<li><code>applySweepContactImpulse(event: dynamic, ix: float, iy: float, iz: float, px: float, py: float, pz: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L159">绑定实现 L159</a>。</li>
+<li><code>destroyBody(body: Body3D)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L234">绑定实现 L234</a>。</li>
+<li><code>getAwakeBodyCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L209">绑定实现 L209</a>。</li>
+<li><code>getAwakeContactCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L210">绑定实现 L210</a>。</li>
+<li><code>getBeginContactBodyAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L331">绑定实现 L331</a>。</li>
+<li><code>getBeginContactBodyBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L332">绑定实现 L332</a>。</li>
+<li><code>getBeginContactShapeAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L333">绑定实现 L333</a>。</li>
+<li><code>getBeginContactShapeATag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L335">绑定实现 L335</a>。</li>
+<li><code>getBeginContactShapeBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L334">绑定实现 L334</a>。</li>
+<li><code>getBeginContactShapeBTag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L336">绑定实现 L336</a>。</li>
+<li><code>getBeginTriggerSensorBodyId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L345">绑定实现 L345</a>。</li>
+<li><code>getBeginTriggerSensorShapeId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L347">绑定实现 L347</a>。</li>
+<li><code>getBeginTriggerSensorShapeTag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L349">绑定实现 L349</a>。</li>
+<li><code>getBeginTriggerVisitorBodyId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L346">绑定实现 L346</a>。</li>
+<li><code>getBeginTriggerVisitorShapeId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L348">绑定实现 L348</a>。</li>
+<li><code>getBeginTriggerVisitorShapeTag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L350">绑定实现 L350</a>。</li>
+<li><code>getBoundsMaxX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L201">绑定实现 L201</a>。</li>
+<li><code>getBoundsMaxY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L202">绑定实现 L202</a>。</li>
+<li><code>getBoundsMaxZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L203">绑定实现 L203</a>。</li>
+<li><code>getBoundsMinX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L198">绑定实现 L198</a>。</li>
+<li><code>getBoundsMinY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L199">绑定实现 L199</a>。</li>
+<li><code>getBoundsMinZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L200">绑定实现 L200</a>。</li>
+<li><code>getClosestBodyId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L276">绑定实现 L276</a>。</li>
+<li><code>getClosestNormalX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L282">绑定实现 L282</a>。</li>
+<li><code>getClosestNormalY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L283">绑定实现 L283</a>。</li>
+<li><code>getClosestNormalZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L284">绑定实现 L284</a>。</li>
+<li><code>getClosestShapeTag()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L278">绑定实现 L278</a>。</li>
+<li><code>getClosestY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L280">绑定实现 L280</a>。</li>
+<li><code>getClosestZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L281">绑定实现 L281</a>。</li>
+<li><code>getContactDampingRatio()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L181">绑定实现 L181</a>。</li>
+<li><code>getContactHertz()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L180">绑定实现 L180</a>。</li>
+<li><code>getContactPointCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L360">绑定实现 L360</a>。</li>
+<li><code>getContactPointNormalZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L371">绑定实现 L371</a>。</li>
+<li><code>getContactPointShapeTag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L362">绑定实现 L362</a>。</li>
+<li><code>getContactPointY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L367">绑定实现 L367</a>。</li>
+<li><code>getContactPointZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L368">绑定实现 L368</a>。</li>
+<li><code>getContactPushOutSpeed()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L182">绑定实现 L182</a>。</li>
+<li><code>getContactRecycleDistance()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L184">绑定实现 L184</a>。</li>
+<li><code>getDynamicTreeHeight()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L213">绑定实现 L213</a>。</li>
+<li><code>getEndContactBodyAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L338">绑定实现 L338</a>。</li>
+<li><code>getEndContactBodyBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L339">绑定实现 L339</a>。</li>
+<li><code>getEndContactShapeAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L340">绑定实现 L340</a>。</li>
+<li><code>getEndContactShapeATag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L342">绑定实现 L342</a>。</li>
+<li><code>getEndContactShapeBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L341">绑定实现 L341</a>。</li>
+<li><code>getEndContactShapeBTag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L343">绑定实现 L343</a>。</li>
+<li><code>getEndTriggerSensorBodyId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L352">绑定实现 L352</a>。</li>
+<li><code>getEndTriggerSensorShapeId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L354">绑定实现 L354</a>。</li>
+<li><code>getEndTriggerSensorShapeTag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L356">绑定实现 L356</a>。</li>
+<li><code>getEndTriggerVisitorBodyId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L353">绑定实现 L353</a>。</li>
+<li><code>getEndTriggerVisitorShapeId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L355">绑定实现 L355</a>。</li>
+<li><code>getEndTriggerVisitorShapeTag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L357">绑定实现 L357</a>。</li>
+<li><code>getExplosionResultCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L190">绑定实现 L190</a>。</li>
+<li><code>getExplosionResultDeltaAngularVelocityX(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L195">绑定实现 L195</a>。</li>
+<li><code>getExplosionResultDeltaAngularVelocityY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L196">绑定实现 L196</a>。</li>
+<li><code>getExplosionResultDeltaAngularVelocityZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L197">绑定实现 L197</a>。</li>
+<li><code>getExplosionResultDeltaVelocityY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L193">绑定实现 L193</a>。</li>
+<li><code>getExplosionResultDeltaVelocityZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L194">绑定实现 L194</a>。</li>
+<li><code>getGravityX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L166">绑定实现 L166</a>。</li>
+<li><code>getGravityY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L167">绑定实现 L167</a>。</li>
+<li><code>getGravityZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L168">绑定实现 L168</a>。</li>
+<li><code>getHitBodyAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L378">绑定实现 L378</a>。</li>
+<li><code>getHitBodyBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L379">绑定实现 L379</a>。</li>
+<li><code>getHitEventThreshold()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L174">绑定实现 L174</a>。</li>
+<li><code>getHitNormalY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L388">绑定实现 L388</a>。</li>
+<li><code>getHitNormalZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L389">绑定实现 L389</a>。</li>
+<li><code>getHitPointY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L385">绑定实现 L385</a>。</li>
+<li><code>getHitPointZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L386">绑定实现 L386</a>。</li>
+<li><code>getHitShapeAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L380">绑定实现 L380</a>。</li>
+<li><code>getHitShapeATag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L382">绑定实现 L382</a>。</li>
+<li><code>getHitShapeBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L381">绑定实现 L381</a>。</li>
+<li><code>getHitShapeBTag(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L383">绑定实现 L383</a>。</li>
+<li><code>getIslandCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L208">绑定实现 L208</a>。</li>
+<li><code>getJointCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L207">绑定实现 L207</a>。</li>
+<li><code>getJointStressBodyAId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L394">绑定实现 L394</a>。</li>
+<li><code>getJointStressBodyBId(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L395">绑定实现 L395</a>。</li>
+<li><code>getJointStressKind(index: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L396">绑定实现 L396</a>。</li>
+<li><code>getJointStressTorqueY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L401">绑定实现 L401</a>。</li>
+<li><code>getJointStressTorqueZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L402">绑定实现 L402</a>。</li>
+<li><code>getMaximumLinearSpeed()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L186">绑定实现 L186</a>。</li>
+<li><code>getMoverNormalY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L317">绑定实现 L317</a>。</li>
+<li><code>getMoverNormalZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L318">绑定实现 L318</a>。</li>
+<li><code>getQueryCategoryBits()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L405">绑定实现 L405</a>。</li>
+<li><code>getQueryIgnoredBodyId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L409">绑定实现 L409</a>。</li>
+<li><code>getQueryIgnoredShapeId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L410">绑定实现 L410</a>。</li>
+<li><code>getQueryMaskBits()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L406">绑定实现 L406</a>。</li>
+<li><code>getRayHitBodyId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L239">绑定实现 L239</a>。</li>
+<li><code>getRayHitFraction()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L250">绑定实现 L250</a>。</li>
+<li><code>getRayHitNormalX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L247">绑定实现 L247</a>。</li>
+<li><code>getRayHitNormalY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L248">绑定实现 L248</a>。</li>
+<li><code>getRayHitNormalZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L249">绑定实现 L249</a>。</li>
+<li><code>getRayHitShapeTag()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L241">绑定实现 L241</a>。</li>
+<li><code>getRayHitX()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L244">绑定实现 L244</a>。</li>
+<li><code>getRayHitY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L245">绑定实现 L245</a>。</li>
+<li><code>getRayHitZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L246">绑定实现 L246</a>。</li>
+<li><code>getRayResultNormalY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L261">绑定实现 L261</a>。</li>
+<li><code>getRayResultNormalZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L262">绑定实现 L262</a>。</li>
+<li><code>getRayResultY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L258">绑定实现 L258</a>。</li>
+<li><code>getRayResultZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L259">绑定实现 L259</a>。</li>
+<li><code>getRecycledContactCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L211">绑定实现 L211</a>。</li>
+<li><code>getRestitutionThreshold()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L172">绑定实现 L172</a>。</li>
+<li><code>getShapeCastBodyId()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L287">绑定实现 L287</a>。</li>
+<li><code>getShapeCastNormalY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L296">绑定实现 L296</a>。</li>
+<li><code>getShapeCastNormalZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L297">绑定实现 L297</a>。</li>
+<li><code>getShapeCastResultNormalY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L309">绑定实现 L309</a>。</li>
+<li><code>getShapeCastResultNormalZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L310">绑定实现 L310</a>。</li>
+<li><code>getShapeCastResultY(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L306">绑定实现 L306</a>。</li>
+<li><code>getShapeCastResultZ(index: int)</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L307">绑定实现 L307</a>。</li>
+<li><code>getShapeCastY()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L293">绑定实现 L293</a>。</li>
+<li><code>getShapeCastZ()</code> → <code>float</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L294">绑定实现 L294</a>。</li>
+<li><code>getShapeCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L205">绑定实现 L205</a>。</li>
+<li><code>getStaticTreeHeight()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L212">绑定实现 L212</a>。</li>
+<li><code>hasClosestPoint()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L275">绑定实现 L275</a>。</li>
+<li><code>hasRayHit()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L238">绑定实现 L238</a>。</li>
+<li><code>hasShapeCastHit()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L286">绑定实现 L286</a>。</li>
+<li><code>isContinuousCollisionEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L170">绑定实现 L170</a>。</li>
+<li><code>isWarmStartingEnabled()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L188">绑定实现 L188</a>。</li>
+<li><code>updateFull(dt: float, subStepCount: int)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L164">绑定实现 L164</a>。</li>
+</ul>
+<h2>接收者见绑定源码</h2>
+<ul>
+<li><code>getName()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L1013">绑定实现 L1013</a>。</li>
+<li><code>newWorld3DWithBackend(backend: string, gravityX: float, gravityY: float, gravityZ: float, sleep: bool)</code> → <code>World3D</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/physics/Physics.cpp#L1018">绑定实现 L1018</a>。</li>
+</ul>
+<p>重建：<code>python3 scripts/generate_binding_contracts.py --json-output eve-api.json</code>， 再运行 <code>python3 scripts/generate_user_api_reference.py --catalogue eve-api.json</code>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>
