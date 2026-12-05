@@ -6,7 +6,7 @@
 #include "building/PlacementWorld.h"
 #include "building/StaticMeshSurface.h"
 #include "common/Diagnostic.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 
 #include <algorithm>
 #include <cmath>
@@ -272,8 +272,10 @@ eve::Result<PlacementEditReceipt> PlacementSystem::moveFreeResult(PlacementWorld
     placed.worldY      = worldY;
     placed.elevation   = elevation;
     placed.rotationDeg = normalizeRotation(placed.buildingId, rotationDeg);
-    grid::worldToCell(*world->grid_, worldX, worldY, placed.originCellX, placed.originCellY, world->width_,
-                      world->height_);
+    const auto [projectedX, projectedY] =
+        grid::worldToCell(*world->grid_, worldX, worldY, world->width_, world->height_);
+    placed.originCellX = projectedX;
+    placed.originCellY = projectedY;
     receipt.after = placed;
     BuildingChangeEvent event;
     event.action      = "move";
@@ -332,8 +334,10 @@ eve::Result<PlacementEditReceipt> PlacementSystem::moveFreeSurfaceResult(Placeme
     placed.worldY      = planeY;
     placed.elevation   = elevation;
     placed.rotationDeg = normalizeRotation(placed.buildingId, rotationDeg);
-    grid::worldToCell(*world->grid_, planeX, planeY, placed.originCellX, placed.originCellY, world->width_,
-                      world->height_);
+    const auto [projectedX, projectedY] =
+        grid::worldToCell(*world->grid_, planeX, planeY, world->width_, world->height_);
+    placed.originCellX            = projectedX;
+    placed.originCellY            = projectedY;
     placed.surfaceId              = patch.anchor.surfaceId;
     placed.surfaceRevision        = patch.anchor.surfaceRevision;
     placed.surfaceNormalX         = patch.anchor.normalX;
