@@ -105,7 +105,7 @@ Result<AnimFullBodyReport> solveFullBodyIK(AnimPose& pose, const AnimSkeleton& s
                                            const AnimFullBodyOptions&         options) {
     using rig_detail::error;
     const auto validBone = [&](int bone) { return bone >= 0 && bone < pose.getBoneCount(); };
-    if (!validBone(root) || pose.getBoneCount() != skeleton.getBoneCount() || goals.empty() || goals.size() > 32 ||
+    if (!validBone(root) || !pose.matchesSkeleton(skeleton) || goals.empty() || goals.size() > 32 ||
         options.iterations < 1 || options.iterations > 256 || !(options.positionTolerance > 0.f) ||
         !(options.rotationTolerance > 0.f) || options.maxRootOffset < 0.f ||
         !std::isfinite(options.positionTolerance) || !std::isfinite(options.rotationTolerance) ||
@@ -118,7 +118,7 @@ Result<AnimFullBodyReport> solveFullBodyIK(AnimPose& pose, const AnimSkeleton& s
     candidate.copyFrom(&pose);
     candidate.computeWorld(&skeleton);
     for (int bone = 0; bone < candidate.getBoneCount(); ++bone)
-        if (!rig_detail::validTRS(candidate.local(bone)) || !rig_detail::validTRS(candidate.world(bone)))
+        if (!rig_detail::validTRS(std::as_const(candidate).local(bone)) || !rig_detail::validTRS(candidate.world(bone)))
             return error<AnimFullBodyReport>("Full Body IK requires finite poses with positive uniform scale");
 
     std::vector<Joint>  joints(static_cast<size_t>(pose.getBoneCount()));
@@ -275,7 +275,7 @@ Result<AnimFullBodyReport> solveFullBodyIK(AnimPose& pose, const AnimSkeleton& s
     }
     best.computeWorld(&skeleton);
     for (int bone = 0; bone < best.getBoneCount(); ++bone)
-        if (!rig_detail::validTRS(best.local(bone)) || !rig_detail::validTRS(best.world(bone)))
+        if (!rig_detail::validTRS(std::as_const(best).local(bone)) || !rig_detail::validTRS(best.world(bone)))
             return error<AnimFullBodyReport>("Full Body IK produced an invalid pose");
     measure(best, targets, options, report);
     report.iterations = performed;

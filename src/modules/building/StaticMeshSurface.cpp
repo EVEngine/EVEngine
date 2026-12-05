@@ -1,7 +1,7 @@
 #include "building/StaticMeshSurface.h"
 
 #include "building/PlacementWorld.h"
-#include "grid/GridConfig.h"
+#include "common/grid/GridConfig.h"
 
 #include <algorithm>
 #include <array>

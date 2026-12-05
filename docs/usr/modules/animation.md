@@ -610,6 +610,29 @@ C++ 入口：`setRootMotionPolicy(RootMotionPolicy)` / `applyRootMotionPolicy` /
 - `ControlAnim` / `ControlPose`：每帧更新目标后调用各自的 `update(dt)`；积分器字符串为 `secondOrder` | `spring` | `pd`。
 - `PhysicalBalancePose`：先 `setTargetPose` 再 `applyImpulse`，然后 `update(dt)`；蒙皮读 `getPose()`。
 
+### 组合求值与 Cook 资源
+
+每个姿态来源由一个调度者推进。Mixer 嵌套时由最外层调用
+`advance(step)`，重复挂接和循环引用会返回失败。失败后 Mixer 保留
+上一次发布的姿态、事件和 Root Motion。重试时使用相同的 tick 和 delta，
+也可先移除失败的层。已成功推进的来源在重试中保持原位。来源销毁时自动
+脱离 Mixer。调用方持有骨架、播放中的片段和希望保持活跃的来源。
+
+Mixer 的 Root Motion 来自基础来源。叠加层贡献姿态和通知。状态机转发
+当前状态跨过的通知，混合过渡期间由目标状态提供通知。动画图和 Motion
+Matching 当前通过姿态来源接口提供姿态。脚本可使用返回结构化结果的
+`setBaseSource`、`addPoseLayer` 和 `advance(tick, seconds)`，并用
+`getRootMotionDelta` 读取位移。
+
+编辑局部姿态后，先调用 `computeWorld(skeleton)` 再交给蒙皮。
+`hasCurrentWorld()` 可检查当前状态。由已知骨架采样或初始化的姿态会
+检查骨骼名称、顺序和父子结构是否匹配。
+
+C++ 的 `loadCookedSkeletalAnimation` 从已打开的 EVPACK 加载
+`eve.animation-clip/1` 及其骨架。传入同骨架的 `eve.skin/1` 引用
+可同时取得蒙皮和 CPU 网格数据。加载返回的骨架、片段和蒙皮各自拥有其
+数据。渲染端可以用已有的网格及蒙皮 API 处理求值结果。
+
 ## 目标导向指南
 
 ### 做 UI 滑入动画

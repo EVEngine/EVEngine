@@ -1,4 +1,6 @@
 #pragma once
+
+#include <cstdint>
 #include "common/Export.h"
 
 
@@ -37,6 +39,8 @@ public:
 
     /** @brief Returns the bone count. */
     int         getBoneCount() const { return static_cast<int>(bones_.size()); }
+    /** @brief Fingerprint of the ordered bone names and parent indices. */
+    [[nodiscard]] std::uint64_t topologyFingerprint() const noexcept { return topologyFingerprint_; }
     /** @brief Returns the bone name. */
     std::string getBoneName(int boneIndex) const;
     /** @brief Finds bone. */
@@ -96,6 +100,7 @@ private:
 
     void               requireBone(int boneIndex) const;
     std::vector<Bone>  bones_;
+    std::uint64_t      topologyFingerprint_ = 14695981039346656037ull;
 };
 
 }  // namespace eve::animation

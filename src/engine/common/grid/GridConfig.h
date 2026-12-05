@@ -32,23 +32,29 @@ enum class GridPlane { XY, XZ };
  * Pure data; use GridProjection helpers for world/cell conversion.
  */
 struct EVENGINE_API_FOUNDATION GridConfig {
-    GridLayout layout = GridLayout::Rectangle;
-    GridPlane plane = GridPlane::XY;
-    float cellW = 32.f;
-    float cellH = 32.f;
-    float cellGapX = 0.f;
-    float cellGapY = 0.f;
-    float originX = 0.f;
-    float originY = 0.f;
-    StaggerAxis staggerAxis = StaggerAxis::Y;
-    StaggerIndex staggerIndex = StaggerIndex::Odd;
-    float hexSideLength = 0.f;
+    GridLayout   layout        = GridLayout::Rectangle;
+    GridPlane    plane         = GridPlane::XY;
+    float        cellW         = 32.f;
+    float        cellH         = 32.f;
+    float        cellGapX      = 0.f;
+    float        cellGapY      = 0.f;
+    float        originX       = 0.f;
+    float        originY       = 0.f;
+    StaggerAxis  staggerAxis   = StaggerAxis::Y;
+    StaggerIndex staggerIndex  = StaggerIndex::Odd;
+    float        hexSideLength = 0.f;
 
-    /** @brief Stable string name for a layout enum value. */
+    /**
+     * @brief Stable string name for a layout enum value.
+     * @lifetime Returns a borrowed string literal with static storage duration.
+     */
     static const char *layoutName(GridLayout l);
     /** @brief Parse a layout name; unknown names fall back to Rectangle. */
     static GridLayout layoutFromName(const std::string &name);
-    /** @brief Stable string name for a plane enum value. */
+    /**
+     * @brief Stable string name for a plane enum value.
+     * @lifetime Returns a borrowed string literal with static storage duration.
+     */
     static const char *planeName(GridPlane p);
     /** @brief Parse a plane name; unknown names fall back to XY. */
     static GridPlane planeFromName(const std::string &name);

@@ -101,6 +101,10 @@ TEST_CASE("editor.animationRetarget.previewRebuildAndBakeAreAtomic") {
         clip.addRotationKey(joint, 0.f, 0.f, 0.f, 0.f, 1.f);
         clip.addRotationKey(joint, 1.f, .70710678f, 0.f, 0.f, .70710678f);
         REQUIRE(editor.prepare(source, target, clip, profile).ok());
+        AnimPose initialSource, initialTarget;
+        REQUIRE(editor.sampleComparison(0., initialSource, initialTarget).ok());
+        CHECK(initialSource.matchesSkeleton(source));
+        CHECK(initialTarget.matchesSkeleton(target));
     }
     AnimPose sourcePose, targetPose;
     REQUIRE(editor.sampleComparison(1., sourcePose, targetPose).ok());

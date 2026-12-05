@@ -413,8 +413,7 @@ Result<std::vector<RigSolveMeasurement>> ControlRig::evaluateWithDiagnostics(
 Result<void> ControlRig::evaluateImpl(double seconds, const AnimPose& input, AnimPose& output,
                                       const std::vector<TransformTRS>&  overrides,
                                       std::vector<RigSolveMeasurement>* measurements) const {
-    if (!std::isfinite(seconds) || input.getBoneCount() != impl_->skeleton.getBoneCount())
-        return error<void>("pose/time mismatch");
+    if (!std::isfinite(seconds) || !input.matchesSkeleton(impl_->skeleton)) return error<void>("pose/time mismatch");
     for (int i = 0; i < input.getBoneCount(); ++i)
         if (!validTRS(input.local(i))) return error<void>("invalid input bone TRS");
     auto sampled = overrides.empty() ? sampleControls(seconds) : Result<std::vector<TransformTRS>>::success(overrides);
@@ -517,7 +516,7 @@ Result<void> ControlRig::evaluateImpl(double seconds, const AnimPose& input, Ani
         }
     }
     for (int i = 0; i < candidate.getBoneCount(); ++i)
-        if (!validTRS(candidate.local(i)) || !validTRS(candidate.world(i)))
+        if (!validTRS(std::as_const(candidate).local(i)) || !validTRS(candidate.world(i)))
             return error<void>("solve produced invalid transform");
     output = std::move(candidate);
     return Result<void>::success();

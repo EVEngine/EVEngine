@@ -117,6 +117,8 @@ AnimPose::AnimPose(int boneCount) { resize(boneCount); }
 void AnimPose::resize(int boneCount) {
     if (boneCount < 0) throw Exception("AnimPose.resize: boneCount must be >= 0");
     if (boneCount == getBoneCount()) return;
+    worldCurrent_ = false;
+    localTopologyFingerprint_.reset();
     locals_.assign(static_cast<size_t>(boneCount), TransformTRS::identity());
     worlds_.assign(static_cast<size_t>(boneCount), TransformTRS::identity());
 }
@@ -131,6 +133,9 @@ void AnimPose::copyFrom(const AnimPose* other) {
     if (!other) throw Exception("AnimPose.copyFrom: other is null");
     locals_ = other->locals_;
     worlds_ = other->worlds_;
+    localTopologyFingerprint_ = other->localTopologyFingerprint_;
+    worldCurrent_             = other->worldCurrent_;
+    worldTopologyFingerprint_ = other->worldTopologyFingerprint_;
 }
 
 void AnimPose::blendFrom(const AnimPose* a, const AnimPose* b, float t) {
@@ -138,7 +143,13 @@ void AnimPose::blendFrom(const AnimPose* a, const AnimPose* b, float t) {
     if (a->getBoneCount() != b->getBoneCount()) {
         throw Exception("AnimPose.blendFrom: bone count mismatch");
     }
+    if (a->localTopologyFingerprint_ && b->localTopologyFingerprint_ &&
+        a->localTopologyFingerprint_ != b->localTopologyFingerprint_)
+        throw Exception("AnimPose.blendFrom: incompatible skeleton topology");
+    const auto topology = a->localTopologyFingerprint_ ? a->localTopologyFingerprint_ : b->localTopologyFingerprint_;
     resize(a->getBoneCount());
+    localTopologyFingerprint_ = topology;
+    worldCurrent_             = false;
     for (int i = 0; i < getBoneCount(); ++i) {
         const TransformTRS& av = a->locals_[static_cast<size_t>(i)];
         const TransformTRS& bv = b->locals_[static_cast<size_t>(i)];
@@ -164,6 +175,7 @@ void AnimPose::blendFrom(const AnimPose* a, const AnimPose* b, float t) {
 
 TransformTRS& AnimPose::local(int boneIndex) {
     requireBone(boneIndex);
+    worldCurrent_ = false;
     return locals_[static_cast<size_t>(boneIndex)];
 }
 
@@ -173,16 +185,14 @@ const TransformTRS& AnimPose::local(int boneIndex) const {
 }
 
 void AnimPose::setLocalPosition(int boneIndex, float x, float y, float z) {
-    requireBone(boneIndex);
-    auto& t = locals_[static_cast<size_t>(boneIndex)];
+    auto& t = local(boneIndex);
     t.px    = x;
     t.py    = y;
     t.pz    = z;
 }
 
 void AnimPose::setLocalRotation(int boneIndex, float x, float y, float z, float w) {
-    requireBone(boneIndex);
-    auto& t = locals_[static_cast<size_t>(boneIndex)];
+    auto& t = local(boneIndex);
     t.qx    = x;
     t.qy    = y;
     t.qz    = z;
@@ -191,8 +201,7 @@ void AnimPose::setLocalRotation(int boneIndex, float x, float y, float z, float 
 }
 
 void AnimPose::setLocalScale(int boneIndex, float x, float y, float z) {
-    requireBone(boneIndex);
-    auto& t = locals_[static_cast<size_t>(boneIndex)];
+    auto& t = local(boneIndex);
     t.sx    = x;
     t.sy    = y;
     t.sz    = z;
@@ -239,11 +248,14 @@ float AnimPose::getLocalScaleZ(int boneIndex) const {
     return locals_[static_cast<size_t>(boneIndex)].sz;
 }
 
+bool AnimPose::matchesSkeleton(const AnimSkeleton& skeleton) const noexcept {
+    return getBoneCount() == skeleton.getBoneCount() &&
+           (!localTopologyFingerprint_ || *localTopologyFingerprint_ == skeleton.topologyFingerprint());
+}
+
 void AnimPose::computeWorld(const AnimSkeleton* skeleton) {
     if (!skeleton) throw Exception("AnimPose.computeWorld: skeleton is null");
-    if (skeleton->getBoneCount() != getBoneCount()) {
-        throw Exception("AnimPose.computeWorld: bone count mismatch");
-    }
+    if (!matchesSkeleton(*skeleton)) throw Exception("AnimPose.computeWorld: incompatible skeleton topology");
     worlds_.resize(locals_.size());
     for (int i = 0; i < getBoneCount(); ++i) {
         const int parent = skeleton->getParent(i);
@@ -254,6 +266,8 @@ void AnimPose::computeWorld(const AnimSkeleton* skeleton) {
                 detail::mulTRS(worlds_[static_cast<size_t>(parent)], locals_[static_cast<size_t>(i)]);
         }
     }
+    worldTopologyFingerprint_ = skeleton->topologyFingerprint();
+    worldCurrent_             = true;
 }
 
 bool AnimPose::aimBone(const AnimSkeleton* skeleton, int boneIndex, float targetX, float targetY, float targetZ,
@@ -268,7 +282,8 @@ bool AnimPose::aimBone(const AnimSkeleton* skeleton, int boneIndex, float target
         return false;
     }
     const Quat desiredWorld = quatMul(delta, {bone.qx, bone.qy, bone.qz, bone.qw});
-    blendLocalRotation(local(boneIndex), worldToLocalRotation(skeleton, this, boneIndex, desiredWorld), weight);
+    const auto desiredLocal = worldToLocalRotation(skeleton, this, boneIndex, desiredWorld);
+    blendLocalRotation(local(boneIndex), desiredLocal, weight);
     computeWorld(skeleton);
     return true;
 }
@@ -286,8 +301,8 @@ bool AnimPose::solveTwoBoneIK(const AnimSkeleton* skeleton, int rootBone, int mi
 AnimIKStatus AnimPose::solveTwoBoneIKGoal(const AnimSkeleton& skeleton, int rootBone, int midBone, int tipBone,
                                           const AnimIKGoal& goal, const AnimTwoBoneIKOptions& options) {
     const auto validBone = [this](int bone) { return bone >= 0 && bone < getBoneCount(); };
-    if (skeleton.getBoneCount() != getBoneCount() || !validBone(rootBone) || !validBone(midBone) ||
-        !validBone(tipBone) || skeleton.getParent(midBone) != rootBone || skeleton.getParent(tipBone) != midBone ||
+    if (!matchesSkeleton(skeleton) || !validBone(rootBone) || !validBone(midBone) || !validBone(tipBone) ||
+        skeleton.getParent(midBone) != rootBone || skeleton.getParent(tipBone) != midBone ||
         !std::isfinite(options.startStretchRatio) || !std::isfinite(options.maxStretchRatio) ||
         options.startStretchRatio < 0.f || options.startStretchRatio > 1.f || options.maxStretchRatio < 1.f)
         return AnimIKStatus::InvalidInput;
@@ -318,9 +333,9 @@ AnimIKStatus AnimPose::solveFabrikGoalImpl(const AnimSkeleton& skeleton, int roo
                                            const AnimIKGoal& goal, const AnimFabrikOptions& options, int* iterations) {
     if (iterations) *iterations = 0;
     const auto validBone = [this](int bone) { return bone >= 0 && bone < getBoneCount(); };
-    if (skeleton.getBoneCount() != getBoneCount() || !validBone(rootBone) || !validBone(tipBone) ||
-        rootBone == tipBone || options.iterations < 1 || options.iterations > 256 ||
-        !std::isfinite(options.tolerance) || options.tolerance <= 0.f)
+    if (!matchesSkeleton(skeleton) || !validBone(rootBone) || !validBone(tipBone) || rootBone == tipBone ||
+        options.iterations < 1 || options.iterations > 256 || !std::isfinite(options.tolerance) ||
+        options.tolerance <= 0.f)
         return AnimIKStatus::InvalidInput;
 
     std::vector<int> chain;
