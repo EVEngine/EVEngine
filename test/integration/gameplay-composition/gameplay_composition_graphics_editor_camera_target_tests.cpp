@@ -1468,6 +1468,7 @@ TEST_CASE("editor.building.curve_tool_cancel_and_miss_do_not_mutate") {
 
 #include <memory>
 #include <string>
+#include "camera/CameraController.h"
 #include "camera/editing/CameraTarget.h"
 #include "daynight/DayNight.h"
 #include "decal/DecalManager.h"
@@ -1478,12 +1479,15 @@ TEST_CASE("editor.building.curve_tool_cancel_and_miss_do_not_mutate") {
 #include "graphics/ICanvasTarget.h"
 #include "graphics/ISolidRectRenderer.h"
 #include "graphics/Light.h"
+#include "graphics/RenderSystem3D.h"
 #include "graphics/lighting/editing/LightingTarget.h"
 #include "graphics/material/editing/MaterialGraph.h"
 #include "graphics/material/editor/EditorMaterialOffscreen.h"
 #include "hd2d/editing/Hd2dTarget.h"
 #include "image/ImageData.h"
 #include "particles/graphics_editing/ParticleOffscreen.h"
+#include "scene/Scene.h"
+#include "scene/SceneNodeRef.h"
 #include "ui/editor/EditorUiOffscreen.h"
 #include "weather/Weather.h"
 // editor_camera_target.cpp
@@ -1564,6 +1568,133 @@ TEST_CASE("editor.camera.timeline_has_stable_keys_reference_safety_and_scrub") {
     auto overlay = preview.gizmo(target, 2);
     REQUIRE(overlay.ok());
     CHECK_EQ(overlay.value().primitives.size(), static_cast<std::size_t>(3));
+}
+
+TEST_CASE("editor.camera.preview_matches_runtime_first_person") {
+    CameraDocumentTarget target("first-person");
+    auto                 shot = rig("hero", "firstperson");
+    shot.target               = {1.f, 2.f, 3.f};
+    shot.yaw                  = 0.f;
+    shot.pitch                = 0.f;
+    apply(target, target.makeCreateRig(shot));
+
+    CameraPreview preview;
+    auto          pose = preview.evaluate(target, 0.f);
+    REQUIRE(pose.ok());
+    CHECK_EQ(pose.value().eye.z, 3.f);
+    CHECK_EQ(pose.value().target.z, 103.f);
+}
+
+TEST_CASE("editor.camera.scrub_and_refresh_share_the_authored_transition") {
+    CameraDocumentTarget document("transition");
+    apply(document, document.makeCreateRig(rig("a")));
+    auto b     = rig("b");
+    b.target.x = 10.f;
+    b.fov      = 80.f;
+    b.priority = -1;
+    apply(document, document.makeCreateRig(b));
+    CameraTimelineKeyValue cut;
+    cut.id    = ObjectId("cut");
+    cut.kind  = "cut";
+    cut.time  = 1.f;
+    cut.rig   = b.id;
+    cut.blend = 1.f;
+    cut.curve = "easeIn";
+    apply(document, document.makeCreateKey(cut));
+
+    CameraPreview preview;
+    auto          pose = preview.evaluate(document, 1.5f);
+    REQUIRE(pose.ok());
+    CHECK_EQ(pose.value().eye.x, 2.5f);
+    CHECK_EQ(pose.value().fov, 65.f);
+    CHECK_EQ(pose.value().blendWeight, .25f);
+
+    CameraDocumentRuntime runtime;
+    REQUIRE(runtime.publish(document, nullptr).ok());
+    runtime.controller()->seekTimeline(1.5f);
+    REQUIRE(runtime.refresh(document).ok());
+    CHECK_EQ(runtime.controller()->captureDebugState().eye.x, 2.5f);
+    runtime.controller()->seekTimeline(0.f);
+    runtime.controller()->snap();
+    CHECK_EQ(runtime.controller()->getActiveRig(), std::string("a"));
+}
+
+TEST_CASE("editor.camera.refresh_resamples_edited_curve_at_current_playhead") {
+    CameraDocumentTarget target("rail");
+    auto                 shot = rig("rail", "cinematic");
+    apply(target, target.makeCreateRig(shot));
+    CameraTimelineKeyValue key;
+    key.id       = ObjectId("eye");
+    key.kind     = "float";
+    key.time     = 3.f;
+    key.property = "eyeX";
+    key.value    = 2.f;
+    apply(target, target.makeCreateKey(key));
+
+    CameraDocumentRuntime runtime;
+    REQUIRE(runtime.publish(target, nullptr).ok());
+    REQUIRE(runtime.controller()->activateRig("rail", 0.f));
+    runtime.controller()->seekTimeline(2.f);
+    key.value = 12.f;
+    apply(target, target.makeUpdateKey(key));
+    REQUIRE(runtime.refresh(target).ok());
+    CHECK_EQ(runtime.controller()->getTimelineTime(), 2.f);
+    CHECK_EQ(runtime.controller()->captureDebugState().eye.x, 12.f);
+    auto overlay = runtime.debugGizmo();
+    REQUIRE(overlay.ok());
+    CHECK_EQ(overlay.value().targetRevision, target.revision());
+    CHECK_EQ(overlay.value().primitives.size(), static_cast<std::size_t>(3));
+}
+
+TEST_CASE("editor.camera.refresh_retains_live_binding_collision_and_playback") {
+    CameraDocumentTarget target("bound");
+    apply(target, target.makeCreateRig(rig("hero", "follow")));
+    CameraTimelineKeyValue marker;
+    marker.id   = ObjectId("cue");
+    marker.kind = "event";
+    marker.name = "cue";
+    marker.time = .25f;
+    apply(target, target.makeCreateKey(marker));
+    marker.id   = ObjectId("end");
+    marker.time = 3.f;
+    apply(target, target.makeCreateKey(marker));
+
+    auto* scene = eve::scene::Scene::create();
+    scene->beginBuild();
+    scene->beginNode("root");
+    scene->addNode("actor");
+    scene->end();
+    REQUIRE(scene->mountBuildAs("camera-refresh-binding"));
+    eve::scene::SceneNodeRef anchor("camera-refresh-binding", "actor");
+    auto*                    camera = eve::graphics::Camera3D::createCamera();
+    CameraDocumentRuntime    runtime;
+    REQUIRE(runtime.publish(target, camera).ok());
+    auto* controller = runtime.controller();
+    REQUIRE(controller->activateRig("hero", 0.f));
+    controller->setTargetNode(&anchor);
+    controller->setCollisionEnabled(true);
+    controller->addCollisionBox(-30.f, -5.f, 2.f, 30.f, 5.f, 3.f);
+    controller->playTimeline(true);
+    controller->update(1.f);
+
+    auto property =
+        target.makeSet(select(target, "hero"), PropertyPath("rig.fov"), EditorValue(72.f), PropertySetMode::Absolute);
+    apply(target, std::move(property));
+    REQUIRE(runtime.refresh(target).ok());
+    REQUIRE(runtime.controller() == controller);
+    REQUIRE(controller->getCamera() == camera);
+    CHECK_EQ(controller->getTimelineTime(), 1.f);
+    REQUIRE(controller->isTimelinePlaying());
+    REQUIRE(controller->getTimelineLoop());
+    CHECK_EQ(controller->getPendingTimelineEventCount(), 1);
+    REQUIRE(controller->isObstructed());
+    CHECK_EQ(camera->getFov(), 72.f);
+
+    anchor.setPosition(5.f, 0.f, 0.f);
+    scene->updateTransformsAll();
+    controller->resetMotion();
+    CHECK_EQ(controller->getTargetX(), 5.f);
+    REQUIRE(controller->isObstructed());
 }
 
 TEST_CASE("editor.camera.invalid_snapshot_and_runtime_generation_are_atomic") {
