@@ -130,9 +130,9 @@ private:
 struct CameraPreviewPose {
     glm::vec3 eye{0.f};
     glm::vec3 target{0.f};
-    float fov = 60.f;
-    ObjectId rig;
-    float blendWeight = 1.f;
+    float     fov = 60.f;
+    ObjectId  rig;
+    float     blendWeight = 1.f;
 };
 
 /** @brief Deterministic scrub evaluator and camera/frustum gizmo producer. */
@@ -163,9 +163,8 @@ public:
     Revision revision() const { return revision_; }
 private:
     std::unique_ptr<camera::CameraController> controller_;
-    Revision revision_ = 0;
-    std::string target_;
-
+    Revision                                  revision_ = 0;
+    std::string                               target_;
 };
 
 } // namespace eve::camera_editing

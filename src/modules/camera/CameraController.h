@@ -10,9 +10,10 @@
 #include <glm/glm.hpp>
 
 #include <array>
-#include <string>
 #include <cstdint>
 #include <deque>
+#include <string>
+#include <string_view>
 #include <vector>
 
 namespace eve::graphics {
@@ -72,34 +73,34 @@ struct CameraFramingSnapshot {
 /** @brief Last evaluated camera state for runtime diagnostics and scene overlays. */
 struct CameraDebugState {
     std::string activeRig;
-    glm::vec3 eye{0.f};
-    glm::vec3 look{0.f};
-    glm::vec2 composition{0.f};
-    glm::vec3 probeStart{0.f};
-    glm::vec3 probeEnd{0.f};
-    glm::vec3 probeLimit{0.f};
-    float blendWeight = 1.f;
-    float fov = 60.f;
-    float probeRadius = 0.f;
-    int bodyId = -1;
+    glm::vec3   eye{0.f};
+    glm::vec3   look{0.f};
+    glm::vec2   composition{0.f};
+    glm::vec3   probeStart{0.f};
+    glm::vec3   probeEnd{0.f};
+    glm::vec3   probeLimit{0.f};
+    float       blendWeight = 1.f;
+    float       fov         = 60.f;
+    float       probeRadius = 0.f;
+    int         bodyId      = -1;
     /** @brief The alternate sight line, from zero for right, one for left, and two for above. */
-    int occlusionCandidate = -1;
-    bool probeValid = false;
-    bool obstructed = false;
+    int  occlusionCandidate = -1;
+    bool probeValid         = false;
+    bool obstructed         = false;
 };
 
 /** @brief Reusable world-space camera shake settings. */
 struct CameraShakeProfile {
-    float position = 0.f;
-    float rotation = 0.f;
-    float fov = 0.f;
-    float duration = 0.3f;
-    float frequency = 37.f;
-    float attack = 0.f;
-    float decayExponent = 1.f;
-    float innerRadius = 0.f;
-    float outerRadius = 10.f;
-    unsigned int channels = 1;
+    float        position      = 0.f;
+    float        rotation      = 0.f;
+    float        fov           = 0.f;
+    float        duration      = 0.3f;
+    float        frequency     = 37.f;
+    float        attack        = 0.f;
+    float        decayExponent = 1.f;
+    float        innerRadius   = 0.f;
+    float        outerRadius   = 10.f;
+    unsigned int channels      = 1;
 };
 
 /** @brief Complete Pcg photo-mode post-processing state retained across render-pipeline projections. */
@@ -192,9 +193,9 @@ public:
      * @param aspect Viewport width divided by height. Zero disables automatic framing.
      * @param margin Fraction of each half-screen reserved as padding, from zero to less than one.
      * @param maxFov Maximum automatic vertical FOV in degrees. The base FOV is always preserved.
-     * @return Whether the configuration was accepted.
+     * @return Success or a diagnostic describing the invalid settings.
      */
-    bool setLockOnFraming(float aspect, float margin, float maxFov);
+    Result<void> setLockOnFraming(float aspect, float margin, float maxFov);
     /** @brief Return whether a lock-on look target is currently stored. */
     [[nodiscard]] bool hasSecondaryTarget() const noexcept { return hasSecondaryTarget_; }
     float              getSecondaryTargetX() const;
@@ -288,7 +289,7 @@ public:
     /** @brief Sets the collision radius. */
     void setCollisionRadius(float radius);
     /** @brief Configure alternate sight lines in world units. Zero disables the respective offset. */
-    bool setOcclusionOffsets(float lateral, float vertical);
+    Result<void> setOcclusionOffsets(float lateral, float vertical);
     /** @brief Sets the collision recovery. */
     void setCollisionRecovery(float damping);
     /** @brief Sets the Box3D category mask used by dynamic obstruction queries. */
@@ -318,21 +319,21 @@ public:
     /** @brief Activate rig. */
     bool        activateRig(const std::string& name, float blendTime);
     /** @brief Configure a transition. Empty source or destination matches any rig. */
-    bool setRigTransition(const std::string& source, const std::string& destination, float duration,
-                          const std::string& curve);
+    Result<void> setRigTransition(const std::string& source, const std::string& destination, float duration,
+                                  const std::string& curve);
     /** @brief Select a rig using authored transition rules. */
-    bool transitionToRig(const std::string& name);
+    Result<void> transitionToRig(const std::string& name);
     /** @brief Assign a rig to an inclusive world-space box. Higher priority zones win. */
-    bool setRigZone(const std::string& id, const std::string& rig, int priority,
-                    float minX, float minY, float minZ, float maxX, float maxY, float maxZ);
+    Result<void> setRigZone(const std::string& id, const std::string& rig, int priority, float minX, float minY,
+                            float minZ, float maxX, float maxY, float maxZ);
     /** @brief Remove a camera zone. */
-    bool removeRigZone(const std::string& id);
+    Result<void> removeRigZone(const std::string& id);
     /** @brief Set the zone query position independently of the framing target. */
-    bool setZoneAnchor(float x, float y, float z);
+    Result<void> setZoneAnchor(float x, float y, float z);
     /** @brief Resume querying zones at the tracked scene node or manual follow target. */
     void clearZoneAnchor();
     /** @brief Extra world-space distance before handing off out of the current zone. */
-    bool setZoneExitMargin(float distance);
+    Result<void> setZoneExitMargin(float distance);
     /** @brief Return the zone selected by the automatic director. */
     std::string getActiveZone() const;
     /** @brief Returns the active rig. */
@@ -349,7 +350,7 @@ public:
     /** @brief Set the mask of spatial shake channels this camera receives. */
     void setShakeChannels(unsigned int channels);
     /** @brief Start a reusable shake with linear radial falloff. Invalid profiles are rejected. */
-    bool addSpatialShake(const CameraShakeProfile& profile, float x, float y, float z, unsigned int seed);
+    Result<void> addSpatialShake(const CameraShakeProfile& profile, float x, float y, float z, unsigned int seed);
 
     // --- cinematic / 自动切换视角 ---
     /** @brief Adds view. */
@@ -392,15 +393,15 @@ public:
     /** @brief Adds timeline cut. */
     bool        addTimelineCut(float time, const std::string& rigName, float blendTime);
     /** @brief Add a timeline cut with an explicit blend curve. */
-    bool addTimelineCutWithCurve(float time, const std::string& rigName, float blendTime,
-                                 const std::string& curve);
+    Result<void> addTimelineCutWithCurve(float time, const std::string& rigName, float blendTime,
+                                         const std::string& curve);
     /** @brief Edit an existing cut's curve without moving the playhead. */
-    bool editTimelineCut(float currentTime, float time, const std::string& rigName, float blendTime,
-                         const std::string& curve);
+    Result<void> editTimelineCut(float currentTime, float time, const std::string& rigName, float blendTime,
+                                 const std::string& curve);
     /** @brief Insert or update one automation key, resampling the current playhead. */
-    bool setTimelineFloat(float time, const std::string& property, float value);
+    Result<void> setTimelineFloat(float time, const std::string& property, float value);
     /** @brief Select look-at or tangent orientation and optionally use path-length timing. */
-    bool setTimelineRail(const std::string& orientation, bool constantSpeed);
+    Result<void> setTimelineRail(const std::string& orientation, bool constantSpeed);
     /** @brief Whether a transition curve name is supported. */
     static bool isBlendCurve(const std::string& curve);
     /** @brief Adds timeline event. */
@@ -410,7 +411,7 @@ public:
     /** @brief Check whether a camera scalar track is supported by the runtime. */
     static bool isTimelineFloatProperty(const std::string& property);
     /** @brief Insert or replace a cinematic spline pose at a time in seconds. */
-    bool setTimelinePose(float time, float ex, float ey, float ez, float tx, float ty, float tz);
+    Result<void> setTimelinePose(float time, float ex, float ey, float ez, float tx, float ty, float tz);
     /** @brief Sets the event sink. */
     void        setEventSink(platform_event::PlatformEvent* sink);
     /** @brief Play timeline. */
@@ -424,7 +425,7 @@ public:
     /** @brief True when timeline playing. */
     bool        isTimelinePlaying() const;
     /** @brief Whether timeline playback loops at the end. */
-    bool        getTimelineLoop() const { return timelineLoop_; }
+    bool getTimelineLoop() const { return timelineLoop_; }
     /** @brief Return the camera rig captured before the first timeline cut. */
     std::string getTimelineStartRig() const { return timelineStartRig_; }
     /** @brief Returns the timeline time. */
@@ -483,16 +484,16 @@ private:
     struct RigTransition {
         std::string source;
         std::string destination;
-        float duration = 0.25f;
-        BlendCurve curve = BlendCurve::Smoothstep;
+        float       duration = 0.25f;
+        BlendCurve  curve    = BlendCurve::Smoothstep;
     };
 
     struct RigZone {
         std::string id;
         std::string rig;
-        int priority;
-        glm::vec3 min;
-        glm::vec3 max;
+        int         priority;
+        glm::vec3   min;
+        glm::vec3   max;
     };
 
     struct CollisionBox {
@@ -507,8 +508,8 @@ private:
         unsigned int seed              = 0;
         float        fovAmplitude      = 0.f;
         CameraShakeProfile spatial;
-        glm::vec3 source{0.f};
-        bool spatialized = false;
+        glm::vec3          source{0.f};
+        bool               spatialized = false;
     };
     struct TimelineCut {
         float       time = 0.f;
@@ -529,13 +530,13 @@ private:
     };
 
     struct RailSample {
-        float time;
+        float  time;
         double distance;
     };
     struct RailCache {
         std::array<std::vector<TimelineFloat>, 6> tracks;
-        std::vector<RailSample> lengths;
-        bool dirty = true;
+        std::vector<RailSample>                   lengths;
+        bool                                      dirty = true;
     };
 
     View        desired() const;
@@ -544,40 +545,48 @@ private:
     void        easeToward(const View& v, float dt);
     void        updateTrackedTarget();
     void        updateDirector();
-    const Rig*  priorityRig() const;
-    const RigZone* selectZone() const;
-    void        resampleAuthoredEdit();
-    bool        startRig(const std::string& name, float duration, BlendCurve curve);
-    void        evaluateTimelineAt(float time);
-    void        resetTimelineEvaluation();
-    void        emitTimelineEventsThrough(float time, bool emit);
-    void        sampleTimelineSegment(float time);
-    static const char* blendCurveName(BlendCurve curve);
-    static bool parseBlendCurve(const std::string& name, BlendCurve& curve);
+    /** @brief Find the highest-priority enabled rig.
+     * @ownership Borrowed from this controller.
+     * @lifetime Valid until the rig collection changes or the controller is destroyed.
+     */
+    const Rig* priorityRig() const;
+    /** @brief Find the highest-priority eligible zone.
+     * @ownership Borrowed from this controller.
+     * @lifetime Valid until the zone collection changes or the controller is destroyed.
+     */
+    const RigZone*             selectZone() const;
+    void                       resampleAuthoredEdit();
+    bool                       startRig(const std::string& name, float duration, BlendCurve curve);
+    void                       evaluateTimelineAt(float time);
+    void                       resetTimelineEvaluation();
+    void                       emitTimelineEventsThrough(float time, bool emit);
+    void                       sampleTimelineSegment(float time);
+    static std::string_view    blendCurveName(BlendCurve curve);
+    static bool                parseBlendCurve(const std::string& name, BlendCurve& curve);
     void        applyCollision(View& v, float dt);
-    float       probeDistance(const View& v, int& bodyId) const;
-    void        clampFinalEye(View& v);
-    bool        findClearView(View& view);
-    void        frameLockOnTargets(View& v) const;
-    glm::vec3   cameraUp(const glm::vec3& forward) const;
+    float                      probeDistance(const View& v, int& bodyId) const;
+    void                       clampFinalEye(View& v);
+    bool                       findClearView(View& view);
+    void                       frameLockOnTargets(View& v) const;
+    glm::vec3                  cameraUp(const glm::vec3& forward) const;
     void        applyModifiers(View& v, float dt);
     void        updateTimeline(float dt);
     void        evaluateTimelineFloats();
-    bool        sampleTimelineFloat(const std::string& property, float& value) const;
-    bool        sampleTimelinePose(View& view) const;
-    void        prepareRail() const;
-    float       railTime(float time) const;
-    static bool sampleRailTrack(const std::vector<TimelineFloat>& track, float time, float& value);
-    glm::vec3   sampleRailEye(float time, glm::vec3 fallback) const;
-    float       blendWeight() const;
-    void        storeProbe(const View& view, float distance, float nearest);
+    bool                       sampleTimelineFloat(const std::string& property, float& value) const;
+    bool                       sampleTimelinePose(View& view) const;
+    void                       prepareRail() const;
+    float                      railTime(float time) const;
+    static bool                sampleRailTrack(const std::vector<TimelineFloat>& track, float time, float& value);
+    glm::vec3                  sampleRailEye(float time, glm::vec3 fallback) const;
+    float                      blendWeight() const;
+    void                       storeProbe(const View& view, float distance, float nearest);
     void        emitTimelineEvent(const TimelineEvent& marker);
     static bool validMode(const std::string& mode);
     [[nodiscard]] Result<void> applyPcgPostFx(const PhotoModeAssignment& assignment);
     void projectPcgPostFx();
 
     graphics::Camera3D* cam_ = nullptr;
-    bool appliedOrthographic_ = false;
+    bool                    appliedOrthographic_ = false;
     bool photoModeAuthority_ = false;
     float cameraRollDeg_ = 0.f;
     float pcgCullingDistance_ = 0.f;
@@ -592,9 +601,9 @@ private:
     glm::vec3   lookAhead_{0.f, 0.f, 0.f};
     glm::vec3   secondaryTarget_{0.f};
     bool        hasSecondaryTarget_ = false;
-    float       lockOnAspect_ = 0.f;
-    float       lockOnMargin_ = 0.f;
-    float       lockOnMaxFov_ = 90.f;
+    float       lockOnAspect_       = 0.f;
+    float       lockOnMargin_       = 0.f;
+    float       lockOnMaxFov_       = 90.f;
 
     float radius_        = 10.f;
     float minimumRadius_ = 0.01f;
@@ -628,26 +637,26 @@ private:
     int                       collisionIgnoredBody_ = -1;
     int                       collisionBodyId_      = -1;
     std::vector<CollisionBox> collisionBoxes_;
-    glm::vec2 occlusionOffsets_{0.f};
-    int occlusionCandidate_ = -1;
+    glm::vec2                 occlusionOffsets_{0.f};
+    int                       occlusionCandidate_ = -1;
 
     std::vector<Rig>     rigs_;
     std::vector<RigTransition> rigTransitions_;
-    std::vector<RigZone> rigZones_;
-    std::string activeZone_;
-    std::string zoneFallbackRig_;
-    glm::vec3 manualZoneAnchor_{0.f};
-    glm::vec3 trackedZoneAnchor_{0.f};
-    glm::vec3 explicitZoneAnchor_{0.f};
-    float zoneExitMargin_ = 0.f;
-    bool hasExplicitZoneAnchor_ = false;
-    bool hasTrackedZoneAnchor_ = false;
+    std::vector<RigZone>       rigZones_;
+    std::string                activeZone_;
+    std::string                zoneFallbackRig_;
+    glm::vec3                  manualZoneAnchor_{0.f};
+    glm::vec3                  trackedZoneAnchor_{0.f};
+    glm::vec3                  explicitZoneAnchor_{0.f};
+    float                      zoneExitMargin_        = 0.f;
+    bool                       hasExplicitZoneAnchor_ = false;
+    bool                       hasTrackedZoneAnchor_  = false;
     std::string          activeRig_;
     bool                 directorEnabled_ = false;
     std::vector<Impulse> impulses_;
-    unsigned int shakeChannels_ = ~0u;
-    CameraDebugState debug_{};
-    bool timelineSampled_ = false;
+    unsigned int               shakeChannels_ = ~0u;
+    CameraDebugState           debug_{};
+    bool                       timelineSampled_ = false;
 
     // cinematic
     std::vector<View> views_;
@@ -656,9 +665,9 @@ private:
     float             stepTime_  = 3.f;
     float             timer_     = 0.f;
     bool              blending_  = false;
-    bool              liveBlend_ = false;
+    bool              liveBlend_     = false;
     bool              rigCutPending_ = false;
-    BlendCurve        blendCurve_ = BlendCurve::Smoothstep;
+    BlendCurve        blendCurve_    = BlendCurve::Smoothstep;
     View              blendFrom_{};
     View              blendTo_{};
     float             blendT_   = 0.f;
@@ -667,14 +676,14 @@ private:
     std::vector<TimelineCut>   timelineCuts_;
     std::vector<TimelineEvent> timelineEvents_;
     std::vector<TimelineFloat> timelineFloats_;
-    mutable RailCache railCache_;
-    bool railTangent_ = false;
-    bool railConstantSpeed_ = false;
+    mutable RailCache                               railCache_;
+    bool                                            railTangent_       = false;
+    bool                                            railConstantSpeed_ = false;
     platform_event::PlatformEvent*                  eventSink_        = nullptr;
     float                      timelineTime_     = 0.f;
-    float                      timelineRigTime_  = 0.f;
-    std::size_t                nextTimelineCut_  = 0;
-    std::string                timelineStartRig_;
+    float                                           timelineRigTime_   = 0.f;
+    std::size_t                                     nextTimelineCut_   = 0;
+    std::string                                     timelineStartRig_;
     float                      timelineDuration_ = 0.f;
     bool                       timelinePlaying_  = false;
     bool                       timelineLoop_     = false;
@@ -692,9 +701,12 @@ public:
     Camera()           = default;
     /** @brief Releases Camera resources. */
     ~Camera() override = default;
-    /** @brief Render two independently selected 3D cameras to disjoint viewports using borrowed canvases. */
-    bool renderSplit(graphics::Graphics* gfx, CameraController* first, graphics::Canvas* firstCanvas,
-                     CameraController* second, graphics::Canvas* secondCanvas, bool sideBySide, float ratio);
+    /** @brief Render two independently selected 3D cameras into separate viewports.
+     * @ownership Graphics, controllers and canvases are borrowed.
+     * @lifetime All inputs must remain valid for the duration of this call.
+     */
+    Result<void> renderSplit(graphics::Graphics* gfx, CameraController* first, graphics::Canvas* firstCanvas,
+                             CameraController* second, graphics::Canvas* secondCanvas, bool sideBySide, float ratio);
 };
 
 }  // namespace eve::camera

@@ -1468,11 +1468,8 @@ TEST_CASE("editor.building.curve_tool_cancel_and_miss_do_not_mutate") {
 
 #include <memory>
 #include <string>
-#include "camera/editing/CameraTarget.h"
 #include "camera/CameraController.h"
-#include "graphics/RenderSystem3D.h"
-#include "scene/Scene.h"
-#include "scene/SceneNodeRef.h"
+#include "camera/editing/CameraTarget.h"
 #include "daynight/DayNight.h"
 #include "decal/DecalManager.h"
 #include "decal/editing/DecalTarget.h"
@@ -1482,12 +1479,15 @@ TEST_CASE("editor.building.curve_tool_cancel_and_miss_do_not_mutate") {
 #include "graphics/ICanvasTarget.h"
 #include "graphics/ISolidRectRenderer.h"
 #include "graphics/Light.h"
+#include "graphics/RenderSystem3D.h"
 #include "graphics/lighting/editing/LightingTarget.h"
 #include "graphics/material/editing/MaterialGraph.h"
 #include "graphics/material/editor/EditorMaterialOffscreen.h"
 #include "hd2d/editing/Hd2dTarget.h"
 #include "image/ImageData.h"
 #include "particles/graphics_editing/ParticleOffscreen.h"
+#include "scene/Scene.h"
+#include "scene/SceneNodeRef.h"
 #include "ui/editor/EditorUiOffscreen.h"
 #include "weather/Weather.h"
 // editor_camera_target.cpp
@@ -1572,14 +1572,14 @@ TEST_CASE("editor.camera.timeline_has_stable_keys_reference_safety_and_scrub") {
 
 TEST_CASE("editor.camera.preview_matches_runtime_first_person") {
     CameraDocumentTarget target("first-person");
-    auto shot = rig("hero", "firstperson");
-    shot.target = {1.f, 2.f, 3.f};
-    shot.yaw = 0.f;
-    shot.pitch = 0.f;
+    auto                 shot = rig("hero", "firstperson");
+    shot.target               = {1.f, 2.f, 3.f};
+    shot.yaw                  = 0.f;
+    shot.pitch                = 0.f;
     apply(target, target.makeCreateRig(shot));
 
     CameraPreview preview;
-    auto pose = preview.evaluate(target, 0.f);
+    auto          pose = preview.evaluate(target, 0.f);
     REQUIRE(pose.ok());
     CHECK_EQ(pose.value().eye.z, 3.f);
     CHECK_EQ(pose.value().target.z, 103.f);
@@ -1588,22 +1588,22 @@ TEST_CASE("editor.camera.preview_matches_runtime_first_person") {
 TEST_CASE("editor.camera.scrub_and_refresh_share_the_authored_transition") {
     CameraDocumentTarget document("transition");
     apply(document, document.makeCreateRig(rig("a")));
-    auto b = rig("b");
+    auto b     = rig("b");
     b.target.x = 10.f;
-    b.fov = 80.f;
+    b.fov      = 80.f;
     b.priority = -1;
     apply(document, document.makeCreateRig(b));
     CameraTimelineKeyValue cut;
-    cut.id = ObjectId("cut");
-    cut.kind = "cut";
-    cut.time = 1.f;
-    cut.rig = b.id;
+    cut.id    = ObjectId("cut");
+    cut.kind  = "cut";
+    cut.time  = 1.f;
+    cut.rig   = b.id;
     cut.blend = 1.f;
     cut.curve = "easeIn";
     apply(document, document.makeCreateKey(cut));
 
     CameraPreview preview;
-    auto pose = preview.evaluate(document, 1.5f);
+    auto          pose = preview.evaluate(document, 1.5f);
     REQUIRE(pose.ok());
     CHECK_EQ(pose.value().eye.x, 2.5f);
     CHECK_EQ(pose.value().fov, 65.f);
@@ -1621,14 +1621,14 @@ TEST_CASE("editor.camera.scrub_and_refresh_share_the_authored_transition") {
 
 TEST_CASE("editor.camera.refresh_resamples_edited_curve_at_current_playhead") {
     CameraDocumentTarget target("rail");
-    auto shot = rig("rail", "cinematic");
+    auto                 shot = rig("rail", "cinematic");
     apply(target, target.makeCreateRig(shot));
     CameraTimelineKeyValue key;
-    key.id = ObjectId("eye");
-    key.kind = "float";
-    key.time = 3.f;
+    key.id       = ObjectId("eye");
+    key.kind     = "float";
+    key.time     = 3.f;
     key.property = "eyeX";
-    key.value = 2.f;
+    key.value    = 2.f;
     apply(target, target.makeCreateKey(key));
 
     CameraDocumentRuntime runtime;
@@ -1650,12 +1650,12 @@ TEST_CASE("editor.camera.refresh_retains_live_binding_collision_and_playback") {
     CameraDocumentTarget target("bound");
     apply(target, target.makeCreateRig(rig("hero", "follow")));
     CameraTimelineKeyValue marker;
-    marker.id = ObjectId("cue");
+    marker.id   = ObjectId("cue");
     marker.kind = "event";
     marker.name = "cue";
     marker.time = .25f;
     apply(target, target.makeCreateKey(marker));
-    marker.id = ObjectId("end");
+    marker.id   = ObjectId("end");
     marker.time = 3.f;
     apply(target, target.makeCreateKey(marker));
 
@@ -1666,8 +1666,8 @@ TEST_CASE("editor.camera.refresh_retains_live_binding_collision_and_playback") {
     scene->end();
     REQUIRE(scene->mountBuildAs("camera-refresh-binding"));
     eve::scene::SceneNodeRef anchor("camera-refresh-binding", "actor");
-    auto* camera = eve::graphics::Camera3D::createCamera();
-    CameraDocumentRuntime runtime;
+    auto*                    camera = eve::graphics::Camera3D::createCamera();
+    CameraDocumentRuntime    runtime;
     REQUIRE(runtime.publish(target, camera).ok());
     auto* controller = runtime.controller();
     REQUIRE(controller->activateRig("hero", 0.f));
@@ -1677,8 +1677,8 @@ TEST_CASE("editor.camera.refresh_retains_live_binding_collision_and_playback") {
     controller->playTimeline(true);
     controller->update(1.f);
 
-    auto property = target.makeSet(select(target, "hero"), PropertyPath("rig.fov"), EditorValue(72.f),
-                                   PropertySetMode::Absolute);
+    auto property =
+        target.makeSet(select(target, "hero"), PropertyPath("rig.fov"), EditorValue(72.f), PropertySetMode::Absolute);
     apply(target, std::move(property));
     REQUIRE(runtime.refresh(target).ok());
     REQUIRE(runtime.controller() == controller);

@@ -15,8 +15,8 @@
 #include "camera/CinemaDirector.h"
 #include "common/CameraObstruction.h"
 #include "common/Capability.h"
-#include "graphics/RenderSystem3D.h"
 #include "graphics/RenderSystem.h"
+#include "graphics/RenderSystem3D.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
@@ -213,7 +213,7 @@ TEST_CASE("camera.spec.lensMotionAndObstruction") {
         rig.controller.setOffset(0.f, 0.f, 10.f);
         rig.controller.setCollisionEnabled(true);
         rig.controller.setCollisionRadius(.1f);
-        REQUIRE(rig.controller.setOcclusionOffsets(4.f, 4.f));
+        REQUIRE(rig.controller.setOcclusionOffsets(4.f, 4.f).ok());
         rig.controller.addCollisionBox(-1.f, -1.f, 4.f, 1.f, 1.f, 5.f);
         rig.controller.snap();
         REQUIRE(near(rig.camera->getEyeX(), 4.f));
@@ -252,16 +252,16 @@ TEST_CASE("camera.spec.lensMotionAndObstruction") {
         rig.controller.setSecondaryTarget(0.f, 4.f, 6.f);
         rig.controller.setOffset(0.f, 0.f, 4.f);
         rig.controller.setFov(20.f);
-        REQUIRE(rig.controller.setLockOnFraming(1.f, .1f, 100.f));
+        REQUIRE(rig.controller.setLockOnFraming(1.f, .1f, 100.f).ok());
         rig.controller.snap();
         REQUIRE(rig.camera->data()->fovYDeg > 20.f);
         REQUIRE(near(rig.controller.getFov(), 20.f));
 
         REQUIRE(rig.controller.setCameraRoll(90.f).ok());
-        REQUIRE(rig.controller.setLockOnFraming(.5f, .1f, 100.f));
+        REQUIRE(rig.controller.setLockOnFraming(.5f, .1f, 100.f).ok());
         rig.controller.snap();
         const float portraitFov = rig.camera->data()->fovYDeg;
-        REQUIRE(rig.controller.setLockOnFraming(2.f, .1f, 100.f));
+        REQUIRE(rig.controller.setLockOnFraming(2.f, .1f, 100.f).ok());
         rig.controller.snap();
         REQUIRE(rig.camera->data()->fovYDeg < portraitFov);
         rig.controller.clearSecondaryTarget();
@@ -312,19 +312,19 @@ TEST_CASE("camera.spec.lateUpdateToolsAndAuthoredMotion") {
     };
     SUB_CASE("pose-only timelines play, scrub and survive an asset round-trip") {
         CameraRig rig;
-        auto& controller = rig.controller;
+        auto&     controller = rig.controller;
         controller.setMode("cinematic");
-        REQUIRE(controller.setTimelinePose(0.f, 0.f, 2.f, 10.f, 0.f, 0.f, 0.f));
-        REQUIRE(controller.setTimelinePose(1.f, 10.f, 2.f, 10.f, 0.f, 0.f, 0.f));
-        REQUIRE(controller.setTimelinePose(3.f, 10.f, 6.f, 10.f, 0.f, 2.f, 0.f));
-        REQUIRE(controller.setTimelinePose(3.f, 10.f, 6.f, 8.f, 0.f, 2.f, 0.f));
+        REQUIRE(controller.setTimelinePose(0.f, 0.f, 2.f, 10.f, 0.f, 0.f, 0.f).ok());
+        REQUIRE(controller.setTimelinePose(1.f, 10.f, 2.f, 10.f, 0.f, 0.f, 0.f).ok());
+        REQUIRE(controller.setTimelinePose(3.f, 10.f, 6.f, 10.f, 0.f, 2.f, 0.f).ok());
+        REQUIRE(controller.setTimelinePose(3.f, 10.f, 6.f, 8.f, 0.f, 2.f, 0.f).ok());
         controller.playTimeline(false);
         controller.update(.5f);
         REQUIRE(controller.isTimelinePlaying());
         REQUIRE(rig.camera->getEyeX() > 5.25f);
         REQUIRE(rig.camera->getEyeX() < 6.f);
         const auto scriptPose = rig.camera->getEyeX();
-        CameraRig restored;
+        CameraRig  restored;
         restored.controller.setMode("cinematic");
         REQUIRE(restored.controller.deserializeAsset(controller.serializeAsset()));
         REQUIRE(!restored.controller.deserializeAsset(R"({"version":1,"floats":[{"property":"unknown"}]})"));
@@ -337,21 +337,21 @@ TEST_CASE("camera.spec.lateUpdateToolsAndAuthoredMotion") {
         REQUIRE(near(rig.camera->getEyeZ(), 8.f));
     };
     SUB_CASE("spatial shake honors radius, channel, and attack-decay envelope") {
-        CameraRig rig;
+        CameraRig  rig;
         const auto sample = [&](float distance, unsigned int channels, float age) {
             auto& camera = rig.controller;
             camera.clearImpulses();
             camera.snap();
             camera.setShakeChannels(channels);
             CameraShakeProfile profile;
-            profile.fov = 20.f;
-            profile.duration = 1.f;
-            profile.attack = .25f;
+            profile.fov           = 20.f;
+            profile.duration      = 1.f;
+            profile.attack        = .25f;
             profile.decayExponent = 2.f;
-            profile.innerRadius = 2.f;
-            profile.outerRadius = 10.f;
-            profile.channels = 2;
-            REQUIRE(camera.addSpatialShake(profile, distance, 2.f, 6.f, 7));
+            profile.innerRadius   = 2.f;
+            profile.outerRadius   = 10.f;
+            profile.channels      = 2;
+            REQUIRE(camera.addSpatialShake(profile, distance, 2.f, 6.f, 7).ok());
             camera.setSmooth(1000.f);
             camera.update(age);
             return rig.camera->getFov();
@@ -369,39 +369,39 @@ TEST_CASE("camera.spec.zonesRailAndLiveEdits") {
         CameraRig first;
         for (const auto& name : {"free", "hall", "overlook"})
             REQUIRE(first.controller.addRig(name, "follow", name == std::string("free") ? 10 : 0));
-        REQUIRE(first.controller.setRigZone("hall-zone", "hall", 1, 1.f, -2.f, -2.f, 5.f, 2.f, 2.f));
-        REQUIRE(first.controller.setRigZone("overlap", "overlook", 3, 3.f, -1.f, -1.f, 4.f, 1.f, 1.f));
-        REQUIRE(first.controller.setZoneExitMargin(.5f));
+        REQUIRE(first.controller.setRigZone("hall-zone", "hall", 1, 1.f, -2.f, -2.f, 5.f, 2.f, 2.f).ok());
+        REQUIRE(first.controller.setRigZone("overlap", "overlook", 3, 3.f, -1.f, -1.f, 4.f, 1.f, 1.f).ok());
+        REQUIRE(first.controller.setZoneExitMargin(.5f).ok());
         CameraRig second;
         REQUIRE(second.controller.deserializeAsset(first.controller.serializeAsset()));
-        REQUIRE(first.controller.setZoneAnchor(0.f, 0.f, 0.f));
+        REQUIRE(first.controller.setZoneAnchor(0.f, 0.f, 0.f).ok());
         first.controller.update(.3f);
         REQUIRE(first.controller.getActiveRig() == "free");
-        first.controller.setZoneAnchor(3.5f, 0.f, 0.f);
-        second.controller.setZoneAnchor(2.f, 0.f, 0.f);
+        REQUIRE(first.controller.setZoneAnchor(3.5f, 0.f, 0.f).ok());
+        REQUIRE(second.controller.setZoneAnchor(2.f, 0.f, 0.f).ok());
         first.controller.update(.3f);
         second.controller.update(.3f);
         REQUIRE(first.controller.getActiveRig() == "overlook");
         REQUIRE(second.controller.getActiveRig() == "hall");
-        first.controller.setZoneAnchor(4.25f, 0.f, 0.f);
+        REQUIRE(first.controller.setZoneAnchor(4.25f, 0.f, 0.f).ok());
         first.controller.update(.3f);
         REQUIRE(first.controller.getActiveZone() == "overlap");
-        first.controller.setZoneAnchor(4.6f, 0.f, 0.f);
+        REQUIRE(first.controller.setZoneAnchor(4.6f, 0.f, 0.f).ok());
         first.controller.update(.3f);
         REQUIRE(first.controller.getActiveZone() == "hall-zone");
-        first.controller.setZoneAnchor(6.f, 0.f, 0.f);
+        REQUIRE(first.controller.setZoneAnchor(6.f, 0.f, 0.f).ok());
         first.controller.update(.3f);
         REQUIRE(first.controller.getActiveRig() == "free");
         REQUIRE(second.controller.getActiveRig() == "hall");
     };
     SUB_CASE("distance-based timing remaps uneven position keys and aims along the tangent") {
         CameraRig original;
-        auto& controller = original.controller;
+        auto&     controller = original.controller;
         controller.setMode("cinematic");
-        REQUIRE(controller.setTimelinePose(0.f, 0.f, 2.f, 10.f, 0.f, 0.f, 0.f));
-        REQUIRE(controller.setTimelinePose(1.f, 2.f, 2.f, 10.f, 0.f, 0.f, 0.f));
-        REQUIRE(controller.setTimelinePose(2.f, 12.f, 2.f, 10.f, 0.f, 0.f, 0.f));
-        REQUIRE(controller.setTimelineRail("tangent", true));
+        REQUIRE(controller.setTimelinePose(0.f, 0.f, 2.f, 10.f, 0.f, 0.f, 0.f).ok());
+        REQUIRE(controller.setTimelinePose(1.f, 2.f, 2.f, 10.f, 0.f, 0.f, 0.f).ok());
+        REQUIRE(controller.setTimelinePose(2.f, 12.f, 2.f, 10.f, 0.f, 0.f, 0.f).ok());
+        REQUIRE(controller.setTimelineRail("tangent", true).ok());
         CameraRig loaded;
         loaded.controller.setMode("cinematic");
         REQUIRE(loaded.controller.deserializeAsset(controller.serializeAsset()));
@@ -412,7 +412,7 @@ TEST_CASE("camera.spec.zonesRailAndLiveEdits") {
             REQUIRE(loaded.camera->getTargetX() > loaded.camera->getEyeX());
             REQUIRE(near(loaded.camera->getTargetZ(), 10.f));
         }
-        REQUIRE(loaded.controller.setTimelineRail("lookAt", false));
+        REQUIRE(loaded.controller.setTimelineRail("lookAt", false).ok());
         loaded.controller.seekTimeline(1.f);
         loaded.controller.snap();
         REQUIRE(near(loaded.camera->getEyeX(), 2.f));
@@ -420,19 +420,19 @@ TEST_CASE("camera.spec.zonesRailAndLiveEdits") {
     };
     SUB_CASE("key and cut edits reevaluate the current playhead without replaying markers") {
         CameraRig rig;
-        auto& controller = rig.controller;
+        auto&     controller = rig.controller;
         REQUIRE(controller.addRig("free", "follow", 10));
         controller.setTarget(16.f, 0.f, 0.f);
         REQUIRE(controller.addRig("next", "follow", 0));
-        REQUIRE(controller.addTimelineCutWithCurve(1.f, "next", 2.f, "easeIn"));
+        REQUIRE(controller.addTimelineCutWithCurve(1.f, "next", 2.f, "easeIn").ok());
         REQUIRE(controller.addTimelineEvent(.5f, "once", ""));
         controller.playTimeline(true);
         controller.update(1.5f);
         REQUIRE(near(rig.camera->getEyeX(), 1.f));
-        REQUIRE(controller.editTimelineCut(1.f, 1.f, "next", 2.f, "linear"));
+        REQUIRE(controller.editTimelineCut(1.f, 1.f, "next", 2.f, "linear").ok());
         REQUIRE(near(rig.camera->getEyeX(), 4.f));
-        REQUIRE(controller.setTimelineFloat(1.5f, "fov", 75.f));
-        REQUIRE(controller.setTimelineFloat(1.5f, "fov", 80.f));
+        REQUIRE(controller.setTimelineFloat(1.5f, "fov", 75.f).ok());
+        REQUIRE(controller.setTimelineFloat(1.5f, "fov", 80.f).ok());
         REQUIRE(near(rig.camera->getFov(), 80.f));
         REQUIRE(near(controller.getTimelineTime(), 1.5f));
         REQUIRE(controller.isTimelinePlaying());
@@ -441,52 +441,52 @@ TEST_CASE("camera.spec.zonesRailAndLiveEdits") {
 }
 
 TEST_CASE("camera.spec.camera2dDragAndViewportBounds") {
-    auto* camera = eve::graphics::Camera2D::createCamera();
+    auto*              camera = eve::graphics::Camera2D::createCamera();
     CameraController2D controller;
     controller.setCamera(camera);
-    REQUIRE(controller.setDamping(0.f));
-    REQUIRE(controller.setDragZone(.5f, .5f));
-    REQUIRE(controller.setTarget(20.f, 0.f));
-    REQUIRE(controller.update(0.f, 100, 80));
+    REQUIRE(controller.setDamping(0.f).ok());
+    REQUIRE(controller.setDragZone(.5f, .5f).ok());
+    REQUIRE(controller.setTarget(20.f, 0.f).ok());
+    REQUIRE(controller.update(0.f, 100, 80).ok());
     REQUIRE(near(camera->getX(), 0.f));
-    REQUIRE(controller.setTarget(45.f, 0.f));
-    REQUIRE(controller.update(0.f, 100, 80));
+    REQUIRE(controller.setTarget(45.f, 0.f).ok());
+    REQUIRE(controller.update(0.f, 100, 80).ok());
     REQUIRE(near(camera->getX(), 20.f));
-    REQUIRE(controller.setBounds(0.f, 0.f, 200.f, 50.f));
-    REQUIRE(controller.setTarget(200.f, 0.f));
-    REQUIRE(controller.snap(100, 80));
+    REQUIRE(controller.setBounds(0.f, 0.f, 200.f, 50.f).ok());
+    REQUIRE(controller.setTarget(200.f, 0.f).ok());
+    REQUIRE(controller.snap(100, 80).ok());
     REQUIRE(near(camera->getX(), 150.f));
     REQUIRE(near(camera->getY(), 25.f));
     camera->setZoom(2.f);
-    REQUIRE(controller.snap(100, 80));
+    REQUIRE(controller.snap(100, 80).ok());
     REQUIRE(near(camera->getX(), 175.f));
     REQUIRE(near(camera->getY(), 20.f));
-    REQUIRE(!controller.snap(0, 80));
+    REQUIRE(!controller.snap(0, 80).ok());
 }
 
 TEST_CASE("camera.spec.camera2dRoomHandoff") {
-    auto* camera = eve::graphics::Camera2D::createCamera();
+    auto*              camera = eve::graphics::Camera2D::createCamera();
     CameraController2D controller;
     controller.setCamera(camera);
-    REQUIRE(controller.setBounds(0.f, 0.f, 300.f, 100.f));
-    REQUIRE(controller.setRoom("hall", 0, 0.f, 0.f, 100.f, 100.f));
-    REQUIRE(controller.setRoom("door", 1, 90.f, 0.f, 140.f, 100.f));
-    REQUIRE(controller.setRoomExitMargin(5.f));
+    REQUIRE(controller.setBounds(0.f, 0.f, 300.f, 100.f).ok());
+    REQUIRE(controller.setRoom("hall", 0, 0.f, 0.f, 100.f, 100.f).ok());
+    REQUIRE(controller.setRoom("door", 1, 90.f, 0.f, 140.f, 100.f).ok());
+    REQUIRE(controller.setRoomExitMargin(5.f).ok());
 
-    REQUIRE(controller.setTarget(60.f, 30.f));
-    REQUIRE(controller.snap(40, 40));
+    REQUIRE(controller.setTarget(60.f, 30.f).ok());
+    REQUIRE(controller.snap(40, 40).ok());
     REQUIRE(controller.getActiveRoom() == "hall");
     REQUIRE(near(camera->getX(), 60.f));
-    REQUIRE(controller.setTarget(95.f, 30.f));
-    REQUIRE(controller.snap(40, 40));
+    REQUIRE(controller.setTarget(95.f, 30.f).ok());
+    REQUIRE(controller.snap(40, 40).ok());
     REQUIRE(controller.getActiveRoom() == "door");
     REQUIRE(near(camera->getX(), 110.f));
-    REQUIRE(controller.setTarget(143.f, 30.f));
-    REQUIRE(controller.snap(40, 40));
+    REQUIRE(controller.setTarget(143.f, 30.f).ok());
+    REQUIRE(controller.snap(40, 40).ok());
     REQUIRE(controller.getActiveRoom() == "door");
     REQUIRE(near(camera->getX(), 120.f));
-    REQUIRE(controller.setTarget(147.f, 30.f));
-    REQUIRE(controller.snap(40, 40));
+    REQUIRE(controller.setTarget(147.f, 30.f).ok());
+    REQUIRE(controller.snap(40, 40).ok());
     REQUIRE(controller.getActiveRoom().empty());
     REQUIRE(near(camera->getX(), 147.f));
 }
@@ -611,14 +611,14 @@ TEST_CASE("camera.spec.rigsTimelineAndPlayback") {
     };
     SUB_CASE("authored gameplay transitions prefer an exact pair and persist their curve") {
         CameraRig source;
-        auto& controller = source.controller;
+        auto&     controller = source.controller;
         REQUIRE(controller.addRig("A", "follow", 10));
         controller.setTarget(16.f, 0.f, 0.f);
         REQUIRE(controller.addRig("B", "follow", 0));
-        REQUIRE(controller.setRigTransition("", "", 4.f, "linear"));
-        REQUIRE(controller.setRigTransition("", "B", 1.f, "easeOut"));
-        REQUIRE(controller.setRigTransition("A", "B", 2.f, "easeIn"));
-        REQUIRE(!controller.setRigTransition("A", "B", 1.f, "unknown"));
+        REQUIRE(controller.setRigTransition("", "", 4.f, "linear").ok());
+        REQUIRE(controller.setRigTransition("", "B", 1.f, "easeOut").ok());
+        REQUIRE(controller.setRigTransition("A", "B", 2.f, "easeIn").ok());
+        REQUIRE(!controller.setRigTransition("A", "B", 1.f, "unknown").ok());
 
         CameraRig loaded;
         REQUIRE(loaded.controller.deserializeAsset(controller.serializeAsset()));
@@ -627,8 +627,8 @@ TEST_CASE("camera.spec.rigsTimelineAndPlayback") {
         loaded.controller.update(.5f);
         REQUIRE(near(loaded.controller.captureDebugState().blendWeight, .0625f));
         REQUIRE(near(loaded.camera->getEyeX(), 1.f));
-        REQUIRE(loaded.controller.setRigTransition("B", "A", 0.f, "linear"));
-        REQUIRE(loaded.controller.transitionToRig("A"));
+        REQUIRE(loaded.controller.setRigTransition("B", "A", 0.f, "linear").ok());
+        REQUIRE(loaded.controller.transitionToRig("A").ok());
         loaded.controller.setRigPriority("A", 30);
         loaded.controller.update(0.f);
         REQUIRE(near(loaded.camera->getEyeX(), 0.f));
