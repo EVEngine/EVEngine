@@ -864,7 +864,7 @@ void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm:
                                     Texture *albedo, float tintR, float tintG, float tintB, float motionX,
                                     float motionY, float roughness, float metallic, float tintA,
                                     const TemporalSurfaceMotion &temporal,
-                               uint16_t decalReceiver, uint8_t decalLayer) {
+                                    uint16_t decalReceiver, uint8_t decalLayer) {
     if (!gbufferPassActive) throw Exception("drawMeshGBufferAlpha: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBufferAlpha: null mesh");
     const float encodedReceiver = encodeDecalReceiver(decalReceiver, decalLayer);
