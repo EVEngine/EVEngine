@@ -1,15 +1,18 @@
-# 原子状态补丁模块
+# 事务状态仓库
 
-**脚本入口：** `eve.StatePatch()`
+**脚本入口** `eve.Transaction().newStateStore()`
 
-StatePatch 是以 `(subject, key)` 为地址的 JSON 值仓库。修改先写入 batch，再一次性
+迁移旧项目时，从模块配置中移除 `statepatch`，确保已启用 `transaction`，再更新仓库创建调用。
+已有仓库快照可以直接交给新入口创建的 Store 恢复。
+
+事务状态仓库是以 `(subject, key)` 为地址的 JSON 值仓库。修改先写入 batch，再一次性
 `commit`；任一操作无效或 expected value 冲突时整个批次不产生可见修改。它适合
 权威玩法状态、编辑器事务和需要确定性快照的轻量事实表。
 
 ## 原子写入和冲突检测
 
 ```squirrel
-local storeResult = eve.StatePatch().newStore();
+local storeResult = eve.Transaction().newStateStore();
 if (!storeResult.ok) throw storeResult.status.summary;
 local store = storeResult.value;
 
@@ -18,7 +21,7 @@ if (!batchResult.ok) throw batchResult.status.summary;
 local batch = batchResult.value;
 batch.set("actor:1", "rank", "3");
 batch.set("actor:1", "alive", "true");
-if (!store.commit(batch)) {
+if (!store.commit(batch).ok) {
     local r = batch.result();
     for (local i = 0; i < r.errorCount(); ++i)
         print(r.errorAt(i).getMessage() + "\n");
@@ -27,7 +30,7 @@ if (!store.commit(batch)) {
 
 `set` 的值必须是完整 JSON 文本，字符串要写成 `"\"mage\""`。用
 `setExpected(subject, key, newJson, expectedJson)` 或 `removeExpected(...)` 做乐观
-并发控制；expected 不匹配时 `commit` 返回 false，仓库保持不变。
+并发控制；expected 不匹配时 `commit` 返回失败 Result，仓库保持不变。
 
 ## 查询、同步和快照
 
@@ -38,7 +41,7 @@ for (local i = 0; i < n; ++i)
 store.clearDirty();
 
 local snapshot = store.snapshotJson();
-local copyResult = eve.StatePatch().newStore();
+local copyResult = eve.Transaction().newStateStore();
 local restored = copyResult.value.restoreJson(snapshot);
 if (!restored.ok) print(restored.status.summary + "\n");
 ```
@@ -48,11 +51,11 @@ if (!restored.ok) print(restored.status.summary + "\n");
 
 ## 绑定与行为说明
 
-### 模块、Store 与 Batch
+### Store 与 Batch
 
 | API | 说明 |
 |---|---|
-| `getName()` / `newStore()` | 返回模块名或创建模块拥有的 Store Result。 |
+| `Transaction.newStateStore()` | 创建 Transaction 拥有的 Store，返回 Result。 |
 | `ownership()` / `ownerEpoch()` / `handle()` / `isStale()` / `release()` | 查询拥有型 Store/Batch 的身份、世代和生命周期。 |
 | `newBatch()` | 创建当前 Store 拥有的空批次，返回 Result。 |
 | `set(subject,key,json)` / `remove(subject,key)` | 追加无条件操作，返回 Result。 |
@@ -80,7 +83,7 @@ if (!restored.ok) print(restored.status.summary + "\n");
 
 ## 生命周期与一致性
 
-- Store 由 StatePatch 模块拥有；Batch 由 Store 拥有，二者都不是脚本自行删除的裸指针。
+- Transaction 拥有 Store，Store 拥有 Batch。创建 Store 时会注册状态读写提供方，释放 Store 时会注销它。
 - `Effect` 等其他领域对象不会自动镜像到 Store；每个事实仍应只有一个权威 owner。
 - `queryAt`、`eventAt`、`result` 返回的对象只用于即时观察，不跨恢复、释放或下一次结构修改保存。
 - 快照包含 schema/version；只把 `snapshotJson()` 产物交给 `restoreJson()`，不要手工拼接持久化格式。

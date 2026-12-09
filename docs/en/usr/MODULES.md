@@ -69,7 +69,7 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Weapons — Chinese](../../usr/modules/weapon.md): ammunition, mounts, aiming, firing and reloading.
 - [Vehicles — Chinese](../../usr/modules/vehicle.md): movement, seats, turrets, damage and physics integration.
 - [Effects — Chinese](../../usr/modules/effects.md): stackable and expiring effects.
-- [State patches — Chinese](../../usr/modules/statepatch.md): atomic JSON updates with conflict checks.
+- [Transaction state stores — Chinese](../../usr/modules/transaction/state-store.md): atomic JSON updates with conflict checks.
 - [Orders — Chinese](../../usr/modules/orders.md): priority queues, preemption, timeouts and snapshots.
 - [Social graph — Chinese](../../usr/modules/social.md): ownership, control, roles and directed relations.
 - [Roster — Chinese](../../usr/modules/roster.md) / [English](modules/roster.md): squad membership, post seats, vacancies and delayed spawn requests.
