@@ -17,6 +17,7 @@
 #include "graphics/shaders/ReflectionProbeWgsl.h"
 #include "graphics/webgpu/BindGroupLayoutBuilder.h"
 #include "graphics/webgpu/Canvas.h"
+#include "graphics/webgpu/FullscreenQuad.h"
 #include "graphics/webgpu/Graphics.h"
 #include "graphics/webgpu/GraphicsPipelineSupport.h"
 #include "graphics/webgpu/InitFlow.h"
@@ -936,10 +937,7 @@ void Graphics::ensureAOResources(int width, int height) {
         clearMeshBindGroupCache();
     }
     if (!fullscreenQuadReady) {
-        float verts[32] = {
-            -1.f, -1.f, 1.f, 1.f, 1.f, 1.f, 0.f, 0.f, 1.f,  -1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0.f,
-            1.f,  1.f,  1.f, 1.f, 1.f, 1.f, 1.f, 1.f, -1.f, 1.f,  1.f, 1.f, 1.f, 1.f, 0.f, 1.f,
-        };
+        const auto&          verts      = detail::fullscreenQuadVertices;
         uint32_t             indices[6] = {0, 1, 2, 2, 3, 0};
         WGPUBufferDescriptor vbd{};
         vbd.label        = sv("eve_fullscreen_vb");

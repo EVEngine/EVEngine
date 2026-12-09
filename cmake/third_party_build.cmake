@@ -1,3 +1,5 @@
+include("${CMAKE_CURRENT_LIST_DIR}/validate_sdl_runtime.cmake")
+
 function(ensure_third_party_checkout)
     set(_eve_tp_dir "${CMAKE_SOURCE_DIR}/third-party")
     find_package(Git REQUIRED)
@@ -125,6 +127,7 @@ function(check_third_party_project name repo)
                 "EVENGINE_THIRD_PARTY_BINARY_DIR must contain include/ and lib/: "
                 "${_eve_tp_binary}")
         endif()
+        eve_validate_prebuilt_sdl_runtime("${_eve_tp_binary}")
         add_custom_target(${name})
         target_include_directories(eve_engine_includes INTERFACE "${_eve_tp_binary}/include")
         eve_external_include("${_eve_tp_binary}/include")
@@ -227,6 +230,14 @@ function(check_third_party_project name repo)
         list(APPEND _eve_tp_cmake_args -DASSIMP_BUILD_USE_CCACHE=OFF)
     endif()
     # Library ABI defaults are owned by third-party/cmake/release_defaults.cmake.
+    # Scene SHARED runtimes require one SDL video owner across all DLLs.
+    if(NOT ANDROID AND NOT IOS AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS"
+       AND NOT EMSCRIPTEN AND NOT CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+        list(APPEND _eve_tp_cmake_args -DSDL_SHARED=ON -DSDL_STATIC=ON -DSDL_STATIC_PIC=ON)
+        if(MSVC)
+            list(APPEND _eve_tp_cmake_args -DLIBC=ON)
+        endif()
+    endif()
     if(ANDROID OR (CMAKE_SYSTEM_NAME STREQUAL "Android"))
         list(APPEND _eve_tp_cmake_args
             -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
@@ -428,6 +439,7 @@ function(load_third_party)
             message(FATAL_ERROR
                 "EVENGINE_THIRD_PARTY_BINARY_DIR must contain include/ and lib/: ${_eve_prebuilt_tp}")
         endif()
+        eve_validate_prebuilt_sdl_runtime("${_eve_prebuilt_tp}")
         message(STATUS "third-party: using read-only prebuilt install ${_eve_prebuilt_tp}")
         # The install ships the pinned vulkan.hpp. Keep it ahead of the host SDK
         # for every TU so the shared Vulkan-Hpp dispatcher has one layout.

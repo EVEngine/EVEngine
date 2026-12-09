@@ -4288,3 +4288,177 @@ TEST_CASE("graphics.finalScenePlan.allFeatureCombinationsHaveProducedInputsAndPr
     }
 }
 }  // namespace test_final_scene_plan
+
+
+#include <cmath>
+#include <limits>
+#include "graphics/VegetationField.h"
+#include "graphics/VegetationMotion.h"
+#include "graphics/VegetationRuntime.h"
+#include "graphics/VegetationWind.h"
+#include "zeroerr/assert.h"
+#include "zeroerr/unittest.h"
+
+
+namespace test_vegetation_runtime {
+using namespace eve::graphics;
+namespace {
+glm::vec4 sample(const VegetationRuntime& runtime, float x, float z, uint8_t layer = 0) {
+    auto sampled = runtime.field().sample({x, 0, z}, {0, 0, layer, 0});
+    REQUIRE(sampled.ok());
+    return sampled.value().motion;
+}
+void settle(VegetationRuntime& runtime, int frames = 60) {
+    for (int i = 0; i < frames; ++i) REQUIRE(runtime.advance(1.f / 60.f).ok());
+}
+}  // namespace
+TEST_CASE("graphics.vegetation.runtime.radialCapsuleLayersAndBounds") {
+    VegetationRuntime runtime;
+    REQUIRE(runtime.configure({0, .5f, 0}, {4, 2, 4}, 64, 64).ok());
+    VegetationInteractor source;
+    source.layers = 1u << 2;
+    auto handle   = runtime.registerInteractor(source);
+    REQUIRE(handle.ok());
+    settle(runtime);
+    REQUIRE(sample(runtime, .25f, 0, 2).x > 0);
+    REQUIRE(sample(runtime, -.25f, 0, 2).x < 0);
+    REQUIRE(sample(runtime, 0, .25f, 2).y > 0);
+    REQUIRE(sample(runtime, 0, -.25f, 2).y < 0);
+    REQUIRE(sample(runtime, .25f, 0, 2).w > .5f);
+    REQUIRE(sample(runtime, .25f, 0, 0).w == 0);
+    REQUIRE(sample(runtime, 3, 0, 2).w == 0);
+    source.position.y = 5;
+    REQUIRE(runtime.updateInteractor(handle.value(), source).ok());
+    settle(runtime, 120);
+    REQUIRE(sample(runtime, .25f, 0, 2).w == 0);
+}
+TEST_CASE("graphics.vegetation.runtime.reboundTeleportAndStationaryContact") {
+    VegetationRuntime    runtime;
+    VegetationInteractor source;
+    auto                 handle = runtime.registerInteractor(source);
+    REQUIRE(handle.ok());
+    settle(runtime);
+    const float contact = sample(runtime, .25f, 0).w;
+    REQUIRE(contact > .5f);
+    settle(runtime);
+    REQUIRE(std::abs(sample(runtime, .25f, 0).w - contact) < .001f);
+    source.position.x = 5;
+    REQUIRE(runtime.updateInteractor(handle.value(), source).ok());
+    REQUIRE(runtime.advance(1.f / 60.f).ok());
+    REQUIRE(sample(runtime, 2.5f, 0).w == 0);
+    REQUIRE(sample(runtime, .25f, 0).w > 0);
+    bool rebound = false;
+    for (int i = 0; i < 50; ++i) {
+        REQUIRE(runtime.advance(1.f / 60.f).ok());
+        rebound |= sample(runtime, .25f, 0).x < 0;
+    }
+    REQUIRE(rebound);
+    settle(runtime, 120);
+    REQUIRE(sample(runtime, .25f, 0).w == 0);
+    REQUIRE(runtime.withdrawInteractor(handle.value()).ok());
+    settle(runtime, 120);
+    REQUIRE(sample(runtime, 5.25f, 0).w == 0);
+}
+TEST_CASE("graphics.vegetation.runtime.handlesFailureAtomicityAndPersistence") {
+    VegetationRuntime    runtime, other;
+    VegetationInteractor source;
+    auto                 handle = runtime.registerInteractor(source);
+    REQUIRE(handle.ok());
+    REQUIRE(!other.updateInteractor(handle.value(), source).ok());
+    source.radius = -1;
+    REQUIRE(!runtime.updateInteractor(handle.value(), source).ok());
+    auto before = runtime.field().snapshot();
+    REQUIRE(before.ok());
+    const auto revision = runtime.field().revision();
+    REQUIRE(!runtime.advance(std::numeric_limits<float>::quiet_NaN()).ok());
+    REQUIRE(runtime.field().revision() == revision);
+    REQUIRE(runtime.time() == 0);
+    REQUIRE(runtime.withdrawInteractor(handle.value()).ok());
+    REQUIRE(!runtime.withdrawInteractor(handle.value()).ok());
+    source.radius    = .8f;
+    auto replacement = runtime.registerInteractor(source);
+    REQUIRE(replacement.ok());
+    REQUIRE(replacement.value().local != handle.value().local);
+    REQUIRE(!runtime.updateInteractor(handle.value(), source).ok());
+    settle(runtime);
+    auto after = runtime.field().snapshot();
+    REQUIRE(after.ok());
+    VegetationField restored;
+    REQUIRE(restored.restore(after.value()).ok());
+    auto sampled = restored.sample({.25f, 0, 0});
+    REQUIRE(sampled.ok());
+    REQUIRE(sampled.value().motion.w == 0);
+}
+TEST_CASE("graphics.vegetation.runtime.windModesAndRootFixed") {
+    VegetationRuntime runtime;
+    REQUIRE(!runtime.setWind({0, 0, 0}, 1).ok());
+    REQUIRE(runtime.setWeatherWind(12, 90).ok());
+    REQUIRE(runtime.isWeatherWind());
+    settle(runtime, 480);
+    REQUIRE(runtime.wind().direction.x < -.5f);
+    REQUIRE((runtime.wind().strength > 0 && runtime.wind().strength < 1.f));
+    REQUIRE(runtime.setWind({0, 0, 1}, .3f).ok());
+    REQUIRE(!runtime.isWeatherWind());
+    VegetationVertex root, tip;
+    root.position                     = {0, 0, 0};
+    root.bending                      = 0;
+    tip.position                      = {0, 2, 0};
+    tip.bending                       = 1;
+    tip.branch                        = 1;
+    tip.flutter                       = 1;
+    const VegetationVertex vertices[] = {root, tip};
+    VegetationMotion       motion;
+    motion.time   = runtime.time();
+    auto geometry = deformVegetation(runtime.field(), vertices, motion);
+    REQUIRE(geometry.ok());
+    REQUIRE(std::abs(geometry.value().positions[0]) < 1e-5f);
+    REQUIRE(std::abs(geometry.value().positions[1]) < 1e-5f);
+    REQUIRE(std::abs(geometry.value().positions[2]) < 1e-5f);
+    REQUIRE(std::abs(geometry.value().positions[3]) + std::abs(geometry.value().positions[5]) > 1e-5f);
+}
+TEST_CASE("graphics.vegetation.runtime.overlapBoundAndDeterminism") {
+    VegetationRuntime    a, b;
+    VegetationInteractor source;
+    for (int i = 0; i < 64; ++i) {
+        auto x = a.registerInteractor(source), y = b.registerInteractor(source);
+        REQUIRE(x.ok());
+        REQUIRE(y.ok());
+    }
+    REQUIRE(!a.registerInteractor(source).ok());
+    settle(a, 20);
+    settle(b, 20);
+    REQUIRE(sample(a, .25f, 0) == sample(b, .25f, 0));
+    REQUIRE(sample(a, .25f, 0).w <= 1);
+}
+
+TEST_CASE("graphics.vegetation.runtime.importedProjectionIsAtomicAndKeepsResponses") {
+    VegetationRuntime runtime;
+    REQUIRE(runtime.configure({0, .5f, 0}, {2, 2, 2}, 16, 16).ok());
+    VegetationInteractor source;
+    auto                 handle = runtime.registerInteractor(source);
+    REQUIRE(handle.ok());
+    settle(runtime);
+    const auto        interaction = sample(runtime, .25f, 0);
+    VegetationField   base;
+    VegetationGlobals globals;
+    globals.color = {.2f, .4f, .6f, 1};
+    REQUIRE(base.replace(globals, {}).ok());
+    std::array<VegetationAtlas, 9> atlas;
+    for (uint8_t layer = 0; layer < 9; ++layer) {
+        auto baked = base.bake({0, .5f, 0}, {2, 2, 2}, 16, 16, {layer, layer, layer, layer}, false);
+        REQUIRE(baked.ok());
+        atlas[layer] = std::move(baked).takeValue();
+    }
+    REQUIRE(runtime.replaceBakedFields(atlas).ok());
+    REQUIRE(sample(runtime, .25f, 0).w == interaction.w);
+    auto imported = runtime.field().sample({0, 0, 0});
+    REQUIRE(imported.ok());
+    REQUIRE(imported.value().color.x == .2f);
+    const auto revision = runtime.field().revision();
+    atlas[8].width      = 2;
+    REQUIRE(!runtime.replaceBakedFields(atlas).ok());
+    REQUIRE(runtime.field().revision() == revision);
+    REQUIRE(sample(runtime, .25f, 0).w == interaction.w);
+}
+
+}  // namespace test_vegetation_runtime
