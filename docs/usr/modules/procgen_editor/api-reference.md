@@ -5,48 +5,51 @@
 `dynamic` 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。
 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。
 
-## 接收者见绑定源码
+## MeshModifierEditor
 
-- `getActiveTool()` → `dynamic`；[绑定实现 L60](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L60)。
-- `getBool(key: string)` → `dynamic`；[绑定实现 L170](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L170)。
-- `getDisplayName()` → `dynamic`；[绑定实现 L125](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L125)。
-- `getFloat(key: string)` → `dynamic`；[绑定实现 L167](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L167)。
-- `getInt(key: string)` → `dynamic`；[绑定实现 L164](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L164)。
-- `getKind()` → `dynamic`；[绑定实现 L128](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L128)。
-- `getModuleId()` → `dynamic`；[绑定实现 L119](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L119)。
-- `getModuleUri()` → `dynamic`；[绑定实现 L122](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L122)。
-- `getParamChoice(paramIndex: int, choiceIndex: int)` → `dynamic`；[绑定实现 L161](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L161)。
-- `getParamChoiceCount(index: int)` → `dynamic`；[绑定实现 L158](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L158)。
-- `getParamCount()` → `dynamic`；[绑定实现 L137](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L137)。
-- `getParamKey(index: int)` → `dynamic`；[绑定实现 L140](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L140)。
-- `getParamKind(index: int)` → `dynamic`；[绑定实现 L146](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L146)。
-- `getParamLabel(index: int)` → `dynamic`；[绑定实现 L143](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L143)。
-- `getParamMaximum(index: int)` → `dynamic`；[绑定实现 L152](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L152)。
-- `getParamMinimum(index: int)` → `dynamic`；[绑定实现 L149](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L149)。
-- `getParamStep(index: int)` → `dynamic`；[绑定实现 L155](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L155)。
-- `getPointCount()` → `dynamic`；[绑定实现 L182](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L182)。
-- `getPointSeed(index: int)` → `dynamic`；[绑定实现 L191](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L191)。
-- `getPointX(index: int)` → `dynamic`；[绑定实现 L185](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L185)。
-- `getPointZ(index: int)` → `dynamic`；[绑定实现 L188](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L188)。
-- `getPreviewFailureSummary()` → `dynamic`；[绑定实现 L134](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L134)。
-- `getPreviewRevision()` → `dynamic`；[绑定实现 L116](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L116)。
-- `getSelectedStage()` → `dynamic`；[绑定实现 L131](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L131)。
-- `getStageCount()` → `dynamic`；[绑定实现 L176](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L176)。
-- `getStageName(index: int)` → `dynamic`；[绑定实现 L179](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L179)。
-- `getString(key: string)` → `dynamic`；[绑定实现 L173](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L173)。
-- `getTargetId()` → `dynamic`；[绑定实现 L59](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L59)。
-- `isDirty()` → `dynamic`；[绑定实现 L112](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L112)。
-- `isLive()` → `dynamic`；[绑定实现 L113](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L113)。
-- `observeRevision(document: string, revision: int)` → `dynamic`；[绑定实现 L55](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L55)。
-- `publishPreview(points: PointSet, stage: string, expectedRevision: int)` → `dynamic`；[绑定实现 L84](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L84)。
-- `publishStage(points: PointSet, stage: string)` → `dynamic`；[绑定实现 L90](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L90)。
-- `selectStage(stage: string)` → `dynamic`；[绑定实现 L101](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L101)。
-- `setBool(key: string, value: bool)` → `dynamic`；[绑定实现 L75](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L75)。
-- `setFloat(key: string, value: float)` → `dynamic`；[绑定实现 L71](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L71)。
-- `setInt(key: string, value: int)` → `dynamic`；[绑定实现 L68](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L68)。
-- `setLive(enabled: bool)` → `dynamic`；[绑定实现 L108](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L108)。
-- `setPointBudget(budget: int)` → `dynamic`；[绑定实现 L104](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L104)。
-- `setString(key: string, value: string)` → `dynamic`；[绑定实现 L79](../../../../src/modules/procgen/editor/ProcgenScriptEditorScriptBindings.cpp#L79)。
+- `getActiveTool()` → `dynamic`；[绑定实现 L378](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L378)。
+- `getTargetId()` → `dynamic`；[绑定实现 L377](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L377)。
+- `observeRevision(document: string, revision: int)` → `dynamic`；[绑定实现 L373](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L373)。
+
+## ProcgenScriptEditor
+
+- `getBool(key: string)` → `dynamic`；[绑定实现 L486](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L486)。
+- `getDisplayName()` → `dynamic`；[绑定实现 L443](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L443)。
+- `getFloat(key: string)` → `dynamic`；[绑定实现 L483](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L483)。
+- `getInt(key: string)` → `dynamic`；[绑定实现 L480](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L480)。
+- `getKind()` → `dynamic`；[绑定实现 L446](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L446)。
+- `getModuleId()` → `dynamic`；[绑定实现 L437](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L437)。
+- `getModuleUri()` → `dynamic`；[绑定实现 L440](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L440)。
+- `getParamChoice(paramIndex: int, choiceIndex: int)` → `dynamic`；[绑定实现 L477](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L477)。
+- `getParamChoiceCount(index: int)` → `dynamic`；[绑定实现 L474](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L474)。
+- `getParamCount()` → `dynamic`；[绑定实现 L454](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L454)。
+- `getParamKey(index: int)` → `dynamic`；[绑定实现 L456](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L456)。
+- `getParamKind(index: int)` → `dynamic`；[绑定实现 L462](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L462)。
+- `getParamLabel(index: int)` → `dynamic`；[绑定实现 L459](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L459)。
+- `getParamMaximum(index: int)` → `dynamic`；[绑定实现 L468](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L468)。
+- `getParamMinimum(index: int)` → `dynamic`；[绑定实现 L465](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L465)。
+- `getParamStep(index: int)` → `dynamic`；[绑定实现 L471](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L471)。
+- `getPointCount()` → `dynamic`；[绑定实现 L497](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L497)。
+- `getPointSeed(index: int)` → `dynamic`；[绑定实现 L505](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L505)。
+- `getPointX(index: int)` → `dynamic`；[绑定实现 L499](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L499)。
+- `getPointZ(index: int)` → `dynamic`；[绑定实现 L502](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L502)。
+- `getPreviewFailureSummary()` → `dynamic`；[绑定实现 L451](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L451)。
+- `getPreviewRevision()` → `dynamic`；[绑定实现 L434](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L434)。
+- `getSelectedStage()` → `dynamic`；[绑定实现 L448](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L448)。
+- `getStageCount()` → `dynamic`；[绑定实现 L492](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L492)。
+- `getStageName(index: int)` → `dynamic`；[绑定实现 L494](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L494)。
+- `getString(key: string)` → `dynamic`；[绑定实现 L489](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L489)。
+- `isDirty()` → `dynamic`；[绑定实现 L431](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L431)。
+- `isLive()` → `dynamic`；[绑定实现 L432](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L432)。
+- `publishPreview(points: ProcgenPointSet, stage: string, expectedRevision: int)` → `dynamic`；[绑定实现 L403](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L403)。
+- `publishStage(points: ProcgenPointSet, stage: string)` → `dynamic`；[绑定实现 L409](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L409)。
+- `selectStage(stage: string)` → `dynamic`；[绑定实现 L420](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L420)。
+- `setBool(key: string, value: bool)` → `dynamic`；[绑定实现 L394](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L394)。
+- `setFloat(key: string, value: float)` → `dynamic`；[绑定实现 L390](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L390)。
+- `setInt(key: string, value: int)` → `dynamic`；[绑定实现 L387](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L387)。
+- `setLive(enabled: bool)` → `dynamic`；[绑定实现 L427](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L427)。
+- `setPointBudget(budget: int)` → `dynamic`；[绑定实现 L423](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L423)。
+- `setString(key: string, value: string)` → `dynamic`；[绑定实现 L398](../../../../src/modules/procgen/editor/ProcgenScriptEditor.cpp#L398)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

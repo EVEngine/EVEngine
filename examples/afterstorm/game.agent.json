@@ -1,0 +1,102 @@
+{
+  "schemaId": "evengine.game-agent-contract",
+  "schemaVersion": 1,
+  "id": "examples/afterstorm",
+  "entry": "main.nut",
+  "smoke": {
+    "scene": "default",
+    "seed": 820,
+    "maxHostFrames": 180,
+    "mustReach": [
+      "island-state"
+    ]
+  },
+  "clock": {
+    "defaultStep": "frame"
+  },
+  "observations": [
+    {
+      "id": "island-state",
+      "kind": "script-root",
+      "path": "afterstorm_observation",
+      "fields": [
+        "phase",
+        "x",
+        "y",
+        "power",
+        "bridge",
+        "repaired",
+        "near",
+        "copper",
+        "timber",
+        "battery",
+        "mail",
+        "valves",
+        "valve",
+        "repairs",
+        "mistakes",
+        "elapsed",
+        "paused"
+      ]
+    }
+  ],
+  "actions": {
+    "source": "script-map",
+    "map": [
+      {
+        "id": "start",
+        "script": "afterstorm_action(\"start\")"
+      },
+      {
+        "id": "left",
+        "script": "afterstorm_action(\"left\")"
+      },
+      {
+        "id": "right",
+        "script": "afterstorm_action(\"right\")"
+      },
+      {
+        "id": "up",
+        "script": "afterstorm_action(\"up\")"
+      },
+      {
+        "id": "down",
+        "script": "afterstorm_action(\"down\")"
+      },
+      {
+        "id": "stop",
+        "script": "afterstorm_action(\"stop\")"
+      },
+      {
+        "id": "interact",
+        "script": "afterstorm_action(\"interact\")"
+      },
+      {
+        "id": "cancel",
+        "script": "afterstorm_action(\"cancel\")"
+      },
+      {
+        "id": "pause",
+        "script": "afterstorm_action(\"pause\")"
+      },
+      {
+        "id": "mute",
+        "script": "afterstorm_action(\"mute\")"
+      },
+      {
+        "id": "restart",
+        "script": "afterstorm_action(\"restart\")"
+      }
+    ]
+  },
+  "capture": {
+    "requiredFor": [
+      "visual"
+    ],
+    "backend": "engine-readback"
+  },
+  "tolerances": {
+    "screenshot": "human-or-vlm",
+    "numericAbs": 0.1
+  }
+}

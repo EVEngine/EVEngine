@@ -6,7 +6,7 @@
 #include "building/PlacementWorld.h"
 #include "building/StaticMeshSurface.h"
 #include "common/Diagnostic.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 
 #include <algorithm>
 #include <cmath>
@@ -40,8 +40,10 @@ PlacementRestoreStatus PlacementSystem::restoreExact(PlacementWorld *world, cons
         PlacedBuilding restored = placed;
         restored.placementKind  = "free";
         applyDefinitionFreeFootprint(restored, *def, *world);
-        grid::worldToCell(*world->grid_, restored.worldX, restored.worldY, restored.originCellX, restored.originCellY,
-                          world->width_, world->height_);
+        const auto [projectedX, projectedY] =
+            grid::worldToCell(*world->grid_, restored.worldX, restored.worldY, world->width_, world->height_);
+        restored.originCellX = projectedX;
+        restored.originCellY = projectedY;
         restored.supportInstanceIds.clear();
         world->buildings_[restored.instanceId] = restored;
         world->instanceOrder_.push_back(restored.instanceId);

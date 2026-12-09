@@ -77,7 +77,6 @@ set(EVE_TEST_MODULE_DOMAIN
     "transaction;core"
     "spatial;core"
     "ik;core"
-    "grid;core"
     "timer;core"
     "os;core"
     "thread;core"

@@ -59,6 +59,7 @@ struct CameraTimelineKeyValue {
     float value = 0.f;
     std::string name;
     std::string data;
+    std::string curve = "smoothstep";
 };
 
 /** @brief Revisioned camera-rig and director-timeline editing document. */
@@ -100,6 +101,8 @@ public:
     Result<DomainOperation> makeDeleteRig(const ObjectId& id) const;
     /** @brief Add a stable timeline key. */
     Result<DomainOperation> makeCreateKey(const CameraTimelineKeyValue& key) const;
+    /** @brief Replace a timeline key while retaining its stable identity. */
+    Result<DomainOperation> makeUpdateKey(const CameraTimelineKeyValue& key) const;
     /** @brief Remove a timeline key. */
     Result<DomainOperation> makeDeleteKey(const ObjectId& id) const;
     /** @brief Return authored rigs in stable document order. */
@@ -124,12 +127,18 @@ private:
 };
 
 /** @brief Renderer-neutral camera pose sampled from an authored timeline. */
-struct CameraPreviewPose { glm::vec3 eye{0.f}; glm::vec3 target{0.f}; float fov = 60.f; ObjectId rig; };
+struct CameraPreviewPose {
+    glm::vec3 eye{0.f};
+    glm::vec3 target{0.f};
+    float     fov = 60.f;
+    ObjectId  rig;
+    float     blendWeight = 1.f;
+};
 
 /** @brief Deterministic scrub evaluator and camera/frustum gizmo producer. */
 class EVENGINE_API_DOMAINS CameraPreview {
 public:
-    /** @brief Evaluate the most recent cut and scalar keys at a bounded time. */
+    /** @brief Evaluate the authored shot, transition and scalar keys at a bounded time. */
     Result<CameraPreviewPose> evaluate(const CameraDocumentTarget& document, float time) const;
     /** @brief Build camera position, look line, target and near-plane overlay primitives. */
     Result<EditorGizmoSnapshot> gizmo(const CameraDocumentTarget& document, float time) const;
@@ -144,12 +153,18 @@ public:
     ~CameraDocumentRuntime();
     /** @brief Build a complete controller before replacing the active generation. */
     Result<void> publish(const CameraDocumentTarget& document, graphics::Camera3D* camera);
+    /** @brief Apply an authored edit in place and resample the playhead without replacing the live controller. */
+    Result<void> refresh(const CameraDocumentTarget& document);
+    /** @brief Build a live camera overlay from the most recent runtime evaluation. */
+    Result<EditorGizmoSnapshot> debugGizmo() const;
     /** @brief Access the active controller generation. @return Borrowed pointer owned by this runtime. @lifetime Valid until the next successful publish or runtime destruction. */
     camera::CameraController* controller() const { return controller_.get(); }
     /** @brief Revision. */
     Revision revision() const { return revision_; }
 private:
-    std::unique_ptr<camera::CameraController> controller_; Revision revision_ = 0;
+    std::unique_ptr<camera::CameraController> controller_;
+    Revision                                  revision_ = 0;
+    std::string                               target_;
 };
 
 } // namespace eve::camera_editing

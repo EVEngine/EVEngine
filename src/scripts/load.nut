@@ -420,6 +420,7 @@ if (!("eve_scene_flush_components" in getroottable()))
     eve_scene_flush_components <- function() {};
 eve_init <- function() {};
 eve_update <- function(dt) {};
+eve_camera_update <- function(dt) {};
 eve_render <- function() {
     gfx.clear();
 };
@@ -1099,20 +1100,24 @@ eve_frame <- function() {
         // Timers + Promise microtasks before game logic (Node-like macrotask boundary).
         if ("async_pump" in getroottable())
             async_pump();
-        if (dev_should_update()) {
+        local ran_update = false;
+        local should_update = dev_should_update();
+        if (should_update) {
             // Playground pause: the page sets the eve_playground_paused root
             // flag to freeze game logic while the render keeps presenting.
             if (!("eve_playground_paused" in getroottable()) || !eve_playground_paused) {
                 eve_update(dt);
+                ran_update = true;
                 // Flush reactions scheduled during eve_update.
                 if ("async_pump" in getroottable())
                     async_pump();
             }
-            dev_notify_frame_done();
         }
         // Prepare scene components independently of a game's eve_update override.
         eve_scene_flush_components();
         if (has_module("scene")) scene.updateTransformsAll();
+        if (ran_update) eve_camera_update(dt);
+        if (should_update) dev_notify_frame_done();
         // Coalesce dirty declarative UI components after game logic and before
         // rendering. State changes made by dispatched UI events are therefore
         // applied at the start of the following frame.

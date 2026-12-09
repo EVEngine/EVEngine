@@ -87,6 +87,7 @@ Windows 本地直接跑同样的命令即可：脚本自身按 UTF-8 写 stdout/
 | [ecs](ecs/README.md) | 脚本 ECS（Component / Entity / System）；`gpu_main.nut` 为 compute shader 变体 |
 | [scene-ecs](scene-ecs/README.md) | 场景树与脚本 ECS 打通：SceneEntity 行为、eve.view 批量查询 |
 | [primitive-drawing](primitive-drawing/README.md) | 长期 `Primitive3D` 脚本 API：2D / 3D 基础图形绘制 |
+| [touch-gestures](touch-gestures/README.md) | 触摸标准手势、自定义组合、屏幕摇杆与按钮 |
 
 ## 2D 玩法系统
 
@@ -328,3 +329,6 @@ and image occupancy, decal material/projection behavior, planar-reflection pixel
 coverage, water animation differences, and grid semantic-color matching.
 
 - [laser-weapon](laser-weapon/README.md) — HELIOS 激光武器：蓄能、光束与命中火花。
+
+| [pottery](pottery/README.md) | 截面旋转花盆、缸、碗、盘碟，五套程序化陶瓷 PBR 材质与高度混合 shader |
+| [cabinet-generator](cabinet-generator/README.md) | 参数化柜子：四种 PBR 风格、柜门、抽屉、层板与柜脚 |

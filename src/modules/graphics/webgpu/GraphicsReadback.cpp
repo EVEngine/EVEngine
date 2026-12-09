@@ -275,7 +275,7 @@ image::ImageData *Graphics::readGBufferToImageData(const std::string &attachment
         return nullptr;
 
     std::vector<uint8_t> rgba;
-    const bool           hdr = attachment == "emissive";
+    const bool           hdr = attachment == "emissive" || attachment == "depth";
     if (!copyTextureToCpu(instance, device, queue, src, gbufferWidth, gbufferHeight, rgba, hdr ? 8 : 4)) return nullptr;
     if (hdr) {
         const size_t channels = size_t(gbufferWidth) * size_t(gbufferHeight) * 4;

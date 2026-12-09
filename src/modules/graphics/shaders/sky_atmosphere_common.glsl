@@ -1,3 +1,8 @@
+#ifdef SKY_CELESTIAL
+struct SkyBody {
+    vec4 appearance, orbit, surface;
+};
+#endif
 layout(std140,set=1,binding=32) uniform Atmosphere {
     vec4 rayleigh;
     vec4 mie;
@@ -23,6 +28,11 @@ layout(std140,set=1,binding=32) uniform Atmosphere {
     vec4 cycleControls, cycleStars, cycleStarUv, cycleTwinkle;
     vec4 cycleScattering[21];
     vec4 moonDiskColor, moonDiskShape, moonDiskLighting, moonDiskGlow;
+#endif
+#ifdef SKY_CELESTIAL
+    vec4 celestialInfo; // Body count, star map flag, legacy cloud moon vector Y/Z.
+    vec4 celestialSun, celestialStars, celestialStyle;
+    SkyBody celestialBodies[4];
 #endif
 } atmosphere;
 layout(set=1,binding=0) uniform sampler3D transmittanceTable;

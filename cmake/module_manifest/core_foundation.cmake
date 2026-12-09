@@ -22,9 +22,6 @@ eve_declare_module(NAME devtools CORE LIB EVDevTools LAYER -1
 
 eve_declare_module(NAME math LAYER 0 SCRIPT Math SLOT math
                    GROUP minimal 2d 3d web)
-# Unified grid: layout/topology + projection. Pure math, no Module class.
-eve_declare_module(NAME grid LAYER 0
-                   GROUP 2d 3d web)
 # Resettable domain-test search and CPU policy learning; no renderer dependency.
 eve_declare_module(NAME agent LAYER 0 LIB EVAgent SCRIPT Agent SLOT agent
                    GROUP 2d 3d web)
@@ -207,5 +204,5 @@ eve_declare_module(NAME transaction LAYER 0 SCRIPT Transaction SLOT transaction
 # POCO_NO_AUTOMATIC_LIBS; otherwise the obj records a link of
 # PocoFoundationd.lib instead of the *mdd archive the third-party build emits.
 eve_declare_module(NAME building LAYER 4 SCRIPT Building
-                   DEPS grid data game_event
+                   DEPS data game_event
                    THIRDPARTY poco)

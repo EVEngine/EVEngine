@@ -131,6 +131,8 @@ public:
 
     /** @brief Borrow deterministic collision rectangles for diagnostics until adapter mutation/destruction. */
     [[nodiscard]] const std::vector<FragmentCollisionRect>& collisionRects() const noexcept;
+    /** @brief Borrow the immutable detached bitmap for rendering until this adapter is destroyed. */
+    const eve::pixelworld::PixelFragment& fragment() const noexcept { return fragment_; }
     /** @brief Detached bitmap id retained by this adapter. */
     [[nodiscard]] std::uint64_t fragmentId() const noexcept;
     /** @brief Process-local physics relationship; resolve it before every use. */
