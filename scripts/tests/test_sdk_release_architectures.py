@@ -1,6 +1,7 @@
 """Release completeness, CPU mismatch rejection and SDK build routing."""
 
 import os
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -110,8 +111,10 @@ class SdkReleaseArchitectureTests(unittest.TestCase):
                          "cmake/sdk/asset-kits/catalog.json", "scripts/apple_package.py", "scripts/utf8_stdio.py",
                          "canonical/vkbuilder.hpp", "canonical/vkbuilder/framegraph.hpp"):
             (source / filename).write_text("fixture", encoding="utf-8")
-        for filename in ("EVEngineConfig.cmake.in", "EVEnginePlugin.cmake"):
+        for filename in ("EVEngineConfig.cmake.in", "EVEnginePlugin.cmake", "EVEnginePluginPackage.cmake"):
             shutil.copyfile(ROOT / "cmake" / filename, source / "cmake" / filename)
+        shutil.copyfile(ROOT / "cmake/sdk/plugin_identity.cmake",
+                        source / "cmake/sdk/plugin_identity.cmake")
         (source / "cmake/timidity_share.cmake").write_text(
             "function(eve_install_timidity_share)\nendfunction()\n", encoding="utf-8")
         # Vulkan bundling is tested separately with the SDK architecture checker.
@@ -160,6 +163,13 @@ include("{(ROOT / 'cmake/install_sdk.cmake').as_posix()}")
         self.assertEqual((installed / "lib/libfixture.dylib").read_text(encoding="utf-8"), "x86_64")
         self.assertEqual((installed / "include/squirrel.h").read_text(encoding="utf-8"), "x86_64 header")
         self.assertEqual((installed / "share/eve/TARGET_ARCHITECTURE").read_text(encoding="utf-8").strip(), "x86_64")
+        identity = json.loads((installed / "share/eve/PLUGIN_SDK.json").read_text(encoding="utf-8"))
+        self.assertEqual(identity["schema"], "eve.plugin.sdk")
+        self.assertEqual(identity["os"], "macosx")
+        self.assertEqual(identity["architecture"], "x86_64")
+        self.assertEqual(identity["configuration"], "Debug")
+        self.assertRegex(identity["build"], r"^[a-f0-9]{64}$")
+
 
     @unittest.skipIf(os.name == "nt", "POSIX SDK checker runs on macOS")
     def test_runtime_checker_rejects_mislabeled_and_mixed_libraries(self):

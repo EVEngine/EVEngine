@@ -108,7 +108,6 @@
 - [载具系统](modules/vehicle.md)：载具定义、移动命令、座位和炮塔、伤害以及 2D/3D 物理接入。
 - [战舰系统](modules/warship.md)：巨型舰体（战舰/帆船/航母/星际）、可重组舱段网格与能力投影、水面/帆力/航母/太空机动。
 - [通用效果](modules/effects.md)：按主体管理可堆叠、可过期的效果及其结构化载荷与事件。
-- [原子状态补丁](modules/statepatch.md)：用带冲突检查的批次原子修改 JSON 状态，并支持脏键、事件和快照。
 - [通用命令队列](modules/orders.md)：确定性优先级命令、抢占、超时、载荷、生命周期事件和快照。
 - [社会关系图](modules/social.md)：所有权、控制权、角色指派和带权有向关系。
 - [编制与补员](modules/roster.md)：小队成员、岗哨占用、空缺事件与延迟 spawn 请求（不拥有生成/导航/行为树）。
@@ -152,7 +151,6 @@
 - [线程与异步](modules/thread.md)：使用线程池执行原生安全任务，通过 Channel/Event 把结果送回主线程。
 - [风格化渲染](modules/stylize.md)：卡通 / 水彩 / 水墨 / 像素后处理与网格着色。
 - [虚拟几何](modules/virtualgeometry.md)：GPU 簇裁剪 + LOD 的大场景几何管线。
-- [统一网格](modules/grid.md)：格子 ↔ 世界坐标换算与拓扑（纯 C++，被 map/building 消费）。
 - [原生插件](modules/plugins.md)：从动态库加载用 EVEngine SDK 编译的原生模块。
 - [内置演示](modules/demo.md)：查询或运行随宿主编译的演示能力，用于验证引擎安装。
 

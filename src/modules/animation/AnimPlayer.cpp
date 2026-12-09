@@ -157,29 +157,6 @@ std::string AnimPlayer::getEventPayload(int index) const {
     return events_[static_cast<size_t>(index)].payload;
 }
 
-void AnimPlayer::dispatchEvents(float oldTime, float newTime) {
-    if (!clip_ || clip_->getEventCount() == 0 || newTime <= oldTime) return;
-    const float duration = clip_->getDuration();
-    if (effectiveLoop() && duration > 1e-8f) {
-        const int firstCycle = static_cast<int>(std::floor(oldTime / duration));
-        const int lastCycle  = static_cast<int>(std::floor(newTime / duration));
-        for (int cycle = firstCycle; cycle <= lastCycle; ++cycle) {
-            for (int i = 0; i < clip_->getEventCount(); ++i) {
-                const float absoluteTime = static_cast<float>(cycle) * duration + clip_->getEventTime(i);
-                if (absoluteTime > oldTime && absoluteTime <= newTime)
-                    events_.push_back({clip_->getEventName(i), clip_->getEventPayload(i)});
-            }
-        }
-        return;
-    }
-    const float endTime = duration > 0.f ? std::min(newTime, duration) : newTime;
-    for (int i = 0; i < clip_->getEventCount(); ++i) {
-        const float eventTime = clip_->getEventTime(i);
-        if (eventTime > oldTime && eventTime <= endTime)
-            events_.push_back({clip_->getEventName(i), clip_->getEventPayload(i)});
-    }
-}
-
 void AnimPlayer::updateUnchecked(float dt) {
     if (dt < 0.f) throw Exception("AnimPlayer.update: dt must be >= 0");
     events_.clear();
@@ -208,7 +185,7 @@ void AnimPlayer::updateUnchecked(float dt) {
     sampleRoot(clip_, previousTime, rootPreviousPose_, true);
     time_ += dt * speed_;
     clip_->collectEvents(previousTime, time_, effectiveLoop(), pendingEvents_);
-    dispatchEvents(previousTime, time_);
+    clip_->collectNotifies(previousTime, time_, effectiveLoop(), events_);
     if (!effectiveLoop() && clip_->getDuration() > 0.f && time_ >= clip_->getDuration()) {
         time_    = clip_->getDuration();
         playing_ = false;

@@ -8,6 +8,8 @@
 #include "common/Exception.h"
 #include "common/Profile.h"
 #include "graphics/PbrGpuUniform.h"
+#include "graphics/shaders/pbr_decal_frag_spv.inc"
+#include "graphics/shaders/pbr_decal_separated_frag_spv.inc"
 #include "graphics/shaders/pbr_gbuffer_frag_spv.inc"
 #include "graphics/shaders/pbr_gbuffer_separated_frag_spv.inc"
 #include "graphics/shaders/pbr_gbuffer_vert_spv.inc"
@@ -295,13 +297,13 @@ Result<PbrSamplerBinding> planPbrSamplerBinding(size_t uniqueOrdinarySamplers, c
 }
 vk::Pipeline createPbrPipeline(vkb::Device& device, vk::PipelineLayout layout, const vkb::BuiltRenderPass& pass,
                                vk::SampleCountFlagBits samples, BlendMode blend, bool depthWrite, PbrCullMode cullMode,
-                               bool alphaToCoverage, bool separatedSamplers, bool gbuffer) {
-    ShaderModulePair shaders(
-        device, gbuffer ? embeddedSpirv(pbr_gbuffer_vert_spv) : embeddedSpirv(pbr_surface_vert_spv),
-        gbuffer
-            ? (separatedSamplers ? embeddedSpirv(pbr_gbuffer_separated_frag_spv) : embeddedSpirv(pbr_gbuffer_frag_spv))
-            : (separatedSamplers ? embeddedSpirv(pbr_surface_separated_frag_spv)
-                                 : embeddedSpirv(pbr_surface_frag_spv)));
+                               bool alphaToCoverage, bool separatedSamplers, bool gbuffer, bool decals) {
+    const auto fragment = gbuffer
+        ? (separatedSamplers ? embeddedSpirv(pbr_gbuffer_separated_frag_spv) : embeddedSpirv(pbr_gbuffer_frag_spv))
+        : decals
+            ? (separatedSamplers ? embeddedSpirv(pbr_decal_separated_frag_spv) : embeddedSpirv(pbr_decal_frag_spv))
+            : (separatedSamplers ? embeddedSpirv(pbr_surface_separated_frag_spv) : embeddedSpirv(pbr_surface_frag_spv));
+    ShaderModulePair shaders(device, gbuffer ? embeddedSpirv(pbr_gbuffer_vert_spv) : embeddedSpirv(pbr_surface_vert_spv), fragment);
     auto             input = vkb::VertexInputStateBuilder();
     input.addInputBinding<MeshVertex>();
     // The dedicated PBR shader reserves locations 5..15 for its eleven material
@@ -351,12 +353,12 @@ vk::Pipeline createPbrPipeline(vkb::Device& device, vk::PipelineLayout layout, c
 struct Graphics::PbrResources {
     struct Draw {
         vkb::GenericBuffer                uniform, uv, skin, shadow, samplerSlots;
-        std::array<vk::DescriptorPool, 2> pools{};
-        std::array<vk::DescriptorSet, 2>  sets{};
+        std::array<vk::DescriptorPool, 4> pools{};
+        std::array<vk::DescriptorSet, 4>  sets{};
     };
     vk::Device                                                         device{};
-    std::array<vk::DescriptorSetLayout, 2>                                   setLayouts{};
-    std::array<vk::PipelineLayout, 2>                                        layouts{};
+    std::array<vk::DescriptorSetLayout, 4>                                   setLayouts{};
+    std::array<vk::PipelineLayout, 4>                                        layouts{};
     std::map<std::tuple<VkRenderPass, uint32_t, size_t, bool>, vk::Pipeline> pipelines;
     std::map<std::array<uint32_t, 4>, vk::Sampler>                     samplers;
     std::vector<std::vector<std::unique_ptr<Draw>>>                          frames, gbufferFrames, offscreenFrames;
@@ -785,6 +787,7 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
         u.material.y          = gbuffer->pbrFactors.y;
         u.material.z          = gbuffer->alphaTest ? 1.f : 0.f;
         u.lights[0].posRadius = gbuffer->pbrClip;
+        u.lights[0].color.w   = gbuffer->push.modelR1.w;  // G-buffer-only receiver metadata.
     }
     upload(draw.uniform, vk::BufferUsageFlagBits::eUniformBuffer, &u, sizeof(u));
     upload(draw.uv, vk::BufferUsageFlagBits::eVertexBuffer | vk::BufferUsageFlagBits::eStorageBuffer,
@@ -830,8 +833,15 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
     // structured diagnostic through the Result expectation bridge at that boundary.
     const auto binding = planPbrSamplerBinding(uniqueSamplers.size(), device.physical_device.properties.limits)
                              .expect("Cannot draw PBR material");
-    const bool   separatedSamplers = binding == PbrSamplerBinding::Separated;
-    const size_t mode              = separatedSamplers ? 1u : 0u;
+    const bool separatedSamplers = binding == PbrSamplerBinding::Separated;
+    const auto& limits = device.physical_device.properties.limits;
+    const auto* decalSlot = decalLayerFresh ? currentDecalSlot() : nullptr;
+    const auto* receiverSlot = currentGBufferSlot();
+    const bool decals = !gbuffer && mesh3dSurfaceMode != SurfaceMode::Transparent &&
+                        decalSlot && receiverSlot && decalWidth == gbufferWidth && decalHeight == gbufferHeight &&
+                        limits.maxPerStageDescriptorSampledImages >= 23 &&
+                        limits.maxDescriptorSetSampledImages >= 26;
+    const size_t mode = (separatedSamplers ? 1u : 0u) + (decals ? 2u : 0u);
     if (!r.setLayouts[mode]) {
         const auto both     = vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment;
         const auto fragment = vk::ShaderStageFlagBits::eFragment;
@@ -862,6 +872,9 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
             bindings.emplace_back(16, vk::DescriptorType::eSampler, 15, fragment);
             bindings.emplace_back(17, vk::DescriptorType::eUniformBuffer, 1, fragment);
         }
+        if (decals)
+            for (uint32_t bindingIndex = 18; bindingIndex <= 21; ++bindingIndex)
+                bindings.emplace_back(bindingIndex, vk::DescriptorType::eSampledImage, 1, fragment);
         vk::DescriptorSetLayoutCreateInfo info{};
         info.bindingCount  = uint32_t(bindings.size());
         info.pBindings     = bindings.data();
@@ -879,9 +892,10 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
         if (separatedSamplers) {
             sizes[0].descriptorCount = 3;
             sizes[2].descriptorCount = 4;
-            sizes.emplace_back(vk::DescriptorType::eSampledImage, 18);
+            sizes.emplace_back(vk::DescriptorType::eSampledImage, decals ? 22u : 18u);
             sizes.emplace_back(vk::DescriptorType::eSampler, 15);
         }
+        if (decals && !separatedSamplers) sizes.emplace_back(vk::DescriptorType::eSampledImage, 4);
         vk::DescriptorPoolCreateInfo info{};
         info.maxSets       = 1;
         info.poolSizeCount = uint32_t(sizes.size());
@@ -950,6 +964,22 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
         slotsWrite.pBufferInfo     = &samplerSlotsInfo;
         writes.push_back(slotsWrite);
     }
+    std::array<vk::DescriptorImageInfo, 4> decalImages{};
+    if (decals) {
+        const std::array views{decalSlot->albedo.imageView(), decalSlot->normal.imageView(),
+                               decalSlot->params.imageView(), receiverSlot->depth.imageView()};
+        for (uint32_t i = 0; i < views.size(); ++i) {
+            decalImages[i].imageView = views[i];
+            decalImages[i].imageLayout = vk::ImageLayout::eShaderReadOnlyOptimal;
+            vk::WriteDescriptorSet write{};
+            write.dstSet = set;
+            write.dstBinding = 18u + i;
+            write.descriptorCount = 1;
+            write.descriptorType = vk::DescriptorType::eSampledImage;
+            write.pImageInfo = &decalImages[i];
+            writes.push_back(write);
+        }
+    }
     device->updateDescriptorSets(writes, {});
     const auto&  rp          = gbuffer ? gbufferRenderPass
                                : offscreen3DPassOpen ? (offscreen3DHDRActive ? hdrOffscreen3DRenderPass : offscreen3DRenderPass)
@@ -963,14 +993,14 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
                                        : s.cullMode;
     const bool   alphaToCoverage = !gbuffer && s.alphaToCoverage && mesh3dSurfaceMode == SurfaceMode::Masked;
     const size_t pipelineVariant =
-        size_t(blend) * 12u + (depthWrite ? 6u : 0u) + (alphaToCoverage ? 3u : 0u) + size_t(resolvedCull) - 1u;
+        (decals ? 128u : 0u) + size_t(blend) * 12u + (depthWrite ? 6u : 0u) + (alphaToCoverage ? 3u : 0u) + size_t(resolvedCull) - 1u;
     auto key   = std::make_tuple(VkRenderPass(rp.handle), uint32_t(samples), pipelineVariant, separatedSamplers);
     auto found = r.pipelines.find(key);
     if (found == r.pipelines.end())
         found =
             r.pipelines
                 .emplace(key, createPbrPipeline(device, r.layouts[mode], rp, samples, blend, depthWrite, resolvedCull,
-                                                alphaToCoverage, separatedSamplers, gbuffer != nullptr))
+                                                alphaToCoverage, separatedSamplers, gbuffer != nullptr, decals))
                 .first;
     std::array<vk::Buffer, 11> uvBuffers;
     uvBuffers.fill(draw.uv.buffer);
@@ -1101,7 +1131,7 @@ vk::DescriptorSet Graphics::skinPassSetFor(GpuTexture* albedo, Mesh3dFrameSlots&
 
 bool Graphics::prepareSkinPass(Mesh* mesh, Texture* albedo, const glm::mat4& mvp, const glm::mat4& model,
                                const glm::vec4& clip, vk::DescriptorSet& set, uint32_t& uboOffset,
-                               uint32_t temporalIndex) {
+                               uint32_t temporalIndex, float decalReceiver) {
     if (!mesh || !mesh->hasGpuSkinning()) return false;
     auto& fslots = currentMesh3dFrameSlots();
     // A 3D frame can inherit an already-open present command buffer (for
@@ -1121,6 +1151,7 @@ bool Graphics::prepareSkinPass(Mesh* mesh, Texture* albedo, const glm::mat4& mvp
     ubo.skinInfo.x = static_cast<float>(mesh->getSkinPaletteCount());
     ubo.skinInfo.y = static_cast<float>(mesh3dSkinInfluenceLimit);
     ubo.skinInfo.z = float(temporalIndex);
+    ubo.skinInfo.w = decalReceiver;
     uploadSkinPalette(mesh, fslots);
     const size_t slot = fslots.drawIndex++;
     ensureMesh3dStrides();

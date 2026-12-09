@@ -2,9 +2,9 @@
 #include "building/BuildingAssemblyInternal.h"
 #include "building/Ghost.h"
 #include "building/PlacementSystem.h"
+#include "common/grid/GridProjection.h"
 #include "data/DataModule.h"
 #include "data/JsonDocument.h"
-#include "grid/GridProjection.h"
 #include "map/TileLayer.h"
 
 #include <Poco/JSON/Object.h>
@@ -123,37 +123,26 @@ void PlacementWorld::setGridFromLayer(map::TileLayer *layer) {
 // ---- 坐标换算 ----
 
 int PlacementWorld::worldToCellX(float worldX) const {
-    int cx = 0, cy = 0;
-    grid::worldToCell(*grid_, worldX, 0.f, cx, cy, width_, height_);
-    return cx;
+    return grid::worldToCell(*grid_, worldX, 0.f, width_, height_).x;
 }
 
 int PlacementWorld::worldToCellY(float worldY) const {
-    int cx = 0, cy = 0;
-    grid::worldToCell(*grid_, 0.f, worldY, cx, cy, width_, height_);
-    return cy;
+    return grid::worldToCell(*grid_, 0.f, worldY, width_, height_).y;
 }
 
-float PlacementWorld::cellToWorldX(int cellX) const {
-    float px = 0.f, py = 0.f;
-    grid::cellToWorld(*grid_, cellX, 0, px, py);
-    return px;
-}
+float PlacementWorld::cellToWorldX(int cellX) const { return grid::cellToWorld(*grid_, cellX, 0).x; }
 
-float PlacementWorld::cellToWorldY(int cellY) const {
-    float px = 0.f, py = 0.f;
-    grid::cellToWorld(*grid_, 0, cellY, px, py);
-    return py;
-}
+float PlacementWorld::cellToWorldY(int cellY) const { return grid::cellToWorld(*grid_, 0, cellY).y; }
 
 void PlacementWorld::cellToWorldPlane(int cellX, int cellY, float &px, float &py) const {
-    grid::cellToWorld(*grid_, cellX, cellY, px, py);
+    const auto [projectedX, projectedY] = grid::cellToWorld(*grid_, cellX, cellY);
+    px                                  = projectedX;
+    py                                  = projectedY;
 }
 
 void PlacementWorld::cellToWorld3D(int cellX, int cellY, float elevation, float &worldX,
                                    float &worldY, float &worldZ) const {
-    float px = 0.f, py = 0.f;
-    grid::cellToWorld(*grid_, cellX, cellY, px, py);
+    const auto [px, py] = grid::cellToWorld(*grid_, cellX, cellY);
     if (grid_->plane == grid::GridPlane::XZ) {
         worldX = px;
         worldY = elevation;
@@ -187,7 +176,9 @@ void PlacementWorld::worldToCell3D(float worldX, float worldY, float worldZ, int
                                    int &cellY) const {
     const float px = worldX;
     const float py = (grid_->plane == grid::GridPlane::XZ) ? worldZ : worldY;
-    grid::worldToCell(*grid_, px, py, cellX, cellY, width_, height_);
+    const auto [projectedX, projectedY] = grid::worldToCell(*grid_, px, py, width_, height_);
+    cellX                               = projectedX;
+    cellY                               = projectedY;
 }
 
 int PlacementWorld::worldToCell3DX(float worldX, float worldY, float worldZ) const {

@@ -40,6 +40,11 @@
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
+#ifdef EVE_PROFILE_COOKED_ANIMATION_PLAYBACK
+#include "animation/AnimPlayer.h"
+#include "animation/CookedSkeletalAnimation.h"
+#endif
+
 // asset_import_gltf_animation.cpp
 namespace test_asset_import_gltf_animation {
 using namespace eve;
@@ -112,6 +117,24 @@ TEST_CASE("asset.import.gltfAnimationSurvivesArchiveAndCook") {
     auto pack = asset::parseEvpack(cooked.value().bytes);
     REQUIRE(pack.ok());
     REQUIRE_EQ(pack.value().chunks().size(), std::size_t(8));
+#ifdef EVE_PROFILE_COOKED_ANIMATION_PLAYBACK
+    const asset::EvpackResourceReader reader(std::make_shared<asset::Evpack>(std::move(pack).takeValue()));
+    const auto&                       refs = imported.value().manifest.entrypoints;
+    const asset::EvpackCapabilities   caps{"windows", "x86_64", "vulkan", {"rgba8"}, {"spirv-1.6"}, {"high"}, {}};
+    auto runtime    = animation::loadCookedSkeletalAnimation(reader, refs.at("animation:0"), refs.at("skin:2:0"), caps);
+    const auto data = std::move(runtime).expect("load cooked clip, skeleton, mesh and skin");
+    REQUIRE(data.mesh.has_value());
+    CHECK_EQ(data.clip->getName(), "move");
+    animation::AnimPlayer player(data.skeleton.get());
+    player.play(data.clip.get());
+    REQUIRE(player.advance({SimulationTick(1), Duration::fromNanoseconds(500'000'000)}).ok());
+    auto* pose = player.getPose();
+    pose->computeWorld(data.skeleton.get());
+    REQUIRE(data.skin->updateSkinnedPositions(pose));
+    CHECK_EQ(data.skin->getSkinnedPositionY(0), 1.f);
+    pose->setLocalPosition(2, 0.f, 4.f, 0.f);
+    CHECK(!data.skin->updateSkinnedPositions(pose));
+#endif
 }
 
 TEST_CASE("asset.import.gltfAnimationRejectsInvalidJointWithoutPartialSuccess") {

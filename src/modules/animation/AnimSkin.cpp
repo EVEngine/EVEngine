@@ -84,6 +84,7 @@ Result<std::unique_ptr<AnimSkin>> AnimSkin::fromStreams(AnimSkinStreamData strea
             return fail("AnimSkin influence is invalid");
     }
     auto skin = std::make_unique<AnimSkin>();
+    skin->topologyFingerprint_ = streams.topologyFingerprint;
     skin->vertexCount_ = streams.vertexCount;
     skin->bindPos_ = std::move(streams.bindPositions);
     skin->bindNrm_ = std::move(streams.bindNormals);
@@ -119,9 +120,16 @@ float AnimSkin::getInverseBindElement(int skinBoneIndex, int elementIndex) const
     return inverseBind_[static_cast<size_t>(skinBoneIndex)].m[elementIndex];
 }
 
+bool AnimSkin::acceptsPose(const AnimPose* pose) const {
+    return pose && pose->hasCurrentWorld() &&
+           (!topologyFingerprint_ || *topologyFingerprint_ == pose->worldTopologyFingerprint()) &&
+           std::all_of(skeletonBone_.begin(), skeletonBone_.end(),
+                       [pose](int bone) { return bone >= 0 && bone < pose->getBoneCount(); });
+}
+
 bool AnimSkin::updateMatrixPalette(const AnimPose* pose) const {
     matrixPaletteValid_ = false;
-    if (!pose) return false;
+    if (!acceptsPose(pose)) return false;
     skinMatrices_.resize(inverseBind_.size());
     for (size_t j = 0; j < inverseBind_.size(); ++j) {
         const int  skelBone = skeletonBone_[j];
@@ -208,7 +216,7 @@ void AnimSkin::skinPositions(const AnimPose* pose, float* outPosXYZ) const {
     if (!outPosXYZ) throw Exception("AnimSkin.skinPositions: outPosXYZ is null");
     if (vertexCount_ <= 0) return;
 
-    updateMatrixPalette(pose);
+    if (!updateMatrixPalette(pose)) throw Exception("AnimSkin.skinPositions: stale or incompatible pose");
 
     for (int v = 0; v < vertexCount_; ++v) {
         const float bx = bindPos_[static_cast<size_t>(v) * 3u + 0];
@@ -238,14 +246,14 @@ void AnimSkin::skinPositions(const AnimPose* pose, float* outPosXYZ) const {
 }
 
 bool AnimSkin::skinPositionsTo(const AnimPose* pose, std::vector<float>& outPosXYZ) const {
-    if (!pose || vertexCount_ <= 0) return false;
+    if (!acceptsPose(pose) || vertexCount_ <= 0) return false;
     outPosXYZ.resize(static_cast<size_t>(vertexCount_) * 3u);
     skinPositions(pose, outPosXYZ.data());
     return true;
 }
 
 bool AnimSkin::updateSkinnedPositions(const AnimPose* pose) {
-    if (!pose || vertexCount_ <= 0) {
+    if (!acceptsPose(pose) || vertexCount_ <= 0) {
         skinnedValid_ = false;
         return false;
     }
@@ -278,7 +286,7 @@ std::vector<float> AnimSkin::getSkinnedPositions() const {
 
 bool AnimSkin::updateSkinnedNormals(const AnimPose* pose) {
     skinnedNrmValid_ = false;
-    if (!pose || bindNrm_.empty() || vertexCount_ <= 0) return false;
+    if (!acceptsPose(pose) || bindNrm_.empty() || vertexCount_ <= 0) return false;
 
     // n' = sum_i w_i * (M_i^{-1})^T * n, M_i = boneWorld * inverseBind.
     normalMatrices_.resize(inverseBind_.size() * 9u);

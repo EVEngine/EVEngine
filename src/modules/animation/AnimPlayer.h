@@ -2,6 +2,7 @@
 #include "common/Export.h"
 
 
+#include "animation/AnimClip.h"
 #include "animation/AnimPose.h"
 #include "animation/AnimPoseSource.h"
 #include "animation/RootMotionPolicy.h"
@@ -112,6 +113,8 @@ public:
     [[nodiscard]] eve::Result<void> setRootMotionCharacterYaw(float yawRadians);
 
     /** @brief Controller-facing translation X after policy filtering (BoneLocal or CharacterFacing). */
+    [[nodiscard]] TransformTRS getRootMotionDelta() const override { return rootMotion_; }
+
     float getRootMotionX() const { return rootMotion_.px; }
     /** @brief Returns the root motion y. */
     float getRootMotionY() const { return rootMotion_.py; }
@@ -182,15 +185,9 @@ private:
     std::vector<std::string> pendingEvents_;
     float                    updateRate_        = 0.f;
     float                    updateAccumulator_ = 0.f;
-    struct DispatchedEvent {
-        std::string name;
-        std::string payload;
-    };
-    std::vector<DispatchedEvent> events_;
+    std::vector<AnimNotify>      events_;
     eve::SimulationTick          lastTick_    = eve::SimulationTick::zero();
     bool                         hasLastTick_ = false;
-
-    void dispatchEvents(float oldTime, float newTime);
 };
 
 }  // namespace eve::animation

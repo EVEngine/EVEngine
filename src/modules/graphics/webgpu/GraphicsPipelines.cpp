@@ -152,13 +152,15 @@ wgpu::BindGroupLayout Graphics::makeGbufferBindGroupLayout() {
 
 wgpu::BindGroupLayout Graphics::makeDecalBindGroupLayout() {
     BindGroupLayoutBuilder b;
-    b.buffer(0, wgpu::ShaderStage::Fragment, wgpu::BufferBindingType::Uniform, true, 256);
+    b.buffer(0, wgpu::ShaderStage::Fragment | wgpu::ShaderStage::Vertex, wgpu::BufferBindingType::Uniform, true, 256);
     for (uint32_t i = 1; i <= 3; ++i) {
         b.texture(i, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Float, wgpu::TextureViewDimension::e2D);
     }
     b.texture(4, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Depth, wgpu::TextureViewDimension::e2D);
     b.texture(5, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Float, wgpu::TextureViewDimension::e2D);
     b.sampler(6, wgpu::ShaderStage::Fragment, wgpu::SamplerBindingType::Filtering);
+    b.texture(7, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Float, wgpu::TextureViewDimension::e2D);
+    b.buffer(8, wgpu::ShaderStage::Vertex, wgpu::BufferBindingType::ReadOnlyStorage, false, 64);
     return b.build(device, "eve_decal");
 }
 
@@ -845,6 +847,18 @@ void Graphics::createDecalPipeline() {
     pd.multisample.count   = 1;
     pd.multisample.mask    = 0xFFFFFFFFu;
     decalPipeline          = device.CreateRenderPipeline(reinterpret_cast<const wgpu::RenderPipelineDescriptor*>(&pd));
+    auto patchVert = makeWgslModule(device, kMeshDecalVertWgsl);
+    WGPUVertexAttribute attrs[6]{};
+    fillMeshAttributes(attrs);
+    WGPUVertexBufferLayout layout{};
+    fillVertexLayout(layout, sizeof(MeshVertex), attrs, 6);
+    pd.label = sv("eve_mesh_decal");
+    pd.vertex.module = patchVert.Get();
+    pd.vertex.bufferCount = 1;
+    pd.vertex.buffers = &layout;
+    fs.entryPoint = sv("fs_mesh");
+    meshDecalPipeline =
+        device.CreateRenderPipeline(reinterpret_cast<const wgpu::RenderPipelineDescriptor*>(&pd));
 }
 
 

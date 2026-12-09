@@ -94,6 +94,8 @@ function buildPanels() {
         ui.inputText("IK middle","lowerarm.l","middle");ui.inputText("IK tip","wrist.l","tip");
         ui.inputText("After node ID","fk:wrist.l","after");ui.slider("Weight",1.0,0.0,1.0,"weight");
         ui.button("Create / replace node","apply-node");ui.button("Delete node","delete-node");
+        ui.inputText("Multi-goal solver JSON","","solver-json");ui.button("Apply solver JSON","apply-solver-json");
+        ui.button("Measure IK residuals","measure-ik");
     });
     host("Timeline",0,620,1090,280,function() {
         ui.beginToolbar("transport");ui.button("Play / pause","play");ui.button("Undo","undo");ui.button("Redo","redo");
@@ -134,6 +136,41 @@ function buildCharacter() {
     }
     refreshDocument();
 }
+function prepareFullBodyProof() {
+    local effectors = ["wrist.l", "wrist.r", "foot.l", "foot.r"];
+    local contacts = [];
+    foreach (index, bone in effectors) {
+        local handle = -1;
+        for (local i = 0; i < rigUi.rig.getControlCount(); ++i)
+            if (rigUi.rig.getControlId(i) == bone) { handle = i; break; }
+        if (handle < 0) throw "Missing Full Body IK effector: " + bone;
+        local t = must(rigUi.rig.getControlWorld(handle));
+        local id = "proof-ik-" + index;
+        local hand = index < 2;
+        must(rigUi.rig.addControl(id, "", t.px, t.py + (hand ? 0.08 : 0.0), t.pz + (hand ? 0.14 : 0.0)));
+        contacts.push(format("{\"bone\":\"%s\",\"control\":\"%s\",\"weight\":%.2f}",
+                             bone, id, hand ? 0.45 : 1.0));
+    }
+    local node = "{\"id\":\"full-body-proof\",\"operation\":\"fullBodyIK\",\"control\":\"\","
+        + "\"bone\":\"hips\",\"middle\":\"\",\"tip\":\"\",\"weight\":1,"
+        + "\"after\":[\"fk:wrist.l\",\"fk:wrist.r\",\"fk:foot.l\",\"fk:foot.r\"],"
+        + "\"contacts\":[" + contacts[0] + "," + contacts[1] + "," + contacts[2] + "," + contacts[3] + "],"
+        + "\"fullBody\":{\"rootMode\":\"free\",\"iterations\":64,\"maxRootOffset\":0.16,\"joints\":[]}}";
+    must(rigUi.rig.setSolverNodeJson(node));
+    local saved = must(rigUi.rig.exportJson());
+    local measured = must(rigUi.rig.solveDiagnostics());
+    if (measured.len() != 1 || measured[0].goals.len() != 4) throw "Missing Full Body IK goal report";
+    must(rigUi.rig.undo());
+    must(rigUi.rig.importJson(saved));
+    must(rigUi.rig.bakeInto(rigUi.clip, 30.0));
+    rigUi.player.play(rigUi.clip);
+    rigUi.player.setTime(0.0);
+    rigUi.baked = true;
+    rigUi.playing = false;
+    rigUi.status = "Full Body IK baked: four hand and foot goals";
+    refreshDocument();
+    print("CONTROL_RIG_IK_PROOF goals=4 undo=true reload=true bake=true\n");
+}
 function eventId(path) { local i=path.find("/");return i==null?path:path.slice(i+1); }
 function handleEvents() {
     local event=ui.consumeClick();
@@ -166,6 +203,17 @@ function handleEvents() {
         } else if(id=="apply-node") {
             ui.select("Solve");report(rigUi.rig.setNode(ui.getValueText("node-id"),ui.getValueText("kind"),ui.getValueText("node-control"),
                 ui.getValueText("bone"),ui.getValueText("middle"),ui.getValueText("tip"),ui.getValueText("after"),ui.getValue("weight")));
+        } else if(id=="apply-solver-json") {
+            ui.select("Solve");report(rigUi.rig.setSolverNodeJson(ui.getValueText("solver-json")));
+        } else if(id=="measure-ik") {
+            local diagnostics=must(rigUi.rig.solveDiagnostics());
+            local maxError=0.0, elapsed=0.0, passes=0;
+            foreach(step in diagnostics) {
+                elapsed+=step.microseconds; passes+=step.iterations;
+                foreach(goal in step.goals) maxError=max(maxError,goal.positionError);
+            }
+            rigUi.status=format("IK steps: %d | passes: %d | max residual: %.4f | %.1f us",
+                                diagnostics.len(),passes,maxError,elapsed);
         } else if(id=="delete-node") {ui.select("Solve");report(rigUi.rig.removeNode(ui.getValueText("node-id")));}
         event=ui.consumeClick();
     }
@@ -265,7 +313,10 @@ eve_init = function() {
     rigUi.player=null;rigUi.clip=null;rigUi.skins=[];rigUi.pose=null;rigUi.skeleton=null;
     rigUi.playing=false;rigUi.baked=false;rigUi.dragging=false;rigUi.frame=0;rigUi.proof=0;rigUi.proofFrame=0;
     gfx.setBackgroundColor(0.06,0.08,0.12,1.0);ui.setTheme("dark");ui.setScale(1.0);buildCharacter();
-    if(saved!=null) {must(rigUi.rig.importJson(saved));refreshDocument();} must(rigUi.rig.enableAutomation()); buildPanels();
+    if(saved!=null) {must(rigUi.rig.importJson(saved));refreshDocument();}
+    rigUi.ikProofCaptured <- false;
+    if(getenv("EVE_CONTROL_RIG_IK_PROOF")=="1") prepareFullBodyProof();
+    must(rigUi.rig.enableAutomation()); buildPanels();
     rigUi.font=gfx.newFont(eve.Font().newFontDataFromFile("assets/DejaVuSans-Bold.ttf",22),
         " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.:/->");
     print("CONTROL_RIG_EDITOR_READY nativeSolver=true nativeSkin=true transactional=true\n");
@@ -289,6 +340,15 @@ eve_update = function(dt) {
 };
 eve_render = function() {
     gfx.clear();drawHandles();ui.beginFrameAndRender();rigUi.frame++;
+    if(getenv("EVE_CONTROL_RIG_IK_PROOF")=="1" && !rigUi.ikProofCaptured && rigUi.frame>=12) {
+        local path=getenv("EVE_IK_PROOF_OUTPUT");
+        if(path==null || path=="")path="control-rig-full-body.png";
+        if(gfx.saveFramePng(path)) {
+            rigUi.ikProofCaptured=true;
+            print("CONTROL_RIG_IK_CAPTURE "+path+"\n");
+        }
+    }
+
     if(getenv("EVE_CONTROL_RIG_PROOF")=="1" && rigUi.proof<4 && rigUi.frame-rigUi.proofFrame>=30) {
         local names=["pose-0","pose-1","baked-1","solve-graph"];
         if(gfx.saveFramePng("evidence/"+names[rigUi.proof]+".png")) {

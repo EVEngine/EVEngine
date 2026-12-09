@@ -2,14 +2,16 @@
 
 #include <cstddef>
 #include <functional>
+#include <memory>
 #include <span>
+#include <string>
+#include "animation/AnimSkeleton.h"
 #include "common/Export.h"
 #include "common/Result.h"
 
 namespace eve::animation {
 class AnimClip;
-class AnimSkeleton;
-/** @brief Atomically replace a clip from the little-endian eve.animation-tracks/1 format (EVAC, version 1).
+/** @brief Atomically replace a clip from EVAC v1 tracks or EVANIM v1 cooked clip bytes.
  * @param destination Borrowed existing clip; unchanged on rejection, owns decoded tracks on success.
  * @param bytes Borrowed complete encoded bytes, valid for this synchronous call only; never retained.
  * @param skeleton Borrowed bone-name mapping, valid for this call; never retained.
@@ -21,6 +23,28 @@ class AnimSkeleton;
 [[nodiscard]] EVENGINE_API_WORLD eve::Result<void> loadAnimationTracks(AnimClip&                  destination,
                                                                        std::span<const std::byte> bytes,
                                                                        const AnimSkeleton&        skeleton);
+
+/**
+ * @brief Decode an owning skeleton from an admitted eve.skeleton/1 bulk payload.
+ * @param bytes Borrowed immutable EVSKEL v1 bytes for this synchronous call.
+ * @thread Reentrant. No references to the input are retained.
+ * @cost Linear in encoded bone data plus name validation.
+ */
+[[nodiscard]] EVENGINE_API_WORLD Result<std::unique_ptr<AnimSkeleton>> decodeCookedSkeleton(
+    std::span<const std::byte> bytes);
+
+/**
+ * @brief Atomically load an eve.animation-clip/1 EVANIM bulk payload.
+ * @param destination Borrowed clip, updated only on complete success.
+ * @param bytes Borrowed bytes for this synchronous call.
+ * @param skeleton Borrowed skeleton resolved from the clip's declared dependency. Track IDs are bone indices.
+ * @param name Owning clip name from the asset definition.
+ * @thread Owner animation thread, outside sampling.
+ * @cost Linear in decoded track and marker data.
+ */
+[[nodiscard]] EVENGINE_API_WORLD Result<void> loadCookedAnimationClip(AnimClip&                  destination,
+                                                                      std::span<const std::byte> bytes,
+                                                                      const AnimSkeleton& skeleton, std::string name);
 
 /** @brief One synchronous borrowed batch input; destination and bytes must outlive the call. */
 struct AnimationTrackInput {

@@ -99,6 +99,33 @@ Result<void>  ControlRigEditor::restore(const Value& value) {
     if (!decoded.ok()) return Result<void>::failure(decoded.status());
     return replace(decoded.value());
 }
+Result<Value> ControlRigEditor::solveDiagnostics() const {
+    if (!impl_->rig) return failure<Value>("uninitialized rig");
+    animation::AnimPose output;
+    auto                measured = impl_->rig->evaluateWithDiagnostics(impl_->playhead, impl_->input, output);
+    if (!measured.ok()) return Result<Value>::failure(measured.status());
+    const auto position = [](const animation::TransformTRS& t) { return Value::array({t.px, t.py, t.pz}); };
+    const auto rotation = [](const animation::TransformTRS& t) { return Value::array({t.qx, t.qy, t.qz, t.qw}); };
+    auto       steps    = Value::array({});
+    for (const auto& step : measured.value()) {
+        auto goals = Value::array({});
+        for (const auto& goal : step.goals)
+            goals.pushBack(Value::object({{"control", goal.control},
+                                          {"bone", goal.bone},
+                                          {"target", position(goal.target)},
+                                          {"actual", position(goal.actual)},
+                                          {"targetRotation", rotation(goal.target)},
+                                          {"actualRotation", rotation(goal.actual)},
+                                          {"positionError", goal.positionError},
+                                          {"rotationErrorRadians", goal.rotationErrorRadians}}));
+        steps.pushBack(Value::object({{"node", step.node},
+                                      {"iterations", step.iterations},
+                                      {"microseconds", step.microseconds},
+                                      {"goals", std::move(goals)}}));
+    }
+    return Result<Value>::success(std::move(steps));
+}
+
 Result<void> ControlRigEditor::seek(double seconds) {
     if (!impl_->rig || !std::isfinite(seconds)) return failure<void>("invalid time or uninitialized rig");
     const double time      = std::clamp(seconds, 0.0, duration());

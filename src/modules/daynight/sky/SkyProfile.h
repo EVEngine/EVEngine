@@ -10,10 +10,11 @@ class Value;
 }
 namespace eve::graphics {
 struct SkyAtmosphereParameters;
+struct SkyCelestialLayer;
 }
 namespace eve::daynight {
 struct SkyRuntimeSettings;
-/** @brief Immutable validated atmospheric sky profile, schema eve.sky-profile versions 1 through 6.
+/** @brief Immutable validated atmospheric sky profile, schema eve.sky-profile versions 1 through 7.
  * @details Decode
  * owns all data and rejects unknown/missing fields and unsupported versions/modes. Version 2 adds analytic background
  * height fog. Version 1 is explicitly migrated with fog disabled, preserving its original linear sky output. Version 3
@@ -21,6 +22,7 @@ struct SkyRuntimeSettings;
  * versions 1 through 3 migrate with zero cloud speed, preserving frozen source phase.
  * Version 5 adds directional fog fading. Version 6 requires an explicit uint32 proceduralSeed; null wispsAsset
  * selects procedural-v1, while a nonempty path selects strict external loading without automatic recovery.
+ * Version 7 adds an independent celestial layer and can explicitly omit wisps.
  * Asset I/O occurs during
  * preparation, after profile decode. This is not a full UDS preset or a simulation save.
  * @thread Concurrent
@@ -40,6 +42,11 @@ public:
     /** @brief Borrow optional VFS wisps manifest path; empty for versions 1/2 or explicitly selected procedural assets.
      */
     [[nodiscard]] const std::string& wispsAsset() const noexcept;
+
+    [[nodiscard]] const graphics::SkyCelestialLayer* celestial() const noexcept;
+    [[nodiscard]] const std::string&                 starMapPath() const noexcept;
+    [[nodiscard]] uint32_t                           starMapWidth() const noexcept;
+    [[nodiscard]] uint32_t                           starMapHeight() const noexcept;
 
 private:
     struct Impl;

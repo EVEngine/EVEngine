@@ -7,85 +7,85 @@
 
 ## AnimClip
 
-- `getSampleRate()` → `float`；[绑定实现 L117](../../../../src/modules/animation/AnimationClipBindings.cpp#L117)。
+- `getSampleRate()` → `float`；[绑定实现 L140](../../../../src/modules/animation/AnimationClipBindings.cpp#L140)。
 
 ## AnimLattice
 
-- `bindModel(model: ModelData, meshIndex: int)` → `void`；[绑定实现 L887](../../../../src/modules/animation/Animation.cpp#L887)。
-- `bindPositionsFromArray(arr: Array<dynamic>)` → `void`；[绑定实现 L888](../../../../src/modules/animation/Animation.cpp#L888)。
-- `clearBind()` → `void`；[绑定实现 L890](../../../../src/modules/animation/Animation.cpp#L890)。
-- `getDeformedNormals()` → `Array<dynamic>`；[绑定实现 L911](../../../../src/modules/animation/Animation.cpp#L911)。
-- `getDeformedPositionX(vertexIndex: int)` → `float`；[绑定实现 L907](../../../../src/modules/animation/Animation.cpp#L907)。
-- `getDeformedPositionY(vertexIndex: int)` → `float`；[绑定实现 L908](../../../../src/modules/animation/Animation.cpp#L908)。
-- `getDeformedPositionZ(vertexIndex: int)` → `float`；[绑定实现 L909](../../../../src/modules/animation/Animation.cpp#L909)。
-- `getDeformedPositions()` → `Array<dynamic>`；[绑定实现 L910](../../../../src/modules/animation/Animation.cpp#L910)。
-- `getPointOffsetX(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L884](../../../../src/modules/animation/Animation.cpp#L884)。
-- `getPointOffsetY(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L885](../../../../src/modules/animation/Animation.cpp#L885)。
-- `getPointOffsetZ(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L886](../../../../src/modules/animation/Animation.cpp#L886)。
-- `getPointScaleX(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L881](../../../../src/modules/animation/Animation.cpp#L881)。
-- `getPointScaleY(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L882](../../../../src/modules/animation/Animation.cpp#L882)。
-- `getPointScaleZ(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L883](../../../../src/modules/animation/Animation.cpp#L883)。
-- `hasDeformedNormals()` → `bool`；[绑定实现 L906](../../../../src/modules/animation/Animation.cpp#L906)。
-- `hasDeformedPositions()` → `bool`；[绑定实现 L905](../../../../src/modules/animation/Animation.cpp#L905)。
-- `updateDeformedNormalsFromArray(posArr: Array<dynamic>, nrmArr: Array<dynamic>)` → `bool`；[绑定实现 L901](../../../../src/modules/animation/Animation.cpp#L901)。
-- `updateDeformedPositions(inPosXYZ: Array<dynamic>)` → `bool`；[绑定实现 L895](../../../../src/modules/animation/Animation.cpp#L895)。
-- `updateDeformedPositionsFromArray(arr: Array<dynamic>)` → `bool`；[绑定实现 L898](../../../../src/modules/animation/Animation.cpp#L898)。
+- `bindModel(model: ModelData, meshIndex: int)` → `void`；[绑定实现 L918](../../../../src/modules/animation/Animation.cpp#L918)。
+- `bindPositionsFromArray(arr: Array<dynamic>)` → `void`；[绑定实现 L920](../../../../src/modules/animation/Animation.cpp#L920)。
+- `clearBind()` → `void`；[绑定实现 L922](../../../../src/modules/animation/Animation.cpp#L922)。
+- `getDeformedNormals()` → `Array<dynamic>`；[绑定实现 L943](../../../../src/modules/animation/Animation.cpp#L943)。
+- `getDeformedPositionX(vertexIndex: int)` → `float`；[绑定实现 L939](../../../../src/modules/animation/Animation.cpp#L939)。
+- `getDeformedPositionY(vertexIndex: int)` → `float`；[绑定实现 L940](../../../../src/modules/animation/Animation.cpp#L940)。
+- `getDeformedPositionZ(vertexIndex: int)` → `float`；[绑定实现 L941](../../../../src/modules/animation/Animation.cpp#L941)。
+- `getDeformedPositions()` → `Array<dynamic>`；[绑定实现 L942](../../../../src/modules/animation/Animation.cpp#L942)。
+- `getPointOffsetX(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L914](../../../../src/modules/animation/Animation.cpp#L914)。
+- `getPointOffsetY(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L915](../../../../src/modules/animation/Animation.cpp#L915)。
+- `getPointOffsetZ(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L916](../../../../src/modules/animation/Animation.cpp#L916)。
+- `getPointScaleX(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L911](../../../../src/modules/animation/Animation.cpp#L911)。
+- `getPointScaleY(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L912](../../../../src/modules/animation/Animation.cpp#L912)。
+- `getPointScaleZ(ix: int, iy: int, iz: int)` → `float`；[绑定实现 L913](../../../../src/modules/animation/Animation.cpp#L913)。
+- `hasDeformedNormals()` → `bool`；[绑定实现 L938](../../../../src/modules/animation/Animation.cpp#L938)。
+- `hasDeformedPositions()` → `bool`；[绑定实现 L937](../../../../src/modules/animation/Animation.cpp#L937)。
+- `updateDeformedNormalsFromArray(posArr: Array<dynamic>, nrmArr: Array<dynamic>)` → `bool`；[绑定实现 L933](../../../../src/modules/animation/Animation.cpp#L933)。
+- `updateDeformedPositions(inPosXYZ: Array<dynamic>)` → `bool`；[绑定实现 L927](../../../../src/modules/animation/Animation.cpp#L927)。
+- `updateDeformedPositionsFromArray(arr: Array<dynamic>)` → `bool`；[绑定实现 L930](../../../../src/modules/animation/Animation.cpp#L930)。
 
 ## AnimPlayer
 
-- `getTime()` → `float`；[绑定实现 L51](../../../../src/modules/animation/AnimationPlayerBindings.cpp#L51)。
-- `isPlaying()` → `bool`；[绑定实现 L54](../../../../src/modules/animation/AnimationPlayerBindings.cpp#L54)。
+- `getTime()` → `float`；[绑定实现 L64](../../../../src/modules/animation/AnimationPlayerBindings.cpp#L64)。
+- `isPlaying()` → `bool`；[绑定实现 L67](../../../../src/modules/animation/AnimationPlayerBindings.cpp#L67)。
 
 ## AnimPose
 
-- `getLocalPositionX(boneIndex: int)` → `float`；[绑定实现 L774](../../../../src/modules/animation/Animation.cpp#L774)。
-- `getLocalPositionY(boneIndex: int)` → `float`；[绑定实现 L775](../../../../src/modules/animation/Animation.cpp#L775)。
-- `getLocalPositionZ(boneIndex: int)` → `float`；[绑定实现 L776](../../../../src/modules/animation/Animation.cpp#L776)。
-- `getLocalRotationW(boneIndex: int)` → `float`；[绑定实现 L780](../../../../src/modules/animation/Animation.cpp#L780)。
-- `getLocalRotationX(boneIndex: int)` → `float`；[绑定实现 L777](../../../../src/modules/animation/Animation.cpp#L777)。
-- `getLocalRotationY(boneIndex: int)` → `float`；[绑定实现 L778](../../../../src/modules/animation/Animation.cpp#L778)。
-- `getLocalRotationZ(boneIndex: int)` → `float`；[绑定实现 L779](../../../../src/modules/animation/Animation.cpp#L779)。
-- `getLocalScaleX(boneIndex: int)` → `float`；[绑定实现 L781](../../../../src/modules/animation/Animation.cpp#L781)。
-- `getLocalScaleY(boneIndex: int)` → `float`；[绑定实现 L782](../../../../src/modules/animation/Animation.cpp#L782)。
-- `getLocalScaleZ(boneIndex: int)` → `float`；[绑定实现 L783](../../../../src/modules/animation/Animation.cpp#L783)。
-- `setLocalRotation(boneIndex: int, x: float, y: float, z: float, w: float)` → `void`；[绑定实现 L772](../../../../src/modules/animation/Animation.cpp#L772)。
-- `setLocalScale(boneIndex: int, x: float, y: float, z: float)` → `void`；[绑定实现 L773](../../../../src/modules/animation/Animation.cpp#L773)。
+- `getLocalPositionX(boneIndex: int)` → `float`；[绑定实现 L801](../../../../src/modules/animation/Animation.cpp#L801)。
+- `getLocalPositionY(boneIndex: int)` → `float`；[绑定实现 L802](../../../../src/modules/animation/Animation.cpp#L802)。
+- `getLocalPositionZ(boneIndex: int)` → `float`；[绑定实现 L803](../../../../src/modules/animation/Animation.cpp#L803)。
+- `getLocalRotationW(boneIndex: int)` → `float`；[绑定实现 L807](../../../../src/modules/animation/Animation.cpp#L807)。
+- `getLocalRotationX(boneIndex: int)` → `float`；[绑定实现 L804](../../../../src/modules/animation/Animation.cpp#L804)。
+- `getLocalRotationY(boneIndex: int)` → `float`；[绑定实现 L805](../../../../src/modules/animation/Animation.cpp#L805)。
+- `getLocalRotationZ(boneIndex: int)` → `float`；[绑定实现 L806](../../../../src/modules/animation/Animation.cpp#L806)。
+- `getLocalScaleX(boneIndex: int)` → `float`；[绑定实现 L808](../../../../src/modules/animation/Animation.cpp#L808)。
+- `getLocalScaleY(boneIndex: int)` → `float`；[绑定实现 L809](../../../../src/modules/animation/Animation.cpp#L809)。
+- `getLocalScaleZ(boneIndex: int)` → `float`；[绑定实现 L810](../../../../src/modules/animation/Animation.cpp#L810)。
+- `setLocalRotation(boneIndex: int, x: float, y: float, z: float, w: float)` → `void`；[绑定实现 L799](../../../../src/modules/animation/Animation.cpp#L799)。
+- `setLocalScale(boneIndex: int, x: float, y: float, z: float)` → `void`；[绑定实现 L800](../../../../src/modules/animation/Animation.cpp#L800)。
 
 ## AnimSkin
 
-- `getInfluenceCount()` → `int`；[绑定实现 L831](../../../../src/modules/animation/Animation.cpp#L831)。
-- `getSkinnedPositionY(vertexIndex: int)` → `float`；[绑定实现 L848](../../../../src/modules/animation/Animation.cpp#L848)。
-- `getSkinnedPositionZ(vertexIndex: int)` → `float`；[绑定实现 L849](../../../../src/modules/animation/Animation.cpp#L849)。
+- `getInfluenceCount()` → `int`；[绑定实现 L861](../../../../src/modules/animation/Animation.cpp#L861)。
+- `getSkinnedPositionY(vertexIndex: int)` → `float`；[绑定实现 L878](../../../../src/modules/animation/Animation.cpp#L878)。
+- `getSkinnedPositionZ(vertexIndex: int)` → `float`；[绑定实现 L879](../../../../src/modules/animation/Animation.cpp#L879)。
 
 ## AnimStateMachine
 
-- `getBool(name: string)` → `bool`；[绑定实现 L996](../../../../src/modules/animation/Animation.cpp#L996)。
-- `getCurrentState()` → `string`；[绑定实现 L985](../../../../src/modules/animation/Animation.cpp#L985)。
-- `getFloat(name: string)` → `float`；[绑定实现 L994](../../../../src/modules/animation/Animation.cpp#L994)。
-- `getStateCount()` → `int`；[绑定实现 L986](../../../../src/modules/animation/Animation.cpp#L986)。
-- `getStateTime()` → `float`；[绑定实现 L1000](../../../../src/modules/animation/Animation.cpp#L1000)。
-- `hasState(name: string)` → `bool`；[绑定实现 L984](../../../../src/modules/animation/Animation.cpp#L984)。
-- `isBlending()` → `bool`；[绑定实现 L1001](../../../../src/modules/animation/Animation.cpp#L1001)。
-- `resetTrigger(name: string)` → `void`；[绑定实现 L998](../../../../src/modules/animation/Animation.cpp#L998)。
-- `setHasExitTime(transitionId: int, enabled: bool)` → `void`；[绑定实现 L992](../../../../src/modules/animation/Animation.cpp#L992)。
+- `getBool(name: string)` → `bool`；[绑定实现 L1034](../../../../src/modules/animation/Animation.cpp#L1034)。
+- `getCurrentState()` → `string`；[绑定实现 L1023](../../../../src/modules/animation/Animation.cpp#L1023)。
+- `getFloat(name: string)` → `float`；[绑定实现 L1032](../../../../src/modules/animation/Animation.cpp#L1032)。
+- `getStateCount()` → `int`；[绑定实现 L1024](../../../../src/modules/animation/Animation.cpp#L1024)。
+- `getStateTime()` → `float`；[绑定实现 L1038](../../../../src/modules/animation/Animation.cpp#L1038)。
+- `hasState(name: string)` → `bool`；[绑定实现 L1019](../../../../src/modules/animation/Animation.cpp#L1019)。
+- `isBlending()` → `bool`；[绑定实现 L1039](../../../../src/modules/animation/Animation.cpp#L1039)。
+- `resetTrigger(name: string)` → `void`；[绑定实现 L1036](../../../../src/modules/animation/Animation.cpp#L1036)。
+- `setHasExitTime(transitionId: int, enabled: bool)` → `void`；[绑定实现 L1030](../../../../src/modules/animation/Animation.cpp#L1030)。
 
 ## AnimTrail
 
-- `getColorA()` → `float`；[绑定实现 L1132](../../../../src/modules/animation/Animation.cpp#L1132)。
-- `getColorB()` → `float`；[绑定实现 L1131](../../../../src/modules/animation/Animation.cpp#L1131)。
-- `getColorG()` → `float`；[绑定实现 L1130](../../../../src/modules/animation/Animation.cpp#L1130)。
-- `getColorR()` → `float`；[绑定实现 L1129](../../../../src/modules/animation/Animation.cpp#L1129)。
-- `getDrawOffsetX()` → `float`；[绑定实现 L1141](../../../../src/modules/animation/Animation.cpp#L1141)。
-- `getDrawOffsetY()` → `float`；[绑定实现 L1142](../../../../src/modules/animation/Animation.cpp#L1142)。
-- `getDrawScaleX()` → `float`；[绑定实现 L1138](../../../../src/modules/animation/Animation.cpp#L1138)。
-- `getDrawScaleY()` → `float`；[绑定实现 L1139](../../../../src/modules/animation/Animation.cpp#L1139)。
-- `getPointX(index: int)` → `float`；[绑定实现 L1150](../../../../src/modules/animation/Animation.cpp#L1150)。
-- `getPointY(index: int)` → `float`；[绑定实现 L1151](../../../../src/modules/animation/Animation.cpp#L1151)。
-- `getPointZ(index: int)` → `float`；[绑定实现 L1152](../../../../src/modules/animation/Animation.cpp#L1152)。
+- `getColorA()` → `float`；[绑定实现 L1170](../../../../src/modules/animation/Animation.cpp#L1170)。
+- `getColorB()` → `float`；[绑定实现 L1169](../../../../src/modules/animation/Animation.cpp#L1169)。
+- `getColorG()` → `float`；[绑定实现 L1168](../../../../src/modules/animation/Animation.cpp#L1168)。
+- `getColorR()` → `float`；[绑定实现 L1167](../../../../src/modules/animation/Animation.cpp#L1167)。
+- `getDrawOffsetX()` → `float`；[绑定实现 L1179](../../../../src/modules/animation/Animation.cpp#L1179)。
+- `getDrawOffsetY()` → `float`；[绑定实现 L1180](../../../../src/modules/animation/Animation.cpp#L1180)。
+- `getDrawScaleX()` → `float`；[绑定实现 L1176](../../../../src/modules/animation/Animation.cpp#L1176)。
+- `getDrawScaleY()` → `float`；[绑定实现 L1177](../../../../src/modules/animation/Animation.cpp#L1177)。
+- `getPointX(index: int)` → `float`；[绑定实现 L1188](../../../../src/modules/animation/Animation.cpp#L1188)。
+- `getPointY(index: int)` → `float`；[绑定实现 L1189](../../../../src/modules/animation/Animation.cpp#L1189)。
+- `getPointZ(index: int)` → `float`；[绑定实现 L1190](../../../../src/modules/animation/Animation.cpp#L1190)。
 
 ## DynamicBoneSolver
 
-- `setColliderCenter(index: int, x: float, y: float, z: float)` → `void`；[绑定实现 L1091](../../../../src/modules/animation/Animation.cpp#L1091)。
+- `setColliderCenter(index: int, x: float, y: float, z: float)` → `void`；[绑定实现 L1129](../../../../src/modules/animation/Animation.cpp#L1129)。
 
 ## MotionDatabase
 
@@ -116,65 +116,65 @@
 
 ## SpineAnim
 
-- `getAtlas()` → `SpineAtlas`；[绑定实现 L1319](../../../../src/modules/animation/Animation.cpp#L1319)。
-- `getDrawSlotHeight(index: int)` → `float`；[绑定实现 L1357](../../../../src/modules/animation/Animation.cpp#L1357)。
-- `getDrawSlotRegion(index: int)` → `string`；[绑定实现 L1359](../../../../src/modules/animation/Animation.cpp#L1359)。
-- `getDrawSlotRotation(index: int)` → `float`；[绑定实现 L1358](../../../../src/modules/animation/Animation.cpp#L1358)。
-- `getDrawSlotWidth(index: int)` → `float`；[绑定实现 L1356](../../../../src/modules/animation/Animation.cpp#L1356)。
-- `getDrawSlotY(index: int)` → `float`；[绑定实现 L1355](../../../../src/modules/animation/Animation.cpp#L1355)。
-- `getFlipY()` → `bool`；[绑定实现 L1334](../../../../src/modules/animation/Animation.cpp#L1334)。
-- `getPageTexture(pageIndex: int)` → `Texture`；[绑定实现 L1322](../../../../src/modules/animation/Animation.cpp#L1322)。
-- `getScaleX()` → `float`；[绑定实现 L1339](../../../../src/modules/animation/Animation.cpp#L1339)。
-- `getScaleY()` → `float`；[绑定实现 L1340](../../../../src/modules/animation/Animation.cpp#L1340)。
-- `getTime()` → `float`；[绑定实现 L1330](../../../../src/modules/animation/Animation.cpp#L1330)。
-- `isPlaying()` → `bool`；[绑定实现 L1344](../../../../src/modules/animation/Animation.cpp#L1344)。
+- `getAtlas()` → `SpineAtlas`；[绑定实现 L1357](../../../../src/modules/animation/Animation.cpp#L1357)。
+- `getDrawSlotHeight(index: int)` → `float`；[绑定实现 L1395](../../../../src/modules/animation/Animation.cpp#L1395)。
+- `getDrawSlotRegion(index: int)` → `string`；[绑定实现 L1397](../../../../src/modules/animation/Animation.cpp#L1397)。
+- `getDrawSlotRotation(index: int)` → `float`；[绑定实现 L1396](../../../../src/modules/animation/Animation.cpp#L1396)。
+- `getDrawSlotWidth(index: int)` → `float`；[绑定实现 L1394](../../../../src/modules/animation/Animation.cpp#L1394)。
+- `getDrawSlotY(index: int)` → `float`；[绑定实现 L1393](../../../../src/modules/animation/Animation.cpp#L1393)。
+- `getFlipY()` → `bool`；[绑定实现 L1372](../../../../src/modules/animation/Animation.cpp#L1372)。
+- `getPageTexture(pageIndex: int)` → `Texture`；[绑定实现 L1360](../../../../src/modules/animation/Animation.cpp#L1360)。
+- `getScaleX()` → `float`；[绑定实现 L1377](../../../../src/modules/animation/Animation.cpp#L1377)。
+- `getScaleY()` → `float`；[绑定实现 L1378](../../../../src/modules/animation/Animation.cpp#L1378)。
+- `getTime()` → `float`；[绑定实现 L1368](../../../../src/modules/animation/Animation.cpp#L1368)。
+- `isPlaying()` → `bool`；[绑定实现 L1382](../../../../src/modules/animation/Animation.cpp#L1382)。
 
 ## SpineAtlas
 
-- `getPageCount()` → `int`；[绑定实现 L1255](../../../../src/modules/animation/Animation.cpp#L1255)。
-- `getPageHeight(pageIndex: int)` → `int`；[绑定实现 L1258](../../../../src/modules/animation/Animation.cpp#L1258)。
-- `getPageName(pageIndex: int)` → `string`；[绑定实现 L1256](../../../../src/modules/animation/Animation.cpp#L1256)。
-- `getPageWidth(pageIndex: int)` → `int`；[绑定实现 L1257](../../../../src/modules/animation/Animation.cpp#L1257)。
-- `getRegionCount()` → `int`；[绑定实现 L1259](../../../../src/modules/animation/Animation.cpp#L1259)。
-- `getRegionHeight(index: int)` → `int`；[绑定实现 L1266](../../../../src/modules/animation/Animation.cpp#L1266)。
-- `getRegionName(index: int)` → `string`；[绑定实现 L1261](../../../../src/modules/animation/Animation.cpp#L1261)。
-- `getRegionPage(index: int)` → `int`；[绑定实现 L1262](../../../../src/modules/animation/Animation.cpp#L1262)。
-- `getRegionRotate(index: int)` → `bool`；[绑定实现 L1267](../../../../src/modules/animation/Animation.cpp#L1267)。
-- `getRegionWidth(index: int)` → `int`；[绑定实现 L1265](../../../../src/modules/animation/Animation.cpp#L1265)。
-- `getRegionX(index: int)` → `int`；[绑定实现 L1263](../../../../src/modules/animation/Animation.cpp#L1263)。
-- `getRegionY(index: int)` → `int`；[绑定实现 L1264](../../../../src/modules/animation/Animation.cpp#L1264)。
+- `getPageCount()` → `int`；[绑定实现 L1293](../../../../src/modules/animation/Animation.cpp#L1293)。
+- `getPageHeight(pageIndex: int)` → `int`；[绑定实现 L1296](../../../../src/modules/animation/Animation.cpp#L1296)。
+- `getPageName(pageIndex: int)` → `string`；[绑定实现 L1294](../../../../src/modules/animation/Animation.cpp#L1294)。
+- `getPageWidth(pageIndex: int)` → `int`；[绑定实现 L1295](../../../../src/modules/animation/Animation.cpp#L1295)。
+- `getRegionCount()` → `int`；[绑定实现 L1297](../../../../src/modules/animation/Animation.cpp#L1297)。
+- `getRegionHeight(index: int)` → `int`；[绑定实现 L1304](../../../../src/modules/animation/Animation.cpp#L1304)。
+- `getRegionName(index: int)` → `string`；[绑定实现 L1299](../../../../src/modules/animation/Animation.cpp#L1299)。
+- `getRegionPage(index: int)` → `int`；[绑定实现 L1300](../../../../src/modules/animation/Animation.cpp#L1300)。
+- `getRegionRotate(index: int)` → `bool`；[绑定实现 L1305](../../../../src/modules/animation/Animation.cpp#L1305)。
+- `getRegionWidth(index: int)` → `int`；[绑定实现 L1303](../../../../src/modules/animation/Animation.cpp#L1303)。
+- `getRegionX(index: int)` → `int`；[绑定实现 L1301](../../../../src/modules/animation/Animation.cpp#L1301)。
+- `getRegionY(index: int)` → `int`；[绑定实现 L1302](../../../../src/modules/animation/Animation.cpp#L1302)。
 
 ## SpineSkeleton
 
-- `getBoneWorldRotation(index: int)` → `float`；[绑定实现 L1310](../../../../src/modules/animation/Animation.cpp#L1310)。
-- `getBoneWorldX(index: int)` → `float`；[绑定实现 L1308](../../../../src/modules/animation/Animation.cpp#L1308)。
-- `getBoneWorldY(index: int)` → `float`；[绑定实现 L1309](../../../../src/modules/animation/Animation.cpp#L1309)。
-- `getData()` → `SpineSkeletonData`；[绑定实现 L1302](../../../../src/modules/animation/Animation.cpp#L1302)。
-- `setSlotAttachmentName(slotIndex: int, name: string)` → `void`；[绑定实现 L1313](../../../../src/modules/animation/Animation.cpp#L1313)。
+- `getBoneWorldRotation(index: int)` → `float`；[绑定实现 L1348](../../../../src/modules/animation/Animation.cpp#L1348)。
+- `getBoneWorldX(index: int)` → `float`；[绑定实现 L1346](../../../../src/modules/animation/Animation.cpp#L1346)。
+- `getBoneWorldY(index: int)` → `float`；[绑定实现 L1347](../../../../src/modules/animation/Animation.cpp#L1347)。
+- `getData()` → `SpineSkeletonData`；[绑定实现 L1340](../../../../src/modules/animation/Animation.cpp#L1340)。
+- `setSlotAttachmentName(slotIndex: int, name: string)` → `void`；[绑定实现 L1351](../../../../src/modules/animation/Animation.cpp#L1351)。
 
 ## SpineSkeletonData
 
-- `findSkin(name: string)` → `int`；[绑定实现 L1292](../../../../src/modules/animation/Animation.cpp#L1292)。
-- `getAnimationCount()` → `int`；[绑定实现 L1294](../../../../src/modules/animation/Animation.cpp#L1294)。
-- `getAnimationName(index: int)` → `string`；[绑定实现 L1296](../../../../src/modules/animation/Animation.cpp#L1296)。
-- `getBoneParent(index: int)` → `int`；[绑定实现 L1286](../../../../src/modules/animation/Animation.cpp#L1286)。
-- `getSkinCount()` → `int`；[绑定实现 L1291](../../../../src/modules/animation/Animation.cpp#L1291)。
-- `getSkinName(index: int)` → `string`；[绑定实现 L1293](../../../../src/modules/animation/Animation.cpp#L1293)。
-- `getSlotBone(index: int)` → `int`；[绑定实现 L1290](../../../../src/modules/animation/Animation.cpp#L1290)。
-- `getSlotName(index: int)` → `string`；[绑定实现 L1289](../../../../src/modules/animation/Animation.cpp#L1289)。
-- `getSpineVersion()` → `string`；[绑定实现 L1282](../../../../src/modules/animation/Animation.cpp#L1282)。
+- `findSkin(name: string)` → `int`；[绑定实现 L1330](../../../../src/modules/animation/Animation.cpp#L1330)。
+- `getAnimationCount()` → `int`；[绑定实现 L1332](../../../../src/modules/animation/Animation.cpp#L1332)。
+- `getAnimationName(index: int)` → `string`；[绑定实现 L1334](../../../../src/modules/animation/Animation.cpp#L1334)。
+- `getBoneParent(index: int)` → `int`；[绑定实现 L1324](../../../../src/modules/animation/Animation.cpp#L1324)。
+- `getSkinCount()` → `int`；[绑定实现 L1329](../../../../src/modules/animation/Animation.cpp#L1329)。
+- `getSkinName(index: int)` → `string`；[绑定实现 L1331](../../../../src/modules/animation/Animation.cpp#L1331)。
+- `getSlotBone(index: int)` → `int`；[绑定实现 L1328](../../../../src/modules/animation/Animation.cpp#L1328)。
+- `getSlotName(index: int)` → `string`；[绑定实现 L1327](../../../../src/modules/animation/Animation.cpp#L1327)。
+- `getSpineVersion()` → `string`；[绑定实现 L1320](../../../../src/modules/animation/Animation.cpp#L1320)。
 
 ## SpriteAnim
 
-- `getBoundQuad()` → `Quad`；[绑定实现 L1238](../../../../src/modules/animation/Animation.cpp#L1238)。
-- `getClipFrame()` → `int`；[绑定实现 L1234](../../../../src/modules/animation/Animation.cpp#L1234)。
-- `getTime()` → `float`；[绑定实现 L1224](../../../../src/modules/animation/Animation.cpp#L1224)。
-- `isPlaying()` → `bool`；[绑定实现 L1227](../../../../src/modules/animation/Animation.cpp#L1227)。
-- `unbindQuad()` → `void`；[绑定实现 L1237](../../../../src/modules/animation/Animation.cpp#L1237)。
+- `getBoundQuad()` → `Quad`；[绑定实现 L1276](../../../../src/modules/animation/Animation.cpp#L1276)。
+- `getClipFrame()` → `int`；[绑定实现 L1272](../../../../src/modules/animation/Animation.cpp#L1272)。
+- `getTime()` → `float`；[绑定实现 L1262](../../../../src/modules/animation/Animation.cpp#L1262)。
+- `isPlaying()` → `bool`；[绑定实现 L1265](../../../../src/modules/animation/Animation.cpp#L1265)。
+- `unbindQuad()` → `void`；[绑定实现 L1275](../../../../src/modules/animation/Animation.cpp#L1275)。
 
 ## SpriteClip
 
-- `getFrameDuration(index: int)` → `float`；[绑定实现 L1195](../../../../src/modules/animation/Animation.cpp#L1195)。
+- `getFrameDuration(index: int)` → `float`；[绑定实现 L1233](../../../../src/modules/animation/Animation.cpp#L1233)。
 
 ## 接收者见绑定源码
 

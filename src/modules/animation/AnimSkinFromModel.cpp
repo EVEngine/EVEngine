@@ -56,6 +56,7 @@ AnimSkin* AnimSkin::fromModel(const model3d::ModelData* model, int meshIndex, co
     }
 
     auto* skin         = new AnimSkin();
+    skin->topologyFingerprint_ = skeleton->topologyFingerprint();
     skin->vertexCount_ = static_cast<int>(mesh->mNumVertices);
     skin->bindPos_.resize(static_cast<size_t>(skin->vertexCount_) * 3u);
     for (int v = 0; v < skin->vertexCount_; ++v) {
