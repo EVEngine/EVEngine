@@ -7,41 +7,38 @@
 
 ## TransactionEvent
 
-- `getDetail()` → `dynamic`；[绑定实现 L789](../../../../src/modules/transaction/Transaction.cpp#L789)。
-- `getOperationId()` → `dynamic`；[绑定实现 L787](../../../../src/modules/transaction/Transaction.cpp#L787)。
-- `getSequence()` → `dynamic`；[绑定实现 L785](../../../../src/modules/transaction/Transaction.cpp#L785)。
-- `getTransactionId()` → `dynamic`；[绑定实现 L786](../../../../src/modules/transaction/Transaction.cpp#L786)。
-- `getType()` → `dynamic`；[绑定实现 L788](../../../../src/modules/transaction/Transaction.cpp#L788)。
+- `getDetail()` → `dynamic`；[绑定实现 L776](../../../../src/modules/transaction/Transaction.cpp#L776)。
+- `getOperationId()` → `dynamic`；[绑定实现 L774](../../../../src/modules/transaction/Transaction.cpp#L774)。
+- `getTransactionId()` → `dynamic`；[绑定实现 L773](../../../../src/modules/transaction/Transaction.cpp#L773)。
+- `getType()` → `dynamic`；[绑定实现 L775](../../../../src/modules/transaction/Transaction.cpp#L775)。
 
 ## TransactionLedger
 
-- `count()` → `int`；[绑定实现 L882](../../../../src/modules/transaction/Transaction.cpp#L882)。
+- `count()` → `int`；[绑定实现 L869](../../../../src/modules/transaction/Transaction.cpp#L869)。
 
 ## TransactionOperation
 
-- `getError()` → `dynamic`；[绑定实现 L782](../../../../src/modules/transaction/Transaction.cpp#L782)。
-- `getId()` → `dynamic`；[绑定实现 L776](../../../../src/modules/transaction/Transaction.cpp#L776)。
-- `getPayload()` → `dynamic`；[绑定实现 L779](../../../../src/modules/transaction/Transaction.cpp#L779)。
-- `getTarget()` → `dynamic`；[绑定实现 L778](../../../../src/modules/transaction/Transaction.cpp#L778)。
-- `isChecked()` → `dynamic`；[绑定实现 L780](../../../../src/modules/transaction/Transaction.cpp#L780)。
-- `isValid()` → `dynamic`；[绑定实现 L781](../../../../src/modules/transaction/Transaction.cpp#L781)。
+- `getError()` → `dynamic`；[绑定实现 L769](../../../../src/modules/transaction/Transaction.cpp#L769)。
+- `getId()` → `dynamic`；[绑定实现 L763](../../../../src/modules/transaction/Transaction.cpp#L763)。
+- `getPayload()` → `dynamic`；[绑定实现 L766](../../../../src/modules/transaction/Transaction.cpp#L766)。
+- `getTarget()` → `dynamic`；[绑定实现 L765](../../../../src/modules/transaction/Transaction.cpp#L765)。
+- `isChecked()` → `dynamic`；[绑定实现 L767](../../../../src/modules/transaction/Transaction.cpp#L767)。
+- `isValid()` → `dynamic`；[绑定实现 L768](../../../../src/modules/transaction/Transaction.cpp#L768)。
 
 ## TransactionPlan
 
-- `eventAt(i: int)` → `Event`；[绑定实现 L849](../../../../src/modules/transaction/Transaction.cpp#L849)。
-- `eventCount()` → `int`；[绑定实现 L848](../../../../src/modules/transaction/Transaction.cpp#L848)。
-- `fail(error: string)` → `dynamic`；[绑定实现 L834](../../../../src/modules/transaction/Transaction.cpp#L834)。
-- `findOperation(id: string)` → `Operation`；[绑定实现 L845](../../../../src/modules/transaction/Transaction.cpp#L845)。
-- `getCausation()` → `string`；[绑定实现 L795](../../../../src/modules/transaction/Transaction.cpp#L795)。
-- `getCorrelation()` → `string`；[绑定实现 L794](../../../../src/modules/transaction/Transaction.cpp#L794)。
-- `getError()` → `string`；[绑定实现 L841](../../../../src/modules/transaction/Transaction.cpp#L841)。
-- `getId()` → `string`；[绑定实现 L792](../../../../src/modules/transaction/Transaction.cpp#L792)。
-- `markInvalid(id: string, error: string)` → `dynamic`；[绑定实现 L806](../../../../src/modules/transaction/Transaction.cpp#L806)。
-- `operationCount()` → `int`；[绑定实现 L842](../../../../src/modules/transaction/Transaction.cpp#L842)。
+- `fail(error: string)` → `dynamic`；[绑定实现 L821](../../../../src/modules/transaction/Transaction.cpp#L821)。
+- `findOperation(id: string)` → `TransactionOperation`；[绑定实现 L832](../../../../src/modules/transaction/Transaction.cpp#L832)。
+- `getCausation()` → `string`；[绑定实现 L782](../../../../src/modules/transaction/Transaction.cpp#L782)。
+- `getCorrelation()` → `string`；[绑定实现 L781](../../../../src/modules/transaction/Transaction.cpp#L781)。
+- `getError()` → `string`；[绑定实现 L828](../../../../src/modules/transaction/Transaction.cpp#L828)。
+- `getId()` → `string`；[绑定实现 L779](../../../../src/modules/transaction/Transaction.cpp#L779)。
+- `markInvalid(id: string, error: string)` → `dynamic`；[绑定实现 L793](../../../../src/modules/transaction/Transaction.cpp#L793)。
+- `operationCount()` → `int`；[绑定实现 L829](../../../../src/modules/transaction/Transaction.cpp#L829)。
 
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L922](../../../../src/modules/transaction/Transaction.cpp#L922)。
+- `getName()` → `string`；[绑定实现 L911](../../../../src/modules/transaction/Transaction.cpp#L911)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，
