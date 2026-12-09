@@ -66,7 +66,7 @@ struct DecalInstance {
     graphics::Mesh* meshPatch = nullptr;
     static constexpr int kMeshLodCount = 4;
     std::array<graphics::Mesh*, kMeshLodCount> meshLods{};
-    [[nodiscard]] bool hasMeshLods() const;
+    [[nodiscard]] EVENGINE_API_WORLD bool hasMeshLods() const;
     uint8_t receiverMask = graphics::kAllDecalReceiverLayers;
     int sortOrder = 0;
     int creationId = 0;  // Stable across replacement of a live authoring generation.
