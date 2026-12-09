@@ -1054,7 +1054,13 @@ startup_frames <- 45;
 // One frame of the game loop. Returns false to stop (quit requested).
 // The desktop loop below calls this; the browser build returns to C++, which
 // drives it from emscripten_set_main_loop (requestAnimationFrame).
+// Resolve optional host hooks once. Platform callbacks continue while gameplay
+// is paused; no per-frame capability or module discovery is performed.
+local platform_pump = ("_platformPump" in eve) ? eve._platformPump : function() {};
+local platform_stop = ("_platformStop" in eve) ? eve._platformStop : function() {};
+
 eve_frame <- function() {
+    platform_pump();
     if (!("_startup_first_frame" in getroottable())) {
         getroottable()._startup_first_frame <- true;
         _startup_ms("first frame begins");
@@ -1165,6 +1171,7 @@ if (!("hostDrivesFrames" in eve) || !eve.hostDrivesFrames) {
     if (!editorHost) {
         while (eve_frame()) {
         }
+        platform_stop();
         eve_quit();
         win.close();
     }

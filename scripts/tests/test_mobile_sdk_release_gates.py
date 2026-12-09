@@ -93,6 +93,11 @@ class MobileSdkReleaseGateTests(unittest.TestCase):
         self.assertIn('if [ "$PLAT" = "ios" ]', self.sdk_test)
         self.assertIn("lipo -archs", self.sdk_test)
 
+    def test_android_consumer_uses_installed_toolchain_instead_of_runner_defaults(self) -> None:
+        reset = self.consumer_test.index("unset JAVA_HOME GRADLE_HOME")
+        install = self.consumer_test.index('"$EVE" get android')
+        self.assertLess(reset, install)
+
     def test_android_sdk_requires_sdl_runtime_at_install_and_consume_time(self) -> None:
         self.assertIn('foreach(_eve_required_lib IN ITEMS libSDL2.so)', self.sdk_install)
         self.assertIn('message(FATAL_ERROR', self.sdk_install)
