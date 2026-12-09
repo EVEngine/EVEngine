@@ -77,6 +77,7 @@ function buildManualChrome() {
     ui.end();
     ui.end();
     ui.end();
+    ui.setItemFlexGrow(1.0);
 
     ui.beginStatusBar("manual-status");
     ui.text(shell.status, "manual-status-text");

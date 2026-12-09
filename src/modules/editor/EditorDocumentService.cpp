@@ -59,7 +59,8 @@ Result<DocumentSnapshot> DocumentService::open(DocumentKey key, std::string titl
         document.snapshot.revision.saved  = stored.value().revision;
         document.snapshot.diskContentHash = stored.value().contentHash;
     } else if (stored.code() == EditorStatus::NotFound) {
-        document.content = std::move(initialContent);
+        document.content                = std::move(initialContent);
+        document.snapshot.revision.edit = 1;
     } else {
         return error(stored.code(), "editor.document.store-read", "Document store could not be read");
     }
@@ -97,15 +98,24 @@ Result<SaveTicket> DocumentService::requestSave(const DocumentId& document) {
 }
 
 Result<DocumentSnapshot> DocumentService::executeSave(const SaveTicket& ticket) {
-    auto pending  = pendingSaves_.find(ticket.id);
-    auto document = open_.find(ticket.document);
-    if (pending == pendingSaves_.end() || document == open_.end())
+    auto pending = pendingSaves_.find(ticket.id);
+    if (pending == pendingSaves_.end())
         return error(EditorStatus::NotFound, "editor.document.save-ticket-not-found",
-                     "Save ticket or document is no longer available");
+                     "Save ticket is no longer available");
+    const SaveTicket& captured = pending->second.ticket;
+    if (ticket.document != captured.document || ticket.capturedEditRevision != captured.capturedEditRevision ||
+        ticket.expectedDiskRevision != captured.expectedDiskRevision ||
+        ticket.expectedContentHash != captured.expectedContentHash)
+        return error(EditorStatus::Rejected, "editor.document.save-ticket-mismatch",
+                     "Save ticket does not match the captured document and revisions");
+    auto document = open_.find(captured.document);
+    if (document == open_.end())
+        return error(EditorStatus::NotFound, "editor.document.not-open", "Document is not open");
+    const Revision savedRevision    = captured.capturedEditRevision;
     document->second.snapshot.state = DocumentState::Saving;
     Result<StoredDocument> stored =
-        store_->compareAndSwap(document->second.snapshot.resourceUri, ticket.expectedDiskRevision,
-                               ticket.expectedContentHash, pending->second.content);
+        store_->compareAndSwap(document->second.snapshot.resourceUri, captured.expectedDiskRevision,
+                               captured.expectedContentHash, pending->second.content);
     pendingSaves_.erase(pending);
     if (!stored.ok()) {
         document->second.snapshot.state =
@@ -114,7 +124,7 @@ Result<DocumentSnapshot> DocumentService::executeSave(const SaveTicket& ticket) 
         return Result<DocumentSnapshot>::failure(stored.status());
     }
     document->second.snapshot.revision.disk   = stored.value().revision;
-    document->second.snapshot.revision.saved  = ticket.capturedEditRevision;
+    document->second.snapshot.revision.saved  = savedRevision;
     document->second.snapshot.diskContentHash = stored.value().contentHash;
     document->second.snapshot.state           = DocumentState::Ready;
     document->second.snapshot.diagnostics.clear();

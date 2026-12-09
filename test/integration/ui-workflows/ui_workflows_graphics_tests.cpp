@@ -250,6 +250,19 @@ TEST_CASE("UI.editorKit.desktopCompositionRenders") {
     CHECK(int(findNode(host, "workspace")->type) == int(NodeType::SplitPane));
     CHECK(int(findNode(host, "status")->type) == int(NodeType::StatusBar));
 
+    UIHost *frameHost = createHost("desktop_app_frame");
+    REQUIRE(frameHost != nullptr);
+    frameHost->meta()->hasSize  = true;
+    frameHost->meta()->lockSize = true;
+    frameHost->meta()->sizeX    = 800.f;
+    frameHost->meta()->sizeY    = 560.f;
+    applyTree(frameHost,
+              window("App frame", {appFrame(splitPane(FlexDirection::Row, dockArea("left", {text("Left")}),
+                                                      dockArea("center", {text("Center")}), 0.25f, "frame-split"),
+                                            toolbar({text("Toolbar")}), statusBar({text("Status")}))}));
+    UINode *frameSplit = findNode(frameHost, "frame-split");
+    REQUIRE(frameSplit != nullptr);
+
     ImGuiContext *savedContext = ImGui::GetCurrentContext();
     IMGUI_CHECKVERSION();
     ImGuiContext *headlessContext = ImGui::CreateContext();
@@ -268,6 +281,8 @@ TEST_CASE("UI.editorKit.desktopCompositionRenders") {
     UISystem::render();
     ImGui::EndFrame();
     const ImVec4 buttonBefore = ImGui::GetStyleColorVec4(ImGuiCol_Button);
+    const float  wideSplit    = frameSplit->measuredW;
+    frameHost->meta()->sizeX  = 640.f;
 
     ImGui::NewFrame();
     UISystem::render();
@@ -287,6 +302,9 @@ TEST_CASE("UI.editorKit.desktopCompositionRenders") {
     CHECK(findNode(host, "sidebar")->measuredW >= Theme::dark().layout.minPaneSize);
     CHECK(findNode(host, "content")->measuredW > findNode(host, "sidebar")->measuredW);
     CHECK(findNode(host, "tool_search")->measuredW > Theme::dark().layout.searchMinWidth);
+    CHECK(wideSplit > 760.f);
+    CHECK(frameSplit->measuredW > 600.f);
+    CHECK(frameSplit->measuredW == wideSplit - 160.f);
 }
 TEST_CASE("UI.editorKit.textControlsInteraction") {
     ImGuiContext *previous = ImGui::GetCurrentContext();

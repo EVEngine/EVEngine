@@ -16,7 +16,10 @@ set(BUILD_TEST OFF CACHE BOOL "" FORCE)
 set(USE_MOLD OFF CACHE BOOL "" FORCE)
 add_subdirectory("${EVE_ZEROERR_SOURCE}" zeroerr)
 
-set(case_sources "${EVE_ROOT}/test/editor_level.cpp" "${EVE_ROOT}/test/editor_tilemap_formats.cpp")
+set(case_sources
+    "${EVE_ROOT}/test/editor_level.cpp"
+    "${EVE_ROOT}/test/editor_tilemap_formats.cpp"
+    "${EVE_ROOT}/test/integration/file-io/tilemap_format_persistence_tests.cpp")
 eve_add_test_executable(tilemap_editor_tests
     ${case_sources}
     "${EVE_ROOT}/src/engine/common/Json.cpp"
@@ -42,8 +45,8 @@ if(EVE_TILEMAP_RUNTIME_TESTS)
     eve_target_test_sources(tilemap_editor_tests PRIVATE
         "${EVE_ROOT}/src/modules/map/TileLayer.cpp"
         "${EVE_ROOT}/src/modules/map/editing/TileLayerTarget.cpp"
-        "${EVE_ROOT}/test/map_tile_editing.cpp")
-    list(APPEND case_sources "${EVE_ROOT}/test/map_tile_editing.cpp")
+        "${EVE_ROOT}/test/integration/gameplay-composition/tile_layer_editing_tests.cpp")
+    list(APPEND case_sources "${EVE_ROOT}/test/integration/gameplay-composition/tile_layer_editing_tests.cpp")
 endif()
 
 # Discard unused GPU/config entry points; the exercised production functions

@@ -173,16 +173,113 @@ std::string DiskAssetCatalog::fileHash(const std::filesystem::path& path) {
 #include "editor/EditorValueJson.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
+#include <cerrno>
 #include <fstream>
 #include <iterator>
+#include <string_view>
 
 #if defined(_WIN32)
 #include <windows.h>
+#elif defined(__EMSCRIPTEN__)
+#include <mutex>
+#else
+#include <fcntl.h>
+#include <sys/file.h>
+#include <unistd.h>
 #endif
 
 namespace eve::editor {
 namespace {
+
+class DocumentWriteLock {
+public:
+#if defined(__EMSCRIPTEN__)
+    explicit DocumentWriteLock(const std::filesystem::path& document) : document_(document) {
+        const std::lock_guard guard(webMutex_);
+        status_ = webWrites_.insert(document_).second ? EditorStatus::Applied : EditorStatus::Conflict;
+    }
+#else
+    explicit DocumentWriteLock(const std::filesystem::path& document) {
+        auto lockPath = document;
+        lockPath += ".eve-save.lock";
+        // Keep the lock file in place so all writers lock the same file across replacements.
+#if defined(_WIN32)
+        handle_ = CreateFileW(lockPath.c_str(), GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_HIDDEN, nullptr);
+        if (handle_ != INVALID_HANDLE_VALUE) {
+            status_ = EditorStatus::Applied;
+        } else if (GetLastError() == ERROR_SHARING_VIOLATION) {
+            status_ = EditorStatus::Conflict;
+        }
+#else
+        descriptor_ = ::open(lockPath.c_str(), O_CREAT | O_WRONLY | O_CLOEXEC, 0666);
+        if (descriptor_ == -1) return;
+        int acquired;
+        do {
+            acquired = ::flock(descriptor_, LOCK_EX | LOCK_NB);
+        } while (acquired == -1 && errno == EINTR);
+        if (acquired == 0) {
+            status_ = EditorStatus::Applied;
+        } else if (errno == EWOULDBLOCK) {
+            status_ = EditorStatus::Conflict;
+        }
+#endif
+    }
+#endif
+
+    ~DocumentWriteLock() {
+#if defined(_WIN32)
+        if (handle_ != INVALID_HANDLE_VALUE) CloseHandle(handle_);
+#elif defined(__EMSCRIPTEN__)
+        if (status_ == EditorStatus::Applied) {
+            const std::lock_guard guard(webMutex_);
+            webWrites_.erase(document_);
+        }
+#else
+        if (descriptor_ != -1) ::close(descriptor_);
+#endif
+    }
+
+    DocumentWriteLock(const DocumentWriteLock&)            = delete;
+    DocumentWriteLock& operator=(const DocumentWriteLock&) = delete;
+
+    EditorStatus status() const { return status_; }
+
+private:
+    EditorStatus status_ = EditorStatus::Failed;
+#if defined(_WIN32)
+    HANDLE handle_ = INVALID_HANDLE_VALUE;
+#elif defined(__EMSCRIPTEN__)
+    // The browser's virtual filesystem is local to the engine instance.
+    inline static std::mutex                      webMutex_;
+    inline static std::set<std::filesystem::path> webWrites_;
+    std::filesystem::path                         document_;
+#else
+    int descriptor_ = -1;
+#endif
+};
+
+std::string encodeDraftPath(std::string_view identity) {
+    constexpr std::string_view hex               = "0123456789abcdef";
+    std::string                encoded           = "id";
+    constexpr std::size_t      bytesPerComponent = 96;
+    for (std::size_t index = 0; index < identity.size(); ++index) {
+        if (index != 0 && index % bytesPerComponent == 0) encoded.push_back('/');
+        const auto byte = static_cast<unsigned char>(identity[index]);
+        encoded.push_back(hex[byte >> 4]);
+        encoded.push_back(hex[byte & 0x0f]);
+    }
+    return encoded;
+}
+
+std::string legacyDraftName(const DocumentId& document) {
+    std::string name = document.value();
+    std::replace_if(
+        name.begin(), name.end(),
+        [](unsigned char character) { return !std::isalnum(character) && character != '-' && character != '_'; }, '_');
+    return name + ".draft";
+}
 
 const EditorValue* member(const EditorValue& value, const char* key) {
     const auto* object = value.getIf<EditorValue::Object>();
@@ -273,6 +370,16 @@ Result<StoredDocument> DiskAtomicDocumentStore::compareAndSwap(const std::string
     const std::filesystem::path path = resolve(resourceUri);
     if (path.empty()) return failure(EditorStatus::Rejected, "editor.document.invalid-uri", "Rejected resource URI");
 
+    std::error_code ec;
+    std::filesystem::create_directories(path.parent_path(), ec);
+    if (ec) return failure(EditorStatus::Failed, "editor.document.create-directory", ec.message());
+    const DocumentWriteLock lock(path);
+    if (lock.status() == EditorStatus::Conflict)
+        return failure(EditorStatus::Conflict, "editor.document.disk-busy", "Another save is in progress");
+    if (lock.status() != EditorStatus::Applied)
+        return failure(EditorStatus::Failed, "editor.document.lock-failed",
+                       "Could not acquire the document write lock");
+
     StoredDocument         current;
     Result<StoredDocument> existing = read(resourceUri);
     if (existing.ok())
@@ -295,10 +402,9 @@ Result<StoredDocument> DiskAtomicDocumentStore::compareAndSwap(const std::string
     envelope["contentHash"]   = EditorValue(next.contentHash);
     envelope["content"]       = content;
 
-    std::error_code ec;
-    std::filesystem::create_directories(path.parent_path(), ec);
-    if (ec) return failure(EditorStatus::Failed, "editor.document.create-directory", ec.message());
-    const std::filesystem::path temporary = path.string() + ".tmp." + std::to_string(++sequence_);
+    static std::atomic<std::uint64_t> sequence{0};
+    auto                              temporary = path;
+    temporary += ".tmp." + std::to_string(sequence.fetch_add(1, std::memory_order_relaxed) + 1);
     {
         std::ofstream output(temporary, std::ios::binary | std::ios::trunc);
         if (!output) return failure(EditorStatus::Failed, "editor.document.temp-open", "Cannot open temp file");
@@ -333,11 +439,7 @@ bool DiskAtomicDocumentStore::replace(const std::filesystem::path& temporary,
 }
 
 std::string AutosaveService::draftUri(const DocumentId& document) const {
-    std::string safeDocument = document.value();
-    std::replace_if(
-        safeDocument.begin(), safeDocument.end(),
-        [](unsigned char character) { return !std::isalnum(character) && character != '-' && character != '_'; }, '_');
-    return "autosave://" + projectId_ + "/" + safeDocument + ".draft";
+    return "autosave://" + encodeDraftPath(projectId_) + "/drafts/" + encodeDraftPath(document.value()) + ".v2.draft";
 }
 
 Result<StoredDocument> AutosaveService::writeDraft(const DocumentSnapshot& snapshot, const EditorValue& content) {
@@ -365,7 +467,9 @@ Result<StoredDocument> AutosaveService::writeDraft(const DocumentSnapshot& snaps
 
 Result<AutosaveDraft> AutosaveService::readDraft(const DocumentId& document) const {
     if (!store_ || document.empty()) return draftFailure("editor.autosave.invalid", "Autosave store is required");
-    const Result<StoredDocument> stored = store_->read(draftUri(document));
+    Result<StoredDocument> stored = store_->read(draftUri(document));
+    if (!stored.ok() && stored.code() == EditorStatus::NotFound)
+        stored = store_->read("autosave://" + projectId_ + "/" + legacyDraftName(document));
     if (!stored.ok()) return Result<AutosaveDraft>::failure(stored.status());
     const EditorValue& root    = stored.value().content;
     const EditorValue* content = member(root, "content");

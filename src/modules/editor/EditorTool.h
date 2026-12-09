@@ -92,6 +92,7 @@ public:
 private:
     friend class EditorSession;
     EditorSession* session_ = nullptr;
+    EditorTransactions* detachedTransactions_ = nullptr;
 };
 
 /** @brief UI-facing metadata supplied by a tool implementation. */
@@ -154,7 +155,10 @@ public:
         (void)inspector;
     }
 
-    /** @brief Cancel the active gesture while keeping the tool selected. */
+    /**
+     * @brief Cancel the active gesture while keeping the tool selected.
+     * After target release the context has no target and an isolated transaction stack.
+     */
     virtual void cancel(EditorContext& context) { (void)context; }
 };
 

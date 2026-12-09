@@ -585,6 +585,7 @@ void UI::beginAppFrame(const std::string &id) {
     d.id            = id;
     d.key           = id;
     d.flexDirection = FlexDirection::Column;
+    d.alignItems    = FlexAlign::Stretch;
     d.flexGrow      = 1.f;
     d.percentW      = 1.f;
     d.percentH      = 1.f;
