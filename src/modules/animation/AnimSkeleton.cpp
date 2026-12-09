@@ -11,6 +11,13 @@ void AnimSkeleton::requireBone(int boneIndex) const {
     }
 }
 
+std::unique_ptr<AnimSkeleton> AnimSkeleton::clone() const {
+    auto copy                  = std::make_unique<AnimSkeleton>();
+    copy->bones_               = bones_;
+    copy->topologyFingerprint_ = topologyFingerprint_;
+    return copy;
+}
+
 int AnimSkeleton::addBone(const std::string &name, int parentIndex) {
     if (parentIndex < -1 || parentIndex >= getBoneCount()) {
         throw Exception("AnimSkeleton.addBone: invalid parent index %d", parentIndex);

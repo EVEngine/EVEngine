@@ -1071,12 +1071,155 @@ TEST_CASE("animation.clip.semanticNotifyContractReportsMissingEvents") {
 #include "animation/AnimPose.h"
 #include "animation/AnimSkeleton.h"
 #include "animation/AnimSyncGroup.h"
+#include "animation/FootIKSolver.h"
 #include "zeroerr/unittest.h"
 
 #include <cmath>
 
 namespace test_animation_constraints_sync {
 using namespace eve::animation;
+
+TEST_CASE("animation.constraints.twoBoneGoalUsesInputBoneSpaceAndExplicitPole") {
+    AnimSkeleton skeleton;
+    const int    frame = skeleton.addBone("frame");
+    const int    root  = skeleton.addBone("shoulder", frame);
+    const int    mid   = skeleton.addBone("elbow", root);
+    const int    tip   = skeleton.addBone("hand", mid);
+    skeleton.setBindPosition(frame, 3.f, 4.f, 0.f);
+    skeleton.setBindRotation(frame, 0.f, 0.f, .70710678f, .70710678f);
+    skeleton.setBindPosition(mid, 1.f, 0.f, 0.f);
+    skeleton.setBindPosition(tip, 1.f, 0.f, 0.f);
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+
+    AnimIKGoal goal;
+    goal.spaceBone      = frame;
+    goal.x              = 1.f;
+    goal.rotationWeight = 1.f;
+    AnimTwoBoneIKOptions options;
+    options.usePole = true;
+    options.poleY   = 1.f;
+    AnimConstraintStack stack(&skeleton);
+    stack.addTwoBoneIKGoal(root, mid, tip, goal, options);
+    stack.apply(&pose);
+
+    REQUIRE(std::abs(pose.getWorldPositionX(tip) - 3.f) < .001f);
+    CHECK(std::abs(pose.getWorldPositionY(tip) - 5.f) < .001f);
+    CHECK(pose.getWorldPositionX(mid) < 2.2f);
+    CHECK(std::abs(pose.getWorldMatrixElement(tip, 1) - 1.f) < .001f);
+}
+
+TEST_CASE("animation.constraints.twoBoneGoalCapsStretchAndKeepsZeroWeightPose") {
+    AnimSkeleton skeleton;
+    const int    root = skeleton.addBone("root");
+    const int    mid  = skeleton.addBone("mid", root);
+    const int    tip  = skeleton.addBone("tip", mid);
+    skeleton.setBindPosition(mid, 1.f, 0.f, 0.f);
+    skeleton.setBindPosition(tip, 1.f, 0.f, 0.f);
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+
+    AnimIKGoal goal;
+    goal.x = 4.f;
+    AnimTwoBoneIKOptions options;
+    options.maxStretchRatio = 1.25f;
+    REQUIRE(pose.solveTwoBoneIKGoal(skeleton, root, mid, tip, goal, options) == AnimIKStatus::Applied);
+    CHECK(std::abs(pose.getWorldPositionX(tip) - 2.5f) < .001f);
+
+    skeleton.applyBindPose(&pose);
+    goal.positionWeight = 0.f;
+    goal.rotationWeight = 1.f;
+    goal.qz             = 1.f;
+    goal.qw             = 0.f;
+    REQUIRE(pose.solveTwoBoneIKGoal(skeleton, root, mid, tip, goal, options) == AnimIKStatus::Applied);
+    CHECK(std::abs(pose.getWorldPositionX(tip) - 2.f) < .001f);
+    CHECK(std::abs(pose.getWorldMatrixElement(tip, 0) + 1.f) < .001f);
+
+    goal.positionWeight     = 1.f;
+    goal.rotationWeight     = 0.f;
+    options.maxStretchRatio = .5f;
+    CHECK(pose.solveTwoBoneIKGoal(skeleton, root, mid, tip, goal, options) == AnimIKStatus::InvalidInput);
+    CHECK(std::abs(pose.getLocalPositionX(mid) - 1.f) < .001f);
+}
+
+TEST_CASE("animation.constraints.fabrikGoalReachesAndPreservesSideBranch") {
+    AnimSkeleton skeleton;
+    const int    frame = skeleton.addBone("frame");
+    const int    root  = skeleton.addBone("root", frame);
+    const int    a     = skeleton.addBone("a", root);
+    const int    b     = skeleton.addBone("b", a);
+    const int    tip   = skeleton.addBone("tip", b);
+    const int    side  = skeleton.addBone("side", a);
+    skeleton.setBindPosition(frame, 3.f, 4.f, 0.f);
+    skeleton.setBindRotation(frame, 0.f, 0.f, .70710678f, .70710678f);
+    skeleton.setBindPosition(a, 1.f, 0.f, 0.f);
+    skeleton.setBindPosition(b, 1.f, 0.f, 0.f);
+    skeleton.setBindPosition(tip, 1.f, 0.f, 0.f);
+    skeleton.setBindPosition(side, 0.f, 0.f, 1.f);
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+
+    AnimIKGoal goal;
+    goal.spaceBone      = frame;
+    goal.x              = 1.f;
+    goal.y              = 1.f;
+    goal.rotationWeight = 1.f;
+    AnimConstraintStack stack(&skeleton);
+    stack.addFabrikGoal(root, tip, goal, {});
+    stack.apply(&pose);
+    REQUIRE(std::hypot(pose.getWorldPositionX(tip) - 2.f, pose.getWorldPositionY(tip) - 5.f) < .002f);
+    CHECK(std::abs(pose.getWorldPositionX(root) - 3.f) < .001f);
+    CHECK(std::abs(pose.getWorldMatrixElement(tip, 1) - 1.f) < .001f);
+    CHECK_EQ(pose.getLocalPositionZ(side), 1.f);
+    CHECK_EQ(pose.getLocalRotationW(side), 1.f);
+    CHECK_EQ(pose.getLocalPositionX(tip), 1.f);
+
+    skeleton.applyBindPose(&pose);
+    goal.x              = 10.f;
+    goal.y              = 0.f;
+    goal.positionWeight = 0.f;
+    goal.rotationWeight = 0.f;
+    REQUIRE(pose.solveFabrikGoal(skeleton, root, tip, goal, {}) == AnimIKStatus::Applied);
+    CHECK_EQ(pose.getLocalRotationW(root), 1.f);
+    goal.positionWeight = 1.f;
+    REQUIRE(pose.solveFabrikGoal(skeleton, root, tip, goal, {}) == AnimIKStatus::Applied);
+    CHECK(std::abs(pose.getWorldPositionY(tip) - 7.f) < .001f);
+    CHECK(pose.solveFabrikGoal(skeleton, side, tip, goal, {}) == AnimIKStatus::InvalidInput);
+
+    skeleton.applyBindPose(&pose);
+    goal.x = 2.2f;
+    REQUIRE(pose.solveFabrikGoal(skeleton, root, tip, goal, {}) == AnimIKStatus::Applied);
+    CHECK(std::abs(pose.getWorldPositionY(tip) - 6.2f) < .002f);
+}
+
+TEST_CASE("animation.constraints.fabrikUsesScaledBoneSpaceAndPartialWeight") {
+    AnimSkeleton skeleton;
+    const int    frame  = skeleton.addBone("frame");
+    const int    root   = skeleton.addBone("root", frame);
+    const int    first  = skeleton.addBone("first", root);
+    const int    second = skeleton.addBone("second", first);
+    const int    tip    = skeleton.addBone("tip", second);
+    skeleton.setBindScale(frame, 1.5f, 1.f, .75f);
+    for (int bone : {first, second, tip}) skeleton.setBindPosition(bone, 1.f, 0.f, 0.f);
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+    AnimIKGoal goal;
+    goal.spaceBone      = frame;
+    goal.x              = 2.f;
+    goal.y              = 1.f;
+    goal.positionWeight = .5f;
+    REQUIRE(pose.solveFabrikGoal(skeleton, root, tip, goal, {}) == AnimIKStatus::Applied);
+    const double partial = std::hypot(pose.world(tip).px - 3.f, pose.world(tip).py - 1.f);
+    const double initial = std::hypot(1.5, 1.);
+    CHECK(partial < initial);
+    CHECK(partial > .01);
+    skeleton.applyBindPose(&pose);
+    goal.positionWeight = 1.f;
+    REQUIRE(pose.solveFabrikGoal(skeleton, root, tip, goal, {}) == AnimIKStatus::Applied);
+    CHECK(std::hypot(pose.world(tip).px - 3.f, pose.world(tip).py - 1.f) < .003);
+    CHECK_EQ(pose.local(frame).sx, 1.5f);
+    CHECK_EQ(pose.local(first).px, 1.f);
+}
 
 TEST_CASE("animation.constraints.footIkPlantsFootAtRequestedHeight") {
     AnimSkeleton skeleton;
@@ -1092,6 +1235,33 @@ TEST_CASE("animation.constraints.footIkPlantsFootAtRequestedHeight") {
     REQUIRE_EQ(constraints.getCount(), 1);
     constraints.apply(&pose);
     CHECK(std::abs(pose.getWorldPositionY(foot) + 1.4f) < .12f);
+}
+
+TEST_CASE("animation.constraints.footIkPlantsBothLegsFromSharedPose") {
+    AnimSkeleton skeleton;
+    const int    pelvis    = skeleton.addBone("pelvis");
+    const int    leftHip   = skeleton.addBone("leftHip", pelvis);
+    const int    leftKnee  = skeleton.addBone("leftKnee", leftHip);
+    const int    leftFoot  = skeleton.addBone("leftFoot", leftKnee);
+    const int    rightHip  = skeleton.addBone("rightHip", pelvis);
+    const int    rightKnee = skeleton.addBone("rightKnee", rightHip);
+    const int    rightFoot = skeleton.addBone("rightFoot", rightKnee);
+    skeleton.setBindPosition(leftHip, -.4f, 0.f, 0.f);
+    skeleton.setBindPosition(rightHip, .4f, 0.f, 0.f);
+    for (int bone : {leftKnee, leftFoot, rightKnee, rightFoot}) skeleton.setBindPosition(bone, 0.f, -1.f, 0.f);
+
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+    FootIKSolver feet(&skeleton);
+    feet.setPelvisBone(pelvis);
+    feet.configureLeftLeg(leftHip, leftKnee, leftFoot);
+    feet.configureRightLeg(rightHip, rightKnee, rightFoot);
+    feet.setLeftContact(true, -.4f, -1.5f, 0.f, 0.f, 1.f, 0.f, 1.f);
+    feet.setRightContact(true, .4f, -1.7f, 0.f, 0.f, 1.f, 0.f, 1.f);
+    feet.apply(&pose, 1.f / 60.f);
+
+    REQUIRE(std::abs(pose.getWorldPositionY(leftFoot) + 1.5f) < .001f);
+    REQUIRE(std::abs(pose.getWorldPositionY(rightFoot) + 1.7f) < .001f);
 }
 
 TEST_CASE("animation.syncGroup.normalizedAndMarkerPhaseAlignFollowers") {
@@ -1974,6 +2144,82 @@ TEST_CASE("animation.retarget.bindRelativeTranslationRotationAndEventsSurvive") 
     CHECK(std::abs(pose.getLocalRotationZ(targetHand) - .70710678f) < 1e-5f);
 }
 
+TEST_CASE("animation.retarget.chainIKCorrectsDifferentProportionsAndWarpsStride") {
+    AnimSkeleton source, target;
+    const int    srcRoot = source.addBone("srcHip");
+    const int    srcKnee = source.addBone("srcKnee", srcRoot);
+    const int    srcTip  = source.addBone("srcFoot", srcKnee);
+    const int    dstRoot = target.addBone("dstHip");
+    const int    dstKnee = target.addBone("dstKnee", dstRoot);
+    const int    dstTip  = target.addBone("dstFoot", dstKnee);
+    source.setBindPosition(srcKnee, 0.f, -1.f, 0.f);
+    source.setBindPosition(srcTip, 0.f, -1.f, 0.f);
+    target.setBindPosition(dstKnee, 0.f, -.95f, 0.f);
+    target.setBindPosition(dstTip, 0.f, -1.35f, 0.f);
+
+    AnimClip sourceClip("step");
+    sourceClip.setLoop(false);
+    sourceClip.setDuration(1.f);
+    sourceClip.setSampleRate(20.f);
+    sourceClip.addRotationKey(srcKnee, 0.f, 0.f, 0.f, 0.f, 1.f);
+    sourceClip.addRotationKey(srcKnee, 1.f, .70710678f, 0.f, 0.f, .70710678f);
+    AnimRetargetProfile profile;
+    AnimRetargetChain   chain{"srcHip", "srcFoot", "dstHip", "dstFoot"};
+    chain.fkWeight    = 0.f;
+    chain.strideScale = .5f;
+    REQUIRE(profile.addRetargetChain(chain).ok());
+    std::unique_ptr<AnimClip> baked(sourceClip.retargetWithProfile(&source, &target, &profile));
+    const auto                reports = profile.getRetargetChainReports();
+    REQUIRE_EQ(reports.size(), 1u);
+    CHECK_EQ(reports[0].targetTip, "dstFoot");
+    CHECK(reports[0].rmsAfter < reports[0].rmsBefore * .10);
+    AnimPose pose;
+    baked->sample(1.f, &pose, &target);
+    pose.computeWorld(&target);
+    CHECK(std::abs(pose.world(dstTip).pz + .575f) < .01f);
+    CHECK(std::abs(pose.world(dstTip).py + 1.15f) < .01f);
+}
+
+TEST_CASE("animation.retarget.speedPlantLocksStationarySourceContactThroughTargetRootMotion") {
+    AnimSkeleton source, target;
+    const int    srcRoot = source.addBone("srcHip");
+    const int    srcKnee = source.addBone("srcKnee", srcRoot);
+    const int    srcTip  = source.addBone("srcFoot", srcKnee);
+    const int    dstRoot = target.addBone("dstHip");
+    const int    dstKnee = target.addBone("dstKnee", dstRoot);
+    const int    dstTip  = target.addBone("dstFoot", dstKnee);
+    source.setBindPosition(srcKnee, 0.f, -1.f, 0.f);
+    source.setBindPosition(srcTip, 0.f, -1.f, 0.f);
+    target.setBindPosition(dstKnee, 0.f, -1.1f, 0.f);
+    target.setBindPosition(dstTip, 0.f, -1.3f, 0.f);
+
+    AnimClip sourceClip("planted");
+    sourceClip.setLoop(false);
+    sourceClip.setDuration(1.f);
+    sourceClip.setSampleRate(20.f);
+    sourceClip.addPositionKey(srcRoot, 0.f, 0.f, 0.f, 0.f);
+    sourceClip.addPositionKey(srcRoot, 1.f, .5f, 0.f, 0.f);
+    sourceClip.addPositionKey(srcTip, 0.f, 0.f, -.7f, 0.f);
+    sourceClip.addPositionKey(srcTip, 1.f, -.5f, -.7f, 0.f);
+    AnimRetargetProfile profile;
+    profile.setAutoRootScale(false);
+    AnimRetargetChain chain{"srcHip", "srcFoot", "dstHip", "dstFoot"};
+    chain.speedPlantThreshold = .015f;
+    REQUIRE(profile.addRetargetChain(chain).ok());
+    std::unique_ptr<AnimClip> baked(sourceClip.retargetWithProfile(&source, &target, &profile));
+    const auto                reports = profile.getRetargetChainReports();
+    REQUIRE_EQ(reports.size(), 1u);
+    CHECK(reports[0].plantedFrames >= 18);
+    AnimPose pose;
+    baked->sample(0.f, &pose, &target);
+    pose.computeWorld(&target);
+    const float start = pose.world(dstTip).px;
+    baked->sample(1.f, &pose, &target);
+    pose.computeWorld(&target);
+    CHECK(std::abs(pose.world(dstTip).px - start) < .008f);
+    CHECK(std::abs(pose.world(dstRoot).px - .5f) < .001f);
+}
+
 TEST_CASE("animation.retarget.profileMapsDifferentNamesAndReportsUnmatchedTargets") {
     AnimSkeleton source, target;
     const int    sourceRoot = source.addBone("mixamorig:Root");
@@ -2737,9 +2983,13 @@ TEST_CASE("animation.spine.trimOffsetAndMissingReferences") {
 
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_animation_control_rig)
 #include "animation/AnimClip.h"
+#include "animation/AnimConstraintStack.h"
+#include "animation/AnimFullBodyIK.h"
+#include "animation/AnimGraph.h"
 #include "animation/AnimPose.h"
 #include "animation/AnimSkeleton.h"
 #include "animation/ControlRig.h"
+#include "common/Value.h"
 #include "zeroerr/unittest.h"
 
 #include <cmath>
@@ -2862,6 +3112,328 @@ TEST_CASE("animation.rig.twoBoneIkReparentPreservesWorldTarget") {
     REQUIRE(moved.ok());
     REQUIRE(moved.value()->evaluate(0., input, output).ok());
     CHECK(std::abs(output.world(tip).px - 1.f) < 1e-4f);
+}
+
+TEST_CASE("animation.rig.fabrikUsesNamedControlAndRoundTripsTipRotation") {
+    AnimSkeleton skeleton;
+    const int    root = skeleton.addBone("root");
+    const int    a    = skeleton.addBone("a", root);
+    const int    b    = skeleton.addBone("b", a);
+    const int    tip  = skeleton.addBone("tip", b);
+    for (int bone : {a, b, tip}) skeleton.setBindPosition(bone, 1.f, 0.f, 0.f);
+
+    RigDefinition definition;
+    RigControl    goal;
+    goal.id         = "handTarget";
+    goal.initial.px = 1.f;
+    goal.initial.py = 1.f;
+    goal.initial.qz = .70710678f;
+    goal.initial.qw = .70710678f;
+    definition.controls.push_back(goal);
+    RigNode node;
+    node.id                = "reach";
+    node.control           = goal.id;
+    node.bone              = "root";
+    node.tip               = "tip";
+    node.operation         = RigOperation::Fabrik;
+    node.tipRotationWeight = 1.f;
+    definition.nodes.push_back(node);
+
+    auto encoded = encodeControlRig(definition);
+    REQUIRE(encoded.ok());
+    auto decoded = decodeControlRig(encoded.value());
+    REQUIRE(decoded.ok());
+    auto rig = ControlRig::compile(decoded.value(), skeleton);
+    REQUIRE(rig.ok());
+    AnimPose input, output;
+    skeleton.applyBindPose(&input);
+    auto evaluated = rig.value()->evaluate(0., input, output);
+    REQUIRE(evaluated.ok());
+    CHECK(std::hypot(output.getWorldPositionX(tip) - 1.f, output.getWorldPositionY(tip) - 1.f) < .002f);
+    CHECK(std::abs(output.getWorldMatrixElement(tip, 1) - 1.f) < .001f);
+    AnimPose measuredOutput;
+    auto     diagnostics = rig.value()->evaluateWithDiagnostics(0., input, measuredOutput);
+    REQUIRE(diagnostics.ok());
+    REQUIRE_EQ(diagnostics.value().size(), 1u);
+    const auto& step = diagnostics.value().front();
+    CHECK_EQ(step.node, "reach");
+    CHECK(step.iterations > 1);
+    CHECK(step.iterations <= 24);
+    CHECK(step.microseconds >= 0.);
+    REQUIRE_EQ(step.goals.size(), 1u);
+    CHECK_EQ(step.goals.front().control, "handTarget");
+    CHECK(step.goals.front().positionError < .002);
+    CHECK(std::abs(measuredOutput.world(tip).px - output.world(tip).px) < 1e-6f);
+}
+
+TEST_CASE("animation.rig.bodyMoverAlignsTwoAndFourContacts") {
+    for (int count : {2, 4}) {
+        AnimSkeleton  skeleton;
+        const int     pelvis = skeleton.addBone("pelvis");
+        RigDefinition definition;
+        RigNode       mover;
+        mover.id        = "balance";
+        mover.operation = RigOperation::BodyMover;
+        mover.bone      = "pelvis";
+        for (int i = 0; i < count; ++i) {
+            const auto  name = "foot" + std::to_string(i);
+            const int   foot = skeleton.addBone(name, pelvis);
+            const float x    = i % 2 == 0 ? -1.f : 1.f;
+            const float z    = i < 2 ? -1.f : 1.f;
+            skeleton.setBindPosition(foot, x, -2.f, z);
+            RigControl goal;
+            goal.id         = "target" + std::to_string(i);
+            goal.initial.px = 5.f;
+            goal.initial.py = x - .5f;
+            goal.initial.pz = z + 1.f;
+            mover.contacts.push_back({name, goal.id, 1.f});
+            definition.controls.push_back(goal);
+        }
+        definition.nodes.push_back(mover);
+        auto encoded = encodeControlRig(definition);
+        REQUIRE(encoded.ok());
+        auto decoded = decodeControlRig(encoded.value());
+        REQUIRE(decoded.ok());
+        auto rig = ControlRig::compile(decoded.value(), skeleton);
+        REQUIRE(rig.ok());
+        AnimPose input, output;
+        skeleton.applyBindPose(&input);
+        REQUIRE(rig.value()->evaluate(0., input, output).ok());
+        for (int i = 0; i < count; ++i) {
+            const auto& target = definition.controls[i].initial;
+            const auto& actual = output.world(i + 1);
+            CHECK(std::hypot(actual.px - target.px, actual.py - target.py, actual.pz - target.pz) < .001f);
+        }
+    }
+}
+
+TEST_CASE("animation.rig.fullBodyCoordinatesBothHandsAndPlantedFeet") {
+    AnimSkeleton skeleton;
+    const int    pelvis = skeleton.addBone("pelvis");
+    const int    chest  = skeleton.addBone("chest", pelvis);
+    skeleton.setBindPosition(chest, 0.f, 1.f, 0.f);
+    std::vector<AnimFullBodyGoal> goals;
+    for (float side : {-1.f, 1.f}) {
+        const std::string suffix   = side < 0 ? "L" : "R";
+        const int         shoulder = skeleton.addBone("shoulder" + suffix, chest);
+        const int         elbow    = skeleton.addBone("elbow" + suffix, shoulder);
+        const int         hand     = skeleton.addBone("hand" + suffix, elbow);
+        skeleton.setBindPosition(shoulder, side * .35f, 0.f, 0.f);
+        skeleton.setBindPosition(elbow, side * .3f, 0.f, .35f);
+        skeleton.setBindPosition(hand, 0.f, -.1f, .4f);
+        const int hip  = skeleton.addBone("hip" + suffix, pelvis);
+        const int knee = skeleton.addBone("knee" + suffix, hip);
+        const int foot = skeleton.addBone("foot" + suffix, knee);
+        skeleton.setBindPosition(hip, side * .25f, 0.f, 0.f);
+        skeleton.setBindPosition(knee, 0.f, -.5f, .12f);
+        skeleton.setBindPosition(foot, 0.f, -.5f, -.12f);
+        AnimFullBodyGoal handGoal;
+        handGoal.bone     = hand;
+        handGoal.target.x = side * .55f;
+        handGoal.target.y = .75f;
+        handGoal.target.z = .85f;
+        goals.push_back(handGoal);
+        AnimFullBodyGoal footGoal;
+        footGoal.bone      = foot;
+        footGoal.target.x  = side * .25f;
+        footGoal.target.y  = -1.f;
+        footGoal.influence = 6.f;
+        goals.push_back(footGoal);
+    }
+    AnimFullBodyOptions options;
+    options.rootMode          = AnimIKRootMode::Free;
+    options.iterations        = 128;
+    options.positionTolerance = .01f;
+    std::vector<AnimFullBodyJoint> joints(1);
+    joints[0].bone           = chest;
+    joints[0].stiffness      = .2f;
+    joints[0].limits[1].mode = RigAxisMode::Locked;
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+    auto solved = solveFullBodyIK(pose, skeleton, pelvis, goals, joints, options);
+    REQUIRE(solved.ok());
+    CHECK(pose.hasCurrentWorld());
+    REQUIRE_EQ(solved.value().goals.size(), 4u);
+    for (const auto& goal : solved.value().goals) CHECK(goal.positionError < .025);
+    CHECK(std::abs(pose.local(chest).qx) + std::abs(pose.local(pelvis).qx) > .01f);
+    CHECK(std::abs(pose.local(chest).qy) < .001f);
+
+    AnimPose stacked;
+    skeleton.applyBindPose(&stacked);
+    AnimConstraintStack stack(&skeleton);
+    stack.addFullBodyIK(pelvis, goals, joints, options);
+    stack.apply(&stacked);
+    CHECK(std::abs(stacked.world(chest).pz - pose.world(chest).pz) < .0001f);
+
+    // An unreachable hand must still yield a finite pose with locked-foot residuals.
+    goals[0].target.z += 3.f;
+    skeleton.applyBindPose(&pose);
+    auto conflict = solveFullBodyIK(pose, skeleton, pelvis, goals, joints, options);
+    REQUIRE(conflict.ok());
+    CHECK(!conflict.value().converged);
+    CHECK_EQ(conflict.value().iterations, options.iterations);
+    CHECK(conflict.value().goals[0].positionError > 1.);
+    CHECK(conflict.value().goals[1].positionError < .2);
+    CHECK(conflict.value().goals[3].positionError < .2);
+}
+
+TEST_CASE("animation.rig.fullBodyHonorsFixedRootAndRejectsInvalidGoalsAtomically") {
+    AnimSkeleton skeleton;
+    const int    root  = skeleton.addBone("root");
+    const int    joint = skeleton.addBone("joint", root);
+    const int    tip   = skeleton.addBone("tip", joint);
+    skeleton.setBindPosition(joint, 1.f, 0.f, 0.f);
+    skeleton.setBindPosition(tip, 1.f, 0.f, 0.f);
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+    AnimFullBodyGoal goal;
+    goal.bone     = tip;
+    goal.target.x = 1.f;
+    goal.target.y = 1.f;
+    AnimFullBodyJoint setting;
+    setting.bone      = joint;
+    setting.limits[2] = {RigAxisMode::Limited, 0.f, 45.f};
+    auto result       = solveFullBodyIK(pose, skeleton, root, std::span{&goal, 1}, std::span{&setting, 1}, {});
+    REQUIRE(result.ok());
+    CHECK(!result.value().converged);
+    CHECK_EQ(pose.local(root).qw, 1.f);
+    CHECK(std::abs(pose.local(joint).qz - .38268343f) < .001f);
+    goal.bone     = -1;
+    auto rejected = solveFullBodyIK(pose, skeleton, root, std::span{&goal, 1}, {}, {});
+    CHECK(!rejected.ok());
+    CHECK(std::abs(pose.local(joint).qz - .38268343f) < .001f);
+}
+
+TEST_CASE("animation.rig.fullBodyBendsStraightChainForInwardTarget") {
+    AnimSkeleton skeleton;
+    const int    root     = skeleton.addBone("root");
+    const int    shoulder = skeleton.addBone("shoulder", root);
+    const int    elbow    = skeleton.addBone("elbow", shoulder);
+    const int    tip      = skeleton.addBone("tip", elbow);
+    skeleton.setBindPosition(elbow, 1.f, 0.f, 0.f);
+    skeleton.setBindPosition(tip, 1.f, 0.f, 0.f);
+    AnimPose pose;
+    skeleton.applyBindPose(&pose);
+    AnimFullBodyGoal goal;
+    goal.bone     = tip;
+    goal.target.x = 1.5f;
+    AnimFullBodyOptions options;
+    options.iterations = 128;
+    auto result        = solveFullBodyIK(pose, skeleton, root, std::span{&goal, 1}, {}, options);
+    REQUIRE(result.ok());
+    CHECK(result.value().goals.front().positionError < .01);
+}
+
+TEST_CASE("animation.rig.fullBodyRootCanRotateWithoutTranslating") {
+    AnimSkeleton skeleton;
+    const int    root = skeleton.addBone("root");
+    AnimPose     pose;
+    skeleton.setBindPosition(root, 1.f, 2.f, 3.f);
+    skeleton.applyBindPose(&pose);
+    AnimFullBodyGoal goal;
+    goal.bone                  = root;
+    goal.target.positionWeight = 0.f;
+    goal.target.rotationWeight = 1.f;
+    goal.target.qz             = .38268343f;
+    goal.target.qw             = .92387953f;
+    AnimFullBodyOptions options;
+    options.rootMode = AnimIKRootMode::RotationOnly;
+    auto solved      = solveFullBodyIK(pose, skeleton, root, std::span{&goal, 1}, {}, options);
+    REQUIRE(solved.ok());
+    CHECK(solved.value().converged);
+    CHECK(solved.value().goals.front().rotationErrorRadians <= options.rotationTolerance);
+    CHECK_EQ(pose.local(root).px, 1.f);
+    CHECK_EQ(pose.local(root).py, 2.f);
+    CHECK_EQ(pose.local(root).pz, 3.f);
+}
+
+TEST_CASE("animation.rig.graphFullBodyUpdatesGoalsAndPassesThroughDisabledOrInvalidInput") {
+    AnimSkeleton skeleton;
+    const int    root  = skeleton.addBone("root");
+    const int    joint = skeleton.addBone("joint", root);
+    const int    tip   = skeleton.addBone("tip", joint);
+    skeleton.setBindPosition(tip, 1.f, 0.f, 0.f);
+    AnimClip clip("base");
+    clip.setDuration(1.f);
+    AnimGraph graph(&skeleton);
+    const int source = graph.addClip(&clip);
+    auto      added  = graph.addFullBodyIK(source, root, {});
+    REQUIRE(added.ok());
+    const int ik = added.value();
+    graph.setRoot(ik);
+
+    AnimIKGoal goal;
+    goal.y = 1.f;
+    REQUIRE(graph.setFullBodyIKGoal(ik, tip, goal, 1.f).ok());
+    graph.update(0.f);
+    graph.getPose()->computeWorld(&skeleton);
+    CHECK(graph.getPose()->world(tip).py > .99f);
+    auto solved = graph.getFullBodyIKReport(ik);
+    REQUIRE(solved.ok());
+    CHECK(solved.value().converged);
+
+    goal.y = -1.f;
+    REQUIRE(graph.setFullBodyIKGoal(ik, tip, goal, 1.f).ok());
+    CHECK(!graph.setFullBodyIKGoal(ik, -1, goal, 1.f).ok());
+    graph.update(0.f);
+    graph.getPose()->computeWorld(&skeleton);
+    CHECK(graph.getPose()->world(tip).py < -.99f);
+
+    graph.setWeight(ik, 0.f);
+    graph.update(0.f);
+    graph.getPose()->computeWorld(&skeleton);
+    CHECK_EQ(graph.getPose()->world(tip).px, 1.f);
+
+    graph.setWeight(ik, 1.f);
+    clip.addScaleKey(root, 0.f, 2.f, 1.f, 1.f);
+    graph.update(0.f);
+    CHECK_EQ(graph.getPose()->local(root).sx, 2.f);
+    CHECK(!graph.getFullBodyIKReport(ik).ok());
+    REQUIRE(graph.clearFullBodyIKGoals(ik).ok());
+    graph.update(0.f);
+    auto inactive = graph.getFullBodyIKReport(ik);
+    REQUIRE(inactive.ok());
+    CHECK_EQ(inactive.value().iterations, 0);
+}
+
+TEST_CASE("animation.rig.fullBodyNodePersistsJointLimitsAndReportsGoals") {
+    AnimSkeleton skeleton;
+    const int    root = skeleton.addBone("root");
+    const int    mid  = skeleton.addBone("mid", root);
+    const int    tip  = skeleton.addBone("tip", mid);
+    skeleton.setBindPosition(tip, 1.f, 0.f, 0.f);
+    RigDefinition definition;
+    RigControl    controller;
+    controller.id         = "goal";
+    controller.initial.py = 1.f;
+    definition.controls.push_back(controller);
+    RigNode node;
+    node.id        = "fullBody";
+    node.operation = RigOperation::FullBodyIK;
+    node.bone      = "root";
+    node.contacts.push_back({"tip", "goal", 1.f});
+    RigFullBodyJoint joint;
+    joint.bone           = "mid";
+    joint.limits[0].mode = RigAxisMode::Locked;
+    node.fullBody.emplace().joints.push_back(joint);
+    definition.nodes.push_back(node);
+    auto encoded = encodeControlRig(definition);
+    REQUIRE(encoded.ok());
+    auto decoded = decodeControlRig(encoded.value());
+    REQUIRE(decoded.ok());
+    REQUIRE(decoded.value().nodes.front().fullBody.has_value());
+    const auto& actualJoint = decoded.value().nodes.front().fullBody->joints.front();
+    CHECK(actualJoint.limits[0].mode == RigAxisMode::Locked);
+    auto rig = ControlRig::compile(decoded.value(), skeleton);
+    REQUIRE(rig.ok());
+    AnimPose input, output;
+    skeleton.applyBindPose(&input);
+    auto measured = rig.value()->evaluateWithDiagnostics(0., input, output);
+    REQUIRE(measured.ok());
+    REQUIRE_EQ(measured.value().size(), 1u);
+    REQUIRE_EQ(measured.value().front().goals.size(), 1u);
+    CHECK(measured.value().front().goals.front().positionError < .003);
+    CHECK(output.world(tip).py > .99f);
 }
 
 TEST_CASE("animation.rig.aimComposesWithInputAndRejectsBadOverrideAtomically") {

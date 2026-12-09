@@ -12,6 +12,30 @@
 namespace eve::animation {
 
 class AnimSkeleton;
+class ControlRig;
+
+/** @brief IK effector in pose space (spaceBone == -1) or relative to an input-pose bone. */
+struct AnimIKGoal {
+    int   spaceBone = -1;
+    float x = 0.f, y = 0.f, z = 0.f;
+    float qx = 0.f, qy = 0.f, qz = 0.f, qw = 1.f;
+    float positionWeight = 1.f, rotationWeight = 0.f;
+};
+
+/** @brief Optional pole in the goal's coordinate space and uniform segment extension. */
+struct AnimTwoBoneIKOptions {
+    bool  usePole = false;
+    float poleX = 0.f, poleY = 0.f, poleZ = 0.f;
+    float startStretchRatio = 1.f, maxStretchRatio = 1.f;
+};
+
+/** @brief Iteration budget and pose-space convergence tolerance for a FABRIK chain. */
+struct AnimFabrikOptions {
+    int   iterations = 24;
+    float tolerance  = .001f;
+};
+
+enum class AnimIKStatus { Applied, InvalidInput, DegenerateChain };
 
 /**
  * @brief Evaluated local (and optional world) pose for an AnimSkeleton.
@@ -123,6 +147,33 @@ public:
     bool solveTwoBoneIK(const AnimSkeleton* skeleton, int rootBone, int midBone, int tipBone, float targetX,
                         float targetY, float targetZ, float weight = 1.f);
 
+    /**
+     * @brief Solve a direct two-segment chain and optionally orient its tip.
+     * @details Goal space is sampled before solving. Convert scene-world coordinates
+     * into the evaluated pose coordinate system before passing a goal. Weights clamp
+     * to [0, 1]. Stretch is disabled at maxStretchRatio == 1 and otherwise adds
+     * reach above startStretchRatio (0..1), capped by maxStretchRatio.
+     * @return InvalidInput for invalid indices, hierarchy, goal or options.
+     * DegenerateChain for zero-length segments. Failure preserves local transforms.
+     * @ownership The skeleton, goal and options are borrowed.
+     * @lifetime References are used only during this call.
+     * @note Exclusive access to this pose is required during evaluation.
+     */
+    [[nodiscard]] AnimIKStatus solveTwoBoneIKGoal(const AnimSkeleton &skeleton, int rootBone, int midBone, int tipBone,
+                                                  const AnimIKGoal &goal, const AnimTwoBoneIKOptions &options);
+
+    /**
+     * @brief Solve a FABRIK root-to-tip chain, preserving local translations and scales.
+     * @return Applied includes the best pose reached within the iteration budget.
+     * InvalidInput or DegenerateChain leaves the input local transforms intact.
+     * @ownership Skeleton, goal and options are borrowed.
+     * @lifetime References are used only during this call.
+     * @note Exclusive access to this pose is required.
+     * @cost Proportional to chain length times iteration budget, plus world-pose updates.
+     */
+    [[nodiscard]] AnimIKStatus solveFabrikGoal(const AnimSkeleton &skeleton, int rootBone, int tipBone,
+                                               const AnimIKGoal &goal, const AnimFabrikOptions &options);
+
     /** @brief Returns the world position x. */
     float getWorldPositionX(int boneIndex) const;
     /** @brief Returns the world position y. */
@@ -154,12 +205,16 @@ public:
     const TransformTRS &world(int boneIndex) const;
 
 private:
+    friend class ControlRig;
+    AnimIKStatus solveFabrikGoalImpl(const AnimSkeleton &skeleton, int rootBone, int tipBone, const AnimIKGoal &goal,
+                                     const AnimFabrikOptions &options, int *iterations);
     friend class AnimClip;
     friend class AnimSkeleton;
     std::optional<std::uint64_t> localTopologyFingerprint_;
     void requireBone(int boneIndex) const;
-    bool solveTwoBoneIKPoleImpl(const AnimSkeleton* skeleton, int rootBone, int midBone, int tipBone, float targetX,
-                                float targetY, float targetZ, float poleX, float poleY, float poleZ, float weight);
+    bool solveTwoBoneIKPoleImpl(const AnimSkeleton *skeleton, int rootBone, int midBone, int tipBone, float targetX,
+                                float targetY, float targetZ, float poleX, float poleY, float poleZ, float weight,
+                                const AnimTwoBoneIKOptions &options);
 
     std::vector<TransformTRS> locals_;
     std::vector<TransformTRS> worlds_;
