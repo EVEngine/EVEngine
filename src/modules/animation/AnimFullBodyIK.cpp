@@ -170,7 +170,7 @@ Result<AnimFullBodyReport> solveFullBodyIK(AnimPose& pose, const AnimSkeleton& s
         joint.limits.reference  = rotationOnly(skeleton.bindLocal(setting.bone));
         joint.limits.rotation   = setting.limits;
         TransformTRS preference = joint.limits.reference;
-        for (size_t i = 0; i < 3; ++i) {
+        for (unsigned i = 0; i < 3; ++i) {
             Point axis{0., 0., 0.};
             axis[2 - i] = 1.;
             preference  = detail::mulTRS(preference, axisAngle(axis, setting.preferredAngles[2 - i] * radians));
