@@ -1,0 +1,207 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Editable house and cave generation</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Editable house and cave generation</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Editable house and cave generation</h1>
+<p>Generation scripts choose stages and architectural/geological policy. Native algorithms own component constraints, dense fields, deposition anchoring and mesh extraction. No stage creates render entities; upload and scene publication follow a successful complete build.</p>
+<h2>House workflow</h2>
+<p><code>examples/housegen/generators/house.nut</code> contains editable dimensions, seed, per-floor room types and an optional upper-floor GridGraph inset. The default settings preserve the original showcase. <code>main.nut</code> displays the completed layout.</p>
+<ol type="1">
+<li>Create <code>eve.HouseGeneration()</code> and check <code>configure(request, kit)</code>.</li>
+<li>Check <code>nextFloorGrid()</code> to obtain an independent <code>Grid2D</code>.</li>
+<li>Edit that grid directly or execute a <code>GridGraph</code> over it.</li>
+<li>Check <code>emitFloor(grid, "living,kitchen,bedroom")</code>. Repeat for each requested floor.</li>
+<li>Check <code>finish()</code> and use the returned <code>HouseLayout</code> for rooms, component points or rendering.</li>
+</ol>
+<p>Preparing the same floor twice is idempotent. Emission rejects a wrong-size or empty mask, unsupported upper-floor cells, removal of the stair column and missing interior components. Failure leaves the prepared floor and RNG state available for correction and retry. The session copies its component library, so clearing or destroying the original kit cannot invalidate a build.</p>
+<p>The first floor may replace the default footprint. Subsequent masks remain directly supported. <code>HouseLayout</code> retains authoritative floor/room/component semantics; PointSet is a derived placement projection. It is not a replacement for the architectural domain model.</p>
+<p><code>HouseGenerator::generate</code> and <code>eve.HouseGen.generate</code> are compatibility entry points. Their canonical implementation uses the same staged generator and legacy default schedule.</p>
+<h2>Three-dimensional cave workflow</h2>
+<p><code>examples/cave-generator/generators/cave.nut</code> owns the geological preset and the sequence of surface operators. Edit that sequence to omit, repeat or reorder operations. Deposits are optional.</p>
+<ol type="1">
+<li>Create <code>eve.CaveGeneration()</code> and check <code>configure(params)</code>.</li>
+<li>Check <code>buildSkeleton()</code>. Optionally check <code>setChamber(index,x,y,z,rx,ry,rz)</code>.</li>
+<li>Check <code>sampleField()</code> to evaluate the current three-dimensional skeleton and geological fields.</li>
+<li>Optionally check <code>field()</code>, edit its independent <code>ScalarField3D</code>, and check <code>replaceField(field)</code>.</li>
+<li>Check selected <code>evolveSurface</code> calls: <code>reactivity</code>, <code>reactivePatches</code>, <code>condensation</code>, <code>curvature</code>.</li>
+<li>Optionally check <code>deposit()</code>, after all desired surface edits.</li>
+<li>Check <code>buildMesh()</code> to obtain an independent <code>MeshBuild</code> with the existing material groups.</li>
+</ol>
+<p>The field spans normalized <code>[-1,1]</code> coordinates along each axis; samples are stored in X/Y/Z order and nonnegative density means rock. <code>ScalarField3D.sample</code> and <code>setSample</code> take integer sample indices and return Result tables. Replacement requires the configured dimensions. <code>carveEllipsoid</code> performs a native volume operation; <code>extractMesh(isolevel)</code> also makes the same owning field useful for general parametric models, independently of the cave session. The example exposes extra chambers as editable shape records. After deposition, field replacement and surface retreat are rejected because deposits must remain anchored to their host surface. Reconfigure to start another build.</p>
+<p>Repeated mesh extraction does not mutate the staged field. An empty/invalid extraction retains the previous field so the caller can correct it and retry. Unknown surface operations fail explicitly. No script runs once per voxel inside the native geological loops.</p>
+<p><code>mesh.cave</code> is a compatibility recipe using the same canonical stages in their original order. The three-dimensional density, erosion and Marching Cubes algorithms remain intact. Two-dimensional cellular cave generation is a separate algorithm and is not used to replace this recipe.</p>
+<h2>Ownership, determinism and cost</h2>
+<p>Sessions are transient owning values, used synchronously on their owner thread. They retain no VM callbacks, borrowed libraries, render resources or ECS Links. Snapshots own their storage; independent copies can be processed separately. No mutation can publish a partially built scene. Configure or emit failure retains the previous session. Resource allocation exceptions follow the engine's normal allocation policy rather than being represented as successful partial stages.</p>
+<p>The legacy schedule preserves the original seeded random draw order. This is an algorithm-version compatibility contract, not a cross-platform floating-point bitwise guarantee. New script-specific random choices should use named <code>ProcgenContext.seedFor</code> streams, independently of the native legacy stream; editing a material must not consume layout random draws.</p>
+<p>Dense sample/evolution/deposition work stays in native code. Field snapshots and transactional stages copy volume data, so batch field edits before replacement. Mesh extraction and upload are separate explicit expensive steps; reuse their outputs until configuration or inputs change.</p>
+<p>Persist script URI, seed and application configuration. Rebuild transient sessions after hot reload. Existing <code>eve.house-layout</code> version 1 remains the layout persistence format, including its existing unknown-field policy. This change adds no persisted session or graph schema. The examples stage native generation before replacing their displayed result and rebuild from imported scripts on reload.</p>
+<h2>Verification contract</h2>
+<p><code>test/unit/procgen/procgen_generation_stages.cpp</code> covers default recipe composition, owning field copies, floor-graph edits, invalid stage transitions, failed extraction/retry, library destruction and script composition without graphics startup. Existing house/cave tests continue to cover geometry and geological operators. Runtime acceptance additionally requires both examples to survive their smoke run and fresh engine-owned frame captures; compiling alone does not establish visual parity. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

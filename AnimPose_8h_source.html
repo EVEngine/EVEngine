@@ -1,0 +1,356 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/animation/AnimPose.h 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_d4f94f5abbcd2420c156bb9358054568.html">animation</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">AnimPose.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="AnimPose_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="Export_8h.html">common/Export.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="AnimMath_8h.html">animation/AnimMath.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1animation.html">eve::animation</a> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">class </span>AnimSkeleton;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">class </span>ControlRig;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimIKGoal.html">   18</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1animation_1_1AnimIKGoal.html">AnimIKGoal</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimIKGoal.html#a17bf32271747c924c1121364336b0322">   19</a></span>    <span class="keywordtype">int</span>   <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#a17bf32271747c924c1121364336b0322">spaceBone</a> = -1;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimIKGoal.html#aaffec5f87a9da4303d698c8cddaa877d">   20</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#aaffec5f87a9da4303d698c8cddaa877d">x</a> = 0.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#af49161cf20f3b1a6b4217fab6fb18b42">y</a> = 0.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#a2405d5aa876fb29b5970d99a0f0992eb">z</a> = 0.f;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimIKGoal.html#a553b92957e202267727e6a3d9f5bd87c">   21</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#aa6a694f80c679d07b5fe56d3220ea56d">qx</a> = 0.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#a186a8b6ae4e6360aeb451ef9de27151b">qy</a> = 0.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#aa4aa3c39ab6664b6359215911fa1ee70">qz</a> = 0.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#a553b92957e202267727e6a3d9f5bd87c">qw</a> = 1.f;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimIKGoal.html#aecf27ab56add532482fd7797cf032128">   22</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#aecf27ab56add532482fd7797cf032128">positionWeight</a> = 1.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimIKGoal.html#a8c06dc01f57ec57465b560f6ccadb9c4">rotationWeight</a> = 0.f;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>};</div>
+</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html">   26</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html">AnimTwoBoneIKOptions</a> {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#ae1b62cd2ada271c51f004d53f717f903">   27</a></span>    <span class="keywordtype">bool</span>  <a class="code hl_variable" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#ae1b62cd2ada271c51f004d53f717f903">usePole</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#a55304c060b63e4b87f9c4e7b9e8e0b52">   28</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#a55304c060b63e4b87f9c4e7b9e8e0b52">poleX</a> = 0.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#afe5916d69feb7a868f85e2a588d218a7">poleY</a> = 0.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#a92bad622b69f7bce434694d877e8ebe1">poleZ</a> = 0.f;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#abe7a921091f6c9a05dc03fdf98567b24">   29</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#ac83d6e5b34f2e013652e89227677b187">startStretchRatio</a> = 1.f, <a class="code hl_variable" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#abe7a921091f6c9a05dc03fdf98567b24">maxStretchRatio</a> = 1.f;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>};</div>
+</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimFabrikOptions.html">   33</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1animation_1_1AnimFabrikOptions.html">AnimFabrikOptions</a> {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimFabrikOptions.html#ad3002304d2654fdc885ecb6dbe07d296">   34</a></span>    <span class="keywordtype">int</span>   <a class="code hl_variable" href="structeve_1_1animation_1_1AnimFabrikOptions.html#ad3002304d2654fdc885ecb6dbe07d296">iterations</a> = 24;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structeve_1_1animation_1_1AnimFabrikOptions.html#adde92f16a455b53f2f1409249f0df5e3">   35</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structeve_1_1animation_1_1AnimFabrikOptions.html#adde92f16a455b53f2f1409249f0df5e3">tolerance</a>  = .001f;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0">   38</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0">AnimIKStatus</a> { <a class="code hl_enumvalue" href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0a733d43480c8589b1368e5def6b480415">Applied</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0ad8f78ca9a692a9411afbc7584b69d043">InvalidInput</a>, <a class="code hl_enumvalue" href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0aed8646bf0fca5ddc8388f47f69970611">DegenerateChain</a> };</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="};">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html">   44</a></span><span class="keyword">class </span><a class="code hl_define" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a13fa7ae98f7b6a6f58999704ac49e3e1">   47</a></span>    <a class="code hl_function" href="classeve_1_1animation_1_1AnimPose.html#a13fa7ae98f7b6a6f58999704ac49e3e1">AnimPose</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">explicit</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a>(<span class="keywordtype">int</span> boneCount);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a2e45092b49b49ce8347885f6be1e5eb9">   51</a></span>    <a class="code hl_function" href="classeve_1_1animation_1_1AnimPose.html#a2e45092b49b49ce8347885f6be1e5eb9">~AnimPose</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a21e55e419e1fbb911e40d2102d59efe5">   53</a></span>    <a class="code hl_function" href="classeve_1_1animation_1_1AnimPose.html#a21e55e419e1fbb911e40d2102d59efe5">AnimPose</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;)            = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a75a44e08f8d7826abe8d89fefb4a7065">   54</a></span>    <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="code hl_function" href="classeve_1_1animation_1_1AnimPose.html#a75a44e08f8d7826abe8d89fefb4a7065">operator=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a643ee7ff1bd59b2560a628bc4cc37bd3">   56</a></span>    <a class="code hl_function" href="classeve_1_1animation_1_1AnimPose.html#a643ee7ff1bd59b2560a628bc4cc37bd3">AnimPose</a>(<a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&amp;) noexcept        = default;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a1320ecb53eac59ff59c1dc8d42855fb7">   58</a></span>    <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;operator=(<a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&amp;) noexcept = default;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">void</span> resize(<span class="keywordtype">int</span> boneCount);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a0ed094bb92a573ec49063c9c8074be78">   63</a></span>    <span class="keywordtype">int</span> getBoneCount() const noexcept { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(locals_.size()); }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">void</span> copyFrom(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *other);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">void</span> blendFrom(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *<a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *<a class="code hl_variable" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">void</span> setLocalPosition(<span class="keywordtype">int</span> boneIndex, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">void</span> setLocalRotation(<span class="keywordtype">int</span> boneIndex, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">void</span> setLocalScale(<span class="keywordtype">int</span> boneIndex, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <span class="keywordtype">float</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">float</span> getLocalPositionX(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordtype">float</span> getLocalPositionY(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">float</span> getLocalPositionZ(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">float</span> getLocalRotationX(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordtype">float</span> getLocalRotationY(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordtype">float</span> getLocalRotationZ(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordtype">float</span> getLocalRotationW(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordtype">float</span> getLocalScaleX(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordtype">float</span> getLocalScaleY(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordtype">float</span> getLocalScaleZ(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordtype">void</span> computeWorld(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a>* skeleton);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    [[nodiscard]] <span class="keywordtype">bool</span> matchesSkeleton(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;skeleton) <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a13973f5b6e60a5223d6d07dd7784af4c">  106</a></span>    [[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="classeve_1_1animation_1_1AnimPose.html#a13973f5b6e60a5223d6d07dd7784af4c">hasCurrentWorld</a>() const noexcept { <span class="keywordflow">return</span> worldCurrent_; }</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a2db0f45d1e05885e5179183e267581b2">  108</a></span>    [[nodiscard]] std::uint64_t <a class="code hl_function" href="classeve_1_1animation_1_1AnimPose.html#a2db0f45d1e05885e5179183e267581b2">worldTopologyFingerprint</a>() const noexcept { <span class="keywordflow">return</span> worldTopologyFingerprint_; }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordtype">bool</span> aimBone(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a>* skeleton, <span class="keywordtype">int</span> boneIndex, <span class="keywordtype">float</span> <a class="code hl_variable" href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a>, <span class="keywordtype">float</span> targetY, <span class="keywordtype">float</span> targetZ,</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                 <span class="keywordtype">float</span> <a class="code hl_variable" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a> = 1.f);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordtype">bool</span> solveTwoBoneIK(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a>* skeleton, <span class="keywordtype">int</span> rootBone, <span class="keywordtype">int</span> midBone, <span class="keywordtype">int</span> tipBone, <span class="keywordtype">float</span> <a class="code hl_variable" href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a>,</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>                        <span class="keywordtype">float</span> targetY, <span class="keywordtype">float</span> targetZ, <span class="keywordtype">float</span> <a class="code hl_variable" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a> = 1.f);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    [[nodiscard]] <a class="code hl_enumeration" href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0">AnimIKStatus</a> solveTwoBoneIKGoal(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;skeleton, <span class="keywordtype">int</span> rootBone, <span class="keywordtype">int</span> midBone, <span class="keywordtype">int</span> tipBone,</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>                                                  <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1AnimIKGoal.html">AnimIKGoal</a> &amp;<a class="code hl_variable" href="AnimFullBodyIK_8cpp.html#a771d8b2e3ecc4246ad27d005a9cd84a0">goal</a>, <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html">AnimTwoBoneIKOptions</a> &amp;<a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    [[nodiscard]] <a class="code hl_enumeration" href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0">AnimIKStatus</a> solveFabrikGoal(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;skeleton, <span class="keywordtype">int</span> rootBone, <span class="keywordtype">int</span> tipBone,</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>                                               <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1AnimIKGoal.html">AnimIKGoal</a> &amp;<a class="code hl_variable" href="AnimFullBodyIK_8cpp.html#a771d8b2e3ecc4246ad27d005a9cd84a0">goal</a>, <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1AnimFabrikOptions.html">AnimFabrikOptions</a> &amp;<a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordtype">float</span> getWorldPositionX(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordtype">float</span> getWorldPositionY(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordtype">float</span> getWorldPositionZ(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordtype">float</span> getWorldRotationX(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keywordtype">float</span> getWorldRotationY(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordtype">float</span> getWorldRotationZ(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordtype">float</span> getWorldRotationW(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordtype">float</span> getWorldMatrixElement(<span class="keywordtype">int</span> boneIndex, <span class="keywordtype">int</span> elementIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordtype">void</span>  getWorldMatrix(<span class="keywordtype">int</span> boneIndex, <span class="keywordtype">float</span> *out16) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <a class="code hl_struct" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a>       &amp;<a class="code hl_variable" href="LanguageIndex_8cpp.html#a8a71cf98f1ad6795a6d5c2397672e40d">local</a>(<span class="keywordtype">int</span> boneIndex);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;<a class="code hl_variable" href="LanguageIndex_8cpp.html#a8a71cf98f1ad6795a6d5c2397672e40d">local</a>(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;world(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#ac2502e4c7c252768af7c65393f8c32a5">  208</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <a class="code hl_enumeration" href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0">AnimIKStatus</a> solveFabrikGoalImpl(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;skeleton, <span class="keywordtype">int</span> rootBone, <span class="keywordtype">int</span> tipBone, <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1AnimIKGoal.html">AnimIKGoal</a> &amp;<a class="code hl_variable" href="AnimFullBodyIK_8cpp.html#a771d8b2e3ecc4246ad27d005a9cd84a0">goal</a>,</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>                                     <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1AnimFabrikOptions.html">AnimFabrikOptions</a> &amp;<a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>, <span class="keywordtype">int</span> *<a class="code hl_variable" href="TreeMesh_8cpp.html#a1d10e252e778731e59f0f71afd7e727e">iterations</a>);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#a6cb5a996910bbaba1a8f432baa791fae">  211</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a>;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="classeve_1_1animation_1_1AnimPose.html#acd6239b3d1df3871fc3330b011c0a413">  212</a></span>    <span class="keyword">friend</span> <span class="keyword">class </span><a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a>;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    std::optional&lt;std::uint64_t&gt; localTopologyFingerprint_;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keywordtype">void</span> requireBone(<span class="keywordtype">int</span> boneIndex) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordtype">bool</span> solveTwoBoneIKPoleImpl(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *skeleton, <span class="keywordtype">int</span> rootBone, <span class="keywordtype">int</span> midBone, <span class="keywordtype">int</span> tipBone, <span class="keywordtype">float</span> <a class="code hl_variable" href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a>,</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>                                <span class="keywordtype">float</span> targetY, <span class="keywordtype">float</span> targetZ, <span class="keywordtype">float</span> poleX, <span class="keywordtype">float</span> poleY, <span class="keywordtype">float</span> poleZ, <span class="keywordtype">float</span> <a class="code hl_variable" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>,</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>                                <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html">AnimTwoBoneIKOptions</a> &amp;<a class="code hl_variable" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    std::vector&lt;TransformTRS&gt; locals_;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    std::vector&lt;TransformTRS&gt; worlds_;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    std::uint64_t             worldTopologyFingerprint_ = 0;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordtype">bool</span>                      worldCurrent_             = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>};</div>
+</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>}  <span class="comment">// namespace eve::animation</span></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_ab3e6ed577a7c669c19de1f9c1b46c872"><div class="ttname"><a href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a></div><div class="ttdeci">double z</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_ab927965981178aa1fba979a37168db2a"><div class="ttname"><a href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_af88b946fb90d5f08b5fb740c70e98c10"><div class="ttname"><a href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aAnimClip_8cpp_html_a56eca241e2896b9f57a79589e76fd24b"><div class="ttname"><a href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a></div><div class="ttdeci">float w</div><div class="ttdef"><b>Definition</b> <a href="AnimClip_8cpp_source.html#l00805">AnimClip.cpp:805</a></div></div>
+<div class="ttc" id="aAnimFullBodyIK_8cpp_html_a771d8b2e3ecc4246ad27d005a9cd84a0"><div class="ttname"><a href="AnimFullBodyIK_8cpp.html#a771d8b2e3ecc4246ad27d005a9cd84a0">goal</a></div><div class="ttdeci">TransformTRS goal</div><div class="ttdef"><b>Definition</b> <a href="AnimFullBodyIK_8cpp_source.html#l00070">AnimFullBodyIK.cpp:70</a></div></div>
+<div class="ttc" id="aAnimMath_8h_html"><div class="ttname"><a href="AnimMath_8h.html">AnimMath.h</a></div></div>
+<div class="ttc" id="aExport_8h_html"><div class="ttname"><a href="Export_8h.html">Export.h</a></div></div>
+<div class="ttc" id="aExport_8h_html_afb52228b1e5307ee220679412a790429"><div class="ttname"><a href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a></div><div class="ttdeci">#define EVENGINE_API_WORLD</div><div class="ttdef"><b>Definition</b> <a href="Export_8h_source.html#l00109">Export.h:109</a></div></div>
+<div class="ttc" id="aLanguageIndex_8cpp_html_a8a71cf98f1ad6795a6d5c2397672e40d"><div class="ttname"><a href="LanguageIndex_8cpp.html#a8a71cf98f1ad6795a6d5c2397672e40d">local</a></div><div class="ttdeci">std::string local</div><div class="ttdef"><b>Definition</b> <a href="LanguageIndex_8cpp_source.html#l00025">LanguageIndex.cpp:25</a></div></div>
+<div class="ttc" id="aMeleeHit_8cpp_html_a234e391f8e3e00f064813b98fb8f3cdb"><div class="ttname"><a href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a></div><div class="ttdeci">MeleePoint3 b</div><div class="ttdef"><b>Definition</b> <a href="MeleeHit_8cpp_source.html#l00041">MeleeHit.cpp:41</a></div></div>
+<div class="ttc" id="aMeleeHit_8cpp_html_a65cfd4d3d71b298048a6baf087fe6579"><div class="ttname"><a href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a></div><div class="ttdeci">MeleePoint3 a</div><div class="ttdef"><b>Definition</b> <a href="MeleeHit_8cpp_source.html#l00040">MeleeHit.cpp:40</a></div></div>
+<div class="ttc" id="aPrototypeKit_8cpp_html_afea36502e9d227ff62c5fb2719a246f2"><div class="ttname"><a href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a></div><div class="ttdeci">float t</div><div class="ttdef"><b>Definition</b> <a href="PrototypeKit_8cpp_source.html#l00110">PrototypeKit.cpp:110</a></div></div>
+<div class="ttc" id="aSquirrelBinding_8cpp_html_abebf9d839cc4bbffbf6bb3cf6c4b1038"><div class="ttname"><a href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a></div><div class="ttdeci">const SquirrelValueOptions &amp; options</div><div class="ttdef"><b>Definition</b> <a href="SquirrelBinding_8cpp_source.html#l00091">SquirrelBinding.cpp:91</a></div></div>
+<div class="ttc" id="aStylizeAttackVfx_8cpp_html_a5516cb7e2fddc92ffa1e3668e4250079"><div class="ttname"><a href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a></div><div class="ttdeci">float targetX</div><div class="ttdef"><b>Definition</b> <a href="StylizeAttackVfx_8cpp_source.html#l00246">StylizeAttackVfx.cpp:246</a></div></div>
+<div class="ttc" id="aTreeMesh_8cpp_html_a1d10e252e778731e59f0f71afd7e727e"><div class="ttname"><a href="TreeMesh_8cpp.html#a1d10e252e778731e59f0f71afd7e727e">iterations</a></div><div class="ttdeci">int iterations</div><div class="ttdef"><b>Definition</b> <a href="TreeMesh_8cpp_source.html#l00448">TreeMesh.cpp:448</a></div></div>
+<div class="ttc" id="aUnityVegetationScene_8cpp_html_a99108733d00274978a4979dc072bd513"><div class="ttname"><a href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a></div><div class="ttdeci">double weight</div><div class="ttdef"><b>Definition</b> <a href="UnityVegetationScene_8cpp_source.html#l00934">UnityVegetationScene.cpp:934</a></div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimClip_html"><div class="ttname"><a href="classeve_1_1animation_1_1AnimClip.html">eve::animation::AnimClip</a></div><div class="ttdoc">Keyframed skeletal animation clip (local TRS tracks per bone). Script type: AnimClip.</div><div class="ttdef"><b>Definition</b> <a href="AnimClip_8h_source.html#l00180">AnimClip.h:180</a></div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimPose_html"><div class="ttname"><a href="classeve_1_1animation_1_1AnimPose.html">eve::animation::AnimPose</a></div><div class="ttdoc">Evaluated local (and optional world) pose for an AnimSkeleton. Script type: AnimPose.</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00044">AnimPose.h:44</a></div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimPose_html_a13973f5b6e60a5223d6d07dd7784af4c"><div class="ttname"><a href="classeve_1_1animation_1_1AnimPose.html#a13973f5b6e60a5223d6d07dd7784af4c">eve::animation::AnimPose::hasCurrentWorld</a></div><div class="ttdeci">bool hasCurrentWorld() const noexcept</div><div class="ttdoc">Whether world transforms are current for the last evaluated topology.</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00106">AnimPose.h:106</a></div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimPose_html_a13fa7ae98f7b6a6f58999704ac49e3e1"><div class="ttname"><a href="classeve_1_1animation_1_1AnimPose.html#a13fa7ae98f7b6a6f58999704ac49e3e1">eve::animation::AnimPose::AnimPose</a></div><div class="ttdeci">AnimPose()=default</div><div class="ttdoc">Anim pose.</div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimPose_html_a21e55e419e1fbb911e40d2102d59efe5"><div class="ttname"><a href="classeve_1_1animation_1_1AnimPose.html#a21e55e419e1fbb911e40d2102d59efe5">eve::animation::AnimPose::AnimPose</a></div><div class="ttdeci">AnimPose(const AnimPose &amp;)=delete</div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimPose_html_a2db0f45d1e05885e5179183e267581b2"><div class="ttname"><a href="classeve_1_1animation_1_1AnimPose.html#a2db0f45d1e05885e5179183e267581b2">eve::animation::AnimPose::worldTopologyFingerprint</a></div><div class="ttdeci">std::uint64_t worldTopologyFingerprint() const noexcept</div><div class="ttdoc">Fingerprint recorded by computeWorld(), meaningful when hasCurrentWorld().</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00108">AnimPose.h:108</a></div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimPose_html_a2e45092b49b49ce8347885f6be1e5eb9"><div class="ttname"><a href="classeve_1_1animation_1_1AnimPose.html#a2e45092b49b49ce8347885f6be1e5eb9">eve::animation::AnimPose::~AnimPose</a></div><div class="ttdeci">~AnimPose()=default</div><div class="ttdoc">Anim pose.</div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimPose_html_a643ee7ff1bd59b2560a628bc4cc37bd3"><div class="ttname"><a href="classeve_1_1animation_1_1AnimPose.html#a643ee7ff1bd59b2560a628bc4cc37bd3">eve::animation::AnimPose::AnimPose</a></div><div class="ttdeci">AnimPose(AnimPose &amp;&amp;) noexcept=default</div><div class="ttdoc">Anim pose.</div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimPose_html_a75a44e08f8d7826abe8d89fefb4a7065"><div class="ttname"><a href="classeve_1_1animation_1_1AnimPose.html#a75a44e08f8d7826abe8d89fefb4a7065">eve::animation::AnimPose::operator=</a></div><div class="ttdeci">AnimPose &amp; operator=(const AnimPose &amp;)=delete</div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1AnimSkeleton_html"><div class="ttname"><a href="classeve_1_1animation_1_1AnimSkeleton.html">eve::animation::AnimSkeleton</a></div><div class="ttdoc">3D bone hierarchy + bind-pose local TRS for skeletal animation. Independent of ik::Skeleton3D (FABRIK...</div><div class="ttdef"><b>Definition</b> <a href="AnimSkeleton_8h_source.html#l00019">AnimSkeleton.h:19</a></div></div>
+<div class="ttc" id="aclasseve_1_1animation_1_1ControlRig_html"><div class="ttname"><a href="classeve_1_1animation_1_1ControlRig.html">eve::animation::ControlRig</a></div><div class="ttdoc">Compiled rig with an owned skeleton snapshot and indexed solve schedule. @ownership Owns all retained...</div><div class="ttdef"><b>Definition</b> <a href="ControlRig_8h_source.html#l00121">ControlRig.h:121</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1animation_html"><div class="ttname"><a href="namespaceeve_1_1animation.html">eve::animation</a></div><div class="ttdef"><b>Definition</b> <a href="Animation_8cpp_source.html#l00060">Animation.cpp:60</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1animation_html_aaf640515c3015dfffcfcdcc7c86ac6e0"><div class="ttname"><a href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0">eve::animation::AnimIKStatus</a></div><div class="ttdeci">AnimIKStatus</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00038">AnimPose.h:38</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1animation_html_aaf640515c3015dfffcfcdcc7c86ac6e0a733d43480c8589b1368e5def6b480415"><div class="ttname"><a href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0a733d43480c8589b1368e5def6b480415">eve::animation::AnimIKStatus::Applied</a></div><div class="ttdeci">@ Applied</div></div>
+<div class="ttc" id="anamespaceeve_1_1animation_html_aaf640515c3015dfffcfcdcc7c86ac6e0ad8f78ca9a692a9411afbc7584b69d043"><div class="ttname"><a href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0ad8f78ca9a692a9411afbc7584b69d043">eve::animation::AnimIKStatus::InvalidInput</a></div><div class="ttdeci">@ InvalidInput</div></div>
+<div class="ttc" id="anamespaceeve_1_1animation_html_aaf640515c3015dfffcfcdcc7c86ac6e0aed8646bf0fca5ddc8388f47f69970611"><div class="ttname"><a href="namespaceeve_1_1animation.html#aaf640515c3015dfffcfcdcc7c86ac6e0aed8646bf0fca5ddc8388f47f69970611">eve::animation::AnimIKStatus::DegenerateChain</a></div><div class="ttdeci">@ DegenerateChain</div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimFabrikOptions_html"><div class="ttname"><a href="structeve_1_1animation_1_1AnimFabrikOptions.html">eve::animation::AnimFabrikOptions</a></div><div class="ttdoc">Iteration budget and pose-space convergence tolerance for a FABRIK chain.</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00033">AnimPose.h:33</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimFabrikOptions_html_ad3002304d2654fdc885ecb6dbe07d296"><div class="ttname"><a href="structeve_1_1animation_1_1AnimFabrikOptions.html#ad3002304d2654fdc885ecb6dbe07d296">eve::animation::AnimFabrikOptions::iterations</a></div><div class="ttdeci">int iterations</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00034">AnimPose.h:34</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimFabrikOptions_html_adde92f16a455b53f2f1409249f0df5e3"><div class="ttname"><a href="structeve_1_1animation_1_1AnimFabrikOptions.html#adde92f16a455b53f2f1409249f0df5e3">eve::animation::AnimFabrikOptions::tolerance</a></div><div class="ttdeci">float tolerance</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00035">AnimPose.h:35</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html">eve::animation::AnimIKGoal</a></div><div class="ttdoc">IK effector in pose space (spaceBone == -1) or relative to an input-pose bone.</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00018">AnimPose.h:18</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_a17bf32271747c924c1121364336b0322"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#a17bf32271747c924c1121364336b0322">eve::animation::AnimIKGoal::spaceBone</a></div><div class="ttdeci">int spaceBone</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00019">AnimPose.h:19</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_a186a8b6ae4e6360aeb451ef9de27151b"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#a186a8b6ae4e6360aeb451ef9de27151b">eve::animation::AnimIKGoal::qy</a></div><div class="ttdeci">float qy</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00021">AnimPose.h:21</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_a2405d5aa876fb29b5970d99a0f0992eb"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#a2405d5aa876fb29b5970d99a0f0992eb">eve::animation::AnimIKGoal::z</a></div><div class="ttdeci">float z</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00020">AnimPose.h:20</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_a553b92957e202267727e6a3d9f5bd87c"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#a553b92957e202267727e6a3d9f5bd87c">eve::animation::AnimIKGoal::qw</a></div><div class="ttdeci">float qw</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00021">AnimPose.h:21</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_a8c06dc01f57ec57465b560f6ccadb9c4"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#a8c06dc01f57ec57465b560f6ccadb9c4">eve::animation::AnimIKGoal::rotationWeight</a></div><div class="ttdeci">float rotationWeight</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00022">AnimPose.h:22</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_aa4aa3c39ab6664b6359215911fa1ee70"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#aa4aa3c39ab6664b6359215911fa1ee70">eve::animation::AnimIKGoal::qz</a></div><div class="ttdeci">float qz</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00021">AnimPose.h:21</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_aa6a694f80c679d07b5fe56d3220ea56d"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#aa6a694f80c679d07b5fe56d3220ea56d">eve::animation::AnimIKGoal::qx</a></div><div class="ttdeci">float qx</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00021">AnimPose.h:21</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_aaffec5f87a9da4303d698c8cddaa877d"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#aaffec5f87a9da4303d698c8cddaa877d">eve::animation::AnimIKGoal::x</a></div><div class="ttdeci">float x</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00020">AnimPose.h:20</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_aecf27ab56add532482fd7797cf032128"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#aecf27ab56add532482fd7797cf032128">eve::animation::AnimIKGoal::positionWeight</a></div><div class="ttdeci">float positionWeight</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00022">AnimPose.h:22</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimIKGoal_html_af49161cf20f3b1a6b4217fab6fb18b42"><div class="ttname"><a href="structeve_1_1animation_1_1AnimIKGoal.html#af49161cf20f3b1a6b4217fab6fb18b42">eve::animation::AnimIKGoal::y</a></div><div class="ttdeci">float y</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00020">AnimPose.h:20</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimTwoBoneIKOptions_html"><div class="ttname"><a href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html">eve::animation::AnimTwoBoneIKOptions</a></div><div class="ttdoc">Optional pole in the goal's coordinate space and uniform segment extension.</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00026">AnimPose.h:26</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimTwoBoneIKOptions_html_a55304c060b63e4b87f9c4e7b9e8e0b52"><div class="ttname"><a href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#a55304c060b63e4b87f9c4e7b9e8e0b52">eve::animation::AnimTwoBoneIKOptions::poleX</a></div><div class="ttdeci">float poleX</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00028">AnimPose.h:28</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimTwoBoneIKOptions_html_a92bad622b69f7bce434694d877e8ebe1"><div class="ttname"><a href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#a92bad622b69f7bce434694d877e8ebe1">eve::animation::AnimTwoBoneIKOptions::poleZ</a></div><div class="ttdeci">float poleZ</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00028">AnimPose.h:28</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimTwoBoneIKOptions_html_abe7a921091f6c9a05dc03fdf98567b24"><div class="ttname"><a href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#abe7a921091f6c9a05dc03fdf98567b24">eve::animation::AnimTwoBoneIKOptions::maxStretchRatio</a></div><div class="ttdeci">float maxStretchRatio</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00029">AnimPose.h:29</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimTwoBoneIKOptions_html_ac83d6e5b34f2e013652e89227677b187"><div class="ttname"><a href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#ac83d6e5b34f2e013652e89227677b187">eve::animation::AnimTwoBoneIKOptions::startStretchRatio</a></div><div class="ttdeci">float startStretchRatio</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00029">AnimPose.h:29</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimTwoBoneIKOptions_html_ae1b62cd2ada271c51f004d53f717f903"><div class="ttname"><a href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#ae1b62cd2ada271c51f004d53f717f903">eve::animation::AnimTwoBoneIKOptions::usePole</a></div><div class="ttdeci">bool usePole</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00027">AnimPose.h:27</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1AnimTwoBoneIKOptions_html_afe5916d69feb7a868f85e2a588d218a7"><div class="ttname"><a href="structeve_1_1animation_1_1AnimTwoBoneIKOptions.html#afe5916d69feb7a868f85e2a588d218a7">eve::animation::AnimTwoBoneIKOptions::poleY</a></div><div class="ttdeci">float poleY</div><div class="ttdef"><b>Definition</b> <a href="AnimPose_8h_source.html#l00028">AnimPose.h:28</a></div></div>
+<div class="ttc" id="astructeve_1_1animation_1_1TransformTRS_html"><div class="ttname"><a href="structeve_1_1animation_1_1TransformTRS.html">eve::animation::TransformTRS</a></div><div class="ttdoc">Local TRS used by skeletal animation (quaternion xyzw).</div><div class="ttdef"><b>Definition</b> <a href="AnimMath_8h_source.html#l00009">AnimMath.h:9</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

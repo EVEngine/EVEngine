@@ -1,0 +1,299 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/engine/cmdline/PluginProject.h 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_2052808828190f934b76e979ee65af8a.html">engine</a></li><li class="navelem"><a class="el" href="dir_e7ea0ec50726d9a6cf286f78e849ed77.html">cmdline</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">PluginProject.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="PluginProject_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="Export_8h.html">common/Export.h</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="Result_8h.html">common/Result.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="Value_8h.html">common/Value.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;filesystem&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1cmd_1_1plugin.html">eve::cmd::plugin</a> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">   15</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#a35b2b7b640910908488aff191493e644">   16</a></span>    std::string <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#a35b2b7b640910908488aff191493e644">build</a>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#a22a896d47fcc73d781dbae8b5d129a7a">   17</a></span>    std::string <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#a22a896d47fcc73d781dbae8b5d129a7a">os</a>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#ad785db2a29f5b459293b91aec8d154bb">   18</a></span>    std::string <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#ad785db2a29f5b459293b91aec8d154bb">architecture</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#afafae3badbb8fe34b2e54108cb3e5bef">   19</a></span>    std::string <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#afafae3badbb8fe34b2e54108cb3e5bef">configuration</a>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>};</div>
+</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="namespaceeve_1_1cmd_1_1plugin.html#ad61f21e091608d52984922f60db7259f">   28</a></span>[[nodiscard]] <a class="code hl_define" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;SdkIdentity&gt;</a> <a class="code hl_function" href="namespaceeve_1_1cmd_1_1plugin.html#aacadc75c48b75bac47ca5a5e9abd93a1">readSdkIdentity</a>(<span class="keyword">const</span> std::filesystem::path&amp; sdkRoot);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>[[nodiscard]] <a class="code hl_define" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> <a class="code hl_function" href="namespaceeve_1_1cmd_1_1plugin.html#a53b1f77ffe458c220399ed653b76273f">validateProject</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1Value.html">Value</a>&amp; declaration);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html">   38</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html">RuntimePlugin</a> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a2b7f155e9a6d6150f27b48e9ebe5e196">   39</a></span>    std::string           <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a2b7f155e9a6d6150f27b48e9ebe5e196">id</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a7ab62476d9a18e567d3b720fdada2602">   40</a></span>    std::string           <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a7ab62476d9a18e567d3b720fdada2602">version</a>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#aed06cac1d192d51ac2fd9a7a68d45274">   41</a></span>    std::string           <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#aed06cac1d192d51ac2fd9a7a68d45274">sha256</a>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a69e486d108ba7d36dcf32902f25c0061">   42</a></span>    std::filesystem::path <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a69e486d108ba7d36dcf32902f25c0061">directory</a>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#af39dc48021fb5b5007d59f13d7c2a1ca">   43</a></span>    std::filesystem::path <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#af39dc48021fb5b5007d59f13d7c2a1ca">entry</a>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a7c14b8c594a268a1176b58013a4091cb">   44</a></span>    <a class="code hl_class" href="classeve_1_1Value.html">Value</a>                 <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a7c14b8c594a268a1176b58013a4091cb">configuration</a>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42">   45</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42">Kind</a> { <a class="code hl_enumvalue" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42a0f98b7f230f3c91292f0de4c99e263f2">Registration</a>, <a class="code hl_enumvalue" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42a71c7ae294b7abd866b3fb295b3b9e4a4">Session</a> } <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#ac127024565df837302f7a38ec797dfec">kind</a>              = <a class="code hl_enumvalue" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42a0f98b7f230f3c91292f0de4c99e263f2">Kind::Registration</a>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86">   46</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86">Availability</a> { <a class="code hl_enumvalue" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86ab651efdb98a5d6bd2b3935d0c3f4a5e2">Required</a>, <a class="code hl_enumvalue" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86aebb061953c0454b2c8ee7b0ac615ebcd">Optional</a> } <a class="code hl_variable" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a4b778a5ae4f1038c3aeefb328e7b0526">availability</a> = <a class="code hl_enumvalue" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86ab651efdb98a5d6bd2b3935d0c3f4a5e2">Availability::Required</a>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="};">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">   52</a></span><span class="keyword">class </span><a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#acb0fb59db8bbc8f727a90c20b5a7a5a6">   54</a></span>    <a class="code hl_function" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#acb0fb59db8bbc8f727a90c20b5a7a5a6">RuntimePluginPlan</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>&amp;)                = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#aeab31042f67efd2adec3994e87ddd5b3">   55</a></span>    <a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>&amp; <a class="code hl_function" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#aeab31042f67efd2adec3994e87ddd5b3">operator=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>&amp;)     = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a032bd5f713742f5006d8183fc1e5cbc9">   56</a></span>    <a class="code hl_function" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a032bd5f713742f5006d8183fc1e5cbc9">RuntimePluginPlan</a>(<a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>&amp;&amp;) noexcept            = default;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a7eb66e932c31a2cdc910d29f1fdb4ada">   57</a></span>    <a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>&amp; operator=(<a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>&amp;&amp;) noexcept = default;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a35228b003f2a55ca97c74a44733a98fe">   59</a></span>    ~<a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>() = default;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a7e15f5f12cbe8ddab5b282a879aff923">   61</a></span>    [[nodiscard]] <a class="code hl_namespace" href="namespacestd.html">std</a>::span&lt;const <a class="code hl_struct" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html">RuntimePlugin</a>&gt; <a class="code hl_function" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a7e15f5f12cbe8ddab5b282a879aff923">participants</a>() const noexcept { <span class="keywordflow">return</span> plugins_; }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#ac56ec1b007bd595b4db6c557a2d92837">   63</a></span>    [[nodiscard]] <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a>&amp; <a class="code hl_function" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#ac56ec1b007bd595b4db6c557a2d92837">sdkIdentity</a>() const noexcept { <span class="keywordflow">return</span> sdk_; }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a715fd3d944847ce32c4cd27be28d3173">   65</a></span>    [[nodiscard]] <span class="keyword">const</span> std::filesystem::path&amp; <a class="code hl_function" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a715fd3d944847ce32c4cd27be28d3173">hostRuntime</a>() const noexcept { <span class="keywordflow">return</span> runtime_; }</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#afdb62b9086a04d02f2b811ad1903bb51">   69</a></span>    <span class="keyword">friend</span> <a class="code hl_define" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;RuntimePluginPlan&gt;</a> <a class="code hl_friend" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#afdb62b9086a04d02f2b811ad1903bb51">prepareRuntimePlugins</a>(<span class="keyword">const</span> std::filesystem::path&amp;,</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                                                                                   <span class="keyword">const</span> std::filesystem::path&amp;);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <a class="code hl_struct" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a>                                              sdk_;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    std::filesystem::path                                    runtime_;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    std::vector&lt;RuntimePlugin&gt;                               plugins_;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>};</div>
+</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="namespaceeve_1_1cmd_1_1plugin.html#ab223ba848e360dd09876d026be8b6676">   83</a></span>[[nodiscard]] <a class="code hl_define" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;RuntimePluginPlan&gt;</a> <a class="code hl_function" href="namespaceeve_1_1cmd_1_1plugin.html#a1a46f22bd207e0ea5fcf0df20bf77fd1">prepareRuntimePlugins</a>(</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keyword">const</span> std::filesystem::path&amp; projectRoot, <span class="keyword">const</span> std::filesystem::path&amp; sdkRoot);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="namespaceeve_1_1cmd_1_1plugin.html#ae18c0599486efe0e15458184f72dc8e5">   94</a></span>[[nodiscard]] <a class="code hl_define" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> <a class="code hl_function" href="namespaceeve_1_1cmd_1_1plugin.html#a2f9a46060d9e1229c300365dbbddaa93">stageRuntimePlugins</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a>&amp;     plan,</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                                                                       <span class="keyword">const</span> std::filesystem::path&amp; candidate,</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                                                                       <span class="keyword">const</span> std::filesystem::path&amp; runtime);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="namespaceeve_1_1cmd_1_1plugin.html#ab31e13e2674d022cc84885aa91965f69">  107</a></span>[[nodiscard]] <a class="code hl_define" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;Value&gt;</a> <a class="code hl_function" href="namespaceeve_1_1cmd_1_1plugin.html#aa8157f006de9a5411ca1344e93d67813">install</a>(<span class="keyword">const</span> std::filesystem::path&amp; projectRoot,</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                                                            <span class="keyword">const</span> std::filesystem::path&amp; packageRoot,</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                                                            <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a>&amp;           <a class="code hl_variable" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="namespaceeve_1_1cmd_1_1plugin.html#a307b466136c2a12144252c91bb9de9fd">  120</a></span>[[nodiscard]] <a class="code hl_define" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> <a class="code hl_function" href="namespaceeve_1_1cmd_1_1plugin.html#a05771b1babbdb0ac9ae20313c03c8fff">configure</a>(<span class="keyword">const</span> std::filesystem::path&amp; projectRoot,</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                                                             <span class="keyword">const</span> std::string&amp; <span class="keywordtype">id</span>, <span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1Value.html">Value</a>&amp; <a class="code hl_variable" href="Plugin_8cpp.html#a7f03948177e89e94135a1bfc6dbaa932">configuration</a>,</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                                                             <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a>&amp; <a class="code hl_variable" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="namespaceeve_1_1cmd_1_1plugin.html#a33eb9db82693591dd84750d4f4c51950">  131</a></span>[[nodiscard]] <a class="code hl_define" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;Value&gt;</a> <a class="code hl_function" href="namespaceeve_1_1cmd_1_1plugin.html#ab1b3e9a6e94e555cf65b74226e078e7c">inspect</a>(<span class="keyword">const</span> std::filesystem::path&amp; projectRoot,</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>                                                            <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a>&amp;           <a class="code hl_variable" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}  <span class="comment">// namespace eve::cmd::plugin</span></div>
+<div class="ttc" id="aExport_8h_html"><div class="ttname"><a href="Export_8h.html">Export.h</a></div></div>
+<div class="ttc" id="aExport_8h_html_a704bb99555d8684cacf66248b5c3d70c"><div class="ttname"><a href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a></div><div class="ttdeci">#define EVENGINE_API_FOUNDATION</div><div class="ttdoc">每个链接组（link group）各自的导出宏。</div><div class="ttdef"><b>Definition</b> <a href="Export_8h_source.html#l00106">Export.h:106</a></div></div>
+<div class="ttc" id="aPlugin_8cpp_html_a7f03948177e89e94135a1bfc6dbaa932"><div class="ttname"><a href="Plugin_8cpp.html#a7f03948177e89e94135a1bfc6dbaa932">configuration</a></div><div class="ttdeci">std::string configuration</div><div class="ttdef"><b>Definition</b> <a href="Plugin_8cpp_source.html#l00018">Plugin.cpp:18</a></div></div>
+<div class="ttc" id="aResult_8h_html"><div class="ttname"><a href="Result_8h.html">Result.h</a></div><div class="ttdoc">Move-only, checked operation results for the common layer.</div></div>
+<div class="ttc" id="aValue_8h_html"><div class="ttname"><a href="Value_8h.html">Value.h</a></div><div class="ttdoc">Owning, renderer-independent dynamic values.</div></div>
+<div class="ttc" id="aVulkanPathTracing_8cpp_html_a48460b32ad5d7c846f875d26a906d752"><div class="ttname"><a href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a></div><div class="ttdeci">uint64_t identity</div><div class="ttdef"><b>Definition</b> <a href="VulkanPathTracing_8cpp_source.html#l00463">VulkanPathTracing.cpp:463</a></div></div>
+<div class="ttc" id="aclasseve_1_1Result_html"><div class="ttname"><a href="classeve_1_1Result.html">eve::Result</a></div><div class="ttdoc">Move-only operation result carrying either a value or Status.</div><div class="ttdef"><b>Definition</b> <a href="Result_8h_source.html#l00176">Result.h:176</a></div></div>
+<div class="ttc" id="aclasseve_1_1Value_html"><div class="ttname"><a href="classeve_1_1Value.html">eve::Value</a></div><div class="ttdoc">The canonical owning dynamic value used by data-facing protocols.</div><div class="ttdef"><b>Definition</b> <a href="Value_8h_source.html#l00031">Value.h:31</a></div></div>
+<div class="ttc" id="aclasseve_1_1cmd_1_1plugin_1_1RuntimePluginPlan_html"><div class="ttname"><a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">eve::cmd::plugin::RuntimePluginPlan</a></div><div class="ttdoc">Owning verified plan; only the package validator can construct it. @ownership Owns paths/configuratio...</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00052">PluginProject.h:52</a></div></div>
+<div class="ttc" id="aclasseve_1_1cmd_1_1plugin_1_1RuntimePluginPlan_html_a032bd5f713742f5006d8183fc1e5cbc9"><div class="ttname"><a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a032bd5f713742f5006d8183fc1e5cbc9">eve::cmd::plugin::RuntimePluginPlan::RuntimePluginPlan</a></div><div class="ttdeci">RuntimePluginPlan(RuntimePluginPlan &amp;&amp;) noexcept=default</div></div>
+<div class="ttc" id="aclasseve_1_1cmd_1_1plugin_1_1RuntimePluginPlan_html_a715fd3d944847ce32c4cd27be28d3173"><div class="ttname"><a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a715fd3d944847ce32c4cd27be28d3173">eve::cmd::plugin::RuntimePluginPlan::hostRuntime</a></div><div class="ttdeci">const std::filesystem::path &amp; hostRuntime() const noexcept</div><div class="ttdoc">Borrow the expected executable path, valid until this plan is moved or destroyed.</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00065">PluginProject.h:65</a></div></div>
+<div class="ttc" id="aclasseve_1_1cmd_1_1plugin_1_1RuntimePluginPlan_html_a7e15f5f12cbe8ddab5b282a879aff923"><div class="ttname"><a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#a7e15f5f12cbe8ddab5b282a879aff923">eve::cmd::plugin::RuntimePluginPlan::participants</a></div><div class="ttdeci">std::span&lt; const RuntimePlugin &gt; participants() const noexcept</div><div class="ttdoc">Borrow immutable participants, valid until this plan is moved or destroyed.</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00061">PluginProject.h:61</a></div></div>
+<div class="ttc" id="aclasseve_1_1cmd_1_1plugin_1_1RuntimePluginPlan_html_ac56ec1b007bd595b4db6c557a2d92837"><div class="ttname"><a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#ac56ec1b007bd595b4db6c557a2d92837">eve::cmd::plugin::RuntimePluginPlan::sdkIdentity</a></div><div class="ttdeci">const SdkIdentity &amp; sdkIdentity() const noexcept</div><div class="ttdoc">Borrow the exact SDK identity, valid until this plan is moved or destroyed.</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00063">PluginProject.h:63</a></div></div>
+<div class="ttc" id="aclasseve_1_1cmd_1_1plugin_1_1RuntimePluginPlan_html_acb0fb59db8bbc8f727a90c20b5a7a5a6"><div class="ttname"><a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#acb0fb59db8bbc8f727a90c20b5a7a5a6">eve::cmd::plugin::RuntimePluginPlan::RuntimePluginPlan</a></div><div class="ttdeci">RuntimePluginPlan(const RuntimePluginPlan &amp;)=delete</div></div>
+<div class="ttc" id="aclasseve_1_1cmd_1_1plugin_1_1RuntimePluginPlan_html_aeab31042f67efd2adec3994e87ddd5b3"><div class="ttname"><a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#aeab31042f67efd2adec3994e87ddd5b3">eve::cmd::plugin::RuntimePluginPlan::operator=</a></div><div class="ttdeci">RuntimePluginPlan &amp; operator=(const RuntimePluginPlan &amp;)=delete</div></div>
+<div class="ttc" id="aclasseve_1_1cmd_1_1plugin_1_1RuntimePluginPlan_html_afdb62b9086a04d02f2b811ad1903bb51"><div class="ttname"><a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#afdb62b9086a04d02f2b811ad1903bb51">eve::cmd::plugin::RuntimePluginPlan::prepareRuntimePlugins</a></div><div class="ttdeci">friend EVENGINE_API_FOUNDATION Result&lt; RuntimePluginPlan &gt; prepareRuntimePlugins(const std::filesystem::path &amp;, const std::filesystem::path &amp;)</div><div class="ttdoc">Verify all selected project plugins before any native code executes.</div></div>
+<div class="ttc" id="anamespaceeve_1_1cmd_1_1plugin_html"><div class="ttname"><a href="namespaceeve_1_1cmd_1_1plugin.html">eve::cmd::plugin</a></div><div class="ttdef"><b>Definition</b> <a href="PlatformPluginRuntime_8cpp_source.html#l00012">PlatformPluginRuntime.cpp:12</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1cmd_1_1plugin_html_a05771b1babbdb0ac9ae20313c03c8fff"><div class="ttname"><a href="namespaceeve_1_1cmd_1_1plugin.html#a05771b1babbdb0ac9ae20313c03c8fff">eve::cmd::plugin::configure</a></div><div class="ttdeci">Result&lt; void &gt; configure(const fs::path &amp;projectRoot, const std::string &amp;id, const Value &amp;configuration, const SdkIdentity &amp;identity)</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8cpp_source.html#l00602">PluginProject.cpp:602</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1cmd_1_1plugin_html_a1a46f22bd207e0ea5fcf0df20bf77fd1"><div class="ttname"><a href="namespaceeve_1_1cmd_1_1plugin.html#a1a46f22bd207e0ea5fcf0df20bf77fd1">eve::cmd::plugin::prepareRuntimePlugins</a></div><div class="ttdeci">Result&lt; RuntimePluginPlan &gt; prepareRuntimePlugins(const fs::path &amp;projectRoot, const fs::path &amp;sdkRoot)</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8cpp_source.html#l00703">PluginProject.cpp:703</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1cmd_1_1plugin_html_a2f9a46060d9e1229c300365dbbddaa93"><div class="ttname"><a href="namespaceeve_1_1cmd_1_1plugin.html#a2f9a46060d9e1229c300365dbbddaa93">eve::cmd::plugin::stageRuntimePlugins</a></div><div class="ttdeci">Result&lt; void &gt; stageRuntimePlugins(const RuntimePluginPlan &amp;plan, const fs::path &amp;candidate, const fs::path &amp;runtime)</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8cpp_source.html#l00788">PluginProject.cpp:788</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1cmd_1_1plugin_html_a53b1f77ffe458c220399ed653b76273f"><div class="ttname"><a href="namespaceeve_1_1cmd_1_1plugin.html#a53b1f77ffe458c220399ed653b76273f">eve::cmd::plugin::validateProject</a></div><div class="ttdeci">Result&lt; void &gt; validateProject(const Value &amp;declaration)</div><div class="ttdoc">Validate a project declaration without loading native code.</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8cpp_source.html#l00530">PluginProject.cpp:530</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1cmd_1_1plugin_html_aa8157f006de9a5411ca1344e93d67813"><div class="ttname"><a href="namespaceeve_1_1cmd_1_1plugin.html#aa8157f006de9a5411ca1344e93d67813">eve::cmd::plugin::install</a></div><div class="ttdeci">Result&lt; Value &gt; install(const fs::path &amp;projectRoot, const fs::path &amp;packageRoot, const SdkIdentity &amp;identity)</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8cpp_source.html#l00537">PluginProject.cpp:537</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1cmd_1_1plugin_html_aacadc75c48b75bac47ca5a5e9abd93a1"><div class="ttname"><a href="namespaceeve_1_1cmd_1_1plugin.html#aacadc75c48b75bac47ca5a5e9abd93a1">eve::cmd::plugin::readSdkIdentity</a></div><div class="ttdeci">Result&lt; SdkIdentity &gt; readSdkIdentity(const fs::path &amp;root)</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8cpp_source.html#l00519">PluginProject.cpp:519</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1cmd_1_1plugin_html_ab1b3e9a6e94e555cf65b74226e078e7c"><div class="ttname"><a href="namespaceeve_1_1cmd_1_1plugin.html#ab1b3e9a6e94e555cf65b74226e078e7c">eve::cmd::plugin::inspect</a></div><div class="ttdeci">Result&lt; Value &gt; inspect(const fs::path &amp;projectRoot, const SdkIdentity &amp;identity)</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8cpp_source.html#l00629">PluginProject.cpp:629</a></div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdef"><b>Definition</b> <a href="Container_8h_source.html#l00602">Container.h:602</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html">eve::cmd::plugin::RuntimePlugin</a></div><div class="ttdoc">Validated native runtime participant, owning configuration and installation paths.</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00038">PluginProject.h:38</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a2b7f155e9a6d6150f27b48e9ebe5e196"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a2b7f155e9a6d6150f27b48e9ebe5e196">eve::cmd::plugin::RuntimePlugin::id</a></div><div class="ttdeci">std::string id</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00039">PluginProject.h:39</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a3471eac7d692766d72f8e8f1c45bbe42"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42">eve::cmd::plugin::RuntimePlugin::Kind</a></div><div class="ttdeci">Kind</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00045">PluginProject.h:45</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a3471eac7d692766d72f8e8f1c45bbe42a0f98b7f230f3c91292f0de4c99e263f2"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42a0f98b7f230f3c91292f0de4c99e263f2">eve::cmd::plugin::RuntimePlugin::Kind::Registration</a></div><div class="ttdeci">@ Registration</div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a3471eac7d692766d72f8e8f1c45bbe42a71c7ae294b7abd866b3fb295b3b9e4a4"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42a71c7ae294b7abd866b3fb295b3b9e4a4">eve::cmd::plugin::RuntimePlugin::Kind::Session</a></div><div class="ttdeci">@ Session</div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a4b778a5ae4f1038c3aeefb328e7b0526"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a4b778a5ae4f1038c3aeefb328e7b0526">eve::cmd::plugin::RuntimePlugin::availability</a></div><div class="ttdeci">enum eve::cmd::plugin::RuntimePlugin::Availability availability</div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a5266286b445fc429db99e1a943a13c86"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86">eve::cmd::plugin::RuntimePlugin::Availability</a></div><div class="ttdeci">Availability</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00046">PluginProject.h:46</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a5266286b445fc429db99e1a943a13c86ab651efdb98a5d6bd2b3935d0c3f4a5e2"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86ab651efdb98a5d6bd2b3935d0c3f4a5e2">eve::cmd::plugin::RuntimePlugin::Availability::Required</a></div><div class="ttdeci">@ Required</div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a5266286b445fc429db99e1a943a13c86aebb061953c0454b2c8ee7b0ac615ebcd"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86aebb061953c0454b2c8ee7b0ac615ebcd">eve::cmd::plugin::RuntimePlugin::Availability::Optional</a></div><div class="ttdeci">@ Optional</div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a69e486d108ba7d36dcf32902f25c0061"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a69e486d108ba7d36dcf32902f25c0061">eve::cmd::plugin::RuntimePlugin::directory</a></div><div class="ttdeci">std::filesystem::path directory</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00042">PluginProject.h:42</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a7ab62476d9a18e567d3b720fdada2602"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a7ab62476d9a18e567d3b720fdada2602">eve::cmd::plugin::RuntimePlugin::version</a></div><div class="ttdeci">std::string version</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00040">PluginProject.h:40</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_a7c14b8c594a268a1176b58013a4091cb"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a7c14b8c594a268a1176b58013a4091cb">eve::cmd::plugin::RuntimePlugin::configuration</a></div><div class="ttdeci">Value configuration</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00044">PluginProject.h:44</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_ac127024565df837302f7a38ec797dfec"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#ac127024565df837302f7a38ec797dfec">eve::cmd::plugin::RuntimePlugin::kind</a></div><div class="ttdeci">enum eve::cmd::plugin::RuntimePlugin::Kind kind</div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_aed06cac1d192d51ac2fd9a7a68d45274"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#aed06cac1d192d51ac2fd9a7a68d45274">eve::cmd::plugin::RuntimePlugin::sha256</a></div><div class="ttdeci">std::string sha256</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00041">PluginProject.h:41</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1RuntimePlugin_html_af39dc48021fb5b5007d59f13d7c2a1ca"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#af39dc48021fb5b5007d59f13d7c2a1ca">eve::cmd::plugin::RuntimePlugin::entry</a></div><div class="ttdeci">std::filesystem::path entry</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00043">PluginProject.h:43</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1SdkIdentity_html"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">eve::cmd::plugin::SdkIdentity</a></div><div class="ttdoc">Exact SDK compatibility tuple; obtained from the target SDK, never inferred from a package.</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00015">PluginProject.h:15</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1SdkIdentity_html_a22a896d47fcc73d781dbae8b5d129a7a"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#a22a896d47fcc73d781dbae8b5d129a7a">eve::cmd::plugin::SdkIdentity::os</a></div><div class="ttdeci">std::string os</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00017">PluginProject.h:17</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1SdkIdentity_html_a35b2b7b640910908488aff191493e644"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#a35b2b7b640910908488aff191493e644">eve::cmd::plugin::SdkIdentity::build</a></div><div class="ttdeci">std::string build</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00016">PluginProject.h:16</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1SdkIdentity_html_ad785db2a29f5b459293b91aec8d154bb"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#ad785db2a29f5b459293b91aec8d154bb">eve::cmd::plugin::SdkIdentity::architecture</a></div><div class="ttdeci">std::string architecture</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00018">PluginProject.h:18</a></div></div>
+<div class="ttc" id="astructeve_1_1cmd_1_1plugin_1_1SdkIdentity_html_afafae3badbb8fe34b2e54108cb3e5bef"><div class="ttname"><a href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#afafae3badbb8fe34b2e54108cb3e5bef">eve::cmd::plugin::SdkIdentity::configuration</a></div><div class="ttdeci">std::string configuration</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8h_source.html#l00019">PluginProject.h:19</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

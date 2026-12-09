@@ -1,0 +1,230 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 可组合 PBR 贴图</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">可组合 PBR 贴图</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>可组合 PBR 贴图</h1>
+<p><code><a class="el" href="PbrComposition_8h.html">procgen/texture/PbrComposition.h</a></code> 提供 CPU 材质组合：将现有配方生成的 <code>PbrTextureSet</code> 组成有序覆盖 DAG，编译一次后以独立参数覆盖烘焙多个实例。 输出仍是六张对齐的 PBR 贴图，交给已有纹理上传和材质绑定流程。 这是 issue #823 的 CPU 基础切片，不是通用 GPU 节点图编译器。</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="EverydayMaterials_8h.html">procgen/texture/EverydayMaterials.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="PbrComposition_8h.html">procgen/texture/PbrComposition.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// parameters 已设置共同尺寸及 seed；调用方检查所有 Result。</span></div>
+<div class="line"><span class="keyword">auto</span> steel = EverydayMaterials::steel(<a class="code hl_variable" href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a>);</div>
+<div class="line"><span class="keyword">auto</span> paint = EverydayMaterials::paint(<a class="code hl_variable" href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a>);</div>
+<div class="line"><span class="keyword">auto</span> dust = EverydayMaterials::cement(<a class="code hl_variable" href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a>);</div>
+<div class="line"><span class="keywordflow">if</span> (!steel || !paint || !dust) { <span class="comment">/* 向调用方返回对应诊断 */</span> }</div>
+<div class="line"><span class="keywordflow">else</span> {</div>
+<div class="line">    <span class="keyword">using </span>Node = PbrCompositionNode;</div>
+<div class="line">    <span class="keyword">using </span>Source = PbrCompositionSource;</div>
+<div class="line">    <span class="keyword">using </span>Blend = PbrCompositionBlend;</div>
+<div class="line">    std::array <a class="code hl_variable" href="McpArchitectureTools_8cpp.html#ac544da480f9b8ec5f4ffb7cd59d1717a">nodes</a>{</div>
+<div class="line">        Node{{1}, <a class="code hl_enumvalue" href="namespaceeve_1_1action.html#a158f796db381a75ec86ac4e8317e2670af31bbdd1b3e85bccd652680e16935819">Source</a>{*steel.value()}},</div>
+<div class="line">        Node{{2}, <a class="code hl_enumvalue" href="namespaceeve_1_1action.html#a158f796db381a75ec86ac4e8317e2670af31bbdd1b3e85bccd652680e16935819">Source</a>{*paint.value()}},</div>
+<div class="line">        Node{{3}, <a class="code hl_enumvalue" href="namespaceeve_1_1action.html#a158f796db381a75ec86ac4e8317e2670af31bbdd1b3e85bccd652680e16935819">Source</a>{*dust.value()}},</div>
+<div class="line">        Node{{4}, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a679ce6b70e16e7f4d2f6800bd7362349a09ac609fcdb514c9adca34e7f97b4ac4">Blend</a>{{1}, {2}, std::cref(paintMask), .8f}},</div>
+<div class="line">        Node{{5}, <a class="code hl_enumvalue" href="namespaceeve_1_1graphics.html#a679ce6b70e16e7f4d2f6800bd7362349a09ac609fcdb514c9adca34e7f97b4ac4">Blend</a>{{4}, {3}, std::cref(dustMask), .2f}}</div>
+<div class="line">    };</div>
+<div class="line">    <span class="keyword">auto</span> plan = PbrComposition::compile(<a class="code hl_variable" href="McpArchitectureTools_8cpp.html#ac544da480f9b8ec5f4ffb7cd59d1717a">nodes</a>, {5}, <a class="code hl_variable" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="code hl_variable" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>);</div>
+<div class="line">    <span class="keywordflow">if</span> (plan) {</div>
+<div class="line">        std::array instance{PbrCompositionOverride{{4}, .3f}};</div>
+<div class="line">        <span class="keyword">auto</span> baked = plan.value()-&gt;bake(instance);</div>
+<div class="line">        <span class="comment">// 检查 baked；六张图由返回的 PbrTextureSet 独立拥有。</span></div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="ttc" id="aEverydayMaterials_8h_html"><div class="ttname"><a href="EverydayMaterials_8h.html">EverydayMaterials.h</a></div></div>
+<div class="ttc" id="aImageImporter_8cpp_html_adfe1b51744835d88ff3bcd45411d2c53"><div class="ttname"><a href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a></div><div class="ttdeci">std::uint32_t height</div><div class="ttdef"><b>Definition</b> <a href="ImageImporter_8cpp_source.html#l00014">ImageImporter.cpp:14</a></div></div>
+<div class="ttc" id="aImageImporter_8cpp_html_ae951d664b90216c2e6e17442f85ba01c"><div class="ttname"><a href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a></div><div class="ttdeci">std::uint32_t width</div><div class="ttdef"><b>Definition</b> <a href="ImageImporter_8cpp_source.html#l00013">ImageImporter.cpp:13</a></div></div>
+<div class="ttc" id="aMcpArchitectureTools_8cpp_html_ac544da480f9b8ec5f4ffb7cd59d1717a"><div class="ttname"><a href="McpArchitectureTools_8cpp.html#ac544da480f9b8ec5f4ffb7cd59d1717a">nodes</a></div><div class="ttdeci">std::map&lt; std::string, Node &gt; nodes</div><div class="ttdef"><b>Definition</b> <a href="McpArchitectureTools_8cpp_source.html#l00024">McpArchitectureTools.cpp:24</a></div></div>
+<div class="ttc" id="aPathSceneCapture_8cpp_html_aa4484673c30efa0d7e8501cb938f84bc"><div class="ttname"><a href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a></div><div class="ttdeci">std::array&lt; uint32_t, 9 &gt; parameters</div><div class="ttdef"><b>Definition</b> <a href="PathSceneCapture_8cpp_source.html#l00019">PathSceneCapture.cpp:19</a></div></div>
+<div class="ttc" id="aPbrComposition_8h_html"><div class="ttname"><a href="PbrComposition_8h.html">PbrComposition.h</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1action_html_a158f796db381a75ec86ac4e8317e2670af31bbdd1b3e85bccd652680e16935819"><div class="ttname"><a href="namespaceeve_1_1action.html#a158f796db381a75ec86ac4e8317e2670af31bbdd1b3e85bccd652680e16935819">eve::action::ActionSpatialTarget::Source</a></div><div class="ttdeci">@ Source</div></div>
+<div class="ttc" id="anamespaceeve_1_1graphics_html_a679ce6b70e16e7f4d2f6800bd7362349a09ac609fcdb514c9adca34e7f97b4ac4"><div class="ttname"><a href="namespaceeve_1_1graphics.html#a679ce6b70e16e7f4d2f6800bd7362349a09ac609fcdb514c9adca34e7f97b4ac4">eve::graphics::PathAlphaMode::Blend</a></div><div class="ttdeci">@ Blend</div></div>
+</div><!-- fragment --><p>节点 ID 在定义内唯一且非零；与容器下标无关，允许前向引用、共享子表达式。 重排数组不改变求值顺序；交换 blend 的 base/top 会改变结果。每次 bake 的覆盖只 作用于该次调用，使用稳定 blend ID。重复、未知、不可达或 source ID 的覆盖均失败。 目前没有全局资产身份、持久化格式或缓存键；不把本地节点 ID 当作跨资产 handle。</p>
+<p>RGB 源默认 sRGB，编译时解码，线性空间组合，输出编码回 sRGB。 已在线性空间的源显式指定 <code>PbrAlbedoEncoding::Linear</code>。alpha 是覆盖，不做 sRGB 转换，也不隐式选择透明渲染队列。遮罩仅使用红通道，缺失遮罩为 1。 <code>w = clamp(mask.red * opacity, 0, 1)</code>，opacity 必须有限且在 [0,1]。 法线先解码/归一化，再按覆盖权重插值/归一化；相反方向抵消时保留下层方向。 这不是 RNM 细节叠加，也不混合编码后的法线 RGB。</p>
+<p>缺失通道采用白色 RGBA、+Z 法线、roughness .5、metallic 0、height .5、AO 1。 粗糙度、金属度、高度与 AO 分别线性混合，不由颜色反推。 所有源和遮罩必须是相同尺寸的 RGBA8；首版不做重采样、UV 变换或随机平铺。 透射非零或 IOR 非 1.5 的源明确返回 Unsupported；不近似玻璃光学混合。</p>
+<p>预算：64 个节点、最多 1,048,576 个输出像素、总计最多 192 MiB 源/遮罩 快照像素数据。每个源像素占 44 字节，每个遮罩像素占 4 字节；在分配快照前检查预算。 编译验证所有节点（含不可达节点），只保留输出闭包。每像素通过拓扑顺序只求值 每个共享节点一次，中间保持浮点，输出时才量化。不创建 shader 变体或全局缓存。 编译/烘焙是离线或 worker 工作，不应放在逐帧 draw 循环。</p>
+<p>编译仅在调用期间借用定义/图像，产生拥有像素的不可变快照。调用方在编译期间 不得修改输入；之后可销毁全部源。独立 const bake 可并发，不修改 plan，也不调用 脚本、回调或图形 backend。资源上传仍须在原有图形线程上进行。编译失败不影响旧 plan；替换运行时材质应继续使用候选验证后发布的现有机制。</p>
+<p>边界契约：提供 C++ CPU compile/bake；不新增 capability、ECS/Link、事件、脚本 binding 或工具协议，不改变原有材质字段权威所有权。不引入新的模块或依赖。 原生 GPU 分层、HDR 发光组合、动态坐标、持久化/热重载及编辑器图接入仍未实现， 因此不能将本切片视为 issue #823 的全部 A1–A5 完成，也不能据此声称任何后端的 新增实时组合能力或裁剪等级。</p>
+<p>契约测试位于 <code>test/unit/procgen/procgen_everyday_materials.cpp</code>，涵盖 sRGB 数值、 遮罩端点、法线边界、DAG 复用/存储重排、输入销毁与实例隔离、非法数据和真实 steel/paint/terracotta 配方组合。</p>
+<h2>现有脚本入口中的组合预设</h2>
+<p>注册表新增显式选择的 <code>pbr.composite.coated_metal</code>，由 steel、paint、cement 三个 现有源配方经两个独立种子流的周期噪声遮罩组合而成。不会替换任何默认材质。 <code>paintCoverage</code>（默认 .8）和 <code>dustCoverage</code>（默认 .2）范围为 [0,1]，控制噪声 阈值而非承诺精确面积百分比；0 完全关闭，1 完全覆盖。预设尺寸各轴为 1–1024。</p>
+<div class="fragment"><div class="line">local created = procgen.newParams();</div>
+<div class="line">if (!created.ok) throw created.status.summary;</div>
+<div class="line">local params = created.value;</div>
+<div class="line">params.setSize(256, 256);</div>
+<div class="line">params.setSeed(42);</div>
+<div class="line">params.setFloat(&quot;paintCoverage&quot;, 0.8);</div>
+<div class="line">params.setFloat(&quot;dustCoverage&quot;, 0.2);</div>
+<div class="line">local result = procgen.generatePbrMaterial(&quot;pbr.composite.coated_metal&quot;, params);</div>
+<div class="line">if (!result.ok) throw result.status.summary;</div>
+<div class="line">local maps = result.value;</div>
+<div class="line">// getAlbedo/getNormal/getRoughness/getMetallic/getHeight/getAo 与原配方相同。</div>
+</div><!-- fragment --><p>该预设使用相同组合核心，覆盖六个物理通道，不要求新增脚本对象或复制句柄所有权 机制。C++ 契约测试覆盖注册、metadata、确定性、seed 变化、关闭/全覆盖端点和错误输入。 脚本入口仍复用已有 binding；本切片未宣称新的 VM/渲染端到端验收。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

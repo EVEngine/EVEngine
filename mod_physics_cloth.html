@@ -1,0 +1,207 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Cloth 布料子模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Cloth 布料子模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Cloth 布料子模块</h1>
+<p><code>physics_cloth</code> 是依赖 <code>physics</code>、<code>graphics</code> 与 <code>gpgpu</code> 的可选卫星模块。它独立拥有 2D、3D 与 GPU 布料运行时；刚体、流体项目可以只启用 <code>physics</code>，不必链接布料求解器和 GPU 布料实现。</p>
+<div class="fragment"><div class="line">local clothModule = eve.Cloth();</div>
+<div class="line">local cloth2d = clothModule.newCloth(18, 12, 14.0, 48.0, 36.0);</div>
+<div class="line">local cloth3d = clothModule.newCloth3D(16, 12, 0.4, -3.0, 3.2, -2.0);</div>
+<div class="line">local clothGpu = clothModule.newClothGPU(40, 30, 8.0, 40.0, 30.0);</div>
+</div><!-- fragment --><p><code>newCloth</code> 创建 CPU 2D 网格，<code>newCloth3D</code> 创建支持 XPBD、体积/压力、tether、skin/backstop、attachment、碰撞过滤和撕裂的 CPU 3D 网格，<code>newClothGPU</code> 创建 Vulkan compute 2D 网格。C++ 工厂返回调用者所有的对象；模块不保留跨帧的实例裸指针。 脚本 <code>newCloth3D</code> 返回 VM 所有的实例，最后一个脚本引用释放时删除原生对象。 <code><a class="el" href="JobSystemThreadPool_8cpp.html#aceb701de009133aff176d2653f4d0da4">destroy()</a></code> 只停止该对象的工作，不替代释放所有脚本引用；GC 可回收其原生存储。 2D/GPU 工厂的既有资源合同不因本次 3D 所有权修复改变。</p>
+<p>完整参数、交互和材质调节示例见 <a class="el" href="mod_physics.html">Physics 模块</a> 的 Cloth 章节。</p>
+<h2>公共 API</h2>
+<ul>
+<li>模块识别：<code>getName()</code> 返回模块名（每个 <code>eve.*</code> 模块类都有它），便于脚本确认 <code>eve.Cloth()</code> 交回来的是哪个模块。</li>
+<li>生命周期与运行：<code>update()</code> 推进一步模拟，<code>reset()</code> 恢复初始状态，<code><a class="el" href="MeshVfxRenderBatch_8cpp.html#a90ba9e50cca44205ade0c723c61f20ad">draw()</a></code> 绘制当前网格，<code><a class="el" href="JobSystemThreadPool_8cpp.html#aceb701de009133aff176d2653f4d0da4">destroy()</a></code> 释放实例。</li>
+<li>网格与粒子查询：<code>getCols()</code>、<code>getRows()</code>、<code>getSpacing()</code>、<code>getOriginX()</code>、<code>getOriginY()</code>、<code>getOriginZ()</code>、<code>getParticleCount()</code>、<code>getParticleX()</code>、<code>getParticleY()</code>、<code>getParticleZ()</code>、<code>getTriangleCount()</code>、<code>getDistanceConstraintCount()</code>、<code>getTetherConstraintCount()</code>、<code>getSkinConstraintCount()</code>、<code>getAttachmentCount()</code>。</li>
+<li>基础求解参数：<code>setGravity()</code> 配合 <code>getGravityX()</code>、<code>getGravityY()</code>、<code>getGravityZ()</code>；<code>setStiffness()</code>/<code>getStiffness()</code>、<code>setIterations()</code>/<code>getIterations()</code>、<code>setDamping()</code>/<code>getDamping()</code>、<code>setParticleSize()</code>/<code>getParticleSize()</code>、<code>setParticleMass()</code>/<code>getParticleMass()</code>。</li>
+<li>粒子控制：<code>setParticlePosition()</code>、<code>setParticleInverseMass()</code>/<code>getParticleInverseMass()</code>、<code>pin()</code>、<code>unpin()</code>、<code>pinTopRow()</code>、<code>isPinned()</code>、<code>applyForce()</code>。</li>
+<li>交互：<code>grabAt()</code>、<code>moveGrab()</code>、<code>releaseGrab()</code>、<code>isGrabbing()</code>、<code>getGrabIndex()</code> 和 <code>interactAt()</code>。</li>
+<li>边界与碰撞：<code>setBounds()</code>/<code>clearBounds()</code>、<code>setCollideWorld()</code>/<code>getCollideWorld()</code>、<code>setSelfCollision()</code>/<code>getSelfCollision()</code>、<code>setCollisionMaterial()</code>、<code>getCollisionFriction()</code>、<code>getCollisionRestitution()</code>、<code>setCollisionFilter()</code>、<code>getCollisionCategoryBits()</code>、<code>getCollisionMaskBits()</code>。</li>
+<li>弯折和 XPBD 材质：<code>setFoldStiffness()</code>/<code>getFoldStiffness()</code>、<code>setMaxFoldAngle()</code>/<code>getMaxFoldAngle()</code>、<code>setStretchCompliance()</code>/<code>getStretchCompliance()</code>、<code>setShearCompliance()</code>/<code>getShearCompliance()</code>、<code>setBendCompliance()</code>/<code>getBendCompliance()</code>。</li>
+<li>Tether：<code>setTetherScale()</code>/<code>getTetherScale()</code> 和 <code>setTetherCompliance()</code>/<code>getTetherCompliance()</code>。</li>
+<li>封闭体积：<code>setPressure()</code>/<code>getPressure()</code>、<code>setVolumeCompliance()</code>/<code>getVolumeCompliance()</code> 和 <code>getCurrentVolume()</code>。</li>
+<li>Skin/backstop：<code>setSkinConstraint()</code>、<code>updateSkinReference()</code>、<code>clearSkinConstraint()</code>、<code>hasSkinConstraint()</code>。</li>
+<li>Attachment：<code>attachParticle()</code>、<code>updateAttachment()</code>、<code>detachParticle()</code>、<code>isAttached()</code>。</li>
+<li>撕裂：<code>setTearThreshold()</code>/<code>getTearThreshold()</code>、<code>setMaxTearsPerStep()</code>/<code>getMaxTearsPerStep()</code>、<code>tearConstraint()</code>、<code>getTornConstraintCount()</code>。</li>
+<li>空气动力学：<code>setWindVelocity()</code> 配合 <code>getWindVelocityX()</code>、<code>getWindVelocityY()</code>、<code>getWindVelocityZ()</code>；<code>setAerodynamics()</code> 配合 <code>getAirDensity()</code>、<code>getDragCoefficient()</code>、<code>getLiftCoefficient()</code>。</li>
+<li>后端能力：<code>getBackendName()</code> 返回当前后端，<code>supportsFeature()</code> 用于在启用高级约束前进行显式能力检测。</li>
+<li>外观：<code>setColor()</code> 设置调试和示例绘制颜色。</li>
+</ul>
+<h3>3D 脚本工厂所有权</h3>
+<p><code>newCloth3D</code> 的参数、返回实例和失败抛异常行为保持兼容；内部使用标准 owned VM 实例发布， 创建或发布失败不会泄漏候选对象。多个脚本变量引用同一包装器时，不会提前删除或重复删除。 原生调用者从 VM 借出的 Cloth3D 指针只在对应脚本 owner 存活期间有效；跨调用消费者必须 保留 owner 或先解除绑定。退出时停止 update，解除 world/SDF 等借用，再释放 provider。 烘焙录制只复制拥有型帧，录制后释放最后源引用不会影响已记录帧、冻结资产或播放器。 此修复不新增 ECS System、事件、provider 或工具协议；工厂分配成本按网格顶点/约束数量增长。 </p><h2>多层布料</h2>
+<p>先创建 <code>eve.Cloth()</code> 以加载绑定，再构造 <code>eve.LayeredCloth3D(count, cols, rows, spacing, gap, x, y, z)</code>。 组拥有全部布料，不在脚本中暴露借用的层指针。<code>update(dt)</code> 仅接受有限的 0–0.05 秒；推荐固定 1/120 秒、累积余时，不直接传入长帧。 <code>setSolver(substeps, passes)</code> 配置子步和耦合轮数；<code>setInterCollision(bool)</code> / <code>getInterCollision()</code> 控制层间接触；<code>setWindVelocity(x,y,z)</code> 设置所有层空气速度； <code>getLayerCount()</code> 返回层数；<code>getContactCount()</code> 返回最近一步投影次数（含重复轮次）； <code>reset()</code> 恢复每层姿态，<code><a class="el" href="MeshVfxRenderBatch_8cpp.html#a90ba9e50cca44205ade0c723c61f20ad">draw(gfx)</a></code> 绘制全部层。</p>
+<p>C++ 可通过 <code>std::span&lt;const ClothModel&gt;</code> 构造不同拓扑的服装片，并以 <code><a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer(index)</a></code> 同步借用单层配置质量、skin、attachment、刚体世界和碰撞过滤；组是运行时唯一 owner。 层间厚度是两层粒子半径之和，摩擦系数取两侧系数几何平均，默认不反弹。 不应独立推进或销毁组内层。详情见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/layered-cloth-design.md">设计与限制</a>。</p>
+<h2>Vulkan GPU 多层布料</h2>
+<p><code>eve.LayeredClothGPU(compute, gfx, layers, cols, rows, spacing, gap, x, y, z)</code> 创建真实计算后端；先加载 <code>eve.Cloth()</code> 和 <code>eve.Gpgpu()</code>。<code>update(dt)</code> 运行 GPU XPBD、运动散列和连续点面/边边接触，<code><a class="el" href="MeshVfxRenderBatch_8cpp.html#a90ba9e50cca44205ade0c723c61f20ad">draw()</a></code> 从驻留顶点缓冲绘制，不回读坐标。二者的 C++ Result 在脚本适配器中检查，失败抛出诊断，不切换到 CPU。</p>
+<p>控制方法：<code>setSolver(substeps, iterations)</code>、<code>setGravity(x,y,z)</code>、<code>setWind(x,y,z)</code>（统一加速度）、<code>setInterCollision(enabled)</code>、<code>setSelfCollision(enabled)</code>、<code>setContact(thickness, friction)</code>、<code>setFloor(y)</code>、<code>setParticleInverseMass(index, inverseMass)</code>、<code>getParticleCount()</code>、<code>reset()</code>。</p>
+<p>当前仅 Vulkan 和规则网格，已补容差有界的点面/边边连续接触及密集接触的 GPU 统一缩放；尚无成衣导入、持久接触流形和 CPU 高级功能的完整等价。<code>readPositions()</code> / <code>readDiagnostics()</code> 为 C++ 显式诊断读回，不在热路径调用。完整生命周期、渲染 ABI、GPU 溢出路径见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/layered-cloth-gpu.md">GPU 设计</a> 和 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/layered-cloth-gpu/README.md">演示</a>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

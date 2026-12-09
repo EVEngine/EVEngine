@@ -1,0 +1,340 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/animation/AnimFullBodyIK.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_d4f94f5abbcd2420c156bb9358054568.html">animation</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">AnimFullBodyIK.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="AnimFullBodyIK_8h_source.html">animation/AnimFullBodyIK.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="AnimSkeleton_8h_source.html">animation/AnimSkeleton.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ControlRigInternal_8h_source.html">animation/ControlRigInternal.h</a>&quot;</code><br />
+<code>#include &lt;ik/vec.hpp&gt;</code><br />
+</div>
+<p><a href="AnimFullBodyIK_8cpp_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1animation" id="r_namespaceeve_1_1animation"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1animation.html">eve::animation</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ab0407d0d8aa7f3ef2a0529127d8b6332" id="r_ab0407d0d8aa7f3ef2a0529127d8b6332"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1AnimFullBodyReport.html">AnimFullBodyReport</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1animation.html#ab0407d0d8aa7f3ef2a0529127d8b6332">eve::animation::solveFullBodyIK</a> (<a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;skeleton, int <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, std::span&lt; const <a class="el" href="structeve_1_1animation_1_1AnimFullBodyGoal.html">AnimFullBodyGoal</a> &gt; goals, std::span&lt; const <a class="el" href="structeve_1_1animation_1_1AnimFullBodyJoint.html">AnimFullBodyJoint</a> &gt; joints, const <a class="el" href="structeve_1_1animation_1_1AnimFullBodyOptions.html">AnimFullBodyOptions</a> &amp;<a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>)</td></tr>
+<tr class="memdesc:ab0407d0d8aa7f3ef2a0529127d8b6332"><td class="mdescLeft">&#160;</td><td class="mdescRight">Jointly solve effectors under root. Returns the best pose within the iteration budget.  <br /></td></tr>
+<tr class="separator:ab0407d0d8aa7f3ef2a0529127d8b6332"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a879433977cf1b60713c6a31704c91ab6" name="a879433977cf1b60713c6a31704c91ab6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a879433977cf1b60713c6a31704c91ab6">&#9670;&#160;</a></span>bone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bone</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="AnimFullBodyIK_8cpp_source.html">AnimFullBodyIK.cpp</a> 第 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00069">69</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="AnimConstraintStack_8cpp_source.html#l00020">eve::animation::AnimConstraintStack::addAim()</a>, <a class="el" href="DynamicBoneSolver_8cpp_source.html#l00112">eve::animation::DynamicBoneSolver::addBoneColliderCapsule()</a>, <a class="el" href="DynamicBoneSolver_8cpp_source.html#l00110">eve::animation::DynamicBoneSolver::addBoneColliderSphere()</a>, <a class="el" href="HairDynamicBones_8cpp_source.html#l00052">eve::animation::hair::addHeadCollider()</a>, <a class="el" href="AnimPose_8cpp_source.html#l00273">eve::animation::AnimPose::aimBone()</a>, <a class="el" href="OrientationWarping_8cpp_source.html#l00173">eve::animation::OrientationWarping::apply()</a>, <a class="el" href="ProceduralBoneConfig_8cpp_source.html#l00055">eve::animation::DynamicBoneConfig::apply()</a>, <a class="el" href="AnimationClip_8cpp_source.html#l00169">eve::animation_editing::AnimationClipDocumentTarget::applyDomainOperation()</a>, <a class="el" href="PhysicalBalancePose_8cpp_source.html#l00230">eve::animation::PhysicalBalancePose::applyImpulse()</a>, <a class="el" href="ControlRig_8cpp_source.html#l00569">eve::animation::ControlRig::bake()</a>, <a class="el" href="PoseInertiaInternal_8h_source.html#l00043">eve::animation::detail::PoseInertia::begin()</a>, <a class="el" href="GeometryCollectionInstance_8cpp_source.html#l00484">eve::physics::GeometryCollectionInstance::bonePresentation()</a>, <a class="el" href="SkeletonOverlayRuntime_8cpp_source.html#l00008">eve::animation_editing::AnimationSkeletonOverlayAdapter::build()</a>, <a class="el" href="AnimationClipRuntime_8cpp_source.html#l00008">eve::animation_editing::AnimationClipRuntimeBuilder::build()</a>, <a class="el" href="AnimInspection_8cpp_source.html#l00013">eve::animation::AnimInspectionBuilder::build()</a>, <a class="el" href="SkeletonOverlay_8cpp_source.html#l00057">eve::animation_editing::SkeletonOverlayBuilder::build()</a>, <a class="el" href="GeometryCollectionInstance_8cpp_source.html#l00512">eve::physics::GeometryCollectionInstance::captureSnapshot()</a>, <a class="el" href="ControlRig_8cpp_source.html#l00233">eve::animation::ControlRig::compile()</a>, <a class="el" href="MontageCoordinator_8cpp_source.html#l00390">eve::animation::MontageCoordinator::compose()</a>, <a class="el" href="GeometryCollectionCooker_8cpp_source.html#l00350">eve::physics::destruction_cook::cookGeometryCollection()</a>, <a class="el" href="VoronoiCook_8cpp_source.html#l00186">eve::physics::destruction_cook::cookVoronoi()</a>, <a class="el" href="VoronoiCook_8cpp_source.html#l00339">eve::physics::destruction_cook::cookVoronoiAssembly()</a>, <a class="el" href="AnimClipBinary_8cpp_source.html#l00132">eve::animation::decodeCookedSkeleton()</a>, <a class="el" href="GeometryCollectionRenderer_8cpp_source.html#l00189">eve::physics::GeometryCollectionRenderer::draw()</a>, <a class="el" href="GeometryCollectionRenderer_8cpp_source.html#l00251">eve::physics::GeometryCollectionRenderer::drawAnimation()</a>, <a class="el" href="PhysicalBalancePose_8cpp_source.html#l00408">eve::animation::exposePhysicalBalancePoseBindings()</a>, <a class="el" href="MotionFeatureInternal_8h_source.html#l00021">eve::animation::detail::featurePosition()</a>, <a class="el" href="GraphicsEntityInspection_8cpp_source.html#l00113">eve::graphics::vulkan::Graphics::InspectionService::freeze()</a>, <a class="el" href="GraphicsGuideCapture_8cpp_source.html#l00269">eve::graphics::vulkan::Graphics::GuideCaptureService::freeze()</a>, <a class="el" href="AnimSkinFromModel_8cpp_source.html#l00043">eve::animation::AnimSkin::fromModel()</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00285">eve::animation::AnimSmrSensorCloud::fromSkeleton()</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00228">eve::animation::AnimSmrSensorCloud::fromSkeletonDense()</a>, <a class="el" href="GeometryCollectionAsset_8cpp_source.html#l00277">eve::physics::GeometryCollectionAsset::fromValue()</a>, <a class="el" href="GeometryCollectionSnapshot_8cpp_source.html#l00243">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="VrmMotion_8cpp_source.html#l00032">eve::avatar::VrmRuntime::gaze()</a>, <a class="el" href="SpineSkeletonData_8cpp_source.html#l00133">eve::animation::SpineSkeletonData::getSlotBone()</a>, <a class="el" href="AnimSkin_8cpp_source.html#l00199">eve::animation::AnimSkin::getVertexSkinJoint()</a>, <a class="el" href="AnimClipBinary_8cpp_source.html#l00075">eve::animation::loadAnimationTracks()</a>, <a class="el" href="AnimImporterAssimp_8cpp_source.html#l00077">eve::animation::AnimImporter::loadClip()</a>, <a class="el" href="AnimClipBinary_8cpp_source.html#l00166">eve::animation::loadCookedAnimationClip()</a>, <a class="el" href="AnimationClip_8cpp_source.html#l00372">eve::animation_editing::AnimationClipDocumentTarget::loadSnapshot()</a>, <a class="el" href="GeometryCollectionAsset_8cpp_source.html#l00349">eve::physics::GeometryCollectionAsset::makeClusterPillarFixture()</a>, <a class="el" href="AnimationClipEditor_8cpp_source.html#l00219">eve::animation_editor::AnimationClipEditor::pointerDown()</a>, <a class="el" href="MontageCoordinator_8cpp_source.html#l00372">eve::animation::MontageCoordinator::pose()</a>, <a class="el" href="FractureRenderer_8cpp_source.html#l00040">eve::physics::GeometryCollectionRenderer::prepareAnimation()</a>, <a class="el" href="FractureRenderer_8cpp_source.html#l00050">eve::physics::GeometryCollectionRenderer::prepareInstance()</a>, <a class="el" href="LegacyAnimationImporter_8cpp_source.html#l00218">eve::asset_import::prepareLegacyAnimationImport()</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00595">eve::projectActionGuideLandmarks()</a>, <a class="el" href="MotionBuilder_8cpp_source.html#l01021">eve::animation::MotionDatabase::SchemaSampler::raw()</a>, <a class="el" href="AnimationEditingCommands_8cpp_source.html#l00045">eve::animation_editing::registerEditingCommands()</a>, <a class="el" href="GeometryCollectionInstance_8cpp_source.html#l00640">eve::physics::GeometryCollectionInstance::releaseBodies()</a>, <a class="el" href="AnimationClipPreview_8cpp_source.html#l00083">eve::animation_editor::AnimationClipEditor::requestPreview()</a>, <a class="el" href="AnimClipBinary_8cpp_source.html#l00017">eve::animation::AnimClipBinaryAccess::resize()</a>, <a class="el" href="EntitySpatialResolver_8cpp_source.html#l00009">eve::resolveEntitySpatialPose()</a>, <a class="el" href="AnimClip_8cpp_source.html#l00967">eve::animation::AnimClip::retargetWithProfile()</a>, <a class="el" href="CollapseAnimation_8cpp_source.html#l00080">eve::physics::CollapseAnimation::sample()</a>, <a class="el" href="CollapsePlayback_8cpp_source.html#l00029">eve::physics::CollapsePlayback::sample()</a>, <a class="el" href="AvatarSkeletal_8cpp_source.html#l00145">eve::avatar::AvatarInstance::sampleAttachmentPoint()</a>, <a class="el" href="MotionSchemaInternal_8h_source.html#l00048">eve::animation::detail::schemaHeading()</a>, <a class="el" href="AnimationClipEditor_8cpp_source.html#l00252">eve::animation_editor::AnimationClipEditor::selectBone()</a>, <a class="el" href="AnimLayerMixer_8cpp_source.html#l00059">eve::animation::AnimBoneMask::setBoneAndChildren()</a>, <a class="el" href="MotionMatcher_8cpp_source.html#l00478">eve::animation::MotionMatcher::setFeatureQuery()</a>, <a class="el" href="AnimGraph_8cpp_source.html#l00115">eve::animation::AnimGraph::setFullBodyIKGoal()</a>, <a class="el" href="MontageCoordinator_8cpp_source.html#l00177">eve::animation::MontageCoordinator::setLayerBoneMask()</a>, <a class="el" href="FootIKSolver_8cpp_source.html#l00023">eve::animation::FootIKSolver::setPelvisBone()</a>, <a class="el" href="AnimationClip_8cpp_source.html#l00363">eve::animation_editing::AnimationClipDocumentTarget::snapshotValue()</a>, <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00102">eve::animation::solveFullBodyIK()</a>, <a class="el" href="AnimPose_8cpp_source.html#l00301">eve::animation::AnimPose::solveTwoBoneIKGoal()</a>, <a class="el" href="GeometryCollectionAsset_8cpp_source.html#l00227">eve::physics::GeometryCollectionAsset::toValue()</a>, <a class="el" href="GeometryCollectionSnapshot_8cpp_source.html#l00166">eve::physics::GeometryCollectionInstanceSnapshot::toValue()</a>, <a class="el" href="AnimationClipEditor_8cpp_source.html#l00511">eve::animation_editor::AnimationClipEditor::trackBone()</a>, <a class="el" href="GeometryCollectionAsset_8cpp_source.html#l00181">eve::physics::GeometryCollectionAsset::validate()</a>, <a class="el" href="GeometryCollectionSnapshot_8cpp_source.html#l00126">eve::physics::GeometryCollectionInstanceSnapshot::validate()</a>, <a class="el" href="AnimationClip_8cpp_source.html#l00315">eve::animation_editing::AnimationClipDocumentTarget::validate()</a> , 以及 <a class="el" href="AnimClipBinary_8cpp_source.html#l00027">eve::animation::AnimClipBinaryAccess::write()</a>.</p>
+
+</div>
+</div>
+<a id="a771d8b2e3ecc4246ad27d005a9cd84a0" name="a771d8b2e3ecc4246ad27d005a9cd84a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a771d8b2e3ecc4246ad27d005a9cd84a0">&#9670;&#160;</a></span>goal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TransformTRS goal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="AnimFullBodyIK_8cpp_source.html">AnimFullBodyIK.cpp</a> 第 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00070">70</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="AnimConstraintStack_8cpp_source.html#l00039">eve::animation::AnimConstraintStack::addFabrikGoal()</a>, <a class="el" href="AnimConstraintStack_8cpp_source.html#l00031">eve::animation::AnimConstraintStack::addTwoBoneIKGoal()</a>, <a class="el" href="CrowdFlowCache_8cpp_source.html#l00013">eve::crowd::canonicalFlowCoordinates()</a>, <a class="el" href="HexSearch_8cpp_source.html#l00147">eve::hexmap::findPath()</a>, <a class="el" href="Pathfinder_8cpp_source.html#l00639">eve::map::Pathfinder::findPath()</a>, <a class="el" href="RTSSystemMovementInternal_8h_source.html#l00100">eve::rts::systems_internal::movementGoal()</a>, <a class="el" href="CombatCharacterPose_8cpp_source.html#l00321">eve::combat::CombatLocomotionRuntime::navigateTo()</a>, <a class="el" href="CrowdNavigation_8cpp_source.html#l00031">eve::crowd::Crowd::prepareFlowBuild()</a>, <a class="el" href="RTSCrowdFlowNavigation_8cpp_source.html#l00082">eve::rts::CrowdFlowNavigation::request()</a>, <a class="el" href="RTSSystems_8cpp_source.html#l01595">eve::rts::SupplyRendezvousSystem::select()</a>, <a class="el" href="AnimGraph_8cpp_source.html#l00115">eve::animation::AnimGraph::setFullBodyIKGoal()</a>, <a class="el" href="AnimPose_8cpp_source.html#l00327">eve::animation::AnimPose::solveFabrikGoal()</a>, <a class="el" href="AnimPose_8cpp_source.html#l00301">eve::animation::AnimPose::solveTwoBoneIKGoal()</a>, <a class="el" href="CombatCharacterPose_8cpp_source.html#l00253">eve::combat::DirectCombatNavigationProvider::steer()</a>, <a class="el" href="PathfinderCombatNavigation_8cpp_source.html#l00054">eve::combat::navigation::PathfinderCombatNavigationProvider::steer()</a>, <a class="el" href="RTSCrowdFlowNavigation_8cpp_source.html#l00218">eve::rts::CrowdFlowNavigation::steer()</a>, <a class="el" href="RTSTraffic_8cpp_source.html#l00120">eve::rts::TrafficReservationSystem::step()</a> , 以及 <a class="el" href="RTSSystems_8cpp_source.html#l01668">eve::rts::SupplySystem::step()</a>.</p>
+
+</div>
+</div>
+<a id="aeda48b4af1772698a3088b1355e25b13" name="aeda48b4af1772698a3088b1355e25b13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeda48b4af1772698a3088b1355e25b13">&#9670;&#160;</a></span>limits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">RigControlLimits limits</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="AnimFullBodyIK_8cpp_source.html">AnimFullBodyIK.cpp</a> 第 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00075">75</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="GltfDecode_8cpp_source.html#l00150">eve::asset_import::gltf::accessorAt()</a>, <a class="el" href="StructuredModelCommon_8cpp_source.html#l00008">eve::asset_import::structured_detail::appendTriangle()</a>, <a class="el" href="PcgCarCameraSetup_8cpp_source.html#l00039">eve::camera::PcgCarCameraSetup::apply()</a>, <a class="el" href="EvaArchive_8cpp_source.html#l00408">eve::asset::buildEvaArchive()</a>, <a class="el" href="Evpack_8cpp_source.html#l00248">eve::asset::buildEvpack()</a>, <a class="el" href="TerrainMaterialAtlas_8cpp_source.html#l00087">eve::asset_procgen::buildTerrainMaterialAtlases()</a>, <a class="el" href="Capabilities_8cpp_source.html#l00026">eve::graphics::webgpu::Capabilities::capture()</a>, <a class="el" href="Coupling3DSnapshot_8cpp_source.html#l00034">eve::physics::WorldSnapshotAccess::captureCouplings3D()</a>, <a class="el" href="JointSnapshotCodec_8cpp_source.html#l00067">eve::physics::WorldSnapshotAccess::captureJoints2D()</a>, <a class="el" href="CanonicalMesh_8cpp_source.html#l00022">eve::asset::decodeCanonicalMesh()</a>, <a class="el" href="ControlRigCodec_8cpp_source.html#l00222">eve::animation::decodeControlRig()</a>, <a class="el" href="EvpackImageDecoder_8cpp_source.html#l00014">eve::asset::decodeEvpackImage()</a>, <a class="el" href="RuntimeDefinition_8cpp_source.html#l00246">eve::asset::decodeRuntimeDefinition()</a>, <a class="el" href="ShaderAsset_8cpp_source.html#l00056">eve::asset::decodeShaderAsset()</a>, <a class="el" href="TerrainDocumentCodec_8cpp_source.html#l00073">eve::heightmap_target::decodeTerrainDocument()</a>, <a class="el" href="CanonicalMeshEncode_8cpp_source.html#l00015">eve::asset::encodeCanonicalMesh()</a>, <a class="el" href="RuntimeDefinition_8cpp_source.html#l00236">eve::asset::encodeRuntimeDefinition()</a>, <a class="el" href="TerrainDocumentCodec_8cpp_source.html#l00043">eve::heightmap_target::encodeTerrainDocument()</a>, <a class="el" href="Coupling3DBindings_8cpp_source.html#l00096">eve::physics::exposeCoupling3DBindings()</a>, <a class="el" href="UnitySource_8cpp_source.html#l00121">eve::asset_import::indexUnitySources()</a>, <a class="el" href="TerrainDetailGpuResolver_8cpp_source.html#l00052">eve::asset_procgen::TerrainDetailRuntime::load()</a>, <a class="el" href="VegetationAsset_8cpp_source.html#l00108">eve::asset_graphics::VegetationAsset::load()</a>, <a class="el" href="EvpackVegetationScene_8cpp_source.html#l00116">eve::asset_graphics::EvpackVegetationSceneLoader::load()</a>, <a class="el" href="EvpackImageLoader_8cpp_source.html#l00017">eve::asset_graphics::EvpackImageLoader::load()</a>, <a class="el" href="EvpackInstanceSetLoader_8cpp_source.html#l00030">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="EvpackTerrainMaterialLoader_8cpp_source.html#l00076">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="EvpackClothModel_8cpp_source.html#l00010">eve::asset_physics::EvpackClothModelLoader::load()</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp_source.html#l00056">eve::asset_scene::EvpackSceneTemplateLoader::load()</a>, <a class="el" href="EvpackTerrainLoader_8cpp_source.html#l00036">eve::asset_procgen::EvpackTerrainLoader::load()</a>, <a class="el" href="EvpackImageLoader_8cpp_source.html#l00029">eve::asset_graphics::EvpackVolumeTextureLoader::load()</a>, <a class="el" href="EvpackGraphicsLoader_8cpp_source.html#l00009">eve::asset_graphics::EvpackGraphicsLoader::loadMesh()</a>, <a class="el" href="ShaderAsset_8cpp_source.html#l00125">eve::asset::loadShaderAsset()</a>, <a class="el" href="EvpackVegetationScene_8cpp_source.html#l00431">eve::asset_graphics::loadVegetationSceneElementMasks()</a>, <a class="el" href="AssetMigration_8cpp_source.html#l00538">eve::asset::migrateEvaArchive()</a>, <a class="el" href="GraphicsTexture_8cpp_source.html#l00335">eve::graphics::vulkan::Graphics::newTexture3DRgba8()</a>, <a class="el" href="GraphicsTextureMips_8cpp_source.html#l00243">eve::graphics::webgpu::Graphics::newTexture3DRgba8()</a>, <a class="el" href="GraphicsTexture_8cpp_source.html#l00283">eve::graphics::vulkan::Graphics::newTextureArrayRgba16f()</a>, <a class="el" href="GraphicsTextureMips_8cpp_source.html#l00180">eve::graphics::webgpu::Graphics::newTextureArrayRgba16f()</a>, <a class="el" href="StructuredModelCommon_8cpp_source.html#l00044">eve::asset_import::structured_detail::packageModel()</a>, <a class="el" href="TerrainMaterialAtlas_8cpp_source.html#l00186">eve::asset_procgen::packTerrainMaterialAtlases()</a>, <a class="el" href="EvaArchive_8cpp_source.html#l00505">eve::asset::parseEvaArchive()</a>, <a class="el" href="VehicleDefinitionRuntime_8cpp_source.html#l00093">eve::vehicle::parseVehicleDefinition()</a>, <a class="el" href="PbrVariantPlan_8cpp_source.html#l00025">eve::graphics::webgpu::planPbrVariant()</a>, <a class="el" href="TerrainImporter_8cpp_source.html#l00048">eve::asset_import::prepareCanonicalTerrainImport()</a>, <a class="el" href="GtsTerrainLodPackage_8cpp_source.html#l00014">eve::asset_procgen::prepareGtsTerrainLodPackage()</a>, <a class="el" href="AssetPackageStore_8cpp_source.html#l00134">eve::asset::AtomicAssetPackageStore::publishEva()</a>, <a class="el" href="AssetPackageStore_8cpp_source.html#l00167">eve::asset::AtomicAssetPackageStore::publishEvpack()</a>, <a class="el" href="UnityPackage_8cpp_source.html#l00225">eve::asset_import::readUnityPackage()</a>, <a class="el" href="TerrainVegetationRuntime_8cpp_source.html#l00081">eve::asset_procgen::realizeTerrainVegetation()</a>, <a class="el" href="ControlRig_8cpp_source.html#l00595">eve::animation::reparentRigControl()</a>, <a class="el" href="GraphicsShaderResources_8cpp_source.html#l00077">eve::graphics::vulkan::Graphics::replaceMeshShaderResources()</a>, <a class="el" href="Coupling3DSnapshot_8cpp_source.html#l00081">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>, <a class="el" href="GltfDecode_8cpp_source.html#l00077">eve::asset_import::gltf::safeUri()</a>, <a class="el" href="GraphicsPbr_8cpp_source.html#l00056">eve::graphics::webgpu::Graphics::setMesh3DPbrSurface()</a>, <a class="el" href="ControlRig_8cpp_source.html#l00135">eve::animation::validateRigDefinition()</a> , 以及 <a class="el" href="UnitySourceInternal_8h_source.html#l00090">eve::asset_import::unity_detail::validPath()</a>.</p>
+
+</div>
+</div>
+<a id="ac798e380d4698446788fcc06ec67721a" name="ac798e380d4698446788fcc06ec67721a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac798e380d4698446788fcc06ec67721a">&#9670;&#160;</a></span>positionWeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double positionWeight</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="AnimFullBodyIK_8cpp_source.html">AnimFullBodyIK.cpp</a> 第 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00071">71</a> 行定义.</p>
+
+</div>
+</div>
+<a id="adec5a2004c5f0e8c19b9455f16b73582" name="adec5a2004c5f0e8c19b9455f16b73582"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adec5a2004c5f0e8c19b9455f16b73582">&#9670;&#160;</a></span>preference</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TransformTRS preference</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="AnimFullBodyIK_8cpp_source.html">AnimFullBodyIK.cpp</a> 第 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00076">76</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00102">eve::animation::solveFullBodyIK()</a> , 以及 <a class="el" href="RTSSystems_8cpp_source.html#l00284">eve::rts::TacticsSystem::step()</a>.</p>
+
+</div>
+</div>
+<a id="a54f62556bbfebad229e899e7ac4114ca" name="a54f62556bbfebad229e899e7ac4114ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54f62556bbfebad229e899e7ac4114ca">&#9670;&#160;</a></span>rotationWeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double rotationWeight</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="AnimFullBodyIK_8cpp_source.html">AnimFullBodyIK.cpp</a> 第 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00071">71</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="FootIKSolver_8cpp_source.html#l00117">eve::animation::FootIKSolver::apply()</a>, <a class="el" href="ControlRigCodec_8cpp_source.html#l00222">eve::animation::decodeControlRig()</a> , 以及 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00102">eve::animation::solveFullBodyIK()</a>.</p>
+
+</div>
+</div>
+<a id="a1f6b9109749f800eea6787e3a1cb3846" name="a1f6b9109749f800eea6787e3a1cb3846"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f6b9109749f800eea6787e3a1cb3846">&#9670;&#160;</a></span>settings</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const AnimFullBodyJoint* settings = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="AnimFullBodyIK_8cpp_source.html">AnimFullBodyIK.cpp</a> 第 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00074">74</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2827044fc17d4978ea1418c5b7c8c1d2" name="a2827044fc17d4978ea1418c5b7c8c1d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2827044fc17d4978ea1418c5b7c8c1d2">&#9670;&#160;</a></span>targets</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;size_t&gt; targets</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="AnimFullBodyIK_8cpp_source.html">AnimFullBodyIK.cpp</a> 第 <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00077">77</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Social_8cpp_source.html#l00283">eve::social::SocialGraph::assign()</a>, <a class="el" href="ProcgenPointSetApi_8cpp_source.html#l00250">eve::procgen::Procgen::copyPointsHandle()</a>, <a class="el" href="PointSet_8cpp_source.html#l00930">eve::procgen::copyPointsToTargets()</a>, <a class="el" href="Gpgpu_8cpp_source.html#l00204">eve::gpgpu::Gpgpu::deform()</a>, <a class="el" href="RTSFormation_8cpp_source.html#l00124">eve::rts::CommandFanOutSystem::fanOut()</a>, <a class="el" href="GridGraphAlgorithms_8cpp_source.html#l00304">eve::procgen::gridgraph::findPath()</a>, <a class="el" href="OffscreenPreview_8cpp_source.html#l00035">eve::graphics_editing::GraphicsOffscreenPreviewService::GraphicsOffscreenPreviewService()</a>, <a class="el" href="TacticsAction_8cpp_source.html#l00126">eve::tactics::TacticsActionExecutor::prepare()</a>, <a class="el" href="SceneVisibility_8cpp_source.html#l00079">eve::graphics::SceneVisibilityQuery::prepare()</a>, <a class="el" href="FieldSet_8cpp_source.html#l00073">eve::physics::FieldSet::prepare()</a>, <a class="el" href="FieldSet_8cpp_source.html#l00076">eve::physics::FieldSet::prepare()</a>, <a class="el" href="SceneEditorSession_8cpp_source.html#l00534">eve::scene_editor::SceneEditorSession::prepareRelationVisibility()</a>, <a class="el" href="Social_8cpp_source.html#l00385">eve::social::SocialGraph::removeEntity()</a>, <a class="el" href="RTSCrowdFlowNavigation_8cpp_source.html#l00082">eve::rts::CrowdFlowNavigation::request()</a>, <a class="el" href="RTSSnapshot_8cpp_source.html#l00916">eve::rts::RTS::restoreState()</a>, <a class="el" href="SceneRegions_8cpp_source.html#l00019">eve::scene_editing::sceneVisibilityTargets()</a>, <a class="el" href="CombatEnemyAI_8h_source.html#l00064">eve::combat::CombatEnemyIntentSource::setTargetRuntime()</a>, <a class="el" href="CombatLoop_8h_source.html#l00067">eve::combat::CombatLoopRuntime::setTargets()</a>, <a class="el" href="AnimFullBodyIK_8cpp_source.html#l00102">eve::animation::solveFullBodyIK()</a>, <a class="el" href="RTSCrowdFlowNavigation_8cpp_source.html#l00218">eve::rts::CrowdFlowNavigation::steer()</a>, <a class="el" href="RTSSystems_8cpp_source.html#l01137">eve::rts::WorkforceAssignmentSystem::step()</a>, <a class="el" href="RTSSystems_8cpp_source.html#l00907">eve::rts::AISystem::step()</a>, <a class="el" href="RTSSystems_8cpp_source.html#l03331">eve::rts::CombatFireSystem::step()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00861">eve::avatar::AvatarInstance::transitionExpression()</a>, <a class="el" href="ProjectileRuntime_8cpp_source.html#l00121">eve::weapon::ProjectileRuntime::update()</a>, <a class="el" href="CombatCarrier_8cpp_source.html#l00590">eve::weapon::CombatCarrierRuntime::update()</a> , 以及 <a class="el" href="CombatCarrier_8cpp_source.html#l00597">eve::weapon::CombatCarrierRuntime::updateWithMotion()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

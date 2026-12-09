@@ -1,0 +1,271 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 几何破碎（Destruction）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">几何破碎（Destruction）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>几何破碎（Destruction）</h1>
+<p><b>脚本入口：</b> <code>eve.Destruction()</code>（仿真核心）、<code>eve.DestructionFx()</code>（可选表现）</p>
+<p>Chaos 风格的预切几何集合：骨块 + 连接图 + 运行时场驱动。宿主包 <code>physics_destruction</code> 依赖 <code>physics</code> / <code>schema</code> 和纯值烘焙模块 <code>physics_bake</code> / <code>physics_bake_collapse</code>，不拉渲染；需要画骨块或 Sleep 合批时再开 <code>physics_destruction_graphics</code>。离线切分在 <code>physics_destruction_cook</code>（<code>FractureRecipe</code> + <code>cookGeometryCollection</code>）；编辑器 属性 schema 在 <code>physics_destruction_editing</code>。</p>
+<p><code>headless</code> / <code>server</code> 可只开核心模块；无 graphics 时 Instance 仍可 <code>step</code>，无 cook 时仍可加载预烤资产。</p>
+<h2>基本用法</h2>
+<div class="fragment"><div class="line">local physics = eve.Physics();</div>
+<div class="line">local destruction = eve.Destruction();</div>
+<div class="line">destruction.registerGeometryCollectionSchema();</div>
+<div class="line">local world3 = physics.newWorld3D(0.0, -9.8, 0.0, true);</div>
+<div class="line">local asset = destruction.newWeldedBoxesFixture(1.0);</div>
+<div class="line">local instance = destruction.createInstance(world3, asset, 0.0, 0.0, 0.0);</div>
+<div class="line"> </div>
+<div class="line">instance.applyStrainField(0.0, 1.0, 0.0, 3.0, 1.5);</div>
+<div class="line">world3.update(dt);</div>
+<div class="line">instance.step(tick, dt);</div>
+<div class="line"> </div>
+<div class="line">if (has_module(&quot;destructionFx&quot;)) {</div>
+<div class="line">    local fx = eve.DestructionFx();</div>
+<div class="line">    local renderer = fx.createRenderer(instance);</div>
+<div class="line">    renderer.setExteriorColor(0.62, 0.58, 0.52, 1.0);</div>
+<div class="line">    renderer.setInteriorColor(0.78, 0.42, 0.28, 1.0); // Detached = 内材色</div>
+<div class="line">    renderer.setSleepColor(0.45, 0.45, 0.48, 1.0);</div>
+<div class="line">    // eve_render:</div>
+<div class="line">    gfx.clear();</div>
+<div class="line">    gfx.render3D();</div>
+<div class="line">    renderer.draw(gfx);</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>完整烟雾示例：<a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/destruction-basic/"><code>examples/destruction-basic</code></a>、 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/destruction-clusters/"><code>examples/destruction-clusters</code></a>（P3 预算/cluster/快照）。</p>
+<h2>目标导向指南</h2>
+<h3>预置焊接盒子被应变场打断</h3>
+<ol type="1">
+<li><code>newWeldedBoxesFixture</code> 得到两块盒子 + 一条焊边的资产。</li>
+<li><code>createInstance</code> 在 World3D 上生成 Body3D，并只通过 <code>PhysicsLink</code> 绑定。</li>
+<li><code>applyStrainField</code> 在焊边中点附近累积应变；下一 <code>step</code> 断边并把骨块标为 <code>Detached</code>（脚本 <code>boneState</code> 返回整数枚举）。</li>
+<li>可选：速度足够低时 <code>applySleepField</code> 把碎块标为 <code>Sleeping</code>；DestructionFx 按 <code>sleepBatchRevision</code> 重建合批网格。</li>
+</ol>
+<h3>从网格资产离线 cook（P1）</h3>
+<p>C++ / 工具侧用 <code>FractureRecipe</code>（schema <code>physics:fracture-recipe</code> v1）调用 <code>cookGeometryCollection</code>。同 mesh + 同 recipe + 同命名 RNG seed/stream 得到 bit-exact 骨块拓扑。模式：<code>UniformVoronoi</code>、<code>ClusteredVoronoi</code>、<code>Radial</code>、 <code>Planar</code>。三角 CSG 切面盖帽延后。</p>
+<p>编辑侧可用 <code><a class="el" href="namespaceeve_1_1physics__editing.html#aa1b1ebb24eacbdb20d6e7d9bb4841738" title="Return the UI-independent authoring schema for physics:fracture-recipe v1.">eve::physics_editing::fractureRecipeSchema()</a></code> 拉取与默认值对齐的 <code>PropertySchema</code>（无 UI 依赖）。</p>
+<h2>生产强化（P3）</h2>
+<h3>步进预算</h3>
+<p><code>setStepBudget(maxEdgeBreaks, maxSleeps)</code>：<code>0</code> = 不限。超额断边进入 <code>pendingEdgeBreakCount()</code>，下一 <code>step</code> 继续消化；超额 Sleep 记入场回执的 <code>sleepsDeferred</code>（C++ <code>FieldApplicationReceipt</code>）。v1 在 <code>createInstance</code> 时已为 全部叶子创建 Body，预算控制的是本帧激活/休眠工作量，不是运行时再分配 Body。</p>
+<h3>Cluster 成员</h3>
+<p>Asset schema <b>v2</b> 在骨块上带 <code>clusterId</code> / <code>fractureLevel</code>（叶子一般为 0）。 <code>ClusteredVoronoi</code> cook 写入岛 id；跨岛断边产生 <code>clusterBreakEventCount()</code>。 v1 文档在加载时迁移为 <code>clusterId=0</code>。完整父子层级 Body 仍延期。</p>
+<h3>Instance 快照</h3>
+<p><code>captureSnapshotJson()</code> / <code>restoreSnapshotJson(json)</code>：schema <code>physics:geometry-collection-instance@1</code>。只存骨块状态/边应变/原点，不存 <code>PhysicsLink</code>；restore 要求活 World 且骨边拓扑一致，失败不改拓扑。</p>
+<h2>绑定与行为说明</h2>
+<h3><code>Destruction</code>（模块）</h3>
+<ul>
+<li><code>registerGeometryCollectionSchema()</code>：注册 <code>physics:geometry-collection@2</code> 与 <code>physics:geometry-collection-instance@1</code>。</li>
+<li><code>newWeldedBoxesFixture(threshold)</code> / <code>newClusterPillarFixture(interClusterStrain)</code>： 预置资产（后者为双岛锚定柱）。</li>
+<li><code>assetFromJson(json)</code>：解码 v1/v2 资产文档。</li>
+<li><code>createInstance(world3, asset, x, y, z)</code>：在世界原点处实例化；失败抛脚本异常且不留半截 Body。</li>
+</ul>
+<h3><code>GeometryCollectionInstance</code></h3>
+<p><code>applySleepField(...)</code> / <code>applyImpulseField(x,y,z,radius,mag,dirX,dirY,dirZ)</code>： 场应用失败时实例状态不变。Impulse 只击中已 Detached/Sleeping 碎块，不松锚。</p><ul>
+<li><code><a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step(tick, dt)</a></code>：注入仿真时间；断边事件可查询。</li>
+<li><code>setStepBudget(maxEdgeBreaks, maxSleeps)</code> / <code>pendingEdgeBreakCount()</code>。 <code>captureSnapshotJson()</code> / <code>restoreSnapshotJson(json)</code> / <code>releaseBodies()</code>。</li>
+<li>骨块生命周期：<code>Attached</code> → <code>Detached</code> → <code>Sleeping</code>。Instance 拥有它创建的 Body； World 先毁或 Instance 先毁都通过 <code>PhysicsLink</code> 陈旧解析，不保留裸指针。</li>
+</ul>
+<p>表现 API 见 <a class="el" href="mod_physics_destruction_graphics.html">`physics_destruction_graphics.md`</a> （<code>eve.DestructionFx()</code> / <code>GeometryCollectionRenderer</code>）。</p>
+<h2>生命周期</h2>
+<ul>
+<li>Instance 借用 World3D；销毁前应 <code>releaseBodies()</code>，或保证 World 与 Instance 任一先毁后另一侧不再写入。</li>
+</ul>
+<h2>相关</h2>
+<ul>
+<li>设计：<a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/2026-09-29-chaos-destruction-geometry-collection设计.md"><code>docs/dev/2026-09-29-chaos-destruction-geometry-collection设计.md</code></a></li>
+<li>物理宿主：<a class="el" href="mod_physics.html">physics.md</a></li>
+<li>表现卫星：<a class="el" href="mod_physics_destruction_graphics.html">physics_destruction_graphics.md</a></li>
+<li>测试：<code>test/integration/physics-simulation/physics_simulation_graphics_physics_rigid_backend_tests.cpp</code>、<code>test/unit/physics_destruction_cook/physics_destruction_cook.cpp</code>、 <code>test/integration/gameplay-composition/gameplay_composition_graphics_procgen_core_boundary_tests.cpp</code>、<code>test/integration/physics-simulation/physics_simulation_graphics_physics_rigid_backend_tests.cpp</code></li>
+</ul>
+<h2>烘焙片段与播放器</h2>
+<p><code>CollapseAnimation</code> 录制 <code>capture(instance, seconds)</code>，通过 <code>save(path)</code> / <code>load(path)</code> 保存和装入资产；这些操作返回 Result，调用者检查 <code>ok</code> 后再继续。<code><a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration()</a></code>、 <code>boneCount()</code>、<code>frameCount()</code> 查询录制内容，<code>contentKey(source)</code> 提供非密码学内容摘要。</p>
+<p>碎块与灰尘缓存共用原子、不覆盖的文件发布器。已有目标返回 <code>Conflict</code>，不会先截断再写入。 Linux 在发布前同步文件数据、发布后同步父目录；存储设备必须兑现 <code>fsync</code> 语义。 若刷盘失败，诊断 details 的 <code>publication</code> 区分 <code>not_published</code> 和 <code>published</code>， <code>durability=unconfirmed</code> 表示持久性未确认。后者会保留可读取的完整目标，不能直接将失败视为文件不存在。 Linux 使用匿名 <code>O_TMPFILE</code> 暂存，进程中断后由内核回收尚未发布的数据，需要文件系统支持及 <code>/proc/self/fd</code> 链接；不支持匿名暂存时返回 <code>Unsupported</code>。其他平台目前只承诺原子可见性， 仍可能留下暂存目录；历史暂存目录不会自动删除，避免误删仍在写入的数据。</p>
+<p><code>clip.createPlayback()</code> 返回 Result，其 <code>value</code> 是 VM 拥有的 <code>CollapsePlayback</code>。 此准备操作复制并冻结全部样本，成本随录制大小线性增长，应在加载阶段调用一次。 之后 <code>player.copy()</code> 返回新播放器的 Result，共享冻结样本并复制当前播放状态，成本不随样本数增长。 原 clip 重新加载或销毁不会改变已有播放器。玩家之间的时间、暂停和实例变换互不影响。</p>
+<ul>
+<li><code>advance(elapsedSeconds)</code>：显式输入非负秒数，返回 Result；不调用物理解算器。</li>
+<li><code>seek(seconds)</code>：有限时间夹取到 <code>[0,duration]</code>，暂停时仍可跳转，返回 Result。</li>
+<li><code>setRate(rate)</code>：有限有符号速率，负数倒放、零冻结，返回 Result。</li>
+<li><code>setLoop(enabled)</code>：设置循环或端点夹取，返回 Result。循环推进使用 <code>[0,duration)</code>， 显式 seek 可以停在末帧；零步长不改变末帧，零时长录制永远停在零。</li>
+<li><code>setPaused(paused)</code>：只改变暂停状态；<code>paused()</code>、<code><a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time()</a></code>、<code><a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate()</a></code>、<code><a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration()</a></code> 查询状态。</li>
+<li><code>setPlacement(x,y,z,qx,qy,qz,qw)</code>：以米为单位，先绕烘焙世界原点旋转，再平移。 非零四元数在入参校验时归一化，不含缩放；返回 Result，失败保留旧变换。</li>
+</ul>
+<p>插值遵循片段的线性位置、最短路径归一化四元数及离散状态帧边界规则。 输入无穷、NaN 或推进溢出会失败且保留原时间；变换后坐标溢出会在采样/渲染提交时报错。 播放器只负责表现，不重放碰撞、伤害或玩法事件。各实例在自己的线程上独占修改， 不允许同一播放器被并发读写；准备和播放均不调用脚本回调。</p>
+<h2>烘焙身份与安全复用</h2>
+<p><code>eve.CollapseBakeRecipe()</code> 是拥有数据的配方构建器，以下方法均返回 Result：</p>
+<ul>
+<li><code>setProducer(revision)</code>、<code>setBackend(revision)</code>：填写实际烘焙算法/构建修订和后端修订。 标识必须为 1–256 字节的无空格可打印 ASCII；不能仅填写会长期不变的显示名称。</li>
+<li><code>setParameters(bytes)</code>：完整参数序列，包括生产者已经解析的默认值。内部保存内容摘要。</li>
+<li><code>setSource(name, bytes)</code>：添加或替换一个逻辑依赖及其内容摘要，最多 64 个；包含所有影响结果的资产和脚本。</li>
+<li><code>setTiming(stepSeconds, sampleStride)</code>：真实固定仿真步长和每次采样间隔的 tick 数，均须为正。</li>
+<li><code>setRandomStream(name, seed)</code>：登记每个随机流和种子，最多 64 个；脚本种子支持非负 32 位有符号整数， C++ API 支持完整 uint64。没有随机流表示不使用 RNG。</li>
+<li><code><a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key()</a></code>：完整配方的非密码学缓存键 Result。依赖/随机流按名称排序，加入顺序不影响键； 未填写生产者、后端、参数、时序或至少一个来源时返回失败。</li>
+</ul>
+<p>在第一帧 <code>capture</code> 前调用并检查 <code>clip.beginBake(recipe)</code>；它冻结配方副本，后续修改构建器 不影响录制身份。录制和加载都会校验时间戳符合固定采样网格；夹杂任意时间帧会被拒绝。 已有帧的片段不能重新贴上另一个配方身份。保存已识别录制输出 EVECOLL1 v4；无身份录制仍输出 v3。</p>
+<p><code>clip.loadForRecipe(path, expectedRecipe)</code> 会验证文件和完整配方，仅成功时替换当前 clip。 文件不存在返回 <code>not_found</code>；身份不匹配返回 <code>conflict</code>；旧文件没有配方返回 <code>precondition_violation</code>。 无法打开、内容损坏、版本未知和时序不符合配方均返回明确失败，不能把这些情况统统当作首次烘焙。 普通 <code>load(path)</code> 仍允许显式加载历史资产；它不证明资产匹配当前配方。</p>
+<p>EVECREC1 固定单位为米、右手 Y-up，采用长度前缀和确定字段顺序，包含完整版本标识、 参数/依赖摘要、float 步长、采样间隔和 uint64 种子。v4 在网格数之后存储 uint32 配方长度及配方字节， 随后为几何和帧，末尾校验覆盖全部内容。配方上限 64 KiB，未知版本/字段、重复或非规范顺序均拒绝。 来源内容摘要用于检测变更，不承担安全认证；调用者必须如实提供依赖和版本，系统不能从名称推断算法实现。</p>
+<p><code>recipe.producerBuildRevision()</code> 返回本构建在配置阶段生成的源码指纹，覆盖物理/破坏及其 引擎、资产、schema 代码、相关构建规则、依赖补丁和编译器/ABI/配置参数。内容变化（包括未提交修改） 会触发重新配置并更新指纹；路径迁移或墙钟时间不影响它。 <code>recipe.box3DBackendRevision()</code> 返回本构建使用的 Box3D 依赖修订标识，仅适用于明确选择 Box3D 的生产者。 这两个查询返回字符串，不创建物理世界，也不读取运行时文件。 房屋示例将这些标识与脚本/模型/参数/种子组合，默认使用 <code>loadForRecipe</code> 读取缓存； 显式 <code>playbackAsset</code> 使用普通加载，因此可在另一个构建或平台播放已发布资产。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

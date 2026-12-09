@@ -1,0 +1,236 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Realtime fog (`graphics_fog`)</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Realtime fog (`graphics_fog`)</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Realtime fog (<code>graphics_fog</code>)</h1>
+<p><b>脚本入口：</b> <code>eve.RealtimeFog()</code></p>
+<p>MAC 流体输运 + 世界空间光线步进 + Froxel 积分 + 解析体积光。艺术层只消费光学结果，不回写密度、速度或透射率。</p>
+<p>初始化片段，需先启用 gfx/realtimeFog 并创建 Graphics 设备；下例显式创建 Volumetric 和相机 froxel 网格。正常游戏中 stepSimulation 在 update、upload/绘制在渲染阶段。</p>
+<div class="fragment"><div class="line">local vol = gfx.newVolumetric();</div>
+<div class="line">vol.setMode(&quot;froxel&quot;);</div>
+<div class="line">vol.setQuality(&quot;medium&quot;);</div>
+<div class="line">vol.setCamera(0.0, 5.0, 15.0, 0.0, 1.4, -15.0,</div>
+<div class="line">              0.0, 1.0, 0.0, 55.0, 1.7777778, 0.1, 100.0);</div>
+<div class="line">local fog = eve.RealtimeFog().newSystem();</div>
+<div class="line">fog.configureDomain(24, 12, 32, -16, -1, -48, 16, 10, 18);</div>
+<div class="line">fog.setOpticalProfile(0.04, 0.72, 0.82, 0.98, 0.15, 1.0, 0.55, 0.35);</div>
+<div class="line">fog.seedHeightFog(0.22, 0.0, 0.16, 0.45);</div>
+<div class="line">fog.setQuality(&quot;enhanced&quot;);</div>
+<div class="line">fog.setMainWind(0.5, 0.0, 0.1);</div>
+<div class="line">fog.setCurlStrength(0.4);</div>
+<div class="line">fog.setSphereInteractor(0.0, 1.0, -4.0, 1.0, 1.5, 0.0, 0.0);</div>
+<div class="line">local cfl = fog.stepSimulation(1.0 / 60.0);</div>
+<div class="line">vol.injectFroxelHeightFog(0.035, 0.72, 0.82, 0.98, 0.0, 0.16, -2.0, 10.0);</div>
+<div class="line">fog.injectToVolumetric(vol);   // additive MAC; does not clear height fog</div>
+<div class="line">vol.integrateFroxel(0.55, 0.62, 0.78, 1.0);</div>
+<div class="line">vol.uploadFroxel(gfx);</div>
+</div><!-- fragment --><p>可运行示例：<code>examples/realtime-fog</code>。它复用 <code>examples/atmospheric-fog</code> 的视锥高度雾 + emissive proxy + <code>integrateFroxel</code>，再用 GPU <code>applyFog</code> 叠一层，MAC 只通过 <code>injectToVolumetric</code> 往同一网格里加密度。<code>has_module("realtimeFog")</code> 在裁剪构建中检测本模块。</p>
+<h2>绑定与行为说明</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">绑定   </th><th class="markdownTableHeadNone">作用    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>newSystem</code>   </td><td class="markdownTableBodyNone">创建 <code>FogSystem</code>，所有权交给脚本 VM    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>qualityName</code>   </td><td class="markdownTableBodyNone">规范化质量档拼写    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>quality</code>   </td><td class="markdownTableBodyNone">当前质量档：<code>fast</code> / <code>enhanced</code> / <code>physical_reference</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>setQuality</code>   </td><td class="markdownTableBodyNone">切换质量档并作废 Beer cache    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>simulationTime</code>   </td><td class="markdownTableBodyNone">已注入的模拟时间（秒）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>configureDomain</code>   </td><td class="markdownTableBodyNone">分配密度场与 MAC 网格（世界 AABB）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>seedHeightFog</code>   </td><td class="markdownTableBodyNone">高度带密度 + curl 初值    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>setMainWind</code>   </td><td class="markdownTableBodyNone">主风目标（m/s，经响应限速）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>setCurlStrength</code>   </td><td class="markdownTableBodyNone">Curl 振幅（m/s）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>setCurlTimeScale</code>   </td><td class="markdownTableBodyNone">Curl 时间尺度    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>setWindResponseRate</code>   </td><td class="markdownTableBodyNone">风向风速响应速率    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>setOpticalProfile</code>   </td><td class="markdownTableBodyNone">光学剖面：σ_t、albedo、AO、上下环境、各向异性    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>setSphereInteractor</code>   </td><td class="markdownTableBodyNone">球体固体代理（位置、半径、速度）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>clearInteractors</code>   </td><td class="markdownTableBodyNone">清空固体代理    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>stepSimulation</code>   </td><td class="markdownTableBodyNone">固定子步推进，返回 CFL 数    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>injectToVolumetric</code>   </td><td class="markdownTableBodyNone"><b>叠加</b> MAC 密度到已有 froxel（不清空、不积分）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>syncToVolumetric</code>   </td><td class="markdownTableBodyNone">按质量档重建 atlas 并注入+积分（会清掉先前的高度雾）   </td></tr>
+</table>
+<p>C++ 主 API 见 <code><a class="el" href="FogSystem_8h.html">graphics/fog/FogSystem.h</a></code>。设计说明：<a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/realtime-fog-system.md">realtime-fog-system.md</a>。</p>
+<p>退出时先停止模拟与 upload，再释放 FogSystem/Volumetric 的消费者，最后释放 Graphics。 configureDomain 是分配操作，不在每帧重复调用。完整帧流程和相机/效果开关见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/realtime-fog/main.nut">realtime-fog/main.nut</a>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 3D 相机控制器（CameraController）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">3D 相机控制器（CameraController）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>3D 相机控制器（CameraController）</h1>
+<p><b>脚本入口：</b> <code>eve.CameraController()</code> / <code>eve.CinemaDirector()</code></p>
+<h2>这篇解决什么</h2>
+<ul>
+<li>**问题**：玩法跟随 / 环绕 / 俯视 / 第一人称 / 锁定；故事场景要切到全剧建立镜头（overview），再 dolly / crane / orbit-reveal，最后无玩法机位。</li>
+<li>**入口**：玩法与 Rig/Timeline 用 <code>CameraController</code>；故事全景与电影运镜用 <code>CinemaDirector</code>（<code>bind</code> → <code>defineOverview</code> → <code>pushOverview</code> → 运镜 → <code>pop</code>）。</li>
+<li>**不要**：用 <code>addView</code> + 手写 <code>activateRig</code> 拼装“推全景再还原”——那是过场幻灯片 API，不是故事栈。</li>
+<li>**相关**：基础视角示例 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/camera-controllers/"><code>examples/camera-controllers</code></a>；故事全景示例 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/cinematic-story-camera/"><code>examples/cinematic-story-camera</code></a>。</li>
+</ul>
+<h2>这篇解决什么</h2>
+<ul>
+<li>可复用视角行为：跟随、环绕、俯视、第一人称、过场与锁定。</li>
+<li>第一人称：<code>setMode("firstperson")</code>，眼点在 <code>setTarget</code>，用 <code>setYaw</code>/<code>setPitch</code> 或 <code>addInput</code> 转向；脚本需自持 yaw/pitch 副本（控制器无 <code>getYaw</code> 绑定）。相对鼠标见 <a class="el" href="mod_mouse.html">`mouse`</a>。推荐灵敏度约 <code>0.12</code> 度/相对像素，俯仰钳制 <code>[-89, 89]</code>。 Head bob 由游戏/combat <code>FpsHeadBob</code> 加在 eye Y 上，再写入 <code>setTarget</code>。 可玩组装：<a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/fps-arena/"><code>examples/fps-arena</code></a>。</li>
+<li>不要：把游戏角色移动写进 CameraController；不要用屏幕中心差值替代 <code>setRelativeMode</code>。</li>
+</ul>
+<p>在 <code>Camera3D</code> 之上提供可复用的视角行为：跟随、环绕、俯视、第一人称、过场与锁定。 模块还提供优先级 Camera Rig、遮挡修正、构图、Impulse Modifier，可发送 <code>Event</code> 的 Camera Timeline，以及故事向的 <code>CinemaDirector</code>。<code>Camera3D</code> 本身只描述“看哪里”；本模块负责“怎么移动”。</p>
+<h2>基本用法</h2>
+<div class="fragment"><div class="line">cam &lt;- eve.Camera3D();</div>
+<div class="line">cam.setEye(0.0, 3.0, 8.0);</div>
+<div class="line">cam.setTarget(0.0, 1.0, 0.0);</div>
+<div class="line">cam.setFov(50.0);</div>
+<div class="line">cam.setAmbient(0.3, 0.32, 0.34);</div>
+<div class="line">gfx.setDirectionalLight(-0.4, 0.9, 0.35, 1.9, 1.6, 1.3);</div>
+<div class="line"> </div>
+<div class="line">ctrl &lt;- eve.CameraController();</div>
+<div class="line">ctrl.setCamera(cam);</div>
+<div class="line">ctrl.setMode(&quot;orbit&quot;);</div>
+<div class="line">ctrl.setTarget(0.0, 1.0, 0.0);</div>
+<div class="line">ctrl.setRadius(8.0);</div>
+<div class="line">ctrl.setOrbitSpeed(0.6);</div>
+<div class="line">ctrl.snap();</div>
+<div class="line"> </div>
+<div class="line">eve_camera_update = function(dt) { ctrl.update(dt); };</div>
+</div><!-- fragment --><h2>更新阶段与传送</h2>
+<p>在 <code>eve_update(dt)</code> 中更新角色、动画和场景节点。在 <code>eve_camera_update(dt)</code> 中推进跟随、过场和相机效果。该回调在 Scene 组件刷新和世界变换更新之后、渲染之前执行，游戏暂停时随玩法一起暂停。 已有手动更新入口仍可用。将同一控制器迁移到新回调时移除原来的逐帧调用。</p>
+<p>传送或换跟随目标后，在新变换可见时调用 <code>ctrl.resetMotion()</code>。它重新读取目标， 丢弃旧死区、Rig 混合与遮挡距离，直接求值并检查新机位。</p>
+<h2>Rig 与 Director</h2>
+<p>Rig 是一份可复用的相机参数快照，Director 会选中优先级最高的 enabled Rig：</p>
+<div class="fragment"><div class="line">ctrl.setMode(&quot;follow&quot;);</div>
+<div class="line">ctrl.setOffset(0.0, 2.8, 7.0);</div>
+<div class="line">ctrl.setFov(55.0);</div>
+<div class="line">ctrl.addRig(&quot;gameplay&quot;, &quot;follow&quot;, 10);</div>
+<div class="line"> </div>
+<div class="line">ctrl.setMode(&quot;orbit&quot;);</div>
+<div class="line">ctrl.setRadius(5.0);</div>
+<div class="line">ctrl.setElevation(20.0);</div>
+<div class="line">ctrl.setFov(42.0);</div>
+<div class="line">ctrl.addRig(&quot;boss&quot;, &quot;orbit&quot;, 30);</div>
+<div class="line"> </div>
+<div class="line">ctrl.setRigEnabled(&quot;boss&quot;, false);      // gameplay 自动接管</div>
+<div class="line">ctrl.activateRig(&quot;boss&quot;, 0.6);          // 显式平滑切换</div>
+<div class="line">ctrl.saveRigState(&quot;boss&quot;);              // 保存当前参数回 preset</div>
+</div><!-- fragment --><p><code>addRig(name, mode, priority)</code> 创建时保存当前的 target、offset、lookAhead、构图、 orbit/first-person 参数、FOV、平滑和限速。<code>removeRig</code> 删除，<code>getActiveRig</code> 返回当前 Rig。<code>setRigPriority</code> / <code>setRigEnabled</code> 可在游戏状态变化时驱动 Director。</p>
+<p>Rig 混合从当前机位开始，每帧重新计算目标机位；混合中可以再次调用 <code>activateRig</code> 接管。正交与透视在切换 Rig 时直接切换投影类型，机位继续按时长混合。</p>
+<p><code>setRigTransition(source, destination, seconds, curve)</code> 可以为自动选择和 <code>transitionToRig(name)</code> 配置转场。空字符串匹配任意 Rig。规则优先级从高到低为 精确匹配、只匹配目标、只匹配来源、全局默认。曲线可用 <code>linear</code>、<code>smoothstep</code>、 <code>easeIn</code>、<code>easeOut</code>。时长为零时直接切换。规则随 <code>.camera.json</code> 一起保存。</p>
+<div class="fragment"><div class="line">ctrl.setRigTransition(&quot;&quot;, &quot;&quot;, 0.25, &quot;smoothstep&quot;);</div>
+<div class="line">ctrl.setRigTransition(&quot;gameplay&quot;, &quot;boss&quot;, 0.65, &quot;easeOut&quot;);</div>
+<div class="line">ctrl.setRigTransition(&quot;boss&quot;, &quot;gameplay&quot;, 0.35, &quot;linear&quot;);</div>
+<div class="line">ctrl.transitionToRig(&quot;boss&quot;);</div>
+</div><!-- fragment --><p>显式调用 <code>activateRig(name, blendTime)</code> 时使用指定时长和默认平滑曲线。 Timeline 切镜也可以通过 <code>addTimelineCutWithCurve(time, rig, seconds, curve)</code> 单独指定曲线。</p>
+<h3>区域 Rig</h3>
+<p><code>setRigZone(id, rig, priority, minX, minY, minZ, maxX, maxY, maxZ)</code> 为自动 Director 添加盒形区域。区域按自己的优先级处理重叠，同优先级优先保留当前区域。 <code>setZoneExitMargin(distance)</code> 给当前区域增加退出缓冲，高优先级区域仍可立即接管。 默认用跟随节点或最近的 <code>setTarget()</code> 查询区域，也可用 <code>setZoneAnchor(x,y,z)</code> 指定独立查询位置。离开区域时交还原来的玩法 Rig，切换使用已配置的转场规则。 区域和退出距离随 <code>.camera.json</code> 保存。</p>
+<h3>双人分屏</h3>
+<p>给每个玩家独立创建 <code>CameraController</code>、<code>Camera3D</code> 和离屏 Canvas。在 <code>eve_camera_update(dt)</code> 分别更新目标和控制器，在 <code>eve_render()</code> 中调用 <code>camera.renderSplit(gfx, left, leftCanvas, right, rightCanvas, true, 0.5)</code>。 最后两个参数指定左右分屏和第一个视口的比例，把 <code>true</code> 改为 <code>false</code> 可上下分屏。 调用前清屏，每个 Canvas 复用即可。系统按 Canvas 宽高比渲染并在视口内居中合成。 这条路径使用带显式相机的离屏场景渲染，两侧分别选择自己的 Rig 和区域。</p>
+<h2>构图、目标和遮挡</h2>
+<ul>
+<li><code>setTargetNode(nodeRef)</code> 直接跟随稳定的 <code>SceneNodeRef</code>；传 <code>null</code> 后可重新使用 <code>setTarget(x,y,z)</code>。Scene 的 transform 应先于 camera 更新。</li>
+<li><code>setComposition(x,y)</code> 设置归一化横纵构图偏移；范围会限制在 <code>-0.9..0.9</code>。</li>
+<li><code>setDeadZone(radius)</code> 让目标在世界空间死区内移动时不推动镜头。</li>
+<li><code>setFov(degrees)</code> / <code>getFov()</code> 管理镜头 FOV，输入限制为 <code>1..179</code> 度。</li>
+<li><code>addInput(yawDeltaDeg,pitchDeltaDeg,zoomDelta)</code> 接收与设备无关的输入增量，统一 驱动 orbit / first-person；调用方可从鼠标、手柄或触摸模块提供 delta。</li>
+<li><code>setCollisionEnabled</code> 开启球形探针；<code>setCollisionRadius</code> 设置探针半径， <code>setCollisionRecovery</code> 设置遮挡解除后的恢复阻尼。</li>
+<li>若 Physics/Box3D 模块存在，探针会自动查询所有存活的 <code>World3D</code>，无需逐个注册； <code>setCollisionMask(mask)</code> 过滤 category bits，<code>setCollisionIgnoredBody(id)</code> 排除玩家刚体， <code>getCollisionBodyId()</code> 返回当前命中的动态刚体。Physics 不存在时 camera 仍可独立使用。</li>
+<li><code>addCollisionBox(minX,minY,minZ,maxX,maxY,maxZ)</code> 注册静态遮挡体， <code>clearCollisionBoxes</code> 清空；<code>isObstructed()</code> 查询当前状态。</li>
+</ul>
+<p>碰撞缩进会立即发生，恢复采用阻尼。<code>snap()</code> 同样会避障，逐帧更新也会在平滑 和震动后检查输出机位。<code>setOcclusionOffsets(lateral, vertical)</code> 可以按世界单位开启 备用机位。直视线被挡时，优先保留仍可用的上次机位，否则依次检查右移、左移和抬高， 并在全被挡住时缩回。两个参数默认都是零，第一人称保持原视角行为。</p>
+<h2>锁定（lockon）</h2>
+<p><code>setMode("lockon")</code> 把镜头放到玩家身后、看向 <code>setTarget</code> 与 <code>setSecondaryTarget</code> 的中点。Combat 模块的 <code>CombatCameraFraming</code> 拥有同一套数学；本控制器只存储世界坐标， 不引用 combat 类型。没有 secondary target 时回退为按 offset/yaw 跟在玩家身后。</p>
+<div class="fragment"><div class="line">ctrl.setMode(&quot;lockon&quot;);</div>
+<div class="line">ctrl.setTarget(playerX, playerY, playerZ);</div>
+<div class="line">ctrl.setOffset(0.0, 2.0, 6.0);</div>
+<div class="line">ctrl.setLookAhead(0.0, 1.2, 0.0);</div>
+<div class="line">ctrl.setSecondaryTarget(lockX, lockY, lockZ);</div>
+<div class="line">ctrl.snap();</div>
+</div><!-- fragment --><p><code>clearSecondaryTarget()</code> 清除锁定点。<code>hasSecondaryTarget()</code>、<code>getSecondaryTargetX()</code>、 <code>getSecondaryTargetY()</code>、<code>getSecondaryTargetZ()</code> 读取当前存储的坐标。</p>
+<p>设置第二目标后可用 <code>setLockOnFraming(viewWidth / viewHeight, 0.10, 95.0)</code> 开启自动取景。以浮点数传入宽高比，视口变化时更新它。<code>0.10</code> 给画面每边留出边距， <code>95.0</code> 是自动扩大的垂直 FOV 上限。相机按最终机位投影两点，需要时临时扩大 输出 FOV，保留 Rig 的基础 FOV。宽高比传 <code>0</code> 可关闭。遮挡导致目标在机位后方、 或超出最大 FOV 时，两个目标仍可能出画。</p>
+<h2>Modifier / Impulse</h2>
+<p><code>addImpulse(positionAmplitude, rotationAmplitude, duration, seed)</code> 叠加一个确定性、 随时间衰减的位置与旋转冲击，适合命中、爆炸和落地反馈；<code>clearImpulses()</code> 立即清除。 <code>addFovImpulse(degrees,duration)</code> 叠加冲刺/受击常用的 FOV 脉冲。多个 modifier 可以同时叠加，不会改变 Rig 的基础参数。</p>
+<p>动作时间线中的 <code>presentation:camera</code> 可直接驱动同一套真实 Impulse。先调用 <code>setActionCuesEnabled(true)</code> 显式把控制器注册为当前动作相机；销毁控制器会自动注销，也可传 <code>false</code> 提前断开。payload 至少包含 LogicalId 格式的 <code>cue</code>，并可设置 <code>positionAmplitude</code>、 <code>rotationAmplitude</code>、<code>fovAmplitude</code>、<code>durationSeconds</code> 和确定性 <code>seed</code>。未注册控制器时运行时返回 可观测的 NotFound，不会静默吞掉镜头事件。</p>
+<div class="fragment"><div class="line">ctrl.setActionCuesEnabled(true);</div>
+<div class="line">// presentation:camera payload 示例：</div>
+<div class="line">// { cue=&quot;combat:heavy-impact&quot;, positionAmplitude=0.12,</div>
+<div class="line">//   rotationAmplitude=2.5, fovAmplitude=3.0, durationSeconds=0.3, seed=47 }</div>
+</div><!-- fragment --><h3>带空间衰减的震动</h3>
+<div class="fragment"><div class="line">local impact = eve.CameraShakeProfile();</div>
+<div class="line">impact.position = 0.3;</div>
+<div class="line">impact.rotation = 2.0;</div>
+<div class="line">impact.fov = 4.0;</div>
+<div class="line">impact.duration = 0.45;</div>
+<div class="line">impact.attack = 0.04;</div>
+<div class="line">impact.frequency = 37.0;</div>
+<div class="line">impact.decayExponent = 2.0;</div>
+<div class="line">impact.innerRadius = 2.0;</div>
+<div class="line">impact.outerRadius = 16.0;</div>
+<div class="line">impact.channels = 1;</div>
+<div class="line">ctrl.setShakeChannels(1);</div>
+<div class="line">ctrl.addSpatialShake(impact, blastX, blastY, blastZ, 42);</div>
+</div><!-- fragment --><p>同一份 Profile 可用于多个震源。相机到震源小于内半径时使用完整强度， 到外半径时衰减到零。通道是位掩码，交集为空时相机忽略该震动。 <code>attack</code> 是起振时长，<code>decayExponent</code> 控制随后衰减的形状。</p>
+<h2>Timeline 与 Event</h2>
+<div class="fragment"><div class="line">local cameraEvents = eve.PlatformEvent();</div>
+<div class="line">ctrl.setEventSink(cameraEvents);</div>
+<div class="line">ctrl.clearTimeline();</div>
+<div class="line">ctrl.addTimelineCut(0.0, &quot;gameplay&quot;, 0.0);</div>
+<div class="line">ctrl.addTimelineEvent(1.2, &quot;camera.dialogue&quot;, &quot;intro&quot;);</div>
+<div class="line">ctrl.addTimelineFloat(0.0, &quot;fov&quot;, 48.0);</div>
+<div class="line">ctrl.addTimelineFloat(2.0, &quot;fov&quot;, 36.0);</div>
+<div class="line">ctrl.addTimelineCut(2.0, &quot;boss&quot;, 0.75);</div>
+<div class="line">ctrl.playTimeline(false);</div>
+<div class="line"> </div>
+<div class="line">// 既可从共享 Event 队列消费，也可直接从 controller 的 FIFO 队列逐个消费 marker。</div>
+<div class="line">local marker = ctrl.consumeTimelineEvent();</div>
+<div class="line">if (marker != &quot;&quot;) print(marker + &quot;: &quot; + ctrl.getTimelineEventData() + &quot;\n&quot;);</div>
+</div><!-- fragment --><ul>
+<li><code>playTimeline(loop)</code> / <code>pauseTimeline()</code> / <code>stopTimeline()</code> 控制播放。</li>
+<li><code>seekTimeline(time, fireEvents)</code> 定位；<code>getTimelineTime()</code> 和 <code>isTimelinePlaying()</code> 查询状态。</li>
+<li><code>addTimelineCut(time, rigName, blendTime)</code> 添加切镜点。混合从该时间点开始， Timeline 时长包含最后一个切点的混合尾段。首个切点之前显示进入 Timeline 时的 起始 Rig，循环时也从这里重新求值。拖动和播放会按同一套切点规则计算机位、 FOV 和权重；场景节点和碰撞仍按当前场景状态处理。</li>
+<li>暂停或自然播放到尾部时保持当前镜头；调用 <code>stopTimeline()</code> 可交还自动 Rig 选择。 手动定位后调用 <code>snap()</code> 可立即刷新输出相机。</li>
+<li><code>addTimelineEvent(time, name, data)</code> 添加 marker。若设置了 <code>Event</code> sink，marker 同时进入全局事件队列；否则仍可通过 <code>consumeTimelineEvent()</code> 读取。单帧跨过多个 marker 时不会覆盖，可用 <code>getPendingTimelineEventCount()</code> 查询积压数。</li>
+<li><code>addTimelineFloat(time, property, value)</code> 添加线性属性关键帧；property 支持 <code>fov</code>、 <code>radius</code>、<code>smooth</code>、<code>compositionX</code>、<code>compositionY</code>。这些属性仍使用线性插值。</li>
+<li><code>setTimelinePose(time, eyeX, eyeY, eyeZ, lookX, lookY, lookZ)</code> 插入或替换一个 机位关键帧。播放或定位到 <code>cinematic</code> Rig 时，眼点和注视点按时间参数化的三次样条求值。 也可分别编辑 <code>eyeX/Y/Z</code>、<code>lookX/Y/Z</code> 轨道，省略的轴沿用 Rig。 轨道随 <code>.camera.json</code> 保存，与 FOV、切镜和事件一起播放。</li>
+<li><code>setTimelineRail("tangent", true)</code> 让镜头沿轨道切线朝向，并按眼点沿样条的 采样距离近似匀速前进。使用 <code>"lookAt"</code> 可继续朝向注视点关键帧，传 <code>false</code> 按原始关键帧时间行进。FOV、切镜与事件继续使用原时间轴。</li>
+</ul>
+<h2>Camera Asset 与调试快照</h2>
+<p><code>serializeAsset()</code> 将全部 Rig、cut、marker 和 float track 输出为带 <code>version</code> 的 JSON； <code>deserializeAsset(json)</code> 校验后替换当前配置。游戏可配合 Filesystem/Data 模块把字符串 保存为 <code>.camera.json</code>。<code>getRigCount()</code>、<code>getTimelineDuration()</code>、 <code>getPendingTimelineEventCount()</code>、<code>getCollisionBodyId()</code> 可供编辑器 inspector、测试和 运行时 HUD 生成轻量调试快照。</p>
+<p>运行时可读取 <code>debugState()</code>，其中包含当前 Rig、混合权重、输出机位、 构图偏移、碰撞探针和命中物体。编辑器可通过 <code>CameraDocumentTarget::makeUpdateKey</code> 按稳定 ID 修改关键帧和切镜曲线，再调用 <code>CameraDocumentRuntime::refresh</code>。 刷新会在原控制器上重新采样，保留跟随节点、碰撞配置、事件队列、播放头和循环状态。 <code>debugGizmo</code> 仍可返回视锥、构图标记与碰撞探针数据。</p>
+<p>脚本编辑界面也可直接用 <code>setTimelineFloat(time, property, value)</code> 更新自动化关键帧， 以及 <code>editTimelineCut(oldTime, newTime, rig, seconds, curve)</code> 更新切点并立即预览。 同一时刻有多个发往相同 Rig 的切点时，脚本入口编辑第一个；需要精确选择身份时， 使用编辑器的稳定 ID。<a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/camera-controllers/README.md"><code>camera-controllers</code> 示例</a> 提供同屏画面、播放头、FOV 关键帧和转场参数。</p>
+<h2>2D 跟随、拖拽区和地图边界</h2>
+<div class="fragment"><div class="line">camera2d &lt;- eve.Camera2D();</div>
+<div class="line">follow2d &lt;- eve.CameraController2D();</div>
+<div class="line">follow2d.setCamera(camera2d);</div>
+<div class="line">follow2d.setDamping(8.0);</div>
+<div class="line">follow2d.setDragZone(0.25, 0.15);</div>
+<div class="line">follow2d.setBounds(0.0, 0.0, mapWidth, mapHeight);</div>
+<div class="line"> </div>
+<div class="line">eve_camera_update = function(dt) {</div>
+<div class="line">    follow2d.setTarget(playerX, playerY);</div>
+<div class="line">    follow2d.update(dt, gfx.getWidth(), gfx.getHeight());</div>
+<div class="line">};</div>
+</div><!-- fragment --><p>拖拽区的参数是相对视口半宽和半高的比例，目标在区内移动时镜头保持原位。 边界会按实际视口尺寸和相机缩放计算。视口比地图大时，对应轴居中。 <code>snap(width, height)</code> 在边界内立即对准目标，<code>clearBounds()</code> 可撤销默认边界。 <code>setRoom(id, priority, minX, minY, maxX, maxY)</code> 可按目标所在房间接管视口边界。 <code>setRoomExitMargin(distance)</code> 为当前房间保留退出缓冲，离开所有房间后回到默认边界。 <code>getActiveRoom()</code> 返回当前房间 ID。</p>
+<h2>目标导向指南</h2>
+<h3>第三人称跟随玩家</h3>
+<p><code>setMode("follow")</code> + <code>setTarget(x, y, z)</code>（每帧更新为玩家坐标）+ <code>setOffset(0, 2.6, 6.0)</code> + <code>setSmooth(6.0)</code>；玩家高速移动时 <code>setLookAhead</code> 让镜头略微前探。</p>
+<h3>过场动画</h3>
+<p><code>setMode("cinematic")</code> 前用 <code>addView("front", ...)</code> 等注册多个命名视角， <code>playSequence(3.0)</code> 在视角间平滑切换，<code>stopSequence()</code> / <code>isPlaying()</code> 控制。</p>
+<h3>故事全景 / 电影运镜（CinemaDirector）</h3>
+<p>玩家进入剧情点时，把镜头推到命名 overview（全剧建立镜头），播放短运镜，再弹回玩法：</p>
+<div class="fragment"><div class="line">local dir = eve.CinemaDirector();</div>
+<div class="line">local bound = dir.bind(ctrl);</div>
+<div class="line">if (!bound.ok) return;</div>
+<div class="line">eve.result.ignore(dir.defineOverview(&quot;plaza&quot;, 16.0, 12.5, 16.0, 0.0, 1.2, 0.0, 42.0), &quot;define&quot;);</div>
+<div class="line">eve.result.ignore(dir.pushOverview(&quot;plaza&quot;, 0.8), &quot;push&quot;);   // 暂停 Rig Director，入栈</div>
+<div class="line">eve.result.ignore(dir.dolly(4.0, 1.4), &quot;dolly&quot;);              // 沿视线推进（正值靠近主体）</div>
+<div class="line">eve.result.ignore(dir.crane(3.0, 1.2), &quot;crane&quot;);</div>
+<div class="line">eve.result.ignore(dir.orbitReveal(70.0, 2.0), &quot;orbit&quot;);</div>
+<div class="line">eve.result.ignore(dir.pop(0.7), &quot;pop&quot;);                      // 还原 captureFraming 快照</div>
+<div class="line"> </div>
+<div class="line">function eve_update(dt) {</div>
+<div class="line">    eve.result.ignore(dir.update(dt), &quot;cinema&quot;);  // 先于 ctrl.update</div>
+<div class="line">    ctrl.update(dt);</div>
+<div class="line">}</div>
+</div><!-- fragment --><ul>
+<li><code>pushOverview</code> 首次入栈会 <code>captureFraming</code>、关闭 priority director、停掉 sequence。</li>
+<li><code>dolly</code> / <code>crane</code> / <code>orbitReveal</code> 只在栈非空时可用；<code>isMovePlaying</code> / <code>depth</code> / <code>getActiveOverview</code> 查询状态。</li>
+<li><code>pop</code> 还原上一层 overview，或在栈空时 <code>restoreFraming</code> 回玩法。</li>
+<li><code>setView(name, …, fov)</code> 供导演写入命名机位；玩法脚本一般不必直接调用。</li>
+</ul>
+<h2>绑定与行为说明</h2>
+<h3><code>CameraController</code></h3>
+<ul>
+<li>绑定：<code>setCamera(cam)</code> / <code>getCamera()</code>。</li>
+<li>Action Cue：<code>setActionCuesEnabled(enabled)</code> / <code>getActionCuesEnabled()</code>。</li>
+<li>跟随目标：<code>setTarget(x,y,z)</code> / <code>setTargetNode(nodeRef)</code> / <code>getTargetX()</code> / <code>getTargetY()</code> / <code>getTargetZ()</code>、<code>setOffset(x,y,z)</code>、<code>setLookAhead(x,y,z)</code>。</li>
+<li>模式：<code>setMode("follow"|"orbit"|"topdown"|"ortho"|"firstperson"|"cinematic"|"lockon")</code> / <code>getMode()</code>。 <code>ortho</code> 与 <code>topdown</code> 同站位（正上方俯视），但投影切到 <code>Camera3D.setOrthographic</code>；离开 <code>ortho</code> 时自动恢复透视。用 <code>setOrthoHeight(height)</code> / <code>getOrthoHeight()</code> 控制正交高度； 像素对齐仍在 <code>Camera3D.setPixelConfig</code> / <code>setPixelOrthographic</code> 上配置。</li>
+<li>环绕：<code>setRadius</code>、<code>setAzimuth</code>、<code>setElevation</code>、<code>setOrbitSpeed</code>、<code>setYaw</code>、<code>setPitch</code>。</li>
+<li>平滑：<code>setSmooth(k)</code> 同时设置两路阻尼；也可用 <code>setPositionSmooth(k)</code> / <code>setTargetSmooth(k)</code> 独立控制机位与朝向跟随，再配合 <code>setMaxSpeed(v)</code>、<code>snap()</code>。</li>
+<li>过场（兼容 API）：<code>addView(name, ex,ey,ez, tx,ty,tz)</code>、<code>setView(name,…,fov)</code>、 <code>switchTo(name, blendTime)</code>、<code>playSequence(seconds)</code>、<code>stopSequence()</code>、<code>isPlaying()</code>。</li>
+<li>Director：<code>setDirectorEnabled</code> / <code>getDirectorEnabled</code>（故事导演入栈时会关闭）。</li>
+<li><code>update(dt)</code>：每帧驱动（放到 <code>eve_update</code>）。</li>
+</ul>
+<h3><code>CinemaDirector</code></h3>
+<ul>
+<li><code>bind(ctrl)</code> / <code>defineOverview(name, eye, target, fov)</code> / <code>pushOverview</code> / <code>pop</code></li>
+<li>运镜：<code>dolly(distance, duration)</code>、<code>crane(deltaY, duration)</code>、<code>orbitReveal(degrees, duration)</code></li>
+<li>状态：<code>update(dt)</code>、<code>isActive</code>、<code>depth</code>、<code>isMovePlaying</code>、<code>getActiveOverview</code></li>
+<li>所有变更 API 返回 Result；脚本侧用 <code>result.ok</code> 或 <code>eve.result.ignore</code>。</li>
+</ul>
+<h2>生命周期</h2>
+<ul>
+<li><code>Camera3D</code> 由脚本创建时默认 active，也可用 <code>setActive</code> 控制是否被渲染器采用； 控制器只改其 eye/target，不负责渲染。</li>
+<li>示例：<a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/camera-controllers/main.nut"><code>examples/camera-controllers</code></a>。</li>
+</ul>
+<h3>PcgFreeCamera</h3>
+<p><code>eve.PcgFreeCamera()</code> 移植 Pcg 的自由相机。先用 <code>configure(enabled,lockCursor,holdRightMouse,lookSpeed,moveSpeed,sprintSpeed,scrollIncrease,increaseValue,roll)</code> 配置，再将设备输入复制到 <code>eve.PcgFreeCameraInput()</code> 的 <code>mouseX</code>、<code>mouseY</code>、<code>scroll</code>、<code>forward</code>、<code>right</code>、<code>up</code>、<code>sprint</code>、<code>rightPressed</code>、<code>rightReleased</code>、<code>leftPressed</code>、<code>escapePressed</code>、<code>focused</code> 字段，并调用 <code>update(camera,input,dt)</code>。<code>capture(camera)</code> / <code>release()</code> 显式控制捕获；<code>setRoll()</code>、<code>getCaptured()</code>、<code>getSprintSpeed()</code>、<code>getYaw()</code>、<code>getPitch()</code>、<code>getRoll()</code> 提供状态。cursor 锁定由窗口层根据 <code>getCaptured()</code> 和配置执行。 </p><h3>PcgCarCameraSetup</h3>
+<p><code>eve.PcgCarCameraProfile()</code> 保留 Pcg <code>CarControllerSetup</code> 的完整车辆相机默认值：目标高度、距离范围、墙面间距、水平/垂直速度、俯仰限制、缩放率、旋转/缩放阻尼、碰撞层以及 rear-lock 和鼠标轴开关。用 <code>eve.PcgCarCameraSetup().configure(profile)</code> 原子复制配置，再调用 <code>apply(controller,camera,focus,initialYaw,initialPitch)</code> 绑定真实 <code>CameraController</code>、<code>Camera3D</code> 与稳定 <code>SceneNodeRef</code>。每帧将鼠标轴、滚轮、dt、目标移动状态与目标 yaw 传给 <code>update(controller,mouseX,mouseY,scroll,dt,targetIsMoving,targetYaw)</code>；控制器负责距离钳制、轨道相机和遮挡恢复。</p>
+<p>通用 <code>CameraController</code> 同时公开 <code>getRadius()</code>、<code>setRadiusLimits(minimum,maximum)</code>、<code>getMinimumRadius()</code> 和 <code>getMaximumRadius()</code>。距离范围更新是结构化 Result；非法范围不会改变现有配置。</p>
+<p>Profile 字段名为 <code>targetHeight</code>, <code>distance</code>, <code>offsetFromWall</code>, <code>maximumDistance</code>, <code>minimumDistance</code>, <code>horizontalSpeed</code>, <code>verticalSpeed</code>, <code>minimumPitch</code>, <code>maximumPitch</code>, <code>zoomRate</code>, <code>rotationDamping</code>, <code>zoomDamping</code>, <code>collisionLayers</code>, <code>lockToRearOfTarget</code>, <code>allowMouseHorizontal</code>, <code>allowMouseVertical</code>。</p>
+<h3>Pcg PhotoMode Camera 权威租约</h3>
+<p>CameraController.setPhotoModeAuthority(true) 将已通过 setCamera 绑定的控制器注册为照片模式相机字段唯一所有者；传入 false 或销毁控制器时撤销。getPhotoModeAuthority、setCameraRoll、getCameraRoll 和 getPcgCullingDistance 提供状态。照片模式可直接应用 field of view、Pcg culling adjustment、physical aperture、focal length、roll 与 far clip；缺少绑定 Camera3D 时原子失败。</p>
+<p>同一权威也接收 Pcg 的全部 20 个 PostFX 字段。BuiltIn、URP 与 HDRP 的模式、质量和模糊区间会完整保存在 <code>PcgPhotoModePostFxState</code>；共享曝光、自动曝光、物理镜头和景深参数会同步投影到绑定的 Camera3D，因此直接进入最终场景合成。URP Gaussian 区间或 HDRP 近远区间生成 EVEngine 的对称 focus range，kernel、最大半径和质量生成最大模糊像素。跨域计划后续失败时，这些保存值与实际 Camera3D 状态一起逆序恢复。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

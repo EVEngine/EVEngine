@@ -1,0 +1,197 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 磁盘纹理页面流送</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">磁盘纹理页面流送</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>磁盘纹理页面流送</h1>
+<p>当前实现支持预烘焙的线性 RGBA8 albedo 页包，采用主机中转、异步页面读取和同步 GPU 上传。它不宣称磁盘 DMA 直达显存，也没有启用 DirectStorage、GPUDirect Storage、Metal I/O 或 GPU 容器解压。</p>
+<h2>制作页包</h2>
+<p>使用 <code>python scripts/cook_texture_pages.py source.png output.evtp --tile 128 --border 2</code>。 输入宽高必须是 tile 的整数倍，避免当前页表采样对部分页面产生 UV 拉伸。输入像素按线性颜色解释；不要直接输入未经转换的 sRGB 颜色图或法线图。v1 使用 repeat 寻址、box mip、RGBA8 无容器压缩，逐页带 SHA-256。原子发布前验证索引、完整 mip 集合和 payload；不能为修改运行时页包而手工编辑偏移。</p>
+<p>包可以放入游戏资源挂载目录。运行时只加载有上限的索引、最低 mip 和需求页面，不缓存完整解码源图。</p>
+<h2>材质调用顺序</h2>
+<p>脚本材质入口：</p>
+<ol type="1">
+<li><code>enableDiskVirtualTexture(path, capacity, batch, readMiB, gpuMiB)</code> 配置磁盘源。capacity 是有效驻留页数，batch 是单批最大读取页数；readMiB 和 gpuMiB 分别指定页面读取与 GPU 物理池预算（1–2048 MiB）。此操作读取索引及最低 mip，适合加载/准备阶段。</li>
+<li><code>requestVirtualTexturePage(x, y)</code> 提交 mip-zero 页面需求，重复需求会合并。坐标按虚拟纹理页网格计数，不是像素。</li>
+<li>每帧在任何 3D draw 之前调用 <code>prepareDiskVirtualTexture()</code>。它轮询异步读取，并将已完成批次同步上传/发布；无需等所有请求完成才绘制。</li>
+<li>正常绘制材质。没有细节页需求或读取未完成时使用常驻最低 mip。</li>
+</ol>
+<p>这些方法返回统一 Result，必须检查失败。自动相机可见性/导数反馈尚未实现；调用者应根据自身地形分块或资源可见性提交需求，不能每帧遍历整个 mip-zero 域。</p>
+<h2>内存与同步</h2>
+<p>磁盘模式保留紧凑 CPU 页表/驻留元数据和有界页面批次，不保留动态合成模式的两份完整 CPU atlas。GPU 池包含有效驻留槽、一个批次的备用槽、常驻替代槽以及两份页表。新内容写入当前页表未引用的槽，全部上传完成后才发布新页表；上传失败保留旧映射。</p>
+<p>GPU 上传目前有同步完成等待，会影响帧时间。首次创建 GPU 池仍分配整张临时初始化像素缓冲；这部分是启动峰值，不包含在 <code>diskPayloadBytes</code> 中。逐页 SHA-256 复用 data 模块的跨平台实现，不依赖 Poco；校验时另有单页大小加 SHA padding 的临时缓冲，不计入 <code>diskPayloadBytes</code>。<code>diskPoolBytes</code> 是逻辑 GPU 池数据量，也不是驱动实际 heap usage。不要将这两个统计解释为完整进程内存或零拷贝证据。</p>
+<p>v1 的磁盘页是不可变的，invalidate 操作返回 Unsupported。重新配置材质以加载新包。CPU atlas getter 仅适用于已经初始化的动态合成模式，磁盘模式调用会抛出逻辑错误。</p>
+<h2>支持边界</h2>
+<p>当前仅 albedo 页面来自磁盘，normal 使用平面法线。不同压缩格式、sRGB 正确烘焙、法线 mip、自动可见性反馈以及平台原生直传都不属于已实现能力。最低 mip 当前为 1×1 平均色，细节页到达前可能明显模糊。</p>
+<p>格式校验拒绝未知 requiredFeatures、未知版本、过大索引、非法页坐标/长度/偏移和损坏 payload。运行时每页读取进行校验；索引准备成功不代表磁盘后续读取一定成功。文件/设备与材质销毁应遵守引擎 owner 生命周期，不能在 worker 读取期间关闭整个文件系统。</p>
+<h2>模块接口与生命周期</h2>
+<p>本阶段的 graphics module-interface 六面如下：能力出为 <code>TexturePagePackage</code>、Material 的 prepare/request 与流送统计；能力入为既有 VFS File、C++ 异步任务和 Graphics 上传接口。数据由单一 stream owner 管理驻留映射，worker 仅拥有 package/cancellation 租约和独占页面结果，不新增 ECS 根或跨域实体。完成/错误通过 owner 线程轮询 Result 返回，不分发事件或回调。脚本只暴露材质配置、请求和 prepare；本阶段没有新增工具 family，开发者通过 C++ stats 读取有限计数。</p>
+<p><code><a class="el" href="VirtualTextureDiskStreaming_8cpp.html">VirtualTextureDiskStreaming.cpp</a></code> 是声明的热路径：只使用固定绑定的 package/Graphics，不在页面循环中做 capability 或字符串服务查找。File 读位置由包内锁保护，允许调用方读取与后台任务并发；销毁 owner 会取消并等待当前有界任务退出。材质、prepare、GPU 发布和回收均在渲染 owner 线程；不要在其他线程访问 producer 的可变缓存。</p>
+<p>材质 getter 和 <code>pbrSurface()</code> 的纹理指针仅为借用。clear、重新配置或 Graphics provider 销毁后，不可继续使用旧指针。包未知 JSON 可选字段忽略，未知 requiredFeatures 与版本拒绝；版本迁移通过离线重新烘焙完成。本阶段没有新增可选硬件 provider，也不宣称任何裁剪构建层级已验证。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

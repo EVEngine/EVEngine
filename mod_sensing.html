@@ -1,0 +1,421 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Sensing 模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Sensing 模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Sensing 模块</h1>
+<p><b>脚本入口：</b> <code>eve.Sensing()</code></p>
+<h2>这篇解决什么</h2>
+<ul>
+<li>**问题**：附近单位查询、射程/形状内筛选、按距离或标签得到有序候选（RTS/技能选目标的广相）。</li>
+<li>**入口**：<code>SensingWorld.query</code>（或糖 <code>circle</code> / <code>box</code>）；需要锥形等组合时用 Targeting Preset（如 <code>executePreset</code>）。</li>
+<li>**成本**：<code>costClass=scales</code>，<code>scalesWith=radius,maxCount</code>（配置空间索引后）；全表扫单位是 <code>scalesWith=worldSize</code>，不要当主路径。</li>
+<li>**不要**：每 tick 遍历全体敌方/单位数组再手算距离与优先级。</li>
+<li>**相关**：只要裸 AABB/圆域索引见 <a class="el" href="mod_spatial.html">spatial</a>；技能 Targeting / Action 消费候选见 action 模块。热点见 <a class="el" href="mod_profiler.html">profiler</a> / <code>eve_profiler_hotspots</code>（zone：<code>sensing/SensingWorld::query</code>）。</li>
+</ul>
+<p><code>Sensing</code> 持有独立的 <code>SensingWorld</code> 事实镜像，并提供可配置的候选查询（<code>QuerySpec</code>）与 可组合的 Targeting Preset 管线。模块只返回有序候选与分数，**不会**选定 primary / “最佳目标”；技能、武器、RTS 命令等消费者保留最终选择语义。</p>
+<h2>基本用法</h2>
+<div class="fragment"><div class="line">local sensing = eve.Sensing();</div>
+<div class="line">local created = sensing.newWorld();</div>
+<div class="line">local world = created.value;</div>
+<div class="line"> </div>
+<div class="line">world.upsert(&quot;hero&quot;, 0.0, 0.0, &quot;player&quot;, &quot;unit&quot;, &quot;&quot;);</div>
+<div class="line">world.upsert(&quot;foe&quot;, 5.0, 0.0, &quot;enemy&quot;, &quot;unit,combat-target&quot;, &quot;player&quot;);</div>
+<div class="line"> </div>
+<div class="line">// 糖：内部转为 QuerySpec（TruncateToMax + distance sort）</div>
+<div class="line">local n = world.circle(0.0, 0.0, 12.0, &quot;combat-target&quot;, &quot;&quot;, &quot;&quot;, &quot;player&quot;, &quot;&quot;, 8).value;</div>
+<div class="line">local first = world.resultAt(0);</div>
+<div class="line"> </div>
+<div class="line">// Preset 管线（内置 cone 选择）</div>
+<div class="line">local m = world.executePreset(&quot;sensing.builtin.coneSelect&quot;, 0.0, 0.0, 1.0, 0.0).value;</div>
+</div><!-- fragment --><h2>QuerySpec 与形状</h2>
+<p><code>SensingWorld.query(origin, spec)</code> 是唯一过滤/排序实现面。<code>circle</code> / <code>box</code> 是糖。</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">字段   </th><th class="markdownTableHeadNone">含义    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>shape</code>   </td><td class="markdownTableBodyNone"><code>QueryCircle</code> / <code>QueryBox</code> / <code>QueryCone</code> / 空（仅按 origin 距离）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>minRange</code> / <code>maxRange</code>   </td><td class="markdownTableBodyNone">相对 origin 的距离窗    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>requiredTags</code> / <code>excludedTags</code>   </td><td class="markdownTableBodyNone">标签包含 / 排除    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>includeFactions</code> / <code>excludeFactions</code>   </td><td class="markdownTableBodyNone">阵营字符串过滤    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>visibleTo</code>   </td><td class="markdownTableBodyNone">观察者键（事实可见性，不是几何 LOS）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>minCount</code> / <code>maxCount</code> + <code>countPolicy</code>   </td><td class="markdownTableBodyNone"><code>TruncateToMax</code> 或 <code>FailIfOutOfRange</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>sortKey</code>   </td><td class="markdownTableBodyNone"><code>None</code> / <code>DistanceAscending</code>(closest) / <code>DistanceDescending</code>(furthest) / <code>PathProgressDescending</code>(first) / <code>PathProgressAscending</code>(last) / <code>StrengthDescending</code>(strongest) / <code>StrengthAscending</code>(weakest)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">指标   </td><td class="markdownTableBodyNone"><code>setMetrics(id, pathProgress, strength)</code> 供 first/last/strongest/weakest；<code>circleSorted(..., sortPolicy)</code> 为脚本糖   </td></tr>
+</table>
+<p><code>QueryCone</code>：顶点 <code>(x,y)</code>，朝向 <code>(dirX,dirY)</code>，<code>halfAngle</code> 为弧度 <code>[0, π]</code>，<code>range</code> 为非负距离。</p>
+<h2>Targeting Preset 管线</h2>
+<p><code>TargetingPipeline</code> 把有序 Select / Filter / Sort 任务组成 Preset：</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Task id   </th><th class="markdownTableHeadNone">行为    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>sensing.select.world</code>   </td><td class="markdownTableBodyNone">从 <code>SensingWorld</code> 广相（复用 QuerySpec）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>sensing.filter.spec</code>   </td><td class="markdownTableBodyNone">按 QuerySpec 字段子集再过滤    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>sensing.filter.cone</code>   </td><td class="markdownTableBodyNone">朝向 + 半角 + 距离    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>sensing.filter.los</code>   </td><td class="markdownTableBodyNone">需要注入的 <code>ILineOfSightQuery</code> capability    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>sensing.sort.distance</code>   </td><td class="markdownTableBodyNone">近→远，写入 score    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>sensing.sort.truncate</code>   </td><td class="markdownTableBodyNone">top-K   </td></tr>
+</table>
+<p>内置 Preset：<code>sensing.builtin.coneSelect</code>（广相 → 45°锥 → 距离排序 → 截断 8）。</p>
+<p>脚本 <code>world.executePreset(id, originX, originY, dirX, dirY)</code> 走共享 builtins 管线，并刷新 <code>resultAt</code> 缓存。</p>
+<p>C++ 可自建管线：</p>
+<div class="fragment"><div class="line"><span class="keyword">auto</span> pipeline = <a class="code hl_function" href="classeve_1_1sensing_1_1TargetingPipeline.html#ab6d7d873367f1dbc998c52290bca3d7f">eve::sensing::TargetingPipeline::withBuiltins</a>();</div>
+<div class="line"><a class="code hl_struct" href="structeve_1_1sensing_1_1TargetingSourceContext.html">eve::sensing::TargetingSourceContext</a> ctx;</div>
+<div class="line">ctx.<a class="code hl_variable" href="structeve_1_1sensing_1_1TargetingSourceContext.html#abf9a0ebc27027420b9b824263e174718">world</a> = &amp;world;</div>
+<div class="line">ctx.<a class="code hl_variable" href="structeve_1_1sensing_1_1TargetingSourceContext.html#ae146510ab8336e24868906d7362516fa">origin</a> = {<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, std::nullopt};</div>
+<div class="line">ctx.<a class="code hl_variable" href="structeve_1_1sensing_1_1TargetingSourceContext.html#a1699b359139f6216bd988746d63c0e6d">dirX</a> = dirX;</div>
+<div class="line">ctx.<a class="code hl_variable" href="structeve_1_1sensing_1_1TargetingSourceContext.html#a0987508c7f8a5e1ef51f2bf4012084b9">dirY</a> = dirY;</div>
+<div class="line"><span class="keyword">auto</span> ranked = pipeline.executePreset(ctx, <span class="stringliteral">&quot;sensing.builtin.coneSelect&quot;</span>);</div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_ab927965981178aa1fba979a37168db2a"><div class="ttname"><a href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_af88b946fb90d5f08b5fb740c70e98c10"><div class="ttname"><a href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aclasseve_1_1sensing_1_1TargetingPipeline_html_ab6d7d873367f1dbc998c52290bca3d7f"><div class="ttname"><a href="classeve_1_1sensing_1_1TargetingPipeline.html#ab6d7d873367f1dbc998c52290bca3d7f">eve::sensing::TargetingPipeline::withBuiltins</a></div><div class="ttdeci">static TargetingPipeline withBuiltins()</div><div class="ttdoc">Creates a pipeline with built-in sensing tasks and one coneSelect preset.</div><div class="ttdef"><b>Definition</b> <a href="TargetingPipeline_8cpp_source.html#l00199">TargetingPipeline.cpp:199</a></div></div>
+<div class="ttc" id="astructeve_1_1sensing_1_1TargetingSourceContext_html"><div class="ttname"><a href="structeve_1_1sensing_1_1TargetingSourceContext.html">eve::sensing::TargetingSourceContext</a></div><div class="ttdoc">Runtime source for one pipeline execution.</div><div class="ttdef"><b>Definition</b> <a href="TargetingPipeline_8h_source.html#l00060">TargetingPipeline.h:60</a></div></div>
+<div class="ttc" id="astructeve_1_1sensing_1_1TargetingSourceContext_html_a0987508c7f8a5e1ef51f2bf4012084b9"><div class="ttname"><a href="structeve_1_1sensing_1_1TargetingSourceContext.html#a0987508c7f8a5e1ef51f2bf4012084b9">eve::sensing::TargetingSourceContext::dirY</a></div><div class="ttdeci">float dirY</div><div class="ttdef"><b>Definition</b> <a href="TargetingPipeline_8h_source.html#l00064">TargetingPipeline.h:64</a></div></div>
+<div class="ttc" id="astructeve_1_1sensing_1_1TargetingSourceContext_html_a1699b359139f6216bd988746d63c0e6d"><div class="ttname"><a href="structeve_1_1sensing_1_1TargetingSourceContext.html#a1699b359139f6216bd988746d63c0e6d">eve::sensing::TargetingSourceContext::dirX</a></div><div class="ttdeci">float dirX</div><div class="ttdef"><b>Definition</b> <a href="TargetingPipeline_8h_source.html#l00063">TargetingPipeline.h:63</a></div></div>
+<div class="ttc" id="astructeve_1_1sensing_1_1TargetingSourceContext_html_abf9a0ebc27027420b9b824263e174718"><div class="ttname"><a href="structeve_1_1sensing_1_1TargetingSourceContext.html#abf9a0ebc27027420b9b824263e174718">eve::sensing::TargetingSourceContext::world</a></div><div class="ttdeci">SensingWorld * world</div><div class="ttdef"><b>Definition</b> <a href="TargetingPipeline_8h_source.html#l00061">TargetingPipeline.h:61</a></div></div>
+<div class="ttc" id="astructeve_1_1sensing_1_1TargetingSourceContext_html_ae146510ab8336e24868906d7362516fa"><div class="ttname"><a href="structeve_1_1sensing_1_1TargetingSourceContext.html#ae146510ab8336e24868906d7362516fa">eve::sensing::TargetingSourceContext::origin</a></div><div class="ttdeci">QueryOrigin origin</div><div class="ttdef"><b>Definition</b> <a href="TargetingPipeline_8h_source.html#l00062">TargetingPipeline.h:62</a></div></div>
+</div><!-- fragment --><h2>与 Targeting* 协议的关系</h2>
+<ul>
+<li><code>SensingWorld</code> = 候选事实 + QuerySpec / Preset 查询面。</li>
+<li><code>SensingWorldCandidateProvider</code> / <code>TargetingResolver</code> = 兼容壳（Capability / Action）。</li>
+<li><code>visibleTo</code> 与几何 LOS **正交**；<code>domain≠Any</code> 需要注入阵营关系，否则 <code>Unsupported</code>。</li>
+<li>结果从不隐式设置 primary。</li>
+</ul>
+<h2>常见问题</h2>
+<ul>
+<li>把 <code>visibleTo</code> 当成 LOS——那是事实键；几何遮挡走 <code>ILineOfSightQuery</code>。</li>
+<li>期望 Preset 选出“最佳目标”——sensing 只排序；primary 由消费者显式 <code>setPrimary</code>。</li>
+<li>在非 World2D 事实上跑 2D QuerySpec——World 事实面目前是 2D。</li>
+</ul>
+<h2>视线 provider 的路由（<code>LineOfSightRouter</code>）</h2>
+<p><code><a class="el" href="classeve_1_1sensing_1_1ILineOfSightQuery.html" title="Consumer-owned line-of-sight capability.">eve.sensing.ILineOfSightQuery</a></code> 是**单槽位** capability，但一个项目通常有多套互不相关的视线实现 （世界坐标 3D 探针、战棋棋盘上的格线行走）。各自直接注册会变成"最后注册者生效"，实际行为取决于 模块加载顺序。</p>
+<p><code>LineOfSightRouter</code>（<code><a class="el" href="LineOfSightRouter_8h.html" title="One registered line-of-sight provider that dispatches to backends by coordinate space.">sensing/LineOfSightRouter.h</a></code>）就是那个**唯一被注册的 provider**：每个后端声明 自己能解释的坐标空间，查询按空间分发。</p>
+<ul>
+<li>某个空间**没有后端**时返回 <code>Unsupported</code>，诊断里带上空间名——不会静默返回"看不见" （那会被 <code>LineOfSightMode::Required</code> 当成"没有视线"而悄悄丢掉动作）。</li>
+<li>两端点**空间不同**时返回 <code>InvalidArgument</code>：接口本来就禁止在空间之间隐式换算。</li>
+<li>同一空间**重复认领**返回 <code>Conflict</code>；释放只能由认领者自己发起（否则 <code>NoOp</code>），因此一个模块 不会误释放另一个模块的后端，重复释放也安全。</li>
+<li>路由器**不拥有**后端：它只持有借用指针，认领方必须保证其后端在认领期间存活。</li>
+</ul>
+<p>后端不该自己去 <code>cap::provide&lt;ILineOfSightQuery&gt;</code>，而是调用 <code>sensing::ensureLineOfSightRouter()</code>： 首次调用由 <code>sensing</code> 把路由器注册为该 capability（<code>Applied</code>），之后是 <code>NoOp</code>；**如果槽位已经被 别的 provider 占用，则返回 <code>Conflict</code> 并把那个 provider 原样保留**——项目自己注册的实现不会被 静默顶掉。<code>physics</code> 就是这么做的：它认领 <code>World3D</code>，而不是独占整个 capability。</p>
+<h2>绑定与行为说明</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">对象   </th><th class="markdownTableHeadNone">API   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>Sensing</code>   </td><td class="markdownTableBodyNone"><code>getName()</code> / <code>newWorld()</code>   </td><td class="markdownTableBodyNone">查询模块名，或创建模块拥有的 <code>SensingWorld</code> Result。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">拥有型 World   </td><td class="markdownTableBodyNone"><code>ownership()</code> / <code>ownerEpoch()</code> / <code><a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle()</a></code> / <code>isStale()</code> / <code>release()</code>   </td><td class="markdownTableBodyNone">查询世代生命周期或释放 World。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">World   </td><td class="markdownTableBodyNone"><code>upsert</code> / <code>remove</code> / <code>setZones</code>   </td><td class="markdownTableBodyNone">写入/删除主体事实，或更新逻辑 Zone 成员。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">World   </td><td class="markdownTableBodyNone"><code>query</code> / <code>circle</code> / <code>box</code> / <code>executePreset</code> / <code>resultAt</code>   </td><td class="markdownTableBodyNone">查询候选并读取缓存结果。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">World   </td><td class="markdownTableBodyNone"><code>queryPositions</code>   </td><td class="markdownTableBodyNone">圆环位置候选与距离评分，返回拥有型结果；可选 LOS。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">World   </td><td class="markdownTableBodyNone"><code>setSpatialIndexEnabled</code> / <code>spatialIndexEnabled</code> / <code>debugLastQueryJson</code>   </td><td class="markdownTableBodyNone">可选空间广相与上次查询调试 JSON。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">World   </td><td class="markdownTableBodyNone"><code>snapshotJson</code> / <code>restoreJson</code>   </td><td class="markdownTableBodyNone">确定性快照或事务性恢复 Result。    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>SensingCandidate</code>   </td><td class="markdownTableBodyNone"><code>getId()</code> / <code>getX()</code> / <code>getY()</code> / <code>getDistance()</code>   </td><td class="markdownTableBodyNone"><code>resultAt</code> 返回的只读候选字段。    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">管线   </td><td class="markdownTableBodyNone"><code>TargetingPipeline::withBuiltins</code> / <code>registerTask</code> / <code>registerPreset</code> / <code>execute</code> / <code>executePreset</code>   </td><td class="markdownTableBodyNone">C++ Preset 注册与执行。   </td></tr>
+</table>
+<p><b>源码：</b> <a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/sensing/"><code>src/modules/sensing/</code></a> <br  />
+ <b>设计文档：</b> <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/感知与目标选择系统设计.md"><code>docs/dev/感知与目标选择系统设计.md</code></a> <br  />
+ <b>相关测试：</b> <a href="https://github.com/EVEngine/EVEngine/blob/dev/test/integration/script-api/script_api_graphics_scene_tests.cpp"><code>test/integration/script-api/script_api_graphics_scene_tests.cpp</code></a>、<a href="https://github.com/EVEngine/EVEngine/blob/dev/test/integration/physics-simulation/physics_simulation_graphics_physics_rigid_backend_tests.cpp"><code>test/integration/physics-simulation/physics_simulation_graphics_physics_rigid_backend_tests.cpp</code></a>、<a href="https://github.com/EVEngine/EVEngine/blob/dev/test/integration/sensing/environment_query_tests.cpp"><code>test/integration/sensing/environment_query_tests.cpp</code></a></p>
+<h2>消费者迁移（Phase 3）</h2>
+<ul>
+<li>RTS <code>CombatFireSystem</code> 自动索敌已改为组装 <code>QuerySpec</code>（<code>QueryCircle</code> + tags/factions + <code>TruncateToMax</code>）；目标 priority / stance 仍在 RTS。</li>
+<li><code>perceptionFactsFrom(CandidateQueryResult)</code> 把有序候选投影为中立 <code>PerceptionFact</code>；npc_ai 侧 <code>perceptionMemoriesFrom</code> / <code>perceptionMemoryFrom</code>（<code><a class="el" href="SensingPerception_8h.html" title="Adapter that copies sensing PerceptionFact into npc_ai PerceptionMemory.">npc_ai/SensingPerception.h</a></code>）再写入 <code>PerceptionMemory</code>。sensing 不依赖 npc_ai。</li>
+<li>Weapon soft-lock / lock-on 获取路径尚未在 weapon 模块落地；落地时应走同一 QuerySpec/preset，aim assist 留游戏侧。</li>
+</ul>
+<h2>性能与调试（Phase 4）</h2>
+<ul>
+<li><code>setSpatialIndexEnabled(true, cellSize)</code> 打开可选 <code>SpatialHash2D</code> 广相（默认关）。过滤/排序仍由 <code>QuerySpec</code> 负责；索引只做候选裁剪。</li>
+<li><code>debugLastQueryJson()</code> 返回上次成功查询的确定性 JSON（<code>eve.sensing.lastQuery</code>）：origin、shape、spatial.enabled/used/scanned/accepted、ranked scores。可供 MCP/debug overlay 消费；sensing 不依赖 editor。</li>
+<li>当前查询路径保持同步；异步 request 未引入。</li>
+</ul>
+<h2>编译式环境查询</h2>
+<p><code><a class="el" href="EnvironmentQuery_8h.html">EnvironmentQuery.h</a></code> 提供位置与主体共用的测量执行器。入口分为 <code>EnvironmentQueryPlan::compile(definition)</code> → <code>plan.instantiate(request)</code> → <code>instance.run(services)</code>。计划拥有不可变配置和测量实现，实例拥有 Context 快照、 候选和诊断；两者均不借用定义对象。实例只运行一次，返回值不设置 primary。</p>
+<p><code>SensingWorld::executeEnvironmentQuery(plan, request, services)</code> 是带 MCP 诊断发布的 组合入口，调用相同执行器。它不修改旧的 <code>resultAt()</code> 缓存；环境查询返回拥有型结果。 <code>environmentInput(origin, spec)</code> 用既有空间广相收集主体，不排序、不应用最终数量限制， 也不发布中间结果。主体键是 World 内的事实键，不冒充持久 UUID。</p>
+<h3>查询定义与 Context</h3>
+<ul>
+<li><code>contexts</code> 声明名字；请求提供同名的非空、同坐标空间位置集合。实例创建时按槽位解析一次。</li>
+<li><code>Input</code> 生成器使用请求里的主体或位置；<code>Ring</code> / <code>Grid</code> 在 World2D 或 World3D 的 XY 平面生成点。 3D 点保留中心 Z，**不自动投影导航网格**。Grid2D/3D 可使用 Input 和距离测试。</li>
+<li><code>maxItems</code> 是资源硬上限，超过会失败，不静默截断；<code>maxResults</code> 只限制最终返回量。</li>
+<li>Option 有优先级：当前 Option 没有合格候选才尝试下一项；错误立即传播，不转换为兜底。</li>
+<li>Context 是本次请求的值快照；LOS 后端仍读实时世界。消费方使用位置前应按玩法需要再次验证。</li>
+</ul>
+<h3>测试与评分</h3>
+<p>内置 Distance 和 LineOfSight；C++ 可实现 <code>IEnvironmentMetric</code> 返回有限原始数值。 一次测量由框架同时用于过滤和评分，不要求自定义实现再次遍历或重写归一化。</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">配置   </th><th class="markdownTableHeadNone">行为    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>purpose</code>   </td><td class="markdownTableBodyNone">Filter / Score / FilterAndScore    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>filterOp</code>   </td><td class="markdownTableBodyNone">每个 Context 的范围判断取 All 或 Any    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>aggregate</code>   </td><td class="markdownTableBodyNone">所有 Context 原始值取 Average / Minimum / Maximum，独立于过滤组合    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>normalization</code>   </td><td class="markdownTableBodyNone">FixedRange 或 ActivePopulation（当前测试通过的有效候选）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>preference</code>   </td><td class="markdownTableBodyNone">Higher / Lower / Reference（靠近 referenceValue）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>curve</code>   </td><td class="markdownTableBodyNone">Linear / Square / SquareRoot    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>weight</code>   </td><td class="markdownTableBodyNone">非负有限权重，贡献累加为总分   </td></tr>
+</table>
+<p>相对归一化遇到相同上下界时贡献为零；同分按候选 ID 排序。缺失指标、NaN、溢出 是结构化失败。测试完成即固定该测试的归一化范围，后续过滤不会追溯改写评分。</p>
+<h3>安全优化</h3>
+<p><code>optimize</code> 只重排声明 <code>reorderable</code> 的连续测试段，有依赖的自定义测试构成屏障。 固定范围评分时，纯过滤测试优先，并按成本排序；所有参与评分的测试保留相对顺序， 避免浮点累加次序改变同分边界。存在 ActivePopulation 评分时 保留作者顺序，避免改变归一化语义。</p>
+<p><code>mode = Best</code> 只返回一个最优合格候选，仍不设置 primary。所有测试可重排且没有相对 归一化时，可以把一个昂贵纯过滤测试延后，按既有分数顺序验证直到首个通过者。 All 模式和有顺序屏障的查询不执行这一早停。该模式不是取一次 top-1 后再过滤。</p>
+<h3>脚本位置查询与 MCP</h3>
+<div class="fragment"><div class="line">local world = eve.Sensing().newWorld().value;</div>
+<div class="line">local result = world.queryPositions(0.0, 0.0, 10.0, 0.0, 3.0, 16, 1, false);</div>
+<div class="line">if (result.ok &amp;&amp; result.value.ranked.len() &gt; 0) {</div>
+<div class="line">    local position = result.value.ranked[0].location;</div>
+<div class="line">    // 消费者自行决定是否移动到 position.x / position.y。</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>参数依次是 originX、originY、targetX、targetY、radius、samples、limit、requireLineOfSight， 脚本必须传满。该便利入口每次编译并执行圆环查询；频繁的 C++ 调用应保留计划。 开启 LOS 时检查的是 target → candidate，缺少后端返回 Unsupported。 圆环查询按到 origin 的直线距离评分，不保证可达、不提供路径规划。</p>
+<p><code>debugLastQueryJson()</code> 保留 <code>eve.sensing.lastQuery</code> v1 既有字段，并增添可空 <code>environment</code>。 其内部 <code>eve.sensing.environmentTrace</code> v1 包含计划 revision、状态、实际执行阶段、测量次数、 被淘汰测试和各项分数贡献；成功时附 <code>eve.sensing.environmentResult</code> v1。 <code>None/Summary/Detailed</code> 控制记录，详细候选达到 <code>maxTraceItems</code> 后标记 truncated。 没有某测试贡献表示尚未测试，不能推断为通过。执行失败也发布失败 trace，旧主体结果不变。 这些是输出协议，读者应忽略未知字段；没有反序列化入口或持久化查询资产格式。</p>
+<p>运行示例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/environment-query/README.md"><code>environment-query</code></a>。</p>
+<h3>旧 Preset 的兼容行为</h3>
+<p><code>TargetingPipeline::compile()</code> 返回拥有任务引用的 <code>TargetingPlan</code>；<code>registerPreset</code> 编译后 事务替换注册计划，已持有的旧计划继续使用旧定义。旧任务仍保持顺序，不参与环境测试优化。 Select 的 min/maxCount 延后到管线末尾；显式 truncate 必须是最后一步。 Select 只调用 <code>collectCandidates</code>，不再提前排序、截断或发布 World 结果。 无显式排序的旧管线在末尾按距离排序；仅配置 truncate 时，在截断前补上距离排序。 <code>SensingWorld::executePreset()</code> 只在整条成功后发布。</p>
+<h2>Zone 成员</h2>
+<p><code>setZones(id, "ns:name,...")</code> 写入主体的逻辑 Zone 成员（<code>LogicalId</code> 文本）。<code>SensingWorldCandidateProvider</code> 将其投影为 <code>TargetCandidate.zones</code>，并支持 <code>TargetingSpec.zone</code> 过滤。几何 Zone 文档仍由 crowd/editor 等模块拥有；sensing 只镜像成员关系。</p>
+<h2>用脚本提供候选（不用写 C++）</h2>
+<p><code>ISensingCandidateProvider</code> 这条插座可以由脚本实现：脚本发布一个对象、实现 <code>queryCandidates(query)</code>， <code><a class="el" href="classeve_1_1sensing_1_1TargetingResolver.html" title="Generic constraint evaluator that composes candidate and LOS capabilities.">eve.sensing.TargetingResolver</a></code> 式的消费者就会用它来粗筛候选。</p>
+<div class="fragment"><div class="line">class MyCandidates {</div>
+<div class="line">    function queryCandidates(query) {</div>
+<div class="line">        // query.space         → &quot;world2d&quot; | &quot;world3d&quot; | &quot;grid2d&quot; | &quot;grid3d&quot;</div>
+<div class="line">        // query.origin        → 发起查询的主体 uuid</div>
+<div class="line">        // query.originLocation→ { space, x, y, z }</div>
+<div class="line">        // query.domain        → &quot;any&quot; | &quot;self&quot; | &quot;ally&quot; | &quot;enemy&quot; | &quot;neutral&quot;</div>
+<div class="line">        // query.minRange / query.maxRange（null = 无界）</div>
+<div class="line">        // query.requiredTags / query.excludedTags / query.zone / query.area</div>
+<div class="line">        local out = []</div>
+<div class="line">        foreach (id in myEnemyIds()) {</div>
+<div class="line">            out.append({ subject = id,</div>
+<div class="line">                         location = { space = query.space, x = 3.0, y = 4.0 },</div>
+<div class="line">                         domain = &quot;enemy&quot;, tags = [&quot;unit&quot;], zones = [&quot;arena:central&quot;] })</div>
+<div class="line">        }</div>
+<div class="line">        return out</div>
+<div class="line">    }</div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line">eve.provider.publishFor(&quot;eve.sensing.ISensingCandidateProvider&quot;, &quot;game.candidates&quot;, MyCandidates())</div>
+</div><!-- fragment --><p>要点：</p>
+<ul>
+<li>**位置一律自带 <code>space</code>，且必须与 <code>query.space</code> 一致**。格子与世界单位不可互换，不一致时本次查询 返回 <code>Unsupported</code>（提示显式换算），而不是猜一个单位。格子坐标必须是整数。</li>
+<li><code>domain</code> 缺省 <code>neutral</code>，<code>tags</code>/<code>zones</code> 缺省为空；<code>zones</code> 用 <code>LogicalId</code> 文本（如 <code>arena:central</code>）。</li>
+<li>**可见性与数量策略不由提供方负责**：<code>lineOfSight</code> / <code>minCount</code> / <code>maxCount</code> / <code>countPolicy</code> 是 消费者的策略，不会下发；脚本只返回粗筛候选，过滤与排序由消费者完成。</li>
+<li><code>query.area</code> 是可选的空间约束，形状有 <code>circle2d</code> / <code>box2d</code> / <code>sphere3d</code> / <code>box3d</code> / <code>cone2d</code> / <code>gridBox2d</code> / <code>gridBox3d</code>；字段见 <code><a class="el" href="SensingScriptCandidateSeam_8h.html" title="让脚本实现 ISensingCandidateProvider（阶段 5：第三个落地的插座）。">SensingScriptCandidateSeam.h</a></code>。</li>
+<li>失败不静默：脚本没实现该方法 → <code>Unsupported</code>；脚本抛错 → 查询失败（<code>Failed</code>）；答案形状不对 （不是数组、主体不是规范 uuid、坐标不是数）→ <code>Rejected</code>。发布脚本 sink 会顶掉原生提供方，并在 <code>eve.log</code> 里留一行 <code>warn</code>。</li>
+</ul>
+<h2>二维投影索引与三维感知</h2>
+<p><code>SensingWorld</code> 保存实际 XYZ 坐标；空间索引只是可重建的派生数据。游戏层负责把 权威位置写入 <code>upsertPosition(id, x, y, z, faction, tagsCsv, visibleToCsv)</code>。 旧 <code>upsert</code> 是兼容入口，委托同一实现并把 Z 设为零。</p>
+<p><code>rebuildIndex(kind, cellSize)</code> 的 kind 为 <code>none</code>、<code>xy</code>、<code>xz</code>、<code>yz</code>、<code>xyz</code>；C++ 使用 <code>SpatialIndexKind</code>。二维索引不会删除高度。C++ <code>QuerySpec.axes</code> 独立选择距离度量： XY / XZ / YZ 平面距离，或 XYZ 三维距离。<code>QueryCircle</code>、<code>QueryBox</code>、<code>QueryCone</code> 的两轴坐标跟随 axes；<code>QuerySphere</code> 始终使用真实 XYZ。XYZ 查询接受球体或无形状的距离范围。</p>
+<p>索引与查询平面不兼容、查询没有有限范围或覆盖格子过多时，查询执行完整事实扫描， 保留同一精确过滤规则，<code>debugLastQueryJson().spatial.used</code> 为 false；不会漏掉候选。 三维球体可使用任何二维投影索引粗筛，再做三维精确判定。</p>
+<p>三维调用使用 <code>QueryOrigin{x,y,subjectId,z,CoordinateSpace::World3D}</code>，结果保留坐标空间。 <code>query(origin, spec, lineOfSight)</code> 的 LOS provider 仅在同步调用期间借用；要求 LOS 却未提供时 返回 <code>Unsupported</code>。LOS 在截断前执行；provider 失败不发布部分结果。环境查询 <code>environmentInput</code> 和 <code>SensingWorldCandidateProvider</code> 均保留三维位置。</p>
+<p>脚本入口 <code>world.query(json)</code> 返回 canonical <code>eve.sensing.environmentResult</code>，<code>ranked</code> 的每一项包含 <code>subject</code>、<code>location</code>（space/x/y/z）和 score。LOS 在脚本组合边界解析 现有 <code>ILineOfSightQuery</code> capability；可直接使用物理注册的 World3D backend。</p>
+<div class="fragment"><div class="line">local world = eve.Sensing().newWorld().value;</div>
+<div class="line">local written = world.upsertPosition(&quot;enemy&quot;, 4.0, 12.0, 3.0, &quot;red&quot;, &quot;enemy&quot;, &quot;&quot;);</div>
+<div class="line">if (!written.ok) throw &quot;cannot mirror position&quot;;</div>
+<div class="line">local indexed = world.rebuildIndex(&quot;xz&quot;, 8.0);</div>
+<div class="line">if (!indexed.ok) throw &quot;cannot build index&quot;;</div>
+<div class="line">local found = world.query(@&quot;{</div>
+<div class="line">  &quot;&quot;schema&quot;&quot;:&quot;&quot;eve.sensing.query&quot;&quot;, &quot;&quot;version&quot;&quot;:1,</div>
+<div class="line">  &quot;&quot;origin&quot;&quot;:{&quot;&quot;space&quot;&quot;:&quot;&quot;world3d&quot;&quot;,&quot;&quot;x&quot;&quot;:0,&quot;&quot;y&quot;&quot;:1.6,&quot;&quot;z&quot;&quot;:0},</div>
+<div class="line">  &quot;&quot;axes&quot;&quot;:&quot;&quot;xz&quot;&quot;, &quot;&quot;maxRange&quot;&quot;:20, &quot;&quot;maxCount&quot;&quot;:8,</div>
+<div class="line">  &quot;&quot;requiredTags&quot;&quot;:[&quot;&quot;enemy&quot;&quot;], &quot;&quot;lineOfSight&quot;&quot;:true</div>
+<div class="line">}&quot;);</div>
+<div class="line">if (!found.ok) throw &quot;query failed; inspect diagnostics&quot;;</div>
+</div><!-- fragment --><p>查询 JSON v1 支持 <code>subjectId</code>（排除自己）、<code>minRange/maxRange</code>、<code>minCount/maxCount</code>、 <code>requiredTags/excludedTags/includeFactions/excludeFactions</code>、<code>visibleTo</code>、<code>lineOfSight</code>、 <code>countPolicy: truncate|fail</code>、<code>sort: distance|none</code> 和 <code>shape</code>。 shape.kind 为 circle（x/y/radius）、box（minX/minY/maxX/maxY）、cone （x/y/dirX/dirY/halfAngle/range）或 sphere（x/y/z/radius）。缺省 axes 为 world2d 的 xy 或 world3d 的 xyz；world2d 不接受三维轴或球体。</p>
+<h3>脚本环境查询计划</h3>
+<p><code>eve.compileEnvironmentQuery(definitionJson)</code> 返回 GC 拥有的 <code>EnvironmentQueryPlan</code>。 <code>plan.run(requestJson)</code> 为每次执行创建独立实例；计划可重复使用。两个 JSON 信封分别是 <code>eve.sensing.environmentDefinition</code> v1 和 <code>eve.sensing.environmentRequest</code> v1。 未知字段忽略，未知 schema/version 或已知字段类型错误拒绝；不保留 JSON 内存引用。</p>
+<p>definition 字段直接对应 C++ 定义：id、revision、space、contexts（名称数组）、options、 mode（all/best）、maxResults、optimize、trace（none/summary/detailed）、maxTraceItems。 每个 option 含 id、generator 和 tests；generator.kind 为 input/ring/grid，其他字段为 context/radius/spacing/samples/maxItems。每个 test 含 id/context/metric（distance/los）、 purpose（filter/score/filterAndScore）、filterOp（all/any）、aggregate（average/minimum/maximum）、 normalization（fixed/population）、curve（linear/square/sqrt）、preference（lower/higher/reference）， 以及 minimum/maximum/scoreMinimum/scoreMaximum/referenceValue/weight。 自定义 native metric 继续使用 C++ <code>IEnvironmentMetric</code> 扩展点。</p>
+<p>request 包含 contexts（<code>{name,locations:[{space,x,y,z}]}</code> 数组）和 input （<code>{id,subjectKey,location:{space,x,y,z}}</code> 数组）。空间可为 world2d/world3d/grid2d/grid3d， 格子坐标必须为整数。位置、距离度量和遮挡 provider 的空间必须一致，不做隐式维度转换。</p>
+<h3>状态与生命周期</h3>
+<p>世界快照 <code>eve.sensing.world</code> 写入 v2，保存 Z；v1 恢复时 Z=0。未知新版本拒绝，未知字段忽略。 恢复先验证并重建索引，再整体替换事实；失败保留原世界和原索引。索引配置属于进程策略， 恢复保留接收世界的配置。结果和 NPC 感知事实为拥有型值；复制后可跨后续查询保留。 所有世界访问均在所属模拟线程；LOS 回调不得修改或重入该世界。</p>
+<p>本次接口边界遵循 R-BOUND-1..4、R-FACE-1..6、R-MECH-1/2/4、R-COST-1..5： spatial 是现有硬链接依赖，physics 仍通过消费方 LOS 接口注入；没有新的 ECS 根、Link、事件或 能力注册表。查询频繁且提供方已知，C++ 按调用借用 provider；脚本在组合边界解析。 测试位于 <code>test/integration/sensing/sensing_dimensions.cpp</code>，覆盖索引共用契约、provider 缺席与失败、 快照迁移、脚本计划及 NPC 任务接入。源代码是接口登记真源，不另设 JSON catalogue。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

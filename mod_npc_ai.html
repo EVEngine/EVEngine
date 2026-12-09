@@ -1,0 +1,217 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: NPC AI</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">NPC AI</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>NPC AI</h1>
+<p><b>脚本入口：</b> <code>eve.NpcAi()</code>（槽位 <code>npc_ai</code>）</p>
+<p>The <code>npc_ai</code> module is EVEngine's data-oriented orchestration runtime for authored NPC behavior. It combines a hierarchical state tree with typed blackboards, event-driven perception, bounded scheduling, task providers and reservable Smart Objects. It intentionally does not introduce a universal actor base class.</p>
+<h2>Squirrel 快速开始</h2>
+<div class="fragment"><div class="line">local npc = eve.NpcAi();</div>
+<div class="line">local created = npc.newWorld(2048, 128);</div>
+<div class="line">assert(created.ok &amp;&amp; created.value.ownership() == &quot;owned&quot;);</div>
+<div class="line">local world = created.value;</div>
+<div class="line">assert(world.registerBehavior(behaviorJson).ok);</div>
+<div class="line">local agent = world.createAgent(&quot;guard&quot;).value;</div>
+<div class="line">world.setBlackboardString(agent, &quot;enemy&quot;, &quot;player&quot;);</div>
+<div class="line">world.signal(agent, &quot;enemy_seen&quot;);</div>
+<div class="line">local tick = world.tick(1, 1.0 / 60.0, 64, 8);</div>
+<div class="line">local snap = world.snapshot(agent);</div>
+</div><!-- fragment --><p>模块提供 <code>getName</code>；<code>newWorld(traceCapacity, maxMemoriesPerAgent)</code> 返回脚本 GC 拥有的 <code>NpcAiWorld</code>（<code>ownership</code> 恒为 <code>"owned"</code>）。 <code>registerBehavior</code> / <code>validateBehavior</code> 接受 BehaviorDefinition JSON（<code>id</code>、 <code>schemaVersion</code>、<code>initialState</code>、<code>blackboardSchema</code>、<code>states</code>）。Agent 以打包 <code>int64</code> handle 表示；<code>createAgent</code> / <code>destroyAgent</code> / <code>isAgentStale</code> 与销毁后的 <code>snapshot</code> / <code>snapshotJson</code> 失败用于检测失效。黑板写入用类型化 setter： <code>setBlackboardBool</code> / <code>setBlackboardInt</code> / <code>setBlackboardNumber</code> / <code>setBlackboardString</code>。感知用 <code>remember</code> / <code>forget</code>，调度用 <code>tick</code> / <code>signal</code>。 <code>ITaskService</code> 可通过 C++ <code>registerTaskService</code> 或脚本 <code>registerTaskProvider</code> 注册； 无任务 provider 时，含 task 的行为会在 admission 失败。</p>
+<h2>Behavior runtime</h2>
+<p>Create a <code>BehaviorDefinition</code>, declare its blackboard schema and states, then publish it through <code>NpcAiWorld::registerBehavior</code>. Publication validates the entire graph before changing the registry. Agents receive generation-qualified <code>AgentHandle</code> values; resolve operations reject handles after destruction and slot reuse.</p>
+<p>The active state is a leaf. Every state from the root to that leaf is active, so parent tasks such as awareness or hit reaction can run concurrently with leaf tasks such as patrol or attack. Transitions are evaluated leaf-to-root. A target's complete enter-condition path is checked before any current task is stopped.</p>
+<p>Task implementations derive from <code>ITaskService</code>. The world takes unique ownership of each provider. Navigation, animation, combat and project-specific gameplay remain outside the core and are connected as providers. Missing providers are detected before callbacks; if a later task fails to start, tasks started during the same admission pass are stopped with <code>StopReason::StartupRollback</code>.</p>
+<h2>Perception and diagnostics</h2>
+<p><code>remember</code> stores bounded <code>(subject, sense)</code> memories with confidence, payload and a simulation-tick lifetime. Updating a memory queues <code>perception.&lt;sense&gt;</code>; expiry queues <code>perception.forgotten.&lt;sense&gt;</code>. No wall-clock time is read by the runtime.</p>
+<p><code>snapshot</code> returns an owning copy of the active path, blackboard and perception state. <code>trace</code> returns fixed-capacity lifecycle records suitable for an editor debugger or automated gameplay diagnosis.</p>
+<p><code>archive</code> returns an owning <code>AgentArchive</code> with schema id/version and logical ids only. <code>restoreAgent</code> validates the behavior, active path, blackboard types, perception budget and task ownership before publishing a new generation handle. Incomplete task providers restart from their opaque memory; process-local navigation tickets are never revived.</p>
+<h2>Smart Objects</h2>
+<p><code>SmartObjectWorld</code> registers world interactions such as cover points, doors, seats or work stations. Queries filter free slots by activity, required tags, distance and stable ordering. A successful claim returns a generation-qualified lease handle.</p>
+<p>Call <code>releaseAgentClaims</code> before destroying an NPC. When an object is removed first, choose <code>RejectClaimed</code> to preserve claims or <code>CancelClaims</code> to invalidate them explicitly. <code>expire</code> provides bounded cleanup for abandoned leases. Each freed seat also appends a <code>SmartObjectVacancy</code> (<code>reason</code> = <code>release</code> / <code>expire</code> / <code>cancel</code> / <code>agent</code>) readable via <code>vacancyCount</code> / <code>vacancyAt</code> / <code>clearVacancies</code>. Geometric vacancies are not auto-refill policy — compose with <a class="el" href="mod_roster.html">roster</a> for squad/post reinforce spawn requests.</p>
+<h2>Navigation and ECS</h2>
+<p><code>NavigationTaskService</code> adapts an async <code>INavigationProvider</code> to state tasks. A request factory turns authored task parameters into a provider request; start returns without blocking, tick polls the ticket, and transition/destruction abandons outstanding work.</p>
+<p><code>NpcAgentState</code> stores only a generation-qualified link to <code>NpcAiWorld</code>. <code>NpcAiEcsSystem</code> checks links before the AI step and publishes an owning <code>NpcAiProjection</code> afterward. It closes each ECS view before task callbacks run and does not mutate entity structure during iteration. Call <code>releaseAgent</code> for entity-first cleanup; world-first cleanup is detected as a stale link and clears safely.</p>
+<h2>Determinism and threading</h2>
+<p>All mutation is simulation-thread-affine. Callers inject simulation tick and dt. Agent scheduling is stable and round-robin within an explicit per-frame budget; transition loops have a separate per-agent budget. Provider floating-point results must document their tolerance contract.</p>
+<p>The contract suite includes a 2,048-agent population advanced in 128-agent batches; every agent receives progress after one complete round. This is a deterministic budget proof, not a hardware performance benchmark.</p>
+<h2>DecisionContext（<code>eve.Decision()</code>）</h2>
+<p>轻量黑板 / FSM / utility / 影响图工作区由本模块托管，脚本入口仍是 <code>eve.Decision()</code> （槽位 <code>decision</code>）。与层次状态树 / 感知记忆的 <code>NpcAiWorld</code> 互补：前者是显式 workspace，后者是行为编排运行时。用法见 <a class="el" href="mod_decision.html">决策</a>。共享条件树见 <a class="el" href="mod_condition.html">条件树</a>。</p>
+<h3>脚本任务提供方</h3>
+<p><code>world.registerTaskProvider(type, providerName)</code> 把已通过 <code>eve.provider.publish</code> 发布的脚本实例 接入 <code>ITaskService</code>。注册时捕获 generation；卸载或同名重发布后旧任务返回 stale 错误， 不会自动绑定另一实例。游戏仍决定路径、移动、攻击及感知到行动的策略。</p>
+<p>提供方实现 <code><a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start(context)</a></code>、<code><a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick(context)</a></code>、<code>stop(context)</code>：</p>
+<ul>
+<li>start 返回 <code>{state="running", memoryJson="{}"}</code>；tick 的 state 可以是 running/succeeded/failed。memoryJson 可省略，提供时必须是有效 JSON 字符串。</li>
+<li>context 是拥有型投影，包含 agent/state/tick/dt/task/parametersJson/memoryJson/blackboard/ perception；stop 另含 stopReason（completed/transition/startupRollback/agentDestroyed/definitionReplaced）。</li>
+<li>stop 返回值不参与业务决策，错误记入引擎日志；原生清理继续执行。</li>
+<li>回调不可重入同一 NPC 世界；脚本修改/查询入口返回 Conflict。提供方在脚本线程调用， 不持锁，不保留任务上下文引用。世界销毁先停止任务，提供方由现有 registry 管理并在 VM 退出前释放。</li>
+<li>每次任务调用需复制黑板/感知投影，成本随该 agent 数据增长；高频大批量原生行为可继续使用 C++ <code>registerTaskService</code>。两者最终进入同一 NpcAiWorld 调度器。</li>
+</ul>
+<p>注册阶段的名称查找只做一次。运行时保存 <code>ScriptProviderHandle</code>，复用现有 provider 生命周期和 调用机制（R-COHESION-3/6、R-FACE-5/6/7、R-MECH-1/4），不创建新的 provider 注册表。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

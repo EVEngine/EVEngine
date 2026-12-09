@@ -1,0 +1,769 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::cmd::plugin 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1cmd.html">cmd</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html">plugin</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">eve::cmd::plugin 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1cmd_1_1plugin_1_1PlatformPluginParticipant.html">PlatformPluginParticipant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One already-registered, exclusively owned session supplied by a composition root.  <a href="structeve_1_1cmd_1_1plugin_1_1PlatformPluginParticipant.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1plugin_1_1PlatformPluginRuntime.html">PlatformPluginRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main-thread process-session coordinator, independent of native image loading. @ownership Exclusively owns all participant sessions; retains no <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> or VM pointers. @lifetime VM attachments must detach before their <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> dies; shutdown follows all detach operations. @thread Main/composition thread only. Nested start/pump/attach/shutdown is rejected.  <a href="classeve_1_1cmd_1_1plugin_1_1PlatformPluginRuntime.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html">RuntimePlugin</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validated native runtime participant, owning configuration and installation paths.  <a href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning verified plan; only the package validator can construct it. @ownership Owns paths/configuration; returned views are borrowed and cannot outlive a move or destruction. @thread Immutable after validation; no callbacks or hidden SDK work in accessors.  <a href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exact SDK compatibility tuple; obtained from the target SDK, never inferred from a package.  <a href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:aa4e9d856a7be61d28f7205bafd3d014b" id="r_aa4e9d856a7be61d28f7205bafd3d014b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1cmd_1_1plugin_1_1PlatformPluginRuntime.html">PlatformPluginRuntime</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aa4e9d856a7be61d28f7205bafd3d014b">startProjectPlugins</a> (const <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &amp;plan, <a class="el" href="namespaceeve.html#ac8e25eb2fd24c8dd161b57f4ba0ee50e">PlatformPluginLaunch</a> launch)</td></tr>
+<tr class="memdesc:aa4e9d856a7be61d28f7205bafd3d014b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1cmd_1_1Register.html" title="子命令静态注册器（CMD_REG 宏使用）。">Register</a> verified native packages, then start their optional lifecycle sessions.  <br /></td></tr>
+<tr class="separator:aa4e9d856a7be61d28f7205bafd3d014b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacadc75c48b75bac47ca5a5e9abd93a1" id="r_aacadc75c48b75bac47ca5a5e9abd93a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aacadc75c48b75bac47ca5a5e9abd93a1">readSdkIdentity</a> (const fs::path &amp;<a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>)</td></tr>
+<tr class="separator:aacadc75c48b75bac47ca5a5e9abd93a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53b1f77ffe458c220399ed653b76273f" id="r_a53b1f77ffe458c220399ed653b76273f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a53b1f77ffe458c220399ed653b76273f">validateProject</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;declaration)</td></tr>
+<tr class="memdesc:a53b1f77ffe458c220399ed653b76273f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a project declaration without loading native code.  <br /></td></tr>
+<tr class="separator:a53b1f77ffe458c220399ed653b76273f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8157f006de9a5411ca1344e93d67813" id="r_aa8157f006de9a5411ca1344e93d67813"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aa8157f006de9a5411ca1344e93d67813">install</a> (const fs::path &amp;projectRoot, const fs::path &amp;packageRoot, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="separator:aa8157f006de9a5411ca1344e93d67813"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05771b1babbdb0ac9ae20313c03c8fff" id="r_a05771b1babbdb0ac9ae20313c03c8fff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a05771b1babbdb0ac9ae20313c03c8fff">configure</a> (const fs::path &amp;projectRoot, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Plugin_8cpp.html#a7f03948177e89e94135a1bfc6dbaa932">configuration</a>, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="separator:a05771b1babbdb0ac9ae20313c03c8fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1b3e9a6e94e555cf65b74226e078e7c" id="r_ab1b3e9a6e94e555cf65b74226e078e7c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#ab1b3e9a6e94e555cf65b74226e078e7c">inspect</a> (const fs::path &amp;projectRoot, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="separator:ab1b3e9a6e94e555cf65b74226e078e7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a46f22bd207e0ea5fcf0df20bf77fd1" id="r_a1a46f22bd207e0ea5fcf0df20bf77fd1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a1a46f22bd207e0ea5fcf0df20bf77fd1">prepareRuntimePlugins</a> (const fs::path &amp;projectRoot, const fs::path &amp;sdkRoot)</td></tr>
+<tr class="separator:a1a46f22bd207e0ea5fcf0df20bf77fd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f9a46060d9e1229c300365dbbddaa93" id="r_a2f9a46060d9e1229c300365dbbddaa93"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a2f9a46060d9e1229c300365dbbddaa93">stageRuntimePlugins</a> (const <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &amp;plan, const fs::path &amp;candidate, const fs::path &amp;runtime)</td></tr>
+<tr class="separator:a2f9a46060d9e1229c300365dbbddaa93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad61f21e091608d52984922f60db7259f" id="r_ad61f21e091608d52984922f60db7259f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#ad61f21e091608d52984922f60db7259f">readSdkIdentity</a> (const std::filesystem::path &amp;sdkRoot)</td></tr>
+<tr class="memdesc:ad61f21e091608d52984922f60db7259f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read and validate a target SDK's plugin identity without executing its runtime.  <br /></td></tr>
+<tr class="separator:ad61f21e091608d52984922f60db7259f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab223ba848e360dd09876d026be8b6676" id="r_ab223ba848e360dd09876d026be8b6676"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#ab223ba848e360dd09876d026be8b6676">prepareRuntimePlugins</a> (const std::filesystem::path &amp;projectRoot, const std::filesystem::path &amp;sdkRoot)</td></tr>
+<tr class="memdesc:ab223ba848e360dd09876d026be8b6676"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify all selected project plugins before any native code executes.  <br /></td></tr>
+<tr class="separator:ab223ba848e360dd09876d026be8b6676"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae18c0599486efe0e15458184f72dc8e5" id="r_ae18c0599486efe0e15458184f72dc8e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#ae18c0599486efe0e15458184f72dc8e5">stageRuntimePlugins</a> (const <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &amp;plan, const std::filesystem::path &amp;candidate, const std::filesystem::path &amp;runtime)</td></tr>
+<tr class="memdesc:ae18c0599486efe0e15458184f72dc8e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy verified project plugins and emit a player runtime plan into a package candidate.  <br /></td></tr>
+<tr class="separator:ae18c0599486efe0e15458184f72dc8e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab31e13e2674d022cc84885aa91965f69" id="r_ab31e13e2674d022cc84885aa91965f69"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#ab31e13e2674d022cc84885aa91965f69">install</a> (const std::filesystem::path &amp;projectRoot, const std::filesystem::path &amp;packageRoot, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="memdesc:ab31e13e2674d022cc84885aa91965f69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Install an explicitly supplied unpacked plugin package into a project.  <br /></td></tr>
+<tr class="separator:ab31e13e2674d022cc84885aa91965f69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a307b466136c2a12144252c91bb9de9fd" id="r_a307b466136c2a12144252c91bb9de9fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a307b466136c2a12144252c91bb9de9fd">configure</a> (const std::filesystem::path &amp;projectRoot, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Plugin_8cpp.html#a7f03948177e89e94135a1bfc6dbaa932">configuration</a>, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="memdesc:a307b466136c2a12144252c91bb9de9fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace one installed plugin's configuration after validation against its package contract.  <br /></td></tr>
+<tr class="separator:a307b466136c2a12144252c91bb9de9fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33eb9db82693591dd84750d4f4c51950" id="r_a33eb9db82693591dd84750d4f4c51950"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a33eb9db82693591dd84750d4f4c51950">inspect</a> (const std::filesystem::path &amp;projectRoot, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="memdesc:a33eb9db82693591dd84750d4f4c51950"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inspect locked packages and their configuration without initializing any external service.  <br /></td></tr>
+<tr class="separator:a33eb9db82693591dd84750d4f4c51950"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="a05771b1babbdb0ac9ae20313c03c8fff" name="a05771b1babbdb0ac9ae20313c03c8fff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05771b1babbdb0ac9ae20313c03c8fff">&#9670;&#160;</a></span>configure() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::cmd::plugin::configure </td>
+          <td>(</td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>projectRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>configuration</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;&#160;</td>
+          <td class="paramname"><em>identity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00602">602</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Plugin_8cpp_source.html#l00018">configuration</a>, <a class="el" href="BakedAssetFile_8cpp_source.html#l00033">directory</a>, <a class="el" href="ECS_8cpp_source.html#l00042">fields</a>, <a class="el" href="PluginProject_8cpp_source.html#l00394">hash</a>, <a class="el" href="Plugin_8cpp_source.html#l00017">id</a>, <a class="el" href="VulkanPathTracing_8cpp_source.html#l00463">identity</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="Plugin_8cpp_source.html#l00014">project</a>, <a class="el" href="MapObjectContract_8cpp_source.html#l00066">required</a> , 以及 <a class="el" href="AnimSmr_8cpp_source.html#l00119">root</a>.</p>
+
+</div>
+</div>
+<a id="a307b466136c2a12144252c91bb9de9fd" name="a307b466136c2a12144252c91bb9de9fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a307b466136c2a12144252c91bb9de9fd">&#9670;&#160;</a></span>configure() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::cmd::plugin::configure </td>
+          <td>(</td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>projectRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>configuration</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;&#160;</td>
+          <td class="paramname"><em>identity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace one installed plugin's configuration after validation against its package contract. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectRoot</td><td>Existing project directory. </td></tr>
+    <tr><td class="paramname">id</td><td>Declared plugin id, copied only during this call. </td></tr>
+    <tr><td class="paramname">configuration</td><td>Complete owning configuration tree, borrowed during validation. </td></tr>
+    <tr><td class="paramname">identity</td><td>Exact target SDK identity. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success after the project/lock transaction commits; failure preserves both files. @thread Calling tool thread; holds the project file lock and invokes no plugin code. @cost Reads and hashes the selected installed package once per explicit edit. </dd></dl>
+
+</div>
+</div>
+<a id="ab1b3e9a6e94e555cf65b74226e078e7c" name="ab1b3e9a6e94e555cf65b74226e078e7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1b3e9a6e94e555cf65b74226e078e7c">&#9670;&#160;</a></span>inspect() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::cmd::plugin::inspect </td>
+          <td>(</td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>projectRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;&#160;</td>
+          <td class="paramname"><em>identity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00629">629</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Plugin_8cpp_source.html#l00018">configuration</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="AssetCommand_8cpp_source.html#l00171">descriptor</a>, <a class="el" href="BakedAssetFile_8cpp_source.html#l00033">directory</a>, <a class="el" href="ECS_8cpp_source.html#l00042">fields</a>, <a class="el" href="PluginProject_8cpp_source.html#l00394">hash</a>, <a class="el" href="Plugin_8cpp_source.html#l00017">id</a>, <a class="el" href="VulkanPathTracing_8cpp_source.html#l00463">identity</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ActionTimelineWidget_8cpp_source.html#l00034">locked</a>, <a class="el" href="Value_8cpp_source.html#l00129">eve::Value::object()</a>, <a class="el" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a5266286b445fc429db99e1a943a13c86aebb061953c0454b2c8ee7b0ac615ebcd">eve::cmd::plugin::RuntimePlugin::Optional</a>, <a class="el" href="PlayHost_8cpp_source.html#l00111">path</a>, <a class="el" href="Plugin_8cpp_source.html#l00014">project</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00164">relative</a>, <a class="el" href="MapObjectContract_8cpp_source.html#l00066">required</a>, <a class="el" href="McpInputTools_8cpp_source.html#l00053">result</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00119">root</a>, <a class="el" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42a71c7ae294b7abd866b3fb295b3b9e4a4">eve::cmd::plugin::RuntimePlugin::Session</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00011">text</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00016">value</a>.</p>
+
+</div>
+</div>
+<a id="a33eb9db82693591dd84750d4f4c51950" name="a33eb9db82693591dd84750d4f4c51950"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33eb9db82693591dd84750d4f4c51950">&#9670;&#160;</a></span>inspect() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::cmd::plugin::inspect </td>
+          <td>(</td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>projectRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;&#160;</td>
+          <td class="paramname"><em>identity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inspect locked packages and their configuration without initializing any external service. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectRoot</td><td>Existing game directory; a legacy game without a declaration reports no plugins. </td></tr>
+    <tr><td class="paramname">identity</td><td>Exact target SDK tuple to inspect. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>An owning report or a structured failure; never silently repairs or downloads files. @thread Calling tool thread; serializes with installs and recovers interrupted metadata transactions. @cost Reads metadata and hashes every selected package file once per explicit inspection. </dd></dl>
+
+</div>
+</div>
+<a id="aa8157f006de9a5411ca1344e93d67813" name="aa8157f006de9a5411ca1344e93d67813"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8157f006de9a5411ca1344e93d67813">&#9670;&#160;</a></span>install() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::cmd::plugin::install </td>
+          <td>(</td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>projectRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>packageRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;&#160;</td>
+          <td class="paramname"><em>identity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00537">537</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="BakedAssetFile_8cpp_source.html#l00033">directory</a>, <a class="el" href="Value_8cpp_source.html#l00244">eve::Value::find()</a>, <a class="el" href="PluginProject_8cpp_source.html#l00394">hash</a>, <a class="el" href="VulkanPathTracing_8cpp_source.html#l00463">identity</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp_source.html#l00154">name</a>, <a class="el" href="Value_8cpp_source.html#l00129">eve::Value::object()</a>, <a class="el" href="McpActionGuideTools_8cpp_source.html#l00035">present</a>, <a class="el" href="OceanSprayBindings_8cpp_source.html#l00018">previous</a>, <a class="el" href="Plugin_8cpp_source.html#l00014">project</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00164">relative</a>, <a class="el" href="MapObjectContract_8cpp_source.html#l00066">required</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00119">root</a>, <a class="el" href="Value_8cpp_source.html#l00238">eve::Value::set()</a>, <a class="el" href="Plugin_8cpp_source.html#l00016">source</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp_source.html#l00151">target</a>.</p>
+
+</div>
+</div>
+<a id="ab31e13e2674d022cc84885aa91965f69" name="ab31e13e2674d022cc84885aa91965f69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab31e13e2674d022cc84885aa91965f69">&#9670;&#160;</a></span>install() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::cmd::plugin::install </td>
+          <td>(</td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>projectRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>packageRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;&#160;</td>
+          <td class="paramname"><em>identity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Install an explicitly supplied unpacked plugin package into a project. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectRoot</td><td>Existing game directory; no ancestor search is performed. </td></tr>
+    <tr><td class="paramname">packageRoot</td><td>Explicitly trusted package directory; links and undeclared files are rejected. </td></tr>
+    <tr><td class="paramname">identity</td><td>Exact target SDK tuple. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>The committed lock entry; failure preserves the previous project/lock pair. @ownership Copies package files and metadata; retains no input references. @thread Calling tool thread; acquires a nonblocking project file lock, invokes no plugin code. @cost Reads and hashes the package twice and copies its files once per explicit install. </dd></dl>
+
+</div>
+</div>
+<a id="a1a46f22bd207e0ea5fcf0df20bf77fd1" name="a1a46f22bd207e0ea5fcf0df20bf77fd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a46f22bd207e0ea5fcf0df20bf77fd1">&#9670;&#160;</a></span>prepareRuntimePlugins() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &gt; eve::cmd::plugin::prepareRuntimePlugins </td>
+          <td>(</td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>projectRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>sdkRoot</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00703">703</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="AssetCommand_8cpp_source.html#l00171">descriptor</a>, <a class="el" href="BakedAssetFile_8cpp_source.html#l00033">directory</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp_source.html#l00042">fields</a>, <a class="el" href="PluginProject_8cpp_source.html#l00394">hash</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a2212711f2a9b639465a69644e985391b">eve::HashMismatch</a>, <a class="el" href="Plugin_8cpp_source.html#l00017">id</a>, <a class="el" href="VulkanPathTracing_8cpp_source.html#l00463">identity</a>, <a class="el" href="UnityVegetationScene_8cpp_source.html#l00933">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ActionTimelineWidget_8cpp_source.html#l00034">locked</a>, <a class="el" href="McpActionGuideTools_8cpp_source.html#l00035">present</a>, <a class="el" href="Plugin_8cpp_source.html#l00014">project</a>, <a class="el" href="Joint3DParameters_8cpp_source.html#l00016">read</a>, <a class="el" href="PluginProject_8cpp_source.html#l00519">readSdkIdentity()</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00164">relative</a>, <a class="el" href="MapObjectContract_8cpp_source.html#l00066">required</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00119">root</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Package_8cpp_source.html#l00378">eve::cmd::Cmdline::Package()</a> , 以及 <a class="el" href="Run_8cpp_source.html#l00365">eve::cmd::Cmdline::Run()</a>.</p>
+
+</div>
+</div>
+<a id="ab223ba848e360dd09876d026be8b6676" name="ab223ba848e360dd09876d026be8b6676"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab223ba848e360dd09876d026be8b6676">&#9670;&#160;</a></span>prepareRuntimePlugins() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &gt; eve::cmd::plugin::prepareRuntimePlugins </td>
+          <td>(</td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>projectRoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>sdkRoot</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify all selected project plugins before any native code executes. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">projectRoot</td><td>Explicit game directory, containing a project/lock or a packaged runtime plan. </td></tr>
+    <tr><td class="paramname">sdkRoot</td><td>Target SDK; only read for a nonempty development project (packaged plans carry identity). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning plan, or a structured schema/compatibility/integrity failure; no native code is loaded. @thread Main/tool thread; project metadata recovery is serialized under its file lock. @cost Reads metadata and hashes every selected native package once per startup or package operation. </dd></dl>
+
+</div>
+</div>
+<a id="aacadc75c48b75bac47ca5a5e9abd93a1" name="aacadc75c48b75bac47ca5a5e9abd93a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacadc75c48b75bac47ca5a5e9abd93a1">&#9670;&#160;</a></span>readSdkIdentity() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &gt; eve::cmd::plugin::readSdkIdentity </td>
+          <td>(</td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>root</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00519">519</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp_source.html#l00042">fields</a>, <a class="el" href="Joint3DParameters_8cpp_source.html#l00016">read</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00119">root</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00016">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PluginProject_8cpp_source.html#l00703">prepareRuntimePlugins()</a>.</p>
+
+</div>
+</div>
+<a id="ad61f21e091608d52984922f60db7259f" name="ad61f21e091608d52984922f60db7259f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad61f21e091608d52984922f60db7259f">&#9670;&#160;</a></span>readSdkIdentity() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &gt; eve::cmd::plugin::readSdkIdentity </td>
+          <td>(</td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>sdkRoot</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read and validate a target SDK's plugin identity without executing its runtime. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sdkRoot</td><td>SDK directory, borrowed for the call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>An owning identity or a structured file/schema failure. @thread Calling tool thread; does not invoke callbacks. @cost Reads one small metadata file per target selection. </dd></dl>
+
+</div>
+</div>
+<a id="a2f9a46060d9e1229c300365dbbddaa93" name="a2f9a46060d9e1229c300365dbbddaa93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f9a46060d9e1229c300365dbbddaa93">&#9670;&#160;</a></span>stageRuntimePlugins() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::cmd::plugin::stageRuntimePlugins </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &amp;&#160;</td>
+          <td class="paramname"><em>plan</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>candidate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const fs::path &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00788">788</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="BattleControl_8cpp_source.html#l00707">entries</a>, <a class="el" href="PluginProject_8cpp_source.html#l00394">hash</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp_source.html#l00154">name</a>, <a class="el" href="Value_8cpp_source.html#l00129">eve::Value::object()</a>, <a class="el" href="McpActionGuideTools_8cpp_source.html#l00035">present</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00164">relative</a>, <a class="el" href="MapObjectContract_8cpp_source.html#l00066">required</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp_source.html#l00151">target</a> , 以及 <a class="el" href="Joint3DParameters_8cpp_source.html#l00017">write</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Package_8cpp_source.html#l00378">eve::cmd::Cmdline::Package()</a>.</p>
+
+</div>
+</div>
+<a id="ae18c0599486efe0e15458184f72dc8e5" name="ae18c0599486efe0e15458184f72dc8e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae18c0599486efe0e15458184f72dc8e5">&#9670;&#160;</a></span>stageRuntimePlugins() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::cmd::plugin::stageRuntimePlugins </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &amp;&#160;</td>
+          <td class="paramname"><em>plan</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>candidate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy verified project plugins and emit a player runtime plan into a package candidate. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plan</td><td>Previously verified owning plan; package sources are verified again while copying. </td></tr>
+    <tr><td class="paramname">candidate</td><td>Existing unpublished package directory; no destination replacement is performed here. </td></tr>
+    <tr><td class="paramname">runtime</td><td>Copied candidate executable whose digest binds the plan to its exact host. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or a structured failure; caller discards the entire candidate on failure. @thread Calling package tool thread; does not load code or initialize platform services. @cost Copies and hashes all selected native package files once per game export. </dd></dl>
+
+</div>
+</div>
+<a id="aa4e9d856a7be61d28f7205bafd3d014b" name="aa4e9d856a7be61d28f7205bafd3d014b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4e9d856a7be61d28f7205bafd3d014b">&#9670;&#160;</a></span>startProjectPlugins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1cmd_1_1plugin_1_1PlatformPluginRuntime.html">PlatformPluginRuntime</a> &gt; &gt; eve::cmd::plugin::startProjectPlugins </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &amp;&#160;</td>
+          <td class="paramname"><em>plan</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#ac8e25eb2fd24c8dd161b57f4ba0ee50e">PlatformPluginLaunch</a>&#160;</td>
+          <td class="paramname"><em>launch</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structeve_1_1cmd_1_1Register.html" title="子命令静态注册器（CMD_REG 宏使用）。">Register</a> verified native packages, then start their optional lifecycle sessions. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plan</td><td>Owning verified package plan, borrowed for registration/startup only. </td></tr>
+    <tr><td class="paramname">launch</td><td>Explicit game or package-acceptance policy. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning session coordinator; registration-only plugins need no lifecycle factory. @thread Main/composition thread; invokes native code only after the caller verified its plan and host SDK. @cost Maps each selected image once and starts each platform SDK once per game process. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ProjectPluginStart_8cpp_source.html">ProjectPluginStart.cpp</a> 第 <a class="el" href="ProjectPluginStart_8cpp_source.html#l00005">5</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="NativePlugin_8cpp_source.html#l00163">eve::createNativePluginSession()</a>, <a class="el" href="Diagnostic_8cpp_source.html#l00021">eve::Diagnostic::error()</a>, <a class="el" href="PlatformPluginRuntime_8cpp_source.html#l00256">eve::cmd::plugin::PlatformPluginRuntime::hasActiveProcessSession()</a>, <a class="el" href="NativePlugin_8cpp_source.html#l00069">eve::loadNativePlugin()</a>, <a class="el" href="namespaceeve.html#a127067d8cdc501d60162ca3979415e74abad08a863dfd6ade28fd8ef69b15005a">eve::Resident</a>, <a class="el" href="structeve_1_1cmd_1_1plugin_1_1RuntimePlugin.html#a3471eac7d692766d72f8e8f1c45bbe42a71c7ae294b7abd866b3fb295b3b9e4a4">eve::cmd::plugin::RuntimePlugin::Session</a>, <a class="el" href="Tactics_8cpp_source.html#l00039">session</a> , 以及 <a class="el" href="PlatformPluginRuntime_8cpp_source.html#l00083">eve::cmd::plugin::PlatformPluginRuntime::start()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Run_8cpp_source.html#l00365">eve::cmd::Cmdline::Run()</a>.</p>
+
+</div>
+</div>
+<a id="a53b1f77ffe458c220399ed653b76273f" name="a53b1f77ffe458c220399ed653b76273f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53b1f77ffe458c220399ed653b76273f">&#9670;&#160;</a></span>validateProject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::cmd::plugin::validateProject </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>declaration</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate a project declaration without loading native code. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">declaration</td><td>Owning JSON tree borrowed only during validation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or a diagnostic with the failing field path; input is never mutated. @thread Calling tool thread; reentrant and callback-free. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00530">530</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

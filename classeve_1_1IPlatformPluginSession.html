@@ -1,0 +1,458 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::IPlatformPluginSession类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1IPlatformPluginSession.html">IPlatformPluginSession</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="classeve_1_1IPlatformPluginSession-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::IPlatformPluginSession类 参考<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Consumer-owned lifecycle contract for a process-resident native platform integration. @ownership The host exclusively owns the session returned by the C factory; the library stays resident. @lifetime start precedes any VM attachment; all attachments detach before shutdown and destruction. @thread Main/composition thread only, including pump; implementations invoke no script from SDK callbacks. @reentrancy Host lifecycle operations cannot be re-entered. Queue SDK completions for a later script phase.  
+ <a href="classeve_1_1IPlatformPluginSession.html#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="PlatformPlugin_8h_source.html">PlatformPlugin.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a0a2d91e3a7a627f28c36fab808945129" id="r_a0a2d91e3a7a627f28c36fab808945129"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IPlatformPluginSession.html#a0a2d91e3a7a627f28c36fab808945129">~IPlatformPluginSession</a> ()=default</td></tr>
+<tr class="memdesc:a0a2d91e3a7a627f28c36fab808945129"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases local resources only; never submit network or persistence work in destruction.  <br /></td></tr>
+<tr class="separator:a0a2d91e3a7a627f28c36fab808945129"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae054b56fac3167ef4ba41b5073d97f6d" id="r_ae054b56fac3167ef4ba41b5073d97f6d"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve.html#a64247014c5c6d9d8355c01b38566f224">PlatformPluginStartup</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IPlatformPluginSession.html#ae054b56fac3167ef4ba41b5073d97f6d">start</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Plugin_8cpp.html#a7f03948177e89e94135a1bfc6dbaa932">configuration</a>, <a class="el" href="namespaceeve.html#ac8e25eb2fd24c8dd161b57f4ba0ee50e">PlatformPluginLaunch</a> launch)=0</td></tr>
+<tr class="memdesc:ae054b56fac3167ef4ba41b5073d97f6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start once, copying any configuration needed after return.  <br /></td></tr>
+<tr class="separator:ae054b56fac3167ef4ba41b5073d97f6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb937f4b5005b6c214ddebd7903aec83" id="r_adb937f4b5005b6c214ddebd7903aec83"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IPlatformPluginSession.html#adb937f4b5005b6c214ddebd7903aec83">attach</a> (<a class="el" href="classeve_1_1Runtime.html">Runtime</a> &amp;runtime, <a class="el" href="namespaceeve.html#a18e01fc777243df35420a9da30518b94">PlatformPluginVm</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>)=0</td></tr>
+<tr class="memdesc:adb937f4b5005b6c214ddebd7903aec83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attach one initialized <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a>; create generation-checked proxies if needed.  <br /></td></tr>
+<tr class="separator:adb937f4b5005b6c214ddebd7903aec83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9affef11f0bf490ad0a0ba80e9968726" id="r_a9affef11f0bf490ad0a0ba80e9968726"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IPlatformPluginSession.html#a9affef11f0bf490ad0a0ba80e9968726">pump</a> ()=0</td></tr>
+<tr class="memdesc:a9affef11f0bf490ad0a0ba80e9968726"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pump SDK callbacks once per host frame, including paused gameplay.  <br /></td></tr>
+<tr class="separator:a9affef11f0bf490ad0a0ba80e9968726"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a949b9e83696221510c7a1212e1f5c64b" id="r_a949b9e83696221510c7a1212e1f5c64b"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IPlatformPluginSession.html#a949b9e83696221510c7a1212e1f5c64b">beginStop</a> ()=0</td></tr>
+<tr class="memdesc:a949b9e83696221510c7a1212e1f5c64b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop accepting new work; called before game quit hooks or emergency teardown.  <br /></td></tr>
+<tr class="separator:a949b9e83696221510c7a1212e1f5c64b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06e8cdb309c150f676edbb0cff6b6d24" id="r_a06e8cdb309c150f676edbb0cff6b6d24"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IPlatformPluginSession.html#a06e8cdb309c150f676edbb0cff6b6d24">detach</a> (<a class="el" href="namespaceeve.html#a18e01fc777243df35420a9da30518b94">PlatformPluginVm</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>)=0</td></tr>
+<tr class="memdesc:a06e8cdb309c150f676edbb0cff6b6d24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revoke callbacks/proxies for one epoch before its <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> is destroyed.  <br /></td></tr>
+<tr class="separator:a06e8cdb309c150f676edbb0cff6b6d24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70b550ec58b63aa09d4862c3cde9b3ac" id="r_a70b550ec58b63aa09d4862c3cde9b3ac"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IPlatformPluginSession.html#a70b550ec58b63aa09d4862c3cde9b3ac">shutdown</a> ()=0</td></tr>
+<tr class="memdesc:a70b550ec58b63aa09d4862c3cde9b3ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the platform SDK after all VM epochs have detached.  <br /></td></tr>
+<tr class="separator:a70b550ec58b63aa09d4862c3cde9b3ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Consumer-owned lifecycle contract for a process-resident native platform integration. @ownership The host exclusively owns the session returned by the C factory; the library stays resident. @lifetime start precedes any VM attachment; all attachments detach before shutdown and destruction. @thread Main/composition thread only, including pump; implementations invoke no script from SDK callbacks. @reentrancy Host lifecycle operations cannot be re-entered. Queue SDK completions for a later script phase. </p>
+<dl class="section note"><dt>注解</dt><dd>Registration and session creation must not initialize SDKs; only start may perform external startup. This is an experimental, exact-SDK C++ contract, not a cross-version binary ABI. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PlatformPlugin_8h_source.html">PlatformPlugin.h</a> 第 <a class="el" href="PlatformPlugin_8h_source.html#l00029">29</a> 行定义.</p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a0a2d91e3a7a627f28c36fab808945129" name="a0a2d91e3a7a627f28c36fab808945129"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a2d91e3a7a627f28c36fab808945129">&#9670;&#160;</a></span>~IPlatformPluginSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::IPlatformPluginSession::~IPlatformPluginSession </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases local resources only; never submit network or persistence work in destruction. </p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="adb937f4b5005b6c214ddebd7903aec83" name="adb937f4b5005b6c214ddebd7903aec83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb937f4b5005b6c214ddebd7903aec83">&#9670;&#160;</a></span>attach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::IPlatformPluginSession::attach </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Runtime.html">Runtime</a> &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a18e01fc777243df35420a9da30518b94">PlatformPluginVm</a>&#160;</td>
+          <td class="paramname"><em>epoch</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Attach one initialized <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a>; create generation-checked proxies if needed. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">runtime</td><td>Borrowed only for this call; do not retain its address or an unowned VM pointer. </td></tr>
+    <tr><td class="paramname">epoch</td><td>Host-owned identity, valid until detach; callbacks must check its validity before dispatch. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or failure; detach is also called on a failed attachment to release partial roots. </dd></dl>
+
+</div>
+</div>
+<a id="a949b9e83696221510c7a1212e1f5c64b" name="a949b9e83696221510c7a1212e1f5c64b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a949b9e83696221510c7a1212e1f5c64b">&#9670;&#160;</a></span>beginStop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::IPlatformPluginSession::beginStop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stop accepting new work; called before game quit hooks or emergency teardown. </p>
+<dl class="section return"><dt>返回</dt><dd>Success or a diagnostic; repeated calls must be harmless. </dd></dl>
+
+</div>
+</div>
+<a id="a06e8cdb309c150f676edbb0cff6b6d24" name="a06e8cdb309c150f676edbb0cff6b6d24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06e8cdb309c150f676edbb0cff6b6d24">&#9670;&#160;</a></span>detach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::IPlatformPluginSession::detach </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a18e01fc777243df35420a9da30518b94">PlatformPluginVm</a>&#160;</td>
+          <td class="paramname"><em>epoch</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Revoke callbacks/proxies for one epoch before its <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> is destroyed. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">epoch</td><td>Previously attached identity; late completions must never call its script closures. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or a diagnostic; safe after a failed attach and while stopping. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>All VM roots must be released even when another cleanup step reports failure. </dd></dl>
+
+</div>
+</div>
+<a id="a9affef11f0bf490ad0a0ba80e9968726" name="a9affef11f0bf490ad0a0ba80e9968726"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9affef11f0bf490ad0a0ba80e9968726">&#9670;&#160;</a></span>pump()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::IPlatformPluginSession::pump </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pump SDK callbacks once per host frame, including paused gameplay. </p>
+<dl class="section return"><dt>返回</dt><dd>Success or a fatal service failure; do not silently drop failures or re-enter pump. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>No per-frame module/capability/string-key discovery; inputs/services are resolved during startup. </dd></dl>
+
+</div>
+</div>
+<a id="a70b550ec58b63aa09d4862c3cde9b3ac" name="a70b550ec58b63aa09d4862c3cde9b3ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70b550ec58b63aa09d4862c3cde9b3ac">&#9670;&#160;</a></span>shutdown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::IPlatformPluginSession::shutdown </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release the platform SDK after all VM epochs have detached. </p>
+<dl class="section return"><dt>返回</dt><dd>Success or a diagnostic; pending remote writes are not implicitly committed. </dd></dl>
+
+</div>
+</div>
+<a id="ae054b56fac3167ef4ba41b5073d97f6d" name="ae054b56fac3167ef4ba41b5073d97f6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae054b56fac3167ef4ba41b5073d97f6d">&#9670;&#160;</a></span>start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve.html#a64247014c5c6d9d8355c01b38566f224">PlatformPluginStartup</a> &gt; eve::IPlatformPluginSession::start </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>configuration</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#ac8e25eb2fd24c8dd161b57f4ba0ee50e">PlatformPluginLaunch</a>&#160;</td>
+          <td class="paramname"><em>launch</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Start once, copying any configuration needed after return. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">configuration</td><td>Validated owning configuration, borrowed for this call only. </td></tr>
+    <tr><td class="paramname">launch</td><td>Explicit game/acceptance policy; acceptance never restarts a client or writes remote state. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Ready, an explicitly unavailable external service (with diagnostics), a restart request, or failure. @cost One platform SDK initialization per process session; no implicit retry in queries or pump. </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/engine/common/<a class="el" href="PlatformPlugin_8h_source.html">PlatformPlugin.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

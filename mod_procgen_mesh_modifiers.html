@@ -1,0 +1,221 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Procgen 网格修改与融合</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Procgen 网格修改与融合</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Procgen 网格修改与融合</h1>
+<p><a class="el" href="mod_procgen.html">返回模块概览</a></p>
+<p>Geometry Stroke、Mesh Modifier Graph，以及静态合并 / 动态融合接触带。</p>
+<h3>Geometry Stroke 几何绘制</h3>
+<p><code>eve.ProcgenGeometryStroke()</code> 创建一个 UI 无关、调用方持有的几何绘制会话。输入层负责鼠标、触摸、 VR 控制器或物理射线，只把命中的世界点传给 <code>addPoint()</code>；会话不保存窗口、相机、碰撞体或回调指针。 <code>setShape()</code> 选择官方三种截面 <code>quad</code>、<code>triangularPrism</code> 或 <code>cube</code>，<code>setInputSpace()</code> 选择保留三维坐标的 <code>spatial</code> 或约束到指定 Y 平面的 <code>planar</code>。<code>setSize()</code> 配置宽度和深度，<code>setMinimumSpacing()</code> 在高频输入时 确定性过滤过近采样点。配置失败不会改变点序列或 revision。</p>
+<p><code>undo()</code> 撤销最近一个已接受点，<code>clear()</code> 清空笔迹；<code>buildMeshResult()</code> 以 owning <code>MeshBuild</code> 返回连续共享 截面环的三角网格，原会话仍可继续编辑。<code>getShape()</code>、<code>getInputSpace()</code>、<code>getPointCount()</code> 和 <code>getRevision()</code> 可供运行时或编辑器面板查询。脚本可将返回网格交给 <code>procgen.uploadMesh()</code>，也可送入 Mesh Modifier Graph 的 <code>mesh.input</code>，继续 Bend、Noise、Cut、Weld 等融合处理。</p>
+<h3>Mesh Modifier Graph 与融合执行</h3>
+<p><code>newMeshModifierGraph()</code> 创建独立于 PointGraph 的网格修改图。它复用相同的稳定节点、 Result 诊断、计划统计和缓存约定，但 mesh pin 只传递 owning <code>MeshBuild</code>，不会把点生成语义 混入网格拓扑。首版节点包括 <code>mesh.input</code> / <code>mesh.output</code>、<code>deform.transform</code>、 <code>deform.bend</code>、<code>deform.twist</code>、<code>deform.noise</code>、<code>deform.radial</code>、<code>deform.smooth</code>、 <code>deform.angularBend</code>、<code>deform.spherify</code>、<code>deform.ffd</code>、<code>deform.morph</code>、 <code>deform.spline</code>、<code>deform.splinePath</code>、<code>mesh.splineTube</code>、<code>mesh.splineRibbon</code>、<code>mesh.splineExtrude</code>、<code>mesh.subdivide</code>、<code>mesh.cutPlane</code>、 <code>mesh.append</code>、<code>mesh.boolean</code>、<code>mesh.projectUv</code> 和 <code>mesh.weld</code>。</p>
+<p><code>mesh.boolean</code> 接收两个闭合三角网格，提供 <code>union</code>、<code>difference</code> 与 <code>intersection</code> BSP 实体运算， 交点处插值法线和 UV，并把切割体产生的面放入 <code>cutter.*</code> 分组。<code>mesh.projectUv</code> 为动态或程序化网格 生成 <code>planar</code>、<code>box</code> 或 <code>spherical</code> UV；两者都是拓扑边界节点，不参与逐顶点融合。</p>
+<p>所有可融合的逐顶点节点都反射 <code>maskX/Y/Z</code>、<code>maskRadius</code>、<code>maskFalloff</code> 和 <code>maskInvert</code> 参数；半径为零时关闭遮罩，否则仅在球形选择区域内按幂次衰减混合结果。<code>deform.spline</code> 使用四个三次 Bezier 控制偏移沿选定轴弯曲网格。<code>mesh.cutPlane</code> 的 <code>cap=1</code> 会追踪闭合 截面轮廓、生成独立 <code>__cut_cap</code> 三角形组并保持原网格组与 metadata。 <code>deform.noise</code> 使用仅由位置和 seed 决定的三轴位移；硬边处共享位置但使用不同法线的重复 顶点仍会得到相同位移，因此不会撕开 UV seam 或平滑组边界。 <code>deform.soundReact</code> 消费音频适配器提供的归一化 <code>level</code>，在超过 <code>threshold</code> 后按 <code>strength</code> 绕指定轴径向位移；<code>frequency</code>、<code>phase</code> 与 <code>axis</code> 控制网格上的空间波形。相同位置的硬边/UV seam 副本得到相同位移，不会因法线分裂而撕开。节点不持有 Audio、FFT 或播放设备，游戏可按帧把 RMS、频段能量或包络写入 <code>level</code>，离线图执行仍保持确定性，并可与 其他逐顶点 modifier 融合及使用通用空间 mask。 <code>deform.effector</code> 提供一至四个独立球形权重节点。每个节点拥有中心、位移方向、半径和权重， 全局 <code>density</code> 控制径向衰减，<code>multiplier</code> 控制整体强度；多个节点的影响确定性叠加。它是可融合的 逐顶点节点，可与 Bend、Twist、Noise 等在一次顶点遍历内执行，并支持通用空间 mask。 <code>deform.meshFit</code> 接收源网格和目标表面网格两个输入，沿指定 direction 对每个源顶点执行有界 射线-三角形求交；<code>maxDistance</code> 限制搜索距离，<code>bidirectional</code> 可启用双向贴合，<code>surfaceOffset</code> 沿命中面法线保留间隙。节点只消费 owning 网格快照，因此既可由 Physics collider 适配器提供目标， 也可完全离线运行，不引入 procgen 到 physics 的反向依赖。</p>
+<h3>静态合并与动态融合（接触带）</h3>
+<p><code>MeshMergePlan</code> / <code>eve.mergeStaticMeshes(plan)</code> 是提交式静态合并入口：用 <code>appendSource</code> / <code>clear</code> / <code>getSourceCount</code> 组织源网格后一次合并。**接触带边缘/材质融合默认关闭**； <code>setEnableContactBlend(false|true)</code> 开关，<code>getEnableContactBlend</code> 查询。开启后用 <code>setContactBlend(...)</code> 设置半径与强度。可选 <code>setWeldTolerance</code>（正值在**接触融合之后** 硬焊，便于 soft-snap 后把贴合顶点并成连续壳）、<code>setSimplifyQuality</code>（(0,1) 启用 GTS 简化）、 <code>setPivotMode</code>（0 = 首源枢轴，1 = 世界原点）。流水线顺序：拼接 →（可选）接触融合 → （可选）weld →（可选）simplify → 枢轴。融合权重写入顶点色 alpha（<code>contactBlend</code>），不改 UV。 <code>softSnapPositions=true</code> 时按变形后的三角几何重算法线（不再向命中面法线混），再做一轮 1-ring 法线平均，减轻 soft-snap 颈处的光照折痕。纯拼接仍可用 <code>combinePcgStaticMeshes</code>；canonical 作者路径是 <code>mergeStaticMeshes</code>。</p>
+<p>共享 CPU 原语为 <code>meshContactBlendResult</code>（多 sourceId）与 <code>meshContactBlendAgainstSurfaceResult</code>（A 贴 B）。<code>deform.meshAdhere</code> 图节点与 <code>MeshAdhereLive</code> 会话走后者：<code>activate</code> 后用 <code>setParams</code> / <code>setSource</code> / <code>setSurface</code> 随时改参数或源，<code>isDirty</code> / <code>evaluate</code> / <code>getRevision</code> 驱动实时重算； <code>derivedMeshResult()</code> 返回 owning 派生快照（会话保持活跃，便于上传显示）， 源网格保持权威，<code>bakeToMesh</code> 可选冻结，<code>removeSetup</code> 结束会话，<code>isActive</code> 查询状态。 完整并排示例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/mesh-contact-fusion/"><code>examples/mesh-contact-fusion/</code></a>。 设计说明见 <code>docs/dev/superpowers/specs/2026-10-08-mesh-merge-adhere-plan.md</code>。</p>
+<p>连续、单消费者的逐顶点 deform 会编译成一个 CPU segment，一次遍历完成；smooth、append、 weld 等需要邻接或拓扑处理的节点是明确的融合边界。参数或连线变更递增 revision 并使缓存失效， 失败执行不会发布部分修改的网格。 <code>getFusedOperationCount()</code> 可用于确认计划中被合并的逐顶点操作数量。</p>
+<p>正式的多段 3D 路径由 <code>newSplinePath()</code> 创建，支持 <code>linear</code>、<code>catmullRom</code>、<code>quadraticBezier</code> 与 三次 <code>bezier</code>，以及 开放/闭合路径。<code>addPoint()</code> / <code>setPoint()</code> 接收锚点、入切柄偏移和出切柄偏移共九个浮点数； <code>removePoint()</code> 与 <code>clear()</code> 修改 owning 控制点集合。<code>evaluateResult()</code> 按归一化段参数采样， <code>evaluateDistanceResult()</code> 与 <code>lengthResult()</code> 使用有上限的弧长表按世界距离采样， <code>closestPointResult()</code> 返回近似最近点。返回的 <code>ProcgenSplineSample</code> 通过 <code>getX()</code>、<code>getY()</code>、 <code>getZ()</code>、<code>getTangentX()</code>、<code>getTangentY()</code>、<code>getTangentZ()</code> 和 <code>getNormalizedDistance()</code> 查询纯值， 不会暴露路径内部指针。<code>setKind()</code>、<code>setClosed()</code>、<code>getKind()</code>、<code>isClosed()</code>、 <code>getPointCount()</code>、<code>getSegmentCount()</code>、<code>getChunkCount()</code> 和 <code>getRevision()</code> 用于编辑器与调试面板。 <code>setPointChunkBreak(index, true)</code> 在指定点前断开路径，弧长、最近点、frame 和生成器都不会跨越空隙； <code>setPointChunkBreak(index, false)</code> 重新连接。采样值的 <code>getChunkIndex()</code> 明确指出其所属 chunk。</p>
+<p>每个控制点还携带 <code>pitchDegrees</code>、<code>yawDegrees</code>、<code>rollDegrees</code>、<code>scaleX</code> 与 <code>scaleY</code>。脚本用 <code>setPointRotation()</code> 和 <code>setPointProfile()</code> 原子更新；<code>evaluateResult()</code> 返回值可通过 <code>getPitchDegrees()</code>、<code>getYawDegrees()</code>、<code>getRollDegrees()</code>、<code>getScaleX()</code>、<code>getScaleY()</code> 读取段间插值结果。 非法或非正缩放不会改变路径 revision。Tube 使用双轴缩放生成椭圆截面并计算逆缩放法线，Ribbon 使用横向缩放控制宽度、纵向缩放控制厚度。版本一旧快照缺少这些字段时按 0/1/1 迁移读取。</p>
+<p>挤出工具使用 <code>sampleFramesResult()</code> 取得按段参数或弧长均匀分布的 owning frame 数组。frame 通过 最小旋转的平行输运连续传播 side/up，并在闭合路径上均摊 holonomy 误差，使末端 frame 精确回到 起点；恒定 <code>rollDegrees</code> 在输运完成后绕切线施加。相同路径与采样参数在 CPU 浮点容差内确定。</p>
+<p><code>travelResult(distance, wrapMode, samplesPerSegment)</code> 提供显式距离驱动的 <code>clamp</code>、<code>loop</code>、 <code>pingPong</code> 行为，不读取 wall clock；调用方可注入固定步长或回放时间。<code>distributeResult()</code> 返回 owning <code>ProcgenSplineDistribution</code>，用 <code>getCount()</code> 与 <code>getSampleResult()</code> 读取按弧长均匀分布且不持有路径引用 的实例位置；闭合路径不会重复首尾点。<code>applyShapePreset()</code> 原子生成 <code>line</code>、<code>circle</code>、<code>arc</code>、 <code>spiral</code> 或 <code>wave</code>，参数失败时保留原路径和 revision。 需要放置完整朝向时，<code>travelFrameResult()</code> 与 distribution 的 <code>getFrameResult()</code> 返回 owning <code>ProcgenSplineFrameSample</code>；除位置、切线、roll 和 scale 外，还可读取正交的 <code>getSideX()</code>、 <code>getSideY()</code>、<code>getSideZ()</code>、<code>getUpX()</code>、<code>getUpY()</code>、<code>getUpZ()</code>、<code>getForwardX()</code>、 <code>getForwardY()</code> 与 <code>getForwardZ()</code>，因此实例不需要再次猜测 世界 up，也不会在近垂直路径上翻转。 运行时线框显示使用 UI/graphics 无关的 <code>polylineResult()</code> 生成 owning <code>ProcgenSplinePolyline</code>。 脚本通过 <code>getCount()</code>、<code>getPointResult()</code>、<code>getChunkCount()</code>、<code>getChunkPointCount()</code>、 <code>getChunkPointResult()</code> 与 <code>isClosed()</code> 读取后，可直接交给 graphics 的 <code>newPrimitivePolyline3D()</code>，或交给其他渲染后端；闭合路径不会在数组中复制首点，闭合边由适配器表达。</p>
+<p><code>deform.splinePath</code> 通过 <code>setNodeSplinePath()</code> 复制一份路径快照，沿 <code>axis</code> 归一化源网格并将 截面搬运到路径的切线坐标系；<code>roll</code>、<code>scale</code> 与 <code>weight</code> 控制扭转、截面缩放和混合。 图不持有脚本路径的借用引用，因此路径后续编辑不会在执行中产生悬垂引用；需要更新时再次绑定， revision 与缓存会一起失效。旧的 <code>deform.spline</code> 保留为单段控制偏移兼容节点。</p>
+<p><code>mesh.splineTube</code> 是无需 <code>mesh.input</code> 的纯生成节点。它沿绑定路径按弧长均匀生成带 UV 和解析法线的圆形 截面，<code>radius</code>、<code>pathSegments</code>、<code>radialSegments</code> 与 <code>roll</code> 控制采样；开放路径可用 <code>cap=1</code> 生成独立 <code>caps</code> 三角形组，闭合路径会强制复用首环位置与法线作为末环，避免几何和光照接缝。 节点限制路径段数、径向段数及一百万顶点预算。编辑器 preview 的 <code>inputNode</code> 可留空，因此同一 GraphDocument 可以直接预览生成器到 <code>mesh.output</code> 的链路。</p>
+<p><code>mesh.splineRibbon</code> 使用相同的弧长 frame 生成平面道路或轨道；<code>width</code> 控制横向宽度， <code>thickness=0</code> 输出单独的 <code>surface</code>，正厚度会额外生成独立法线和 UV 的 <code>bottom</code>、<code>sides</code> 与 开放路径 <code>caps</code> 分组。闭合路径自动连接最后一段并省略端盖。断开的每个 chunk 独立生成端面和索引， 不会产生跨越空隙的桥接三角形。它同样是无需 <code>mesh.input</code> 的纯生成节点。</p>
+<p><code>mesh.splineExtrude</code> 接受由 <code>setNodeSplineProfile(node, [x0,y0,...], closed)</code> 复制的 owning 二维截面。 开放截面可生成 U 型槽、滑道或带状轮廓，且不会隐式封口；闭合的简单多边形会沿相同 parallel-transport frame 挤出，并在开放路径且 <code>cap=1</code> 时用独立顶点和端面法线进行耳切封盖。逐控制点 roll 与双轴 scale 同样作用于自定义截面；非法、退化或超过 256 点的截面会在修改 revision 前以结构化诊断拒绝。</p>
+<p>编辑器 authoring 使用 UI 无关的 <code>SplinePathDocument</code>。控制点由稳定 ID 和显式 order 标识，移动 锚点或切柄生成 <code>spline.point.set.v1</code> 可逆操作，删除和路径设置同样携带完整 inverse payload， 可直接进入编辑器事务栈。持久化格式为 schema <code>eve.procgen.splinePath</code> version 1；未知字段忽略， 已知字段先在隔离 candidate 中完整校验，失败不会污染当前文档。<code>deform.splinePath</code> 与 <code>mesh.splineTube</code>、<code>mesh.splineRibbon</code> 与 <code>mesh.splineExtrude</code> 的 GraphDocument 节点将该快照保存在 <code>splinePath</code> 属性中； 自定义挤出还将 owning <code>splineProfile</code> 对象保存在节点属性里。编译和 preview 时生成 owning runtime path，因此工具预览、 撤销/重做和游戏运行共享同一份路径语义，但不共享可变存储。</p>
+<p><code>SplinePathDocument</code> 还提供一条操作对应一次撤销的 <code>makeSnapAll()</code>、<code>makeAppendChunk()</code>、 <code>makeDeleteChunk()</code>、<code>makeSetChunkBreak()</code>、<code>makeSetPointRotation()</code>、<code>makeResetPointRotation()</code>、 <code>makeCenterPoint()</code> 与 <code>makeMirrorAxis()</code>，对应工具箱的 Snap All、Add/Remove Chunk、Split/Connect、 Reset Rot、Center Control Point 与 Flip X/Y/Z，而不是让具体 UI 拼接多次状态修改。</p>
+<p><code>SplinePathGizmoBuilder</code> 将文档投影成 renderer-neutral <code>GizmoSnapshot</code>：每个 chunk 的采样曲线由稳定 <code>spline.chunk.*.segment.*</code> 线段组成，锚点和 Bezier 入/出切柄分别使用 <code>spline.anchor.*</code>、 <code>spline.in.*</code>、<code>spline.out.*</code> 拾取 ID。只有一个点的未完成路径仍显示可编辑锚点，并以诊断 提示需要第二个点，而不是让工具消失。<code>SplinePathDragSession</code> 使用摄像机朝向的拖动平面； pointer move 只更新 detached draft 和临时 gizmo，<code>finishDrag()</code> 才返回单个可逆 point-set 操作。拖动期间若文档 revision 改变，会返回 Conflict 并丢弃草稿，避免覆盖其他编辑来源。 <code>SplineGizmoStyle</code> 提供 node/handle size、line/text color 与 point label 开关，供编辑器实现 Always Draw Gizmos、Node Size 和颜色面板而无需改变 spline 文档本身。</p>
+<p><code>SplinePathBinder</code> 用稳定 point ID、scene host ID 和 object ID 保存跨域链接，不持有文档、场景节点或 查询服务的指针。每次 refresh 会先把所有来源解析成纯值并在隔离文档副本中应用，只有全部成功才整体 提交；任一对象或控制点失效时原文档不变，链接仍保留以便场景重载后重建。绑定快照使用 <code>eve.procgen.splineBinder</code> version 1，并在装载时原子拒绝错误 schema、目标不匹配或重复链接。 <code>SceneQuerySplineBindingSource</code> 是可选 scene provider 的适配器：裁剪掉 scene 模块时显式返回 Unsupported， 而不是静默冻结控制点。</p>
+<div class="fragment"><div class="line">local graphResult = procgen.newMeshModifierGraph();</div>
+<div class="line">if (!graphResult.ok) throw graphResult.status.summary;</div>
+<div class="line">local graph = graphResult.value;</div>
+<div class="line">graph.addNode(&quot;source&quot;, &quot;mesh.input&quot;);</div>
+<div class="line">graph.addNode(&quot;move&quot;, &quot;deform.transform&quot;);</div>
+<div class="line">graph.addNode(&quot;twist&quot;, &quot;deform.twist&quot;);</div>
+<div class="line">graph.addNode(&quot;out&quot;, &quot;mesh.output&quot;);</div>
+<div class="line">graph.connect(&quot;source&quot;, &quot;move&quot;, 0);</div>
+<div class="line">graph.connect(&quot;move&quot;, &quot;twist&quot;, 0);</div>
+<div class="line">graph.connect(&quot;twist&quot;, &quot;out&quot;, 0);</div>
+<div class="line">graph.setNodeFloat(&quot;move&quot;, &quot;x&quot;, 2.0);</div>
+<div class="line">graph.setNodeFloat(&quot;twist&quot;, &quot;angle&quot;, 0.35);</div>
+<div class="line">graph.setNodeMesh(&quot;source&quot;, sourceMesh);</div>
+<div class="line">local output = graph.executeResult(&quot;out&quot;);</div>
+<div class="line">if (!output.ok) throw output.status.summary;</div>
+<div class="line">local modifiedMesh = output.value;</div>
+</div><!-- fragment --><p>编辑器侧使用 schema 版本 1、domain <code>procgen.meshModifier</code> 的通用 <code>GraphDocument</code>； <code>MeshModifierGraphDomain</code> 负责类型连接规则、断连输入/重复输入/环路校验及隔离预览。 GraphDocument 是 authoring state 的唯一所有者，运行时图只作为编译产物存在。</p>
+<p><code>procgenEditor.createMeshModifier(targetId)</code> 返回统一的 <code>MeshModifierEditor</code> controller； <code>configureWorkspace()</code> 一次安装 Modifier Graph、Mesh Preview、Inspector、Spline、Sculpt &amp; Damage 和 UV Paint 六个语义面板，<code>activateTool()</code> 在 graph/spline/sculpt/uvPaint 之间切换焦点。 controller 只记录稳定 target id 与各文档 revision，不复制 GraphDocument、SplinePathDocument、 MeshDeformationSession 或 UV Paint 的可变状态；<code>observeRevision()</code> 会拒绝倒退的陈旧 revision。</p>
+<p>需要鼠标、触摸或碰撞驱动的实时塑形时，使用 <code>newMeshDeformationSession()</code>。Session 分别持有 original/current 和最多 32 个 undo 快照，提供 <code>inflate</code>、<code>dent</code>、<code>flatten</code>、 <code>smooth</code> 与 directional brush；<code>bake()</code> 显式更新恢复基线，<code>restore()</code> 回到最近一次基线。 每次获取网格都通过 <code>currentMeshResult()</code> 返回 owning 快照，脚本不会持有内部顶点指针。 先以 <code>initialize()</code> 设置基准网格，再用 <code>applyBrush()</code> 或 <code>applyDirectionalBrush()</code> 原子地 提交笔刷；<code>getUndoCount()</code> 暴露当前撤销深度，<code>isInitialized()</code> 可在交互工具接收输入前 检查会话是否已经就绪。</p>
+<p>运行时碰撞形变使用 <code>applyImpact()</code>：调用方传入已经转换到网格空间的接触点、冲量向量、 半径、plasticity、hardness 和相对最近一次 bake 基线的最大位移。多个命中会累积塑性形变， 但每个顶点都会被 <code>maxDisplacement</code> 限制；每次成功命中仍是一个可撤销的原子提交。 Procgen 不保存物理世界或 contact 指针，Physics、武器和脚本只负责把各自事件转换成这份 纯值命令，因此 provider 缺失时手动雕刻与离线图执行不受影响。 高密度重复碰撞可先调用 <code>prepareImpactVertexBlocks(divisionsPerAxis)</code> 建立有界均匀空间块； 随后 <code>applyImpact()</code> 只扫描与影响球相交的块，并保持与全量扫描逐顶点一致的结果。 <code>hasImpactVertexBlocks()</code> 与 <code>getImpactVertexBlockCount()</code> 公开加速状态。普通笔刷、Surface、Slime、 顶点移动、恢复或撤销会显式使索引失效，避免查询陈旧分区；连续的有界 Impact 可复用同一索引。 <code>applyBrushGpu()</code> 与 <code>applyImpactGpu()</code> 使用可选 GPGPU capability 执行真实 compute shader 顶点位移， 支持 inflate、dent、flatten、directional、smooth 和有界 plastic impact。provider 缺失或设备不可用时 明确返回 Unsupported，不会静默回退 CPU；CPU Session 仍是唯一权威状态，只在 GPU 结果尺寸与有限值 校验通过后重建法线并原子提交 undo。Vertex Blocks 仍是 CPU <code>applyImpact()</code> 的独立批量碰撞加速路径。</p>
+<p>动态纹理绘制使用 <code>newDynamicMeshUvPaintSession()</code>。它保存当前 mesh 快照，把 triangle hit 的三维点 按重心坐标映射到 UV，再委托既有 <code>UvPaintSession</code> 完成像素事务和 undo，因此不会复制 Ink Arena/UV Paint 的 raster 实现。<code>updateMesh()</code> 可在每次变形后替换网格而保留已绘制纹理；无 UV 的网格可先通过 <code>mesh.projectUv</code> 自动投射。<code>paintSurfacePoint()</code> 提交一次表面命中绘制，<code>currentImageResult()</code> 返回 owning 像素快照；<code>getMeshRevision()</code> 与 <code>getPaintRevision()</code> 分别报告几何和像素事务 revision。 Interactive Surface 使用 <code>applySurfaceContact()</code> 接收纯值接触点、法线、切向速度、半径、压入深度、 拖拽、衰减和塑性比例；物理、鼠标、触摸与 VR 适配器负责坐标转换，不会被 Session 持有。 <code>recoverSurface(dt, recoveryRate)</code> 使用调用方注入的 dt 做指数恢复，不读取 wall clock，也不会每帧污染 撤销历史。塑性部分写入独立 equilibrium，弹性部分回弹；<code>undo()</code>、<code>restore()</code> 与 <code>bake()</code> 同时维护 网格和 equilibrium，因此两者不会分叉。 Mesh Slime 在相同 Session 中用 <code>applySlimeImpulse()</code> 向局部顶点速度场注入冲量，再由 <code>stepSlime(dt, stiffness, damping, maxSpeed)</code> 执行有界弹簧-阻尼积分。dt 由调用方注入，速度受 <code>maxSpeed</code> 限制，相同初始状态与输入序列产生相同顶点结果；Undo 同时恢复网格、equilibrium 与速度场。 动态碰撞代理通过 <code>configureColliderRefresh(mode, interval, offsetX, offsetY, offsetZ)</code> 配置 <code>once</code>、 <code>everyFrame</code>、<code>interval</code> 或 <code>manual</code> 调度。<code>updateColliderRefresh(dt)</code> 只返回本帧是否应发布， <code>colliderMeshResult()</code> 返回带位置偏移的 owning 三角网格快照；Physics 适配层据此安全地替换 shape， 避免在求解回调里直接重建。调度失败不会发布不完整 collider，manual 请求由 <code>requestColliderRefresh()</code> 显式触发。 运行时顶点编辑复用同一 Session：<code>selectVerticesSphere()</code> 用于鼠标、触摸或 VR 半径选择， <code>selectVerticesBox()</code> 接收屏幕框选适配器转换后的空间包围盒，二者支持替换或追加选择。 <code>moveSelectedVertices()</code> 接收 Axis Gizmo 的局部位移；<code>manipulateSelectedVertices()</code> 提供 <code>pull</code>、 <code>push</code> 与 <code>grab</code>，每次几何提交形成一个 Undo 快照。选择本身是瞬态工具状态，可用 <code>clearVertexSelection()</code> 清除并由 <code>getSelectedVertexCount()</code> 查询，不会污染网格历史。 工具侧可用 <code>selectedVertexCenterResult()</code> 取得不暴露内部选择数组的纯值中心，再由 <code>MeshVertexAxisGizmoBuilder</code> 生成带稳定 <code>mesh.axis.x/y/z</code> 拾取 ID 的三色箭头快照。 <code>pickAxisResult()</code> 把世界射线映射为轴名，最终位移仍通过 Session 的 <code>moveSelectedVerticesResult()</code> 提交，因此渲染、拾取与可撤销变形之间没有第二份权威状态。 完整 Box3D 集成见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/mesh-impact-lab/"><code>examples/mesh-impact-lab/</code></a>：示例显式开启 Shape3D hit events，按目标位于稳定 A/B 侧修正法线方向，过滤小冲量，并在 <code>Subdivide -&gt; Weld</code> 准备出的共享邻接网格上提交 Impact。渲染网格在命中后立即替换；静态碰撞代理采用 deferred 策略，不在求解回调或同一物理 step 内重建。</p>
+<p>完整运行示例见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/mesh-modifier-lab/"><code>examples/mesh-modifier-lab/</code></a>：它在同一场景中 渲染原网格、融合 Bend/Twist、Noise/Spherify、FFD、封口 Cut、Spline 和可撤销 Sculpt 七种结果。</p>
+<p>对象指向提示可使用 <a class="el" href="mod_procgen_arrows.html">2D / 3D 箭头生成器</a>，支持 A→B 直线和弯曲网格。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

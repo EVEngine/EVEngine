@@ -1,0 +1,230 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: GPU Agents（鱼群 / 生命网格 / 鸟群 / 花瓣）</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">GPU Agents（鱼群 / 生命网格 / 鸟群 / 花瓣）</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>GPU Agents（鱼群 / 生命网格 / 鸟群 / 花瓣）</h1>
+<p><b>脚本入口：</b> <code>eve.GpuAgents()</code>；编辑器自动化：<code>eve.GpuAgentsEditorModule()</code></p>
+<p>可扩展的 GPU Agents 实时模拟框架。模拟逻辑、环境数据与实例渲染拆为 <b>EffectProfile → EffectBackend → Solver → Renderer</b> 四层；<code>GpuAgentWorld</code> 统一注册后端、管理水流/风/目标/危险/表面与 SDF 障碍；<code>GpuAgentSimulation</code> 负责固定步长、双缓冲与重置。四类效果共享 <code>AgentState</code> （position / velocity / rotation / age / customData）。</p>
+<p>P0/P2：CPU 参考求解器 + editing/editor + SurfaceCapture + LifeField 材质打包。 GPU compute 镜像为 P1。</p>
+<p>设计：<a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/2026-10-05-gpu-agents-simulation-framework.md">docs/dev/2026-10-05-gpu-agents-simulation-framework.md</a></p>
+<h2>基本用法</h2>
+<div class="fragment"><div class="line">local gpuAgents = eve.GpuAgents();</div>
+<div class="line">local world = gpuAgents.newWorld();</div>
+<div class="line">world.bakeEmptyObstacles(-10, -10, -10, 16, 16, 16, 1.0);</div>
+<div class="line">world.carveSphere(0, 0, 0, 2.0);</div>
+<div class="line">world.setWaterCurrent(0.2, 0.0, 0.0);</div>
+<div class="line">world.setWind(0.0, 0.0, -0.5);</div>
+<div class="line">world.setVerticalBounds(0.0, 20.0);</div>
+<div class="line"> </div>
+<div class="line">local school = gpuAgents.newBackend(0, 128); // 0=Fish, 1=Life, 2=Bird, 3=Petal</div>
+<div class="line">gpuAgents.spawnCloud(school, 64, 0.0, 1.0, 6.0, 2.0);</div>
+<div class="line">gpuAgents.registerBackend(world, &quot;school&quot;, school);</div>
+<div class="line">print(world.backendCount()); // 已注册后端数</div>
+<div class="line"> </div>
+<div class="line">// eve_update:</div>
+<div class="line">world.stepAll(dt);</div>
+<div class="line">// 也可对单个后端：school.step(world, dt);</div>
+<div class="line">local n = school.instanceCount(); // 实例矩阵已在 Backend 内同步</div>
+<div class="line">local alive = school.aliveCount();</div>
+<div class="line">if (alive == 0) school.reset();</div>
+</div><!-- fragment --><p>生命网格需先初始化表面（平面或三角 Capture）：</p>
+<div class="fragment"><div class="line">world.initFlatSurface(-16, 0, -16, 32, 64);</div>
+<div class="line">// 或：gpuAgents.captureSurface(world, positions, indices, ox, oy, oz, size, res);</div>
+<div class="line">local life = gpuAgents.newBackend(1, 64);</div>
+<div class="line">gpuAgents.spawnCloud(life, 32, 0, 0, 0, 4);</div>
+<div class="line">gpuAgents.registerBackend(world, &quot;life&quot;, life);</div>
+</div><!-- fragment --><h2>Effect kind</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">kind   </th><th class="markdownTableHeadNone">含义   </th><th class="markdownTableHeadNone">要点    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyNone">Fish   </td><td class="markdownTableBodyNone">3D Boids + 水流/深度/目标/危险；紧支撑权重 (<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w(q)</a>=(1-q)^2)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">LifeNetwork   </td><td class="markdownTableBodyNone">表面轨迹沉积/衰减/扩散；传感器跟随    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">2   </td><td class="markdownTableBodyNone">Bird   </td><td class="markdownTableBodyNone">邻域 + 升力/阻力/失速/侧倾/净空    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">Petal   </td><td class="markdownTableBodyNone">被动刚体气动；落地 Settling；软边界回收   </td></tr>
+</table>
+<h2>Editing / Preview（P2）</h2>
+<ul>
+<li>Schema：<code><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a0d45149ff41679b034682e1c44a7a1e2" title="Build the UI-independent PropertySchema for gpuagents:effect-document v1.">eve::gpuagents_editing::gpuAgentsEffectSchema()</a></code>（<code>gpuagents:effect-document</code> v1）</li>
+<li>文档：<code>GpuAgentsDocumentTarget</code>（可逆 set/undo + snapshot）</li>
+<li>Runtime：<code>GpuAgentsRuntimeApplier</code> → Backend + LifeNetwork 表面域</li>
+<li>Preview：<code>GpuAgentsPreviewService</code> 固定步长 scrub（自动化 Target 类型 <code>gpuagents-effect</code>）</li>
+<li>材质：<code>LifeFieldMaterialBinding</code> 打包 <code>LifeFieldTexture</code> / <code>SurfaceDataTexture</code> + Origin/WorldSize/FieldResolution</li>
+</ul>
+<h2>与 crowd / fluids 的边界</h2>
+<ul>
+<li><code>crowd</code>：2D 玩法群体与流场寻路</li>
+<li><code>fluids</code>：SPH / 表面流体粒子</li>
+<li><code>gpuagents</code>：视觉 FX Agents（可扩展到 GPU），不拥有玩法寻路真源 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

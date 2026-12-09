@@ -1,0 +1,311 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/engine/cmdline/PluginProject.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_2052808828190f934b76e979ee65af8a.html">engine</a></li><li class="navelem"><a class="el" href="dir_e7ea0ec50726d9a6cf286f78e849ed77.html">cmdline</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">PluginProject.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="PluginProject_8h_source.html">cmdline/PluginProject.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Sha256_8h_source.html">cmdline/Sha256.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cctype&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;fcntl.h&gt;</code><br />
+<code>#include &lt;sys/file.h&gt;</code><br />
+<code>#include &lt;unistd.h&gt;</code><br />
+</div>
+<p><a href="PluginProject_8cpp_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1cmd" id="r_namespaceeve_1_1cmd"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd.html">eve::cmd</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1cmd_1_1plugin" id="r_namespaceeve_1_1cmd_1_1plugin"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html">eve::cmd::plugin</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:aacadc75c48b75bac47ca5a5e9abd93a1" id="r_aacadc75c48b75bac47ca5a5e9abd93a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aacadc75c48b75bac47ca5a5e9abd93a1">eve::cmd::plugin::readSdkIdentity</a> (const fs::path &amp;<a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>)</td></tr>
+<tr class="separator:aacadc75c48b75bac47ca5a5e9abd93a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53b1f77ffe458c220399ed653b76273f" id="r_a53b1f77ffe458c220399ed653b76273f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a53b1f77ffe458c220399ed653b76273f">eve::cmd::plugin::validateProject</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;declaration)</td></tr>
+<tr class="memdesc:a53b1f77ffe458c220399ed653b76273f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a project declaration without loading native code.  <br /></td></tr>
+<tr class="separator:a53b1f77ffe458c220399ed653b76273f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8157f006de9a5411ca1344e93d67813" id="r_aa8157f006de9a5411ca1344e93d67813"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aa8157f006de9a5411ca1344e93d67813">eve::cmd::plugin::install</a> (const fs::path &amp;projectRoot, const fs::path &amp;packageRoot, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="separator:aa8157f006de9a5411ca1344e93d67813"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05771b1babbdb0ac9ae20313c03c8fff" id="r_a05771b1babbdb0ac9ae20313c03c8fff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a05771b1babbdb0ac9ae20313c03c8fff">eve::cmd::plugin::configure</a> (const fs::path &amp;projectRoot, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Plugin_8cpp.html#a7f03948177e89e94135a1bfc6dbaa932">configuration</a>, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="separator:a05771b1babbdb0ac9ae20313c03c8fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1b3e9a6e94e555cf65b74226e078e7c" id="r_ab1b3e9a6e94e555cf65b74226e078e7c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#ab1b3e9a6e94e555cf65b74226e078e7c">eve::cmd::plugin::inspect</a> (const fs::path &amp;projectRoot, const <a class="el" href="structeve_1_1cmd_1_1plugin_1_1SdkIdentity.html">SdkIdentity</a> &amp;<a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>)</td></tr>
+<tr class="separator:ab1b3e9a6e94e555cf65b74226e078e7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a46f22bd207e0ea5fcf0df20bf77fd1" id="r_a1a46f22bd207e0ea5fcf0df20bf77fd1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a1a46f22bd207e0ea5fcf0df20bf77fd1">eve::cmd::plugin::prepareRuntimePlugins</a> (const fs::path &amp;projectRoot, const fs::path &amp;sdkRoot)</td></tr>
+<tr class="separator:a1a46f22bd207e0ea5fcf0df20bf77fd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f9a46060d9e1229c300365dbbddaa93" id="r_a2f9a46060d9e1229c300365dbbddaa93"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a2f9a46060d9e1229c300365dbbddaa93">eve::cmd::plugin::stageRuntimePlugins</a> (const <a class="el" href="classeve_1_1cmd_1_1plugin_1_1RuntimePluginPlan.html">RuntimePluginPlan</a> &amp;plan, const fs::path &amp;candidate, const fs::path &amp;runtime)</td></tr>
+<tr class="separator:a2f9a46060d9e1229c300365dbbddaa93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a626fbf21737ffee7b3c1dbc7af729378" name="a626fbf21737ffee7b3c1dbc7af729378"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a626fbf21737ffee7b3c1dbc7af729378">&#9670;&#160;</a></span>diagnostic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Diagnostic diagnostic</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00029">29</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="RpgDialect_8cpp_source.html#l00718">eve::rpg::RpgStorySession::advance()</a>, <a class="el" href="FluidRuntime_8cpp_source.html#l00007">eve::fluids_editing::FluidSimulationRuntimeApplier::apply()</a>, <a class="el" href="LightingRuntime_8cpp_source.html#l00022">eve::lighting_editing::Light3DRuntimeApplier::apply()</a>, <a class="el" href="SurfaceFluidRuntime_8cpp_source.html#l00009">eve::fluids_editing::SurfaceFluidRuntimeApplier::apply()</a>, <a class="el" href="EnvironmentDayNightRuntime_8cpp_source.html#l00009">eve::lighting_editing::EnvironmentRuntimeApplier::applyDayNight()</a>, <a class="el" href="EnvironmentWeatherRuntime_8cpp_source.html#l00012">eve::lighting_editing::EnvironmentRuntimeApplier::applyWeather()</a>, <a class="el" href="Destruction_8cpp_source.html#l00066">eve::physics::Destruction::assetFromJsonScript()</a>, <a class="el" href="OceanGpuSpectrum_8cpp_source.html#l00251">eve::fluids::OceanGpuSpectrum::band()</a>, <a class="el" href="RpgDialect_8cpp_source.html#l00658">eve::rpg::RpgStorySession::begin()</a>, <a class="el" href="OceanGpuSpectrum_8cpp_source.html#l00079">eve::fluids::OceanGpuSpectrumBuilder::build()</a>, <a class="el" href="OceanGpuSpectrum_8cpp_source.html#l00270">eve::fluids::OceanGpuReadbackBuilder::build()</a>, <a class="el" href="AnimationClipRuntime_8cpp_source.html#l00008">eve::animation_editing::AnimationClipRuntimeBuilder::build()</a>, <a class="el" href="DecalGizmo_8cpp_source.html#l00007">eve::decal_editing::DecalGizmoPreviewService::build()</a>, <a class="el" href="EditorUiSkinPreview_8cpp_source.html#l00023">eve::editor::UiSkinPreviewPlanner::build()</a>, <a class="el" href="UiPreview_8cpp_source.html#l00015">eve::ui_editing::UiDocumentPreviewService::build()</a>, <a class="el" href="BehaviorGraph_8cpp_source.html#l00016">eve::npc_ai_editing::BehaviorGraphDomain::canConnect()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l01390">eve::pixelworld::PixelWorld::chunkDiagnostics()</a>, <a class="el" href="ProfilerModel_8cpp_source.html#l00138">eve::profiler_editing::EditorProfilerCollector::collect()</a>, <a class="el" href="AnimationGraph_8cpp_source.html#l00090">eve::animation_editing::AnimationStateGraphDomain::compile()</a>, <a class="el" href="DialogueGraph_8cpp_source.html#l00106">eve::dialogue_editing::DialogueGraphDomain::compile()</a>, <a class="el" href="BehaviorGraph_8cpp_source.html#l00032">eve::npc_ai_editing::BehaviorGraphDomain::compile()</a>, <a class="el" href="ScriptCompiler_8cpp_source.html#l00742">eve::script::ScriptCompiler::compileBuffer()</a>, <a class="el" href="DnutCompiler_8cpp_source.html#l00723">eve::dnut::compileDnut()</a>, <a class="el" href="RPGBalance_8cpp_source.html#l00423">eve::rpg::balance::RPGBalanceSuite::configure()</a>, <a class="el" href="Destruction_8cpp_source.html#l00076">eve::physics::Destruction::createInstanceScript()</a>, <a class="el" href="DestructionFx_8cpp_source.html#l00032">eve::physics::DestructionFx::createRendererScript()</a>, <a class="el" href="Status_8cpp_source.html#l00038">eve::Status::describe()</a>, <a class="el" href="ProductionAdvanced_8cpp_source.html#l00209">eve::production::WorkQueue::diagnose()</a>, <a class="el" href="EditingResult_8h_source.html#l00038">eve::editing::diagnosticRule()</a>, <a class="el" href="PropertyAccess_8h_source.html#l00125">eve::property_access::diagnosticRule()</a>, <a class="el" href="EditorResultProjection_8h_source.html#l00011">eve::editor::editorRuleFrom()</a>, <a class="el" href="vehicle_2ContainerAdapters_8cpp_source.html#l00309">eve::vehicle::VehicleSeatContainerAdapter::enter()</a>, <a class="el" href="building_2ContainerAdapters_8cpp_source.html#l00293">eve::building::BuildingGarrisonContainerAdapter::enter()</a>, <a class="el" href="DialogueState_8cpp_source.html#l00329">eve::dialogue::DialogueStateContext::evaluate()</a>, <a class="el" href="building_2ContainerAdapters_8cpp_source.html#l00361">eve::building::BuildingGarrisonContainerAdapter::exit()</a>, <a class="el" href="vehicle_2ContainerAdapters_8cpp_source.html#l00367">eve::vehicle::VehicleSeatContainerAdapter::exit()</a>, <a class="el" href="Result_8h_source.html#l00204">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Result_8h_source.html#l00484">eve::Result&lt; void &gt;::failure()</a>, <a class="el" href="Status_8cpp_source.html#l00033">eve::Status::failure()</a>, <a class="el" href="Status_8cpp_source.html#l00028">eve::Status::failure()</a>, <a class="el" href="Uri_8cpp_source.html#l00177">eve::ResourceUri::fromParts()</a>, <a class="el" href="devtools_2LanguageServer_8cpp_source.html#l01035">eve::dev::LanguageServer::handleMessage()</a>, <a class="el" href="DnutLexer_8cpp_source.html#l00232">eve::dnut::hasErrors()</a>, <a class="el" href="EditorPrefab_8cpp_source.html#l00289">eve::editor::ScenePrefabService::inspectDependencies()</a>, <a class="el" href="ConversationToolchain_8cpp_source.html#l00016">eve::dialogue::lintConversationWorkspace()</a>, <a class="el" href="AudioEffects_8cpp_source.html#l00197">eve::audio_editing::AudioEffectChainTarget::loadSnapshot()</a>, <a class="el" href="CrowdDocument_8cpp_source.html#l00296">eve::crowd_editing::CrowdDocumentTarget::loadSnapshot()</a>, <a class="el" href="AudioEffects_8cpp_source.html#l00225">eve::audio_editing::AudioEffectChainTarget::makeAssignToBus()</a>, <a class="el" href="RPGBalance_8cpp_source.html#l00445">eve::rpg::balance::RPGBalanceSuite::measure()</a>, <a class="el" href="CaveGenerationMesh_8cpp_source.html#l00005">eve::procgen::cave_detail::State::mesh()</a>, <a class="el" href="Destruction_8cpp_source.html#l00056">eve::physics::Destruction::newClusterPillarFixtureScript()</a>, <a class="el" href="Rope_8cpp_source.html#l00171">eve::physics::Rope::newRope3DFromJsonScript()</a>, <a class="el" href="RealtimeFog_8cpp_source.html#l00043">eve::graphics::fog::RealtimeFog::newSystemScript()</a>, <a class="el" href="Destruction_8cpp_source.html#l00046">eve::physics::Destruction::newWeldedBoxesFixtureScript()</a>, <a class="el" href="Uri_8cpp_source.html#l00168">eve::ResourceUri::parse()</a>, <a class="el" href="DnutParser_8cpp_source.html#l00308">eve::dialogue::parseDnutDocument()</a>, <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00144">eve::dev::project_index::project()</a>, <a class="el" href="SquirrelBinding_8cpp_source.html#l00456">eve::script::projectDiagnostic()</a>, <a class="el" href="AudioEffects_8cpp_source.html#l00240">eve::audio_editing::AudioEffectChainPublisher::publish()</a>, <a class="el" href="BiomeRuntime_8cpp_source.html#l00057">eve::biome_editing::BiomeDocumentRuntime::publish()</a>, <a class="el" href="CameraRuntime_8cpp_source.html#l00015">eve::camera_editing::CameraDocumentRuntime::publish()</a>, <a class="el" href="DecalRuntime_8cpp_source.html#l00031">eve::decal_editing::DecalRuntimeBinding::publish()</a>, <a class="el" href="modules_2definitions_2editing_2DefinitionRuntime_8cpp_source.html#l00009">eve::definitions_editing::DefinitionRuntimePublisher::publish()</a>, <a class="el" href="HouseGenRuntime_8cpp_source.html#l00015">eve::housegen_editing::HouseGenPreviewRuntime::publish()</a>, <a class="el" href="EditorAssetDatabase_8cpp_source.html#l00186">eve::editor::ImportCoordinator::publish()</a>, <a class="el" href="SquirrelBinding_8cpp_source.html#l00439">eve::script::pushValue()</a>, <a class="el" href="EditorMaterialPreview_8cpp_source.html#l00032">eve::editor::MaterialPreviewService::render()</a>, <a class="el" href="RpgDialect_8cpp_source.html#l00553">eve::rpg::RpgStoryCatalogue::replaceFromDnutStrict()</a>, <a class="el" href="graphics_2ArtifactProvider_8cpp_source.html#l00389">eve::graphics::GraphicsArtifactProvider::restoreState()</a>, <a class="el" href="RpgDialect_8cpp_source.html#l00790">eve::rpg::RpgStorySession::restoreState()</a>, <a class="el" href="RpgDialect_8cpp_source.html#l00744">eve::rpg::RpgStorySession::resume()</a>, <a class="el" href="RpgDialect_8cpp_source.html#l00731">eve::rpg::RpgStorySession::select()</a>, <a class="el" href="MaterialEditor_8cpp_source.html#l00057">eve::material_editor::MaterialEditor::setProperties()</a>, <a class="el" href="EquipmentUpgrade_8cpp_source.html#l00380">eve::rpg::EquipmentUpgrade::settle()</a>, <a class="el" href="Crafting_8cpp_source.html#l00337">eve::rpg::Crafting::settle()</a>, <a class="el" href="PlatformPluginRuntime_8cpp_source.html#l00238">eve::cmd::plugin::PlatformPluginRuntime::snapshot()</a>, <a class="el" href="SequenceRuntime_8cpp_source.html#l00147">eve::dnut::SequenceRuntime::start()</a>, <a class="el" href="OceanGpuSpectrum_8cpp_source.html#l00143">eve::fluids::OceanGpuFrameBuilder::submit()</a>, <a class="el" href="RPGBalance_8cpp_source.html#l00434">eve::rpg::balance::RPGBalanceSuite::targets()</a>, <a class="el" href="EnvironmentQuery_8cpp_source.html#l00433">eve::sensing::EnvironmentTrace::toValue()</a>, <a class="el" href="AvatarTarget_8cpp_source.html#l00383">eve::avatar_editing::AvatarDocumentTarget::validate()</a>, <a class="el" href="DecalTarget_8cpp_source.html#l00088">eve::decal_editing::DecalDocumentTarget::validate()</a>, <a class="el" href="BiomeTarget_8cpp_source.html#l00350">eve::biome_editing::BiomeDocumentTarget::validate()</a>, <a class="el" href="ProcgenScriptTarget_8cpp_source.html#l00425">eve::procgen_editing::ProcgenScriptDocumentTarget::validate()</a>, <a class="el" href="TextureRecipeTarget_8cpp_source.html#l00150">eve::procgen_editing::TextureRecipeTarget::validate()</a>, <a class="el" href="UiTheme_8cpp_source.html#l00156">eve::ui_editing::UiThemeCatalogTarget::validate()</a>, <a class="el" href="ScriptCompiler_8cpp_source.html#l00784">eve::script::ScriptCompiler::validateProjectConfig()</a> , 以及 <a class="el" href="SquirrelBinding_8cpp_source.html#l00412">eve::script::valueFromSquirrel()</a>.</p>
+
+</div>
+</div>
+<a id="a7a993131c9ab1a8b1e0bd06f6993cb0b" name="a7a993131c9ab1a8b1e0bd06f6993cb0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a993131c9ab1a8b1e0bd06f6993cb0b">&#9670;&#160;</a></span>hash</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string hash</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00394">394</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Identity_8cpp_source.html#l00173">eve::detail::childUuidBytes()</a>, <a class="el" href="PluginProject_8cpp_source.html#l00602">eve::cmd::plugin::configure()</a>, <a class="el" href="PixelMaterial_8cpp_source.html#l00038">eve::pixelworld::MaterialCatalog::create()</a>, <a class="el" href="CaveMixingCorrosion_8cpp_source.html#l00034">eve::procgen::createCaveMixingSites()</a>, <a class="el" href="PointSet_8cpp_source.html#l00460">eve::procgen::deriveSeed()</a>, <a class="el" href="PointDelta_8cpp_source.html#l00140">eve::procgen::fingerprintPointSet()</a>, <a class="el" href="GameplayTag_8cpp_source.html#l00044">eve::tags::gameplayTagId()</a>, <a class="el" href="TextureRecipeTarget_8cpp_source.html#l00223">eve::procgen_editing::TextureRecipePreviewRuntime::generate()</a>, <a class="el" href="SkyProceduralAsset_8cpp_source.html#l00064">eve::graphics::SkyWispsAsset::generate()</a>, <a class="el" href="HexTerrain_8cpp_source.html#l00373">eve::procgen::generateHexTerrainMesh()</a>, <a class="el" href="PixelWorldGeneration_8cpp_source.html#l00081">eve::pixelworld::generatePixelWorld()</a>, <a class="el" href="DataModule_8cpp_source.html#l00227">eve::data::hash()</a>, <a class="el" href="DataModule_8cpp_source.html#l00222">eve::data::hash()</a>, <a class="el" href="DataModule_8cpp_source.html#l00234">eve::data::hash()</a>, <a class="el" href="PluginProject_8cpp_source.html#l00629">eve::cmd::plugin::inspect()</a>, <a class="el" href="PluginProject_8cpp_source.html#l00537">eve::cmd::plugin::install()</a>, <a class="el" href="CaveGeometry_8cpp_source.html#l00102">eve::procgen::cave_detail::latticeNoise()</a>, <a class="el" href="SkyWispsAsset_8cpp_source.html#l00071">eve::graphics::SkyWispsAsset::load()</a>, <a class="el" href="ClimbingInput_8cpp_source.html#l00483">eve::climbing::makeClimbingCandidateKey()</a>, <a class="el" href="common_2Snapshot_8cpp_source.html#l00103">eve::makeSnapshotEnvelope()</a>, <a class="el" href="TexturePagePackage_8cpp_source.html#l00049">eve::graphics::TexturePagePackage::open()</a>, <a class="el" href="CaveGenerationState_8h_source.html#l00131">eve::procgen::cave_detail::EdgeKeyHash::operator()()</a>, <a class="el" href="Package_8cpp_source.html#l00378">eve::cmd::Cmdline::Package()</a>, <a class="el" href="PointSetAttributeOps_8cpp_source.html#l00630">eve::procgen::partitionPointAttribute()</a>, <a class="el" href="ModelRenderer_8cpp_source.html#l00431">eve::model3d::prepareFoliageDeformation()</a>, <a class="el" href="PluginProject_8cpp_source.html#l00703">eve::cmd::plugin::prepareRuntimePlugins()</a>, <a class="el" href="TexturePagePackage_8cpp_source.html#l00137">eve::graphics::TexturePagePackage::readPage()</a>, <a class="el" href="CrowdContactSolver_8cpp_source.html#l00004">eve::crowd::Crowd::Impl::resolveOverlapsPass()</a>, <a class="el" href="HexFeatures_8cpp_source.html#l00582">eve::hexmap::HexHashGrid::sample()</a>, <a class="el" href="CavePlucking_8cpp_source.html#l00026">eve::procgen::sampleCaveFloodPlucking()</a>, <a class="el" href="EditorDiskAssetCatalog_8cpp_source.html#l00078">eve::editor::DiskAssetCatalog::scan()</a>, <a class="el" href="PluginProject_8cpp_source.html#l00788">eve::cmd::plugin::stageRuntimePlugins()</a>, <a class="el" href="IncrementalBuild_8cpp_source.html#l00160">eve::procgen::IncrementalBuildExecutor::update()</a> , 以及 <a class="el" href="EditorDiskAssetCatalog_8cpp_source.html#l00343">eve::editor::AutosaveService::writeDraft()</a>.</p>
+
+</div>
+</div>
+<a id="afd0d68c6d31ff249f3ae8662162663c3" name="afd0d68c6d31ff249f3ae8662162663c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd0d68c6d31ff249f3ae8662162663c3">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00395">395</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a492aada9f46abbe067afe0501844a5fb" name="a492aada9f46abbe067afe0501844a5fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a492aada9f46abbe067afe0501844a5fb">&#9670;&#160;</a></span>manifest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Value manifest</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00393">393</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ImportCommon_8h_source.html#l00031">eve::asset_import::detail::baseManifest()</a>, <a class="el" href="EvaArchive_8cpp_source.html#l00408">eve::asset::buildEvaArchive()</a>, <a class="el" href="SkyWispsAsset_8cpp_source.html#l00071">eve::graphics::SkyWispsAsset::load()</a>, <a class="el" href="StructuredModelCommon_8cpp_source.html#l00044">eve::asset_import::structured_detail::packageModel()</a>, <a class="el" href="EvaArchive_8cpp_source.html#l00505">eve::asset::parseEvaArchive()</a>, <a class="el" href="EvaManifest_8cpp_source.html#l00132">eve::asset::parseEvaManifest()</a>, <a class="el" href="TerrainImporter_8cpp_source.html#l00048">eve::asset_import::prepareCanonicalTerrainImport()</a>, <a class="el" href="GtsTerrainLodPackage_8cpp_source.html#l00014">eve::asset_procgen::prepareGtsTerrainLodPackage()</a>, <a class="el" href="ImageImporter_8cpp_source.html#l00080">eve::asset_import::prepareImageImport()</a>, <a class="el" href="LegacyAnimationImporter_8cpp_source.html#l00218">eve::asset_import::prepareLegacyAnimationImport()</a>, <a class="el" href="MeshVfxPackage_8cpp_source.html#l00009">eve::asset_stylize::prepareMeshVfxPackage()</a>, <a class="el" href="ShaderImporter_8cpp_source.html#l00006">eve::asset_import::prepareShaderImport()</a>, <a class="el" href="UnityCollection_8cpp_source.html#l00101">eve::asset_import::prepareUnityCollection()</a>, <a class="el" href="UnityFbx_8cpp_source.html#l00232">eve::asset_import::prepareUnityFbx()</a>, <a class="el" href="UnityNativeVolumeTexture_8cpp_source.html#l00046">eve::asset_import::prepareUnityNativeVolumeTexture()</a>, <a class="el" href="UnityImporter_8cpp_source.html#l00760">eve::asset_import::prepareUnityPrefab()</a>, <a class="el" href="UnityImporter_8cpp_source.html#l00771">eve::asset_import::prepareUnityProjectImport()</a>, <a class="el" href="UnitySpriteAnimation_8cpp_source.html#l00079">eve::asset_import::prepareUnitySpriteAnimation()</a>, <a class="el" href="VegetationConversionImport_8cpp_source.html#l00201">eve::asset_import::prepareUnityVegetationConversionBatch()</a>, <a class="el" href="VegetationConversionImport_8cpp_source.html#l00122">eve::asset_import::prepareUnityVegetationConversionImport()</a>, <a class="el" href="UnityVegetationScene_8cpp_source.html#l01193">eve::asset_import::prepareUnityVegetationMaterial()</a>, <a class="el" href="UnityVegetationPreset_8cpp_source.html#l00106">eve::asset_import::prepareUnityVegetationPreset()</a>, <a class="el" href="UnityVegetationScene_8cpp_source.html#l00677">eve::asset_import::prepareUnityVegetationScene()</a>, <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00144">eve::dev::project_index::project()</a>, <a class="el" href="EditorPropertyPresenter_8cpp_source.html#l00119">eve::editor::RuntimeEditorPublisher::publish()</a>, <a class="el" href="AssetPackageStore_8cpp_source.html#l00134">eve::asset::AtomicAssetPackageStore::publishEva()</a>, <a class="el" href="EvaAssetDatabaseProjection_8cpp_source.html#l00024">eve::editor::publishEvaAssetProjection()</a>, <a class="el" href="EvaManifest_8cpp_source.html#l00321">eve::asset::serializeEvaManifest()</a>, <a class="el" href="AssetCooker_8cpp_source.html#l00355">eve::asset::validateEvaDependencies()</a>, <a class="el" href="ActionGuideExport_8cpp_source.html#l00089">eve::dev::writeActionGuideArtifactPack()</a> , 以及 <a class="el" href="ActionGuideIngestIO_8cpp_source.html#l00197">eve::dev::writeActionGuideIngestPack()</a>.</p>
+
+</div>
+</div>
+<a id="a728b969e374aba4020e39aea7e02e64f" name="a728b969e374aba4020e39aea7e02e64f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a728b969e374aba4020e39aea7e02e64f">&#9670;&#160;</a></span>version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string version</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PluginProject_8cpp_source.html">PluginProject.cpp</a> 第 <a class="el" href="PluginProject_8cpp_source.html#l00396">396</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ModuleAssembly_8cpp_source.html#l00177">eve::procgen::ModuleAssemblyPlan::applyConfigJson()</a>, <a class="el" href="ScriptComponentPayloadProvider_8cpp_source.html#l00161">eve::scene_editor::ScriptComponentOperationTarget::applyDomainOperation()</a>, <a class="el" href="ProjectIndexAutomatic_8cpp_source.html#l00536">eve::dev::project_index::automaticGraph()</a>, <a class="el" href="ScriptComponentPayloadProvider_8cpp_source.html#l00121">eve::scene_editor::ScriptComponentOperationTarget::bind()</a>, <a class="el" href="DialogueGraphRuntime_8cpp_source.html#l00020">eve::dialogue_editing::DialogueGraphRuntimeBuilder::build()</a>, <a class="el" href="DialogueGraph_8cpp_source.html#l00106">eve::dialogue_editing::DialogueGraphDomain::compile()</a>, <a class="el" href="SettlementRuleJson_8cpp_source.html#l00173">eve::settlement::SettlementRuleSet::configureJson()</a>, <a class="el" href="CanonicalImageCook_8cpp_source.html#l00163">eve::asset::cookCanonicalImageRgba8()</a>, <a class="el" href="CanonicalMeshEncode_8cpp_source.html#l00121">eve::asset::cookCanonicalPcgGraph()</a>, <a class="el" href="CanonicalMeshEncode_8cpp_source.html#l00246">eve::asset::cookCanonicalVolumeTextureRgba8()</a>, <a class="el" href="SpriteAnimation_8cpp_source.html#l00023">eve::asset::SpriteAnimationClip::decode()</a>, <a class="el" href="SkyProfile_8cpp_source.html#l00082">eve::daynight::SkyProfile::decode()</a>, <a class="el" href="AbilityAsset_8cpp_source.html#l00385">eve::action::decodeAbilityAsset()</a>, <a class="el" href="ActionGuideIngest_8cpp_source.html#l00059">eve::decodeActionGuideCandidateMeta()</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00524">eve::decodeActionGuidePack()</a>, <a class="el" href="ClimbingAnchorGraph_8cpp_source.html#l00311">eve::climbing::decodeClimbingAnchorGraphDefinition()</a>, <a class="el" href="ControlRigCodec_8cpp_source.html#l00222">eve::animation::decodeControlRig()</a>, <a class="el" href="PixelMaterialCatalogCodec_8cpp_source.html#l00173">eve::pixelworld::decodeMaterialCatalogJson()</a>, <a class="el" href="OceanSpectrumCodec_8cpp_source.html#l00029">eve::fluids::decodeOceanSpectrumSettings()</a>, <a class="el" href="SdfField3D_8cpp_source.html#l00054">eve::decodeSdfField3DBlob()</a>, <a class="el" href="TerrainDocumentCodec_8cpp_source.html#l00073">eve::heightmap_target::decodeTerrainDocument()</a>, <a class="el" href="VolumeFluidCodec_8cpp_source.html#l00481">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="VolumeFluidCodec_8cpp_source.html#l00354">eve::fluids::decodeVolumeFluidEmission()</a>, <a class="el" href="VolumeFluidCodec_8cpp_source.html#l00317">eve::fluids::decodeVolumeFluidEmitterCheckpoint()</a>, <a class="el" href="RuntimeGenerationAsset_8cpp_source.html#l00067">eve::procgen::RuntimeGeneration::deserializeCell()</a>, <a class="el" href="PointGraphAsset_8cpp_source.html#l00096">eve::procgen::PointGraph::deserializeDefinition()</a>, <a class="el" href="BuildLayerStack_8cpp_source.html#l00215">eve::procgen::BuildLayerStack::deserializeDefinition()</a>, <a class="el" href="GridGraph_8cpp_source.html#l00581">eve::procgen::GridGraph::deserializeDefinition()</a>, <a class="el" href="MeshGraph_8cpp_source.html#l00336">eve::procgen::MeshGraph::deserializeDefinition()</a>, <a class="el" href="BuildLayerStack_8cpp_source.html#l00614">eve::procgen::ObjectBuildLayer::deserializeDefinition()</a>, <a class="el" href="RTSReplay_8cpp_source.html#l00278">eve::rts::RTSCommandLog::exportText()</a>, <a class="el" href="ECS_8cpp_source.html#l01589">eve::exposeECS()</a>, <a class="el" href="ECS_8cpp_source.html#l01549">eve::findScriptComponent()</a>, <a class="el" href="HouseComponentLibrary_8cpp_source.html#l00605">eve::housegen::HouseLayout::fromJson()</a>, <a class="el" href="AttackVfxRecipe_8cpp_source.html#l00569">eve::stylize::AttackVfxRecipe::fromJson()</a>, <a class="el" href="MeshVfxAsset_8cpp_source.html#l00273">eve::stylize::MeshVfxAsset::fromJson()</a>, <a class="el" href="ClothModel_8cpp_source.html#l00311">eve::physics::ClothModel::fromValue()</a>, <a class="el" href="FractureRecipe_8cpp_source.html#l00250">eve::physics::FractureRecipe::fromValue()</a>, <a class="el" href="GeometryCollectionAsset_8cpp_source.html#l00277">eve::physics::GeometryCollectionAsset::fromValue()</a>, <a class="el" href="GeometryCollectionSnapshot_8cpp_source.html#l00243">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="SoftBody3DDefinition_8cpp_source.html#l00208">eve::physics::SoftBody3DDefinition::fromValue()</a>, <a class="el" href="SoftBody3D_8cpp_source.html#l00602">eve::physics::SoftBodyModelDefinition::fromValue()</a>, <a class="el" href="SceneLocalRegion_8cpp_source.html#l00004">eve::SceneLocalRegion::fromValue()</a>, <a class="el" href="ActionTimeline_8cpp_source.html#l00475">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="ActionPreviewProfile_8cpp_source.html#l00127">eve::editor::ActionPreviewProfile::fromValue()</a>, <a class="el" href="ProceduralBoneConfig_8cpp_source.html#l00041">eve::animation::DynamicBoneConfig::fromValue()</a>, <a class="el" href="GameplayTag_8cpp_source.html#l00117">eve::tags::GameplayTagRegistry::fromValue()</a>, <a class="el" href="map_2ArtifactProvider_8cpp_source.html#l00044">eve::map::hasSupportedVersion()</a>, <a class="el" href="scene_2ArtifactProvider_8cpp_source.html#l00053">eve::scene::hasSupportedVersion()</a>, <a class="el" href="Schema_8cpp_source.html#l00292">eve::schema::Schema::hasVersion()</a>, <a class="el" href="EditorProjectSettings_8cpp_source.html#l00237">eve::editor::importerSettingsSchema()</a>, <a class="el" href="RTSReplay_8cpp_source.html#l00330">eve::rts::RTSCommandLog::importText()</a>, <a class="el" href="PolicyRegistry_8cpp_source.html#l00209">eve::policyregistry::PolicyRegistry::insert()</a>, <a class="el" href="Definitions_8cpp_source.html#l00257">eve::definitions::DefinitionRegistry::insert()</a>, <a class="el" href="EvpackPointGraphLoader_8cpp_source.html#l00018">eve::asset_procgen::EvpackPointGraphLoader::load()</a>, <a class="el" href="EvpackInstanceSetLoader_8cpp_source.html#l00030">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="EvpackTerrainMaterialLoader_8cpp_source.html#l00076">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp_source.html#l00056">eve::asset_scene::EvpackSceneTemplateLoader::load()</a>, <a class="el" href="EvpackTerrainLoader_8cpp_source.html#l00036">eve::asset_procgen::EvpackTerrainLoader::load()</a>, <a class="el" href="SparseVolumeTexture_8cpp_source.html#l00138">eve::graphics::SparseVolumeTexture::load()</a>, <a class="el" href="CollapseAnimation_8cpp_source.html#l00155">eve::physics::CollapseAnimation::load()</a>, <a class="el" href="RigidPoseTrackFile_8cpp_source.html#l00062">eve::physics::RigidPoseTrack::load()</a>, <a class="el" href="CollapseDust_8cpp_source.html#l00122">eve::physics::CollapseDust::load()</a>, <a class="el" href="HexSerializer_8cpp_source.html#l00197">eve::hexmap::loadHexMap()</a>, <a class="el" href="AvatarTarget_8cpp_source.html#l00496">eve::avatar_editing::AvatarDocumentTarget::loadSnapshot()</a>, <a class="el" href="Hd2dTarget_8cpp_source.html#l00298">eve::hd2d_editing::Hd2dDocumentTarget::loadSnapshot()</a>, <a class="el" href="BiomeTarget_8cpp_source.html#l00457">eve::biome_editing::BiomeDocumentTarget::loadSnapshot()</a>, <a class="el" href="ProcgenScriptTarget_8cpp_source.html#l00491">eve::procgen_editing::ProcgenScriptDocumentTarget::loadSnapshot()</a>, <a class="el" href="TextureRecipeTarget_8cpp_source.html#l00207">eve::procgen_editing::TextureRecipeTarget::loadSnapshot()</a>, <a class="el" href="VoxelCatalog_8cpp_source.html#l00585">eve::voxel_editing::VoxelCatalogTarget::loadSnapshot()</a>, <a class="el" href="VoxelPaletteTarget_8cpp_source.html#l00276">eve::voxel_editing::VoxelPaletteTarget::loadSnapshot()</a>, <a class="el" href="AnimationClip_8cpp_source.html#l00372">eve::animation_editing::AnimationClipDocumentTarget::loadSnapshot()</a>, <a class="el" href="ArchSpaceTarget_8cpp_source.html#l00597">eve::archspace_editing::ArchSpaceDocumentTarget::loadSnapshot()</a>, <a class="el" href="AudioEffects_8cpp_source.html#l00197">eve::audio_editing::AudioEffectChainTarget::loadSnapshot()</a>, <a class="el" href="AudioSerialization_8cpp_source.html#l00027">eve::audio_editing::AudioSourceTarget::loadSnapshot()</a>, <a class="el" href="AudioMixerTarget_8cpp_source.html#l00197">eve::audio_editing::AudioMixerTarget::loadSnapshot()</a>, <a class="el" href="CameraTarget_8cpp_source.html#l00205">eve::camera_editing::CameraDocumentTarget::loadSnapshot()</a>, <a class="el" href="CrowdDocument_8cpp_source.html#l00296">eve::crowd_editing::CrowdDocumentTarget::loadSnapshot()</a>, <a class="el" href="DecalTarget_8cpp_source.html#l00097">eve::decal_editing::DecalDocumentTarget::loadSnapshot()</a>, <a class="el" href="DefinitionTarget_8cpp_source.html#l00167">eve::definitions_editing::DefinitionDocument::loadSnapshot()</a>, <a class="el" href="EditorCurveDocument_8cpp_source.html#l00219">eve::editor::EditorCurveDocument::loadSnapshot()</a>, <a class="el" href="EditorPluginPermissions_8cpp_source.html#l00134">eve::editor::PluginPermissionTarget::loadSnapshot()</a>, <a class="el" href="EditorProjectSettings_8cpp_source.html#l00186">eve::editor::ProjectSettingsTarget::loadSnapshot()</a>, <a class="el" href="FluidTarget_8cpp_source.html#l00248">eve::fluids_editing::FluidSimulationTarget::loadSnapshot()</a>, <a class="el" href="SurfaceFluidTarget_8cpp_source.html#l00264">eve::fluids_editing::SurfaceFluidTarget::loadSnapshot()</a>, <a class="el" href="VolumeFluidTarget_8cpp_source.html#l00258">eve::fluids_editing::VolumeFluidTarget::loadSnapshot()</a>, <a class="el" href="LightingTarget_8cpp_source.html#l00215">eve::lighting_editing::LightingPropertyTargetBase::loadSnapshot()</a>, <a class="el" href="MaterialTarget_8cpp_source.html#l00167">eve::material_editing::MaterialDocumentTarget::loadSnapshot()</a>, <a class="el" href="LocalizationDocument_8cpp_source.html#l00147">eve::localization_editing::LocalizationDocument::loadSnapshot()</a>, <a class="el" href="MapDocument_8cpp_source.html#l00660">eve::map_editing::MapDocumentTarget::loadSnapshot()</a>, <a class="el" href="PhysicsSerialization_8cpp_source.html#l00027">eve::physics_editing::PhysicsColliderTarget::loadSnapshot()</a>, <a class="el" href="HouseGenTarget_8cpp_source.html#l00540">eve::housegen_editing::HouseGenDocumentTarget::loadSnapshot()</a>, <a class="el" href="RoadNetworkEditTarget_8cpp_source.html#l00675">eve::procgen_editing::RoadNetworkEditTarget::loadSnapshot()</a>, <a class="el" href="SplinePathBinder_8cpp_source.html#l00128">eve::procgen_editing::SplinePathBinder::loadSnapshot()</a>, <a class="el" href="SplinePathDocument_8cpp_source.html#l00565">eve::procgen_editing::SplinePathDocument::loadSnapshot()</a>, <a class="el" href="SocialDocument_8cpp_source.html#l00226">eve::social_editing::SocialDocumentTarget::loadSnapshot()</a>, <a class="el" href="SpriteStackTarget_8cpp_source.html#l00329">eve::spritestack_editing::SpriteStackDocumentTarget::loadSnapshot()</a>, <a class="el" href="MeshVfxTarget_8cpp_source.html#l00167">eve::stylize_editing::MeshVfxAssetTarget::loadSnapshot()</a>, <a class="el" href="StylizeTarget_8cpp_source.html#l00301">eve::stylize_editing::StylizeRecipeTarget::loadSnapshot()</a>, <a class="el" href="UiDocumentSerialization_8cpp_source.html#l00281">eve::ui_editing::UiDocumentTarget::loadSnapshot()</a>, <a class="el" href="UiTheme_8cpp_source.html#l00318">eve::ui_editing::UiThemeCatalogTarget::loadSnapshot()</a>, <a class="el" href="VirtualGeometryTarget_8cpp_source.html#l00263">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::loadSnapshot()</a>, <a class="el" href="UI_8cpp_source.html#l01769">eve::ui::UI::loadTreeJson()</a>, <a class="el" href="SceneAuthoringDocument_8cpp_source.html#l00128">eve::scene_editing::SceneAuthoringDocumentTarget::makeRestore()</a>, <a class="el" href="ConversationPersistence_8cpp_source.html#l00128">eve::dialogue::ConversationSaveMigrations::migrate()</a>, <a class="el" href="StructuredModelCommon_8cpp_source.html#l00044">eve::asset_import::structured_detail::packageModel()</a>, <a class="el" href="OnnxQuant_8cpp_source.html#l00525">eve::tensor::onnx_detail::parse()</a>, <a class="el" href="EvaManifest_8cpp_source.html#l00132">eve::asset::parseEvaManifest()</a>, <a class="el" href="PlayTrace_8cpp_source.html#l00063">eve::dev::parsePlayTrace()</a>, <a class="el" href="common_2Snapshot_8cpp_source.html#l00136">eve::parseSnapshotEnvelopeValue()</a>, <a class="el" href="RoadGeometrySources_8cpp_source.html#l00088">eve::procgen::road::PreparedRoadGeometrySources::prepare()</a>, <a class="el" href="SceneVisibility_8cpp_source.html#l00079">eve::graphics::SceneVisibilityQuery::prepare()</a>, <a class="el" href="GltfImporter_8cpp_source.html#l00205">eve::asset_import::prepareGltfImport()</a>, <a class="el" href="RoadPresetDocument_8cpp_source.html#l00679">eve::procgen_editing::RoadPresetDocument::prepareRestore()</a>, <a class="el" href="InventorySaveSession_8cpp_source.html#l00197">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="UnityNativeMesh_8cpp_source.html#l00046">eve::asset_import::prepareUnityNativeMesh()</a>, <a class="el" href="UnrealImporter_8cpp_source.html#l00134">eve::asset_import::prepareUnrealM4Import()</a>, <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00144">eve::dev::project_index::project()</a>, <a class="el" href="CookedMaterial_8cpp_source.html#l00050">eve::asset_graphics::detail::readCookedMaterial()</a>, <a class="el" href="ScriptComponentStore_8cpp_source.html#l00088">eve::reconcileScriptComponentValues()</a>, <a class="el" href="Schema_8cpp_source.html#l00196">eve::schema::Schema::registerFromClass()</a>, <a class="el" href="PolicyRegistry_8cpp_source.html#l00229">eve::policyregistry::PolicyRegistry::replace()</a>, <a class="el" href="Definitions_8cpp_source.html#l00276">eve::definitions::DefinitionRegistry::replace()</a>, <a class="el" href="I18n_8cpp_source.html#l00283">eve::i18n::I18n::replaceBundleFromJson()</a>, <a class="el" href="RuleEngine_8cpp_source.html#l00125">eve::emergence::RuleEngine::replaceCatalogueJson()</a>, <a class="el" href="StoryEvent_8cpp_source.html#l00058">eve::rpg::StoryEventCatalogue::replaceFromJsonStrict()</a>, <a class="el" href="ClimbingSnapshot_8cpp_source.html#l00378">eve::climbing::ClimbingRuntime::restore()</a>, <a class="el" href="VegetationFieldCodec_8cpp_source.html#l00039">eve::graphics::VegetationField::restore()</a>, <a class="el" href="RoadTerrainWorkspaceCodec_8cpp_source.html#l00160">eve::procgen::road::RoadTerrainWorkspace::restore()</a>, <a class="el" href="CommandQueue_8cpp_source.html#l00476">eve::orders::CommandQueue::restore()</a>, <a class="el" href="ProductionPersistence_8cpp_source.html#l00268">eve::production::WorkQueue::restore()</a>, <a class="el" href="Decision_8cpp_source.html#l00337">eve::npc_ai::DecisionContext::restoreJson()</a>, <a class="el" href="PolicyRegistry_8cpp_source.html#l00445">eve::policyregistry::PolicyRegistry::restoreJson()</a>, <a class="el" href="GtsTerrainLodRuntime_8cpp_source.html#l01190">eve::procgen::GtsTerrainExportSettings::restoreJson()</a>, <a class="el" href="GtsTerrainLodRuntime_8cpp_source.html#l00595">eve::procgen::GtsTerrainMeshSettings::restoreJson()</a>, <a class="el" href="GtsTerrainLodRuntime_8cpp_source.html#l00669">eve::procgen::GtsTerrainLodSet::restoreJson()</a>, <a class="el" href="TerrainBiomePresetCodec_8cpp_source.html#l00042">eve::procgen::TerrainBiomePreset::restoreJson()</a>, <a class="el" href="TerrainGenerationSession_8cpp_source.html#l00507">eve::procgen::TerrainGenerationSession::restoreJson()</a>, <a class="el" href="TerrainSpawnPlanCodec_8cpp_source.html#l00371">eve::procgen::TerrainSpawnPlan::restoreJson()</a>, <a class="el" href="PcgPhotoModeValues_8cpp_source.html#l00142">eve::ui::PcgPhotoModeValues::restoreJson()</a>, <a class="el" href="FactStore_8cpp_source.html#l00280">eve::emergence::FactStore::restoreJson()</a>, <a class="el" href="RuleEngine_8cpp_source.html#l00562">eve::emergence::RuleEngine::restoreJson()</a>, <a class="el" href="LocationProfile_8cpp_source.html#l00184">eve::scene::LocationProfile::restoreJson()</a>, <a class="el" href="SceneEditorSession_8cpp_source.html#l00421">eve::scene_editor::SceneEditorSession::restorePhysicsPlacementColliderCacheJson()</a>, <a class="el" href="BiomeRuntime_8cpp_source.html#l00117">eve::biome_editing::BiomeDocumentRuntime::restoreRegion()</a>, <a class="el" href="RoadNetworkCodec_8cpp_source.html#l00070">eve::procgen::road::restoreRoadNetwork()</a>, <a class="el" href="ScriptComponentSnapshot_8cpp_source.html#l00093">eve::restoreScriptComponents()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l01554">eve::pixelworld::PixelWorld::restoreSnapshot()</a>, <a class="el" href="GameState_8cpp_source.html#l00149">eve::rpg::GameState::restoreSnapshotJson()</a>, <a class="el" href="Tracker_8cpp_source.html#l00082">eve::rpg::Tracker::restoreSnapshotJson()</a>, <a class="el" href="SequenceRuntime_8cpp_source.html#l00932">eve::dnut::SequenceRuntime::restoreState()</a>, <a class="el" href="GeneratedArtifact_8cpp_source.html#l01248">eve::procgen::ArtifactStore::restoreState()</a>, <a class="el" href="graphics_2ArtifactProvider_8cpp_source.html#l00389">eve::graphics::GraphicsArtifactProvider::restoreState()</a>, <a class="el" href="devtools_2Snapshot_8cpp_source.html#l00770">eve::dev::Snapshot::restoreState()</a>, <a class="el" href="cmdline_8cpp_source.html#l00043">eve::cmd::Cmdline::runArgs()</a>, <a class="el" href="ECS_8cpp_source.html#l01573">eve::scriptComponentDeclaredSchema()</a>, <a class="el" href="ScriptComponentSnapshot_8cpp_source.html#l00187">eve::scriptComponentInstancesOf()</a>, <a class="el" href="ConversationAuthoring_8cpp_source.html#l00087">eve::dialogue::ConversationDocument::setVersion()</a>, <a class="el" href="TacticsPersistence_8cpp_source.html#l01184">eve::tactics::TacticsPersistence::snapshot()</a>, <a class="el" href="ScriptComponentPayloadProvider_8cpp_source.html#l00278">eve::scene_editor::ScriptComponentPayloadProvider::validateComponent()</a>, <a class="el" href="Schema_8cpp_source.html#l00405">eve::schema::Schema::validateJsonVersioned()</a>, <a class="el" href="MapObjectContract_8cpp_source.html#l00113">eve::map::validateMapObjects()</a> , 以及 <a class="el" href="SchemaRegistry_8cpp_source.html#l00886">eve::schema::SchemaRegistry::versions()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

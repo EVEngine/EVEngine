@@ -1,0 +1,680 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::camera::CameraController2D类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1camera.html">camera</a></li><li class="navelem"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html">CameraController2D</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1camera_1_1CameraController2D-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::camera::CameraController2D类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Smooth 2D camera follow with a screen-space drag zone and optional level bounds.  
+ <a href="classeve_1_1camera_1_1CameraController2D.html#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="CameraController2D_8h_source.html">CameraController2D.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a0d5139c5de471e5968d530c24f35e222" id="r_a0d5139c5de471e5968d530c24f35e222"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a0d5139c5de471e5968d530c24f35e222">setCamera</a> (<a class="el" href="classeve_1_1graphics_1_1Camera2D.html">graphics::Camera2D</a> *camera)</td></tr>
+<tr class="memdesc:a0d5139c5de471e5968d530c24f35e222"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind an existing camera. @ownership The camera is borrowed. @lifetime The camera must remain valid until unbound or the controller is destroyed.  <br /></td></tr>
+<tr class="separator:a0d5139c5de471e5968d530c24f35e222"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07ad09fe32bb767bfd896d504beeae69" id="r_a07ad09fe32bb767bfd896d504beeae69"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a07ad09fe32bb767bfd896d504beeae69">setTarget</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a07ad09fe32bb767bfd896d504beeae69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the world-space point to follow.  <br /></td></tr>
+<tr class="separator:a07ad09fe32bb767bfd896d504beeae69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af04ce614a4bbd21229698c01d5ee345e" id="r_af04ce614a4bbd21229698c01d5ee345e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#af04ce614a4bbd21229698c01d5ee345e">setDragZone</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:af04ce614a4bbd21229698c01d5ee345e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the drag-zone half extents as fractions of the viewport half extents.  <br /></td></tr>
+<tr class="separator:af04ce614a4bbd21229698c01d5ee345e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43bf00cacaf94fc60ad729874993de79" id="r_a43bf00cacaf94fc60ad729874993de79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a43bf00cacaf94fc60ad729874993de79">setDamping</a> (float damping)</td></tr>
+<tr class="memdesc:a43bf00cacaf94fc60ad729874993de79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set follow damping per second. Zero follows immediately.  <br /></td></tr>
+<tr class="separator:a43bf00cacaf94fc60ad729874993de79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa1d3277b464230283ccac5192318a30" id="r_aaa1d3277b464230283ccac5192318a30"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#aaa1d3277b464230283ccac5192318a30">setBounds</a> (float minX, float minY, float maxX, float maxY)</td></tr>
+<tr class="memdesc:aaa1d3277b464230283ccac5192318a30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confine the visible viewport to this world-space rectangle.  <br /></td></tr>
+<tr class="separator:aaa1d3277b464230283ccac5192318a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4703d52d341f6e5a9a5c0302e583e5b6" id="r_a4703d52d341f6e5a9a5c0302e583e5b6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a4703d52d341f6e5a9a5c0302e583e5b6">clearBounds</a> ()</td></tr>
+<tr class="memdesc:a4703d52d341f6e5a9a5c0302e583e5b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove world bounds.  <br /></td></tr>
+<tr class="separator:a4703d52d341f6e5a9a5c0302e583e5b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f148ae983131aec07031673ef80fea7" id="r_a2f148ae983131aec07031673ef80fea7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a2f148ae983131aec07031673ef80fea7">setRoom</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, int <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>, float minX, float minY, float maxX, float maxY)</td></tr>
+<tr class="memdesc:a2f148ae983131aec07031673ef80fea7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assign viewport confinement while the target is inside a room.  <br /></td></tr>
+<tr class="separator:a2f148ae983131aec07031673ef80fea7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63c77111b3f3b59fb9e6b702e6707f9d" id="r_a63c77111b3f3b59fb9e6b702e6707f9d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a63c77111b3f3b59fb9e6b702e6707f9d">removeRoom</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a63c77111b3f3b59fb9e6b702e6707f9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a room definition.  <br /></td></tr>
+<tr class="separator:a63c77111b3f3b59fb9e6b702e6707f9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4039bb6c33693109051bda56473e4ea7" id="r_a4039bb6c33693109051bda56473e4ea7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a4039bb6c33693109051bda56473e4ea7">setRoomExitMargin</a> (float <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>)</td></tr>
+<tr class="memdesc:a4039bb6c33693109051bda56473e4ea7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the exit hysteresis in world units. Higher priority rooms still take over.  <br /></td></tr>
+<tr class="separator:a4039bb6c33693109051bda56473e4ea7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad418765dc84dcde4b5d498dc3c349add" id="r_ad418765dc84dcde4b5d498dc3c349add"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#ad418765dc84dcde4b5d498dc3c349add">getActiveRoom</a> () const</td></tr>
+<tr class="memdesc:ad418765dc84dcde4b5d498dc3c349add"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the active room identifier after camera evaluation.  <br /></td></tr>
+<tr class="separator:ad418765dc84dcde4b5d498dc3c349add"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59a61e310f2cf4b84d6be16eb5608920" id="r_a59a61e310f2cf4b84d6be16eb5608920"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a59a61e310f2cf4b84d6be16eb5608920">update</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, int <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, int <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>)</td></tr>
+<tr class="memdesc:a59a61e310f2cf4b84d6be16eb5608920"><td class="mdescLeft">&#160;</td><td class="mdescRight">Follow the target using the dimensions of the camera's drawable viewport.  <br /></td></tr>
+<tr class="separator:a59a61e310f2cf4b84d6be16eb5608920"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39491e7c022195b905d457cee35b7894" id="r_a39491e7c022195b905d457cee35b7894"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#a39491e7c022195b905d457cee35b7894">snap</a> (int <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, int <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>)</td></tr>
+<tr class="memdesc:a39491e7c022195b905d457cee35b7894"><td class="mdescLeft">&#160;</td><td class="mdescRight">Center on the target immediately, applying the current bounds.  <br /></td></tr>
+<tr class="separator:a39491e7c022195b905d457cee35b7894"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:af916db54728478d8fc04dccc04886cbc" id="r_af916db54728478d8fc04dccc04886cbc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1camera_1_1CameraController2D.html#af916db54728478d8fc04dccc04886cbc">expose</a> (ssq::Table &amp;table)</td></tr>
+<tr class="memdesc:af916db54728478d8fc04dccc04886cbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register script bindings.  <br /></td></tr>
+<tr class="separator:af916db54728478d8fc04dccc04886cbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Smooth 2D camera follow with a screen-space drag zone and optional level bounds. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8h_source.html">CameraController2D.h</a> 第 <a class="el" href="CameraController2D_8h_source.html#l00022">22</a> 行定义.</p>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="a4703d52d341f6e5a9a5c0302e583e5b6" name="a4703d52d341f6e5a9a5c0302e583e5b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4703d52d341f6e5a9a5c0302e583e5b6">&#9670;&#160;</a></span>clearBounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::camera::CameraController2D::clearBounds </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove world bounds. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00059">59</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="af916db54728478d8fc04dccc04886cbc" name="af916db54728478d8fc04dccc04886cbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af916db54728478d8fc04dccc04886cbc">&#9670;&#160;</a></span>expose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::camera::CameraController2D::expose </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Table &amp;&#160;</td>
+          <td class="paramname"><em>table</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register script bindings. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00147">147</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="CameraController2D_8cpp_source.html#l00059">clearBounds()</a>, <a class="el" href="MeshContactBlend_8cpp_source.html#l00043">distance</a>, <a class="el" href="OceanSprayBindings_8cpp_source.html#l00020">dt</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00091">getActiveRoom()</a>, <a class="el" href="ImageImporter_8cpp_source.html#l00014">height</a>, <a class="el" href="UdpLink_8cpp_source.html#l00059">ok</a>, <a class="el" href="Capability_8cpp_source.html#l00015">priority</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00075">removeRoom()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00049">setBounds()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00016">setCamera()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00034">setDamping()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00026">setDragZone()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00061">setRoom()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00082">setRoomExitMargin()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00018">setTarget()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00108">snap()</a>, <a class="el" href="CameraController2D_8cpp_source.html#l00106">update()</a>, <a class="el" href="ImageImporter_8cpp_source.html#l00013">width</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="ad418765dc84dcde4b5d498dc3c349add" name="ad418765dc84dcde4b5d498dc3c349add"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad418765dc84dcde4b5d498dc3c349add">&#9670;&#160;</a></span>getActiveRoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::camera::CameraController2D::getActiveRoom </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the active room identifier after camera evaluation. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00091">91</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a63c77111b3f3b59fb9e6b702e6707f9d" name="a63c77111b3f3b59fb9e6b702e6707f9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63c77111b3f3b59fb9e6b702e6707f9d">&#9670;&#160;</a></span>removeRoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::removeRoom </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove a room definition. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00075">75</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Diagnostic_8cpp_source.html#l00021">eve::Diagnostic::error()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp_source.html#l00017">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="PeerRoom_8cpp_source.html#l00028">room</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="aaa1d3277b464230283ccac5192318a30" name="aaa1d3277b464230283ccac5192318a30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa1d3277b464230283ccac5192318a30">&#9670;&#160;</a></span>setBounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::setBounds </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Confine the visible viewport to this world-space rectangle. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00049">49</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Diagnostic_8cpp_source.html#l00021">eve::Diagnostic::error()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a0d5139c5de471e5968d530c24f35e222" name="a0d5139c5de471e5968d530c24f35e222"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d5139c5de471e5968d530c24f35e222">&#9670;&#160;</a></span>setCamera()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::camera::CameraController2D::setCamera </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Camera2D.html">graphics::Camera2D</a> *&#160;</td>
+          <td class="paramname"><em>camera</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind an existing camera. @ownership The camera is borrowed. @lifetime The camera must remain valid until unbound or the controller is destroyed. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="GraphicsParticles_8cpp_source.html#l00062">camera</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a43bf00cacaf94fc60ad729874993de79" name="a43bf00cacaf94fc60ad729874993de79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43bf00cacaf94fc60ad729874993de79">&#9670;&#160;</a></span>setDamping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::setDamping </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>damping</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set follow damping per second. Zero follows immediately. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00034">34</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Diagnostic_8cpp_source.html#l00021">eve::Diagnostic::error()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="af04ce614a4bbd21229698c01d5ee345e" name="af04ce614a4bbd21229698c01d5ee345e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af04ce614a4bbd21229698c01d5ee345e">&#9670;&#160;</a></span>setDragZone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::setDragZone </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the drag-zone half extents as fractions of the viewport half extents. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00026">26</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Diagnostic_8cpp_source.html#l00021">eve::Diagnostic::error()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a2f148ae983131aec07031673ef80fea7" name="a2f148ae983131aec07031673ef80fea7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f148ae983131aec07031673ef80fea7">&#9670;&#160;</a></span>setRoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::setRoom </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>priority</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Assign viewport confinement while the target is inside a room. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00061">61</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Diagnostic_8cpp_source.html#l00021">eve::Diagnostic::error()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp_source.html#l00017">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Capability_8cpp_source.html#l00015">priority</a>, <a class="el" href="PeerRoom_8cpp_source.html#l00028">room</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a4039bb6c33693109051bda56473e4ea7" name="a4039bb6c33693109051bda56473e4ea7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4039bb6c33693109051bda56473e4ea7">&#9670;&#160;</a></span>setRoomExitMargin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::setRoomExitMargin </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>distance</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the exit hysteresis in world units. Higher priority rooms still take over. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00082">82</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeshContactBlend_8cpp_source.html#l00043">distance</a>, <a class="el" href="Diagnostic_8cpp_source.html#l00021">eve::Diagnostic::error()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a07ad09fe32bb767bfd896d504beeae69" name="a07ad09fe32bb767bfd896d504beeae69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07ad09fe32bb767bfd896d504beeae69">&#9670;&#160;</a></span>setTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::setTarget </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the world-space point to follow. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00018">18</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Diagnostic_8cpp_source.html#l00021">eve::Diagnostic::error()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a39491e7c022195b905d457cee35b7894" name="a39491e7c022195b905d457cee35b7894"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39491e7c022195b905d457cee35b7894">&#9670;&#160;</a></span>snap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::snap </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>height</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Center on the target immediately, applying the current bounds. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00108">108</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ImageImporter_8cpp_source.html#l00014">height</a> , 以及 <a class="el" href="ImageImporter_8cpp_source.html#l00013">width</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a59a61e310f2cf4b84d6be16eb5608920" name="a59a61e310f2cf4b84d6be16eb5608920"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59a61e310f2cf4b84d6be16eb5608920">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::camera::CameraController2D::update </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>height</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Follow the target using the dimensions of the camera's drawable viewport. </p>
+
+<p class="definition">在文件 <a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a> 第 <a class="el" href="CameraController2D_8cpp_source.html#l00106">106</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="OceanSprayBindings_8cpp_source.html#l00020">dt</a>, <a class="el" href="ImageImporter_8cpp_source.html#l00014">height</a> , 以及 <a class="el" href="ImageImporter_8cpp_source.html#l00013">width</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CameraController2D_8cpp_source.html#l00147">expose()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/camera/<a class="el" href="CameraController2D_8h_source.html">CameraController2D.h</a></li>
+<li>src/modules/camera/<a class="el" href="CameraController2D_8cpp_source.html">CameraController2D.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 相关页面</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">相关页面</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock">这里列出了所有相关页面:</div><div class="directory">
+<div class="levels">[详情级别 <span onclick="javascript:toggleLevel(1);">1</span><span onclick="javascript:toggleLevel(2);">2</span><span onclick="javascript:toggleLevel(3);">3</span><span onclick="javascript:toggleLevel(4);">4</span>]</div><table class="directory">
+<tr id="row_0_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="md_src_2modules_2network_2multiplayer_2README.html" target="_self">房主 P2P 联机</a></td><td class="desc"></td></tr>
+<tr id="row_1_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="md_src_2modules_2rts_2README.html" target="_self">RTS composition profile</a></td><td class="desc"></td></tr>
+<tr id="row_2_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_2_" class="arrow" onclick="toggleFolder('2_')">&#9658;</span><a class="el" href="dev_guide_en.html" target="_self">Engine Developer Guide</a></td><td class="desc"></td></tr>
+<tr id="row_2_0_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="dev_building_en.html" target="_self">Building from Source</a></td><td class="desc"></td></tr>
+<tr id="row_2_1_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="dev_testing_en.html" target="_self">Testing Engine Changes</a></td><td class="desc"></td></tr>
+<tr id="row_2_2_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="dev_debugging_en.html" target="_self">Debugging Engine Changes</a></td><td class="desc"></td></tr>
+<tr id="row_2_3_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="dev_dependencies_en.html" target="_self">Engine Dependencies</a></td><td class="desc"></td></tr>
+<tr id="row_2_4_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="dev_modules_en.html" target="_self">Module Development</a></td><td class="desc"></td></tr>
+<tr id="row_2_5_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="dev_bindings_en.html" target="_self">Squirrel Binding Style</a></td><td class="desc"></td></tr>
+<tr id="row_2_6_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="dev_results_en.html" target="_self">Result Contracts</a></td><td class="desc"></td></tr>
+<tr id="row_2_7_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="dev_releasing_en.html" target="_self">Release Process</a></td><td class="desc"></td></tr>
+<tr id="row_3_" class="odd"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_3_" class="arrow" onclick="toggleFolder('3_')">&#9658;</span><a class="el" href="usr_guide_en.html" target="_self">EVEngine User Guide</a></td><td class="desc"></td></tr>
+<tr id="row_3_0_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_examples_en.html" target="_self">Choose an Example</a></td><td class="desc"></td></tr>
+<tr id="row_3_1_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_ai_en.html" target="_self">AI and MCP</a></td><td class="desc"></td></tr>
+<tr id="row_3_2_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_faq_en.html" target="_self">User FAQ</a></td><td class="desc"></td></tr>
+<tr id="row_3_3_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_evescript_en.html" target="_self">EveScript Tutorial</a></td><td class="desc"></td></tr>
+<tr id="row_3_4_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_modules_en.html" target="_self">Module Handbook</a></td><td class="desc"></td></tr>
+<tr id="row_3_5_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_save_en.html" target="_self">Saving Games</a></td><td class="desc"></td></tr>
+<tr id="row_3_6_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_trimming_en.html" target="_self">Module Trimming</a></td><td class="desc"></td></tr>
+<tr id="row_3_7_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_conventions_en.html" target="_self">API Conventions</a></td><td class="desc"></td></tr>
+<tr id="row_3_8_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_window_en.html" target="_self">Window</a></td><td class="desc"></td></tr>
+<tr id="row_3_9_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_keyboard_en.html" target="_self">Keyboard</a></td><td class="desc"></td></tr>
+<tr id="row_3_10_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_mouse_en.html" target="_self">Mouse</a></td><td class="desc"></td></tr>
+<tr id="row_3_11_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_animation_en.html" target="_self">Animation</a></td><td class="desc"></td></tr>
+<tr id="row_3_12_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_en.html" target="_self">Physics</a></td><td class="desc"></td></tr>
+<tr id="row_3_13_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_filesystem_en.html" target="_self">Files and Hot Reload</a></td><td class="desc"></td></tr>
+<tr id="row_3_14_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_entity_en.html" target="_self">Script ECS</a></td><td class="desc"></td></tr>
+<tr id="row_3_15_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_en.html" target="_self">Graphics: Getting Started</a></td><td class="desc"></td></tr>
+<tr id="row_3_16_" class="even" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="mod_ui_en.html" target="_self">UI: Getting Started</a></td><td class="desc"></td></tr>
+<tr id="row_4_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_action.html" target="_self">Action</a></td><td class="desc"></td></tr>
+<tr id="row_5_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_action_editor.html" target="_self">动作时间线编辑：action_editor</a></td><td class="desc"></td></tr>
+<tr id="row_6_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_action_editor_api_reference.html" target="_self">action_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_7_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_agent_balance.html" target="_self">自动数值平衡：BalanceSearch</a></td><td class="desc"></td></tr>
+<tr id="row_8_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_agent.html" target="_self">Agent</a></td><td class="desc"></td></tr>
+<tr id="row_9_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_agent_tensor.html" target="_self">Agent Tensor</a></td><td class="desc"></td></tr>
+<tr id="row_10_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_animation_control_rig.html" target="_self">Control Rig 制作</a></td><td class="desc"></td></tr>
+<tr id="row_11_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_animation_api_reference.html" target="_self">animation：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_12_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_animation_editor.html" target="_self">动画片段编辑：animation_editor</a></td><td class="desc"></td></tr>
+<tr id="row_13_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_animation_editor_api_reference.html" target="_self">animation_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_14_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_animation_tensor.html" target="_self">神经重定向提供者：animation_tensor</a></td><td class="desc"></td></tr>
+<tr id="row_15_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_archspace.html" target="_self">ArchSpace 建筑 / 地牢 / 洞穴空间</a></td><td class="desc"></td></tr>
+<tr id="row_16_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_arpg_host.html" target="_self">动作 RPG 宿主接线</a></td><td class="desc"></td></tr>
+<tr id="row_17_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_asset_structured_models.html" target="_self">SCAD 与 LDraw 模型导入</a></td><td class="desc"></td></tr>
+<tr id="row_18_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_asset_unity_import.html" target="_self">Unity 资源导入</a></td><td class="desc"></td></tr>
+<tr id="row_19_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_asset.html" target="_self">资源管线：从源文件到目标平台运行</a></td><td class="desc"></td></tr>
+<tr id="row_20_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_attributes.html" target="_self">属性：基础值与来源修饰</a></td><td class="desc"></td></tr>
+<tr id="row_21_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_attributes_api_reference.html" target="_self">attributes：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_22_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_audio_editor.html" target="_self">声音资源与试听编辑：audio_editor</a></td><td class="desc"></td></tr>
+<tr id="row_23_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_audio_editor_api_reference.html" target="_self">audio_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_24_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_authority.html" target="_self">权限规则模块</a></td><td class="desc"></td></tr>
+<tr id="row_25_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_avatar.html" target="_self">Avatar 分层渲染</a></td><td class="desc"></td></tr>
+<tr id="row_26_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_avatar_editor.html" target="_self">角色文档编辑：avatar_editor</a></td><td class="desc"></td></tr>
+<tr id="row_27_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_avatar_editor_api_reference.html" target="_self">avatar_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_28_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_biome_editor.html" target="_self">生态规则编辑：biome_editor</a></td><td class="desc"></td></tr>
+<tr id="row_29_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_biome_editor_api_reference.html" target="_self">biome_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_30_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_building_api_reference.html" target="_self">building：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_31_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_buildingfx.html" target="_self">建筑放置可视化（BuildingFx）</a></td><td class="desc"></td></tr>
+<tr id="row_32_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_camera.html" target="_self">3D 相机控制器（CameraController）</a></td><td class="desc"></td></tr>
+<tr id="row_33_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_cardgame_api_reference.html" target="_self">card：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_34_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_climbing.html" target="_self">攀爬与跑酷模块</a></td><td class="desc"></td></tr>
+<tr id="row_35_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_combat.html" target="_self">Combat</a></td><td class="desc"></td></tr>
+<tr id="row_36_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_condition.html" target="_self">条件树：Compare 与 PolicyCall</a></td><td class="desc"></td></tr>
+<tr id="row_37_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_crowd.html" target="_self">群体与 RTS 移动（Crowd）</a></td><td class="desc"></td></tr>
+<tr id="row_38_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_database.html" target="_self">数据库（Database）</a></td><td class="desc"></td></tr>
+<tr id="row_39_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_daynight_api_reference.html" target="_self">daynight：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_40_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_decal.html" target="_self">贴花（Decal）</a></td><td class="desc"></td></tr>
+<tr id="row_41_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_decision.html" target="_self">决策：黑板、状态机和空间权重</a></td><td class="desc"></td></tr>
+<tr id="row_42_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_decision_api_reference.html" target="_self">decision：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_43_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_definitions.html" target="_self">内容定义：版本、热替换和失效检测</a></td><td class="desc"></td></tr>
+<tr id="row_44_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_definitions_api_reference.html" target="_self">definitions：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_45_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_dialogue.html" target="_self">对话与剧情（Dialogue）</a></td><td class="desc"></td></tr>
+<tr id="row_46_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_economy.html" target="_self">资源经济：账本、消费与采集</a></td><td class="desc"></td></tr>
+<tr id="row_47_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_economy_api_reference.html" target="_self">economy：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_48_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_editor_api_reference.html" target="_self">editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_49_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_effects.html" target="_self">通用效果模块</a></td><td class="desc"></td></tr>
+<tr id="row_50_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_emergence.html" target="_self">涌现式规则（Emergence）</a></td><td class="desc"></td></tr>
+<tr id="row_51_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_filesystem_api_reference.html" target="_self">filesystem：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_52_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_fluids.html" target="_self">流体：选择求解器并维护模拟/表现边界</a></td><td class="desc"></td></tr>
+<tr id="row_53_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_fluids_api_reference.html" target="_self">fluids：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_54_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_game_event.html" target="_self">游戏事件日志：有序记录与独立消费</a></td><td class="desc"></td></tr>
+<tr id="row_55_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_game_event_api_reference.html" target="_self">game_event：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_56_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_gpgpu_api_reference.html" target="_self">gpgpu：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_57_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_gpuagents.html" target="_self">GPU Agents（鱼群 / 生命网格 / 鸟群 / 花瓣）</a></td><td class="desc"></td></tr>
+<tr id="row_58_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_api_reference.html" target="_self">graphics：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_59_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_disk_texture_pages.html" target="_self">磁盘纹理页面流送</a></td><td class="desc"></td></tr>
+<tr id="row_60_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_rendering_effects.html" target="_self">Graphics 高级渲染与屏幕空间效果</a></td><td class="desc"></td></tr>
+<tr id="row_61_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_shader_resources.html" target="_self">Shader 与资源管理</a></td><td class="desc"></td></tr>
+<tr id="row_62_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_vegetation_wind.html" target="_self">植被风场</a></td><td class="desc"></td></tr>
+<tr id="row_63_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_water_and_environment.html" target="_self">水面与环境控制</a></td><td class="desc"></td></tr>
+<tr id="row_64_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_editor.html" target="_self">反射探针可视化：graphics_editor</a></td><td class="desc"></td></tr>
+<tr id="row_65_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_editor_api_reference.html" target="_self">graphics_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_66_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_fog.html" target="_self">Realtime fog (`graphics_fog`)</a></td><td class="desc"></td></tr>
+<tr id="row_67_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics_raytracing.html" target="_self">光线追踪能力与降级路径</a></td><td class="desc"></td></tr>
+<tr id="row_68_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_grid.html" target="_self">统一网格（Grid）</a></td><td class="desc"></td></tr>
+<tr id="row_69_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_growth.html" target="_self">生长模拟模块</a></td><td class="desc"></td></tr>
+<tr id="row_70_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_hd2d.html" target="_self">HD-2D 场景渲染</a></td><td class="desc"></td></tr>
+<tr id="row_71_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_heightmap_target.html" target="_self">高度场可编辑目标：heightmap_target</a></td><td class="desc"></td></tr>
+<tr id="row_72_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_heightmap_target_api_reference.html" target="_self">heightmap_target：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_73_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_hexmap.html" target="_self">六边形立体地图（Hex Map）</a></td><td class="desc"></td></tr>
+<tr id="row_74_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_housegen.html" target="_self">程序化房屋（HouseGen）</a></td><td class="desc"></td></tr>
+<tr id="row_75_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_i18n_api_reference.html" target="_self">i18n：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_76_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_level_editor.html" target="_self">关卡瓦片笔刷：level_editor</a></td><td class="desc"></td></tr>
+<tr id="row_77_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_level_editor_api_reference.html" target="_self">level_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_78_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_logistics.html" target="_self">工厂物流（Logistics）</a></td><td class="desc"></td></tr>
+<tr id="row_79_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_map_api_reference.html" target="_self">map：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_80_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_material_editor.html" target="_self">材质编辑器（Material Studio）</a></td><td class="desc"></td></tr>
+<tr id="row_81_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_model3d_api_reference.html" target="_self">model3d：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_82_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_npc_ai.html" target="_self">NPC AI</a></td><td class="desc"></td></tr>
+<tr id="row_83_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_orders.html" target="_self">通用命令队列模块</a></td><td class="desc"></td></tr>
+<tr id="row_84_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_api_reference.html" target="_self">physics：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_85_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_backend.html" target="_self">物理后端与离线重放</a></td><td class="desc"></td></tr>
+<tr id="row_86_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_87_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_capture.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_88_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_collapse.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_89_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_deform_capture.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_90_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_graphics.html" target="_self">烘焙呈现适配</a></td><td class="desc"></td></tr>
+<tr id="row_91_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_graphics_script.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_92_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_particle_capture.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_93_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_particle_script.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_94_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_recording_script.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_95_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_bake_script.html" target="_self">烘焙功能归属迁移</a></td><td class="desc"></td></tr>
+<tr id="row_96_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_cloth.html" target="_self">Cloth 布料子模块</a></td><td class="desc"></td></tr>
+<tr id="row_97_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_destruction.html" target="_self">几何破碎（Destruction）</a></td><td class="desc"></td></tr>
+<tr id="row_98_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_destruction_cook.html" target="_self">几何破碎离线构建（DestructionCook）</a></td><td class="desc"></td></tr>
+<tr id="row_99_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_destruction_dust.html" target="_self">几何破碎扬尘（DestructionDust）</a></td><td class="desc"></td></tr>
+<tr id="row_100_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_destruction_graphics.html" target="_self">几何破碎表现（DestructionFx）</a></td><td class="desc"></td></tr>
+<tr id="row_101_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_rope.html" target="_self">Physics Rope 子模块</a></td><td class="desc"></td></tr>
+<tr id="row_102_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_physics_trajectory.html" target="_self">Physics Trajectory 子模块</a></td><td class="desc"></td></tr>
+<tr id="row_103_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_pixelworld_graphics.html" target="_self">PixelWorld Graphics</a></td><td class="desc"></td></tr>
+<tr id="row_104_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_pixelworld_physics.html" target="_self">PixelWorld Physics</a></td><td class="desc"></td></tr>
+<tr id="row_105_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_pixelworld_thread.html" target="_self">PixelWorld Thread Scheduler</a></td><td class="desc"></td></tr>
+<tr id="row_106_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_platform_event.html" target="_self">平台事件：帧循环拥有输入泵</a></td><td class="desc"></td></tr>
+<tr id="row_107_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_platform_event_api_reference.html" target="_self">platform_event：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_108_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_policyregistry.html" target="_self">策略目录：选择元数据，回调由领域拥有</a></td><td class="desc"></td></tr>
+<tr id="row_109_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_policyregistry_api_reference.html" target="_self">policyregistry：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_110_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_api_reference.html" target="_self">procgen：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_111_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_arrows.html" target="_self">2D / 3D 对象指向箭头</a></td><td class="desc"></td></tr>
+<tr id="row_112_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_cabinet.html" target="_self">参数化柜子 mesh.cabinet</a></td><td class="desc"></td></tr>
+<tr id="row_113_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_everyday_materials.html" target="_self">日常材质生成</a></td><td class="desc"></td></tr>
+<tr id="row_114_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_generation_stages.html" target="_self">Editable house and cave generation</a></td><td class="desc"></td></tr>
+<tr id="row_115_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_guides.html" target="_self">Procgen 目标导向指南</a></td><td class="desc"></td></tr>
+<tr id="row_116_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_material_composition.html" target="_self">可组合 PBR 贴图</a></td><td class="desc"></td></tr>
+<tr id="row_117_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_material_quality_review.html" target="_self">日常材质参考对照与质量整改</a></td><td class="desc"></td></tr>
+<tr id="row_118_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_mesh_modifiers.html" target="_self">Procgen 网格修改与融合</a></td><td class="desc"></td></tr>
+<tr id="row_119_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_pointset_pipeline.html" target="_self">Procgen PointSet 管线</a></td><td class="desc"></td></tr>
+<tr id="row_120_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_pottery.html" target="_self">截面旋转器皿生成器</a></td><td class="desc"></td></tr>
+<tr id="row_121_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_terrain.html" target="_self">Procgen 地形</a></td><td class="desc"></td></tr>
+<tr id="row_122_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_animation.html" target="_self">Procgen Animation</a></td><td class="desc"></td></tr>
+<tr id="row_123_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_editor.html" target="_self">程序化脚本与网格编辑：procgen_editor</a></td><td class="desc"></td></tr>
+<tr id="row_124_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_editor_api_reference.html" target="_self">procgen_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_125_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen_physics.html" target="_self">Procgen Physics</a></td><td class="desc"></td></tr>
+<tr id="row_126_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_production.html" target="_self">生产队列模块</a></td><td class="desc"></td></tr>
+<tr id="row_127_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_profiler.html" target="_self">性能分析：先捕获，再解释成本</a></td><td class="desc"></td></tr>
+<tr id="row_128_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_profiler_api_reference.html" target="_self">profiler：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_129_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_roster.html" target="_self">Roster：小队编制、岗哨占用与补员请求</a></td><td class="desc"></td></tr>
+<tr id="row_130_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_rpg_balance.html" target="_self">RPG 对战平衡组件</a></td><td class="desc"></td></tr>
+<tr id="row_131_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_rpg_api_reference.html" target="_self">rpg：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_132_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_rts.html" target="_self">RTS：世界、阵营、命令与固定步进</a></td><td class="desc"></td></tr>
+<tr id="row_133_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_rts_api_reference.html" target="_self">rts：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_134_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_rx_api_reference.html" target="_self">rx：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_135_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_scene_api_reference.html" target="_self">scene：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_136_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_scene_semantic_search.html" target="_self">场景语义搜索：从建索引到 MCP 空间查询</a></td><td class="desc"></td></tr>
+<tr id="row_137_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_scene_editor.html" target="_self">场景文档与实时编辑：scene_editor</a></td><td class="desc"></td></tr>
+<tr id="row_138_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_scene_editor_api_reference.html" target="_self">scene_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_139_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_scene_physics.html" target="_self">Scene Physics Composition</a></td><td class="desc"></td></tr>
+<tr id="row_140_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_sceneloader.html" target="_self">场景加载器（SceneLoader）</a></td><td class="desc"></td></tr>
+<tr id="row_141_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_schema.html" target="_self">Schema</a></td><td class="desc"></td></tr>
+<tr id="row_142_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_sensing.html" target="_self">Sensing 模块</a></td><td class="desc"></td></tr>
+<tr id="row_143_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_settlement.html" target="_self">Settlement</a></td><td class="desc"></td></tr>
+<tr id="row_144_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_snow.html" target="_self">天气模块：可交互积雪</a></td><td class="desc"></td></tr>
+<tr id="row_145_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_social.html" target="_self">社会关系图模块</a></td><td class="desc"></td></tr>
+<tr id="row_146_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_spatial_api_reference.html" target="_self">spatial：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_147_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_spritestack_api_reference.html" target="_self">spritestack：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_148_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_stylize.html" target="_self">风格化渲染（Stylize）</a></td><td class="desc"></td></tr>
+<tr id="row_149_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_stylize_action.html" target="_self">动作驱动的风格化特效</a></td><td class="desc"></td></tr>
+<tr id="row_150_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_tactics.html" target="_self">Tactics（战棋）</a></td><td class="desc"></td></tr>
+<tr id="row_151_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_tags.html" target="_self">标签与能力：事实筛选，不代替权限或属性</a></td><td class="desc"></td></tr>
+<tr id="row_152_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_tags_api_reference.html" target="_self">tags：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_153_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_tensor_api_reference.html" target="_self">tensor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_154_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_tilelayer_target.html" target="_self">瓦片层可编辑目标：tilelayer_target</a></td><td class="desc"></td></tr>
+<tr id="row_155_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_tilelayer_target_api_reference.html" target="_self">tilelayer_target：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_156_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_towerdefense.html" target="_self">塔防组合 — `towerdefense`</a></td><td class="desc"></td></tr>
+<tr id="row_157_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_transaction.html" target="_self">事务：计划记录与真正的原子提交</a></td><td class="desc"></td></tr>
+<tr id="row_158_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_transaction_api_reference.html" target="_self">transaction：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_159_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_transaction_state_store.html" target="_self">事务状态仓库</a></td><td class="desc"></td></tr>
+<tr id="row_160_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_ui_editor.html" target="_self">UI 主题与预览编辑：ui_editor</a></td><td class="desc"></td></tr>
+<tr id="row_161_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_ui_editor_api_reference.html" target="_self">ui_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_162_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_vehicle.html" target="_self">载具系统模块</a></td><td class="desc"></td></tr>
+<tr id="row_163_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_virtualgeometry.html" target="_self">虚拟几何（VirtualGeometry）</a></td><td class="desc"></td></tr>
+<tr id="row_164_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_voxel_api_reference.html" target="_self">voxel：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_165_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_voxel_editor.html" target="_self">体素模型目录编辑：voxel_editor</a></td><td class="desc"></td></tr>
+<tr id="row_166_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_voxel_editor_api_reference.html" target="_self">voxel_editor：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_167_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_voxelworld_target.html" target="_self">体素世界可编辑目标：voxelworld_target</a></td><td class="desc"></td></tr>
+<tr id="row_168_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_voxelworld_target_api_reference.html" target="_self">voxelworld_target：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_169_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_warship.html" target="_self">战舰系统模块</a></td><td class="desc"></td></tr>
+<tr id="row_170_" class="even"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_weapon.html" target="_self">武器系统模块</a></td><td class="desc"></td></tr>
+<tr id="row_171_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="mod_weather_api_reference.html" target="_self">weather：补充绑定参考</a></td><td class="desc"></td></tr>
+<tr id="row_172_" class="even"><td class="entry"><span style="width:0px;display:inline-block;">&#160;</span><span id="arr_172_" class="arrow" onclick="toggleFolder('172_')">&#9658;</span><a class="el" href="usr_guide.html" target="_self">EVEngine 用户指南</a></td><td class="desc"></td></tr>
+<tr id="row_172_0_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_game_development.html" target="_self">完整游戏开发教程</a></td><td class="desc"></td></tr>
+<tr id="row_172_1_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_evescript.html" target="_self">EveScript 完整教程</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_" class="odd" style="display:none;"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><span id="arr_172_2_" class="arrow" onclick="toggleFolder('172_2_')">&#9658;</span><a class="el" href="usr_modules.html" target="_self">模块使用手册</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_172_2_0_" class="arrow" onclick="toggleFolder('172_2_0_')">&#9658;</span><a class="el" href="usr_env.html" target="_self">运行环境与输入</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_window.html" target="_self">窗口模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_event.html" target="_self">事件模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_rx.html" target="_self">响应式编程模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_3_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_timer.html" target="_self">计时器模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_4_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_os.html" target="_self">OS 模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_5_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_keyboard.html" target="_self">键盘模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_6_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_mouse.html" target="_self">鼠标模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_7_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_touch.html" target="_self">触摸模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_0_8_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_joystick.html" target="_self">手柄模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_172_2_1_" class="arrow" onclick="toggleFolder('172_2_1_')">&#9658;</span><a class="el" href="usr_assets.html" target="_self">资源与 I/O</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_filesystem.html" target="_self">文件系统与热重载模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_data.html" target="_self">数据模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_image.html" target="_self">图像模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_3_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_font.html" target="_self">字体模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_4_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_i18n.html" target="_self">本地化模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_5_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_sound.html" target="_self">声音数据模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_6_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_audio.html" target="_self">音频播放模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_7_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_model3d.html" target="_self">3D 模型模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_1_8_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_network.html" target="_self">网络模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_172_2_2_" class="arrow" onclick="toggleFolder('172_2_2_')">&#9658;</span><a class="el" href="usr_gameplay.html" target="_self">游戏玩法</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_entity.html" target="_self">脚本 ECS模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_physics.html" target="_self">物理模块（Box2D + Box3D + 布料 + 流体）</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_map.html" target="_self">Tilemap模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_3_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_particles.html" target="_self">粒子模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_4_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_pixelworld.html" target="_self">像素物质世界模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_5_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_pixelworld_replay.html" target="_self">PixelWorld 确定性重放模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_6_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_pixelworld_streaming.html" target="_self">PixelWorld 兴趣区 Streaming 模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_7_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_pixelworld_editor.html" target="_self">PixelWorld Catalog 编辑器模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_8_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_animation.html" target="_self">动画模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_9_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_rpg.html" target="_self">RPG 系统模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_10_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_inventory.html" target="_self">背包 / 物品栏模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_11_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_cardgame.html" target="_self">卡牌游戏工具模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_12_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_building.html" target="_self">建筑放置模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_2_13_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_procgen.html" target="_self">程序化生成模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_3_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_172_2_3_" class="arrow" onclick="toggleFolder('172_2_3_')">&#9658;</span><a class="el" href="usr_scene.html" target="_self">表现与场景</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_3_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_graphics.html" target="_self">图形渲染模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_3_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_voxel.html" target="_self">体素（Voxel）</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_3_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_spritestack.html" target="_self">Sprite-Stacking 伪 3D</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_3_3_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_daynight.html" target="_self">昼夜循环模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_3_4_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_weather.html" target="_self">天气模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_3_5_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_ui.html" target="_self">声明式 UI模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_3_6_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_scene.html" target="_self">声明式场景树模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><span id="arr_172_2_4_" class="arrow" onclick="toggleFolder('172_2_4_')">&#9658;</span><a class="el" href="usr_advanced.html" target="_self">高级能力</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_0_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_math.html" target="_self">数学模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_1_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_spatial.html" target="_self">空间索引模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_2_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_editor.html" target="_self">编辑器构件模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_3_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_ik.html" target="_self">逆运动学模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_4_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_gpgpu.html" target="_self">GPU 计算模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_5_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_tensor.html" target="_self">张量模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_6_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_thread.html" target="_self">线程与异步模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_7_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_plugins.html" target="_self">原生插件模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_2_4_8_" class="odd" style="display:none;"><td class="entry"><span style="width:64px;display:inline-block;">&#160;</span><a class="el" href="mod_demo.html" target="_self">内置演示模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_3_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_save.html" target="_self">跨模块存档用法</a></td><td class="desc"></td></tr>
+<tr id="row_172_4_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_trimming.html" target="_self">按需裁剪模块</a></td><td class="desc"></td></tr>
+<tr id="row_172_5_" class="odd" style="display:none;"><td class="entry"><span style="width:32px;display:inline-block;">&#160;</span><a class="el" href="usr_conventions.html" target="_self">API 使用约定</a></td><td class="desc"></td></tr>
+<tr id="row_173_" class="odd"><td class="entry"><span style="width:16px;display:inline-block;">&#160;</span><a class="el" href="deprecated.html" target="_self">弃用列表</a></td><td class="desc"></td></tr>
+</table>
+</div><!-- directory -->
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

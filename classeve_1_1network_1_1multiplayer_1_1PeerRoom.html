@@ -1,0 +1,774 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::network::multiplayer::PeerRoom类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1network.html">network</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1network_1_1multiplayer.html">multiplayer</a></li><li class="navelem"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="classeve_1_1network_1_1multiplayer_1_1PeerRoom-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::network::multiplayer::PeerRoom类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Host-mediated P2P room: the host also plays; clients connect only to the host. @ownership Owns membership, queues and protocol state, never gameplay entities or transports. @thread All calls run on one owner thread; no callbacks, locks or internal clocks. @lifetime Noncopyable/nonmovable. Returned events/packets/members own their data.  
+ <a href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="PeerRoom_8h_source.html">PeerRoom.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerRoom_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a6bf0249002f108e197cfb677d0c991ea" id="r_a6bf0249002f108e197cfb677d0c991ea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a6bf0249002f108e197cfb677d0c991ea">PeerRoom</a> ()</td></tr>
+<tr class="memdesc:a6bf0249002f108e197cfb677d0c991ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an idle room with bounded queues (256 entries, 4096 bytes per game message).  <br /></td></tr>
+<tr class="separator:a6bf0249002f108e197cfb677d0c991ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a707b9bfebe1c4d847f543cad6fbaee60" id="r_a707b9bfebe1c4d847f543cad6fbaee60"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a707b9bfebe1c4d847f543cad6fbaee60">~PeerRoom</a> ()</td></tr>
+<tr class="memdesc:a707b9bfebe1c4d847f543cad6fbaee60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release state only; call close and flush packets before destruction for graceful notification.  <br /></td></tr>
+<tr class="separator:a707b9bfebe1c4d847f543cad6fbaee60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66ff34d6b79728c6809dcebc02d247e9" id="r_a66ff34d6b79728c6809dcebc02d247e9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a66ff34d6b79728c6809dcebc02d247e9">PeerRoom</a> (const <a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a> &amp;)=delete</td></tr>
+<tr class="separator:a66ff34d6b79728c6809dcebc02d247e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad41dd9030763f4cde2d8030a19dee6ca" id="r_ad41dd9030763f4cde2d8030a19dee6ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ad41dd9030763f4cde2d8030a19dee6ca">operator=</a> (const <a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a> &amp;)=delete</td></tr>
+<tr class="separator:ad41dd9030763f4cde2d8030a19dee6ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b5b5c4b6ff9109da06b9c2fafdf59f0" id="r_a7b5b5c4b6ff9109da06b9c2fafdf59f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a7b5b5c4b6ff9109da06b9c2fafdf59f0">host</a> (uint64_t roomNonce, uint8_t <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>)</td></tr>
+<tr class="memdesc:a7b5b5c4b6ff9109da06b9c2fafdf59f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a lobby. Nonzero unique nonce and capacity 2..16 required; host occupies one slot.  <br /></td></tr>
+<tr class="separator:a7b5b5c4b6ff9109da06b9c2fafdf59f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac29cc0f87277b8d86c70c6a5702b3282" id="r_ac29cc0f87277b8d86c70c6a5702b3282"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ac29cc0f87277b8d86c70c6a5702b3282">join</a> (<a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> hostPeer, uint64_t requestNonce)</td></tr>
+<tr class="memdesc:ac29cc0f87277b8d86c70c6a5702b3282"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue a join request to hostPeer. Nonzero unique requestNonce correlates the welcome.  <br /></td></tr>
+<tr class="separator:ac29cc0f87277b8d86c70c6a5702b3282"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1520d63dd4951da3682d223068270d4a" id="r_a1520d63dd4951da3682d223068270d4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a1520d63dd4951da3682d223068270d4a">receive</a> (<a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> peer, std::span&lt; const std::byte &gt; <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>)</td></tr>
+<tr class="memdesc:a1520d63dd4951da3682d223068270d4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and atomically consume one packet. Failure leaves room and queues unchanged.  <br /></td></tr>
+<tr class="separator:a1520d63dd4951da3682d223068270d4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bed61690582461991ba74b496a66eb9" id="r_a1bed61690582461991ba74b496a66eb9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a1bed61690582461991ba74b496a66eb9">setReady</a> (bool ready)</td></tr>
+<tr class="memdesc:a1bed61690582461991ba74b496a66eb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Change local readiness in the lobby. Clients request; host publishes authoritative roster.  <br /></td></tr>
+<tr class="separator:a1bed61690582461991ba74b496a66eb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0389dadcdebb07344682b6253e89bca" id="r_aa0389dadcdebb07344682b6253e89bca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#aa0389dadcdebb07344682b6253e89bca">start</a> ()</td></tr>
+<tr class="memdesc:aa0389dadcdebb07344682b6253e89bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Host-only transition when every member is ready and at least two players are present.  <br /></td></tr>
+<tr class="separator:aa0389dadcdebb07344682b6253e89bca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab381a4d82685f4af123828de1be54625" id="r_ab381a4d82685f4af123828de1be54625"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ab381a4d82685f4af123828de1be54625">send</a> (uint64_t <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, std::span&lt; const std::byte &gt; <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>)</td></tr>
+<tr class="memdesc:ab381a4d82685f4af123828de1be54625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast a game message while playing; host authenticates and relays client messages.  <br /></td></tr>
+<tr class="separator:ab381a4d82685f4af123828de1be54625"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf84644a40d52ebda2f91fb9f997d5f1" id="r_aaf84644a40d52ebda2f91fb9f997d5f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#aaf84644a40d52ebda2f91fb9f997d5f1">disconnected</a> (<a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a> peer)</td></tr>
+<tr class="memdesc:aaf84644a40d52ebda2f91fb9f997d5f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notify transport loss. Host removes peer; losing host closes client with an explicit event.  <br /></td></tr>
+<tr class="separator:aaf84644a40d52ebda2f91fb9f997d5f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fb481fdd9d304c640e4ce9af3dbb19f" id="r_a2fb481fdd9d304c640e4ce9af3dbb19f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a2fb481fdd9d304c640e4ce9af3dbb19f">close</a> ()</td></tr>
+<tr class="memdesc:a2fb481fdd9d304c640e4ce9af3dbb19f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue leave/close notification and close locally; transport flush is the caller's responsibility.  <br /></td></tr>
+<tr class="separator:a2fb481fdd9d304c640e4ce9af3dbb19f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abcadf0a829fbb8d245c882b1a33c0352" id="r_abcadf0a829fbb8d245c882b1a33c0352"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2">RoomState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#abcadf0a829fbb8d245c882b1a33c0352">state</a> () const</td></tr>
+<tr class="memdesc:abcadf0a829fbb8d245c882b1a33c0352"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current lifecycle, constant-time and without side effects.  <br /></td></tr>
+<tr class="separator:abcadf0a829fbb8d245c882b1a33c0352"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64bbb80cc4df87f96cec54f4ace71039" id="r_a64bbb80cc4df87f96cec54f4ace71039"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">PlayerId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a64bbb80cc4df87f96cec54f4ace71039">localPlayer</a> () const</td></tr>
+<tr class="memdesc:a64bbb80cc4df87f96cec54f4ace71039"><td class="mdescLeft">&#160;</td><td class="mdescRight">Local logical identity, zero until welcome; invalidated by close.  <br /></td></tr>
+<tr class="separator:a64bbb80cc4df87f96cec54f4ace71039"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1ed9aa0e6b5c37f19f36d1b26e22f11" id="r_ab1ed9aa0e6b5c37f19f36d1b26e22f11"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ab1ed9aa0e6b5c37f19f36d1b26e22f11">isHost</a> () const</td></tr>
+<tr class="memdesc:ab1ed9aa0e6b5c37f19f36d1b26e22f11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this instance owns the host authority.  <br /></td></tr>
+<tr class="separator:ab1ed9aa0e6b5c37f19f36d1b26e22f11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6642186d2b006bdad0f2486728ea9f8" id="r_ab6642186d2b006bdad0f2486728ea9f8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html">RoomMember</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ab6642186d2b006bdad0f2486728ea9f8">members</a> () const</td></tr>
+<tr class="memdesc:ab6642186d2b006bdad0f2486728ea9f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy up to 16 membership entries; no borrowing or gameplay state is exposed. @cost One small allocation and O(players) copies; request when the roster changes.  <br /></td></tr>
+<tr class="separator:ab6642186d2b006bdad0f2486728ea9f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0ce99eca17408e650df27b1107f2460" id="r_af0ce99eca17408e650df27b1107f2460"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#af0ce99eca17408e650df27b1107f2460">pendingPackets</a> () const</td></tr>
+<tr class="memdesc:af0ce99eca17408e650df27b1107f2460"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of queued packets not yet handed to a transport; constant time.  <br /></td></tr>
+<tr class="separator:af0ce99eca17408e650df27b1107f2460"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6442b47f92e9cb6bce20b75ddf90eeba" id="r_a6442b47f92e9cb6bce20b75ddf90eeba"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html">RoomEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a6442b47f92e9cb6bce20b75ddf90eeba">pollEvent</a> ()</td></tr>
+<tr class="memdesc:a6442b47f92e9cb6bce20b75ddf90eeba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move out the oldest event, or empty. Drain on every owner-thread update.  <br /></td></tr>
+<tr class="separator:a6442b47f92e9cb6bce20b75ddf90eeba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ea90cf4577da32e92b8529078dae5f7" id="r_a7ea90cf4577da32e92b8529078dae5f7"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html">RoomPacket</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a7ea90cf4577da32e92b8529078dae5f7">pollPacket</a> ()</td></tr>
+<tr class="memdesc:a7ea90cf4577da32e92b8529078dae5f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move out the oldest packet, or empty. Delivery errors must call disconnected or close.  <br /></td></tr>
+<tr class="separator:a7ea90cf4577da32e92b8529078dae5f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Host-mediated P2P room: the host also plays; clients connect only to the host. @ownership Owns membership, queues and protocol state, never gameplay entities or transports. @thread All calls run on one owner thread; no callbacks, locks or internal clocks. @lifetime Noncopyable/nonmovable. Returned events/packets/members own their data. </p>
+<dl class="section note"><dt>注解</dt><dd>Host is the sole membership authority. No ECS, capability lookup, persistence, automatic state replication, NAT traversal, authentication or host migration. A transport must authenticate connection identity and preserve reliable packet order. Nonces come from the caller's named RNG stream and must not repeat across sessions. Protocol schema EVMP v1 rejects unknown versions/types, extra fields and malformed lengths. Given identical ordered input and nonces, room transitions and output bytes are bit-exact. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8h_source.html">PeerRoom.h</a> 第 <a class="el" href="PeerRoom_8h_source.html#l00067">67</a> 行定义.</p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a6bf0249002f108e197cfb677d0c991ea" name="a6bf0249002f108e197cfb677d0c991ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bf0249002f108e197cfb677d0c991ea">&#9670;&#160;</a></span>PeerRoom() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::network::multiplayer::PeerRoom::PeerRoom </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct an idle room with bounded queues (256 entries, 4096 bytes per game message). </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00115">115</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a707b9bfebe1c4d847f543cad6fbaee60" name="a707b9bfebe1c4d847f543cad6fbaee60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a707b9bfebe1c4d847f543cad6fbaee60">&#9670;&#160;</a></span>~PeerRoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::network::multiplayer::PeerRoom::~PeerRoom </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release state only; call close and flush packets before destruction for graceful notification. </p>
+
+</div>
+</div>
+<a id="a66ff34d6b79728c6809dcebc02d247e9" name="a66ff34d6b79728c6809dcebc02d247e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66ff34d6b79728c6809dcebc02d247e9">&#9670;&#160;</a></span>PeerRoom() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::network::multiplayer::PeerRoom::PeerRoom </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a2fb481fdd9d304c640e4ce9af3dbb19f" name="a2fb481fdd9d304c640e4ce9af3dbb19f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fb481fdd9d304c640e4ce9af3dbb19f">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::PeerRoom::close </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queue leave/close notification and close locally; transport flush is the caller's responsibility. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00333">333</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aaf84644a40d52ebda2f91fb9f997d5f1" name="aaf84644a40d52ebda2f91fb9f997d5f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf84644a40d52ebda2f91fb9f997d5f1">&#9670;&#160;</a></span>disconnected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::PeerRoom::disconnected </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a>&#160;</td>
+          <td class="paramname"><em>peer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Notify transport loss. Host removes peer; losing host closes client with an explicit event. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00313">313</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00391">m</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="PeerRoom_8h_source.html#l00017">eve::network::multiplayer::PeerId::value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoom_8cpp_source.html#l00162">receive()</a>.</p>
+
+</div>
+</div>
+<a id="a7b5b5c4b6ff9109da06b9c2fafdf59f0" name="a7b5b5c4b6ff9109da06b9c2fafdf59f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b5b5c4b6ff9109da06b9c2fafdf59f0">&#9670;&#160;</a></span>host()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::PeerRoom::host </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>roomNonce</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>capacity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create a lobby. Nonzero unique nonce and capacity 2..16 required; host occupies one slot. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00138">138</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="GraphicsParticles_8cpp_source.html#l00037">capacity</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2ae599161956d626eda4cb0a5ffb85271c">eve::network::multiplayer::Idle</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a7d50c09f1ad7d098e0a847bcdcab7efb">eve::network::multiplayer::Joined</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a0d4c3d1b3f0c14e4aae9e9598ed745db">eve::network::multiplayer::Lobby</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ab1ed9aa0e6b5c37f19f36d1b26e22f11" name="ab1ed9aa0e6b5c37f19f36d1b26e22f11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1ed9aa0e6b5c37f19f36d1b26e22f11">&#9670;&#160;</a></span>isHost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::network::multiplayer::PeerRoom::isHost </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether this instance owns the host authority. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00119">119</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ac29cc0f87277b8d86c70c6a5702b3282" name="ac29cc0f87277b8d86c70c6a5702b3282"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac29cc0f87277b8d86c70c6a5702b3282">&#9670;&#160;</a></span>join()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::PeerRoom::join </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a>&#160;</td>
+          <td class="paramname"><em>hostPeer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>requestNonce</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queue a join request to hostPeer. Nonzero unique requestNonce correlates the welcome. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00151">151</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2ae599161956d626eda4cb0a5ffb85271c">eve::network::multiplayer::Idle</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2af6807db4ae3a5c82b99bced82a0ca92b">eve::network::multiplayer::Joining</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="PeerRoom_8h_source.html#l00017">eve::network::multiplayer::PeerId::value</a>.</p>
+
+</div>
+</div>
+<a id="a64bbb80cc4df87f96cec54f4ace71039" name="a64bbb80cc4df87f96cec54f4ace71039"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64bbb80cc4df87f96cec54f4ace71039">&#9670;&#160;</a></span>localPlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1PlayerId.html">PlayerId</a> eve::network::multiplayer::PeerRoom::localPlayer </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Local logical identity, zero until welcome; invalidated by close. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00118">118</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ab6642186d2b006bdad0f2486728ea9f8" name="ab6642186d2b006bdad0f2486728ea9f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6642186d2b006bdad0f2486728ea9f8">&#9670;&#160;</a></span>members()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1network_1_1multiplayer_1_1RoomMember.html">RoomMember</a> &gt; eve::network::multiplayer::PeerRoom::members </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy up to 16 membership entries; no borrowing or gameplay state is exposed. @cost One small allocation and O(players) copies; request when the roster changes. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00121">121</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="UiPreview_8cpp_source.html#l00186">member</a> , 以及 <a class="el" href="McpInputTools_8cpp_source.html#l00053">result</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ad41dd9030763f4cde2d8030a19dee6ca" name="ad41dd9030763f4cde2d8030a19dee6ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad41dd9030763f4cde2d8030a19dee6ca">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a> &amp; eve::network::multiplayer::PeerRoom::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html">PeerRoom</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af0ce99eca17408e650df27b1107f2460" name="af0ce99eca17408e650df27b1107f2460"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0ce99eca17408e650df27b1107f2460">&#9670;&#160;</a></span>pendingPackets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::network::multiplayer::PeerRoom::pendingPackets </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of queued packets not yet handed to a transport; constant time. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00120">120</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6442b47f92e9cb6bce20b75ddf90eeba" name="a6442b47f92e9cb6bce20b75ddf90eeba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6442b47f92e9cb6bce20b75ddf90eeba">&#9670;&#160;</a></span>pollEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structeve_1_1network_1_1multiplayer_1_1RoomEvent.html">RoomEvent</a> &gt; eve::network::multiplayer::PeerRoom::pollEvent </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move out the oldest event, or empty. Drain on every owner-thread update. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00126">126</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a7ea90cf4577da32e92b8529078dae5f7" name="a7ea90cf4577da32e92b8529078dae5f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ea90cf4577da32e92b8529078dae5f7">&#9670;&#160;</a></span>pollPacket()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structeve_1_1network_1_1multiplayer_1_1RoomPacket.html">RoomPacket</a> &gt; eve::network::multiplayer::PeerRoom::pollPacket </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move out the oldest packet, or empty. Delivery errors must call disconnected or close. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00132">132</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="UdpRoom_8cpp_source.html#l00057">eve::network::multiplayer::UdpRoom::Impl::flush()</a>.</p>
+
+</div>
+</div>
+<a id="a1520d63dd4951da3682d223068270d4a" name="a1520d63dd4951da3682d223068270d4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1520d63dd4951da3682d223068270d4a">&#9670;&#160;</a></span>receive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::PeerRoom::receive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerId.html">PeerId</a>&#160;</td>
+          <td class="paramname"><em>peer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const std::byte &gt;&#160;</td>
+          <td class="paramname"><em>bytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate and atomically consume one packet. Failure leaves room and queues unchanged. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">peer</td><td>Transport-authenticated sender, never taken from payload. </td></tr>
+    <tr><td class="paramname">bytes</td><td>Borrowed only during this call; malformed/unauthorized/stale packets return diagnostics. @cost Bounded by one payload and at most 16 recipients; drain queues every network frame. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00162">162</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a89b69484680b18e9179e826c6e023805">eve::AlreadyExists</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84a30d4a9e0d349de7c596b6bfc033e25ee">eve::network::multiplayer::AlreadyPlaying</a>, <a class="el" href="McpRuntimeTools_8cpp_source.html#l00157">bytes</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a03f4a47830f97377a35321051685071e">eve::network::multiplayer::Closed</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SquirrelBinding_8cpp_source.html#l00033">count</a>, <a class="el" href="PeerRoom_8cpp_source.html#l00313">disconnected()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84abbd47109890259c0127154db1af26c75">eve::network::multiplayer::Full</a>, <a class="el" href="Plugin_8cpp_source.html#l00017">id</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2ae599161956d626eda4cb0a5ffb85271c">eve::network::multiplayer::Idle</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a7d50c09f1ad7d098e0a847bcdcab7efb">eve::network::multiplayer::Joined</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2af6807db4ae3a5c82b99bced82a0ca92b">eve::network::multiplayer::Joining</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a0d4c3d1b3f0c14e4aae9e9598ed745db">eve::network::multiplayer::Lobby</a>, <a class="el" href="LanguageIndex_8cpp_source.html#l00025">local</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00391">m</a>, <a class="el" href="UiPreview_8cpp_source.html#l00186">member</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a4c2a8fe7eaf24721cc7a9f0175115bd4">eve::network::multiplayer::Message</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2ac9dbb2b7c84159b632d71e512eba8428">eve::network::multiplayer::Playing</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="OceanSprayBindings_8cpp_source.html#l00018">previous</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627ad37b1f6c0512e2118cee17fea015b699">eve::network::multiplayer::Rejected</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a39b5d5a518b58db8e7ef2b4fa27e5413">eve::network::multiplayer::RosterChanged</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627a8428552d86c0d262a542a528af490afa">eve::network::multiplayer::Started</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="PeerRoom_8h_source.html#l00017">eve::network::multiplayer::PeerId::value</a>.</p>
+
+</div>
+</div>
+<a id="ab381a4d82685f4af123828de1be54625" name="ab381a4d82685f4af123828de1be54625"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab381a4d82685f4af123828de1be54625">&#9670;&#160;</a></span>send()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::PeerRoom::send </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const std::byte &gt;&#160;</td>
+          <td class="paramname"><em>payload</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Broadcast a game message while playing; host authenticates and relays client messages. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tick</td><td>Caller-injected simulation tick, forwarded unchanged; game validates tick and payload semantics. </td></tr>
+    <tr><td class="paramname">payload</td><td>Borrowed during call, copied into owned packets; maximum 4096 bytes. @cost Copies up to 4096 bytes per recipient (at most 16), amortized per submitted message. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00299">299</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp_source.html#l00020">payload</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="PeerRoom_8cpp_source.html#l00031">tick</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a1bed61690582461991ba74b496a66eb9" name="a1bed61690582461991ba74b496a66eb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bed61690582461991ba74b496a66eb9">&#9670;&#160;</a></span>setReady()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::PeerRoom::setReady </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>ready</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Change local readiness in the lobby. Clients request; host publishes authoritative roster. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00275">275</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2a0d4c3d1b3f0c14e4aae9e9598ed745db">eve::network::multiplayer::Lobby</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a> , 以及 <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aa0389dadcdebb07344682b6253e89bca" name="aa0389dadcdebb07344682b6253e89bca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0389dadcdebb07344682b6253e89bca">&#9670;&#160;</a></span>start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::network::multiplayer::PeerRoom::start </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Host-only transition when every member is ready and at least two players are present. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00288">288</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00391">m</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a>.</p>
+
+</div>
+</div>
+<a id="abcadf0a829fbb8d245c882b1a33c0352" name="abcadf0a829fbb8d245c882b1a33c0352"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcadf0a829fbb8d245c882b1a33c0352">&#9670;&#160;</a></span>state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2">RoomState</a> eve::network::multiplayer::PeerRoom::state </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Current lifecycle, constant-time and without side effects. </p>
+
+<p class="definition">在文件 <a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a> 第 <a class="el" href="PeerRoom_8cpp_source.html#l00117">117</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PeerRoomBindings_8cpp_source.html#l00037">eve::network::multiplayer::exposePeerRoomBindings()</a> , 以及 <a class="el" href="UdpRoom_8cpp_source.html#l00057">eve::network::multiplayer::UdpRoom::Impl::flush()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/network/multiplayer/<a class="el" href="PeerRoom_8h_source.html">PeerRoom.h</a></li>
+<li>src/modules/network/multiplayer/<a class="el" href="PeerRoom_8cpp_source.html">PeerRoom.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

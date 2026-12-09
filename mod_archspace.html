@@ -1,0 +1,299 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: ArchSpace 建筑 / 地牢 / 洞穴空间</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">ArchSpace 建筑 / 地牢 / 洞穴空间</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>ArchSpace 建筑 / 地牢 / 洞穴空间</h1>
+<p><b>脚本入口：</b> <code>eve.ArchSpace()</code> / <code>eve.ArchSpaceDocument()</code> / 模块槽 <code>archspace</code>、 <code>archspaceEditor</code></p>
+<p>ArchSpace 是对标 <a href="https://github.com/pascalorg/editor">Pascal Editor</a> 的**室内与地下空间文档域**， 与 RTS <code>building</code> 放置、以及 <code>housegen</code> / <code>procgen</code> 生成算法完全分开。名称保持 ArchSpace；拓扑方言覆盖 户型、地牢与山洞。</p>
+<p>引擎提供 UI 无关的：</p>
+<ul>
+<li>文档模型：<code>site → building → level → wall/slab/zone/item/portal</code>，墙上还可挂 <code>opening</code>；</li>
+<li>拓扑方言：<code>architectural</code>（默认）/ <code>dungeon</code> / <code>cave</code>（<code>setTopology</code>）；</li>
+<li><code>SpaceQuery</code>：Region / Portal / Anchor / 连通查询（不依赖 graphics）；</li>
+<li>投影：<code>MeshBake</code> / <code>MeshSceneProjector</code>（3D），<code>bakeGridProjection</code>（中性栅格）； 卫星 <code>archspace_map</code>（<code>TileMapProjector</code> → ortho/iso <code>TileLayer</code>）、 <code>archspace_hd2d</code>（<code>Hd2dSpaceProjector</code> → TileLayer + 可选 <code>TileMap3D</code>）；</li>
+<li>格子导入：<code>importCellGrid</code>（Floor/Wall/Portal → Region + Portal，不依赖 procgen）；</li>
+<li>可逆 DomainOperation（<code>archspace.document.replace.v1</code>）；</li>
+<li>高层编辑命令：<code>archspace.bootstrap.v1</code>、<code>archspace.room.create.v1</code>、 <code>archspace.wall.create.v1</code>、<code>archspace.opening.create.v1</code>、<code>archspace.item.place.v1</code>、 <code>archspace.property.set.v1</code>、<code>archspace.node.delete.v1</code>；</li>
+<li>Gizmo 叠加与 CPU mesh bake（墙盒含参数化洞口 + reveal 贴面 + 楼板扇三角 + 家具目录几何），供任意视口消费；</li>
+<li>C++ 交互工具（<code>ArchSpaceWallDrawTool</code> / <code>ArchSpaceOpeningPlaceTool</code> / <code>ArchSpaceItemPlaceTool</code>）：通过 <code>IEditAuthority</code> 提交 DomainOperation，预览不落盘。</li>
+</ul>
+<p><b>诚实边界：</b> 洞口是参数化切腔 + reveal，不是 CSG/IFC BREP；家具是内置目录多盒几何，不是外部网格资源； 栅格投影是语义近似，不是第二真相；还没有完整 CAD 产品级 UI；HD2D mesh 上传仍由宿主在 有 Graphics 时调用 <code>buildMesh</code> / <code>buildRenderable</code>。</p>
+<p>项目自己组合工具栏、视口与 MCP host；不要把 ArchSpace 写进 <code>building</code>。设计见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/2026-10-15-archspace-multi-topology-projection.md"><code>docs/dev/2026-10-15-archspace-multi-topology-projection.md</code></a>。</p>
+<h2>快速用法（脚本）</h2>
+<div class="fragment"><div class="line">local doc = eve.ArchSpaceDocument();</div>
+<div class="line">local boot = doc.bootstrap(&quot;site&quot;, &quot;building&quot;, &quot;level0&quot;, 3.0);</div>
+<div class="line">if (!boot.ok) throw boot.status.summary;</div>
+<div class="line"> </div>
+<div class="line">doc.createRectRoom(&quot;level0&quot;, &quot;living&quot;, &quot;Living&quot;, 0.0, 0.0, 6.0, 4.5, 3.0, 0.2, 0.2);</div>
+<div class="line">doc.createWall(&quot;level0&quot;, &quot;partition&quot;, &quot;Partition&quot;, 3.0, 0.0, 3.0, 4.5, 3.0, 0.15);</div>
+<div class="line">doc.createOpening(&quot;living.wall.0&quot;, &quot;living.door&quot;, &quot;Entry&quot;, &quot;door&quot;, 0.45, 1.0, 2.1, 0.0);</div>
+<div class="line">doc.placeItem(&quot;level0&quot;, &quot;desk&quot;, &quot;Desk&quot;, &quot;furniture.desk&quot;, 2.0, 0.0, 2.0, 90.0);</div>
+<div class="line">doc.placeItem(&quot;level0&quot;, &quot;sofa&quot;, &quot;Sofa&quot;, &quot;furniture.sofa&quot;, 3.0, 0.0, 2.5, 0.0);</div>
+<div class="line"> </div>
+<div class="line">if (!doc.hasNode(&quot;living.zone&quot;)) throw &quot;missing zone&quot;;</div>
+<div class="line">print(doc.summary() + &quot; nodes=&quot; + doc.nodeCount() + &quot; root=&quot; + doc.rootId() + &quot;\n&quot;);</div>
+<div class="line"> </div>
+<div class="line">local arrays = doc.bakeMeshArrays(); // positions / normals / uvs / indices</div>
+<div class="line">local mesh = gfx.newMeshFromArrays(arrays.positions, arrays.normals, arrays.uvs,</div>
+<div class="line">                                   arrays.vertexCount, arrays.indices, arrays.indexCount);</div>
+<div class="line"> </div>
+<div class="line">doc.deleteNode(&quot;desk&quot;); // cascading delete when needed</div>
+</div><!-- fragment --><p>地牢 / 洞穴（无墙环，Region + Portal）：</p>
+<div class="fragment"><div class="line">local doc = eve.ArchSpaceDocument();</div>
+<div class="line">doc.bootstrap(&quot;site&quot;, &quot;dungeon&quot;, &quot;level0&quot;, 3.0);</div>
+<div class="line">doc.setTopology(&quot;dungeon&quot;);</div>
+<div class="line">doc.createRegion(&quot;level0&quot;, &quot;hall&quot;, &quot;Hall&quot;, 0.0, 0.0, 8.0, 6.0);</div>
+<div class="line">doc.createRegion(&quot;level0&quot;, &quot;cell&quot;, &quot;Cell&quot;, 10.0, 1.0, 4.0, 4.0);</div>
+<div class="line">doc.createPortal(&quot;level0&quot;, &quot;hall.cell.door&quot;, &quot;Door&quot;, &quot;hall&quot;, &quot;cell&quot;, 9.0, 0.0, 3.0);</div>
+<div class="line">print(doc.regionAt(2.0, 2.0, &quot;level0&quot;) + &quot;\n&quot;);          // hall</div>
+<div class="line">local linked = doc.regionsConnected(&quot;hall&quot;, &quot;cell&quot;);</div>
+<div class="line">if (!linked.ok) throw linked.status.summary;</div>
+<div class="line">print(linked.value + &quot;\n&quot;);                              // true</div>
+</div><!-- fragment --><p>C++ 格子导入与投影（<code>archspace_map</code> / <code>archspace_hd2d</code>）：</p>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classeve_1_1archspace_1_1Document.html">eve::archspace::Document</a> doc;</div>
+<div class="line">doc.<a class="code hl_function" href="classeve_1_1archspace_1_1Document.html#a5923e34961a7ca46ae149de1105afd19">bootstrap</a>(<span class="stringliteral">&quot;site&quot;</span>, <span class="stringliteral">&quot;dungeon&quot;</span>, <span class="stringliteral">&quot;level0&quot;</span>);</div>
+<div class="line"><a class="code hl_struct" href="structeve_1_1archspace_1_1CellGridImport.html">eve::archspace::CellGridImport</a> grid{<span class="comment">/* width,height,cells... */</span>};</div>
+<div class="line"><a class="code hl_function" href="namespaceeve_1_1archspace.html#a6ed1b75663fb95a19782e9243f71dbff">eve::archspace::importCellGrid</a>(doc, <span class="stringliteral">&quot;level0&quot;</span>, grid, <span class="stringliteral">&quot;dg&quot;</span>);</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_class" href="classeve_1_1archspace__map_1_1TileMapProjector.html">eve::archspace_map::TileMapProjector</a> <a class="code hl_variable" href="RoguelikeGenerator_8cpp.html#a0c05430de08c4341b29a52bf20bd0ed1">tiles</a>;</div>
+<div class="line"><a class="code hl_variable" href="RoguelikeGenerator_8cpp.html#a0c05430de08c4341b29a52bf20bd0ed1">tiles</a>.<a class="code hl_function" href="classeve_1_1archspace__map_1_1TileMapProjector.html#a1bd4147579c6352ddd6c85d3926b842b">setLevelId</a>(<span class="stringliteral">&quot;level0&quot;</span>);</div>
+<div class="line"><a class="code hl_variable" href="RoguelikeGenerator_8cpp.html#a0c05430de08c4341b29a52bf20bd0ed1">tiles</a>.setCellSize(1.f);</div>
+<div class="line"><a class="code hl_variable" href="RoguelikeGenerator_8cpp.html#a0c05430de08c4341b29a52bf20bd0ed1">tiles</a>.setOrientation(<span class="stringliteral">&quot;isometric&quot;</span>);  <span class="comment">// or &quot;orthogonal&quot;</span></div>
+<div class="line"><a class="code hl_variable" href="RoguelikeGenerator_8cpp.html#a0c05430de08c4341b29a52bf20bd0ed1">tiles</a>.sync(doc, <span class="comment">/*revision*/</span>1);</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_class" href="classeve_1_1archspace__hd2d_1_1Hd2dSpaceProjector.html">eve::archspace_hd2d::Hd2dSpaceProjector</a> hd2d;</div>
+<div class="line">hd2d.<a class="code hl_function" href="classeve_1_1archspace__hd2d_1_1Hd2dSpaceProjector.html#a540b1ac61e566de8d5a3b6150c656e2e">setLevelId</a>(<span class="stringliteral">&quot;level0&quot;</span>);</div>
+<div class="line">hd2d.<a class="code hl_function" href="classeve_1_1archspace__hd2d_1_1Hd2dSpaceProjector.html#acab479134dcaf183a0a904f2eed905cb">setCellSize</a>(1.f);</div>
+<div class="line">hd2d.<a class="code hl_function" href="classeve_1_1archspace__hd2d_1_1Hd2dSpaceProjector.html#a48f8724942630e156552a13d6d637b1f">sync</a>(doc, 1);</div>
+<div class="line"><span class="comment">// later, with Graphics*: hd2d.buildMesh(gfx) / hd2d.buildRenderable(gfx);</span></div>
+<div class="ttc" id="aRoguelikeGenerator_8cpp_html_a0c05430de08c4341b29a52bf20bd0ed1"><div class="ttname"><a href="RoguelikeGenerator_8cpp.html#a0c05430de08c4341b29a52bf20bd0ed1">tiles</a></div><div class="ttdeci">std::vector&lt; WfcTile &gt; tiles</div><div class="ttdef"><b>Definition</b> <a href="RoguelikeGenerator_8cpp_source.html#l00750">RoguelikeGenerator.cpp:750</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace_1_1Document_html"><div class="ttname"><a href="classeve_1_1archspace_1_1Document.html">eve::archspace::Document</a></div><div class="ttdoc">Authoritative ArchSpace document (Pascal-like node graph).</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceDocument_8h_source.html#l00026">ArchSpaceDocument.h:26</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace_1_1Document_html_a5923e34961a7ca46ae149de1105afd19"><div class="ttname"><a href="classeve_1_1archspace_1_1Document.html#a5923e34961a7ca46ae149de1105afd19">eve::archspace::Document::bootstrap</a></div><div class="ttdeci">eve::Result&lt; void &gt; bootstrap(const std::string &amp;siteId, const std::string &amp;buildingId, const std::string &amp;levelId, double levelHeight=3.0)</div><div class="ttdoc">Create site → building → level skeleton when the document is empty.</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceDocument_8cpp_source.html#l00235">ArchSpaceDocument.cpp:235</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace__hd2d_1_1Hd2dSpaceProjector_html"><div class="ttname"><a href="classeve_1_1archspace__hd2d_1_1Hd2dSpaceProjector.html">eve::archspace_hd2d::Hd2dSpaceProjector</a></div><div class="ttdoc">Projects an ArchSpace level onto a TileLayer and HD-2D TileMap3D bake path.</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceHd2dProjector_8h_source.html#l00030">ArchSpaceHd2dProjector.h:30</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace__hd2d_1_1Hd2dSpaceProjector_html_a48f8724942630e156552a13d6d637b1f"><div class="ttname"><a href="classeve_1_1archspace__hd2d_1_1Hd2dSpaceProjector.html#a48f8724942630e156552a13d6d637b1f">eve::archspace_hd2d::Hd2dSpaceProjector::sync</a></div><div class="ttdeci">eve::Result&lt; void &gt; sync(const archspace::Document &amp;document, std::uint64_t revision) override</div><div class="ttdoc">Rebuild derived presentation from document at revision.</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceHd2dProjector_8cpp_source.html#l00021">ArchSpaceHd2dProjector.cpp:21</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace__hd2d_1_1Hd2dSpaceProjector_html_a540b1ac61e566de8d5a3b6150c656e2e"><div class="ttname"><a href="classeve_1_1archspace__hd2d_1_1Hd2dSpaceProjector.html#a540b1ac61e566de8d5a3b6150c656e2e">eve::archspace_hd2d::Hd2dSpaceProjector::setLevelId</a></div><div class="ttdeci">void setLevelId(std::string levelId)</div><div class="ttdoc">Level id to rasterize on sync (required, non-empty).</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceHd2dProjector_8cpp_source.html#l00009">ArchSpaceHd2dProjector.cpp:9</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace__hd2d_1_1Hd2dSpaceProjector_html_acab479134dcaf183a0a904f2eed905cb"><div class="ttname"><a href="classeve_1_1archspace__hd2d_1_1Hd2dSpaceProjector.html#acab479134dcaf183a0a904f2eed905cb">eve::archspace_hd2d::Hd2dSpaceProjector::setCellSize</a></div><div class="ttdeci">void setCellSize(float cellSize)</div><div class="ttdoc">Metres per cell / tile edge (must be finite and &gt; 0).</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceHd2dProjector_8cpp_source.html#l00011">ArchSpaceHd2dProjector.cpp:11</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace__map_1_1TileMapProjector_html"><div class="ttname"><a href="classeve_1_1archspace__map_1_1TileMapProjector.html">eve::archspace_map::TileMapProjector</a></div><div class="ttdoc">Projects an ArchSpace level onto a map::TileLayer (orthogonal or isometric).</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceTileMapProjector_8h_source.html#l00034">ArchSpaceTileMapProjector.h:34</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace__map_1_1TileMapProjector_html_a1bd4147579c6352ddd6c85d3926b842b"><div class="ttname"><a href="classeve_1_1archspace__map_1_1TileMapProjector.html#a1bd4147579c6352ddd6c85d3926b842b">eve::archspace_map::TileMapProjector::setLevelId</a></div><div class="ttdeci">void setLevelId(std::string levelId)</div><div class="ttdoc">Level id to rasterize on sync (required, non-empty).</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceTileMapProjector_8cpp_source.html#l00031">ArchSpaceTileMapProjector.cpp:31</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1archspace_html_a6ed1b75663fb95a19782e9243f71dbff"><div class="ttname"><a href="namespaceeve_1_1archspace.html#a6ed1b75663fb95a19782e9243f71dbff">eve::archspace::importCellGrid</a></div><div class="ttdeci">eve::Result&lt; void &gt; importCellGrid(Document &amp;document, const std::string &amp;levelId, const CellGridImport &amp;grid, const std::string &amp;idPrefix)</div><div class="ttdoc">Import a dungeon/cave occupancy grid into an existing level.</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceImport_8cpp_source.html#l00020">ArchSpaceImport.cpp:20</a></div></div>
+<div class="ttc" id="astructeve_1_1archspace_1_1CellGridImport_html"><div class="ttname"><a href="structeve_1_1archspace_1_1CellGridImport.html">eve::archspace::CellGridImport</a></div><div class="ttdoc">Flat row-major cell grid in level XZ (x grows with column, z with row).</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceImport_8h_source.html#l00027">ArchSpaceImport.h:27</a></div></div>
+</div><!-- fragment --><p>完整示例见 <code>examples/archspace-editor/</code>。</p>
+<p>内置家具目录 id：<code>furniture.desk</code> / <code>sofa</code> / <code>bed</code> / <code>chair</code> / <code>table</code> / <code>wardrobe</code>（未知 id 回退为 marker 盒）。</p>
+<h2>快速用法（C++）</h2>
+<div class="fragment"><div class="line"><a class="code hl_class" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html">eve::archspace_editing::ArchSpaceDocumentTarget</a> <a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>(<span class="stringliteral">&quot;apartment&quot;</span>);</div>
+<div class="line"><span class="keyword">auto</span> boot = <a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.makeBootstrap(<span class="stringliteral">&quot;site&quot;</span>, <span class="stringliteral">&quot;building&quot;</span>, <span class="stringliteral">&quot;level0&quot;</span>);</div>
+<div class="line"><a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.applyDomainOperation(boot.value());</div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_variable" href="PeerRoom_8cpp.html#adbb6ddbc5abb2b3c7b9da46d86e0f418">room</a> = <a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.makeCreateRectRoom(<span class="stringliteral">&quot;level0&quot;</span>, <span class="stringliteral">&quot;living&quot;</span>, <span class="stringliteral">&quot;Living&quot;</span>, 0, 0, 6, 4);</div>
+<div class="line"><a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.applyDomainOperation(<a class="code hl_variable" href="PeerRoom_8cpp.html#adbb6ddbc5abb2b3c7b9da46d86e0f418">room</a>.value());</div>
+<div class="line"><span class="keyword">auto</span> <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a> = <a class="code hl_variable" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.bakeMesh();  <span class="comment">// positions + indices + primitiveIds（含 *.reveal.*）</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Interactive tools (host supplies IArchSpaceViewportAdapter + IEditAuthority):</span></div>
+<div class="line"><span class="comment">// ArchSpaceWallDrawTool / ArchSpaceOpeningPlaceTool / ArchSpaceItemPlaceTool</span></div>
+<div class="ttc" id="aActionNotifyRegistry_8cpp_html_a16c9300acaea4db7696fb24b3802bfa5"><div class="ttname"><a href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a></div><div class="ttdeci">LogicalId target</div><div class="ttdef"><b>Definition</b> <a href="ActionNotifyRegistry_8cpp_source.html#l00151">ActionNotifyRegistry.cpp:151</a></div></div>
+<div class="ttc" id="aOceanRenderBindings_8cpp_html_a55139a87ffac9b4f63e8c424b9d090b1"><div class="ttname"><a href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a></div><div class="ttdeci">OceanMeshSettings mesh</div><div class="ttdef"><b>Definition</b> <a href="OceanRenderBindings_8cpp_source.html#l00026">OceanRenderBindings.cpp:26</a></div></div>
+<div class="ttc" id="aPeerRoom_8cpp_html_adbb6ddbc5abb2b3c7b9da46d86e0f418"><div class="ttname"><a href="PeerRoom_8cpp.html#adbb6ddbc5abb2b3c7b9da46d86e0f418">room</a></div><div class="ttdeci">uint64_t room</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8cpp_source.html#l00028">PeerRoom.cpp:28</a></div></div>
+<div class="ttc" id="aclasseve_1_1archspace__editing_1_1ArchSpaceDocumentTarget_html"><div class="ttname"><a href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html">eve::archspace_editing::ArchSpaceDocumentTarget</a></div><div class="ttdoc">Revisioned ArchSpace document target for Inspector, tools and automation.</div><div class="ttdef"><b>Definition</b> <a href="ArchSpaceTarget_8h_source.html#l00055">ArchSpaceTarget.h:60</a></div></div>
+</div><!-- fragment --><h2>绑定与行为说明</h2>
+<h3><code>ArchSpaceDocument</code>（脚本类）</h3>
+<ul>
+<li><code>nodeCount()</code> — 当前节点数。</li>
+<li><code>rootId()</code> — 站点根 id；空文档返回空串。</li>
+<li><code>hasNode(id)</code> — 节点是否存在。</li>
+<li><code>bootstrap(siteId, buildingId, levelId, levelHeight)</code> → Result；空文档上创建 site→building→level。</li>
+<li><code>createRectRoom(levelId, roomId, name, originX, originZ, sizeX, sizeZ, wallHeight,
+  wallThickness, slabThickness)</code> → Result；矩形房间（四墙 + 楼板 + zone）。</li>
+<li><code>createWall(levelId, wallId, name, x0, z0, x1, z1, height, thickness)</code> → Result。</li>
+<li><code>createOpening(wallId, openingId, name, kind, t, width, height, sill)</code> → Result； <code>kind</code> 为 <code>"door"</code> / <code>"window"</code>。洞口 bake 为参数化切腔 + <code>*.reveal.*</code> 贴面。</li>
+<li><code>placeItem(levelId, itemId, name, catalogId, x, y, z, yawDegrees)</code> → Result。 <code>catalogId</code> 解析内置家具目录；未知 id 使用 marker。</li>
+<li><code>deleteNode(id)</code> → Result；级联删除子树。</li>
+<li><code><a class="el" href="Pathfinder_8cpp.html#a135992146dd07a4c751eaa500b8f38e6">topology()</a></code> / <code>setTopology("architectural"|"dungeon"|"cave")</code> → Result。</li>
+<li><code>createRegion(levelId, regionId, name, originX, originZ, sizeX, sizeZ)</code> → Result； 无墙 Zone（地牢房间 / 洞穴腔室）。</li>
+<li><code>createPortal(levelId, portalId, name, regionAId, regionBId, x, y, z)</code> → Result； 层内连通（默认 walk）。</li>
+<li><code>regionAt(x, z, levelId)</code> — 命中的 region id，未命中空串。</li>
+<li><code>regionsConnected(a, b)</code> → Result(bool)；经 portal 图是否连通。</li>
+<li><code>bakeMeshArrays()</code> — 返回表：<code>positions</code>/<code>normals</code>/<code>uvs</code>/<code>indices</code> 以及 <code>vertexCount</code>/<code>indexCount</code>/<code>triangleCount</code>（洞口切腔后的上传数组）。</li>
+<li><code>summary()</code> — 人类可读摘要字符串（nodes/root/triangles/vertices）。</li>
+</ul>
+<p>设计说明见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/2026-09-14-archspace-editor.md"><code>docs/dev/2026-09-14-archspace-editor.md</code></a> 与 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/2026-10-15-archspace-multi-topology-projection.md"><code>docs/dev/2026-10-15-archspace-multi-topology-projection.md</code></a>。</p>
+<h3>编辑器工具（C++，<code>archspace_editor</code>）</h3>
+<ul>
+<li><code>ArchSpaceWallDrawTool</code> — 拖拽画墙；Shift 正交；contiguous 首尾相接；Up 时 <code>makeCreateWall</code>。</li>
+<li><code>ArchSpaceOpeningPlaceTool</code> — 就近吸附墙体参数 t；Up 时 <code>makeCreateOpening</code>。</li>
+<li><code>ArchSpaceItemPlaceTool</code> — 点击放置目录家具；Up 时 <code>makePlaceItem</code>。</li>
+<li>均需宿主实现 <code>IArchSpaceViewportAdapter</code>（<code>pointerRay</code> / <code>projectWorld</code>），并通过 <code>IEditAuthority</code> 提交；Move/预览不改文档。</li>
+</ul>
+<p>所有可能失败的脚本调用返回统一 Result 投影：检查 <code>ok</code>，再读 <code>status.summary</code> / <code>diagnostics</code>；不要依赖旁路错误字符串。数值参数在脚本侧为 <code>float</code>。</p>
+<h2>Agent / MCP</h2>
+<ol type="1">
+<li><code>eve_editor_target_create</code>，<code>type=archspace</code>，可选 <code>siteId</code> 自动 bootstrap；</li>
+<li><code>eve_editor_execute</code> 调用上表命令；</li>
+<li><code>eve_editor_inspect</code> / observe / <code>eve_screenshot</code> 验收。 </li>
+</ol>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

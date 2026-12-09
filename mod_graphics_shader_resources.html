@@ -1,0 +1,210 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Shader 与资源管理</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Shader 与资源管理</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>Shader 与资源管理</h1>
+<p><a class="el" href="mod_graphics.html">返回图形渲染模块</a></p>
+<h3>HDR、景深与反射探针绑定</h3>
+<p>下列绑定用于 HDR 图像、反射探针采集/注册、天空环境、曝光、Bloom、Gaussian 景深（DOF）与反射链质量控制。 <code>Camera3D.setDepthOfField(focusDistance, maxBlurPx, focusRange)</code> 配置最终 HDR resolve 上的可分离 Gaussian 景深； <code>maxBlurPx &lt;= 0</code> 关闭效果。焦点平面用视空间距离表示；<code>getDofFocusDistance</code> / <code>getDofMaxBlur</code> / <code>getDofFocusRange</code> 读取当前参数。HD-2D 缩微感可配合 <code>hd2d.Hd2dLook</code> 一键写入（见 <a class="el" href="mod_hd2d.html">HD2D</a>）。 Cutout/masked 精灵需写入深度，DOF 才能正确对焦角色。</p>
+<p><code>applyConfiguredToCamera</code>、<code>applyToCamera</code>、<code>clearReflectionProbe</code>、<code>configureInfluence</code>、<code>filterAndPublish</code>、<code>getActiveCubemap</code>、<code>getAdaptiveFaceBudget</code>、<code>getAdaptiveFilterSamples</code>、<code>getBloomIntensity</code>、<code>getBloomThreshold</code>、<code>getCaptureClusteredLighting</code>、<code>getCaptureFarDistance</code>、<code>getCaptureLodDistanceScale</code>、<code>getCaptureMask</code>、<code>getCaptureTransparent</code>、<code>getCenterX</code>、<code>getCenterY</code>、<code>getCenterZ</code>、<code>getCount</code>、<code>getDofFocusDistance</code>、<code>getDofFocusRange</code>、<code>getDofMaxBlur</code>、<code>getEnvProbeCenterX</code>、<code>getEnvProbeCenterY</code>、<code>getEnvProbeCenterZ</code>、<code>getEnvProbeExtentX</code>、<code>getEnvProbeExtentY</code>、<code>getEnvProbeExtentZ</code>、<code>getEnvironmentLighting</code>、<code>getEnvironmentLightingIntensity</code>、<code>getExposure</code>、<code>getFaceCanvas</code>、<code>getGpuBudgetMs</code>、<code>getInfluenceBlendDistance</code>、<code>getInfluenceExtentX</code>、<code>getInfluenceExtentY</code>、<code>getInfluenceExtentZ</code>、<code>getInfluenceIntensity</code>、<code>getInfluencePriority</code>、<code>getLastCandidateCount</code>、<code>getLastCapturedFaceCount</code>、<code>getLastFilterSampleCount</code>、<code>getLastPublishedCount</code>、<code>getLastSelectedCount</code>、<code>getMaxRoughness</code>、<code>getPendingFaceCount</code>、<code>getPostProcessQuality</code>、<code>getPublishedRevision</code>、<code>getReflectionCaptureEnabled</code>、<code>getReflectionCaptureMask</code>、<code>getReflectionProbeCount</code>、<code>getReflectionQuality</code>、<code>getRefreshInterval</code>、<code>getResolution</code>、<code>getResolutionScale</code>、<code>getRevision</code>、<code>getSelectionHysteresis</code>、<code>getSkyB</code>、<code>getSkyFaceColor</code>、<code>getSkyFaceTexture</code>、<code>getSkyFaceTextureScale</code>、<code>getSkyG</code>、<code>getSkyIntensity</code>、<code>getSkyR</code>、<code>getSmoothedGpuDurationMs</code>、<code>getStagedRevision</code>、<code>getStagingCubemap</code>、<code>getThickness</code>、<code>getTotalCapturedFaceCount</code>、<code>getUpdateMode</code>、<code>hasEnvProbe</code>、<code>isAutoExposure</code>、<code>isCaptureComplete</code>、<code>isCapturePending</code>、<code>isRecaptureQueued</code>、<code>newHDRImageData</code>、<code>newReflectionProbeCapture</code>、<code>newReflectionProbeRegistry</code>、<code>queueCapture</code>、<code>queueCaptureAABB</code>、<code>remove</code>、<code>reportGpuDurationMs</code>、<code>requestCapture</code>、<code>setAutoExposure</code>、<code>setBloom</code>、<code>setCaptureClusteredLighting</code>、<code>setCaptureLodDistanceScale</code>、<code>setCaptureMask</code>、<code>setCaptureTransparent</code>、<code>setDepthOfField</code>、<code>setEnvironmentLighting</code>、<code>setExposure</code>、<code>setGpuBudgetMs</code>、<code>setMaxRoughness</code>、<code>setReflectionCaptureEnabled</code>、<code>setReflectionCaptureMask</code>、<code>setReflectionProbe</code>、<code>setReflectionQuality</code>、<code>setRefreshInterval</code>、<code>setResolutionScale</code>、<code>setSelectionHysteresis</code>、<code>setSkyColor</code>、<code>setSkyFaceColor</code>、<code>setSkyFaceTexture</code>、<code>setSkyFaceTextureScale</code>、<code>setUpdateMode</code>、<code>stageCapturedFaces</code>、<code>tick</code>、<code>tickAdaptive</code>、<code>updateCamera</code>。</p>
+<h3>预编译网格 Shader 与画布快照</h3>
+<p><code>gfx.loadMeshShaderSpv(vertexPath, fragmentPath)</code> 从 VFS 加载 Vulkan SPIR-V，返回统一 Result。 空 vertexPath 使用默认 Mesh3D 顶点着色器；fragmentPath 必填。成功后 <code>value</code> 是 Graphics 所有的借用 Shader，只在 Graphics 生命周期内使用。调用者须预先编译匹配 Mesh3D 布局的程序。 加载失败返回诊断，不修改已有材质。仅在渲染/VM owner 线程同步调用。</p>
+<p><code>canvas.readPixels()</code> 返回独立 RGBA8 ImageData 的 Result；成功时脚本拥有 <code>value</code>， 之后修改或清空画布不影响快照。调用前先提交离屏绘制批次；此操作等待 GPU，适合验证、 导出，不适合每帧执行。失败返回诊断，不改变画布。HDR 使用既有独立接口。</p>
+<p>Vulkan RGBA8 画布在分次提交之间保留像素，显式 clear 在下一次绘制提交时执行。 参考 <code>examples/ink-arena</code>，可用片元着色器和 alpha 混合在 GPU 上累积表面墨迹。</p>
+<h3>自定义网格资源和光栅状态</h3>
+<p>以下接口同步返回统一 Result，必须检查 <code>ok</code>。仅在 Graphics 所在线程、帧提交之外 调用，Shader 仍由 Graphics 所有；失败保留此前已提交的程序、资源和状态。 当前 Vulkan 提供实现，其他后端返回 Unsupported。</p>
+<p><code>gfx.replaceMeshShaderResourcesFromFiles(shader, vertexPath, fragmentPath, images, constantsPath)</code> 事务式替换普通网格 Shader 与独立 set 1 资源。vertexPath 为空使用默认顶点程序； constantsPath 可为空。images 每项包含 <code>binding, path, format, dimension, width, height, layers, mips, filter, wrapU, wrapV, anisotropy</code>。格式支持 <code>r8-unorm</code>、<code>rg8-unorm</code>、 <code>r16-unorm</code>、<code>rgba8-unorm</code>、<code>bgra8-unorm</code> 以及 RGBA/BGRA/BC1/BC3/BC7 对应 <code>-srgb</code> 格式；BC1/3/7 也支持 <code>-unorm</code>。dimension 为 <code>2d/array2d/cube</code>。 另支持 <code>rgba16-unorm</code>、<code>rgba16-float</code>、<code>rgba32-float</code>，浮点通道保留原始 IEEE-754 小端字节，不裁剪 HDR 数值。<code>dimension = "3d"</code> 时必须提供正整数 <code>depth</code> 和 <code>wrapW</code>，且 <code>layers = 1</code>；体纹理按 mip、Z 切片、行的顺序排列， 每级 mip 同时将 XYZ 尺寸减半并下限为 1。体纹理不接受 BC 压缩，XYZ 各不超过 2048，单纹理仍受 1 GiB 限制及设备能力约束。其他维度的 depth 省略或为 1。 纯常量缓冲或实例矩阵程序可提供空 images；图片、常量、实例矩阵不能同时为空。 wrapW 与 wrapU/V 同样使用 0 repeat、1 clamp；不提供时保持既有 2D 行为。 字节严格按 layer-major、mip-major 紧密排列，不经过图片解码、预乘或缩放。 filter 为 0 最近、1 双线性加最近 mip、2 三线性；wrapU/V 为 0 repeat、1 clamp。 Cube 必须是六个等宽高面；最多 16 个图像，binding 在 0..31，常量使用 binding 32， 16 字节对齐且最多 64 KiB。输入在调用内复制到 GPU 所有的状态，文件缓冲不跨帧借用。 普通 SPIR-V 重载会继续校验该资源布局。</p>
+<p><code>gfx.configureMeshShaderSurface(shader, blend, depthWrite, doubleSided)</code> 配置混合、 深度写入和剔除。blend 支持 <code>opaque/alpha/premultiplied/additive/multiply</code>。 <code>gfx.configureMeshShaderRaster(shader, compare, constantBias, slopeBias, colorMask)</code> 配置 深度比较、原生深度偏移和颜色写入。compare 支持 <code>less/lessEqual/always</code>； colorMask 的位 0..3 对应 RGBA，7 表示仅 RGB。两个接口独立更新各自的状态， 状态在程序重载、资源替换和目标重建后保留。不适用于专用 hair/X-ray 管线。 偏移参数属于原生深度缓冲单位，跨后端不承诺相同数字产生逐像素相同结果。</p>
+<h3>自定义 Mesh Shader 实例资源</h3>
+<p><code>replaceInstancedMeshShaderResourcesFromFiles(shader, vertex, fragment, images, constants, instances)</code> 与 <code>replaceMeshShaderResourcesFromFiles</code> 共享纹理/常量校验，并读取不可变实例矩阵文件。 <code>instances</code> 是小端 float32、列主序 mat4 记录（每条 64 字节，最多 64 MiB），必须有限、 仿射且可逆；上传复制到 Graphics 拥有的资源，调用者无需跨帧保留输入内存。 顶点程序可使用 set 1 / binding 33 的 <code>readonly buffer { mat4 transforms[]; }</code>， 其他可写或片段阶段存储缓冲不被接受。重载保留相同矩阵布局验证，失败不替换旧资源。</p>
+<p><code>drawMeshShaderInstances(mesh, shader, model, first, count)</code> 返回结构化 Result，必须检查 <code>ok</code>。 <code>model</code> 是 16 个列主序浮点值；<code>first</code>/<code>count</code> 选择已上传矩阵范围，顶点 Shader 的 <code>gl_InstanceIndex</code> 包含 first。零 count 为已校验的空操作；越界在绘制前拒绝。 仅在渲染线程的已开启 3D pass 内调用，不保留调用者引用、不调用脚本回调。 当前 Vulkan 实现该路径，其他后端明确返回 Unsupported；没有静默逐实例 CPU 绘制。 资源由 Graphics 统一释放，实例绘制本身不提供阴影、剔除或 ECS 注册，调用者按其 场景规则提交可见范围。小型 GPU 探针与地图装饰的集成证据分别记录，不能相互替代。</p>
+<p><code>Renderable3D.setInstanceRange(first, count, minimum, maximum, maximumHorizontalDistance)</code> 为场景对象配置值所有的实例范围并返回 Result；失败保留旧范围。 minimum/maximum 是实例矩阵输出空间中的 float3 包围盒，随后应用对象变换。 零距离禁用水平距离裁剪；正距离加上世界包围盒 X/Z 最大半径，与相机 X/Z 距离比较。主场景和离屏场景均执行 Vulkan 零到一深度的视锥裁剪。 <code>clearInstanceRange()</code> 恢复普通对象提交。范围元数据不持有资源指针，不是持久格式； 调用者在恢复场景时重新配置。更新必须在场景更新/渲染所属线程、绘制遍历以外执行。</p>
+<p>当前仅支持单个静态自定义 Mesh Shader，使用 forward 绘制；调用者必须关闭 材质/对象投射阴影及对象遮挡投射，不支持 parts、蒙皮、LOD、hair 或 Xray。 设置时检查这些条件，后续改变对象能力时渲染阶段也检查，避免静默绘错。 实例缓冲实际容量仍由绘制接口校验。该路径读取既有 Renderable3D/Transform3D/ MeshRenderer 数据，不新增 ECS System 或在遍历中改变实体结构。</p>
+<p>Vulkan 资源 Mesh Shader 的静态顶点输入允许 location 5 的 <code>vec4 tangent</code>： xyz 是导入的对象空间切线，w 是相对于 <code>cross(normal, tangent)</code> 的副切线手性。 没有导入切线的网格提供零向量（w=0），消费者必须明确处理缺失数据；引擎不隐式 生成近似切线。带场景变换的导入会变换并归一化切线/副切线，保留镜像手性。 该输入目前属于 Vulkan 资源 Shader ABI；未实现此资源路径的后端仍返回 Unsupported。</p>
+<p><code>gfx.setSceneToneMapping("none" | "aces" | "filmic")</code> 返回 Result；默认 <code>aces</code> 保持既有输出。 <code>gfx.getSceneToneMapping()</code> 返回当前模式。<code>none</code> 仅在最终场景显示时将曝光后的 线性 RGB 裁剪到显示范围，然后执行需要的 sRGB 编码，不应用 ACES 曲线。 Bloom、曝光和 HDR 离屏纹理保持各自的职责；二维 UI 不经过此场景映射。 设置属于 Graphics 的显示状态，在 graphics/render 线程修改，不持有调用者引用 或触发回调。非法模式不改变旧值。Vulkan 支持三种模式；其他后端当前仅接受保留 默认模式的空操作，切换返回 Unsupported，不静默使用不同映射。</p>
+<h3>显示器 HDR（swapchain 输出）</h3>
+<p>渲染侧 HDR（线性 <code>RGBA16F</code> scene color、曝光、Bloom、ACES）与显示器 HDR 是两层。 下列 API 控制 **present 色彩空间**：</p>
+<ul>
+<li><code>gfx.setDisplayOutputMode("sdr" | "auto" | "hdr10" | "scrgb")</code> → Result。 <code>auto</code> 优先 HDR10，其次 scRGB，否则 SDR。<code>hdr10</code> / <code>scrgb</code> 在 Vulkan 上写入偏好并 重建 swapchain；表面不支持时软回退到 SDR（不失败）。WebGPU 仅接受 <code>sdr</code>/<code>auto</code>。</li>
+<li><code>gfx.getDisplayOutputMode()</code> / <code>gfx.getActiveDisplayColorSpace()</code> / <code>gfx.isDisplayHdrActive()</code> 区分“请求”与“实际选中”。</li>
+<li><code>gfx.setDisplayHdrCalibration(paperWhiteNits, peakNits)</code>：纸白默认 200 nits、峰值 1000； 用于 HDR10 PQ 与 scRGB 高光上限。 <code>gfx.getDisplayPaperWhiteNits()</code> / <code>gfx.getDisplayPeakNits()</code> 读取当前校准值。</li>
+<li><code>gfx.queryDisplayOutputSupport()</code> → <code>{sdr, hdr10, scRgb}</code>；需要已初始化的窗口 surface。</li>
+</ul>
+<p>HDR10 使用 <code>A2B10G10R10</code> + <code>HDR10_ST2084</code>（PQ）；scRGB 使用 <code>RGBA16F</code> + <code>EXTENDED_SRGB_LINEAR</code>（数值 1.0 = 80 nits，引擎按 <code>paperWhite/80</code> 缩放）。切换 模式时会按新 attachment format 重建 present render pass 与 pipelines。HDR 路径先在 线性 compose 目标上合成 scene + 2D/UI overlays（纸白相对 display-linear），再一次 fullscreen encode 到 swapchain；避免透明 UI 用不透明 encode pipeline 盖住场景，也避免 overlays 直接写入未编码的 HDR swapchain。Lavapipe / 无 HDR 显示器环境会保持 SDR。 </p><h1>Gaussian scatter bloom</h1>
+<p><code>gfx.setBloomFilter("gaussianScatter", 0.68, 6, 65472.0)</code> returns a checked Result and selects half-resolution prefiltering, separable Gaussian downsampling, and linear interpolation between pyramid levels. <code>"karisTent"</code> restores the default four-level filter. <code>gfx.getBloomFilter()</code> returns the selected name. <code>"gaussianPyramid"</code> selects up to six additively weighted photographic Gaussian scales instead; it uses fixed stage sizes and weights, with <code>maxIterations</code> capped at six. Its scatter argument does not alter those fixed kernels. Zero threshold passes the whole scene. Camera intensity multiplies the weighted sum once; the default filter remains <code>"karisTent"</code>. Camera bloom intensity and linear threshold remain controlled by <code>Camera3D.setBloom</code>. Scatter must be finite in [0,1], maximum iterations an integer in [1,16], and clamp finite in (0,65504]. Invalid settings leave the previous filter unchanged. Settings are copied, render-thread only, with no callbacks or retained script references. Graphics owns generated shaders/targets; targets allocate on the next build. Both GLSL and WGSL implementations exist; backend runtime validation status is recorded by the relevant test run, not implied by source availability.</p>
+<h3>资源纹理内部共享</h3>
+<p><code>ShaderImageInput::contentOwner</code> 可携带不可变文件快照身份。相同快照、尺寸、格式、mip/层数及 完整采样器配置复用 GPU 图像；无身份则独立上传。调用者必须保证该身份的字节永不修改。 GPU 仅持有弱身份，shader 共同拥有图像；释放一个 shader 不影响其他持有者，新文件快照不复用旧内容。 新图像在内部按约 64 MiB 暂存批次提交（单个大图像可超过阈值）。同步 Result 失败保留原 shader， 脚本无需 begin/end 上传批次。</p>
+<h3>按需纹理与内存快照</h3>
+<p><code>graphics.getMemoryStatsJson()</code> 返回标准 Result 表；成功值为 <code>eve.memory-snapshot</code> version 1 JSON， 单位 bytes。C++ 对应 <code>getMemoryStats()</code>（值快照）及 <code>getMemoryStatsJson()</code>（<code>Result&lt;string&gt;</code>）。 调用限 graphics 线程，不扫描所有资源、不等待 GPU；采集按需触发，不是每帧后台采样。 未知可选字段可忽略，读取端应拒绝未知主版本。</p>
+<p>快照按 owner 分开报告：延迟文件纹理上传的解码像素、纹理上传 slab、普通 G-buffer/visibility 逻辑字节，以及 Vulkan VMA 每 heap 的 allocation/block/usage/budget。不得把逻辑值与 heap 值相加， 也不得当作进程总内存或显卡总使用量。VMA budget 未启用扩展，明确标记为估计；UMA 可重叠。 WebGPU 未实现的 GPU 计数为 null，availability 为 false，heap 数组为空。 <code>fileDecodeBytes</code>/peak 只统计 graphics 线程当前/最大的延迟上传像素，不包含编码文件、解码器暂存、 预取 worker 或 reload；<code>fileDecodeAsyncJobs</code> 记录执行器接受的任务数（提供者可按契约同步执行，不证明存在 worker 线程）； <code>fileDecodeInlineJobs</code> 记录未提交执行器、由 graphics 直接同步解码的次数。</p>
+<p>普通 deferred 路径保留两份帧资源，但不分配 visibility ID/barycentric。首次 visibility 消费才分配， 关闭后在下一个安全帧边界等待原使用者退休再释放。普通 G-buffer 的 emissive 等其他目标尚未裁剪。 文件纹理不再把仅为上传解码的图像长期放入 ResourceManager；预先缓存并编辑的 CPU 图像仍通过 pin 下的独立快照参与加载/reload。资源缓存与 GPU 纹理各自拥有数据，可按任意顺序释放。</p>
+<p>有异步执行器时每个 Graphics 最多允许一个拥有结果的执行器任务（提供者可同步执行）；请求阶段启动首个任务， 实现阶段等待该任务并预取下一个，最多一个当前上传像素加一个预取像素。没有执行器时在实现阶段 同步解码，计数可见。销毁/取消会等待已提交任务，不捕获 Graphics 指针。单个超大文件的解码字节 仍无硬上限，不能将此方案解释成 CPU 字节预算或全局 LRU。需要严格内存上限时使用离线分块资源。</p>
+<p>Vulkan 普通纹理上传复用一个最多 4 MiB 的 host-visible slab；mip/层可合并在同一 slab 中。 超过容量时同步提交并等待完成后复用，形成背压。region 上传不再构建整批 packed CPU 副本， 源 stride 在拷贝时逐行处理。验证失败不会上传；设备执行失败返回 Result，可能已修改部分区域， 调用者不能依赖事务原子性。较大上传会增加提交/等待次数，不能仅凭峰值降低推断帧时间更快。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>
