@@ -152,13 +152,15 @@ wgpu::BindGroupLayout Graphics::makeGbufferBindGroupLayout() {
 
 wgpu::BindGroupLayout Graphics::makeDecalBindGroupLayout() {
     BindGroupLayoutBuilder b;
-    b.buffer(0, wgpu::ShaderStage::Fragment, wgpu::BufferBindingType::Uniform, true, 256);
+    b.buffer(0, wgpu::ShaderStage::Fragment | wgpu::ShaderStage::Vertex, wgpu::BufferBindingType::Uniform, true, 256);
     for (uint32_t i = 1; i <= 3; ++i) {
         b.texture(i, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Float, wgpu::TextureViewDimension::e2D);
     }
     b.texture(4, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Depth, wgpu::TextureViewDimension::e2D);
     b.texture(5, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Float, wgpu::TextureViewDimension::e2D);
     b.sampler(6, wgpu::ShaderStage::Fragment, wgpu::SamplerBindingType::Filtering);
+    b.texture(7, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Float, wgpu::TextureViewDimension::e2D);
+    b.buffer(8, wgpu::ShaderStage::Vertex, wgpu::BufferBindingType::ReadOnlyStorage, false, 64);
     return b.build(device, "eve_decal");
 }
 
@@ -246,11 +248,27 @@ wgpu::PipelineLayout Graphics::makeShadowPipelineLayout() {
     return device.CreatePipelineLayout(&d);
 }
 
+void Graphics::ensureTemporalSurfaceLayout() {
+    if (temporalSurfaceSetLayout) return;
+    wgpu::BindGroupLayoutEntry entries[2]{};
+    for (uint32_t i = 0; i < 2; ++i) {
+        entries[i].binding     = i;
+        entries[i].visibility  = wgpu::ShaderStage::Vertex;
+        entries[i].buffer.type = wgpu::BufferBindingType::ReadOnlyStorage;
+    }
+    wgpu::BindGroupLayoutDescriptor descriptor{};
+    descriptor.entryCount    = 2;
+    descriptor.entries       = entries;
+    temporalSurfaceSetLayout = device.CreateBindGroupLayout(&descriptor);
+}
+
 wgpu::PipelineLayout Graphics::makeGbufferPipelineLayout() {
+    ensureTemporalSurfaceLayout();
+    const wgpu::BindGroupLayout    layouts[]{gbufferSetLayout, temporalSurfaceSetLayout};
     wgpu::PipelineLayoutDescriptor d{};
     d.label                = "eve_gbuffer_layout";
-    d.bindGroupLayoutCount = 1;
-    d.bindGroupLayouts     = &gbufferSetLayout;
+    d.bindGroupLayoutCount = 2;
+    d.bindGroupLayouts     = layouts;
     return device.CreatePipelineLayout(&d);
 }
 
@@ -339,8 +357,6 @@ struct FSIn {
 };
 @group(0) @binding(0) var colorTex: texture_2d<f32>;
 @group(0) @binding(2) var colorSampler: sampler;
-@group(0) @binding(1) var rawSceneTex: texture_2d<f32>;
-@group(0) @binding(3) var rawSceneSampler: sampler;
 fn acesFitted(c0: vec3f) -> vec3f {
     let c = max(c0, vec3f(0.0));
     return clamp((c * (2.51 * c + vec3f(0.03))) /
@@ -352,85 +368,13 @@ fn linearToSrgb(c: vec3f) -> vec3f {
     let high = 1.055 * pow(max(c, vec3f(0.0)), vec3f(1.0 / 2.4)) - vec3f(0.055);
     return select(low, high, c > vec3f(0.0031308));
 }
-fn automaticExposure(packedLimits: f32, raw: bool) -> f32 {
-    var logLuminance: array<f32, 16>;
-    var sampleIndex = 0;
-    for (var y = 0; y < 4; y = y + 1) {
-        for (var x = 0; x < 4; x = x + 1) {
-            let uv = (vec2f(f32(x), f32(y)) + vec2f(0.5)) * 0.25;
-            var sampleColor = textureSampleLevel(colorTex, colorSampler, uv, 0.0).rgb;
-            if (raw) {
-                sampleColor = textureSampleLevel(rawSceneTex, rawSceneSampler, uv, 0.0).rgb;
-            }
-            sampleColor = max(sampleColor, vec3f(0.0));
-            let luminance = dot(sampleColor, vec3f(0.2126, 0.7152, 0.0722));
-            logLuminance[sampleIndex] = log2(clamp(luminance, 0.0001, 65504.0));
-            sampleIndex += 1;
-        }
-    }
-    for (var i = 1; i < 16; i = i + 1) {
-        let value = logLuminance[i];
-        var j = i - 1;
-        while (j >= 0 && logLuminance[j] > value) {
-            logLuminance[j + 1] = logLuminance[j];
-            j -= 1;
-        }
-        logLuminance[j + 1] = value;
-    }
-    var trimmedLogSum = 0.0;
-    for (var i = 2; i < 14; i = i + 1) {
-        trimmedLogSum += logLuminance[i];
-    }
-    let geometricMean = exp2(trimmedLogSum * (1.0 / 12.0));
-    let packed = round(packedLimits);
-    let minEV = (packed - floor(packed * (1.0 / 256.0)) * 256.0) *
-                (1.0 / 8.0) - 16.0;
-    let maxEV = floor(packed * (1.0 / 256.0)) * (1.0 / 8.0) - 16.0;
-    return clamp(0.18 / max(geometricMean, 0.0001), exp2(minEV), exp2(maxEV));
-}
-fn bloomPrefilter(color: vec3f, threshold: f32) -> vec3f {
-    let brightness = max(color.r, max(color.g, color.b));
-    let knee = max(threshold * 0.1, 0.01);
-    let soft = clamp((brightness - threshold + knee) / (2.0 * knee), 0.0, 1.0);
-    let contribution = max(brightness - threshold, soft * soft * knee);
-    return color * (contribution / max(brightness, 0.0001));
-}
-fn sampleBloom(uv: vec2f, threshold: f32) -> vec3f {
-    let texel = 1.0 / vec2f(textureDimensions(colorTex));
-    var bloom = bloomPrefilter(textureSampleLevel(colorTex, colorSampler, uv, 0.0).rgb,
-                               threshold) * 0.2;
-    let offsets = array<vec2f, 12>(
-        vec2f(2.00, 0.00), vec2f(-1.47, 1.35), vec2f(0.17, -1.99), vec2f(1.22, 1.58),
-        vec2f(4.22, -2.68), vec2f(-4.92, -0.87), vec2f(3.04, 3.97), vec2f(-0.44, -4.98),
-        vec2f(-5.28, 7.28), vec2f(8.89, -1.41), vec2f(-7.82, -4.46), vec2f(2.07, 8.76));
-    let weights = array<f32, 12>(
-        0.10, 0.10, 0.10, 0.10,
-        0.06, 0.06, 0.06, 0.06,
-        0.04, 0.04, 0.04, 0.04);
-    for (var q = 0; q < 12; q = q + 1) {
-        bloom += bloomPrefilter(textureSampleLevel(colorTex, colorSampler,
-                                uv + offsets[q] * texel, 0.0).rgb, threshold) * weights[q];
-    }
-    return bloom;
-}
 @fragment
 fn fs_main(in: FSIn) -> @location(0) vec4f {
     let hdr = textureSample(colorTex, colorSampler, in.uv);
-    let exposure = 1.0; // Applied once by the dedicated HDR pre-exposure pass.
-    let encodeSrgb = in.color.a >= 65536.0;
-    let bloomPacked = round(in.color.a) - floor(round(in.color.a) * (1.0 / 65536.0)) * 65536.0;
-    let bloomIntensity = (bloomPacked - floor(bloomPacked * (1.0 / 256.0)) * 256.0) *
-                         (1.0 / 32.0);
-    let bloomThreshold = floor(bloomPacked * (1.0 / 256.0)) * (1.0 / 16.0);
-    var bloom = vec3f(0.0);
-    if (bloomIntensity > 0.0) {
-        bloom = sampleBloom(in.uv, bloomThreshold);
-    }
-    var displayColor = acesFitted((hdr.rgb + bloom * bloomIntensity) * exposure);
-    if (encodeSrgb) {
-        displayColor = linearToSrgb(displayColor);
-    }
-    return vec4f(displayColor, hdr.a);
+    // AA, DoF, Bloom and Exposure already ran in the shared final-scene plan.
+    var displayColor = acesFitted(hdr.rgb * in.color.rgb);
+    if (in.color.a > 0.5) { displayColor = linearToSrgb(displayColor); }
+    return vec4f(displayColor, 1.0);
 }
 )wgsl";
     wgpu::ShaderModule fragModule = makeWgslModule(dev, toneMapScene ? kSceneTonemapFragWgsl : kTexturedFragWgsl);
@@ -522,6 +466,12 @@ void Graphics::create2DPipelines() {
         make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Alpha);
     hdrOffscreenTexturedOpaquePipeline =
         make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Opaque);
+    hdrOffscreenTexturedAdditivePipeline =
+        make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Additive);
+    hdrOffscreenTexturedPremultipliedPipeline =
+        make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Premultiplied);
+    hdrOffscreenTexturedMultiplyPipeline =
+        make2DTexturedPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Multiply);
     offscreenLitPipeline =
         make2DLitPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA8Unorm, BlendMode::Alpha);
     offscreenLitAdditivePipeline =
@@ -544,7 +494,21 @@ void Graphics::create2DPipelines() {
         make2DLitPipeline(device, tex2DPipelineLayout, WGPUTextureFormat_RGBA16Float, BlendMode::Opaque);
 }
 
-wgpu::RenderPipeline Graphics::get2DColorPipeline(BlendMode blend, bool offscreen) {
+wgpu::RenderPipeline Graphics::get2DColorPipeline(BlendMode blend, WGPUTextureFormat format) {
+    if (format == WGPUTextureFormat_RGBA16Float) {
+        size_t index = 0;
+        switch (blend) {
+            case BlendMode::Additive: index = 1; break;
+            case BlendMode::Premultiplied: index = 2; break;
+            case BlendMode::Multiply: index = 3; break;
+            case BlendMode::Opaque: index = 4; break;
+            default: break;
+        }
+        auto& pipeline = hdrColorPipelines[index];
+        if (!pipeline) pipeline = make2DColorPipeline(device, format, blend);
+        return pipeline;
+    }
+    const bool offscreen = format != surfaceFormat;
     switch (blend) {
         case BlendMode::Additive: return offscreen ? offscreenColorAdditivePipeline : colorAdditivePipeline;
         case BlendMode::Premultiplied:
@@ -603,10 +567,12 @@ void Graphics::createMesh3DPipelines() {
     mesh3dPipelineLayout = makeMesh3DPipelineLayout();
 }
 
-wgpu::RenderPipeline Graphics::getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided,
-                                                 bool canvasTarget) {
+wgpu::RenderPipeline Graphics::getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided, bool canvasTarget,
+                                                 WGPUTextureFormat format) {
     const size_t          index    = meshPipelineIndex(blend, depthWrite, doubleSided);
-    wgpu::RenderPipeline& pipeline = canvasTarget ? mesh3dCanvasPipelines[index] : mesh3dPipelines[index];
+    wgpu::RenderPipeline& pipeline =
+        canvasTarget ? mesh3dCanvasPipelines[format == WGPUTextureFormat_RGBA16Float ? 1u : 0u][index]
+                     : mesh3dPipelines[index];
     if (pipeline) return pipeline;
 
     WGPUVertexAttribute attrs[6] = {};
@@ -624,7 +590,7 @@ wgpu::RenderPipeline Graphics::getMesh3DPipeline(BlendMode blend, bool depthWrit
 
     WGPUBlendState       blendDesc = blendState(blend);
     WGPUColorTargetState target{};
-    target.format    = sceneColorFormat;
+    target.format    = format;
     target.blend     = blend == BlendMode::Opaque ? nullptr : &blendDesc;
     target.writeMask = WGPUColorWriteMask_All;
 
@@ -816,6 +782,7 @@ void Graphics::createGbufferPipelines() {
     }
 
     WGPURenderPipelineDescriptor pd{};
+    targets[1].format             = WGPUTextureFormat_RGBA16Float;
     targets[4].format             = WGPUTextureFormat_RGBA16Float;
     pd.label                      = sv("eve_gbuffer");
     pd.layout                     = gbufferPipelineLayout.Get();
@@ -880,6 +847,18 @@ void Graphics::createDecalPipeline() {
     pd.multisample.count   = 1;
     pd.multisample.mask    = 0xFFFFFFFFu;
     decalPipeline          = device.CreateRenderPipeline(reinterpret_cast<const wgpu::RenderPipelineDescriptor*>(&pd));
+    auto patchVert = makeWgslModule(device, kMeshDecalVertWgsl);
+    WGPUVertexAttribute attrs[6]{};
+    fillMeshAttributes(attrs);
+    WGPUVertexBufferLayout layout{};
+    fillVertexLayout(layout, sizeof(MeshVertex), attrs, 6);
+    pd.label = sv("eve_mesh_decal");
+    pd.vertex.module = patchVert.Get();
+    pd.vertex.bufferCount = 1;
+    pd.vertex.buffers = &layout;
+    fs.entryPoint = sv("fs_mesh");
+    meshDecalPipeline =
+        device.CreateRenderPipeline(reinterpret_cast<const wgpu::RenderPipelineDescriptor*>(&pd));
 }
 
 

@@ -166,7 +166,6 @@ struct GpuMesh {
     uint32_t vertexStride = 0;
     wgpu::IndexFormat indexFormat = wgpu::IndexFormat::Uint32;
     std::vector<MeshVertex> cpuVertices;
-    std::vector<float>      updateVertices;
     std::vector<uint16_t>   updateIndices16;
 };
 
@@ -515,6 +514,13 @@ public:
     void begin3DFrameToCanvas(Canvas *canvas) override;
     /** @brief Ends 3 d frame to canvas. */
     void end3DFrameToCanvas() override;
+    void               abort3DFrameToCanvas() noexcept override;
+    OffscreenWorkStats getOffscreenWorkStats() const override {
+        auto stats      = offscreenWorkStats_;
+        stats.completed = offscreenCompletion_->completed.load();
+        stats.failed    = offscreenCompletion_->failed.load();
+        return stats;
+    }
     /** @brief Draws primitive scene. */
     void  drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) override;
     /** @brief Returns the last offscreen 3 d gpu duration ms. */
@@ -698,12 +704,14 @@ public:
     void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                          Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                          float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                         float tintA = 1.f) override;
+                         float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) override;
     /** @brief Draws mesh g buffer alpha. */
     void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                               Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                               float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                              float tintA = 1.f) override;
+                              float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) override;
     /** @brief Ends g buffer pass. */
     void endGBufferPass() override;
     /** @brief Reads g buffer to image data. */
@@ -721,7 +729,9 @@ public:
                    float metalStrength, float emissiveStrength, int blendMode = 0,
                    int projectionMode = 0, float blendSharpness = 4.f,
                    float parallaxScale = 0.f, float parallaxMinLayers = 8.f,
-                   float parallaxMaxLayers = 24.f, float edgeFadeWidth = 0.06f) override;
+                   float parallaxMaxLayers = 24.f, float edgeFadeWidth = 0.06f, uint16_t decalReceiver = 0,
+                           uint8_t decalLayerMask = kAllDecalReceiverLayers, Mesh* patch = nullptr,
+                           Mesh* poseSource = nullptr) override;
     /** @brief Ends decal pass. */
     void endDecalPass() override;
     /** @brief Reads decal layer to image data. */
@@ -803,6 +813,7 @@ public:
         Texture *motion = nullptr;
         Texture *extra = nullptr;
         Texture *specular = nullptr;
+        bool      sceneResolve = false;
     };
     struct LitBatch {
         Texture *albedo = nullptr;
@@ -842,6 +853,7 @@ private:
         glm::vec4 lodFade{1.f, 0.f, 0.f, 0.f};
         std::optional<PbrSurface> pbrSurface;
         std::optional<glm::vec4>  gbufferClip;
+        float                     gbufferDecalReceiver = 0.f;
         glm::mat4                 gbufferMvp{1.f};
         wgpu::Buffer skinBuffer;
         uint32_t frameUboOffset = 0;
@@ -859,6 +871,8 @@ private:
         int skinInfluenceLimit = 4;
     };
     struct GbufferDraw {
+        TemporalSurfaceGpu        temporal{};
+        float decalReceiver = 0.f;
         std::optional<Mesh3dDraw> pbrDraw;
         Mesh *mesh = nullptr;
         Texture *albedo = nullptr;
@@ -866,8 +880,7 @@ private:
         glm::mat4 model{1.f};
         float nearZ = 0.1f;
         float farZ = 100.f;
-        glm::vec4 tint{1.f};
-        glm::vec2 motion{0.f};
+        glm::vec4                 tint{1.f};
         float roughness = 0.45f;
         float metallic = 0.f;
         bool alphaTest = false;
@@ -886,6 +899,8 @@ private:
         uint32_t pushUboOffset = 0;
     };
     struct DecalDraw {
+        Mesh* patch = nullptr;
+        Mesh* poseSource = nullptr;
         glm::mat4 model{1.f};
         Texture *albedo = nullptr;
         Texture *normal = nullptr;
@@ -901,10 +916,11 @@ private:
     void createPipelineResources();
     void create2DPipelines();
     void createMesh3DPipelines();
-    wgpu::RenderPipeline get2DColorPipeline(BlendMode blend, bool offscreen);
+    wgpu::RenderPipeline get2DColorPipeline(BlendMode blend, WGPUTextureFormat format);
     wgpu::RenderPipeline get2DTexturedPipeline(BlendMode blend, bool offscreen);
     wgpu::RenderPipeline get2DLitPipeline(BlendMode blend, WGPUTextureFormat format);
-    wgpu::RenderPipeline getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided, bool canvasTarget);
+    wgpu::RenderPipeline getMesh3DPipeline(BlendMode blend, bool depthWrite, bool doubleSided, bool canvasTarget,
+                                           WGPUTextureFormat format);
     void createMesh3DClusteredPipeline();
     void createShadowPipelines();
     void createGbufferPipelines();
@@ -990,6 +1006,7 @@ private:
     void flushShadowPass(wgpu::RenderPassEncoder pass, int cascade);
     void                 recordDirectionalShadowPasses(wgpu::CommandEncoder encoder);
     void flushGbufferPass(wgpu::RenderPassEncoder pass);
+    void recordDecalPass(wgpu::CommandEncoder encoder);
     void flushDecalPass(wgpu::RenderPassEncoder pass);
     void submitPendingDeferredPasses();
     void                 createDeferredLightingPipeline();
@@ -1180,7 +1197,7 @@ private:
     wgpu::RenderPipeline mesh3dTransparentPipeline;
     static constexpr size_t kMeshPipelineVariants = 20;
     std::array<wgpu::RenderPipeline, kMeshPipelineVariants> mesh3dPipelines;
-    std::array<wgpu::RenderPipeline, kMeshPipelineVariants> mesh3dCanvasPipelines;
+    std::array<std::array<wgpu::RenderPipeline, kMeshPipelineVariants>, 2> mesh3dCanvasPipelines;
     wgpu::RenderPipeline mesh3dShadowPipeline;
     wgpu::RenderPipeline mesh3dShadowSingleSidedPipeline;
     wgpu::RenderPipeline mesh3dShadowAlphaPipeline;
@@ -1188,6 +1205,7 @@ private:
     wgpu::RenderPipeline mesh3dGbufferPipeline;
     wgpu::RenderPipeline mesh3dGbufferAlphaPipeline;
     wgpu::RenderPipeline decalPipeline;
+    wgpu::RenderPipeline meshDecalPipeline;
     wgpu::RenderPipeline voxelRectPipeline;
     wgpu::RenderPipeline lit2dPipeline;
     wgpu::RenderPipeline                                    lit2dAdditivePipeline;
@@ -1205,8 +1223,12 @@ private:
     wgpu::RenderPipeline offscreenTexturedMultiplyPipeline;
     wgpu::RenderPipeline offscreenColorOpaquePipeline;
     wgpu::RenderPipeline offscreenTexturedOpaquePipeline;
+    std::array<wgpu::RenderPipeline, 5> hdrColorPipelines;
     wgpu::RenderPipeline hdrOffscreenTexturedPipeline;
     wgpu::RenderPipeline hdrOffscreenTexturedOpaquePipeline;
+    wgpu::RenderPipeline                hdrOffscreenTexturedAdditivePipeline;
+    wgpu::RenderPipeline                hdrOffscreenTexturedPremultipliedPipeline;
+    wgpu::RenderPipeline                hdrOffscreenTexturedMultiplyPipeline;
     wgpu::RenderPipeline offscreenLitPipeline;
     wgpu::RenderPipeline offscreenLitAdditivePipeline;
     wgpu::RenderPipeline offscreenLitPremultipliedPipeline;
@@ -1247,6 +1269,11 @@ private:
     bool sceneColorPassOpen = false;
     // Non-null between begin3DFrameToCanvas and the frame's present: the 3D
     // scene pass renders into this canvas instead of the scene color target.
+    struct OffscreenCompletionState {
+        std::atomic<uint64_t> completed{0}, failed{0};
+    };
+    // Queue callbacks own this state independently of Graphics destruction.
+    std::shared_ptr<OffscreenCompletionState> offscreenCompletion_ = std::make_shared<OffscreenCompletionState>();
     OffscreenCanvas *active3DCanvas = nullptr;
     bool offscreenTimestampSupported = false;
     wgpu::QuerySet offscreenTimestampQuerySet;
@@ -1285,7 +1312,6 @@ private:
     };
     std::vector<Primitive3DDraw>                            primitive3DDraws;
     std::unordered_map<std::uint64_t, wgpu::RenderPipeline> primitive3DPipelines;
-    Texture *sceneColorTexture = nullptr;
     Texture *mesh3dNormalTexture = nullptr;
     Texture *mesh3dHeightTexture = nullptr;
     Texture *mesh3dEnvTexture = nullptr;
@@ -1337,6 +1363,9 @@ private:
     bool gbufferPassActive = false;
     bool gbufferPassPending = false;
     std::vector<GbufferDraw> gbufferPassDraws;
+    std::vector<float>       gbufferTemporalPalettes;
+    wgpu::BindGroupLayout    temporalSurfaceSetLayout;
+    void                     ensureTemporalSurfaceLayout();
 
     // Voxel state.
     std::vector<VoxelDraw> voxelDraws;
@@ -1371,6 +1400,9 @@ private:
 
     // GBuffer targets (Phase B: 5 color + depth).
     struct GbufferSlot {
+        std::vector<TemporalSurfaceGpu> temporalRecords;
+        wgpu::Buffer                    temporalBuffer, temporalPaletteBuffer;
+        wgpu::BindGroup                 temporalBindGroup;
         wgpu::Texture normal;
         wgpu::TextureView normalView;
         wgpu::Texture depthColor;

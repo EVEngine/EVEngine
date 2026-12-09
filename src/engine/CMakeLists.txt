@@ -87,13 +87,13 @@ if(ANDROID OR (CMAKE_SYSTEM_NAME STREQUAL "Android"))
         # SDLActivity loads libmain.so and calls SDL_main (via SDL_main.h macro on main).
         # In Android test-app mode the shared `main` library is built by test/CMakeLists.txt
         # from the zeroerr unit-test runner instead of the engine main.cpp.
-        add_library(main SHARED main.cpp)
+        add_library(main SHARED main.cpp CrashReporter.cpp)
     endif()
     set(EVENGINE_NATIVE_TARGET main CACHE INTERNAL "Host target for SDK install")
 elseif(CMAKE_SYSTEM_NAME STREQUAL "iOS" OR EVENGINE_IOS)
     # UIKit SDL entry: MACOSX_BUNDLE .app with SDL_main.
     if(NOT EVENGINE_IOS_TEST_APP)
-        add_executable(eve MACOSX_BUNDLE main.cpp)
+        add_executable(eve MACOSX_BUNDLE main.cpp CrashReporter.cpp)
     else()
         # iOS test app: the zeroerr runner (test/main.cpp + test sources) is
         # attached to this target from test/CMakeLists.txt. The bundle
@@ -104,7 +104,7 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "iOS" OR EVENGINE_IOS)
     set(EVENGINE_NATIVE_TARGET eve CACHE INTERNAL "Host target for SDK install")
 else()
     # Desktop + webgpu (native Dawn and Emscripten/WASM) produce `eve`.
-    add_executable(eve main.cpp)
+    add_executable(eve main.cpp CrashReporter.cpp)
     set(EVENGINE_NATIVE_TARGET eve CACHE INTERNAL "Host target for SDK install")
 endif()
 

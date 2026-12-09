@@ -5,44 +5,44 @@
 `dynamic` 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。
 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。
 
-## 接收者见绑定源码
+## BiomeRulesEditor
 
-- `addExclusion(spatialAsset: string)` → `dynamic`；[绑定实现 L72](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L72)。
-- `createAsset(id: string, asset: string)` → `dynamic`；[绑定实现 L63](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L63)。
-- `createLayer(id: string, name: string)` → `dynamic`；[绑定实现 L54](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L54)。
-- `deleteSelectedAsset()` → `dynamic`；[绑定实现 L68](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L68)。
-- `deleteSelectedLayer()` → `dynamic`；[绑定实现 L59](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L59)。
-- `getAssetCount()` → `dynamic`；[绑定实现 L121](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L121)。
-- `getAssetId(index: int)` → `dynamic`；[绑定实现 L124](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L124)。
-- `getAssetRef(index: int)` → `dynamic`；[绑定实现 L127](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L127)。
-- `getAssetSelected(index: int)` → `dynamic`；[绑定实现 L133](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L133)。
-- `getAssetWeight(index: int)` → `dynamic`；[绑定实现 L130](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L130)。
-- `getExclusionAsset(index: int)` → `dynamic`；[绑定实现 L139](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L139)。
-- `getExclusionCount()` → `dynamic`；[绑定实现 L136](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L136)。
-- `getLayerCount()` → `dynamic`；[绑定实现 L103](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L103)。
-- `getLayerDensity(index: int)` → `dynamic`；[绑定实现 L112](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L112)。
-- `getLayerId(index: int)` → `dynamic`；[绑定实现 L106](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L106)。
-- `getLayerName(index: int)` → `dynamic`；[绑定实现 L109](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L109)。
-- `getLayerPriority(index: int)` → `dynamic`；[绑定实现 L115](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L115)。
-- `getLayerSelected(index: int)` → `dynamic`；[绑定实现 L118](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L118)。
-- `getPointAsset(index: int)` → `dynamic`；[绑定实现 L151](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L151)。
-- `getSeed()` → `dynamic`；[绑定实现 L91](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L91)。
-- `getSelectedId()` → `dynamic`；[绑定实现 L97](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L97)。
-- `getSelectedType()` → `dynamic`；[绑定实现 L100](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L100)。
-- `getSpacing()` → `dynamic`；[绑定实现 L94](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L94)。
-- `removeExclusion(spatialAsset: string)` → `dynamic`；[绑定实现 L76](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L76)。
-- `selectAsset(id: string)` → `dynamic`；[绑定实现 L39](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L39)。
-- `selectLayer(id: string)` → `dynamic`；[绑定实现 L36](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L36)。
-- `setAssetWeight(weight: float)` → `dynamic`；[绑定实现 L50](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L50)。
-- `setLayerDensity(density: float)` → `dynamic`；[绑定实现 L42](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L42)。
-- `setLayerPriority(priority: int)` → `dynamic`；[绑定实现 L46](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L46)。
-- `setSeed(seed: int)` → `dynamic`；[绑定实现 L80](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L80)。
-- `setSpacing(spacing: float)` → `dynamic`；[绑定实现 L84](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L84)。
+- `addExclusion(spatialAsset: string)` → `dynamic`；[绑定实现 L135](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L135)。
+- `createAsset(id: string, asset: string)` → `dynamic`；[绑定实现 L126](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L126)。
+- `createLayer(id: string, name: string)` → `dynamic`；[绑定实现 L117](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L117)。
+- `deleteSelectedAsset()` → `dynamic`；[绑定实现 L131](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L131)。
+- `deleteSelectedLayer()` → `dynamic`；[绑定实现 L122](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L122)。
+- `getAssetCount()` → `dynamic`；[绑定实现 L181](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L181)。
+- `getAssetId(index: int)` → `dynamic`；[绑定实现 L183](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L183)。
+- `getAssetRef(index: int)` → `dynamic`；[绑定实现 L186](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L186)。
+- `getAssetSelected(index: int)` → `dynamic`；[绑定实现 L192](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L192)。
+- `getAssetWeight(index: int)` → `dynamic`；[绑定实现 L189](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L189)。
+- `getExclusionAsset(index: int)` → `dynamic`；[绑定实现 L197](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L197)。
+- `getExclusionCount()` → `dynamic`；[绑定实现 L195](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L195)。
+- `getLayerCount()` → `dynamic`；[绑定实现 L164](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L164)。
+- `getLayerDensity(index: int)` → `dynamic`；[绑定实现 L172](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L172)。
+- `getLayerId(index: int)` → `dynamic`；[绑定实现 L166](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L166)。
+- `getLayerName(index: int)` → `dynamic`；[绑定实现 L169](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L169)。
+- `getLayerPriority(index: int)` → `dynamic`；[绑定实现 L175](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L175)。
+- `getLayerSelected(index: int)` → `dynamic`；[绑定实现 L178](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L178)。
+- `getPointAsset(index: int)` → `dynamic`；[绑定实现 L208](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L208)。
+- `getPointCount()` → `dynamic`；[绑定实现 L200](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L200)。
+- `getPointX(index: int)` → `dynamic`；[绑定实现 L202](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L202)。
+- `getPointZ(index: int)` → `dynamic`；[绑定实现 L205](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L205)。
+- `getPreviewRevision()` → `dynamic`；[绑定实现 L151](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L151)。
+- `getSeed()` → `dynamic`；[绑定实现 L154](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L154)。
+- `getSelectedId()` → `dynamic`；[绑定实现 L158](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L158)。
+- `getSelectedType()` → `dynamic`；[绑定实现 L161](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L161)。
+- `getSpacing()` → `dynamic`；[绑定实现 L156](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L156)。
+- `removeExclusion(spatialAsset: string)` → `dynamic`；[绑定实现 L139](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L139)。
+- `selectAsset(id: string)` → `dynamic`；[绑定实现 L102](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L102)。
+- `selectLayer(id: string)` → `dynamic`；[绑定实现 L99](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L99)。
+- `setAssetWeight(weight: float)` → `dynamic`；[绑定实现 L113](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L113)。
+- `setLayerDensity(density: float)` → `dynamic`；[绑定实现 L105](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L105)。
+- `setLayerPriority(priority: int)` → `dynamic`；[绑定实现 L109](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L109)。
+- `setSeed(seed: int)` → `dynamic`；[绑定实现 L143](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L143)。
+- `setSpacing(spacing: float)` → `dynamic`；[绑定实现 L147](../../../../src/modules/procgen/biome/editor/BiomeRulesEditorScriptBindings.cpp#L147)。
 
-- `getPointCount`：属性或动态绑定；查主章链接的模块源码，不能当成无参数函数。
-- `getPointX`：属性或动态绑定；查主章链接的模块源码，不能当成无参数函数。
-- `getPointZ`：属性或动态绑定；查主章链接的模块源码，不能当成无参数函数。
-- `getPreviewRevision`：属性或动态绑定；查主章链接的模块源码，不能当成无参数函数。
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，
 再运行 `python3 scripts/generate_user_api_reference.py --catalogue eve-api.json`。

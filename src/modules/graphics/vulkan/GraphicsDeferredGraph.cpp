@@ -84,8 +84,10 @@ void Graphics::buildDeferredFrameGraphs() {
                               vk::ImageUsageFlagBits::eTransferSrc;
             colorDesc.afterLayout = vk::ImageLayout::eShaderReadOnlyOptimal;
             auto normalH = graph->importTexture("gbNormal", slot.normal.image(), slot.normal.imageView(), colorDesc);
+            auto motionDesc   = colorDesc;
+            motionDesc.format = vk::Format::eR16G16B16A16Sfloat;
             auto depthColorH =
-                graph->importTexture("gbDepthColor", slot.depthColor.image(), slot.depthColor.imageView(), colorDesc);
+                graph->importTexture("gbDepthColor", slot.depthColor.image(), slot.depthColor.imageView(), motionDesc);
             auto albedoH = graph->importTexture("gbAlbedo", slot.albedo.image(), slot.albedo.imageView(), colorDesc);
             auto pbrParamsH =
                 graph->importTexture("gbPbrParams", slot.pbrParams.image(), slot.pbrParams.imageView(), colorDesc);
@@ -103,7 +105,7 @@ void Graphics::buildDeferredFrameGraphs() {
 
             std::array<vk::ClearValue, 6> clears{};
             clears[0].color        = vk::ClearColorValue(std::array<float, 4>{0, 0, 0, 0});
-            clears[1].color        = vk::ClearColorValue(std::array<float, 4>{1, 1, 1, 1});
+            clears[1].color        = vk::ClearColorValue(std::array<float, 4>{1, 0, 0, 0});
             clears[2].color        = vk::ClearColorValue(std::array<float, 4>{0, 0, 0, 0});
             clears[3].color        = vk::ClearColorValue(std::array<float, 4>{0, 1, 1, 1});
             clears[4].color        = vk::ClearColorValue(std::array<float, 4>{0, 0, 0, 0});
@@ -196,6 +198,10 @@ void Graphics::recordGBufferPassDraws(vkb::FrameGraphPassContext &ctx) {
     const uint32_t     w      = extent.width ? extent.width : uint32_t(gbufferWidth);
     const uint32_t     h      = extent.height ? extent.height : uint32_t(gbufferHeight);
     setViewportAndScissor(cb, w, h);
+    const auto temporalSet  = currentGBufferSlot()->temporalSet;
+    const auto bindTemporal = [&](vk::PipelineLayout layout) {
+        cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, layout, 1, 1, &temporalSet, 0, nullptr);
+    };
     vk::Pipeline boundPipeline{};
     size_t       batchIndex = 0;
     for (size_t drawIndex = 0; drawIndex < gbufferPassDraws.size();) {
@@ -211,6 +217,7 @@ void Graphics::recordGBufferPassDraws(vkb::FrameGraphPassContext &ctx) {
             auto*    gpuTex = static_cast<GpuTexture*>(alb->gpuHandle);
             cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, gbufferPipelineLayout, 0, 1,
                                   gpuTex->descriptorSet.ptr(), 0, nullptr);
+            bindTemporal(gbufferPipelineLayout);
             cb.bindVertexBuffers(1, 1, &batch.buffer, &batch.offset);
             drawIndexedMesh(cb, *gpuMesh, batch.count);
             drawIndex += batch.count;
@@ -222,6 +229,7 @@ void Graphics::recordGBufferPassDraws(vkb::FrameGraphPassContext &ctx) {
             cb.bindPipeline(vk::PipelineBindPoint::eGraphics, d.pbrPipeline);
             boundPipeline = d.pbrPipeline;
             cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, d.pbrLayout, 0, 1, &d.pbrSet, 0, nullptr);
+            bindTemporal(d.pbrLayout);
             std::array<vk::Buffer, 11> uvBuffers;
             uvBuffers.fill(d.pbrUv);
             cb.bindVertexBuffers(1, uvBuffers, d.pbrUvOffsets);
@@ -246,6 +254,7 @@ void Graphics::recordGBufferPassDraws(vkb::FrameGraphPassContext &ctx) {
             cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, gbufferPipelineLayout, 0, 1,
                                   gpuTex->descriptorSet.ptr(), 0, nullptr);
         }
+        bindTemporal(skinned ? skinPassPipelineLayout : gbufferPipelineLayout);
         if (!skinned)
             cb.pushConstants(gbufferPipelineLayout,
                              vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment, 0,
@@ -336,6 +345,14 @@ void Graphics::recordDeferredFrameGraph() {
         renderControl_->getGBuffer()->setTargets(gbufferWidth, gbufferHeight, &targets->depthColorTex,
                                                  &targets->normalTex, &targets->albedoTex, &targets->depthTex,
                                                  &targets->pbrParamsTex, &targets->emissiveTex);
+    }
+    if (auto *targets = currentGBufferSlot()) {
+        auto &surfaces = targets->temporalRecords;
+        surfaces.clear();
+        surfaces.reserve(gbufferPassDraws.size() + 1);
+        surfaces.emplace_back();
+        for (const auto &draw : gbufferPassDraws) surfaces.push_back(draw.temporal);
+        uploadTemporalSurfaces(*targets, surfaces, gbufferTemporalPalettes);
     }
     prepareGBufferInstanceBatches();
     // Record the selected deferred plan (G-buffer, plus shadow layers only

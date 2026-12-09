@@ -47,12 +47,12 @@ fn exposure_luma(c:vec3f)->f32{return max(dot(max(c,vec3f(0)),vec3f(.2126,.7152,
 
 /** @lifetime Shader source has static storage for the process lifetime. */
 inline constexpr const char *kExposureAdapt = R"wgsl(
-@fragment fn fs_main(i:FSIn)->@location(0) vec4f{let target=max(tex(vec2f(.5)).r,.00001);let previous=max(aux_load(vec2f(.5)).r,.00001);let speed=select(max(p(2),0),max(p(1),0),target>previous);let blend=select(1-exp(-speed*max(p(0),0)),1.0,p(3)>.5);let exposure=mix(previous,target,clamp(blend,0,1));return vec4f(exposure,log2(exposure),0,1);}
+@fragment fn fs_main(i:FSIn)->@location(0) vec4f{let targetExposure=max(tex(vec2f(.5)).r,.00001);let previous=max(aux_load(vec2f(.5)).r,.00001);let speed=select(max(p(2),0),max(p(1),0),targetExposure>previous);let blend=select(1-exp(-speed*max(p(0),0)),1.0,p(3)>.5);let exposure=mix(previous,targetExposure,clamp(blend,0,1));return vec4f(exposure,log2(exposure),0,1);}
 )wgsl";
 
 /** @lifetime Shader source has static storage for the process lifetime. */
 inline constexpr const char *kExposureApply = R"wgsl(
-@fragment fn fs_main(i:FSIn)->@location(0) vec4f{let centered=i.uv-vec2f(.5);var sampleUv=i.uv;let lensIntensity=clamp(p(6),0,1)*100;if(lensIntensity>.0001){sampleUv=centered/clamp(p(17),.01,5)+vec2f(.5);let ruv=sampleUv-vec2f(.5);let ru=length(ruv);let theta=radians(min(160.0,1.6*max(lensIntensity,1.0)));let sigma=2*tan(theta*.5);let factor=tan(ru*theta)/(max(ru,.000001)*sigma);sampleUv+=ruv*(factor-1);}sampleUv=clamp(sampleUv,vec2f(.001),vec2f(.999));let hdr=tex(sampleUv);let lift=vec3f(p(7),p(8),p(9));let invGamma=max(vec3f(p(10),p(11),p(12)),vec3f(.001));let gain=vec3f(p(13),p(14),p(15));let pre=hdr.rgb*gain+lift;let graded=sign(pre)*pow(abs(pre),invGamma);let automatic=select(1.0,aux_load(vec2f(.5)).r,p(1)>.5);let colorFilter=max(vec3f(p(2),p(3),p(4)),vec3f(0));var vd=abs(sampleUv-vec2f(.5))*clamp(p(5),0,1)*3;vd.x*=f32(textureDimensions(MainTex).x)/f32(textureDimensions(MainTex).y);let vignette=pow(clamp(1-dot(vd,vd),0,1),clamp(p(16),.01,1)*5);return vec4f(graded*max(p(0),0)*automatic*colorFilter*vignette,hdr.a);}
+@fragment fn fs_main(i:FSIn)->@location(0) vec4f{let centered=i.uv-vec2f(.5);var sampleUv=i.uv;let lensIntensity=clamp(p(6),0,1)*100;if(lensIntensity>.0001){sampleUv=centered/clamp(p(17),.01,5)+vec2f(.5);let ruv=sampleUv-vec2f(.5);let ru=length(ruv);let theta=radians(min(160.0,1.6*max(lensIntensity,1.0)));let sigma=2*tan(theta*.5);let factor=tan(ru*theta)/(max(ru,.000001)*sigma);sampleUv+=ruv*(factor-1);}sampleUv=clamp(sampleUv,vec2f(.001),vec2f(.999));let hdr=tex(sampleUv);let lift=vec3f(p(7),p(8),p(9));let invGamma=max(vec3f(p(10),p(11),p(12)),vec3f(.001));let gain=vec3f(p(13),p(14),p(15));let pre=hdr.rgb*gain+lift;let graded=sign(pre)*pow(abs(pre),invGamma);let automatic=select(1.0,aux_load(vec2f(.5)).r,p(1)>.5);let colorFilter=max(vec3f(p(2),p(3),p(4)),vec3f(0));var vd=abs(sampleUv-vec2f(.5))*clamp(p(5),0,1)*3;vd.x*=f32(textureDimensions(mainTex).x)/f32(textureDimensions(mainTex).y);let vignette=pow(clamp(1-dot(vd,vd),0,1),clamp(p(16),.01,1)*5);return vec4f(graded*max(p(0),0)*automatic*colorFilter*vignette,hdr.a);}
 )wgsl";
 
 /** @lifetime Shader source has static storage for the process lifetime. */
@@ -94,9 +94,9 @@ fn taa_reprojection()->mat4x4f{return mat4x4f(
  let mean=sum/9;let sigma=sqrt(max(sumSq/9-mean*mean,vec3f(0)));lo=max(lo,mean-sigma*1.25);hi=min(hi,mean+sigma*1.25);
  var historyUV=i.uv+vec2f(p(5),p(6));
  if p(25)>.5&&linearDepth>.00001&&linearDepth<.9999{let n=max(p(23),.0001);let f=max(p(24),n+.001);let vd=mix(n,f,linearDepth);let z=(f-n*f/max(vd,n))/(f-n);let pc=taa_reprojection()*vec4f(i.uv*2-1,z,1);if abs(pc.w)>.000001{historyUV=pc.xy/pc.w*.5+.5;}}
- var objectMotion=vec2f(0);if p(26)>.5&&linearDepth>.00001&&linearDepth<.9999{var nearest=motion_load(i.uv);for(var my=-1;my<=1;my++){for(var mx=-1;mx<=1;mx++){let candidate=motion_load(i.uv+vec2f(f32(mx)*t.x,f32(my)*t.y));if candidate.r<nearest.r{nearest=candidate;}}}objectMotion=(nearest.gb-vec2f(.5))*2;historyUV+=objectMotion;}
+ var surfaceHistoryValid=true;var objectMotion=vec2f(0);if p(26)>.5&&linearDepth>.00001&&linearDepth<.9999{var nearest=motion_load(i.uv);for(var my=-1;my<=1;my++){for(var mx=-1;mx<=1;mx++){let candidate=motion_load(i.uv+vec2f(f32(mx)*t.x,f32(my)*t.y));if candidate.r<nearest.r{nearest=candidate;}}}surfaceHistoryValid=nearest.a>.5&&motion_load(i.uv).a>.5;objectMotion=nearest.gb;historyUV+=objectMotion;}
  let inBounds=all(historyUV>=vec2f(0))&&all(historyUV<=vec2f(1));let hs=aux_cubic(clamp(historyUV,vec2f(0),vec2f(1)));let history=hs.rgb;let historyY=hdr_ycocg(history);let clippedY=mix(historyY,clamp(historyY,lo,hi),clamp(p(3),0,1));let clipped=hdr_rgb(clippedY);
- let encodedDelta=abs(currentY-clippedY);let delta=max(encodedDelta.x,max(encodedDelta.y,encodedDelta.z));let colorReject=smoothstep(.03,.15,delta);let dt=.006+linearDepth*.02;let depthReject=smoothstep(dt,dt*4,abs(linearDepth-hs.a));let velocityReactive=smoothstep(.002,.04,length(objectMotion));var surfaceReactive=0.0;if p(26)>.5&&linearDepth>.00001&&linearDepth<.9999{surfaceReactive=smoothstep(.01,.08,abs(linearDepth-motion_load(i.uv).r));}var reject=max(max(colorReject,depthReject),max(velocityReactive*.65,surfaceReactive));if !inBounds{reject=1;}
+ let encodedDelta=abs(currentY-clippedY);let delta=max(encodedDelta.x,max(encodedDelta.y,encodedDelta.z));let colorReject=smoothstep(.03,.15,delta);let dt=.006+linearDepth*.02;let depthReject=smoothstep(dt,dt*4,abs(linearDepth-hs.a));let velocityReactive=smoothstep(.002,.04,length(objectMotion));var surfaceReactive=0.0;if p(26)>.5&&linearDepth>.00001&&linearDepth<.9999{surfaceReactive=smoothstep(.01,.08,abs(linearDepth-motion_load(i.uv).r));}var reject=max(max(colorReject,depthReject),max(velocityReactive*.65,surfaceReactive));if !inBounds||!surfaceHistoryValid{reject=1;}
  let currentWeight=mix(clamp(p(2),0,1),1.0,reject);
  var resolved=mix(clipped,current,currentWeight);let crossAverage=(hdr_ycocg(tex(i.uv+vec2f(t.x,0)).rgb)+hdr_ycocg(tex(i.uv-vec2f(t.x,0)).rgb)+hdr_ycocg(tex(i.uv+vec2f(0,t.y)).rgb)+hdr_ycocg(tex(i.uv-vec2f(0,t.y)).rgb))*.25;let sharpenStrength=.12*(1-reject)*(1-velocityReactive);let sharpened=hdr_ycocg(resolved)+(currentY-crossAverage)*sharpenStrength;resolved=hdr_rgb(clamp(sharpened,lo,hi));
  return vec4f(resolved*i.color.rgb,linearDepth);
@@ -118,7 +118,7 @@ inline constexpr const char *kSsaa = R"wgsl(
 
 inline constexpr const char *kOutline = R"wgsl(
 fn aux(uv:vec2f)->vec3f{let n=aux_load(uv).xyz*2-1;return select(vec3f(0,0,1),normalize(n),length(n)>.001);}
-fn viewz(z:f32)->f32{let n=max(p(10),.0001);let f=max(p(11),n+.001);return n*f/max(f-z*(f-n),.000001);}
+fn viewz(z:f32)->f32{let n=max(p(10),.0001);let f=max(p(11),n+.001);return mix(n,f,clamp(z,0,1));}
 @fragment fn fs_main(i:FSIn)->@location(0) vec4f{let color=vec3f(p(5),p(6),p(7));let z=tex(i.uv).r;if z>=.9999{return vec4f(color,0);}let t=vec2f(max(p(8),.00001),max(p(9),.00001))*max(p(0),.5);let nc=aux(i.uv);let dc=viewz(z);var de=0.0;var ne=0.0;
  let offsets=array<vec2f,8>(vec2f(1,0),vec2f(-1,0),vec2f(0,1),vec2f(0,-1),vec2f(.707,.707),vec2f(-.707,-.707),vec2f(-.707,.707),vec2f(.707,-.707));
  for(var q=0;q<8;q++){let uv=i.uv+offsets[q]*t;let cut=max(p(1),0)+dc*max(p(2),0);let dd=abs(dc-viewz(tex(uv).r));let soft=clamp(p(4),0,1);de=max(de,smoothstep(cut*(1-soft),cut,dd));ne=max(ne,1-clamp(dot(nc,aux(uv)),-1,1));}
@@ -127,7 +127,7 @@ fn viewz(z:f32)->f32{let n=max(p(10),.0001);let f=max(p(11),n+.001);return n*f/m
 
 /** @lifetime Shader source has static storage for the process lifetime. */
 inline constexpr const char *kDofGaussian = R"wgsl(
-fn viewz(z:f32)->f32{let n=max(p(7),.0001);let f=max(p(8),n+.001);return n*f/max(f-z*(f-n),.000001);}
+fn viewz(z:f32)->f32{let n=max(p(7),.0001);let f=max(p(8),n+.001);return mix(n,f,clamp(z,0,1));}
 fn coc(viewZ:f32)->f32{let focus=max(p(4),0);let range=max(p(5),.001);let maxBlur=max(p(6),0);var t=clamp(abs(viewZ-focus)/range,0,1);t=t*t*(3-2*t);return t*maxBlur;}
 @fragment fn fs_main(i:FSIn)->@location(0) vec4f{
  let maxBlur=max(p(6),0);if maxBlur<=.0001{return tex(i.uv)*i.color;}

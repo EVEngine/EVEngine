@@ -87,6 +87,7 @@ Graphics::Graphics() {
 }
 
 Graphics::~Graphics() {
+    abort3DFrameToCanvas();
     destroyDeferredLightingResources();
     retireResourceLifetime();
     detachGraphicsArtifactProvider(this);
@@ -473,12 +474,6 @@ void Graphics::present() {
     if (sceneColorWidth > 0 && sceneColorHeight > 0) createSceneColorResources(sceneColorWidth, sceneColorHeight);
     const bool aoActive = renderControl_ && renderControl_->isEnabled("ao");
 
-    wgpu::TextureView surfaceView;
-    wgpu::Texture     surfaceTex;
-    if (!acquireSurfaceTexture(surfaceView, surfaceTex)) {
-        return;
-    }
-
     auto& uboArena = currentUboArena();
     uboArena.reset();
     auto& vtxArena = currentVertexArena();
@@ -504,10 +499,11 @@ void Graphics::present() {
     // before the scene pass resolves material shading.
     recordGpuDrivenVisibility(encoder);
 
-    // Hybrid: GBuffer must be written before deferred lighting samples it into
-    // scene color. Forward+ keeps the historical order (GBuffer after scene).
+    // Both lighting paths need the decal layer before shading scene color.
     const bool wantDeferredLighting = deferredLightingPending_;
-    if (wantDeferredLighting) flushGBufferPassInto(encoder, aoActive);
+    const bool needGBufferBeforeScene = wantDeferredLighting || decalPassPending;
+    if (needGBufferBeforeScene) flushGBufferPassInto(encoder, aoActive);
+    recordDecalPass(encoder);
 
     // 2. Scene color pass (3D) into the offscreen target.
     wgpu::TextureView sceneView;
@@ -635,31 +631,50 @@ void Graphics::present() {
         }
     }
 
-    // 3. GBuffer pass (Forward+ / post-only path). Hybrid already flushed above.
-    if (!wantDeferredLighting) flushGBufferPassInto(encoder, aoActive);
+    // A G-buffer used only by post effects can still be written after scene color.
+    if (!needGBufferBeforeScene) flushGBufferPassInto(encoder, aoActive);
 
-    // 3c. Screen-space decals consume the freshly written GBuffer depth and
-    // world normal, then write three transparent layer attachments.
-    if (decalPassPending && !decalSlots.empty() && !gbufferSlots.empty()) {
-        lastDecalSlot                      = currentFrameSlot();
-        DecalSlot&                    slot = decalSlots[lastDecalSlot];
-        WGPURenderPassColorAttachment colorAtts[3]{};
-        for (auto& attachment : colorAtts) {
-            attachment.depthSlice = WGPU_DEPTH_SLICE_UNDEFINED;
-            attachment.loadOp     = WGPULoadOp_Clear;
-            attachment.storeOp    = WGPUStoreOp_Store;
-            attachment.clearValue = {0.f, 0.f, 0.f, 0.f};
+    // Complete the scene producer before the shared final-scene chain submits
+    // its Canvas passes. Queue ordering supplies the dependency without a CPU wait.
+    if (sceneView) {
+        auto sceneCommands = encoder.Finish();
+        queue.Submit(1, &sceneCommands);
+        auto       savedSolid      = std::move(solidBatches);
+        auto       savedTextured   = std::move(texturedBatches);
+        auto       savedLit        = std::move(litBatches);
+        auto       savedSpans      = std::move(overlaySpans);
+        const bool savedComposited = sceneColorComposited;
+        clear2DBatches();
+        const auto restoreOverlays = [&] {
+            solidBatches         = std::move(savedSolid);
+            texturedBatches      = std::move(savedTextured);
+            litBatches           = std::move(savedLit);
+            overlaySpans         = std::move(savedSpans);
+            sceneColorComposited = savedComposited;
+        };
+        Texture* source   = &sceneColorSlots[currentFrameSlot()].colorTex;
+        Texture* resolved = nullptr;
+        try {
+            Texture* motion = renderControl_ && renderControl_->getGBuffer()->isValid()
+                                  ? renderControl_->getGBuffer()->getVelocityTexture()
+                                  : nullptr;
+            resolved        = prepareFinalSceneTexture(source, motion);
+        } catch (...) {
+            restoreOverlays();
+            throw;
         }
-        colorAtts[0].view = slot.albedoView.Get();
-        colorAtts[1].view = slot.normalView.Get();
-        colorAtts[2].view = slot.paramsView.Get();
-        WGPURenderPassDescriptor rp{};
-        rp.colorAttachmentCount = 3;
-        rp.colorAttachments     = colorAtts;
-        wgpu::RenderPassEncoder pass =
-            encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor*>(&rp));
-        flushDecalPass(pass);
-        pass.End();
+        restoreOverlays();
+        auto* gpu = gpuForTexture(resolved);
+        if (!gpu) throw Exception("WebGPU final scene has no GPU output");
+        sceneView = gpu->view;
+        sceneTex  = gpu->texture;
+        for (auto& batch : texturedBatches) {
+            if (batch.texture == source && !batch.shader) {
+                batch.texture      = resolved;
+                batch.sceneResolve = true;
+            }
+        }
+        encoder = device.CreateCommandEncoder();
     }
 
     // 4. Active canvas: flush 2D batches into the offscreen target instead.
@@ -667,6 +682,12 @@ void Graphics::present() {
         auto* oc = static_cast<OffscreenCanvas*>(activeCanvas);
         flush2DToCanvas(oc);
     }
+
+    // Post-process shader creation can yield to the browser event loop. Canvas
+    // textures expire at that boundary, so acquire only after those passes finish.
+    wgpu::TextureView surfaceView;
+    wgpu::Texture     surfaceTex;
+    if (!acquireSurfaceTexture(surfaceView, surfaceTex)) return;
 
     // 5. Swapchain pass: composite scene color, draw 2D, run the overlay.
     {
@@ -686,9 +707,14 @@ void Graphics::present() {
             if (!fullscreenQuadReady) {
                 // Textured vertex: pos(2) + color(4) + uv(2) = 32 bytes.
                 float verts[32] = {
-                    -1.f, -1.f, 1.f, 1.f, 1.f, 1.f, 0.f, 0.f, 1.f,  -1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 0.f,
-                    1.f,  1.f,  1.f, 1.f, 1.f, 1.f, 1.f, 1.f, -1.f, 1.f,  1.f, 1.f, 1.f, 1.f, 0.f, 1.f,
+                    -1.f, -1.f, 1.f, 1.f, 1.f, 1.f, 0.f, 1.f, 1.f,  -1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f,
+                    1.f,  1.f,  1.f, 1.f, 1.f, 1.f, 1.f, 0.f, -1.f, 1.f,  1.f, 1.f, 1.f, 1.f, 0.f, 0.f,
                 };
+                const float encodeSrgb = surfaceFormat == WGPUTextureFormat_BGRA8UnormSrgb ||
+                                                 surfaceFormat == WGPUTextureFormat_RGBA8UnormSrgb
+                                             ? 0.f
+                                             : 1.f;
+                for (int vertex = 0; vertex < 4; ++vertex) verts[vertex * 8 + 5] = encodeSrgb;
                 uint32_t             indices[6] = {0, 1, 2, 2, 3, 0};
                 WGPUBufferDescriptor vbd{};
                 vbd.label        = sv("eve_fullscreen_vb");
@@ -711,7 +737,8 @@ void Graphics::present() {
             sceneGpu.sampler           = createLinearSampler(device);
             wgpu::BindGroup bg         = makeTex2DBindGroup(&sceneGpu, nullptr);
             uint32_t        offsets[1] = {0};
-            pass.SetPipeline(get2DTexturedPipeline(BlendMode::Alpha, false));
+            // Scene alpha stores linear depth; it is not display opacity.
+            pass.SetPipeline(sceneTonemapPipeline);
             pass.SetBindGroup(0, bg, 1, offsets);
             pass.SetVertexBuffer(0, fullscreenQuadVb, 0, 4 * 32);
             pass.SetIndexBuffer(fullscreenQuadIb, wgpu::IndexFormat::Uint32, 0, 24);
@@ -749,6 +776,7 @@ void Graphics::present() {
 #endif
 
     frameIndex++;
+    decalReady          = false;
     frame3DStarted      = false;
     frameHad3DThisFrame = false;
     frameHad3D          = false;
@@ -756,6 +784,7 @@ void Graphics::present() {
     active3DCanvas      = nullptr;
     gbufferPassPending  = false;
     deferredLightingPending_ = false;
+    retireStreamTextures();
 }
 
 // ---------------------------------------------------------------------------

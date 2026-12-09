@@ -36,7 +36,8 @@
     "render-offscreen": [
       "decal.gpuHeadlessProjectionReadback",
       "decal.proceduralFacadeUploadsAllRuntimeChannels",
-      "graphics.resourceReuse.fileCacheDoesNotReloadResidentPixels"
+      "graphics.resourceReuse.fileCacheDoesNotReloadResidentPixels",
+      "graphics.resourceReuse.ownedDecodeExecutorAdmissionAndCancellation"
     ],
     "render-window": [
       "graphics.lighting.boundedFrameSlotSubmission"
@@ -45,6 +46,11 @@
 }
 */
 // clang-format on
+#include <atomic>
+#include <future>
+#include "common/AsyncWork.h"
+#include "common/Capability.h"
+
 
 // Related integration contracts share one translation unit to amortize header parsing.
 
@@ -2052,6 +2058,7 @@ TEST_CASE("GpuDriven.visResolveParity") {
     RenderControl *rc = gfx->getRenderControl();
     rc->disable("msaa");  // resolve path requires the 1x scene pass
     rc->disable("gpuDriven");
+    rc->disable("visResolve");
     gdWarmPresent(gfx);
     gdCaptureLuma(gfx);  // warm the 1x scene pass; legacy reference not needed
 
@@ -2059,9 +2066,11 @@ TEST_CASE("GpuDriven.visResolveParity") {
     gdWarmPresent(gfx);
     const auto fwdGpu = gdCaptureLuma(gfx);
 
+    CHECK(gfx->getMemoryStats().visibilityBytes == 0);
     rc->enable("visResolve");
     gdWarmPresent(gfx);
     const auto resolved = gdCaptureLuma(gfx);
+    CHECK(gfx->getMemoryStats().visibilityBytes > 0);
     vg->waitForSharedGpuResources();
     REQUIRE(vg->debugGpuDrivenVisibleCount() == 3);  // same cull as forward
 
@@ -2077,7 +2086,10 @@ TEST_CASE("GpuDriven.visResolveParity") {
     }
     rc->disable("gpuDriven");
     rc->disable("visResolve");
-    std::printf("GpuDriven.visResolveParity maxDelta=%f\n", maxDelta);
+    gdWarmPresent(gfx);
+    CHECK(gfx->getMemoryStats().visibilityBytes == 0);
+    std::printf("GpuDriven.visResolveParity maxDelta=%f device=%s\n", maxDelta,
+                vg->getDevice().physical_device.properties.deviceName.data());
     REQUIRE(maxDelta < 0.06f);
     win->close();
 }
@@ -2811,8 +2823,9 @@ TEST_CASE("graphics.lighting.boundedFrameSlotSubmission") {
     SUB_CASE("unchanged clustered lighting submissions") {
         auto *mesh = graphics->newMeshSphere(8, 4);
         REQUIRE(mesh != nullptr);
-        const auto lighting =
-            eve::graphics::buildClusteredLighting({}, {}, glm::mat4(1), 0.1f, 100.f, 64, 48, 1.f, glm::vec4(0.2f));
+        eve::graphics::ClusteredLightingUpload lighting;
+        eve::graphics::buildClusteredLighting(lighting, {}, {}, glm::mat4(1), 0.1f, 100.f, 64, 48, 1.f,
+                                              glm::vec4(0.2f));
         graphics->setBackgroundColorRGBA(0.f, 0.f, 0.f, 1.f);
         for (int frame = 0; frame < 8; ++frame) {
             // Read back only the final submitted frame, rather than synchronizing every frame.
@@ -3120,6 +3133,7 @@ TEST_CASE("graphics.hybridLighting.deferredPassAvailable") {
         return;
     }
     CHECK(rc->isDeferredLightingAvailable());
+    rc->enable("decal");
     auto ok = rc->setLightingMode(eve::graphics::LightingMode::Hybrid);
     CHECK(ok.ok());
     rc->compile();
@@ -3129,18 +3143,20 @@ TEST_CASE("graphics.hybridLighting.deferredPassAvailable") {
     CHECK(rc->hasPass("gbuffer"));
     CHECK(rc->hasPass("forward"));
     CHECK(!rc->isEnabled("msaa"));
-    // Pass order: shadow → gbuffer → deferredLighting → forward
-    int shadowIdx = -1, gbIdx = -1, defIdx = -1, fwdIdx = -1;
+    // The decal layer must be recorded before either lighting path.
+    int shadowIdx = -1, gbIdx = -1, decalIdx = -1, defIdx = -1, fwdIdx = -1;
     for (int i = 0; i < rc->getPassCount(); ++i) {
         const std::string n = rc->getPassName(i);
         if (n == "shadow") shadowIdx = i;
         if (n == "gbuffer") gbIdx = i;
+        if (n == "decal") decalIdx = i;
         if (n == "deferredLighting") defIdx = i;
         if (n == "forward") fwdIdx = i;
     }
     CHECK(shadowIdx >= 0);
     CHECK(gbIdx > shadowIdx);
-    CHECK(defIdx > gbIdx);
+    CHECK(decalIdx > gbIdx);
+    CHECK(defIdx > decalIdx);
     CHECK(fwdIdx > defIdx);
 
     // Smoke: GBuffer fill + deferred lighting into an open scene-color pass.
@@ -3153,17 +3169,43 @@ TEST_CASE("graphics.hybridLighting.deferredPassAvailable") {
     const uint8_t red[]   = {220, 40, 40, 255};
     auto         *texture = graphics->newTexture(1, 1, red);
     REQUIRE(texture != nullptr);
-    graphics->beginGBufferPass(160, 120);
-    graphics->drawMeshGBuffer(mesh, glm::mat4(1), glm::mat4(1), 0.1f, 100.f, texture, 1.f, 1.f, 1.f, 0.f, 0.f, 0.4f,
-                              0.1f);
-    graphics->endGBufferPass();
-    graphics->begin3DFrame();
-    graphics->setMesh3DViewProj(glm::mat4(1));
-    graphics->setMesh3DView(glm::mat4(1));
-    graphics->setMesh3DClip(0.1f, 100.f);
-    graphics->setMesh3DCameraPos(glm::vec3(0.f, 0.f, 3.f));
-    graphics->drawDeferredLighting();
-    graphics->present();
+    const uint8_t green[] = {20, 220, 20, 255};
+    auto         *decal = graphics->newTexture(1, 1, green);
+    REQUIRE(decal != nullptr);
+    graphics->setScreenReadbackEnabled(true);
+    eve::graphics::Lighting3DPack lighting{};
+    lighting.ambient = glm::vec4(1.f, 1.f, 1.f, 0.f);
+
+    const auto render = [&](bool showDecal) {
+        graphics->beginGBufferPass(160, 120);
+        graphics->drawMeshGBuffer(mesh, glm::mat4(1), glm::mat4(1), 0.1f, 100.f, texture, 1.f, 1.f, 1.f, 0.f, 0.f,
+                                  0.4f, 0.1f);
+        graphics->endGBufferPass();
+        if (showDecal) {
+            graphics->beginDecalPass(160, 120);
+            graphics->setDecalCamera(glm::mat4(1), 0.1f, 100.f);
+            glm::mat4 projector(1.f);
+            projector[2][2] = 2.f;
+            graphics->drawDecal(projector, decal, nullptr, nullptr, nullptr, 1.f, 0.f, 0.f, 0.f, 0.f);
+            graphics->endDecalPass();
+        }
+        graphics->begin3DFrame();
+        REQUIRE(graphics->had3DThisFrame());
+        graphics->setMesh3DViewProj(glm::mat4(1));
+        graphics->setMesh3DView(glm::mat4(1));
+        graphics->setMesh3DClip(0.1f, 100.f);
+        graphics->setMesh3DCameraPos(glm::vec3(0.f, 0.f, 3.f));
+        graphics->setMesh3DLighting(lighting);
+        graphics->drawDeferredLighting();
+        graphics->present();
+        return graphics->getPixel(80, 60);
+    };
+    const auto base = render(false);
+    CHECK(base.r > base.g + 0.1f);
+    const auto projected = render(true);
+    CHECK(projected.g > projected.r + 0.1f);
+    const auto cleared = render(false);
+    CHECK(cleared.r > cleared.g + 0.1f);
     SUB_CASE("graphics.hybridLighting.explicitGpuDrivenTakesObservablePriority") {
         REQUIRE(rc->getLightingMode() == eve::graphics::LightingMode::Hybrid);
         REQUIRE(rc->hasPass("deferredLighting"));
@@ -3585,6 +3627,69 @@ void prepareGroomResources(zeroerr::TestContext *_ZEROERR_TEST_CONTEXT, Graphics
 }
 }  // namespace
 
+TEST_CASE("graphics.resourceReuse.ownedDecodeExecutorAdmissionAndCancellation") {
+    auto* gfx = parity_test::headlessGraphics();
+    REQUIRE(gfx != nullptr);
+    TempDir files;
+    auto*   filesystem = eve::filesystem::Filesystem::create();
+    filesystem->allowMountingForPath(files.path().string());
+    REQUIRE(filesystem->mount(files.path().string(), "", false));
+    for (const char* name : {"decode-first.png", "decode-second.png", "decode-cancel.png", "decode-inline.png"})
+        std::filesystem::copy_file("test/assets/resource_reuse.png", files.path() / name);
+    class Worker final : public eve::caps::IAsyncWorkExecutor {
+    public:
+        std::vector<std::future<void>> jobs;
+        std::atomic<int>               completed{0};
+        eve::Result<void>              submit(std::function<void()> work) override {
+            jobs.push_back(std::async(std::launch::async, [this, work = std::move(work)] {
+                work();
+                ++completed;
+            }));
+            return eve::Result<void>::success();
+        }
+        void join() {
+            for (auto& job : jobs)
+                if (job.valid()) job.get();
+        }
+        ~Worker() { join(); }
+    } worker;
+    auto* previous = eve::cap::query<eve::caps::IAsyncWorkExecutor>();
+    struct Restore {
+        eve::caps::IAsyncWorkExecutor* previous;
+        ~Restore() { eve::cap::provide(previous); }
+    } restore{previous};
+    if (previous) eve::cap::revoke(previous);
+    eve::cap::provide<eve::caps::IAsyncWorkExecutor>(&worker);
+    const auto before = gfx->getMemoryStats();
+    auto*      first  = gfx->newTextureFromFile("decode-first.png");
+    auto*      second = gfx->newTextureFromFile("decode-second.png");
+    REQUIRE(first != nullptr);
+    REQUIRE(second != nullptr);
+    CHECK(worker.jobs.size() == 1);
+    gfx->ensureFileTexturesReady();
+    CHECK(worker.jobs.size() == 2);
+    CHECK(gfx->getMemoryStats().fileDecodeAsyncJobs == before.fileDecodeAsyncJobs + 2);
+    REQUIRE(gfx->releaseTexture(first));
+    delete first;
+    REQUIRE(gfx->releaseTexture(second));
+    delete second;
+    auto* cancelled = gfx->newTextureFromFile("decode-cancel.png");
+    REQUIRE(cancelled != nullptr);
+    REQUIRE(gfx->releaseTexture(cancelled));
+    delete cancelled;
+    worker.join();
+    CHECK(worker.completed.load() == 3);
+    CHECK(!eve::ResourceManager::getInstance().peek("decode-cancel.png").has_value());
+    eve::cap::revoke<eve::caps::IAsyncWorkExecutor>(&worker);
+    auto loaded = gfx->loadTexture("decode-inline.png");
+    REQUIRE(loaded.ok());
+    CHECK(gfx->getMemoryStats().fileDecodeInlineJobs == before.fileDecodeInlineJobs + 1);
+    auto* last = &loaded.value().get();
+    REQUIRE(gfx->releaseTexture(last));
+    delete last;
+    REQUIRE(filesystem->unmount(files.path().string()));
+}
+
 TEST_CASE("graphics.resourceReuse.fileCacheDoesNotReloadResidentPixels") {
     auto      *gfx = parity_test::headlessGraphics();
     REQUIRE((gfx != nullptr && gfx->isHeadless()));
@@ -3613,6 +3718,28 @@ TEST_CASE("graphics.resourceReuse.fileCacheDoesNotReloadResidentPixels") {
     auto loaded = gfx->loadTexture(texturePath);
     REQUIRE((loaded.ok() && &loaded.value().get() == texture));
     REQUIRE(gfx->newTextureFromFile("./" + texturePath) == texture);
+    const auto decoded = gfx->getMemoryStats();
+    CHECK(decoded.fileDecodeBytes == 0);
+    CHECK(decoded.fileDecodePeakBytes >= 16);
+    CHECK(!eve::ResourceManager::getInstance().peek(texturePath).has_value());
+    auto* imageModule  = eve::image::Image::create();
+    auto* cachedPixels = imageModule->newImageDataFromFile(texturePath);
+    REQUIRE(cachedPixels != nullptr);
+    auto* cachedBytes = static_cast<std::uint8_t*>(cachedPixels->getData());
+    cachedBytes[0]    = 37;
+    REQUIRE(gfx->reloadTextureFromFile(texturePath));
+    CHECK(cachedBytes[0] == 37);
+    auto* cachedCanvas = gfx->newCanvas(2, 2);
+    REQUIRE(cachedCanvas != nullptr);
+    gfx->setCanvas(cachedCanvas);
+    gfx->drawTexturedRect(texture, 0.f, 0.f, 2.f, 2.f, Color(1.f));
+    gfx->setCanvas();
+    std::unique_ptr<eve::image::ImageData> cachedReadback(cachedCanvas->newImageData());
+    REQUIRE(cachedReadback != nullptr);
+    CHECK(parity_test::pixel(*cachedReadback, 0, 0)[0] == 37);
+
+    // Unload CPU pixels before GPU release: the uploaded texture retains no borrowed pointer.
+    eve::ResourceManager::getInstance().unloadPath(texturePath);
     void *const original = texture->gpuHandle;
     REQUIRE(std::filesystem::remove(path));
     REQUIRE(!std::filesystem::exists(path));
@@ -3641,8 +3768,13 @@ TEST_CASE("graphics.resourceReuse.fileCacheDoesNotReloadResidentPixels") {
     auto absent = gfx->IResourceFactory::loadTexture(texturePath);
     REQUIRE((!absent.ok() && absent.status().primaryDiagnostic() != nullptr &&
              absent.status().primaryDiagnostic()->code() == eve::DiagnosticCode::Unsupported));
+    auto* secondCpu = imageModule->newImageDataFromFile(texturePath);
+    REQUIRE(secondCpu != nullptr);
     REQUIRE(gfx->releaseTexture(&ready));
     delete &ready;
+    CHECK(secondCpu->getSize() == 16);
+    eve::ResourceManager::getInstance().unloadPath(texturePath);
+
     REQUIRE(filesystem->unmount(files.path().string()));
 }
 

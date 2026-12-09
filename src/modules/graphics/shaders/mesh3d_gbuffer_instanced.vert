@@ -1,4 +1,6 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
+#include "temporal_surface_vertex.glsl"
 
 layout(location = 0) in vec3 inPos;
 layout(location = 1) in vec3 inNormal;
@@ -17,11 +19,13 @@ layout(location = 0) out vec3 vWorldNormal;
 layout(location = 2) out vec2 vUV;
 layout(location = 3) flat out vec4 vClip;
 layout(location = 4) out vec4 vColor;
+layout(location = 7) flat out float vDecalReceiver;
 
 void main() {
     mat4 mvp = mat4(inMvp0, inMvp1, inMvp2, inMvp3);
     vec4 hp = mvp * vec4(inPos, 1.0);
     gl_Position = hp;
+    writeTemporalSurface(floatBitsToUint(inModelR0.w), vec4(inPos,1), vec4(inPos,1));
     mat3 nrmMat = mat3(inModelR0.x, inModelR1.x, inModelR2.x,
                       inModelR0.y, inModelR1.y, inModelR2.y,
                       inModelR0.z, inModelR1.z, inModelR2.z);
@@ -29,4 +33,5 @@ void main() {
     vUV = inUV;
     vClip = inClip;
     vColor = inColor;
+    vDecalReceiver = inModelR1.w;
 }

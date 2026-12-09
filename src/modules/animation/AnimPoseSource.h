@@ -8,19 +8,23 @@
 namespace eve::animation {
 
 class AnimSkeleton;
+class AnimLayerMixer;
 
 /**
  * @brief Borrowed pose provider consumed by AnimLayerMixer.
  *
- * Implementations are not owned by the mixer. Callers must keep the source
- * alive for as long as it remains attached as a base or layer. `advance`
+ * Implementations detach from the mixer on destruction. To keep a source active,
+ * callers retain ownership while attached as a base or layer. `advance`
  * must be invoked by the mixer (or an equivalent evaluation owner); do not
  * also advance the same source with the same tick elsewhere.
  */
-class IAnimPoseSource {
+class EVENGINE_API_WORLD IAnimPoseSource {
 public:
     /** @brief Releases IAnimPoseSource resources. */
-    virtual ~IAnimPoseSource() = default;
+    IAnimPoseSource() = default;
+    virtual ~IAnimPoseSource();
+    IAnimPoseSource(const IAnimPoseSource&)            = delete;
+    IAnimPoseSource& operator=(const IAnimPoseSource&) = delete;
 
     /**
      * @brief Skeleton this source evaluates against; never null while attached.
@@ -36,7 +40,15 @@ public:
      */
     [[nodiscard]] virtual AnimPose* getPose() = 0;
 
-    /** @brief Consume one scheduler step and refresh getPose(). */
+    /** @brief Read the most recent local pose without requesting a writable view.
+     * @ownership Borrowed
+     * @lifetime The source owns and updates the pose. Consume it before the next evaluation.
+     */
+    [[nodiscard]] const AnimPose* readPose() { return getPose(); }
+
+    /** @brief Consume one scheduler step and refresh getPose().
+     * A failed step is retryable with the same tick and delta.
+     */
     [[nodiscard]] virtual eve::Result<void> advance(const eve::SimulationStep& step) = 0;
 
     /** @brief Whether advance has consumed at least one checked step. */
@@ -49,6 +61,13 @@ public:
     [[nodiscard]] virtual int         getEventCount() const { return 0; }
     [[nodiscard]] virtual std::string getEventName(int /*index*/) const { return {}; }
     [[nodiscard]] virtual std::string getEventPayload(int /*index*/) const { return {}; }
+
+    /** @brief Root transform delta emitted by the most recent successful advance. */
+    [[nodiscard]] virtual TransformTRS getRootMotionDelta() const { return TransformTRS::identity(); }
+
+private:
+    friend class AnimLayerMixer;
+    AnimLayerMixer* evaluationOwner_ = nullptr;
 };
 
 /**

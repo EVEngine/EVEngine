@@ -57,7 +57,14 @@ jobs:
         run: |
           cmake -S docs -B build/docs
           cmake --build build/docs --target docs
-          test -f docs/api/html/index.html
+          for page in index usr_game_development mod_os mod_graphics_api_reference mod_physics_en mod_animation_en; do
+            test -f "docs/api/html/${page}.html" || {
+              echo "Missing generated documentation page: ${page}.html"
+              exit 1
+            }
+          done
+          grep -q 'href="mod_graphics_api_reference.html"' docs/api/html/mod_graphics.html
+          grep -q 'href="mod_material_editor.html"' docs/api/html/usr_modules.html
 
       - name: Publish to gh-pages branch
         timeout-minutes: 10

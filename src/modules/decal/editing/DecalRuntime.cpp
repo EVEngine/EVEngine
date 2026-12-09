@@ -58,6 +58,8 @@ Result<void> DecalRuntimeBinding::publish(const DecalDocumentTarget& document) {
     candidate.size = static_cast<float>(number(document, "projection.size"));
     candidate.depth = static_cast<float>(number(document, "projection.depth"));
     candidate.kind = *document.value("decal.kind")->getIf<std::string>();
+    candidate.receiverMask = uint8_t(*document.value("receiver.mask")->getIf<int64_t>());
+    candidate.sortOrder = int(*document.value("decal.sortOrder")->getIf<int64_t>());
     candidate.albedo = albedo.value();
     candidate.normal = normal.value();
     candidate.params = params.value();
@@ -79,6 +81,31 @@ Result<void> DecalRuntimeBinding::publish(const DecalDocumentTarget& document) {
     candidate.lifetime = static_cast<float>(number(document, "lifetime.seconds"));
     candidate.fadeIn = static_cast<float>(number(document, "lifetime.fadeIn"));
     candidate.fadeOut = static_cast<float>(number(document, "lifetime.fadeOut"));
+
+    const auto& targetRef = *document.value("mesh.target")->getIf<std::string>();
+    if (!targetRef.empty()) {
+        if (!assets_)
+            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.decal.target-resolver"),
+                                              "Decal renderable resolver is required");
+        const auto target = assets_->renderable(targetRef);
+        if (!target.ok()) return Result<void>::failure(target.status());
+        auto anchored = decal::DecalManager::configureModelAnchor(candidate, target.value());
+        if (!anchored.ok()) return anchored;
+
+        static_assert(kMeshLodProperties.size() == decal::DecalInstance::kMeshLodCount);
+        for (int lod = 0; lod < decal::DecalInstance::kMeshLodCount; ++lod) {
+            const auto& path = kMeshLodProperties[lod];
+            const auto& ref = *document.value(path)->getIf<std::string>();
+            if (ref.empty()) continue;
+            const auto mesh = assets_->mesh(ref);
+            if (!mesh.ok()) return Result<void>::failure(mesh.status());
+            if (!mesh.value())
+                return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.decal.mesh-asset"),
+                                                  "Decal mesh reference did not resolve to an asset");
+            auto configured = decal::DecalManager::configureMeshLod(candidate, lod, mesh.value());
+            if (!configured.ok()) return configured;
+        }
+    }
 
     const int next = manager_->replace(runtimeId_, std::move(candidate));
     if (next == 0)
@@ -102,6 +129,15 @@ Result<void> DecalPublishingTarget::applyDomainOperation(const DomainOperation& 
     auto candidate = cloneDomainState();
     auto applied = candidate->applyDomainOperation(operation);
     if (!applied.ok()) return applied;
+    return commitDomainState(std::move(candidate));
+}
+
+Result<void> DecalPublishingTarget::loadSnapshot(const EditorValue& snapshot) {
+    if (staging_) return document_.loadSnapshot(snapshot);
+    auto candidate = std::make_unique<DecalPublishingTarget>(*this);
+    candidate->staging_ = true;
+    auto loaded = candidate->document_.loadSnapshot(snapshot);
+    if (!loaded.ok()) return loaded;
     return commitDomainState(std::move(candidate));
 }
 

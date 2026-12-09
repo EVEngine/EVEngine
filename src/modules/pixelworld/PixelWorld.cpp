@@ -22,9 +22,7 @@ namespace {
 
 std::atomic<std::uint64_t> nextPixelWorldId{1};
 
-int floorDiv(int value) noexcept {
-    return value >= 0 ? value / kPixelChunkSize : -((-value + kPixelChunkSize - 1) / kPixelChunkSize);
-}
+int floorDiv(int value) noexcept { return value / kPixelChunkSize - (value % kPixelChunkSize < 0 ? 1 : 0); }
 
 int floorMod(int value) noexcept {
     const int result = value % kPixelChunkSize;
@@ -99,12 +97,11 @@ struct PixelWorld::Impl {
     std::unordered_map<ChunkCoord, Chunk, ChunkCoordHash> chunks;
     std::unordered_map<ChunkCoord, std::uint64_t, ChunkCoordHash> removedChunks;
     MaterialCatalog catalog;
-    std::vector<std::uint8_t> canDisplaceTable;
+    std::vector<std::uint16_t>                                    materialDensities;
     std::vector<MaterialState> materialStates;
     std::vector<std::uint8_t> thermalConductivities;
     std::vector<std::uint16_t> heatCapacities;
-    std::vector<std::vector<std::uint16_t>> reactionRulesByPair;
-    std::size_t materialRuntimeCount = 0;
+    std::unordered_map<std::uint32_t, std::vector<std::size_t>>   reactionRulesByPair;
     std::uint64_t seed = 1;
     std::uint64_t revision = 0;
     std::uint64_t tick = 0;
@@ -138,56 +135,47 @@ struct PixelWorld::Impl {
         return index < materialStates.size() ? materialStates[index] : MaterialState::Empty;
     }
 
+    static std::uint32_t reactionPairKey(MaterialId first, MaterialId second) noexcept {
+        const auto low  = std::uint32_t(std::min(first, second));
+        const auto high = std::uint32_t(std::max(first, second));
+        return (high << 16U) | low;
+    }
+
     void rebuildMaterialRuntimeTables() {
-        materialRuntimeCount = catalog.definitions().size();
-        canDisplaceTable.assign(materialRuntimeCount * materialRuntimeCount, 0);
-        reactionRulesByPair.assign(materialRuntimeCount * materialRuntimeCount, {});
-        materialStates.resize(materialRuntimeCount);
-        thermalConductivities.resize(materialRuntimeCount);
-        heatCapacities.resize(materialRuntimeCount);
-        for (std::size_t source = 0; source < materialRuntimeCount; ++source) {
-            const auto& sourceDef = catalog.definition(MaterialId(source));
-            materialStates[source] = sourceDef.state;
-            thermalConductivities[source] = sourceDef.thermalConductivity;
-            heatCapacities[source] = sourceDef.heatCapacity;
-            for (std::size_t target = 0; target < materialRuntimeCount; ++target) {
-                const auto& targetDef = catalog.definition(MaterialId(target));
-                const bool targetFluid = targetDef.state == MaterialState::Empty ||
-                                         targetDef.state == MaterialState::Gas ||
-                                         targetDef.state == MaterialState::Liquid;
-                canDisplaceTable[source * materialRuntimeCount + target] =
-                    std::uint8_t(targetFluid && targetDef.density < sourceDef.density);
-            }
+        const auto definitions = catalog.definitions();
+        materialStates.resize(definitions.size());
+        materialDensities.resize(definitions.size());
+        thermalConductivities.resize(definitions.size());
+        heatCapacities.resize(definitions.size());
+        for (std::size_t index = 0; index < definitions.size(); ++index) {
+            const auto& definition       = definitions[index];
+            materialStates[index]        = definition.state;
+            materialDensities[index]     = definition.density;
+            thermalConductivities[index] = definition.thermalConductivity;
+            heatCapacities[index]        = definition.heatCapacity;
         }
+        reactionRulesByPair.clear();
         const auto reactions = catalog.reactions();
-        for (std::size_t ruleIndex = 0; ruleIndex < reactions.size(); ++ruleIndex) {
-            const auto& rule = reactions[ruleIndex];
-            const std::size_t first = std::size_t(rule.first);
-            const std::size_t second = std::size_t(rule.second);
-            if (first >= materialRuntimeCount || second >= materialRuntimeCount ||
-                ruleIndex > std::size_t(std::numeric_limits<std::uint16_t>::max()))
-                continue;
-            reactionRulesByPair[first * materialRuntimeCount + second].push_back(
-                std::uint16_t(ruleIndex));
-            if (first != second)
-                reactionRulesByPair[second * materialRuntimeCount + first].push_back(
-                    std::uint16_t(ruleIndex));
+        for (std::size_t index = 0; index < reactions.size(); ++index) {
+            const auto& rule = reactions[index];
+            reactionRulesByPair[reactionPairKey(rule.first, rule.second)].push_back(index);
         }
     }
 
     bool canDisplace(MaterialId source, MaterialId target) const noexcept {
         const std::size_t sourceIndex = std::size_t(source);
         const std::size_t targetIndex = std::size_t(target);
-        if (sourceIndex >= materialRuntimeCount || targetIndex >= materialRuntimeCount) return false;
-        return canDisplaceTable[sourceIndex * materialRuntimeCount + targetIndex] != 0;
+        if (sourceIndex >= materialDensities.size() || targetIndex >= materialDensities.size()) return false;
+        const auto targetState = materialStates[targetIndex];
+        const bool targetFluid = targetState == MaterialState::Empty || targetState == MaterialState::Gas ||
+                                 targetState == MaterialState::Liquid;
+        return targetFluid && materialDensities[targetIndex] < materialDensities[sourceIndex];
     }
 
-    std::span<const std::uint16_t> reactionRules(MaterialId source,
-                                                 MaterialId target) const noexcept {
-        const std::size_t sourceIndex = std::size_t(source);
-        const std::size_t targetIndex = std::size_t(target);
-        if (sourceIndex >= materialRuntimeCount || targetIndex >= materialRuntimeCount) return {};
-        return reactionRulesByPair[sourceIndex * materialRuntimeCount + targetIndex];
+    std::span<const std::size_t> reactionRules(MaterialId source, MaterialId target) const noexcept {
+        const auto found = reactionRulesByPair.find(reactionPairKey(source, target));
+        if (found == reactionRulesByPair.end()) return {};
+        return found->second;
     }
 
     std::uint8_t thermalConductivity(MaterialId material) const noexcept {
@@ -406,6 +394,10 @@ PixelWorld& PixelWorld::operator=(PixelWorld&& other) noexcept {
 
 PixelCell PixelWorld::getCell(int x, int y) const noexcept { return impl_->get(x, y); }
 int PixelWorld::getMaterial(int x, int y) const noexcept { return int(impl_->get(x, y).material); }
+std::string PixelWorld::materialNameAt(int x, int y) const {
+    return impl_->catalog.definition(impl_->get(x, y).material).name;
+}
+
 bool PixelWorld::isSolidMaterial(MaterialId material) const noexcept {
     return impl_->catalog.definition(material).state == MaterialState::Solid;
 }
@@ -1222,8 +1214,7 @@ eve::Result<StepStats> PixelWorld::advanceImpl(eve::SimulationTick tick,
                             sameChunk ? Chunk::index(neighborLocalX, neighborLocalY) : 0;
                         PixelCell neighbor = sameChunk ? sourceChunk->cells[neighborIndex]
                                                        : impl_->get(x + ox, y + oy);
-                        for (const std::uint16_t ruleIndex :
-                             impl_->reactionRules(cell.material, neighbor.material)) {
+                        for (const std::size_t ruleIndex : impl_->reactionRules(cell.material, neighbor.material)) {
                             const auto& rule = impl_->catalog.reactions()[ruleIndex];
                             const bool direct = rule.first == cell.material && rule.second == neighbor.material;
                             const bool reverse = rule.second == cell.material && rule.first == neighbor.material;

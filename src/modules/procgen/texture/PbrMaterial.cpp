@@ -13,6 +13,9 @@
 
 namespace eve::procgen {
 
+// Owned by PbrCompositionRecipes.cpp; internal to the procgen implementation.
+void registerPbrCompositionRecipes(PbrRecipeRegistry &registry);
+
 PbrTextureSet::~PbrTextureSet() { destroy(); }
 
 void PbrTextureSet::destroy() {
@@ -95,6 +98,7 @@ void PbrRecipeRegistry::registerPbrBuiltins() {
     }
     registerFloorPbrRecipes(*this);
     registerCablePbrRecipes(*this);
+    registerPbrCompositionRecipes(*this);
     // Existing registry/script entry points project the canonical Result factory.
     const char *names[] = {"wood",  "metal",    "rubber",    "cloth",  "plastic", "steel", "glass",
                            "paper", "aluminum", "cast_iron", "cement", "paint",   "marble"};

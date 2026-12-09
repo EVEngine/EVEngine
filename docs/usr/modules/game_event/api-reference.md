@@ -7,28 +7,28 @@
 
 ## GameEventLog
 
-- `querySequence(sequence: int)` → `dynamic`；[绑定实现 L703](../../../../src/modules/game_event/GameEvent.cpp#L703)。
-- `querySource(source: string)` → `int`；[绑定实现 L701](../../../../src/modules/game_event/GameEvent.cpp#L701)。
-- `querySubject(subject: string)` → `int`；[绑定实现 L702](../../../../src/modules/game_event/GameEvent.cpp#L702)。
-- `reset()` → `void`；[绑定实现 L720](../../../../src/modules/game_event/GameEvent.cpp#L720)。
+- `querySequence(sequence: int)` → `dynamic`；[绑定实现 L684](../../../../src/modules/game_event/GameEvent.cpp#L684)。
+- `querySource(source: string)` → `int`；[绑定实现 L682](../../../../src/modules/game_event/GameEvent.cpp#L682)。
+- `querySubject(subject: string)` → `int`；[绑定实现 L683](../../../../src/modules/game_event/GameEvent.cpp#L683)。
+- `reset()` → `void`；[绑定实现 L701](../../../../src/modules/game_event/GameEvent.cpp#L701)。
 
 ## GameEventRecord
 
-- `getCausation()` → `dynamic`；[绑定实现 L613](../../../../src/modules/game_event/GameEvent.cpp#L613)。
-- `getCausationKind()` → `dynamic`；[绑定实现 L614](../../../../src/modules/game_event/GameEvent.cpp#L614)。
-- `getCorrelation()` → `dynamic`；[绑定实现 L617](../../../../src/modules/game_event/GameEvent.cpp#L617)。
-- `getCorrelationKind()` → `dynamic`；[绑定实现 L618](../../../../src/modules/game_event/GameEvent.cpp#L618)。
-- `getEventId()` → `dynamic`；[绑定实现 L607](../../../../src/modules/game_event/GameEvent.cpp#L607)。
-- `getFlags()` → `dynamic`；[绑定实现 L625](../../../../src/modules/game_event/GameEvent.cpp#L625)。
-- `getPayload()` → `dynamic`；[绑定实现 L626](../../../../src/modules/game_event/GameEvent.cpp#L626)。
-- `getSchemaId()` → `dynamic`；[绑定实现 L621](../../../../src/modules/game_event/GameEvent.cpp#L621)。
-- `getSchemaVersion()` → `dynamic`；[绑定实现 L622](../../../../src/modules/game_event/GameEvent.cpp#L622)。
-- `getSequence()` → `dynamic`；[绑定实现 L608](../../../../src/modules/game_event/GameEvent.cpp#L608)。
-- `getSource()` → `dynamic`；[绑定实现 L611](../../../../src/modules/game_event/GameEvent.cpp#L611)。
+- `getCausation()` → `dynamic`；[绑定实现 L594](../../../../src/modules/game_event/GameEvent.cpp#L594)。
+- `getCausationKind()` → `dynamic`；[绑定实现 L595](../../../../src/modules/game_event/GameEvent.cpp#L595)。
+- `getCorrelation()` → `dynamic`；[绑定实现 L598](../../../../src/modules/game_event/GameEvent.cpp#L598)。
+- `getCorrelationKind()` → `dynamic`；[绑定实现 L599](../../../../src/modules/game_event/GameEvent.cpp#L599)。
+- `getEventId()` → `dynamic`；[绑定实现 L588](../../../../src/modules/game_event/GameEvent.cpp#L588)。
+- `getFlags()` → `dynamic`；[绑定实现 L606](../../../../src/modules/game_event/GameEvent.cpp#L606)。
+- `getPayload()` → `dynamic`；[绑定实现 L607](../../../../src/modules/game_event/GameEvent.cpp#L607)。
+- `getSchemaId()` → `dynamic`；[绑定实现 L602](../../../../src/modules/game_event/GameEvent.cpp#L602)。
+- `getSchemaVersion()` → `dynamic`；[绑定实现 L603](../../../../src/modules/game_event/GameEvent.cpp#L603)。
+- `getSequence()` → `dynamic`；[绑定实现 L589](../../../../src/modules/game_event/GameEvent.cpp#L589)。
+- `getSource()` → `dynamic`；[绑定实现 L592](../../../../src/modules/game_event/GameEvent.cpp#L592)。
 
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L735](../../../../src/modules/game_event/GameEvent.cpp#L735)。
+- `getName()` → `string`；[绑定实现 L716](../../../../src/modules/game_event/GameEvent.cpp#L716)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

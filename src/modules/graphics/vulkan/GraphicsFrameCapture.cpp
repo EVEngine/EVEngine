@@ -71,7 +71,8 @@ void Graphics::recordFrameCapture(vk::CommandBuffer cb) {
                 copy.metadata.format   = FramePixelFormat::Depth32Float;
                 copy.metadata.encoding = "device-depth-0-to-1";
             } else if (attachment == FrameAttachment::Depth || attachment == FrameAttachment::Velocity) {
-                copy.metadata.encoding = "r-linear01-gb-motion-ndc-times-half-plus-half";
+                copy.metadata.format   = FramePixelFormat::Rgba16Float;
+                copy.metadata.encoding = "r-linear01-gb-signed-uv-motion";
             } else if (attachment == FrameAttachment::Normal) {
                 copy.metadata.encoding = "rgb-world-normal-times-half-plus-half-a-legacy-pbr";
             } else if (attachment == FrameAttachment::Albedo) {

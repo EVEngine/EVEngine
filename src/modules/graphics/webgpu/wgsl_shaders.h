@@ -667,9 +667,9 @@ fn cloudShadowFactor(worldPos: vec3f) -> f32 {
 fn sampleShadowCascade(worldPos: vec3f, cascade: i32, bias: f32) -> f32 {
     let lightClip = shadow.lightVP[cascade] * vec4f(worldPos, 1.0);
     let ndc = lightClip.xyz / max(lightClip.w, 1e-6);
-    // Shadow-map vertices mirror clip Y for WebGPU. Undo that mirror when
-    // projecting the shared Vulkan-convention light matrix for sampling.
-    let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+    // Texture UV has a top-left origin, compensating the raster vertex Y flip.
+    // Sampling therefore uses the shared Vulkan-convention light coordinates.
+    let uv = ndc.xy * 0.5 + 0.5;
     let depth = ndc.z;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || depth < 0.0 || depth > 1.0) {
         return 1.0;
@@ -821,12 +821,18 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
                          vec2<i32>(textureDimensions(decalAlbedoLayer)) - vec2<i32>(1));
     let decalA = textureLoad(decalAlbedoLayer, decalPos, 0);
     let decalCoverage = clamp(decalA.a, 0.0, 1.0);
-    if (decalCoverage > 0.001) {
-        albedo = mix(albedo, decalA.rgb, decalCoverage);
+    if (decalCoverage > 0.001 && !(ubo.surface.x > 1.5 && ubo.surface.x < 2.5)) {
+        // DecalLayer alpha-over blending already weights RGB by coverage.
+        albedo = albedo * (1.0 - decalCoverage) + decalA.rgb;
         let decalN = textureLoad(decalNormalLayer, decalPos, 0);
         let normalWeight = clamp(decalN.a, 0.0, 1.0);
         if (normalWeight > 0.001) {
-            n = normalize(mix(n, normalize(decalN.rgb * 2.0 - 1.0), normalWeight));
+            // Decode the accumulated, coverage-weighted world normal.
+            let decalNormal = 2.0 * decalN.rgb - vec3f(normalWeight);
+            let combinedNormal = n * (1.0 - normalWeight) + decalNormal;
+            if (dot(combinedNormal, combinedNormal) > 1e-6) {
+                n = normalize(combinedNormal);
+            }
         }
         let decalP = textureLoad(decalParamsLayer, decalPos, 0);
         let paramsWeight = clamp(decalP.a, 0.0, 1.0);
@@ -870,7 +876,7 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
                         if (si >= 0 && si <= 3) {
                             let lc = shadow.localVP[si] * vec4f(in.vWorldPos, 1.0);
                             let ndc = lc.xyz / max(lc.w, 1e-4);
-                            let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+                            let uv = ndc.xy * 0.5 + 0.5;
                             let zref = ndc.z - shadow.localBias[si];
                             var vis = 1.0;
                             if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0 && lc.w > 0.0) {
@@ -1183,9 +1189,9 @@ fn shadeLight(n: vec3f, v: vec3f, albedo: vec3f, metallic: f32, rough: f32, l: v
 fn sampleShadowCascade(worldPos: vec3f, cascade: i32, bias: f32) -> f32 {
     let lightClip = shadow.lightVP[cascade] * vec4f(worldPos, 1.0);
     let ndc = lightClip.xyz / max(lightClip.w, 1e-6);
-    // Shadow-map vertices mirror clip Y for WebGPU. Undo that mirror when
-    // projecting the shared Vulkan-convention light matrix for sampling.
-    let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+    // Texture UV has a top-left origin, compensating the raster vertex Y flip.
+    // Sampling therefore uses the shared Vulkan-convention light coordinates.
+    let uv = ndc.xy * 0.5 + 0.5;
     let depth = ndc.z;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || depth < 0.0 || depth > 1.0) {
         return 1.0;
@@ -1309,6 +1315,8 @@ fn applyClusteredNormalMap(nInput: vec3f, mapSample: vec3f, dp1: vec3f, dp2: vec
 fn fs_main(in: FSIn) -> @location(0) vec4f {
     let uvDx = dpdx(in.vUV);
     let uvDy = dpdy(in.vUV);
+    let worldDx = dpdx(in.vWorldPos);
+    let worldDy = dpdy(in.vWorldPos);
     var nGeom = normalize(in.vNormal);
     let v = normalize(in.vCameraPos - in.vWorldPos);
     if (dot(nGeom, v) < 0.0) { nGeom = -nGeom; }
@@ -1342,19 +1350,25 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
     }
     var n = nGeom;
     if (length(nSmp - vec3f(0.5, 0.5, 1.0)) > 0.04) {
-        n = applyClusteredNormalMap(n, nSmp, dpdx(in.vWorldPos), dpdy(in.vWorldPos), uvDx, uvDy);
+        n = applyClusteredNormalMap(n, nSmp, worldDx, worldDy, uvDx, uvDy);
     }
     var emissive = vec3f(0.0);
     let decalPos = clamp(vec2<i32>(in.fragCoord.xy), vec2<i32>(0),
                          vec2<i32>(textureDimensions(decalAlbedoLayer)) - vec2<i32>(1));
     let decalA = textureLoad(decalAlbedoLayer, decalPos, 0);
     let decalCoverage = clamp(decalA.a, 0.0, 1.0);
-    if (decalCoverage > 0.001) {
-        albedo = mix(albedo, decalA.rgb, decalCoverage);
+    if (decalCoverage > 0.001 && !(ubo.surface.x > 1.5 && ubo.surface.x < 2.5)) {
+        // DecalLayer alpha-over blending already weights RGB by coverage.
+        albedo = albedo * (1.0 - decalCoverage) + decalA.rgb;
         let decalN = textureLoad(decalNormalLayer, decalPos, 0);
         let normalWeight = clamp(decalN.a, 0.0, 1.0);
         if (normalWeight > 0.001) {
-            n = normalize(mix(n, normalize(decalN.rgb * 2.0 - 1.0), normalWeight));
+            // Decode the accumulated, coverage-weighted world normal.
+            let decalNormal = 2.0 * decalN.rgb - vec3f(normalWeight);
+            let combinedNormal = n * (1.0 - normalWeight) + decalNormal;
+            if (dot(combinedNormal, combinedNormal) > 1e-6) {
+                n = normalize(combinedNormal);
+            }
         }
         let decalP = textureLoad(decalParamsLayer, decalPos, 0);
         let paramsWeight = clamp(decalP.a, 0.0, 1.0);
@@ -1392,7 +1406,7 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
                     if (si >= 0 && si <= 3) {
                         let lc = shadow.localVP[si] * vec4f(in.vWorldPos, 1.0);
                         let ndc = lc.xyz / max(lc.w, 1e-4);
-                        let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+                        let uv = ndc.xy * 0.5 + 0.5;
                         let zref = ndc.z - shadow.localBias[si];
                         var vis = 1.0;
                         if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0 && lc.w > 0.0) {
@@ -1556,7 +1570,10 @@ fn fs_main(@location(0) uv: vec2f, @builtin(position) fragCoord: vec4f) {
 
 // ---- GBuffer pass (normal / linear-depth / albedo) -------------------------
 /** @brief Immutable shader source. @borrowed Static storage; valid for the process lifetime. */
-inline const char* kMesh3DGbufferVertWgsl = R"wgsl(
+inline const char *kMesh3DGbufferVertWgsl = R"wgsl(
+struct TemporalSurface { previousMvp: mat4x4f, staticPreviousMvp: mat4x4f, info: vec4f, };
+@group(1) @binding(0) var<storage, read> temporalSurfaces: array<TemporalSurface>;
+@group(1) @binding(1) var<storage, read> previousBones: array<mat4x4f>;
 @group(0) @binding(3) var<storage, read> skinBones: array<mat4x4f>;
 
 /** @brief VSIn public API. */
@@ -1580,6 +1597,8 @@ struct VSOut {
     @location(0) vNormal: vec3f,
     @location(1) vNdcZ: f32,
     @location(2) vUV: vec2f,
+    @location(5) previousClip: vec4f,
+    @location(6) staticClip: vec4f,
 };
 @group(0) @binding(0) var<uniform> pc: Push;
 /** @brief Inverse gbuffer model. */
@@ -1603,6 +1622,8 @@ fn vs_main(in: VSIn) -> VSOut {
     var out: VSOut;
     var localPos = vec4f(in.pos, 1.0);
     var localNormal = in.normal;
+    var previousPosition = localPos;
+    let temporal = temporalSurfaces[u32(pc.skinInfo.z)];
     if (pc.skinInfo.x > 0.5) {
         var weights = in.weights;
         if (pc.skinInfo.y < 3.5) { weights.z = 0.0; weights.w = 0.0; }
@@ -1613,8 +1634,26 @@ fn vs_main(in: VSIn) -> VSOut {
                  + weights.y * skinBones[in.joints.y]
                  + weights.z * skinBones[in.joints.z]
                  + weights.w * skinBones[in.joints.w];
+        if (temporal.info.z > 0.5) {
+            var previousPose = mat4x4f();
+            var total = 0.0;
+            for(var i = 0u; i < 4u; i++) {
+                if(weights[i] > 0.0 && in.joints[i] < u32(pc.skinInfo.x)) {
+                    previousPose += weights[i] * previousBones[u32(temporal.info.w) + in.joints[i]];
+                    total += weights[i];
+                }
+            }
+            if(total > 0.0) { previousPosition = (previousPose * (1.0 / total)) * previousPosition; }
+        }
         localPos = skin * localPos;
         localNormal = mat3x3f(skin[0].xyz, skin[1].xyz, skin[2].xyz) * localNormal;
+    }
+    out.previousClip = vec4f(temporal.info.xy * 2.0, temporal.info.z, 1.0);
+    out.staticClip = vec4f(0.0, 0.0, 0.0, 1.0);
+    if(temporal.info.z > 0.5) {
+        out.previousClip = temporal.previousMvp * previousPosition;
+        out.staticClip = temporal.staticPreviousMvp * localPos;
+        out.previousClip.z = 1.0;
     }
     out.pos = pc.mvp * localPos;
     // WebGPU NDC is Y-up; mirror the Vulkan-convention clip Y.
@@ -1628,13 +1667,15 @@ fn vs_main(in: VSIn) -> VSOut {
 )wgsl";
 
 /** @brief Immutable GBuffer fill WGSL. @borrowed Static storage; valid for the process lifetime. */
-inline const char* kMesh3DGbufferFragWgsl = R"wgsl(
+inline const char *kMesh3DGbufferFragWgsl = R"wgsl(
 /** @brief FSIn public API. */
 struct FSIn {
     @builtin(position) position: vec4f,
     @location(0) vNormal: vec3f,
     @location(1) vNdcZ: f32,
     @location(2) vUV: vec2f,
+    @location(5) previousClip: vec4f,
+    @location(6) staticClip: vec4f,
 };
 /** @brief Push public API. */
 struct Push {
@@ -1664,33 +1705,38 @@ fn fs_main(in: FSIn) -> GBufOut {
     let ndc = clamp(in.position.z, 0.0, 1.0);
     let eyeZ = nearZ * farZ / max(farZ - ndc * (farZ - nearZ), 1e-6);
     let linear = clamp((eyeZ - nearZ) / (farZ - nearZ), 0.0, 1.0);
-    let packedMotion = u32(pc.clip.w + 0.5);
-    let motion = (vec2f(f32(packedMotion & 4095u), f32((packedMotion >> 12u) & 4095u)) - 2047.0) / 2047.0;
+    var motion = vec3f(0.0);
+    if(in.previousClip.z >= 0.0 && in.previousClip.w > 1e-6 && in.staticClip.w > 1e-6) {
+        let velocity = (in.previousClip.xy / in.previousClip.w - in.staticClip.xy / in.staticClip.w) * 0.5;
+        if(all(abs(velocity) <= vec2f(1.0))) { motion = vec3f(velocity, 1.0); }
+    }
     let packedTint = bitcast<u32>(pc.clip.z);
     // Phase B packing: tint RGB6 | rough7 | metal7 (matches Vulkan drawMeshGBuffer).
     let roughness = f32((packedTint >> 18u) & 127u) / 127.0;
     let metallic = f32((packedTint >> 25u) & 127u) / 127.0;
     let pbrLegacy = (u32(roughness * 7.0 + 0.5) & 7u) | ((u32(metallic * 7.0 + 0.5) & 7u) << 3u);
     out.normal = vec4f(in.vNormal * 0.5 + 0.5, f32(pbrLegacy) / 255.0);
-    out.depthColor = vec4f(linear, clamp(motion * 0.5 + 0.5, vec2f(0.0), vec2f(1.0)), 1.0);
+    out.depthColor = vec4f(linear, motion);
     let tint = vec3f(f32(packedTint & 63u), f32((packedTint >> 6u) & 63u),
                      /** @brief F 32. */
                      f32((packedTint >> 12u) & 63u)) / 63.0;
     out.albedo = vec4f(textureSample(albedoSampler, mainSamp, in.vUV).rgb * tint, linear);
     out.pbrParams = vec4f(metallic, roughness, 1.0, 1.0);
-    out.emissive = vec4f(0.0);
+    out.emissive = vec4f(0.0, 0.0, 0.0, pc.skinInfo.w);
     return out;
 }
 )wgsl";
 
 /** @brief Immutable GBuffer alpha-cutout WGSL. @borrowed Static storage; valid for the process lifetime. */
-inline const char* kMesh3DGbufferAlphaFragWgsl = R"wgsl(
+inline const char *kMesh3DGbufferAlphaFragWgsl = R"wgsl(
 /** @brief FSIn public API. */
 struct FSIn {
     @builtin(position) position: vec4f,
     @location(0) vNormal: vec3f,
     @location(1) vNdcZ: f32,
     @location(2) vUV: vec2f,
+    @location(5) previousClip: vec4f,
+    @location(6) staticClip: vec4f,
 };
 /** @brief Push public API. */
 struct Push {
@@ -1721,20 +1767,23 @@ fn fs_main(in: FSIn) -> GBufOut {
     let ndc = clamp(in.position.z, 0.0, 1.0);
     let eyeZ = nearZ * farZ / max(farZ - ndc * (farZ - nearZ), 1e-6);
     let linear = clamp((eyeZ - nearZ) / (farZ - nearZ), 0.0, 1.0);
-    let packedMotion = u32(pc.clip.w + 0.5);
-    let motion = (vec2f(f32(packedMotion & 4095u), f32((packedMotion >> 12u) & 4095u)) - 2047.0) / 2047.0;
+    var motion = vec3f(0.0);
+    if(in.previousClip.z >= 0.0 && in.previousClip.w > 1e-6 && in.staticClip.w > 1e-6) {
+        let velocity = (in.previousClip.xy / in.previousClip.w - in.staticClip.xy / in.staticClip.w) * 0.5;
+        if(all(abs(velocity) <= vec2f(1.0))) { motion = vec3f(velocity, 1.0); }
+    }
     let packedTint = bitcast<u32>(pc.clip.z);
     let roughness = f32((packedTint >> 18u) & 127u) / 127.0;
     let metallic = f32((packedTint >> 25u) & 127u) / 127.0;
     let pbrLegacy = (u32(roughness * 7.0 + 0.5) & 7u) | ((u32(metallic * 7.0 + 0.5) & 7u) << 3u);
     out.normal = vec4f(in.vNormal * 0.5 + 0.5, f32(pbrLegacy) / 255.0);
-    out.depthColor = vec4f(linear, clamp(motion * 0.5 + 0.5, vec2f(0.0), vec2f(1.0)), 1.0);
+    out.depthColor = vec4f(linear, motion);
     let tint = vec3f(f32(packedTint & 63u), f32((packedTint >> 6u) & 63u),
                      /** @brief F 32. */
                      f32((packedTint >> 12u) & 63u)) / 63.0;
     out.albedo = vec4f(sampled.rgb * tint, linear);
     out.pbrParams = vec4f(metallic, roughness, 1.0, 1.0);
-    out.emissive = vec4f(0.0);
+    out.emissive = vec4f(0.0, 0.0, 0.0, pc.skinInfo.w);
     return out;
 }
 )wgsl";
@@ -1749,6 +1798,51 @@ fn vs_main(@builtin(vertex_index) vertexIndex: u32) -> @builtin(position) vec4f 
         vec2f(-1.0, -1.0), vec2f(3.0, -1.0), vec2f(-1.0, 3.0));
     /** @brief Vec 4 f. */
     return vec4f(positions[vertexIndex], 0.0, 1.0);
+}
+)wgsl";
+
+inline constexpr char kMeshDecalVertWgsl[] = R"wgsl(
+struct PatchUniforms {
+    viewProj: mat4x4f,
+    model: mat4x4f,
+    modelR0: vec4f,
+    modelR1: vec4f,
+    modelR2: vec4f,
+    uvRect: vec4f,
+    fadeParams: vec4f,
+    extraParams: vec4f,
+    surfaceParams: vec4f,
+    texel: vec4f,
+};
+@group(0) @binding(0) var<uniform> patchFrame: PatchUniforms;
+@group(0) @binding(8) var<storage, read> bones: array<mat4x4f>;
+
+struct PatchVertex {
+    @builtin(position) pos: vec4f,
+    @location(0) uv: vec2f,
+    @location(1) worldPos: vec3f,
+};
+
+@vertex
+fn vs_main(@location(0) position: vec3f, @location(2) uv: vec2f,
+           @location(3) joints: vec4u, @location(4) weights: vec4f) -> PatchVertex {
+    var local = vec4f(position, 1.0);
+    var posed = vec4f(0.0);
+    var total = 0.0;
+    let count = u32(patchFrame.surfaceParams.y);
+    for (var i = 0u; i < 4u; i++) {
+        if (weights[i] <= 0.0 || joints[i] >= count) { continue; }
+        posed += weights[i] * (bones[joints[i]] * local);
+        total += weights[i];
+    }
+    if (total > 1e-8) { local = posed / total; }
+    let world = patchFrame.model * local;
+    var result: PatchVertex;
+    result.pos = patchFrame.viewProj * world;
+    result.pos.y = -result.pos.y;
+    result.uv = uv;
+    result.worldPos = world.xyz;
+    return result;
 }
 )wgsl";
 
@@ -1779,6 +1873,7 @@ struct DecalOut {
 @group(0) @binding(4) var hwDepth: texture_depth_2d;
 @group(0) @binding(5) var gbNormal: texture_2d<f32>;
 @group(0) @binding(6) var mainSamp: sampler;
+@group(0) @binding(7) var gbEmissive: texture_2d<f32>;
 
 /** @brief Sample atlas. */
 fn sampleAtlas(tex: texture_2d<f32>, localUV: vec2f) -> vec4f {
@@ -1817,14 +1912,15 @@ fn parallaxUV(baseUV: vec2f, viewTS: vec3f, wrapMode: i32) -> vec2f {
     return currentUV;
 }
 
-fn worldNormalFromLocalBasis(packed: vec4f, tangentLocal: vec3f, bitangentLocal: vec3f,
-                             normalLocal: vec3f) -> vec3f {
+fn worldNormalFromLocalBasis(normalToWorld: mat3x3f, packed: vec4f, tangentLocal: vec3f,
+                             bitangentLocal: vec3f, normalLocal: vec3f) -> vec3f {
     let model3 = mat3x3f(u.modelR0.xyz, u.modelR1.xyz, u.modelR2.xyz);
-    let normalWorld = normalize(model3 * normalLocal);
+    let normalWorld = normalize(normalToWorld * normalLocal);
     var tangentWorld = normalize(model3 * tangentLocal);
     tangentWorld = normalize(tangentWorld - normalWorld * dot(normalWorld, tangentWorld));
-    var bitangentWorld = normalize(model3 * bitangentLocal);
-    if (dot(cross(tangentWorld, bitangentWorld), normalWorld) < 0.0) {
+    var bitangentWorld = model3 * bitangentLocal;
+    bitangentWorld = normalize(bitangentWorld - tangentWorld * dot(tangentWorld, bitangentWorld));
+    if (dot(cross(tangentLocal, bitangentLocal), normalLocal) < 0.0) {
         bitangentWorld = -bitangentWorld;
     }
     let tangentNormal = packed.xyz * 2.0 - 1.0;
@@ -1855,6 +1951,17 @@ fn edgeMask3(coordinates: vec3f) -> f32 {
     return edge.x * edge.y * edge.z;
 }
 
+fn matchesDecalReceiver(pixel: vec2i) -> bool {
+    let selection = u32(u.extraParams.y);
+    let receiver = (selection >> 1u) & 0xfffu;
+    let layerMask = selection >> 13u;
+    let encoded = pack2x16float(vec2f(textureLoad(gbEmissive, pixel, 0).a, 0.0));
+    let metadata = max(encoded, 0x400u) - 0x400u;
+    let layer = metadata % 9u;
+    return layer < 8u && (layerMask & (1u << layer)) != 0u &&
+           (receiver == 0u || metadata / 9u == receiver);
+}
+
 @fragment
 /** @brief Fs main. */
 fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
@@ -1862,6 +1969,7 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
     let texelPos = vec2<i32>(pos.xy);
     let ndcZ = textureLoad(hwDepth, texelPos, 0);
     if (ndcZ <= 0.0 || ndcZ >= 1.0) { discard; }
+    if (!matchesDecalReceiver(texelPos)) { discard; }
 
     let clip = vec4f(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, ndcZ, 1.0);
     let wp = u.invViewProj * clip;
@@ -1871,9 +1979,9 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
     if (any(abs(local) > vec3f(0.5))) { discard; }
 
     let surfaceN = textureLoad(gbNormal, texelPos, 0).xyz * 2.0 - 1.0;
-    let decalFwd = normalize(mat3x3f(u.modelR0.xyz, u.modelR1.xyz, u.modelR2.xyz) *
-                             /** @brief Vec 3 f. */
-                             vec3f(0.0, 0.0, 1.0));
+    let invR = mat3x3f(u.invModel[0].xyz, u.invModel[1].xyz, u.invModel[2].xyz);
+    let normalToWorld = transpose(invR);
+    let decalFwd = normalize(normalToWorld[2]);
     let projectionMode = i32(u.extraParams.z + 0.5);
     let useTriplanar = projectionMode == 1;
     let useSpherical = projectionMode == 2;
@@ -1892,7 +2000,6 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
     let nearClip = vec4f(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, 0.0, 1.0);
     let nearWorld = u.invViewProj * nearClip;
     let nearPos = nearWorld.xyz / max(abs(nearWorld.w), 1e-6);
-    let invR = mat3x3f(u.invModel[0].xyz, u.invModel[1].xyz, u.invModel[2].xyz);
     let viewWorld = normalize(nearPos - worldPos);
     let viewLocal = normalize(invR * viewWorld);
 
@@ -1901,13 +2008,14 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
         if (any(decalUV < vec2f(0.0)) || any(decalUV > vec2f(1.0))) { discard; }
         alb = sampleAtlas(decalAlbedo, decalUV);
         let sampledNormal = sampleAtlas(decalNormal, decalUV);
-        let normalWorld = worldNormalFromLocalBasis(sampledNormal, vec3f(1.0, 0.0, 0.0),
+        let normalWorld = worldNormalFromLocalBasis(normalToWorld, sampledNormal, vec3f(1.0, 0.0, 0.0),
                                                     vec3f(0.0, 1.0, 0.0), vec3f(0.0, 0.0, 1.0));
         nrm = vec4f(normalWorld * 0.5 + 0.5, sampledNormal.a);
         prm = sampleAtlas(decalParams, decalUV);
         edgeFade = edgeMask2(decalUV);
     } else if (useTriplanar) {
-        let nLocal = normalize(invR * surfaceN);
+        let model3 = mat3x3f(u.modelR0.xyz, u.modelR1.xyz, u.modelR2.xyz);
+        let nLocal = normalize(transpose(model3) * surfaceN);
         let sharpness = max(u.extraParams.w, 1.0);
         var w = pow(abs(nLocal), vec3f(sharpness));
         w = w / max(w.x + w.y + w.z, 1e-5);
@@ -1927,9 +2035,9 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
         let sy = select(1.0, -1.0, nLocal.y < 0.0);
         let sz = select(1.0, -1.0, nLocal.z < 0.0);
         let blendedNormal =
-            worldNormalFromLocalBasis(nrmX, vec3f(0.0, 1.0, 0.0), vec3f(0.0, 0.0, sx), vec3f(sx, 0.0, 0.0)) * w.x +
-            worldNormalFromLocalBasis(nrmY, vec3f(1.0, 0.0, 0.0), vec3f(0.0, 0.0, -sy), vec3f(0.0, sy, 0.0)) * w.y +
-            worldNormalFromLocalBasis(nrmZ, vec3f(1.0, 0.0, 0.0), vec3f(0.0, sz, 0.0), vec3f(0.0, 0.0, sz)) * w.z;
+            worldNormalFromLocalBasis(normalToWorld, nrmX, vec3f(0.0, 1.0, 0.0), vec3f(0.0, 0.0, sx), vec3f(sx, 0.0, 0.0)) * w.x +
+            worldNormalFromLocalBasis(normalToWorld, nrmY, vec3f(1.0, 0.0, 0.0), vec3f(0.0, 0.0, -sy), vec3f(0.0, sy, 0.0)) * w.y +
+            worldNormalFromLocalBasis(normalToWorld, nrmZ, vec3f(1.0, 0.0, 0.0), vec3f(0.0, sz, 0.0), vec3f(0.0, 0.0, sz)) * w.z;
         nrm = vec4f(normalize(blendedNormal) * 0.5 + 0.5,
                     nrmX.a * w.x + nrmY.a * w.y + nrmZ.a * w.z);
         prm = sampleAtlas(decalParams, uvYZ) * w.x +
@@ -1982,7 +2090,7 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
         if (decalUV.y < 0.0 || decalUV.y > 1.0) { discard; }
         alb = sampleAtlas(decalAlbedo, decalUV);
         let sampledNormal = sampleAtlas(decalNormal, decalUV);
-        let normalWorld = worldNormalFromLocalBasis(sampledNormal, tangent, bitangent, direction);
+        let normalWorld = worldNormalFromLocalBasis(normalToWorld, sampledNormal, tangent, bitangent, direction);
         nrm = vec4f(normalWorld * 0.5 + 0.5, sampledNormal.a);
         prm = sampleAtlas(decalParams, decalUV);
         let t = local + 0.5;
@@ -2000,6 +2108,44 @@ fn fs_main(@builtin(position) pos: vec4f) -> DecalOut {
     out.params = vec4f(prm.r * clamp(u.fadeParams.z, 0.0, 1.0),
                        prm.g * clamp(u.fadeParams.w, 0.0, 1.0),
                        prm.b * clamp(u.extraParams.x, 0.0, 1.0), coverage);
+    return out;
+}
+@fragment
+fn fs_mesh(@builtin(position) pos: vec4f, @location(0) patchUv: vec2f,
+           @location(1) worldPos: vec3f) -> DecalOut {
+    let uv = u.uvRect.xy + clamp(patchUv, vec2f(0.0), vec2f(1.0)) * u.uvRect.zw;
+    let dx = dpdx(uv);
+    let dy = dpdy(uv);
+    let worldDx = dpdx(worldPos);
+    let worldDy = dpdy(worldPos);
+    let pixel = vec2i(pos.xy);
+    let depth = textureLoad(hwDepth, pixel, 0);
+    if (depth <= 0.0 || depth >= 1.0 || abs(pos.z - depth) > u.surfaceParams.x ||
+        !matchesDecalReceiver(pixel)) { discard; }
+
+    let alb = textureSampleGrad(decalAlbedo, mainSamp, uv, dx, dy);
+    let coverage = alb.a * clamp(u.fadeParams.x, 0.0, 1.0);
+    if (coverage <= 0.001) { discard; }
+    let mapped = textureSampleGrad(decalNormal, mainSamp, uv, dx, dy).rgb * 2.0 - 1.0;
+    var n = normalize(textureLoad(gbNormal, pixel, 0).rgb * 2.0 - 1.0);
+    let determinant = dx.x * dy.y - dx.y * dy.x;
+    if (abs(determinant) > 1e-9) {
+        var tangent = (worldDx * dy.y - worldDy * dx.y) / determinant;
+        tangent -= n * dot(n, tangent);
+        if (dot(tangent, tangent) > 1e-9) {
+            tangent = normalize(tangent);
+            let across = cross(n, tangent);
+            let bitangent = (worldDy * dx.x - worldDx * dy.x) / determinant;
+            let signY = select(1.0, -1.0, dot(bitangent, across) < 0.0);
+            n = normalize(tangent * mapped.x + across * mapped.y * signY + n * mapped.z);
+        }
+    }
+    let params = textureSampleGrad(decalParams, mainSamp, uv, dx, dy);
+    var out: DecalOut;
+    out.albedo = vec4f(alb.rgb, coverage);
+    out.normal = vec4f(n * 0.5 + 0.5, coverage * clamp(u.fadeParams.y, 0.0, 1.0));
+    out.params = vec4f(params.rgb * clamp(vec3f(u.fadeParams.zw, u.extraParams.x), vec3f(0.0), vec3f(1.0)),
+                       coverage);
     return out;
 }
 )wgsl";
@@ -2194,7 +2340,7 @@ fn vs_main(@builtin(vertex_index) vid: u32) -> VSOut {
  * PBR + CSM + clustered points; mirrors Vulkan deferred_lighting.frag).
  * @borrowed Static storage; valid for the process lifetime.
  */
-inline const char* kDeferredLightingFragWgsl = R"wgsl(
+inline const char *kDeferredLightingFragWgsl = R"wgsl(
 /** @brief Light3D public API. */
 struct Light3D {
     posRadius: vec4f,
@@ -2250,6 +2396,9 @@ struct FSOut {
 @group(0) @binding(11) var shadowMap: texture_depth_2d_array;
 @group(0) @binding(12) var nearestSamp: sampler;
 @group(0) @binding(13) var shadowSamp: sampler_comparison;
+@group(0) @binding(14) var decalAlbedoLayer: texture_2d<f32>;
+@group(0) @binding(15) var decalNormalLayer: texture_2d<f32>;
+@group(0) @binding(16) var decalParamsLayer: texture_2d<f32>;
 
 const PI: f32 = 3.14159265359;
 
@@ -2294,7 +2443,7 @@ fn shadeLight(n: vec3f, v: vec3f, l: vec3f, rad: vec3f, albedo: vec3f, metallic:
 fn sampleShadowCascade(worldPos: vec3f, cascade: i32, biasAmt: f32) -> f32 {
     let lightClip = shadow.lightVP[cascade] * vec4f(worldPos, 1.0);
     let ndc = lightClip.xyz / max(lightClip.w, 1e-6);
-    let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+    let uv = ndc.xy * 0.5 + 0.5;
     let depth = ndc.z;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || depth < 0.0 || depth > 1.0) {
         return 1.0;
@@ -2359,23 +2508,47 @@ fn fs_main(in: FSIn) -> FSOut {
     if (hwZ >= 0.9999) {
         discard;
     }
-    // WebGPU fragCoord origin is top-left (Y down); NDC is Y-up. GBuffer fill
-    // also mirrors clip Y, so reconstruct with the same WebGPU NDC.
-    let clip = vec4f(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0, hwZ, 1.0);
+    // invViewProj is the shared Vulkan-convention matrix. Undo rasterization
+    // using Y-down coordinates; the vertex shader's WebGPU Y flip is not in it.
+    let clip = vec4f(uv * 2.0 - 1.0, hwZ, 1.0);
     let worldH = ubo.invViewProj * clip;
     let worldPos = worldH.xyz / max(worldH.w, 1e-6);
 
     var n = normalize(textureSample(gbNormal, nearestSamp, uv).xyz * 2.0 - 1.0);
-    let albedo = textureSample(gbAlbedo, nearestSamp, uv).rgb;
+    var albedo = textureSample(gbAlbedo, nearestSamp, uv).rgb;
     let pbr = textureSample(gbPbrParams, nearestSamp, uv);
-    let metallic = clamp(pbr.r, 0.0, 1.0);
-    let roughness = clamp(pbr.g, 0.04, 1.0);
+    var metallic = clamp(pbr.r, 0.0, 1.0);
+    var roughness = clamp(pbr.g, 0.04, 1.0);
     let occlusion = clamp(pbr.b, 0.0, 1.0);
     let specularFactor = clamp(pbr.a, 0.0, 1.0);
-    let emissive = textureSample(gbEmissive, nearestSamp, uv).rgb;
+    var emissive = textureSample(gbEmissive, nearestSamp, uv).rgb;
 
     var v = normalize(ubo.cameraPos.xyz - worldPos);
     if (dot(n, v) < 0.0) { n = -n; }
+
+    let decalA = textureSampleLevel(decalAlbedoLayer, nearestSamp, uv, 0.0);
+    let decalCoverage = clamp(decalA.a, 0.0, 1.0);
+    if (decalCoverage > 0.001) {
+        // DecalLayer alpha-over blending already weights RGB by coverage.
+        albedo = albedo * (1.0 - decalCoverage) + decalA.rgb;
+        let decalN = textureSampleLevel(decalNormalLayer, nearestSamp, uv, 0.0);
+        let normalWeight = clamp(decalN.a, 0.0, 1.0);
+        if (normalWeight > 0.001) {
+            // Decode the accumulated, coverage-weighted world normal.
+            let decalNormal = 2.0 * decalN.rgb - vec3f(normalWeight);
+            let combinedNormal = n * (1.0 - normalWeight) + decalNormal;
+            if (dot(combinedNormal, combinedNormal) > 1e-6) {
+                n = normalize(combinedNormal);
+            }
+        }
+        let decalP = textureSampleLevel(decalParamsLayer, nearestSamp, uv, 0.0);
+        let paramsWeight = clamp(decalP.a, 0.0, 1.0);
+        if (paramsWeight > 0.001) {
+            roughness = mix(roughness, decalP.r, paramsWeight);
+            metallic = mix(metallic, decalP.g, paramsWeight);
+            emissive += decalA.rgb * decalP.b;
+        }
+    }
 
     let viewPos = (ubo.view * vec4f(worldPos, 1.0)).xyz;
     let viewDepth = max(-viewPos.z, 0.0);
@@ -2411,7 +2584,7 @@ fn fs_main(in: FSIn) -> FSOut {
                     if (si >= 0 && si <= 3) {
                         let lc = shadow.localVP[si] * vec4f(worldPos, 1.0);
                         let ndc = lc.xyz / max(lc.w, 1e-4);
-                        let uv = vec2f(ndc.x, -ndc.y) * 0.5 + 0.5;
+                        let uv = ndc.xy * 0.5 + 0.5;
                         let zref = ndc.z - shadow.localBias[si];
                         var vis = 1.0;
                         if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0 && lc.w > 0.0) {

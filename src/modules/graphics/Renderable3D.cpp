@@ -5,6 +5,7 @@
 #include "graphics/Material.h"
 #include "graphics/Mesh.h"
 #include "graphics/RenderSystem3D.h"
+#include "graphics/DecalReceiver.h"
 
 namespace eve::graphics {
 void Renderable3D::setPosition(float x, float y, float z) {
@@ -345,6 +346,20 @@ void Renderable3D::setLayer(int layer) {
 }
 
 int Renderable3D::getLayer() { return meshRenderer()->layer; }
+
+void Renderable3D::setReceivesDecals(bool receive) { meshRenderer()->receivesDecals = receive; }
+
+bool Renderable3D::getReceivesDecals() { return meshRenderer()->receivesDecals; }
+
+Result<void> Renderable3D::setDecalLayer(int layer) {
+    if (layer < 0 || layer >= kDecalReceiverLayerCount)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Decal layer must be between 0 and 7", "layer"));
+    meshRenderer()->decalLayer = uint8_t(layer);
+    return Result<void>::success();
+}
+
+int Renderable3D::getDecalLayer() { return meshRenderer()->decalLayer; }
 
 Result<void> Renderable3D::setCustomLightProbe(float r, float g, float b) {
     if (!std::isfinite(r) || !std::isfinite(g) || !std::isfinite(b) || r < 0.f || g < 0.f || b < 0.f)

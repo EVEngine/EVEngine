@@ -180,18 +180,19 @@ void Graphics::ensureOffscreen3DResources() {
         vk::CommandBufferAllocateInfo allocInfo{};
         allocInfo.commandPool = offscreen3DPool;
         allocInfo.level = vk::CommandBufferLevel::ePrimary;
-        allocInfo.commandBufferCount = 1;
+        allocInfo.commandBufferCount = uint32_t(kOffscreen3DSlots);
         auto bufs = dev->allocateCommandBuffers(allocInfo);
-        offscreen3DCB = bufs[0];
-        vk::FenceCreateInfo fenceInfo{};
-        fenceInfo.flags = vk::FenceCreateFlagBits::eSignaled;  // first wait passes immediately
-        offscreen3DFence = dev->createFence(fenceInfo);
+        for (size_t i = 0; i < kOffscreen3DSlots; ++i) {
+            offscreen3DSlots_[i].command = bufs[i];
+            offscreen3DSlots_[i].fence   = dev->createFence({});
+        }
         const auto &limits = dev.physical_device.properties.limits;
         if (limits.timestampComputeAndGraphics && limits.timestampPeriod > 0.f) {
             vk::QueryPoolCreateInfo queryInfo{};
             queryInfo.queryType = vk::QueryType::eTimestamp;
             queryInfo.queryCount = 2;
             offscreen3DTimestampQueryPool = dev->createQueryPool(queryInfo);
+            for (auto &slot : offscreen3DSlots_) slot.timestamps = dev->createQueryPool(queryInfo);
             offscreen3DTimestampPeriodNs = limits.timestampPeriod;
         }
     }
@@ -199,9 +200,12 @@ void Graphics::ensureOffscreen3DResources() {
 
 void Graphics::destroyOffscreen3DResources() {
     auto &dev = getDevice();
-    if (offscreen3DFence) {
-        dev->destroyFence(offscreen3DFence);
-        offscreen3DFence = nullptr;
+    waitForOffscreen3DWork();
+    abort3DFrameToCanvas();
+    for (auto &slot : offscreen3DSlots_) {
+        if (slot.fence) dev->destroyFence(slot.fence);
+        if (slot.timestamps) dev->destroyQueryPool(slot.timestamps);
+        slot = Offscreen3DSlot{};
     }
     if (offscreen3DTimestampQueryPool) {
         dev->destroyQueryPool(offscreen3DTimestampQueryPool);
@@ -213,7 +217,6 @@ void Graphics::destroyOffscreen3DResources() {
         dev->destroyCommandPool(offscreen3DPool);
         offscreen3DPool = nullptr;
     }
-    offscreen3DCB = nullptr;
     if (offscreen3DMeshPipeline) {
         device->destroyPipeline(offscreen3DMeshPipeline);
         offscreen3DMeshPipeline = nullptr;
@@ -238,7 +241,6 @@ void Graphics::destroyOffscreen3DResources() {
         if (pipeline) device->destroyPipeline(pipeline);
         pipeline = nullptr;
     }
-    offscreenPrimitive3DBufs.clear();
     if (offscreen3DRenderPass) {
         device->destroyRenderPass(offscreen3DRenderPass);
         offscreen3DRenderPass = {};
@@ -250,6 +252,7 @@ void Graphics::destroyOffscreen3DResources() {
 }
 
 void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
+    if (offscreen3DPassOpen) throw Exception("begin3DFrameToCanvas: already open");
     ensureFileTexturesReady();
     applyPendingResourceChanges();
     ASSERT(initialized);
@@ -258,134 +261,134 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
     createMesh3DPipeline();
     auto *oc = dynamic_cast<OffscreenCanvas *>(canvas);
     if (!oc) throw Exception("begin3DFrameToCanvas: not an offscreen canvas");
-    if (offscreen3DPassOpen) throw Exception("begin3DFrameToCanvas: already open");
     if (swapchainPassOpen) {
         try {
             flushToSwapchain();
         } catch (...) {
             abortOpen3DFrame();
+            throw;
         }
     }
-    clearColor = backgroundColor;
-    ensureOffscreen3DResources();
-    oc->ensure3D();
-    offscreen3DCanvas = oc;
-    offscreen3DHDRActive = oc->isHDR();
+    try {
+        clearColor = backgroundColor;
+        ensureOffscreen3DResources();
+        oc->ensure3D();
+        offscreen3DSlot_ = nextOffscreen3DSlot_;
+        auto &work       = offscreen3DSlots_[offscreen3DSlot_];
+        retireOffscreen3DSlot(work, true);
+        work.shadowMask   = 0;
+        offscreen3DCanvas = oc;
+        work.priorColor   = oc->colorImage().currentLayout();
+        work.priorDepth   = oc->depthImage().currentLayout();
+        work.command.reset();
+        offscreen3DHDRActive = oc->isHDR();
 
-    if (offscreen3DFence) (void)device->waitForFences(1, &offscreen3DFence, VK_TRUE, UINT64_MAX);
-    offscreenPrimitive3DDrawIndex = 0;
-    vk::CommandBufferBeginInfo beginInfo{};
-    offscreen3DCB.begin(beginInfo);
-    if (mesh3dShadows.active && shadowPendingMask != 0) {
-        // Offscreen previews submit synchronously, before any swapchain pass.
-        // Replay pending shadows on this same command buffer so color samples
-        // this camera's maps, including headless and repeated previews per frame.
-        waitForSharedGpuResources();
-        auto &slot = currentShadowMap();
-        slot.image.beginDepthAttachment();
-        vk::ClearValue clear{};
-        clear.depthStencil = vk::ClearDepthStencilValue{1.f, 0};
-        for (int cascade = 0; cascade < ShadowConfig::kTotalLayers; ++cascade) {
-            if ((shadowPendingMask & (1u << cascade)) == 0) continue;
-            vk::RenderPassBeginInfo shadowBegin{};
-            shadowBegin.renderPass      = shadowRenderPass;
-            shadowBegin.framebuffer     = slot.framebuffers[cascade];
-            const uint32_t atlasSize =
-                uint32_t(allocatedShadowMapSize > 0 ? allocatedShadowMapSize : ShadowConfig::kMapSize);
-            uint32_t viewportSize = atlasSize;
-            if (cascade >= 0 && cascade < ShadowConfig::kCascades && mesh3dShadows.active) {
-                viewportSize = uint32_t(std::max(1, mesh3dShadows.cascadeMapSizes[cascade]));
+        work.primitiveIndex = 0;
+        vk::CommandBufferBeginInfo beginInfo{};
+        offscreen3DCommand().begin(beginInfo);
+        if (mesh3dShadows.active && shadowPendingMask != 0) {
+            // Shared shadow resources must retire before this preview changes them.
+            // Replay pending shadows on this same command buffer so color samples
+            // this camera's maps, including headless and repeated previews per frame.
+            waitForSharedGpuResources();
+            auto &slot       = currentShadowMap();
+            work.shadowSlot  = currentFrameSlot() % shadowMaps.size();
+            work.priorShadow = slot.image.currentLayout();
+            work.shadowMask  = shadowPendingMask;
+            slot.image.beginDepthAttachment();
+            vk::ClearValue clear{};
+            clear.depthStencil = vk::ClearDepthStencilValue{1.f, 0};
+            for (int cascade = 0; cascade < ShadowConfig::kTotalLayers; ++cascade) {
+                if ((shadowPendingMask & (1u << cascade)) == 0) continue;
+                vk::RenderPassBeginInfo shadowBegin{};
+                shadowBegin.renderPass  = shadowRenderPass;
+                shadowBegin.framebuffer = slot.framebuffers[cascade];
+                const uint32_t atlasSize =
+                    uint32_t(allocatedShadowMapSize > 0 ? allocatedShadowMapSize : ShadowConfig::kMapSize);
+                uint32_t viewportSize = atlasSize;
+                if (cascade >= 0 && cascade < ShadowConfig::kCascades && mesh3dShadows.active) {
+                    viewportSize = uint32_t(std::max(1, mesh3dShadows.cascadeMapSizes[cascade]));
+                }
+                shadowBegin.renderArea      = vk::Rect2D{{0, 0}, {atlasSize, atlasSize}};
+                shadowBegin.clearValueCount = 1;
+                shadowBegin.pClearValues    = &clear;
+                offscreen3DCommand().beginRenderPass(shadowBegin, vk::SubpassContents::eInline);
+                recordShadowCascadeDraws(offscreen3DCommand(), cascade, viewportSize);
+                offscreen3DCommand().endRenderPass();
             }
-            shadowBegin.renderArea      = vk::Rect2D{{0, 0}, {atlasSize, atlasSize}};
-            shadowBegin.clearValueCount = 1;
-            shadowBegin.pClearValues    = &clear;
-            offscreen3DCB.beginRenderPass(shadowBegin, vk::SubpassContents::eInline);
-            recordShadowCascadeDraws(offscreen3DCB, cascade, viewportSize);
-            offscreen3DCB.endRenderPass();
-            shadowCascadeDraws[cascade].clear();
+            slot.image.endSampledLayout();
         }
-        slot.image.endSampledLayout();
-        shadowPendingMask = 0;
-    }
 
-    lastOffscreen3DGpuDurationMs = 0.f;
-    if (offscreen3DTimestampQueryPool) {
-        offscreen3DCB.resetQueryPool(offscreen3DTimestampQueryPool, 0, 2);
-        offscreen3DCB.writeTimestamp(vk::PipelineStageFlagBits::eTopOfPipe,
-                                     offscreen3DTimestampQueryPool, 0);
-    }
-    std::array<vk::ClearValue, 2> clears{};
-    clears[0].color =
-        vk::ClearColorValue(std::array<float, 4>{clearColor.r, clearColor.g, clearColor.b, 1.f});
-    clears[1].depthStencil = vk::ClearDepthStencilValue{1.0f, 0};
-    vk::RenderPassBeginInfo rpBegin{};
-    rpBegin.renderPass = getOffscreen3DRenderPass(offscreen3DHDRActive);
-    rpBegin.framebuffer = oc->framebuffer3D();
-    rpBegin.renderArea =
-        vk::Rect2D{{0, 0}, {uint32_t(oc->getWidth()), uint32_t(oc->getHeight())}};
-    rpBegin.clearValueCount = uint32_t(clears.size());
-    rpBegin.pClearValues = clears.data();
-    oc->colorImage().beginColorAttachment();
-    oc->depthImage().beginDepthAttachment();
-    offscreen3DCB.beginRenderPass(rpBegin, vk::SubpassContents::eInline);
-    setViewportAndScissor(offscreen3DCB, oc->getWidth(), oc->getHeight());
+        if (work.timestamps) {
+            offscreen3DCommand().resetQueryPool(work.timestamps, 0, 2);
+            offscreen3DCommand().writeTimestamp(vk::PipelineStageFlagBits::eTopOfPipe, work.timestamps, 0);
+        }
+        std::array<vk::ClearValue, 2> clears{};
+        clears[0].color = vk::ClearColorValue(std::array<float, 4>{clearColor.r, clearColor.g, clearColor.b, 1.f});
+        clears[1].depthStencil = vk::ClearDepthStencilValue{1.0f, 0};
+        vk::RenderPassBeginInfo rpBegin{};
+        rpBegin.renderPass      = getOffscreen3DRenderPass(offscreen3DHDRActive);
+        rpBegin.framebuffer     = oc->framebuffer3D();
+        rpBegin.renderArea      = vk::Rect2D{{0, 0}, {uint32_t(oc->getWidth()), uint32_t(oc->getHeight())}};
+        rpBegin.clearValueCount = uint32_t(clears.size());
+        rpBegin.pClearValues    = clears.data();
+        oc->colorImage().beginColorAttachment();
+        oc->depthImage().beginDepthAttachment();
+        offscreen3DCommand().beginRenderPass(rpBegin, vk::SubpassContents::eInline);
+        setViewportAndScissor(offscreen3DCommand(), oc->getWidth(), oc->getHeight());
 
-    {
-        auto &fslots = currentMesh3dFrameSlots();
-        fslots.lastDrawCount = fslots.drawIndex;
-        fslots.drawIndex = 0;
-        fslots.activePalette = 0;
-        ensureMesh3dRing(fslots);
-        auto &cslots = currentMesh3dClusteredFrameSlots();
-        cslots.lastDrawCount = cslots.drawIndex;
-        cslots.drawIndex = 0;
-        ensureMesh3dClusteredRing(cslots);
+        {
+            auto &fslots         = currentMesh3dFrameSlots();
+            fslots.lastDrawCount = fslots.drawIndex;
+            fslots.drawIndex     = 0;
+            fslots.activePalette = 0;
+            ensureMesh3dRing(fslots);
+            auto &cslots         = currentMesh3dClusteredFrameSlots();
+            cslots.lastDrawCount = cslots.drawIndex;
+            cslots.drawIndex     = 0;
+            ensureMesh3dClusteredRing(cslots);
+        }
+        lastMesh3dPipeline          = nullptr;
+        lastMesh3dClusteredPipeline = nullptr;
+        offscreen3DPassOpen         = true;
+        frameHad3D                  = true;
+        hasPendingClear             = false;
+    } catch (...) {
+        ++offscreenWorkStats_.failed;
+        abort3DFrameToCanvas();
+        throw;
     }
-    lastMesh3dPipeline = nullptr;
-    lastMesh3dClusteredPipeline = nullptr;
-    offscreen3DPassOpen = true;
-    frameHad3D = true;
-    hasPendingClear = false;
 }
 
 void Graphics::end3DFrameToCanvas() {
-    if (!offscreen3DPassOpen || !offscreen3DCB) return;
-    offscreen3DCB.endRenderPass();
-    if (offscreen3DCanvas) {
-        // The sampled render pass already performed its final-layout transition.
+    if (!offscreen3DPassOpen) return;
+    auto &work = offscreen3DSlots_[offscreen3DSlot_];
+    try {
+        work.command.endRenderPass();
         offscreen3DCanvas->colorImage().endSampledLayout();
+        if (work.timestamps) work.command.writeTimestamp(vk::PipelineStageFlagBits::eBottomOfPipe, work.timestamps, 1);
+        work.command.end();
+        const auto reset = device->resetFences(1, &work.fence);
+        if (reset != vk::Result::eSuccess) throw Exception("Offscreen fence reset failed: %d", int(reset));
+        vk::SubmitInfo submit{};
+        submit.setCommandBuffers(work.command);
+        const auto result = device.getQueue(vkb::QueueType::graphics).submit(1, &submit, work.fence);
+        if (result != vk::Result::eSuccess) throw Exception("Offscreen queue submit failed: %d", int(result));
+        work.pending = true;
+        for (int cascade = 0; cascade < ShadowConfig::kTotalLayers; ++cascade)
+            if (work.shadowMask & (1u << cascade)) shadowCascadeDraws[cascade].clear();
+        shadowPendingMask &= ~work.shadowMask;
+        work.shadowMask = 0;
+        ++offscreenWorkStats_.submitted;
+        nextOffscreen3DSlot_ = (offscreen3DSlot_ + 1) % kOffscreen3DSlots;
+        offscreen3DPassOpen  = false;
+        offscreen3DHDRActive = false;
+        offscreen3DCanvas    = nullptr;
+    } catch (...) {
+        ++offscreenWorkStats_.failed;
+        abort3DFrameToCanvas();
+        throw;
     }
-    if (offscreen3DTimestampQueryPool) {
-        offscreen3DCB.writeTimestamp(vk::PipelineStageFlagBits::eBottomOfPipe,
-                                     offscreen3DTimestampQueryPool, 1);
-    }
-    offscreen3DCB.end();
-
-    // Submit the offscreen render directly to the graphics queue (no present),
-    // then wait for it so it is fully drained before any subsequent render or
-    // teardown.
-    vk::SubmitInfo submitInfo{};
-    submitInfo.commandBufferCount = 1;
-    submitInfo.pCommandBuffers = &offscreen3DCB;
-    if (offscreen3DFence) (void)device->resetFences(1, &offscreen3DFence);
-    (void)device.getQueue(vkb::QueueType::graphics).submit(1, &submitInfo, offscreen3DFence);
-    if (offscreen3DFence)
-        (void)device->waitForFences(1, &offscreen3DFence, VK_TRUE, UINT64_MAX);
-    if (offscreen3DTimestampQueryPool && offscreen3DTimestampPeriodNs > 0.f) {
-        std::array<uint64_t, 2> ticks{};
-        const vk::Result queryResult = device->getQueryPoolResults(
-            offscreen3DTimestampQueryPool, 0, uint32_t(ticks.size()), sizeof(ticks), ticks.data(),
-            sizeof(uint64_t), vk::QueryResultFlagBits::e64 | vk::QueryResultFlagBits::eWait);
-        if (queryResult == vk::Result::eSuccess && ticks[1] >= ticks[0]) {
-            const double nanoseconds =
-                double(ticks[1] - ticks[0]) * double(offscreen3DTimestampPeriodNs);
-            lastOffscreen3DGpuDurationMs = float(nanoseconds * 1.0e-6);
-        }
-    }
-
-    offscreen3DPassOpen = false;
-    offscreen3DHDRActive = false;
-    offscreen3DCanvas = nullptr;
 }
 
 void Graphics::setMesh3DLight(const glm::vec3 &dir, const glm::vec3 &color) {
@@ -748,6 +751,7 @@ void Graphics::setMesh3DSkinInfluenceLimit(SkinInfluenceLimit count) {
 }
 
 void Graphics::beginShadowPass(int cascadeIndex) {
+    waitForOffscreen3DWork();
     ASSERT(initialized);
     // Recreate when scheme map size changes (dynamic shadow resolution).
     createShadowResources();
@@ -814,58 +818,68 @@ void Graphics::beginGBufferPass(int w, int h) {
     createGBufferResources(w, h);
     gbufferPassActive = true;
     gbufferPassDraws.clear();
+    gbufferTemporalPalettes.clear();
 }
 
 void Graphics::drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                Texture *albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
-                               float roughness, float metallic, float tintA) {
+                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion &temporal,
+                               uint16_t decalReceiver, uint8_t decalLayer) {
     if (!gbufferPassActive) throw Exception("drawMeshGBuffer: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBuffer: null mesh");
+    const float encodedReceiver = encodeDecalReceiver(decalReceiver, decalLayer);
     GBufferDraw d{};
     d.mesh = mesh;
     d.albedo = albedo;
+    d.temporal                   = appendTemporalSurface(temporal, {motionX, motionY},
+                                       mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                                         gbufferTemporalPalettes);
+    const uint32_t temporalIndex = uint32_t(gbufferPassDraws.size() + 1);
     d.push.mvp = mvp;
     const glm::mat3 normal = glm::transpose(glm::inverse(glm::mat3(model)));
-    d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], 0.f);
-    d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], 0.f);
+    d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], std::bit_cast<float>(temporalIndex));
+    d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], encodedReceiver);
     d.push.modelR2         = glm::vec4(normal[0][2], normal[1][2], normal[2][2], 0.f);
     auto u6 = [](float x) -> uint32_t {
         return uint32_t(std::lround(std::clamp(x, 0.f, 1.f) * 63.f));
     };
     // Phase B: tint RGB6 | rough7 | metal7. Payload exceeds the 24-bit exact
     // integer range of float, so bit-cast through the push constant (shader
-    // reads floatBitsToUint). Motion stays numeric (≤24 bits).
+    // reads floatBitsToUint). Motion is a separate per-surface storage record.
     const uint32_t rough7     = uint32_t(std::lround(std::clamp(roughness, 0.f, 1.f) * 127.f));
     const uint32_t metal7     = uint32_t(std::lround(std::clamp(metallic, 0.f, 1.f) * 127.f));
     const uint32_t packedTint = u6(tintR) | (u6(tintG) << 6) | (u6(tintB) << 12) | (rough7 << 18) | (metal7 << 25);
-    auto motion12 = [](float value) {
-        return uint32_t(std::lround(std::clamp(value, -1.f, 1.f) * 2047.f)) + 2047u;
-    };
-    const uint32_t packedMotion = motion12(motionX) | (motion12(motionY) << 12);
-    d.push.clip                 = glm::vec4(nearZ, farZ, std::bit_cast<float>(packedTint), float(packedMotion));
+    d.push.clip               = glm::vec4(nearZ, farZ, std::bit_cast<float>(packedTint), 0.f);
     if (pbrSurface_) {
-        d.pbrClip    = {nearZ, farZ, motionX, motionY};
+        d.pbrClip    = {nearZ, farZ, float(temporalIndex), 0.f};
         d.pbrFactors = {metallic, roughness};
         drawPbrMesh(mesh, model, Color(tintR, tintG, tintB, tintA), &d);
     } else {
-        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset);
+        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset, temporalIndex, encodedReceiver);
     }
     gbufferPassDraws.push_back(d);
 }
 
 void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                     Texture *albedo, float tintR, float tintG, float tintB, float motionX,
-                                    float motionY, float roughness, float metallic, float tintA) {
+                                    float motionY, float roughness, float metallic, float tintA,
+                                    const TemporalSurfaceMotion &temporal,
+                                    uint16_t decalReceiver, uint8_t decalLayer) {
     if (!gbufferPassActive) throw Exception("drawMeshGBufferAlpha: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBufferAlpha: null mesh");
+    const float encodedReceiver = encodeDecalReceiver(decalReceiver, decalLayer);
     GBufferDraw d{};
     d.mesh = mesh;
     d.albedo = albedo;
     d.alphaTest = true;
+    d.temporal                   = appendTemporalSurface(temporal, {motionX, motionY},
+                                       mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
+                                                         gbufferTemporalPalettes);
+    const uint32_t temporalIndex = uint32_t(gbufferPassDraws.size() + 1);
     d.push.mvp = mvp;
     const glm::mat3 normal = glm::transpose(glm::inverse(glm::mat3(model)));
-    d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], 0.f);
-    d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], 0.f);
+    d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], std::bit_cast<float>(temporalIndex));
+    d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], encodedReceiver);
     d.push.modelR2         = glm::vec4(normal[0][2], normal[1][2], normal[2][2], 0.f);
     auto u6 = [](float x) -> uint32_t {
         return uint32_t(std::lround(std::clamp(x, 0.f, 1.f) * 63.f));
@@ -873,17 +887,13 @@ void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm:
     const uint32_t rough7     = uint32_t(std::lround(std::clamp(roughness, 0.f, 1.f) * 127.f));
     const uint32_t metal7     = uint32_t(std::lround(std::clamp(metallic, 0.f, 1.f) * 127.f));
     const uint32_t packedTint = u6(tintR) | (u6(tintG) << 6) | (u6(tintB) << 12) | (rough7 << 18) | (metal7 << 25);
-    auto motion12 = [](float value) {
-        return uint32_t(std::lround(std::clamp(value, -1.f, 1.f) * 2047.f)) + 2047u;
-    };
-    const uint32_t packedMotion = motion12(motionX) | (motion12(motionY) << 12);
-    d.push.clip                 = glm::vec4(nearZ, farZ, std::bit_cast<float>(packedTint), float(packedMotion));
+    d.push.clip               = glm::vec4(nearZ, farZ, std::bit_cast<float>(packedTint), 0.f);
     if (pbrSurface_) {
-        d.pbrClip    = {nearZ, farZ, motionX, motionY};
+        d.pbrClip    = {nearZ, farZ, float(temporalIndex), 0.f};
         d.pbrFactors = {metallic, roughness};
         drawPbrMesh(mesh, model, Color(tintR, tintG, tintB, tintA), &d);
     } else {
-        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset);
+        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset, temporalIndex, encodedReceiver);
     }
     gbufferPassDraws.push_back(d);
 }
@@ -940,9 +950,17 @@ void Graphics::drawDecal(const glm::mat4 &model, Texture *albedo, Texture *norma
                          float normalStrength, float roughnessStrength, float metalStrength,
                          float emissiveStrength, int blendMode, int projectionMode,
                          float blendSharpness, float parallaxScale, float parallaxMinLayers,
-                         float parallaxMaxLayers, float edgeFadeWidth) {
+                         float parallaxMaxLayers, float edgeFadeWidth, uint16_t decalReceiver,
+                         uint8_t decalLayerMask, Mesh* patch, Mesh* poseSource) {
     if (!decalPassActive) throw Exception("drawDecal: call beginDecalPass first");
+    if (decalReceiver > kMaxDecalReceiverIndex || decalLayerMask == 0) return;
+    if (patch && (!patch->gpuHandle || !decalReceiver ||
+                  (patch->hasGpuSkinning() &&
+                   (!poseSource || !poseSource->hasGpuSkinning() || poseSource->getSkinPaletteCount() == 0)))) return;
     DecalDraw d{};
+    d.patch = patch;
+    d.poseSource = poseSource;
+    d.receiverSelection = packDecalSelection(decalReceiver, decalLayerMask, blendMode);
     d.model = model;
     d.albedo = albedo;
     d.normal = normal;
@@ -955,7 +973,6 @@ void Graphics::drawDecal(const glm::mat4 &model, Texture *albedo, Texture *norma
     d.roughnessStrength = roughnessStrength;
     d.metalStrength = metalStrength;
     d.emissiveStrength = emissiveStrength;
-    d.blendMode = blendMode == 1 ? 1 : 0;
     d.projectionMode = std::clamp(projectionMode, 0, 3);
     d.blendSharpness = blendSharpness > 0.f ? blendSharpness : 4.f;
     d.parallaxScale = std::clamp(parallaxScale, 0.f, 1.f);
@@ -1029,6 +1046,7 @@ void Graphics::recordDecalPassInto(vk::CommandBuffer cb, DecalSlot &slot, GBuffe
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, decalPipeline);
     decalLayerFresh = true;
 
+    size_t patchIndex = 0;
     for (const auto &d : decalPassDraws) {
         GpuTexture *gpuAlb = d.albedo && d.albedo->gpuHandle
                                  ? static_cast<GpuTexture *>(d.albedo->gpuHandle)
@@ -1044,19 +1062,39 @@ void Graphics::recordDecalPassInto(vk::CommandBuffer cb, DecalSlot &slot, GBuffe
         inst.uvRect = glm::vec4(d.uvRect[0], d.uvRect[1], d.uvRect[2], d.uvRect[3]);
         inst.fadeParams =
             glm::vec4(d.fade, d.normalStrength, d.roughnessStrength, d.metalStrength);
-        inst.extraParams = glm::vec4(d.emissiveStrength, float(d.blendMode),
+        inst.extraParams = glm::vec4(d.emissiveStrength, float(d.receiverSelection),
                                      float(d.projectionMode), d.blendSharpness);
         inst.surfaceParams =
             glm::vec4(d.parallaxScale, d.parallaxMinLayers, d.parallaxMaxLayers, d.edgeFadeWidth);
+        const vkb::GenericBuffer* palette = nullptr;
+        if (d.patch) {
+            const bool skinned = d.patch->hasGpuSkinning();
+            const glm::mat4 identity(1.f);
+            const auto* data = skinned ? d.poseSource->skinPalette().data() : &identity[0][0];
+            const size_t size = skinned ? d.poseSource->skinPalette().size() * sizeof(float) : sizeof(identity);
+            if (size > device.physical_device.properties.limits.maxStorageBufferRange) continue;
+            if (slot.patchPalettes.size() <= patchIndex) slot.patchPalettes.resize(patchIndex + 1);
+            auto& buffer = slot.patchPalettes[patchIndex++];
+            buffer.allocate(frameToken(), device, vk::BufferUsageFlagBits::eStorageBuffer, size,
+                            kHostVisibleCoherent);
+            updateRingLocal(buffer, 0, data, size);
+            palette = &buffer;
+            inst.surfaceParams = glm::vec4(0.0001f, skinned ? float(d.poseSource->getSkinPaletteCount()) : 0.f,
+                                           0.f, 0.f);
+        }
+        cb.bindPipeline(vk::PipelineBindPoint::eGraphics, d.patch ? meshDecalPipeline : decalPipeline);
         const vkb::BoundSet set = decalSetFor(slot, gpuAlb, gpuNrm, gpuPrm, &gslot.depthGpu,
-                                              &gslot.normalGpu);
+                                              &gslot.normalGpu, &gslot.emissiveGpu, palette);
         cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, decalPipelineLayout, 0, 1,
                               set.ptr(), 0, nullptr);
         cb.pushConstants(decalPipelineLayout,
                          vk::ShaderStageFlagBits::eVertex |
                              vk::ShaderStageFlagBits::eFragment,
                          0, sizeof(inst), &inst);
-        cb.draw(3, 1, 0, 0);
+        if (d.patch)
+            drawIndexedMesh(cb, *static_cast<GpuMesh*>(d.patch->gpuHandle));
+        else
+            cb.draw(3, 1, 0, 0);
     }
     decalPassDraws.clear();
     cb.endRenderPass();
