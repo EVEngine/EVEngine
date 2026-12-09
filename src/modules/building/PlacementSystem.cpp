@@ -1,12 +1,14 @@
 #include "building/PlacementInternal.h"
 
-#include "building/HeightfieldSurface.h"
-#include "building/StaticMeshSurface.h"
+#include "building/FootprintRotation.h"
+
 #include "building/BuildingDef.h"
 #include "building/Ghost.h"
+#include "building/HeightfieldSurface.h"
 #include "building/PlacementWorld.h"
+#include "building/StaticMeshSurface.h"
 #include "common/Diagnostic.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 
 #include <algorithm>
 #include <cmath>
@@ -252,10 +254,8 @@ PlacementSystem::sampleSurfacePatch(const PlacementWorld &world, const std::stri
             *def, world, snapped.worldX, snapped.worldY,
             normalizeRotation(buildingId, rotationDegrees));
         for (const auto &point : worldVertices(footprint)) {
-            int cellX = 0;
-            int cellY = 0;
-            grid::worldToCell(world.getGrid(), point.x, point.y, cellX, cellY,
-                              world.getWidth(), world.getHeight());
+            const auto [cellX, cellY] =
+                grid::worldToCell(world.getGrid(), point.x, point.y, world.getWidth(), world.getHeight());
             if (!appendSample(point.x, point.y, cellX, cellY, false)) break;
         }
     } else {
@@ -302,9 +302,7 @@ void PlacementSystem::ensureBuiltins() {
 
     registerSnapRule("grid", [](const PlacementWorld &world, float worldX, float worldY) {
         SnapResult r;
-        int cx = 0, cy = 0;
-        grid::worldToCell(world.getGrid(), worldX, worldY, cx, cy, world.getWidth(),
-                          world.getHeight());
+        const auto [cx, cy] = grid::worldToCell(world.getGrid(), worldX, worldY, world.getWidth(), world.getHeight());
         r.cellX = cx;
         r.cellY = cy;
         world.cellToWorldPlane(cx, cy, r.worldX, r.worldY);
@@ -474,8 +472,7 @@ void PlacementSystem::effectiveFootprint(const BuildingDefinition &def, float ro
     int h = def.footprintH;
     if (def.rotationMode == "hex") {
         const int steps = int(std::lround(wrapDeg(rotationDeg) / 60.f)) % 6;
-        grid::rotatedFootprintSize(def.footprintW, def.footprintH, def.footprintMask, steps, true,
-                                   w, h);
+        rotatedFootprintSize(def.footprintW, def.footprintH, def.footprintMask, steps, true, w, h);
     } else if (def.rotationMode == "cardinal" || def.rotationMode.empty()) {
         const int q = cardinalQuarter(rotationDeg);
         if (q == 1 || q == 3) std::swap(w, h);
@@ -492,10 +489,9 @@ bool PlacementSystem::foreachFootprintCell(const BuildingDefinition &def, int or
     const int steps =
         hex ? int(std::lround(wrapDeg(rotationDeg) / 60.f)) % 6 : cardinalQuarter(rotationDeg);
     bool ok = true;
-    grid::foreachRotatedFootprint(def.footprintW, def.footprintH, def.footprintMask, steps, hex,
-                                  [&](int lx, int ly) {
-                                      if (!fn(originCellX + lx, originCellY + ly)) ok = false;
-                                  });
+    foreachRotatedFootprint(def.footprintW, def.footprintH, def.footprintMask, steps, hex, [&](int lx, int ly) {
+        if (!fn(originCellX + lx, originCellY + ly)) ok = false;
+    });
     return ok;
 }
 

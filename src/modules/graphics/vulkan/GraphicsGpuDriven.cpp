@@ -75,90 +75,105 @@ void Graphics::initGpuDrivenResources() {
 
 void Graphics::createGpuDrivenVisResources(int width, int height) {
     if (!gpuDrivenCaps_.gpuDrivenAvailable()) return;
-    if (gbufferVisRenderPass || gbufferSlots.empty()) return;
-    const uint32_t w = uint32_t(width);
-    const uint32_t h = uint32_t(height);
-    const vk::Format colorFmt = pickGBufferColorFormat(device);
-    const vk::Format depthFmt = vk::Format::eD32Sfloat;
-    const vk::Format visIDFmt = vk::Format::eR32G32Uint;
-    const vk::Format visBaryFmt = vk::Format::eR16G16Sfloat;
+    if (gbufferVisRenderPass || gbufferSlots.empty() || !mesh3dGpuDrivenPipelineLayout) return;
+    try {
+        const uint32_t   w          = uint32_t(width);
+        const uint32_t   h          = uint32_t(height);
+        const vk::Format colorFmt   = pickGBufferColorFormat(device);
+        const vk::Format depthFmt   = vk::Format::eD32Sfloat;
+        const vk::Format visIDFmt   = vk::Format::eR32G32Uint;
+        const vk::Format visBaryFmt = vk::Format::eR16G16Sfloat;
 
-    gbufferVisRenderPass =
-        device.createRenderPass()
-            .addSampledColorAttachment(colorFmt)
-            .addSampledColorAttachment(colorFmt)
-            .addSampledColorAttachment(colorFmt)
-            .addSampledColorAttachment(visIDFmt)
-            .addSampledColorAttachment(visBaryFmt)
-            .addSampledDepthAttachment(depthFmt)
-            .addSubpass(vkb::SubpassBuilder()
-                            .addAttachmentRef(0, vk::ImageLayout::eColorAttachmentOptimal)
-                            .addAttachmentRef(1, vk::ImageLayout::eColorAttachmentOptimal)
-                            .addAttachmentRef(2, vk::ImageLayout::eColorAttachmentOptimal)
-                            .addAttachmentRef(3, vk::ImageLayout::eColorAttachmentOptimal)
-                            .addAttachmentRef(4, vk::ImageLayout::eColorAttachmentOptimal)
-                            .setDepthStencilAttachment(
-                                5, vk::ImageLayout::eDepthStencilAttachmentOptimal))
-            .addExternalShaderReadDependencies()
-            .build();
-    for (auto &slot : gbufferSlots) {
-        slot.visFramebuffer = gbufferVisRenderPass.createFramebuffer(
-            device, w, h,
-            {slot.normal.asAttachment(), slot.depthColor.asAttachment(), slot.albedo.asAttachment(),
-             slot.visID.asAttachment(), slot.visBary.asAttachment(), slot.depth.asAttachment()});
-    }
+        // Visibility attachments are not part of the ordinary deferred G-buffer.
+        // Allocate them only at a visibility consumer, retaining both in-flight slots.
+        auto sampleTexture = [&](GpuTexture& gpu, Texture& texture, vk::ImageView view) {
+            gpu.sampler       = vkb::SamplerBuilder().nearestClamp().build(device);
+            auto sets         = vkb::DescriptorSetBuilder().layout(texSetLayout).build(device.instance, descriptorPool);
+            gpu.descriptorSet = vkb::BoundSet{sets[0]};
+            gpu.width         = width;
+            gpu.height        = height;
+            gpu.viewOverride  = view;
+            writeCombinedImageDescriptor(&gpu);
+            texture.width = texture.pixelWidth = width;
+            texture.height = texture.pixelHeight = height;
+            texture.gpuHandle                    = &gpu;
+        };
+        for (auto& slot : gbufferSlots) {
+            slot.visID   = device.createColorTarget(w, h, visIDFmt);
+            slot.visBary = device.createColorTarget(w, h, visBaryFmt);
+            sampleTexture(slot.visIDGpu, slot.visIDTex, slot.visID.imageView());
+            sampleTexture(slot.visBaryGpu, slot.visBaryTex, slot.visBary.imageView());
+        }
 
-    if (!mesh3dGpuDrivenPipelineLayout) return;
-    // Instance vis pass: no vertex input (fetches from the pooled buffers via
-    // gl_VertexIndex); draws non-indexed with the cull chain's NI commands.
-    {
-        std::vector<uint32_t> visVert(mesh3d_gbuffer_vis_vert_spv,
-                                      mesh3d_gbuffer_vis_vert_spv +
-                                          mesh3d_gbuffer_vis_vert_spv_count);
-        std::vector<uint32_t> visFrag(mesh3d_gbuffer_vis_frag_spv,
-                                      mesh3d_gbuffer_vis_frag_spv +
-                                          mesh3d_gbuffer_vis_frag_spv_count);
-        vk::ShaderModule visVertModule =
-            vkb::PipelineBuilder::createShaderModule(device.instance, visVert);
-        vk::ShaderModule visFragModule =
-            vkb::PipelineBuilder::createShaderModule(device.instance, visFrag);
-        gbufferVisPipeline =
-            device.createPipeline()
-                .useClassicPipeline(visVertModule, visFragModule)
-                .setPipelineLayout(mesh3dGpuDrivenPipelineLayout)
-                .setDynamicStatesViewportScissor()
-                .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f,
-                               vk::CullModeFlagBits::eNone, vk::FrontFace::eClockwise)
-                .setDepthStencil(true, true, vk::CompareOp::eLess)
-                .setColorAttachmentCount(5)
-                .build(gbufferVisRenderPass);
-        device->destroyShaderModule(visVertModule);
-        device->destroyShaderModule(visFragModule);
-    }
-    // VG variant: same vis attachments, cluster-stream fetch (no vertex input).
-    {
-        std::vector<uint32_t> vgVisVert(mesh3d_gbuffer_vgvis_vert_spv,
-                                        mesh3d_gbuffer_vgvis_vert_spv +
-                                            mesh3d_gbuffer_vgvis_vert_spv_count);
-        std::vector<uint32_t> vgVisFrag(mesh3d_gbuffer_vgvis_frag_spv,
-                                        mesh3d_gbuffer_vgvis_frag_spv +
-                                            mesh3d_gbuffer_vgvis_frag_spv_count);
-        vk::ShaderModule vgVisVertModule =
-            vkb::PipelineBuilder::createShaderModule(device.instance, vgVisVert);
-        vk::ShaderModule vgVisFragModule =
-            vkb::PipelineBuilder::createShaderModule(device.instance, vgVisFrag);
-        gbufferVgVisPipeline =
-            device.createPipeline()
-                .useClassicPipeline(vgVisVertModule, vgVisFragModule)
-                .setPipelineLayout(mesh3dGpuDrivenPipelineLayout)
-                .setDynamicStatesViewportScissor()
-                .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f,
-                               vk::CullModeFlagBits::eNone, vk::FrontFace::eClockwise)
-                .setDepthStencil(true, true, vk::CompareOp::eLess)
-                .setColorAttachmentCount(5)
-                .build(gbufferVisRenderPass);
-        device->destroyShaderModule(vgVisVertModule);
-        device->destroyShaderModule(vgVisFragModule);
+        gbufferVisRenderPass =
+            device.createRenderPass()
+                .addSampledColorAttachment(colorFmt)
+                .addSampledColorAttachment(vk::Format::eR16G16B16A16Sfloat)
+                .addSampledColorAttachment(colorFmt)
+                .addSampledColorAttachment(visIDFmt)
+                .addSampledColorAttachment(visBaryFmt)
+                .addSampledDepthAttachment(depthFmt)
+                .addSubpass(vkb::SubpassBuilder()
+                                .addAttachmentRef(0, vk::ImageLayout::eColorAttachmentOptimal)
+                                .addAttachmentRef(1, vk::ImageLayout::eColorAttachmentOptimal)
+                                .addAttachmentRef(2, vk::ImageLayout::eColorAttachmentOptimal)
+                                .addAttachmentRef(3, vk::ImageLayout::eColorAttachmentOptimal)
+                                .addAttachmentRef(4, vk::ImageLayout::eColorAttachmentOptimal)
+                                .setDepthStencilAttachment(5, vk::ImageLayout::eDepthStencilAttachmentOptimal))
+                .addExternalShaderReadDependencies()
+                .build();
+        for (auto& slot : gbufferSlots) {
+            slot.visFramebuffer = gbufferVisRenderPass.createFramebuffer(
+                device, w, h,
+                {slot.normal.asAttachment(), slot.depthColor.asAttachment(), slot.albedo.asAttachment(),
+                 slot.visID.asAttachment(), slot.visBary.asAttachment(), slot.depth.asAttachment()});
+        }
+
+        // Instance vis pass: no vertex input (fetches from the pooled buffers via
+        // gl_VertexIndex); draws non-indexed with the cull chain's NI commands.
+        {
+            std::vector<uint32_t> visVert(mesh3d_gbuffer_vis_vert_spv,
+                                          mesh3d_gbuffer_vis_vert_spv + mesh3d_gbuffer_vis_vert_spv_count);
+            std::vector<uint32_t> visFrag(mesh3d_gbuffer_vis_frag_spv,
+                                          mesh3d_gbuffer_vis_frag_spv + mesh3d_gbuffer_vis_frag_spv_count);
+            vk::ShaderModule      visVertModule = vkb::PipelineBuilder::createShaderModule(device.instance, visVert);
+            vk::ShaderModule      visFragModule = vkb::PipelineBuilder::createShaderModule(device.instance, visFrag);
+            gbufferVisPipeline = device.createPipeline()
+                                     .useClassicPipeline(visVertModule, visFragModule)
+                                     .setPipelineLayout(mesh3dGpuDrivenPipelineLayout)
+                                     .setDynamicStatesViewportScissor()
+                                     .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f,
+                                                    vk::CullModeFlagBits::eNone, vk::FrontFace::eClockwise)
+                                     .setDepthStencil(true, true, vk::CompareOp::eLess)
+                                     .setColorAttachmentCount(5)
+                                     .build(gbufferVisRenderPass);
+            device->destroyShaderModule(visVertModule);
+            device->destroyShaderModule(visFragModule);
+        }
+        // VG variant: same vis attachments, cluster-stream fetch (no vertex input).
+        {
+            std::vector<uint32_t> vgVisVert(mesh3d_gbuffer_vgvis_vert_spv,
+                                            mesh3d_gbuffer_vgvis_vert_spv + mesh3d_gbuffer_vgvis_vert_spv_count);
+            std::vector<uint32_t> vgVisFrag(mesh3d_gbuffer_vgvis_frag_spv,
+                                            mesh3d_gbuffer_vgvis_frag_spv + mesh3d_gbuffer_vgvis_frag_spv_count);
+            vk::ShaderModule vgVisVertModule = vkb::PipelineBuilder::createShaderModule(device.instance, vgVisVert);
+            vk::ShaderModule vgVisFragModule = vkb::PipelineBuilder::createShaderModule(device.instance, vgVisFrag);
+            gbufferVgVisPipeline = device.createPipeline()
+                                       .useClassicPipeline(vgVisVertModule, vgVisFragModule)
+                                       .setPipelineLayout(mesh3dGpuDrivenPipelineLayout)
+                                       .setDynamicStatesViewportScissor()
+                                       .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f,
+                                                      vk::CullModeFlagBits::eNone, vk::FrontFace::eClockwise)
+                                       .setDepthStencil(true, true, vk::CompareOp::eLess)
+                                       .setColorAttachmentCount(5)
+                                       .build(gbufferVisRenderPass);
+            device->destroyShaderModule(vgVisVertModule);
+            device->destroyShaderModule(vgVisFragModule);
+        }
+    } catch (...) {
+        waitForSharedGpuResources();
+        destroyGpuDrivenVisResources();
+        throw;
     }
 }
 
@@ -174,6 +189,48 @@ FrameArena &Graphics::currentFrameArena() {
                           vk::BufferUsageFlagBits::eIndirectBuffer | vk::BufferUsageFlagBits::eTransferDst))
         throw Exception("Frame arena unavailable");
     return arena;
+}
+
+void Graphics::destroyGpuDrivenVisResources() {
+    if (!gbufferVisRenderPass && std::none_of(gbufferSlots.begin(), gbufferSlots.end(), [](const auto& slot) {
+            return bool(slot.visID.image()) || bool(slot.visBary.image());
+        }))
+        return;
+    // Caller is either unpublished construction rollback or a drained frame boundary.
+    // Restore bindless placeholders before retiring views referenced by previous frames.
+    if (whiteTexture && whiteTexture->gpuHandle) {
+        auto*                   white = static_cast<GpuTexture*>(whiteTexture->gpuHandle);
+        vk::DescriptorImageInfo info{white->sampler, white->imageView(), vk::ImageLayout::eShaderReadOnlyOptimal};
+        for (const auto set : bindlessSets_) {
+            std::array<vk::WriteDescriptorSet, 2> writes{};
+            for (std::uint32_t index = 0; index < writes.size(); ++index) {
+                writes[index].dstSet          = set;
+                writes[index].dstBinding      = 15u + index;
+                writes[index].descriptorCount = 1;
+                writes[index].descriptorType  = vk::DescriptorType::eCombinedImageSampler;
+                writes[index].pImageInfo      = &info;
+            }
+            device->updateDescriptorSets(writes, {});
+        }
+    }
+    destroyPipeline(device, gbufferVisPipeline);
+    destroyPipeline(device, gbufferVgVisPipeline);
+    for (auto& slot : gbufferSlots) {
+        if (slot.visFramebuffer) device->destroyFramebuffer(slot.visFramebuffer);
+        slot.visFramebuffer = vk::Framebuffer{};
+        for (auto* gpu : {&slot.visIDGpu, &slot.visBaryGpu}) {
+            if (gpu->descriptorSet) device->freeDescriptorSets(descriptorPool, {gpu->descriptorSet.handle});
+            gpu->descriptorSet = {};
+            destroySampler(device, gpu->sampler);
+            gpu->viewOverride = vk::ImageView{};
+        }
+        slot.visIDTex.gpuHandle   = nullptr;
+        slot.visBaryTex.gpuHandle = nullptr;
+        slot.visID                = {};
+        slot.visBary              = {};
+    }
+    if (gbufferVisRenderPass) device->destroyRenderPass(gbufferVisRenderPass);
+    gbufferVisRenderPass = {};
 }
 
 void Graphics::createBindlessSet() {
@@ -1328,11 +1385,13 @@ void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const gl
     ensureFlatNormalTexture3D();
     ensureFlatHeightTexture3D();
     ensureDefaultEnvCubemap();
+    ensureDecalPlaceholders();
     // Per-frame bindless updates must happen BEFORE the set is bound to the
     // recording command buffer (no UPDATE_AFTER_BIND): updating it afterwards
     // invalidates the command buffer (VUID-vkCmdBindPipeline-commandBuffer-recording).
     createGBufferResources(gbufferWidth > 0 ? gbufferWidth : int(swapchain.extent.width),
                            gbufferHeight > 0 ? gbufferHeight : int(swapchain.extent.height));
+    if (gpuDrivenResolveWanted()) createGpuDrivenVisResources(gbufferWidth, gbufferHeight);
     {
         auto *gbSlot = currentGBufferSlot();
         if (gbSlot && gbSlot->visIDGpu.sampler && gbSlot->visBaryGpu.sampler) {
@@ -1666,6 +1725,7 @@ void Graphics::gpuDrivenRecordVisPass() {
     // even when the AO/gbuffer feature is off (resolve needs it anyway).
     createGBufferResources(gbufferWidth > 0 ? gbufferWidth : int(swapchain.extent.width),
                            gbufferHeight > 0 ? gbufferHeight : int(swapchain.extent.height));
+    createGpuDrivenVisResources(gbufferWidth, gbufferHeight);
     auto *slot = currentGBufferSlot();
     if (!slot || !gbufferVisPipeline || !gbufferVisRenderPass || !slot->visFramebuffer) return;
     auto &cull = currentGpuDrivenCullSlot();

@@ -362,6 +362,34 @@ void AnimClip::collectEvents(float previousTime, float currentTime, bool loop, s
     }
 }
 
+void AnimClip::collectNotifies(float previousTime, float currentTime, bool loop, std::vector<AnimNotify>& out) const {
+    if (events_.empty() || !std::isfinite(previousTime) || !std::isfinite(currentTime) || currentTime <= previousTime)
+        return;
+    auto appendRange = [&](double from, double to, bool includeFrom) {
+        for (const auto& event : events_)
+            if ((includeFrom ? event.t >= from : event.t > from) && event.t <= to)
+                out.push_back({event.name, event.payload});
+    };
+    if (!loop || duration_ <= 1e-8f) {
+        appendRange(previousTime, duration_ > 0.f ? std::min(currentTime, duration_) : currentTime, false);
+        return;
+    }
+    const double duration = duration_;
+    double       from     = std::fmod(static_cast<double>(previousTime), duration);
+    if (from < 0.) from += duration;
+    double remaining   = static_cast<double>(currentTime) - previousTime;
+    bool   includeFrom = false;
+    while (remaining >= duration - from) {
+        appendRange(from, duration, includeFrom);
+        const double next = remaining - (duration - from);
+        if (next == remaining && from == 0.) return;
+        remaining   = next;
+        from        = 0.;
+        includeFrom = true;
+    }
+    appendRange(from, from + remaining, includeFrom);
+}
+
 int AnimClip::getPositionKeyCount(int boneIndex) const {
     if (boneIndex < 0 || boneIndex >= static_cast<int>(tracks_.size())) return 0;
     return static_cast<int>(tracks_[static_cast<size_t>(boneIndex)].positions.size());
@@ -581,6 +609,7 @@ void AnimClip::sampleLod(float time, AnimPose* out, const AnimSkeleton* skeleton
     if (lodLevel < 0) throw Exception("AnimClip.sampleLod: lodLevel must be >= 0");
     const int boneCount = skeleton->getBoneCount();
     out->resize(boneCount);
+    out->localTopologyFingerprint_ = skeleton->topologyFingerprint();
     time = clampf(wrapTime(time), 0.f, duration_);
     for (int i = 0; i < boneCount; ++i) {
         const TransformTRS& bind = skeleton->bindLocal(i);
@@ -592,6 +621,7 @@ void AnimClip::sampleClamped(float time, AnimPose* out, const AnimSkeleton* skel
     if (!out) throw Exception("AnimClip.sample: pose is null");
     const int boneCount = skeleton ? skeleton->getBoneCount() : static_cast<int>(tracks_.size());
     out->resize(boneCount);
+    out->localTopologyFingerprint_ = skeleton ? std::optional(skeleton->topologyFingerprint()) : std::nullopt;
     time = clampf(time, 0.f, duration_);
     for (int i = 0; i < boneCount; ++i) {
         const TransformTRS& fb = skeleton ? skeleton->bindLocal(i) : TransformTRS::identity();

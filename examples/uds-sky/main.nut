@@ -1,4 +1,4 @@
-persist skyProfileFile = "sky-procedural.json"
+persist skyProfileFile = "sky-otherworld.json"
 persist skyPackDirectory = ""
 persist sky = null
 persist skyCamera = null

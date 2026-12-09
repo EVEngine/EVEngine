@@ -7,23 +7,32 @@
 
 ## SceneEditorSession
 
-- `cachePhysicsPlacementCompound(object: string, resourceKey: string, parts: Array<dynamic>)` → `dynamic`；[绑定实现 L434](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L434)。
-- `cachePhysicsPlacementHull(object: string, vertices: Array<dynamic>, maxVertices: int)` → `dynamic`；[绑定实现 L426](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L426)。
-- `execute(command: string, payload: dynamic)` → `dynamic`；[绑定实现 L404](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L404)。
-- `getRevision()` → `Revision`；[绑定实现 L425](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L425)。
-- `isPhysicsPlacementActive()` → `dynamic`；[绑定实现 L515](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L515)。
-- `redo()` → `dynamic`；[绑定实现 L416](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L416)。
-- `removePhysicsPlacementHull(object: string)` → `dynamic`；[绑定实现 L457](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L457)。
-- `restoreJson(json: string)` → `dynamic`；[绑定实现 L418](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L418)。
-- `restorePhysicsPlacementColliderCacheJson(json: string)` → `dynamic`；[绑定实现 L453](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L453)。
-- `restrictCommands(commands: Array<dynamic>)` → `dynamic`；[绑定实现 L410](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L410)。
-- `saveJson()` → `string`；[绑定实现 L417](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L417)。
-- `savePhysicsPlacementColliderCacheJson()` → `string`；[绑定实现 L452](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L452)。
-- `snapshot()` → `dynamic`；[绑定实现 L421](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L421)。
-- `undo()` → `dynamic`；[绑定实现 L409](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L409)。
-- `updatePhysicsPlacement(x: float, y: float, z: float, dt: float)` → `dynamic`；[绑定实现 L469](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L469)。
-- `updatePhysicsPlacementPose(x: float, y: float, z: float, rotationX: float, rotationY: float, rotationZ: float, dt: float)` → `dynamic`；[绑定实现 L475](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L475)。
-- `updatePhysicsPlacementTransform(position: Array<dynamic>, rotation: Array<dynamic>, scale: Array<dynamic>, dt: float)` → `dynamic`；[绑定实现 L482](../../../../src/modules/scene/editor/SceneEditorScriptBindings.cpp#L482)。
+- `beginRelationPlacement(payload: dynamic)` → `dynamic`；[绑定实现 L610](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L610)。
+- `cachePhysicsPlacementCompound(object: string, resourceKey: string, parts: Array<dynamic>)` → `dynamic`；[绑定实现 L575](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L575)。
+- `cachePhysicsPlacementHull(object: string, vertices: Array<dynamic>, maxVertices: int)` → `dynamic`；[绑定实现 L567](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L567)。
+- `checkRelationPlacement()` → `dynamic`；[绑定实现 L629](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L629)。
+- `execute(command: string, payload: dynamic)` → `dynamic`；[绑定实现 L544](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L544)。
+- `geometryRevision(object: string)` → `dynamic`；[绑定实现 L618](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L618)。
+- `getRevision()` → `Revision`；[绑定实现 L566](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L566)。
+- `isPhysicsPlacementActive()` → `dynamic`；[绑定实现 L680](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L680)。
+- `prepareRelationVisibility(host: string, payload: dynamic)` → `dynamic`；[绑定实现 L623](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L623)。
+- `redo()` → `dynamic`；[绑定实现 L557](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L557)。
+- `removePhysicsPlacementHull(object: string)` → `dynamic`；[绑定实现 L598](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L598)。
+- `restoreJson(json: string)` → `dynamic`；[绑定实现 L559](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L559)。
+- `restorePhysicsPlacementColliderCacheJson(json: string)` → `dynamic`；[绑定实现 L594](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L594)。
+- `restrictCommands(commands: Array<dynamic>)` → `dynamic`；[绑定实现 L550](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L550)。
+- `saveJson()` → `string`；[绑定实现 L558](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L558)。
+- `savePhysicsPlacementColliderCacheJson()` → `string`；[绑定实现 L593](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L593)。
+- `snapshot()` → `dynamic`；[绑定实现 L562](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L562)。
+- `undo()` → `dynamic`；[绑定实现 L549](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L549)。
+- `updatePhysicsPlacement(x: float, y: float, z: float, dt: float)` → `dynamic`；[绑定实现 L634](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L634)。
+- `updatePhysicsPlacementPose(x: float, y: float, z: float, rotationX: float, rotationY: float, rotationZ: float, dt: float)` → `dynamic`；[绑定实现 L640](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L640)。
+- `updatePhysicsPlacementTransform(position: Array<dynamic>, rotation: Array<dynamic>, scale: Array<dynamic>, dt: float)` → `dynamic`；[绑定实现 L647](../../../../src/modules/scene/editor/SceneEditorModule.cpp#L647)。
+
+## 接收者见绑定源码
+
+- `createAuthoringSession(id: string)` → `dynamic`；[绑定实现 L14](../../../../src/modules/scene/editor/SceneAuthoringBindings.cpp#L14)。
+- `inspectAuthoringSnapshot(snapshot: dynamic, id: string, bounds: dynamic)` → `dynamic`；[绑定实现 L28](../../../../src/modules/scene/editor/SceneAuthoringBindings.cpp#L28)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

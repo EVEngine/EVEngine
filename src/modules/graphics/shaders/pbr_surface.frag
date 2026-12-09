@@ -1,4 +1,9 @@
 #version 450
+#extension GL_GOOGLE_include_directive : require
+#ifdef EVE_PBR_GBUFFER
+#define TEMPORAL_LOCATION_BASE 14
+#include "temporal_surface_fragment.glsl"
+#endif
 #ifdef EVE_PBR_DECAL
 #extension GL_EXT_samplerless_texture_functions : require
 #endif
@@ -59,8 +64,9 @@ layout(location=7) in vec2 texcoord10;
 layout(location=8) in vec2 normalBasisUv;
 layout(location=9) in vec3 worldTangent;
 layout(location=10) in vec3 worldBitangent;
-layout(location=11) in float motionHighlight;
-layout(location=12) in vec2 vegetationFactors;
+layout(location=12) in vec3 vegetationAndHighlight;
+#define vegetationFactors vegetationAndHighlight.xy
+#define motionHighlight vegetationAndHighlight.z
 layout(location=13) in vec3 vegetationDetail;
 #ifdef EVE_PBR_GBUFFER
 layout(location=0) out vec4 outNormal;
@@ -274,7 +280,7 @@ void main() {
  if(u.uvInfo[5].present>0) specWeight*=texture(maps[5],texcoord45.zw).a;
  #ifdef EVE_PBR_GBUFFER
  // Lighting is not evaluated in this variant. The first light record carries
- // near/far and signed screen motion, keeping the shared material ABI intact.
+ // near/far, temporal surface index and decal receiver metadata.
  vec4 clip=u.lights[0].posRadius;
  float nearZ=max(clip.x,1e-4),farZ=max(clip.y,nearZ+1e-4);
  float z=clamp(gl_FragCoord.z,0,1);
@@ -282,7 +288,7 @@ void main() {
  float depth=clamp((eyeZ-nearZ)/(farZ-nearZ),0,1);
  uint legacy=(uint(roughness*7+.5)&7u)|((uint(metallic*7+.5)&7u)<<3);
  outNormal=vec4(n*.5+.5,float(legacy)/255);
- outDepth=vec4(depth,clamp(clip.zw*.5+.5,0,1),1);
+ outDepth=vec4(depth,temporalSurfaceVelocity());
  outAlbedo=vec4(base.rgb,depth);
  outPbrParams=vec4(metallic,roughness,ao,specWeight);
  outEmissive=vec4(emission,u.lights[0].color.w);

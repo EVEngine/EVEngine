@@ -98,7 +98,7 @@ struct PackedLight3D {
     bool           isPoint = true;
 };
 
-void collectLights3D(std::vector<PackedLight3D>& out, size_t maxCount) {
+void collectLights3D(std::vector<PackedLight3D>& out) {
     out.clear();
     if (ecs::current()->getManager<Light3D>() == nullptr) return;
     auto view = ecs::View<Light3D, Light3D::Data>();
@@ -113,10 +113,12 @@ void collectLights3D(std::vector<PackedLight3D>& out, size_t maxCount) {
         out.push_back(pl);
     }
     std::stable_sort(out.begin(), out.end(), [](const PackedLight3D& a, const PackedLight3D& b) {
-        if (a.isPoint != b.isPoint) return a.isPoint && !b.isPoint;
+        if (a.isPoint != b.isPoint) return !a.isPoint && b.isPoint;
         return a.data->intensity > b.data->intensity;
     });
-    if (out.size() > maxCount) out.resize(maxCount);
+    // Keep the full candidate set: the forward pack and clustered upload own
+    // their respective budgets. Truncating here can erase the sun and hides
+    // rejected local lights from the clustered overflow diagnostics.
 }
 
 /** mesh3d.frag always shades lights[0] as the primary directional. Keep a real
@@ -760,7 +762,7 @@ struct CameraView {
     FrustumPlanes           frustum;
     float                   fovRad = 1.f;
     Lighting3DPack          lighting{};
-    ClusteredLightingUpload clustered{};
+    const ClusteredLightingUpload* clustered      = nullptr;
     bool                    clusteredValid = false;
     /** @brief Whether the clustered SSBOs were uploaded for this camera this frame. */
     bool clusteredUploaded = false;
@@ -769,7 +771,7 @@ struct CameraView {
 CameraView buildCameraView(Camera3D::Data* cd, const std::vector<PackedLight3D>& packed, bool useClustered,
                            float aspect, const std::vector<ClusteredLightGpu>& clusteredPoints,
                            const std::vector<ClusteredLightGpu>& clusteredDirs, Graphics& gfx,
-                           const glm::vec2& jitterNdc) {
+                           const glm::vec2& jitterNdc, ClusteredLightingUpload& clustered) {
     CameraView cv;
     cv.data = cd;
     cv.eye  = glm::vec3(cd->eyeX, cd->eyeY, cd->eyeZ);
@@ -785,9 +787,9 @@ CameraView buildCameraView(Camera3D::Data* cd, const std::vector<PackedLight3D>&
     cv.viewProj = cv.proj * cv.view;
     cv.lighting = packLights3D(packed, cd);
     if (useClustered && !cd->orthographic) {
-        cv.clustered      = buildClusteredLighting(clusteredPoints, clusteredDirs, cv.view, cd->nearZ, cd->farZ,
-                                                   gfx.getWidth(), gfx.getHeight(), cv.fovRad,
-                                                   glm::vec4(cd->ambientR, cd->ambientG, cd->ambientB, 0.f));
+        cv.clustered = &clustered;
+        buildClusteredLighting(clustered, clusteredPoints, clusteredDirs, cv.view, cd->nearZ, cd->farZ, gfx.getWidth(),
+                               gfx.getHeight(), cv.fovRad, glm::vec4(cd->ambientR, cd->ambientG, cd->ambientB, 0.f));
         cv.clusteredValid = true;
     }
     return cv;
@@ -805,7 +807,7 @@ struct CulledItem {
     Shader*                     shader   = nullptr;  // effective mesh shader (material or legacy)
     glm::mat4                   model{1.f};
     glm::vec3                   worldC{0.f};           // world-space bounding-sphere center
-    glm::vec2                   temporalMotion{0.f};   // object-only previous-UV correction
+    TemporalSurfaceMotion       temporalMotion{};
     bool                        receiveShadow = true;
     bool                        shadowsOnly = false;
     bool                        shadowDoubleSided = true;
@@ -911,7 +913,7 @@ void RenderSystem3D::render(Graphics& gfx) {
     const bool allowClustered     = rc->isEnabled("clustered");
 
     std::vector<PackedLight3D> packed;
-    collectLights3D(packed, size_t(ClusteredLightConfig::kMaxLights));
+    collectLights3D(packed);
     promoteDirectional(packed);
     Light3D::Data*              shadowCaster = nullptr;
     std::vector<LocalShadowSlot> localShadowSlots;
@@ -1019,18 +1021,28 @@ void RenderSystem3D::render(Graphics& gfx) {
     // The default camera is slot 0 so the G-buffer pass reuses its view.
     std::vector<CameraView> cams;
     cams.reserve(2);
+    // The graphics owner retains only upload storage, never camera/ECS pointers.
+    // Each view has an independent output; references stay stable as the pool grows.
+    auto nextClusteredUpload = [&]() -> ClusteredLightingUpload& {
+        if (gfx.clusteredViewUploads_.size() <= cams.size())
+            gfx.clusteredViewUploads_.push_back(std::make_unique<ClusteredLightingUpload>());
+        return *gfx.clusteredViewUploads_[cams.size()];
+    };
     glm::vec2     temporalJitter(0.f);
     AntiAliasing* temporalAA = nullptr;
-    if (defaultCam && rc->isEnabled("taa")) {
+    if (defaultCam &&
+        (rc->isEnabled("taa") || rc->isEnabled("ssr") || rc->isEnabled("rtgi") || rc->isEnabled("reflectionChain"))) {
         auto cd    = defaultCam->data();
         temporalAA = gfx.pipelineAntiAliasing();
+        temporalAA->selectTemporalCamera(*defaultCam->temporalHistory());
         temporalAA->setTemporalCamera(glm::vec3(cd->eyeX, cd->eyeY, cd->eyeZ),
-                                      glm::vec3(cd->targetX, cd->targetY, cd->targetZ), cd->fovYDeg);
-        temporalJitter = temporalAA->prepareTemporalJitter(gfx.getWidth(), gfx.getHeight());
+                                      glm::vec3(cd->targetX, cd->targetY, cd->targetZ), cd->fovYDeg,
+                                      glm::vec3(cd->upX, cd->upY, cd->upZ));
+        if (rc->isEnabled("taa")) temporalJitter = temporalAA->prepareTemporalJitter(gfx.getWidth(), gfx.getHeight());
     }
     if (defaultCam) {
         cams.push_back(buildCameraView(defaultCam->data().operator->(), packed, useClustered, aspect, clusteredPoints,
-                                       clusteredDirs, gfx, temporalJitter));
+                                       clusteredDirs, gfx, temporalJitter, nextClusteredUpload()));
         if (temporalAA) {
             auto cd = defaultCam->data();
             temporalAA->setTemporalViewProjection(cams.front().viewProj, cd->nearZ, cd->farZ);
@@ -1041,8 +1053,8 @@ void RenderSystem3D::render(Graphics& gfx) {
         for (size_t i = 0; i < cams.size(); ++i) {
             if (cams[i].data == d) return int(i);
         }
-        cams.push_back(
-            buildCameraView(d, packed, useClustered, aspect, clusteredPoints, clusteredDirs, gfx, temporalJitter));
+        cams.push_back(buildCameraView(d, packed, useClustered, aspect, clusteredPoints, clusteredDirs, gfx,
+                                       temporalJitter, nextClusteredUpload()));
         return int(cams.size()) - 1;
     };
 
@@ -1051,9 +1063,12 @@ void RenderSystem3D::render(Graphics& gfx) {
     std::vector<CulledItem> items;
     items.reserve(1024);
     if (haveManager) {
-        auto view = ecs::View<Renderable3D, Renderable3D::Transform3D, Renderable3D::MeshRenderer>();
+        // Render extraction reads Transform3D/MeshRenderer and updates only the
+        // entity-owned transient history. No structural mutations or events.
+        auto view =
+            ecs::View<Renderable3D, Renderable3D::Transform3D, Renderable3D::MeshRenderer, TemporalObjectHistory>();
         for (auto it = view.begin(); it != view.end(); ++it) {
-            auto [xf, mr] = *it;
+            auto [xf, mr, temporalHistory] = *it;
             if (!mr->visible) continue;
             if (mr->instances) {
                 auto valid = detail::validateInstancedRenderable(*mr);
@@ -1099,8 +1114,10 @@ void RenderSystem3D::render(Graphics& gfx) {
                 item.lodWeight = std::clamp(lodWeight, 0.f, 1.f);
                 item.lodFadeReverse = lodFadeReverse;
                 item.speedTreeFade = mr->lodFadeMode == 1 && item.lodWeight < 0.9999f && !item.shader;
-                if (temporalAA && (!lodState || lodState->motionVectorMode == 1))
-                    item.temporalMotion = temporalAA->prepareTemporalObjectMotion(mr, model);
+                item.temporalMotion.enabled = temporalAA != nullptr;
+                if (temporalAA && camIdx == 0 && (!lodState || lodState->motionVectorMode == 1))
+                    item.temporalMotion = temporalAA->prepareTemporalSurfaceMotion(
+                        *temporalHistory, model, drawMesh->geometryGeneration(), drawMesh->skinPalette());
                 item.distSq                = distSq;
                 const glm::vec4 viewCenter = cv.view * glm::vec4(xf->x, xf->y, xf->z, 1.f);
                 item.projectedDepth = -viewCenter.z;
@@ -1302,12 +1319,10 @@ void RenderSystem3D::render(Graphics& gfx) {
             eve::debug::rtDraw("drawMeshGBuffer", "gbuffer");
             if (item.surfaceMode == SurfaceMode::Masked)
                 gfx.drawMeshGBufferAlpha(item.mesh, cv.viewProj * item.model, item.model, cv.data->nearZ, cv.data->farZ,
-                                         alb, tr, tg, tb, item.temporalMotion.x, item.temporalMotion.y, roughness,
-                                         metallic, tintA, receiver, decalLayer);
+                                         alb, tr, tg, tb, 0.f, 0.f, roughness, metallic, tintA, item.temporalMotion, receiver, decalLayer);
             else
                 gfx.drawMeshGBuffer(item.mesh, cv.viewProj * item.model, item.model, cv.data->nearZ, cv.data->farZ, alb,
-                                    tr, tg, tb, item.temporalMotion.x, item.temporalMotion.y, roughness, metallic,
-                                    tintA, receiver, decalLayer);
+                                    tr, tg, tb, 0.f, 0.f, roughness, metallic, tintA, item.temporalMotion, receiver, decalLayer);
         }
         auto resetGBufferMaterial = gfx.setMesh3DPbrSurface(nullptr);
         if (!resetGBufferMaterial) throw Exception("%s", resetGBufferMaterial.error()->message().c_str());
@@ -1394,7 +1409,7 @@ void RenderSystem3D::render(Graphics& gfx) {
         gfx.setMesh3DEnvProbe(cv.data->envProbeCenter, cv.data->envProbeExtent);
         gfx.setMesh3DLighting(cv.lighting);
         if (cv.clusteredValid) {
-            gfx.setMesh3DClusteredLighting(cv.clustered);
+            gfx.setMesh3DClusteredLighting(*cv.clustered);
         } else {
             // Orthographic / empty: drawDeferredLighting synthesizes a valid
             // empty cluster table from the frame UBO primary light.
@@ -1547,7 +1562,7 @@ void RenderSystem3D::render(Graphics& gfx) {
             }
             if (clustered && cv.clusteredValid) {
                 if (!cv.clusteredUploaded) {
-                    gfx.setMesh3DClusteredLighting(cv.clustered);
+                    gfx.setMesh3DClusteredLighting(*cv.clustered);
                     cv.clusteredUploaded = true;
                 } else {
                     gfx.setMesh3DClusteredActive(true);
@@ -1830,7 +1845,7 @@ void RenderSystem3D::render(Graphics& gfx) {
             gfx.setMesh3DReflectionProbes(ReflectionProbeUpload{});
             gfx.setMesh3DLighting(cv.lighting);
             if (useClustered)
-                gfx.setMesh3DClusteredLighting(cv.clustered);
+                gfx.setMesh3DClusteredLighting(*cv.clustered);
             else {
                 ClusteredLightingUpload off{};
                 off.active = false;
@@ -2077,6 +2092,14 @@ void RenderSystem3D::renderToCanvasImpl(Graphics& gfx, Canvas* target, Camera3D*
                                         Texture* skyFaceTexture, Mesh* skyQuad, float skyFaceTextureScale,
                                         CanvasShadows shadows, bool includePrimitives) {
     if (!target || !camera) return;
+    struct CancelUnsubmittedCanvasFrame {
+        Graphics& graphics;
+        bool      active = false;
+        ~CancelUnsubmittedCanvasFrame() {
+            if (active) graphics.abort3DFrameToCanvas();
+        }
+    } cancelOnExit{gfx};
+
     auto        cd     = camera->data();
     const float aspect = target->getWidth() > 0 ? float(target->getWidth()) / float(target->getHeight()) : 1.f;
 
@@ -2091,7 +2114,7 @@ void RenderSystem3D::renderToCanvasImpl(Graphics& gfx, Canvas* target, Camera3D*
     if (!prepared) throw eve::Exception("%s", prepared.status().describe().c_str());
     // Collect lights before staging optional directional preview shadows.
     std::vector<PackedLight3D> packed;
-    collectLights3D(packed, size_t(ClusteredLightConfig::kMaxLights));
+    collectLights3D(packed);
     promoteDirectional(packed);
     const glm::mat4 captureViewProj = projM * viewM;
     {
@@ -2239,6 +2262,7 @@ void RenderSystem3D::renderToCanvasImpl(Graphics& gfx, Canvas* target, Camera3D*
         // Offscreen backends consume staged shadows before opening color.
         gfx.setMesh3DShadows(shadowUpload);
         gfx.begin3DFrameToCanvas(target);
+        cancelOnExit.active = true;
         gfx.setMesh3DViewProj(projM * viewM);
         gfx.setMesh3DView(viewM);
         gfx.setMesh3DClip(cd->nearZ, cd->farZ);
@@ -2256,10 +2280,11 @@ void RenderSystem3D::renderToCanvasImpl(Graphics& gfx, Canvas* target, Camera3D*
             std::vector<ClusteredLightGpu> clusteredPoints;
             std::vector<ClusteredLightGpu> clusteredDirections;
             splitLights(packed, clusteredPoints, clusteredDirections);
-            ClusteredLightingUpload clustered =
-                buildClusteredLighting(clusteredPoints, clusteredDirections, viewM, cd->nearZ, cd->farZ,
-                                       target->getWidth(), target->getHeight(), cd->fovYDeg * 0.017453292519943295f,
-                                       glm::vec4(cd->ambientR, cd->ambientG, cd->ambientB, 0.f));
+            if (!gfx.clusteredCanvasUpload_) gfx.clusteredCanvasUpload_ = std::make_unique<ClusteredLightingUpload>();
+            auto& clustered = *gfx.clusteredCanvasUpload_;
+            buildClusteredLighting(clustered, clusteredPoints, clusteredDirections, viewM, cd->nearZ, cd->farZ,
+                                   target->getWidth(), target->getHeight(), cd->fovYDeg * 0.017453292519943295f,
+                                   glm::vec4(cd->ambientR, cd->ambientG, cd->ambientB, 0.f));
             clusteredCapture = clustered.active;
             gfx.setMesh3DClusteredLighting(clustered);
         } else {

@@ -7,6 +7,7 @@
 #include <array>
 
 #include "graphics/shaders/pbr_gbuffer.frag_wgsl.inc"
+#include "graphics/shaders/pbr_gbuffer.vert_wgsl.inc"
 #include "graphics/shaders/pbr_surface.frag_wgsl.inc"
 #include "graphics/shaders/pbr_surface.vert_wgsl.inc"
 
@@ -147,7 +148,10 @@ PbrVariantSources pbrVariantBaseSources() {
 
 PbrSpecializedSources specializePbrVariantSources(const PbrVariantPlan& plan, bool gbuffer, bool decals) {
     auto base = pbrVariantBaseSources();
-    if (gbuffer) base.fragment = sourceView(pbr_gbuffer_frag_wgsl, pbr_gbuffer_frag_wgsl_count);
+    if (gbuffer) {
+        base.vertex   = sourceView(pbr_gbuffer_vert_wgsl, pbr_gbuffer_vert_wgsl_count);
+        base.fragment = sourceView(pbr_gbuffer_frag_wgsl, pbr_gbuffer_frag_wgsl_count);
+    }
     PbrSpecializedSources result{std::string(base.vertex), std::string(base.fragment)};
     static constexpr std::array<std::string_view, 11> maps{
         "map0", "map1", "map2", "map3", "map4", "map5", "map6", "map7", "map8", "map9", "map10"};

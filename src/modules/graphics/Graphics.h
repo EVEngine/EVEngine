@@ -1,6 +1,7 @@
 #pragma once
 #include "common/BorrowedRef.h"
 #include "common/Export.h"
+#include "graphics/TemporalHistory.h"
 
 
 #include <cstdint>
@@ -21,6 +22,7 @@
 #include "graphics/Canvas.h"
 #include "graphics/Color.h"
 #include "graphics/GpuDrivenApi.h"
+#include "graphics/GraphicsMemory.h"
 #include "graphics/GraphicsRgb.h"
 #include "graphics/ICanvasFactory.h"
 #include "graphics/ICanvasTarget.h"
@@ -223,6 +225,17 @@ public:
 
     /** @brief Renderer backend id used by sibling modules (e.g. Gpgpu). */
     virtual std::string getBackendName() const = 0;
+    /** @brief Snapshot bounded graphics counters, with unavailable heap data explicitly absent.
+     * @ownership Returns owning values. @thread Graphics thread only; no callbacks.
+     * @cost Constant-size counters plus at most 16 allocator heaps; no resource scan or GPU wait.
+     */
+    virtual GraphicsMemoryStats getMemoryStats() const;
+    /** @brief Serialize the memory snapshot as eve.memory-snapshot version 1 JSON, in bytes.
+     * @thread Graphics thread only; no callbacks. @ownership Returns an owning string.
+     * @cost Serializes at most 16 heaps per requested diagnostic capture; does not enable ongoing capture.
+     */
+    [[nodiscard]] Result<std::string> getMemoryStatsJson() const;
+
 
     /**
      * @brief Whether this backend and build can compile GLSL to SPIR-V at runtime.
@@ -662,10 +675,12 @@ public:
      * @brief Validate then upload multiple independent mip-zero RGBA8 regions as one batch.
      * @param texture Borrowed single-mip texture owned by this Graphics backend.
      * @param regions Borrowed descriptors and source spans, consumed synchronously.
-     * @return Success after every region is accepted and uploaded, otherwise no upload occurs.
+     * @return Success after upload; invalid input causes no mutation. GPU failure may leave a partially updated
+     * texture.
      * @ownership Graphics retains neither the texture nor region/source spans.
      * @lifetime All arguments need remain valid only through this render-thread call.
-     * @remarks Vulkan guarantees one staging allocation and queue submission for the batch.
+     * @remarks Vulkan reuses one staging allocation of at most 4 MiB with synchronous queue submissions.
+     * @cost Proportional to source pixels; large uploads wait once per bounded staging chunk.
      */
     [[nodiscard]] virtual eve::Result<void> updateTextureRegions(Texture*                             texture,
                                                                  std::span<const TextureRegionUpload> regions) = 0;
@@ -685,7 +700,7 @@ public:
      * @ownership Graphics owns the returned facade; releaseTexture transfers it to the caller.
      * @lifetime Until explicit release or graphics shutdown. Store the resource instead of loading per frame.
      * @thread Graphics thread, no callbacks. Legacy pointer/exception projection of the resource provider.
-     * @cost Cache miss requests decode; GPU realization occurs at the first consuming draw.
+     * @cost Cache miss queues a path and may submit one decode; first consumption joins and uploads sequentially.
      * Cache hit performs path lookup only. Reload is explicit through reloadTextureFromFile. */
     Texture *newTextureFromFile(const std::string &filename) override;
     /** @brief Load a ready cached texture through the same file-resource owner as the legacy facade.
@@ -1009,26 +1024,30 @@ public:
     virtual void beginGBufferPass(int width, int height) = 0;
     /** @brief Queue a GBuffer surface using the currently bound PBR material when present.
      * @param tintA Base-color alpha multiplier for bound PBR materials; legacy RGB packing is unchanged.
+     * @param temporal Motion matrices and previous palette copied before returning.
      * @ownership Mesh and texture are borrowed and must outlive queued GPU work.
      * @thread Render-thread only; material parameters are copied at submission, no callbacks.
      */
     virtual void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                  Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                                  float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f,
-                                 float metallic = 0.f, float tintA = 1.f, uint16_t decalReceiver = 0,
+                                 float metallic = 0.f, float tintA = 1.f,
+                                 const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
                                  uint8_t decalLayer = 0) = 0;
     /**
      * @brief GBuffer fill with alpha-cutout discard (card/billboard geometry such as
      * sprite-stack slices): same outputs as drawMeshGBuffer, but transparent
      * texels are discarded so depth/normal follow the silhouette. Bound PBR
      * uses the material cutoff and tintA on Vulkan and WebGPU.
+     * @param temporal Motion matrices and previous palette copied before returning.
      * @ownership Mesh and texture are borrowed through GPU completion.
      * @thread Render-thread only; no callbacks.
      */
     virtual void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                       Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f,
                                       float tintB = 1.f, float motionX = 0.f, float motionY = 0.f,
-                                      float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f, uint16_t decalReceiver = 0,
+                                      float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f,
+                                      const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
                                  uint8_t decalLayer = 0) = 0;
     /** @brief Ends g buffer pass. */
     virtual void endGBufferPass() = 0;
@@ -1050,12 +1069,30 @@ public:
      * Unsupported if `canvas` is not an offscreen canvas (screen).
      */
     virtual void begin3DFrameToCanvas(Canvas *canvas) = 0;
+    /** @brief Cumulative render-thread diagnostics for offscreen submissions. */
+    struct OffscreenWorkStats {
+        uint64_t submitted = 0;
+        uint64_t completed = 0;
+        uint64_t cpuWaits  = 0;
+        uint64_t cancelled = 0;
+        uint64_t failed    = 0;
+    };
+    /** @brief Return the last observed completion counters without waiting or polling.
+     * @thread Render thread only; values are snapshots, never serialized.
+     */
+    virtual OffscreenWorkStats getOffscreenWorkStats() const { return offscreenWorkStats_; }
     /** @brief Ends 3 d frame to canvas. */
     virtual void end3DFrameToCanvas() = 0;
+    /** @brief Discard an unsubmitted offscreen frame after cancellation or an exception.
+     * @thread Render thread only; no callbacks, GPU waits or resource destruction.
+     * @ownership Drops recording borrows; previously submitted work is unaffected.
+     */
+    virtual void abort3DFrameToCanvas() noexcept = 0;
 
     /**
-     * @brief Return the GPU timestamp duration of the most recently completed
-     * offscreen 3D pass, in milliseconds. Zero means unavailable.
+     * @brief Consume the accumulated GPU duration of newly completed offscreen
+     * passes in milliseconds, without waiting. Zero means none available.
+     * @thread Render thread only; reading consumes this diagnostics interval.
      */
     virtual float getLastOffscreen3DGpuDurationMs() const { return 0.f; }
 
@@ -2280,6 +2317,7 @@ public:
     // &buffers, Texture *texture) = 0;
 
 protected:
+    mutable OffscreenWorkStats offscreenWorkStats_;
     friend class Exposure;
     /** @brief Internal fully overwritten outputs; temporal histories are excluded. */
     enum class FramePostTarget { SpatialAA, Exposure };
@@ -2298,8 +2336,16 @@ protected:
         Texture *texture = nullptr;
     };
 
-    /** @brief Request file image decode. */
-    void requestFileImageDecode(const std::string &key);
+    /** @brief Decode one upload-only file without entering the shared CPU image cache.
+     * @ownership Returns unique pixels; the caller releases them after upload.
+     * @thread Graphics thread; no callbacks. Throws on read/decode failure.
+     * @cost Joins an admitted decode, copies ready cached pixels, or reads/decodes one full image per miss/reload.
+     */
+    std::unique_ptr<image::ImageData> decodeFileTexture(const std::string& key);
+    /** @brief Start at most one owning decode job; no cache insertion or borrowed payload.
+     * @thread Graphics thread; submitted work captures only the path, never this Graphics.
+     */
+    void requestFileImageDecode(const std::string& key);
     /** @brief File texture source exists. */
     bool fileTextureSourceExists(const std::string &filename) const;
     /** @brief Drop deferred file texture. */
@@ -2316,6 +2362,9 @@ protected:
 
     std::vector<DeferredFileTexture> deferredFileTextures_;
     bool realizingFileTextures_ = false;
+    struct FileTextureDecodeJob;
+    std::shared_ptr<FileTextureDecodeJob> fileTextureDecodeJob_;
+    GraphicsMemoryStats                   memoryStats_{};
 
     int width = 0;
     int height = 0;
@@ -2341,6 +2390,11 @@ protected:
     std::vector<std::pair<WindowDestroyedCallback, void *>> windowDestroyedCallbacks_;
     Shader *currentShader = nullptr;
     Font *currentFont = nullptr;
+    friend class RenderSystem3D;
+    // Render-thread-only reusable clustered outputs, retained to peak concurrent view count.
+    // No cameras/entities are retained; every build resets the complete logical contents.
+    std::vector<std::unique_ptr<ClusteredLightingUpload>>   clusteredViewUploads_;
+    std::unique_ptr<ClusteredLightingUpload>                clusteredCanvasUpload_;
     std::unique_ptr<RenderControl> renderControl_;
     std::shared_ptr<PrimitiveScene>                         primitiveScene_;
     std::unique_ptr<AmbientOcclusion> pipelineAO_;
@@ -2373,6 +2427,16 @@ protected:
     Shader *prepareSceneColorResolveShader(Texture *scene);
     /** @brief Retire resource lifetime. */
     void    retireResourceLifetime() const;
+    friend class VirtualTextureStreaming;
+    struct StreamTextureRetirement {
+        std::weak_ptr<const void> owner;
+        Texture*                  texture = nullptr;
+    };
+    std::vector<StreamTextureRetirement> streamTextureRetirements_;
+
+protected:
+    /** @brief Retire expired stream leases after submitting this frame; backend release waits for GPU readers. */
+    void retireStreamTextures();
 };
 
 }  // namespace eve::graphics

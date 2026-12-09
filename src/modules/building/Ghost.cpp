@@ -2,7 +2,7 @@
 #include "building/BuildingDef.h"
 #include "building/PlacementSystem.h"
 #include "building/PlacementWorld.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 
 #include <limits>
 
@@ -210,8 +210,10 @@ void Ghost::setFree(PlacementWorld *world, float worldX, float worldY, float ele
     worldX_ = worldX;
     worldY_ = worldY;
     elevation_ = elevation;
-    grid::worldToCell(world->getGrid(), worldX, worldY, cellX_, cellY_, world->getWidth(),
-                      world->getHeight());
+    const auto [projectedX, projectedY] =
+        grid::worldToCell(world->getGrid(), worldX, worldY, world->getWidth(), world->getHeight());
+    cellX_             = projectedX;
+    cellY_             = projectedY;
     rotationDeg_ = PlacementSystem::normalizeRotation(buildingId_, rotationDeg_);
     surfacePatchStale_ = false;
     surfaceHitMissing_ = false;

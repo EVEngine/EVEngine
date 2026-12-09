@@ -120,9 +120,10 @@ void Graphics::drawDeferredLighting() {
             d.color     = glm::vec4(glm::vec3(mesh3dFrameUbo.lightColor), 1.f);
             dirs.push_back(d);
         }
-        ClusteredLightingUpload empty = buildClusteredLighting(
-            {}, dirs, mesh3dFrameUbo.view, mesh3dFrameUbo.clipInfo.x, mesh3dFrameUbo.clipInfo.y,
-            std::max(1, sceneColorWidth), std::max(1, sceneColorHeight), /*fovYRad*/ 1.f, mesh3dFrameUbo.ambient);
+        eve::graphics::ClusteredLightingUpload empty;
+        eve::graphics::buildClusteredLighting(empty, {}, dirs, mesh3dFrameUbo.view, mesh3dFrameUbo.clipInfo.x,
+                                              mesh3dFrameUbo.clipInfo.y, std::max(1, sceneColorWidth),
+                                              std::max(1, sceneColorHeight), /*fovYRad*/ 1.f, mesh3dFrameUbo.ambient);
         empty.active = true;
         setMesh3DClusteredLighting(empty);
     } else {

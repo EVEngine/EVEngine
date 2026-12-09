@@ -84,7 +84,7 @@ def main() -> int:
         for stage in ("vert", "frag"):
             source = SHADER_DIR / f"pbr_surface.{stage}"
             binary = source.with_suffix(source.suffix + ".spv")
-            subprocess.run(["glslc", str(source), "-o", str(binary)], check=True)
+            subprocess.run(["glslc", "-I", str(SHADER_DIR), str(source), "-o", str(binary)], check=True)
             spv_to_inc(
                 binary, f"pbr_surface_{stage}_spv", SHADER_DIR / f"pbr_surface_{stage}_spv.inc"
             )
@@ -95,7 +95,7 @@ def main() -> int:
             separated_sampler_source((SHADER_DIR / "pbr_surface.frag").read_text(encoding="utf-8")),
             encoding="utf-8",
         )
-        subprocess.run(["glslc", str(source), "-o", str(binary)], check=True)
+        subprocess.run(["glslc", "-I", str(SHADER_DIR), str(source), "-o", str(binary)], check=True)
         spv_to_inc(
             binary,
             "pbr_surface_separated_frag_spv",
@@ -109,9 +109,15 @@ def main() -> int:
                 source = Path(temporary) / f"{name}.frag"
                 binary = Path(temporary) / f"{name}.spv"
                 source.write_text(separated_sampler_source(canonical) if separated else canonical, encoding="utf-8")
-                subprocess.run(["glslc", f"-D{define}=1", str(source), "-o", str(binary)], check=True)
+                subprocess.run(["glslc", "-I", str(SHADER_DIR), f"-D{define}=1", str(source), "-o", str(binary)], check=True)
                 subprocess.run(["spirv-val", str(binary)], check=True)
                 spv_to_inc(binary, f"{name}_frag_spv", SHADER_DIR / f"{name}_frag_spv.inc")
+    with tempfile.TemporaryDirectory() as temporary:
+        binary = Path(temporary) / "pbr_gbuffer.vert.spv"
+        subprocess.run(["glslc", "-I", str(SHADER_DIR), "-DEVE_PBR_GBUFFER=1",
+                        str(SHADER_DIR / "pbr_surface.vert"), "-o", str(binary)], check=True)
+        subprocess.run(["spirv-val", str(binary)], check=True)
+        spv_to_inc(binary, "pbr_gbuffer_vert_spv", SHADER_DIR / "pbr_gbuffer_vert_spv.inc")
     return 0
 
 

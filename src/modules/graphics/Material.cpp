@@ -23,9 +23,13 @@ eve::Diagnostic invalidMaterial(std::string message) {
 eve::Result<void> Material::enableVirtualTexture(const VirtualTextureStreamingConfig& config) {
     auto created = VirtualTextureStreaming::create(config);
     if (!created.ok()) return eve::Result<void>::failure(created.status());
+    if (!config.blend.diskPackage.empty()) {
+        auto prepared = created.value()->initializePhysicalCache();
+        if (!prepared.ok()) return prepared;
+    }
     virtualStreaming_             = std::move(created).value();
     virtualStreamingEpoch_        = 0;
-    virtualStreamingInitialized_  = false;
+    virtualStreamingInitialized_  = !config.blend.diskPackage.empty();
     virtualTextureEnabled_        = false;
     virtualPageCountX_       = 0;
     virtualPageCountY_       = 0;
@@ -36,6 +40,11 @@ eve::Result<void> Material::enableVirtualTexture(const VirtualTextureStreamingCo
     pbr_.textures[2].texture = nullptr;
     height_                  = nullptr;
     return eve::Result<void>::success();
+}
+
+eve::Result<void> Material::requestVirtualTexturePage(int x, int y) {
+    if (!virtualStreaming_) return eve::Result<void>::failure(invalidMaterial("Virtual texture is not configured"));
+    return virtualStreaming_->recordFeedback(x, y, 0);
 }
 
 eve::Result<std::uint32_t> Material::addVirtualTextureLayer(const VirtualTextureBlendLayer& layer) {
@@ -69,6 +78,9 @@ eve::Result<void> Material::setVirtualTexture(Texture* albedoAtlas, Texture* nor
 }
 
 void Material::clearVirtualTexture() {
+    pbr_.textures[0].texture = nullptr;
+    pbr_.textures[2].texture = nullptr;
+    height_                  = nullptr;
     virtualStreaming_.reset();
     virtualStreamingEpoch_        = 0;
     virtualStreamingInitialized_  = false;
@@ -86,6 +98,8 @@ eve::Result<void> Material::tickVirtualTexture(Graphics& gfx) const {
     if (virtualStreamingEpoch_ == epoch && virtualTextureEnabled_) return eve::Result<void>::success();
     virtualStreamingEpoch_ = epoch;
 
+    if (!virtualStreaming_->producer().config().diskPackage.empty()) return virtualStreaming_->validateDiskBinding(gfx);
+
     // Bootstrap physical cache lazily after at least one layer is present.
     if (!virtualStreamingInitialized_) {
         auto initialized = virtualStreaming_->initializePhysicalCache();
@@ -96,11 +110,24 @@ eve::Result<void> Material::tickVirtualTexture(Graphics& gfx) const {
     // Engine-owned feedback: request the full mip-zero domain; decode budget + LRU stream residency.
     const int pagesX = std::max(1, virtualStreaming_->pageCountX());
     const int pagesY = std::max(1, virtualStreaming_->pageCountY());
-    auto      feedback = virtualStreaming_->recordFeedbackGrid(pagesX, pagesY, 0);
-    if (!feedback.ok()) return feedback;
+    if (virtualStreaming_->producer().config().diskPackage.empty()) {
+        auto feedback = virtualStreaming_->recordFeedbackGrid(pagesX, pagesY, 0);
+        if (!feedback.ok()) return feedback;
+    }
     auto updated = virtualStreaming_->update();
     if (!updated.ok()) return eve::Result<void>::failure(updated.status());
     return virtualStreaming_->syncToMaterial(gfx, const_cast<Material&>(*this));
+}
+
+Result<void> Material::prepareDiskVirtualTexture(Graphics& gfx) {
+    if (!virtualStreaming_ || virtualStreaming_->producer().config().diskPackage.empty())
+        return Result<void>::failure(invalidMaterial("No disk virtual texture is configured"));
+    if (gfx.had3DThisFrame())
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Conflict, "Prepare disk streaming before 3D draws"));
+    auto updated = virtualStreaming_->update();
+    if (!updated.ok()) return Result<void>::failure(updated.status());
+    return virtualStreaming_->syncToMaterial(gfx, *this);
 }
 
 void Material::setShadingModel(const std::string& model) {

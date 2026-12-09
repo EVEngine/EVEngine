@@ -2639,6 +2639,23 @@ TEST_CASE("graphics.backendParity.pixelWorldCrossChunkIncrementalAtlas") {
     REQUIRE(renderer.uploadCount() == 2);
     REQUIRE(renderer.totalUploadedChunks() == 6);
     REQUIRE(renderer.renderedRevision() == world.revision());
+
+    world.clear();
+    world.setMaterial(4, 4, "fire");
+    REQUIRE(renderer.sync(&world, gfx) == 1);
+    REQUIRE(renderer.uploadCount() == 3);
+    REQUIRE(renderer.renderedRevision() == world.revision());
+
+    eve::pixelworld::PixelWorld other(7);
+    other.setMaterial(70, 4, "stone");
+    REQUIRE(other.revision() == world.revision());
+    REQUIRE(renderer.sync(&other, gfx) == 1);
+    REQUIRE(renderer.uploadCount() == 4);
+    REQUIRE(renderer.renderedRevision() == other.revision());
+
+    other.clear();
+    REQUIRE(renderer.sync(&other, gfx) == 0);
+    REQUIRE(renderer.uploadCount() == 5);
 }
 
 TEST_CASE("graphics.backendParity.draw2dUvRotationAndBlendModes") {
@@ -3033,15 +3050,15 @@ TEST_CASE("graphics.backendParity.decalLayerProjection") {
     right[3][0] = 0.5f;
     gfx->beginGBufferPass(64, 64);
     gfx->drawMeshGBufferAlpha(mesh, left, left, 0.1f, 100.f, base, 1.f, 1.f, 1.f, 0.f, 0.f, 0.45f, 0.f,
-                             1.f, eve::graphics::kMaxDecalReceiverIndex, 2);
+                             1.f, {}, eve::graphics::kMaxDecalReceiverIndex, 2);
     gfx->drawMeshGBuffer(mesh, right, right, 0.1f, 100.f, base, 1.f, 1.f, 1.f, 0.f, 0.f, 0.45f, 0.f,
-                        1.f, eve::graphics::kMaxDecalReceiverIndex - 1, 5);
+                        1.f, {}, eve::graphics::kMaxDecalReceiverIndex - 1, 5);
     glm::mat4 optOut = right;
     optOut[1][1] = 0.2f;
     optOut[3][1] = 0.35f;
     optOut[3][2] = -0.005f;
     gfx->drawMeshGBuffer(mesh, optOut, optOut, 0.1f, 100.f, base, 1.f, 1.f, 1.f, 0.f, 0.f, 0.45f, 0.f, 1.f,
-                        0, eve::graphics::kDisabledDecalReceiverLayer);
+                        {}, 0, eve::graphics::kDisabledDecalReceiverLayer);
     gfx->endGBufferPass();
     gfx->beginDecalPass(64, 64);
     gfx->setDecalCamera(glm::mat4(1.f), 0.1f, 100.f);

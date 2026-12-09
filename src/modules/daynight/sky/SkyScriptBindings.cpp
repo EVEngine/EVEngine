@@ -7,7 +7,10 @@
 #include "daynight/DayNight.h"
 #include "daynight/sky/SkyProfile.h"
 #include "daynight/sky/SkyRuntime.h"
+#include "filesystem/FileData.h"
+#include "filesystem/PreparedFile.h"
 #include "graphics/Graphics.h"
+#include "graphics/ShaderResources.h"
 #include "graphics/sky/SkyWispsAsset.h"
 
 namespace eve::daynight {
@@ -55,8 +58,27 @@ void exposeSkyScriptBindings(ssq::Table& table, ssq::Class& daynightClass) {
             if (!loaded) return script::projectStatusResult(vm, loaded.status());
             wisps.emplace(std::move(loaded).takeValue());
         }
+        std::shared_ptr<const filesystem::FileData> starPixels;
+        graphics::ShaderImageInput                  starMap;
+        if (!profile.value().starMapPath().empty()) {
+            starMap.width         = profile.value().starMapWidth();
+            starMap.height        = profile.value().starMapHeight();
+            const size_t expected = size_t(starMap.width) * starMap.height * 4;
+            auto         loaded   = filesystem::readPreparedFile(profile.value().starMapPath(), expected);
+            if (!loaded) return script::projectStatusResult(vm, loaded.status());
+            starPixels = std::move(loaded).takeValue();
+            if (starPixels->getSize() != expected)
+                return script::projectResult(vm, invalid("Star map must contain exactly width × height RGBA8 bytes"));
+            starMap.format          = graphics::ShaderImageFormat::RGBA8Srgb;
+            starMap.sampler         = graphics::TextureSampler::linear();
+            starMap.sampler.repeatU = true;
+            starMap.sampler.repeatV = false;
+            starMap.bytes           = {static_cast<const std::byte*>(starPixels->getData()), expected};
+            starMap.contentOwner    = starPixels;
+        }
         auto prepared = SkyRuntime::prepare(*graphics, profile.value().settings(), profile.value().atmosphere(),
-                                            wisps ? &wisps->layer() : nullptr);
+                                            wisps ? &wisps->layer() : nullptr, profile.value().celestial(),
+                                            starPixels ? &starMap : nullptr);
         if (!prepared) return script::projectStatusResult(vm, prepared.status());
         auto owned = script::makeOwnedSquirrelInstance(vm, std::move(prepared).takeValue());
         if (!owned) return script::projectStatusResult(vm, owned.status());

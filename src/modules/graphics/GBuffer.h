@@ -13,7 +13,7 @@ class Texture;
  * @brief Screen-space buffers for mid/post effects and Hybrid deferred lighting.
  *
  * Layout after a successful G-buffer pass (Phase B compat-preserving MRT):
- *   depth       — RGBA8 linear copy (R = linear 0..1; G/B = velocity) for Canvas / volumetric
+ *   depth       — RGBA16F (R = linear 0..1; G/B = signed UV motion) for Canvas / volumetric
  *   hwDepth     — D32 hardware depth (sample .r = Vulkan NDC z); 3D AO/GI use this
  *   normal      — RGBA8, RGB = world normal * 0.5 + 0.5; A = legacy 3-bit metal/rough pack
  *   albedo      — RGBA8, RGB = albedo×tint; A = linear depth (SSGI compat)
@@ -66,7 +66,11 @@ public:
      */
     Texture* getEmissiveTexture() const { return emissive_; }
     /**
-     * @brief Packed rigid-object velocity in depth texture G/B (0.5 = zero motion).
+     * @brief Signed per-pixel rigid/skinned surface velocity in depth texture G/B (0 = zero motion).
+     * Motion is previous UV minus current UV, excluding camera reprojection; +Y points down.
+     * A is 1 for usable surface history and 0 when history must be rejected.
+     * R stores linear depth over the camera clip range; clear is (1, 0, 0, 0).
+     * Read on the render thread; use point sampling for surface selection.
      * @lifetime The returned borrowed texture remains valid while this GBuffer owns its attachments.
      */
     Texture *getVelocityTexture() const { return depth_; }

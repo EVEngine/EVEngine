@@ -2304,7 +2304,7 @@ TEST_CASE("actionTimelineWidget.insertsRegisteredNotifyShapesAtCursor") {
 
 #include "../examples/agent/Environments.h"
 #include "agent/Agent.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 #include "ui/Layout.h"
 // agent_composition.cpp
 namespace test_agent_composition {

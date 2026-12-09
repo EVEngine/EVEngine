@@ -60,6 +60,13 @@ Result<void> Graphics::setMesh3DPbrSurface(const PbrSurface* surface) {
     }
     auto valid = validatePbrSurface(*surface);
     if (!valid) return valid;
+    // Scene material binding precedes begin3DFrame on the first render.
+    try {
+        ensureFileTexturesReady();
+    } catch (const std::exception& error) {
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, error.what(), {}, {}, "graphics.pbr.file-textures"));
+    }
     const auto requireGpu = [&](Texture* texture, const char* role) -> Result<void> {
         if (!texture) return Result<void>::success();
         const auto ownedTexture =
@@ -226,7 +233,10 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
         fragmentState.entryPoint = "main";
         std::array<wgpu::ColorTargetState, 5> targets;
         targets.fill(target);
-        if (gbuffer) targets[4].format = wgpu::TextureFormat::RGBA16Float;
+        if (gbuffer) {
+            targets[1].format = wgpu::TextureFormat::RGBA16Float;
+            targets[4].format = wgpu::TextureFormat::RGBA16Float;
+        }
         fragmentState.targetCount = gbuffer ? 5u : 1u;
         fragmentState.targets     = targets.data();
         wgpu::DepthStencilState depth{};
@@ -451,6 +461,21 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
     auto bindGroup = device.CreateBindGroup(&bindDescriptor);
     pass.SetPipeline(found->pipeline);
     pass.SetBindGroup(0, bindGroup);
+    if (gbuffer) {
+        const auto&          slot = gbufferSlots[lastGbufferSlot];
+        wgpu::BindGroupEntry entries[2]{};
+        entries[0].binding = 0;
+        entries[0].buffer  = slot.temporalBuffer;
+        entries[0].size    = slot.temporalBuffer.GetSize();
+        entries[1].binding = 1;
+        entries[1].buffer  = slot.temporalPaletteBuffer;
+        entries[1].size    = slot.temporalPaletteBuffer.GetSize();
+        wgpu::BindGroupDescriptor descriptor{};
+        descriptor.layout     = found->pipeline.GetBindGroupLayout(1);
+        descriptor.entryCount = 2;
+        descriptor.entries    = entries;
+        pass.SetBindGroup(1, device.CreateBindGroup(&descriptor));
+    }
     pass.SetVertexBuffer(0, mesh.vertexBuffer, 0, std::uint64_t(mesh.vertexCount) * mesh.vertexStride);
     pass.SetVertexBuffer(1, uvBuffer, 0, uv.size() * sizeof(float));
     if (mesh.indexBuffer) {

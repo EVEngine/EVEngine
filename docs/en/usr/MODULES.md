@@ -40,7 +40,7 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 ## Gameplay
 
 - [Script ECS](modules/entity.md): components, entity composition, systems and GPU integration.
-- [Physics — Chinese](../../usr/modules/physics.md): 2D and 3D worlds, contacts and spatial queries.
+- [Physics](modules/physics.md): 2D and 3D worlds, contacts and spatial queries.
 - [Cloth — Chinese](../../usr/modules/physics_cloth.md): cloth simulation.
 - [Rope — Chinese](../../usr/modules/physics_rope.md): rope simulation and attachments.
 - [Destruction — Chinese](../../usr/modules/physics_destruction.md): geometry collections and runtime destruction.
@@ -51,7 +51,7 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [PixelWorld replay — Chinese](../../usr/modules/pixelworld_replay.md): deterministic replay.
 - [PixelWorld streaming — Chinese](../../usr/modules/pixelworld_streaming.md): interest areas and authoritative corrections.
 - [PixelWorld editor — Chinese](../../usr/modules/pixelworld_editor.md): material catalog editing.
-- [Animation — Chinese](../../usr/modules/animation.md): tweening, skeletal playback, motion matching, procedural poses and trails.
+- [Animation](modules/animation.md): tweening, skeletal playback, motion matching, procedural poses and trails.
 - [Climbing — Chinese](../../usr/modules/climbing.md): obstacle detection and physics-constrained vault/mantle actions.
 - [Action and abilities — Chinese](../../usr/modules/action.md): grants, cooldowns, activation and action submission.
 - [Combat — Chinese](../../usr/modules/combat.md): combat runtime and simulation.
@@ -106,7 +106,6 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Threads — Chinese](../../usr/modules/thread.md): safe worker tasks and main-thread delivery.
 - [Stylized rendering — Chinese](../../usr/modules/stylize.md): cartoon, watercolor, ink and pixel effects.
 - [Virtual geometry — Chinese](../../usr/modules/virtualgeometry.md): GPU cluster culling and LOD.
-- [Grid — Chinese](../../usr/modules/grid.md): native coordinate/topology services used by map and building.
 - [Native plugins — Chinese](../../usr/modules/plugins.md): SDK-built dynamic modules.
 - [Built-in demo — Chinese](../../usr/modules/demo.md): runtime installation checks.
 

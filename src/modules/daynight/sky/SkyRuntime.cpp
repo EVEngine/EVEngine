@@ -42,6 +42,7 @@ struct SkyRuntime::Impl {
     std::array<float, 3>             base;
     Light                            light;
     SkyCloudMotion                   motion;
+    double                           hoursPerSecond = 0;
     double                           sourceTime = 0, morphRate = 0, morphPeriod = 1, cloudTime = 0;
     float                            wispsMorphPhase = 0;
     Result<std::pair<double, float>> cloudSample(double seconds) const {
@@ -67,7 +68,9 @@ SkyRuntime::~SkyRuntime() = default;
 Result<std::unique_ptr<SkyRuntime>> SkyRuntime::prepare(graphics::Graphics&                      graphics,
                                                         const SkyRuntimeSettings&                settings,
                                                         const graphics::SkyAtmosphereParameters& atmosphere,
-                                                        const graphics::SkyWispsLayer*           wisps) {
+                                                        const graphics::SkyWispsLayer*           wisps,
+                                                        const graphics::SkyCelestialLayer*       celestial,
+                                                        const graphics::ShaderImageInput*        starMap) {
     using Prepared   = Result<std::unique_ptr<SkyRuntime>>;
     auto motionValid = settings.cloudMotion.validate();
     if (!motionValid) return Prepared::failure(motionValid.status());
@@ -81,12 +84,13 @@ Result<std::unique_ptr<SkyRuntime>> SkyRuntime::prepare(graphics::Graphics&     
                 DiagnosticCode::InvalidArgument, "Solar irradiance must be finite and nonnegative", "sky.runtime"));
     auto light = solarLight(orbit.value(), timeline.value().frame().hour, settings.sunIrradiance);
     if (!light) return Prepared::failure(light.status());
-    auto pass = graphics::SkyAtmospherePass::prepare(graphics, atmosphere, wisps);
+    auto pass = graphics::SkyAtmospherePass::prepare(graphics, atmosphere, wisps, celestial, starMap);
     if (!pass) return Prepared::failure(pass.status());
     auto result = std::unique_ptr<SkyRuntime>(new SkyRuntime());
     result->impl_ =
         std::make_unique<Impl>(std::move(timeline).takeValue(), std::move(orbit).takeValue(), settings.sunIrradiance);
     result->impl_->motion = settings.cloudMotion;
+    result->impl_->hoursPerSecond = celestial ? settings.clock.hoursPerSecond : 0;
     if (wisps) {
         result->impl_->sourceTime  = wisps->cloudTime;
         result->impl_->morphRate   = wisps->morphRate;
@@ -114,7 +118,8 @@ Result<void> SkyRuntime::advance(Duration duration) {
     if (!light) return Result<void>::failure(light.status());
     auto cloud = impl_->cloudSample(candidate.frame().elapsedSeconds);
     if (!cloud) return Result<void>::failure(cloud.status());
-    auto applied = impl_->atmosphere->setFrame({light.value(), cloud.value().second, dayPhase(candidate.frame().hour)});
+    auto applied = impl_->atmosphere->setFrame({light.value(), cloud.value().second, dayPhase(candidate.frame().hour),
+                                                candidate.frame().elapsedSeconds * impl_->hoursPerSecond});
     if (!applied) return applied;
     impl_->timeline        = std::move(candidate);
     impl_->light           = light.value();

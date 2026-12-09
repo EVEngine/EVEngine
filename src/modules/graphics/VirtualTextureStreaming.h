@@ -38,6 +38,10 @@ struct VirtualTextureStreamingConfig {
     std::size_t maxDecodesPerUpdate = 4;
     /** @brief Soft cap on retained raw feedback samples before compact. */
     std::size_t feedbackCapacity = 4096;
+    /** @brief Maximum disk payload bytes retained by one admitted read batch. */
+    std::size_t diskReadBudgetBytes = 4u * 1024u * 1024u;
+    /** @brief Maximum disk physical atlases and two page tables, including spare slots. */
+    std::size_t diskGpuBudgetBytes = 64u * 1024u * 1024u;
 };
 
 /** @brief Observable counters for one streaming session. */
@@ -53,6 +57,12 @@ struct VirtualTextureStreamingStats {
     std::uint64_t pagesInvalidated   = 0;
     std::uint64_t publishes          = 0;
     std::uint64_t abandonedPublishes = 0;
+    /** @brief Disk bytes read into the current batch; excludes bounded package index. */
+    std::size_t diskPayloadBytes = 0;
+    /** @brief Disk GPU pool logical bytes including spare slots and both tables. */
+    std::size_t diskPoolBytes = 0;
+    /** @brief True for the portable host-staged, synchronous-GPU-upload disk path. */
+    bool hostStagedDisk = false;
 };
 
 /**
@@ -94,6 +104,10 @@ struct VirtualTextureUploadBatch {
  */
 class EVENGINE_API_BACKENDS VirtualTextureStreaming {
 public:
+    /** @brief Cancel outstanding disk work and drop the GPU residency lease. @thread Owner thread. */
+    ~VirtualTextureStreaming();
+    VirtualTextureStreaming(const VirtualTextureStreaming&)            = delete;
+    VirtualTextureStreaming& operator=(const VirtualTextureStreaming&) = delete;
     /** @brief Validate config and create an empty streaming session. */
     [[nodiscard]] static eve::Result<std::unique_ptr<VirtualTextureStreaming>> create(
         const VirtualTextureStreamingConfig& config);
@@ -186,14 +200,17 @@ public:
      */
     [[nodiscard]] eve::Result<void> syncToMaterial(Graphics& gfx, Material& material);
 
+    /** @brief Check prepared disk resources without doing I/O or GPU work. @thread Render thread. */
+    [[nodiscard]] Result<void> validateDiskBinding(Graphics& gfx) const;
+
     /** @brief Snapshot counters. */
     VirtualTextureStreamingStats stats() const;
 
-    /** @brief Published albedo atlas (valid after initializePhysicalCache). */
+    /** @brief Published dynamic albedo atlas. @throws std::logic_error In disk mode or before initialization. */
     const image::ImageData& albedoAtlas() const;
-    /** @brief Published normal atlas. */
+    /** @brief Published dynamic normal atlas. @throws std::logic_error In disk mode or before initialization. */
     const image::ImageData& normalAtlas() const;
-    /** @brief Published page table. */
+    /** @brief Published dynamic page table. @throws std::logic_error In disk mode or before initialization. */
     const image::ImageData& pageTable() const;
 
     /** @brief Atlas slots x. */
@@ -216,6 +233,12 @@ public:
     const VirtualTextureBlend& producer() const { return *producer_; }
 
 private:
+    struct DiskState;
+    std::shared_ptr<DiskState>                         disk_;
+    [[nodiscard]] Result<void>                         initializeDisk();
+    [[nodiscard]] Result<VirtualTextureStreamingStats> updateDisk();
+    [[nodiscard]] Result<void>                         syncDisk(Graphics& gfx, Material& material);
+    VirtualTextureStreamingStats                       diskStats() const;
     struct SlotRecord {
         bool                     occupied = false;
         bool                     dirty    = false;

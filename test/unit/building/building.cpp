@@ -4,12 +4,14 @@
   "schema": "evengine.test-policy",
   "version": 1,
   "origins": [
-    "building.cpp"
+    "building.cpp",
+    "grid.cpp"
   ]
 }
 */
 // clang-format on
 
+#if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_building)
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
@@ -1985,3 +1987,53 @@ TEST_CASE("building.domain.spec.cornerAndFreeFootprints") {
         BuildingRegistry::clear();
     };
 }
+
+#endif
+
+#if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_grid)
+#include "building/FootprintRotation.h"
+#include "zeroerr/assert.h"
+#include "zeroerr/unittest.h"
+
+#include <utility>
+
+namespace test_building_footprint_rotation {
+using namespace eve::building::placement_detail;
+
+namespace {
+std::vector<std::pair<int, int>> rotated(int width, int height, const std::vector<uint8_t> &mask, int steps, bool hex) {
+    std::vector<std::pair<int, int>> cells;
+    foreachRotatedFootprint(width, height, mask, steps, hex, [&](int x, int y) { cells.emplace_back(x, y); });
+    return cells;
+}
+}  // namespace
+
+TEST_CASE("grid.spec.footprintRotation") {
+    SUB_CASE("cardinal: sparse mask, normalized coordinates, and four-step period") {
+        const std::vector<uint8_t> mask{1, 0, 1, 1};
+        REQUIRE(rotated(2, 2, mask, 0, false) == (std::vector<std::pair<int, int>>{{0, 0}, {0, 1}, {1, 1}}));
+        REQUIRE(rotated(2, 2, mask, 1, false) == (std::vector<std::pair<int, int>>{{0, 1}, {1, 1}, {1, 0}}));
+        REQUIRE(rotated(2, 2, mask, 4, false) == rotated(2, 2, mask, 0, false));
+        REQUIRE(rotated(2, 2, mask, -3, false) == rotated(2, 2, mask, 1, false));
+        int width = -1, height = -1;
+        rotatedFootprintSize(2, 2, mask, 1, false, width, height);
+        REQUIRE(width == 2);
+        REQUIRE(height == 2);
+        REQUIRE(rotated(2, 1, {}, 1, false) == (std::vector<std::pair<int, int>>{{0, 1}, {0, 0}}));
+    };
+
+    SUB_CASE("hexagon: six-step period and empty mask") {
+        const auto zero = rotated(2, 1, {}, 0, true);
+        REQUIRE(zero == (std::vector<std::pair<int, int>>{{0, 0}, {1, 0}}));
+        REQUIRE(rotated(2, 1, {}, 6, true) == zero);
+        REQUIRE(rotated(2, 1, {}, -6, true) == zero);
+        REQUIRE(rotated(2, 1, {}, 1, true).size() == 2);
+        REQUIRE(rotated(2, 1, {0, 0}, 1, true).empty());
+        int width = -1, height = -1;
+        rotatedFootprintSize(2, 1, {0, 0}, 1, true, width, height);
+        REQUIRE(width == 0);
+        REQUIRE(height == 0);
+    };
+}
+}  // namespace test_building_footprint_rotation
+#endif

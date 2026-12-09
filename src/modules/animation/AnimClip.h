@@ -13,6 +13,13 @@
 
 namespace eve::animation {
 
+/** @brief Owning notification emitted during animation evaluation. */
+struct AnimNotify {
+    std::string name;
+    std::string payload;
+};
+
+
 class AnimPose;
 class AnimSkeleton;
 
@@ -330,6 +337,9 @@ public:
     void adopt(AnimClip& other);
     /** @brief Collect notifies crossed by forward playback, including loop wrap. */
     void collectEvents(float previousTime, float currentTime, bool loop, std::vector<std::string>& out) const;
+    /** @brief Append the notifications crossed in (previousTime, currentTime] in playback order. */
+    void collectNotifies(float previousTime, float currentTime, bool loop, std::vector<AnimNotify>& out) const;
+
 
 private:
     friend class AnimInspectionBuilder;

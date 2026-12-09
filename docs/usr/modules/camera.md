@@ -41,8 +41,18 @@ ctrl.setRadius(8.0);
 ctrl.setOrbitSpeed(0.6);
 ctrl.snap();
 
-function eve_update(dt) { ctrl.update(dt); }
+eve_camera_update = function(dt) { ctrl.update(dt); };
 ```
+
+## 更新阶段与传送
+
+在 `eve_update(dt)` 中更新角色、动画和场景节点。在
+`eve_camera_update(dt)` 中推进跟随、过场和相机效果。该回调在
+Scene 组件刷新和世界变换更新之后、渲染之前执行，游戏暂停时随玩法一起暂停。
+已有手动更新入口仍可用。将同一控制器迁移到新回调时移除原来的逐帧调用。
+
+传送或换跟随目标后，在新变换可见时调用 `ctrl.resetMotion()`。它重新读取目标，
+丢弃旧死区、Rig 混合与遮挡距离，直接求值并检查新机位。
 
 ## Rig 与 Director
 
@@ -69,6 +79,42 @@ ctrl.saveRigState("boss");              // 保存当前参数回 preset
 orbit/first-person 参数、FOV、平滑和限速。`removeRig` 删除，`getActiveRig` 返回当前
 Rig。`setRigPriority` / `setRigEnabled` 可在游戏状态变化时驱动 Director。
 
+Rig 混合从当前机位开始，每帧重新计算目标机位；混合中可以再次调用
+`activateRig` 接管。正交与透视在切换 Rig 时直接切换投影类型，机位继续按时长混合。
+
+`setRigTransition(source, destination, seconds, curve)` 可以为自动选择和
+`transitionToRig(name)` 配置转场。空字符串匹配任意 Rig。规则优先级从高到低为
+精确匹配、只匹配目标、只匹配来源、全局默认。曲线可用 `linear`、`smoothstep`、
+`easeIn`、`easeOut`。时长为零时直接切换。规则随 `.camera.json` 一起保存。
+
+```squirrel
+ctrl.setRigTransition("", "", 0.25, "smoothstep");
+ctrl.setRigTransition("gameplay", "boss", 0.65, "easeOut");
+ctrl.setRigTransition("boss", "gameplay", 0.35, "linear");
+ctrl.transitionToRig("boss");
+```
+
+显式调用 `activateRig(name, blendTime)` 时使用指定时长和默认平滑曲线。
+Timeline 切镜也可以通过 `addTimelineCutWithCurve(time, rig, seconds, curve)` 单独指定曲线。
+
+### 区域 Rig
+
+`setRigZone(id, rig, priority, minX, minY, minZ, maxX, maxY, maxZ)` 为自动 Director
+添加盒形区域。区域按自己的优先级处理重叠，同优先级优先保留当前区域。
+`setZoneExitMargin(distance)` 给当前区域增加退出缓冲，高优先级区域仍可立即接管。
+默认用跟随节点或最近的 `setTarget()` 查询区域，也可用 `setZoneAnchor(x,y,z)`
+指定独立查询位置。离开区域时交还原来的玩法 Rig，切换使用已配置的转场规则。
+区域和退出距离随 `.camera.json` 保存。
+
+### 双人分屏
+
+给每个玩家独立创建 `CameraController`、`Camera3D` 和离屏 Canvas。在
+`eve_camera_update(dt)` 分别更新目标和控制器，在 `eve_render()` 中调用
+`camera.renderSplit(gfx, left, leftCanvas, right, rightCanvas, true, 0.5)`。
+最后两个参数指定左右分屏和第一个视口的比例，把 `true` 改为 `false` 可上下分屏。
+调用前清屏，每个 Canvas 复用即可。系统按 Canvas 宽高比渲染并在视口内居中合成。
+这条路径使用带显式相机的离屏场景渲染，两侧分别选择自己的 Rig 和区域。
+
 ## 构图、目标和遮挡
 
 - `setTargetNode(nodeRef)` 直接跟随稳定的 `SceneNodeRef`；传 `null` 后可重新使用
@@ -86,7 +132,10 @@ Rig。`setRigPriority` / `setRigEnabled` 可在游戏状态变化时驱动 Direc
 - `addCollisionBox(minX,minY,minZ,maxX,maxY,maxZ)` 注册静态遮挡体，
   `clearCollisionBoxes` 清空；`isObstructed()` 查询当前状态。
 
-碰撞缩进会立即发生，恢复采用阻尼，避免相机穿墙或解除遮挡时弹跳。
+碰撞缩进会立即发生，恢复采用阻尼。`snap()` 同样会避障，逐帧更新也会在平滑
+和震动后检查输出机位。`setOcclusionOffsets(lateral, vertical)` 可以按世界单位开启
+备用机位。直视线被挡时，优先保留仍可用的上次机位，否则依次检查右移、左移和抬高，
+并在全被挡住时缩回。两个参数默认都是零，第一人称保持原视角行为。
 
 ## 锁定（lockon）
 
@@ -105,6 +154,12 @@ ctrl.snap();
 
 `clearSecondaryTarget()` 清除锁定点。`hasSecondaryTarget()`、`getSecondaryTargetX()`、
 `getSecondaryTargetY()`、`getSecondaryTargetZ()` 读取当前存储的坐标。
+
+设置第二目标后可用 `setLockOnFraming(viewWidth / viewHeight, 0.10, 95.0)`
+开启自动取景。以浮点数传入宽高比，视口变化时更新它。`0.10` 给画面每边留出边距，
+`95.0` 是自动扩大的垂直 FOV 上限。相机按最终机位投影两点，需要时临时扩大
+输出 FOV，保留 Rig 的基础 FOV。宽高比传 `0` 可关闭。遮挡导致目标在机位后方、
+或超出最大 FOV 时，两个目标仍可能出画。
 
 ## Modifier / Impulse
 
@@ -125,6 +180,28 @@ ctrl.setActionCuesEnabled(true);
 // { cue="combat:heavy-impact", positionAmplitude=0.12,
 //   rotationAmplitude=2.5, fovAmplitude=3.0, durationSeconds=0.3, seed=47 }
 ```
+
+### 带空间衰减的震动
+
+```squirrel
+local impact = eve.CameraShakeProfile();
+impact.position = 0.3;
+impact.rotation = 2.0;
+impact.fov = 4.0;
+impact.duration = 0.45;
+impact.attack = 0.04;
+impact.frequency = 37.0;
+impact.decayExponent = 2.0;
+impact.innerRadius = 2.0;
+impact.outerRadius = 16.0;
+impact.channels = 1;
+ctrl.setShakeChannels(1);
+ctrl.addSpatialShake(impact, blastX, blastY, blastZ, 42);
+```
+
+同一份 Profile 可用于多个震源。相机到震源小于内半径时使用完整强度，
+到外半径时衰减到零。通道是位掩码，交集为空时相机忽略该震动。
+`attack` 是起振时长，`decayExponent` 控制随后衰减的形状。
 
 ## Timeline 与 Event
 
@@ -147,12 +224,24 @@ if (marker != "") print(marker + ": " + ctrl.getTimelineEventData() + "\n");
 - `playTimeline(loop)` / `pauseTimeline()` / `stopTimeline()` 控制播放。
 - `seekTimeline(time, fireEvents)` 定位；`getTimelineTime()` 和
   `isTimelinePlaying()` 查询状态。
-- `addTimelineCut(time, rigName, blendTime)` 添加切镜点。
+- `addTimelineCut(time, rigName, blendTime)` 添加切镜点。混合从该时间点开始，
+  Timeline 时长包含最后一个切点的混合尾段。首个切点之前显示进入 Timeline 时的
+  起始 Rig，循环时也从这里重新求值。拖动和播放会按同一套切点规则计算机位、
+  FOV 和权重；场景节点和碰撞仍按当前场景状态处理。
+- 暂停或自然播放到尾部时保持当前镜头；调用 `stopTimeline()` 可交还自动 Rig 选择。
+  手动定位后调用 `snap()` 可立即刷新输出相机。
 - `addTimelineEvent(time, name, data)` 添加 marker。若设置了 `Event` sink，marker
   同时进入全局事件队列；否则仍可通过 `consumeTimelineEvent()` 读取。单帧跨过多个
   marker 时不会覆盖，可用 `getPendingTimelineEventCount()` 查询积压数。
 - `addTimelineFloat(time, property, value)` 添加线性属性关键帧；property 支持 `fov`、
-  `radius`、`smooth`、`compositionX`、`compositionY`。
+  `radius`、`smooth`、`compositionX`、`compositionY`。这些属性仍使用线性插值。
+- `setTimelinePose(time, eyeX, eyeY, eyeZ, lookX, lookY, lookZ)` 插入或替换一个
+  机位关键帧。播放或定位到 `cinematic` Rig 时，眼点和注视点按时间参数化的三次样条求值。
+  也可分别编辑 `eyeX/Y/Z`、`lookX/Y/Z` 轨道，省略的轴沿用 Rig。
+  轨道随 `.camera.json` 保存，与 FOV、切镜和事件一起播放。
+- `setTimelineRail("tangent", true)` 让镜头沿轨道切线朝向，并按眼点沿样条的
+  采样距离近似匀速前进。使用 `"lookAt"` 可继续朝向注视点关键帧，传 `false`
+  按原始关键帧时间行进。FOV、切镜与事件继续使用原时间轴。
 
 ## Camera Asset 与调试快照
 
@@ -161,6 +250,41 @@ if (marker != "") print(marker + ": " + ctrl.getTimelineEventData() + "\n");
 保存为 `.camera.json`。`getRigCount()`、`getTimelineDuration()`、
 `getPendingTimelineEventCount()`、`getCollisionBodyId()` 可供编辑器 inspector、测试和
 运行时 HUD 生成轻量调试快照。
+
+运行时可读取 `debugState()`，其中包含当前 Rig、混合权重、输出机位、
+构图偏移、碰撞探针和命中物体。编辑器可通过 `CameraDocumentTarget::makeUpdateKey`
+按稳定 ID 修改关键帧和切镜曲线，再调用 `CameraDocumentRuntime::refresh`。
+刷新会在原控制器上重新采样，保留跟随节点、碰撞配置、事件队列、播放头和循环状态。
+`debugGizmo` 仍可返回视锥、构图标记与碰撞探针数据。
+
+脚本编辑界面也可直接用 `setTimelineFloat(time, property, value)` 更新自动化关键帧，
+以及 `editTimelineCut(oldTime, newTime, rig, seconds, curve)` 更新切点并立即预览。
+同一时刻有多个发往相同 Rig 的切点时，脚本入口编辑第一个；需要精确选择身份时，
+使用编辑器的稳定 ID。[`camera-controllers` 示例](../../../examples/camera-controllers/README.md)
+提供同屏画面、播放头、FOV 关键帧和转场参数。
+
+## 2D 跟随、拖拽区和地图边界
+
+```squirrel
+camera2d <- eve.Camera2D();
+follow2d <- eve.CameraController2D();
+follow2d.setCamera(camera2d);
+follow2d.setDamping(8.0);
+follow2d.setDragZone(0.25, 0.15);
+follow2d.setBounds(0.0, 0.0, mapWidth, mapHeight);
+
+eve_camera_update = function(dt) {
+    follow2d.setTarget(playerX, playerY);
+    follow2d.update(dt, gfx.getWidth(), gfx.getHeight());
+};
+```
+
+拖拽区的参数是相对视口半宽和半高的比例，目标在区内移动时镜头保持原位。
+边界会按实际视口尺寸和相机缩放计算。视口比地图大时，对应轴居中。
+`snap(width, height)` 在边界内立即对准目标，`clearBounds()` 可撤销默认边界。
+`setRoom(id, priority, minX, minY, maxX, maxY)` 可按目标所在房间接管视口边界。
+`setRoomExitMargin(distance)` 为当前房间保留退出缓冲，离开所有房间后回到默认边界。
+`getActiveRoom()` 返回当前房间 ID。
 
 ## 目标导向指南
 

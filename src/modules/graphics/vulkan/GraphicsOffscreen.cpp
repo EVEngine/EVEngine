@@ -12,6 +12,7 @@
 #include "graphics/shaders/pbr_decal_separated_frag_spv.inc"
 #include "graphics/shaders/pbr_gbuffer_frag_spv.inc"
 #include "graphics/shaders/pbr_gbuffer_separated_frag_spv.inc"
+#include "graphics/shaders/pbr_gbuffer_vert_spv.inc"
 #include "graphics/shaders/pbr_surface_frag_spv.inc"
 #include "graphics/shaders/pbr_surface_separated_frag_spv.inc"
 #include "graphics/shaders/pbr_surface_vert_spv.inc"
@@ -302,7 +303,7 @@ vk::Pipeline createPbrPipeline(vkb::Device& device, vk::PipelineLayout layout, c
         : decals
             ? (separatedSamplers ? embeddedSpirv(pbr_decal_separated_frag_spv) : embeddedSpirv(pbr_decal_frag_spv))
             : (separatedSamplers ? embeddedSpirv(pbr_surface_separated_frag_spv) : embeddedSpirv(pbr_surface_frag_spv));
-    ShaderModulePair shaders(device, embeddedSpirv(pbr_surface_vert_spv), fragment);
+    ShaderModulePair shaders(device, gbuffer ? embeddedSpirv(pbr_gbuffer_vert_spv) : embeddedSpirv(pbr_surface_vert_spv), fragment);
     auto             input = vkb::VertexInputStateBuilder();
     input.addInputBinding<MeshVertex>();
     // The dedicated PBR shader reserves locations 5..15 for its eleven material
@@ -360,9 +361,9 @@ struct Graphics::PbrResources {
     std::array<vk::PipelineLayout, 4>                                        layouts{};
     std::map<std::tuple<VkRenderPass, uint32_t, size_t, bool>, vk::Pipeline> pipelines;
     std::map<std::array<uint32_t, 4>, vk::Sampler>                     samplers;
-    std::vector<std::vector<std::unique_ptr<Draw>>>                          frames, gbufferFrames;
+    std::vector<std::vector<std::unique_ptr<Draw>>>                          frames, gbufferFrames, offscreenFrames;
     ~PbrResources() {
-        for (auto* slots : {&frames, &gbufferFrames})
+        for (auto* slots : {&frames, &gbufferFrames, &offscreenFrames})
             for (auto& frame : *slots)
                 for (auto& draw : frame)
                     for (auto pool : draw->pools)
@@ -403,6 +404,13 @@ Result<void> Graphics::setMesh3DPbrSurface(const PbrSurface* surface) {
     }
     auto result = validatePbrSurface(*surface);
     if (!result) return result;
+    // Scene material binding precedes begin3DFrame on the first render.
+    try {
+        ensureFileTexturesReady();
+    } catch (const std::exception& error) {
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, error.what(), {}, {}, "graphics.pbr.file-textures"));
+    }
     for (const auto& binding : surface->textures)
         if (binding.texture && !binding.texture->gpuHandle)
             return Result<void>::failure(
@@ -471,8 +479,8 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
     auto& r      = *pbrResources_;
     auto& fslots = currentMesh3dFrameSlots();
     // All snapshots belong to this fenced frame slot and unique draw index.
-    auto frame = currentFrameSlot();
-    auto& frames = gbuffer ? r.gbufferFrames : r.frames;
+    auto  frame  = offscreen3DCanvas ? offscreen3DSlot_ : currentFrameSlot();
+    auto& frames = gbuffer ? r.gbufferFrames : offscreen3DCanvas ? r.offscreenFrames : r.frames;
     if (frames.size() <= frame) frames.resize(frame + 1);
     auto&      draws = frames[frame];
     const auto index = gbuffer ? gbufferPassDraws.size() : fslots.drawIndex++;
@@ -779,7 +787,7 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
         u.material.y          = gbuffer->pbrFactors.y;
         u.material.z          = gbuffer->alphaTest ? 1.f : 0.f;
         u.lights[0].posRadius = gbuffer->pbrClip;
-        u.lights[0].color.w   = gbuffer->push.modelR0.w;  // G-buffer-only receiver index.
+        u.lights[0].color.w   = gbuffer->push.modelR1.w;  // G-buffer-only receiver metadata.
     }
     upload(draw.uniform, vk::BufferUsageFlagBits::eUniformBuffer, &u, sizeof(u));
     upload(draw.uv, vk::BufferUsageFlagBits::eVertexBuffer | vk::BufferUsageFlagBits::eStorageBuffer,
@@ -871,7 +879,11 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
         info.bindingCount  = uint32_t(bindings.size());
         info.pBindings     = bindings.data();
         r.setLayouts[mode] = device->createDescriptorSetLayout(info);
-        r.layouts[mode]    = createPipelineLayout(device, r.setLayouts[mode]);
+        ensureTemporalSurfaceLayout();
+        const std::array             layouts{r.setLayouts[mode], temporalSurfaceSetLayout};
+        vk::PipelineLayoutCreateInfo layoutInfo{};
+        layoutInfo.setSetLayouts(layouts);
+        r.layouts[mode] = device->createPipelineLayout(layoutInfo);
     }
     if (!draw.pools[mode]) {
         std::vector<vk::DescriptorPoolSize> sizes{{vk::DescriptorType::eUniformBuffer, 2},
@@ -1118,7 +1130,8 @@ vk::DescriptorSet Graphics::skinPassSetFor(GpuTexture* albedo, Mesh3dFrameSlots&
 }
 
 bool Graphics::prepareSkinPass(Mesh* mesh, Texture* albedo, const glm::mat4& mvp, const glm::mat4& model,
-                               const glm::vec4& clip, vk::DescriptorSet& set, uint32_t& uboOffset, float decalReceiver) {
+                               const glm::vec4& clip, vk::DescriptorSet& set, uint32_t& uboOffset,
+                               uint32_t temporalIndex, float decalReceiver) {
     if (!mesh || !mesh->hasGpuSkinning()) return false;
     auto& fslots = currentMesh3dFrameSlots();
     // A 3D frame can inherit an already-open present command buffer (for
@@ -1137,7 +1150,8 @@ bool Graphics::prepareSkinPass(Mesh* mesh, Texture* albedo, const glm::mat4& mvp
     ubo.clip       = clip;
     ubo.skinInfo.x = static_cast<float>(mesh->getSkinPaletteCount());
     ubo.skinInfo.y = static_cast<float>(mesh3dSkinInfluenceLimit);
-    ubo.skinInfo.z = decalReceiver;
+    ubo.skinInfo.z = float(temporalIndex);
+    ubo.skinInfo.w = decalReceiver;
     uploadSkinPalette(mesh, fslots);
     const size_t slot = fslots.drawIndex++;
     ensureMesh3dStrides();

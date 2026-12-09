@@ -60,7 +60,7 @@ def expand_opaque_sampler_arrays(src: str, name: str) -> str:
 
 def remap_pbr_vertex_bindings(src: str, name: str) -> str:
     """Keep split WebGPU texture/sampler bindings disjoint from the fragment stage."""
-    if name != "pbr_surface.vert":
+    if name not in ("pbr_surface.vert", "pbr_gbuffer.vert"):
         return src
     for old, new in ((10, 50), (11, 52), (12, 54)):
         marker = f"layout(set=0,binding={old})"
@@ -133,9 +133,9 @@ def compile_one(glsl_path: Path, glslc, glslang, tint, scratch: Path):
 
     # 1) GLSL -> SPIR-V
     if glslc:
-        cmd = [glslc, f"-fshader-stage={stage}", "-I", str(glsl_path.parent), "-o", str(spv_path), str(compile_path)]
+        cmd = [glslc, "-DEVE_WEBGPU=1", f"-fshader-stage={stage}", "-I", str(glsl_path.parent), "-o", str(spv_path), str(compile_path)]
     elif glslang:
-        cmd = [glslang, f"-S{stage}", "-V", "-I" + str(glsl_path.parent), "-o", str(spv_path), str(compile_path)]
+        cmd = [glslang, "-DEVE_WEBGPU=1", f"-S{stage}", "-V", "-I" + str(glsl_path.parent), "-o", str(spv_path), str(compile_path)]
     else:
         print(f"[webgpu-shaders] SKIP {glsl_path.name}: no glslc/glslangValidator on PATH")
         return
@@ -171,15 +171,18 @@ def compile_one(glsl_path: Path, glslc, glslang, tint, scratch: Path):
 
 def compile_pbr_gbuffer(shaders_dir: Path, glslc, glslang, tint, scratch: Path):
     """Compile the MRT variant from the same canonical PBR material evaluation."""
-    canonical = shaders_dir / "pbr_surface.frag"
-    source = expand_opaque_sampler_arrays(canonical.read_text(encoding="utf-8"), canonical.name)
-    source = source.replace("#version 450", "#version 450\n#define EVE_PBR_GBUFFER 1", 1)
-    temporary = scratch / "pbr_gbuffer.frag"
-    temporary.write_text(source, encoding="utf-8")
-    compile_one(temporary, glslc, glslang, tint, scratch)
-    generated = temporary.with_suffix(".frag_wgsl.inc")
-    if generated.exists():
-        (shaders_dir / generated.name).write_bytes(generated.read_bytes())
+    for name in ("temporal_surface_vertex.glsl", "temporal_surface_fragment.glsl"):
+        (scratch / name).write_bytes((shaders_dir / name).read_bytes())
+    for stage in ("vert", "frag"):
+        canonical = shaders_dir / f"pbr_surface.{stage}"
+        source = expand_opaque_sampler_arrays(canonical.read_text(encoding="utf-8"), canonical.name)
+        source = source.replace("#version 450", "#version 450\n#define EVE_PBR_GBUFFER 1", 1)
+        temporary = scratch / f"pbr_gbuffer.{stage}"
+        temporary.write_text(source, encoding="utf-8")
+        compile_one(temporary, glslc, glslang, tint, scratch)
+        generated = temporary.with_suffix(f".{stage}_wgsl.inc")
+        if generated.exists():
+            (shaders_dir / generated.name).write_bytes(generated.read_bytes())
 
 
 def tool_failure_detail(error: subprocess.CalledProcessError) -> str:
