@@ -108,23 +108,27 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    if (key_just_pressed("1")) {
+    local overview = key_just_pressed("1");
+    local waterView = key_just_pressed("2");
+    local dryView = key_just_pressed("3");
+    local topView = key_just_pressed("4");
+    if (overview) {
         camera.setEye(36.0, 34.0, 58.0);
         camera.setTarget(36.0, 3.2, 10.5);
         camera.setFov(52.0);
     }
-    if (key_just_pressed("2") || key_just_pressed("3")) {
+    if (waterView || dryView) {
         camera.setEye(36.2, 12.5, 29.0);
         camera.setTarget(36.2, 1.4, 11.0);
         camera.setFov(34.0);
     }
-    if (key_just_pressed("4")) {
+    if (topView) {
         camera.setEye(36.2, 34.0, 11.12);
         camera.setTarget(36.2, 0.0, 11.0);
         camera.setFov(37.0);
     }
-    if (key_just_pressed("3")) foreach (water in waterEntities) water.setVisible(false);
-    else if (key_just_pressed("1") || key_just_pressed("2") || key_just_pressed("4"))
+    if (dryView) foreach (water in waterEntities) water.setVisible(false);
+    else if (overview || waterView || topView)
         foreach (water in waterEntities) water.setVisible(true);
 };
 eve_render = function() { gfx.clear(); gfx.render3D(); };
