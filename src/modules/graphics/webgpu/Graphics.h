@@ -704,12 +704,14 @@ public:
     void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                          Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                          float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                         float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}) override;
+                         float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) override;
     /** @brief Draws mesh g buffer alpha. */
     void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                               Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                               float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                              float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}) override;
+                              float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) override;
     /** @brief Ends g buffer pass. */
     void endGBufferPass() override;
     /** @brief Reads g buffer to image data. */
@@ -727,7 +729,9 @@ public:
                    float metalStrength, float emissiveStrength, int blendMode = 0,
                    int projectionMode = 0, float blendSharpness = 4.f,
                    float parallaxScale = 0.f, float parallaxMinLayers = 8.f,
-                   float parallaxMaxLayers = 24.f, float edgeFadeWidth = 0.06f) override;
+                   float parallaxMaxLayers = 24.f, float edgeFadeWidth = 0.06f, uint16_t decalReceiver = 0,
+                           uint8_t decalLayerMask = kAllDecalReceiverLayers, Mesh* patch = nullptr,
+                           Mesh* poseSource = nullptr) override;
     /** @brief Ends decal pass. */
     void endDecalPass() override;
     /** @brief Reads decal layer to image data. */
@@ -849,6 +853,7 @@ private:
         glm::vec4 lodFade{1.f, 0.f, 0.f, 0.f};
         std::optional<PbrSurface> pbrSurface;
         std::optional<glm::vec4>  gbufferClip;
+        float                     gbufferDecalReceiver = 0.f;
         glm::mat4                 gbufferMvp{1.f};
         wgpu::Buffer skinBuffer;
         uint32_t frameUboOffset = 0;
@@ -867,6 +872,7 @@ private:
     };
     struct GbufferDraw {
         TemporalSurfaceGpu        temporal{};
+        float decalReceiver = 0.f;
         std::optional<Mesh3dDraw> pbrDraw;
         Mesh *mesh = nullptr;
         Texture *albedo = nullptr;
@@ -893,6 +899,8 @@ private:
         uint32_t pushUboOffset = 0;
     };
     struct DecalDraw {
+        Mesh* patch = nullptr;
+        Mesh* poseSource = nullptr;
         glm::mat4 model{1.f};
         Texture *albedo = nullptr;
         Texture *normal = nullptr;
@@ -998,6 +1006,7 @@ private:
     void flushShadowPass(wgpu::RenderPassEncoder pass, int cascade);
     void                 recordDirectionalShadowPasses(wgpu::CommandEncoder encoder);
     void flushGbufferPass(wgpu::RenderPassEncoder pass);
+    void recordDecalPass(wgpu::CommandEncoder encoder);
     void flushDecalPass(wgpu::RenderPassEncoder pass);
     void submitPendingDeferredPasses();
     void                 createDeferredLightingPipeline();
@@ -1196,6 +1205,7 @@ private:
     wgpu::RenderPipeline mesh3dGbufferPipeline;
     wgpu::RenderPipeline mesh3dGbufferAlphaPipeline;
     wgpu::RenderPipeline decalPipeline;
+    wgpu::RenderPipeline meshDecalPipeline;
     wgpu::RenderPipeline voxelRectPipeline;
     wgpu::RenderPipeline lit2dPipeline;
     wgpu::RenderPipeline                                    lit2dAdditivePipeline;

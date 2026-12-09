@@ -4,6 +4,9 @@
 #define TEMPORAL_LOCATION_BASE 14
 #include "temporal_surface_fragment.glsl"
 #endif
+#ifdef EVE_PBR_DECAL
+#extension GL_EXT_samplerless_texture_functions : require
+#endif
 struct UvInfo { float rotation; uint offset; float present; float srgb; };
 struct Light { vec4 posRadius; vec4 color; vec4 spot; };
 layout(set=0,binding=0,std140) uniform Params {
@@ -44,6 +47,12 @@ layout(set=0,binding=15) uniform sampler2D detailMaps[3];
 layout(set=0,binding=8) uniform sampler2DArray extrasMap;
 layout(set=0,binding=9) uniform sampler2DArray colorsMap;
 layout(set=0,binding=13) uniform sampler3D vegetationFadeNoise;
+#ifdef EVE_PBR_DECAL
+layout(set=0,binding=18) uniform texture2D decalLayerAlbedo;
+layout(set=0,binding=19) uniform texture2D decalLayerNormal;
+layout(set=0,binding=20) uniform texture2D decalLayerParams;
+layout(set=0,binding=21) uniform texture2D decalLayerDepth;
+#endif
 layout(location=0) in vec3 worldPosition;
 layout(location=1) in vec3 worldNormal;
 layout(location=2) in vec4 texcoord01;
@@ -271,7 +280,7 @@ void main() {
  if(u.uvInfo[5].present>0) specWeight*=texture(maps[5],texcoord45.zw).a;
  #ifdef EVE_PBR_GBUFFER
  // Lighting is not evaluated in this variant. The first light record carries
- // near/far and signed screen motion, keeping the shared material ABI intact.
+ // near/far, temporal surface index and decal receiver metadata.
  vec4 clip=u.lights[0].posRadius;
  float nearZ=max(clip.x,1e-4),farZ=max(clip.y,nearZ+1e-4);
  float z=clamp(gl_FragCoord.z,0,1);
@@ -282,8 +291,25 @@ void main() {
  outDepth=vec4(depth,temporalSurfaceVelocity());
  outAlbedo=vec4(base.rgb,depth);
  outPbrParams=vec4(metallic,roughness,ao,specWeight);
- outEmissive=vec4(emission,0);
+ outEmissive=vec4(emission,u.lights[0].color.w);
  #else
+ #ifdef EVE_PBR_DECAL
+ ivec2 decalPixel=ivec2(gl_FragCoord.xy);
+ if(all(lessThan(decalPixel,textureSize(decalLayerDepth,0))) &&
+    abs(texelFetch(decalLayerDepth,decalPixel,0).r-gl_FragCoord.z)<=1e-5) {
+  vec4 decalA=texelFetch(decalLayerAlbedo,decalPixel,0);
+  if(decalA.a>.001) {
+   base.rgb=base.rgb*(1-decalA.a)+decalA.rgb;
+   vec4 decalN=texelFetch(decalLayerNormal,decalPixel,0);
+   vec3 blendedNormal=n*(1-decalN.a)+2*decalN.rgb-vec3(decalN.a);
+   if(decalN.a>.001) n=safeNormal(blendedNormal,n);
+   vec4 decalP=texelFetch(decalLayerParams,decalPixel,0);
+   roughness=clamp(mix(roughness,decalP.r,decalP.a),.045,1);
+   metallic=mix(metallic,decalP.g,decalP.a);
+   emission+=decalA.rgb*decalP.b;
+  }
+ }
+ #endif
  vec3 specColor=u.specular.rgb;
  if(u.uvInfo[6].present>0) {vec3 c=texture(maps[6],texcoord67.xy).rgb;specColor*=u.uvInfo[6].srgb>0?linearColor(c):c;}
  float ior=u.coat.w;

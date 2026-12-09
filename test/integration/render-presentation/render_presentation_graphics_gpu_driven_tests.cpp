@@ -3133,6 +3133,7 @@ TEST_CASE("graphics.hybridLighting.deferredPassAvailable") {
         return;
     }
     CHECK(rc->isDeferredLightingAvailable());
+    rc->enable("decal");
     auto ok = rc->setLightingMode(eve::graphics::LightingMode::Hybrid);
     CHECK(ok.ok());
     rc->compile();
@@ -3142,18 +3143,20 @@ TEST_CASE("graphics.hybridLighting.deferredPassAvailable") {
     CHECK(rc->hasPass("gbuffer"));
     CHECK(rc->hasPass("forward"));
     CHECK(!rc->isEnabled("msaa"));
-    // Pass order: shadow → gbuffer → deferredLighting → forward
-    int shadowIdx = -1, gbIdx = -1, defIdx = -1, fwdIdx = -1;
+    // The decal layer must be recorded before either lighting path.
+    int shadowIdx = -1, gbIdx = -1, decalIdx = -1, defIdx = -1, fwdIdx = -1;
     for (int i = 0; i < rc->getPassCount(); ++i) {
         const std::string n = rc->getPassName(i);
         if (n == "shadow") shadowIdx = i;
         if (n == "gbuffer") gbIdx = i;
+        if (n == "decal") decalIdx = i;
         if (n == "deferredLighting") defIdx = i;
         if (n == "forward") fwdIdx = i;
     }
     CHECK(shadowIdx >= 0);
     CHECK(gbIdx > shadowIdx);
-    CHECK(defIdx > gbIdx);
+    CHECK(decalIdx > gbIdx);
+    CHECK(defIdx > decalIdx);
     CHECK(fwdIdx > defIdx);
 
     // Smoke: GBuffer fill + deferred lighting into an open scene-color pass.
@@ -3166,17 +3169,43 @@ TEST_CASE("graphics.hybridLighting.deferredPassAvailable") {
     const uint8_t red[]   = {220, 40, 40, 255};
     auto         *texture = graphics->newTexture(1, 1, red);
     REQUIRE(texture != nullptr);
-    graphics->beginGBufferPass(160, 120);
-    graphics->drawMeshGBuffer(mesh, glm::mat4(1), glm::mat4(1), 0.1f, 100.f, texture, 1.f, 1.f, 1.f, 0.f, 0.f, 0.4f,
-                              0.1f);
-    graphics->endGBufferPass();
-    graphics->begin3DFrame();
-    graphics->setMesh3DViewProj(glm::mat4(1));
-    graphics->setMesh3DView(glm::mat4(1));
-    graphics->setMesh3DClip(0.1f, 100.f);
-    graphics->setMesh3DCameraPos(glm::vec3(0.f, 0.f, 3.f));
-    graphics->drawDeferredLighting();
-    graphics->present();
+    const uint8_t green[] = {20, 220, 20, 255};
+    auto         *decal = graphics->newTexture(1, 1, green);
+    REQUIRE(decal != nullptr);
+    graphics->setScreenReadbackEnabled(true);
+    eve::graphics::Lighting3DPack lighting{};
+    lighting.ambient = glm::vec4(1.f, 1.f, 1.f, 0.f);
+
+    const auto render = [&](bool showDecal) {
+        graphics->beginGBufferPass(160, 120);
+        graphics->drawMeshGBuffer(mesh, glm::mat4(1), glm::mat4(1), 0.1f, 100.f, texture, 1.f, 1.f, 1.f, 0.f, 0.f,
+                                  0.4f, 0.1f);
+        graphics->endGBufferPass();
+        if (showDecal) {
+            graphics->beginDecalPass(160, 120);
+            graphics->setDecalCamera(glm::mat4(1), 0.1f, 100.f);
+            glm::mat4 projector(1.f);
+            projector[2][2] = 2.f;
+            graphics->drawDecal(projector, decal, nullptr, nullptr, nullptr, 1.f, 0.f, 0.f, 0.f, 0.f);
+            graphics->endDecalPass();
+        }
+        graphics->begin3DFrame();
+        REQUIRE(graphics->had3DThisFrame());
+        graphics->setMesh3DViewProj(glm::mat4(1));
+        graphics->setMesh3DView(glm::mat4(1));
+        graphics->setMesh3DClip(0.1f, 100.f);
+        graphics->setMesh3DCameraPos(glm::vec3(0.f, 0.f, 3.f));
+        graphics->setMesh3DLighting(lighting);
+        graphics->drawDeferredLighting();
+        graphics->present();
+        return graphics->getPixel(80, 60);
+    };
+    const auto base = render(false);
+    CHECK(base.r > base.g + 0.1f);
+    const auto projected = render(true);
+    CHECK(projected.g > projected.r + 0.1f);
+    const auto cleared = render(false);
+    CHECK(cleared.r > cleared.g + 0.1f);
     SUB_CASE("graphics.hybridLighting.explicitGpuDrivenTakesObservablePriority") {
         REQUIRE(rc->getLightingMode() == eve::graphics::LightingMode::Hybrid);
         REQUIRE(rc->hasPass("deferredLighting"));

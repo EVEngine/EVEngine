@@ -140,6 +140,7 @@
 #include "common/Exception.h"
 #include "filesystem/FileData.h"
 #include "filesystem/Filesystem.h"
+#include "graphics/DecalReceiver.h"
 #include "graphics/AmbientOcclusion.h"
 #include "graphics/Batcher.h"
 #include "graphics/Canvas.h"
@@ -976,7 +977,7 @@ TEST_CASE("RenderSystem3D.gbufferPerPixelRotationAndHistoryRejection") {
             gfx->clear(Color(0.f), std::nullopt, std::nullopt);
             gfx->beginGBufferPass(96, 96);
             gfx->drawMeshGBuffer(mesh, glm::mat4(1.f), glm::mat4(1.f), .1f, 100.f, nullptr, 1, 1, 1, 0, 0, .45f, 0, 1,
-                                 motion);
+                                 motion, eve::graphics::kMaxDecalReceiverIndex, 5);
             gfx->endGBufferPass();
             gfx->present();
             auto *velocity = gfx->getRenderControl()->getGBuffer()->getVelocityTexture();

@@ -53,6 +53,8 @@
 #include "graphics/shaders/color_frag_spv.inc"
 #include "graphics/shaders/color_vert_spv.inc"
 #include "graphics/shaders/decal_box_frag_spv.inc"
+#include "graphics/shaders/decal_mesh_frag_spv.inc"
+#include "graphics/shaders/decal_mesh_vert_spv.inc"
 #include "graphics/shaders/decal_box_vert_spv.inc"
 #include "graphics/shaders/lit2d_frag_spv.inc"
 #include "graphics/shaders/lit2d_vert_spv.inc"
@@ -1001,14 +1003,14 @@ void Graphics::createGBufferResources(int gbufW, int gbufH) {
     layoutInfo.setSetLayouts(layouts).setPushConstantRanges(pushRange);
     gbufferPipelineLayout = device->createPipelineLayout(layoutInfo);
 
-    // All mesh G-buffer shaders emit zero emissive. Preserve the attachment's
-    // black clear without redundant per-fragment writes when the enabled
-    // device feature permits different attachment masks.
+    // Legacy G-buffer shaders only use the emissive attachment's alpha for
+    // decal receivers. Keep RGB writes disabled where independent blend allows it.
     std::array<vk::PipelineColorBlendAttachmentState, 5> gbufferBlendAttachments{};
     const size_t writableTargets = device.physical_device.features.independentBlend ? 4u : 5u;
     for (size_t i = 0; i < writableTargets; ++i)
         gbufferBlendAttachments[i].colorWriteMask = vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG |
                                                     vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
+    gbufferBlendAttachments[4].colorWriteMask |= vk::ColorComponentFlagBits::eA;
     vk::PipelineColorBlendStateCreateInfo gbufferBlend{};
     gbufferBlend.setAttachments(gbufferBlendAttachments);
 
@@ -1236,6 +1238,8 @@ void Graphics::createDecalResources(int decalW, int decalH) {
                    vk::ShaderStageFlagBits::eFragment, 1)
             .buffer(5, vk::DescriptorType::eUniformBuffer,
                     vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment, 1)
+            .image(6, vk::DescriptorType::eCombinedImageSampler, vk::ShaderStageFlagBits::eFragment, 1)
+            .buffer(7, vk::DescriptorType::eStorageBuffer, vk::ShaderStageFlagBits::eVertex, 1)
             .createUnique(device.instance);
     decalSetLayout = *decalSetLayoutUnique;
     const vk::PushConstantRange decalPushRange{
@@ -1267,6 +1271,23 @@ void Graphics::createDecalResources(int decalW, int decalH) {
                         .build(decalPass);
     device->destroyShaderModule(vertModule);
     device->destroyShaderModule(fragModule);
+
+    const auto patchVert = vkb::PipelineBuilder::createShaderModule(device.instance, embeddedSpirv(decal_mesh_vert_spv));
+    const auto patchFrag = vkb::PipelineBuilder::createShaderModule(device.instance, embeddedSpirv(decal_mesh_frag_spv));
+    meshDecalPipeline = device.createPipeline()
+                            .useClassicPipeline(patchVert, patchFrag)
+                            .setPipelineLayout(decalPipelineLayout)
+                            .setVertexInputState(vkb::VertexInputStateBuilder().addInputBinding<MeshVertex>()
+                                                     .addAttributeDescription<MeshVertex>())
+                            .setDynamicStatesViewportScissor()
+                            .setRasterizer(vk::PolygonMode::eFill, false, false, 1.f,
+                                           vk::CullModeFlagBits::eNone, vk::FrontFace::eClockwise)
+                            .setMultisampler(false, vk::SampleCountFlagBits::e1)
+                            .setDepthStencil(false, false, vk::CompareOp::eAlways)
+                            .setAlphaBlending(3)
+                            .build(decalPass);
+    device->destroyShaderModule(patchVert);
+    device->destroyShaderModule(patchFrag);
 
     auto makeSampleTex = [&](GpuTexture &gpu, Texture &tex, vk::ImageView view) {
         vkb::SamplerBuilder sb;
@@ -1308,10 +1329,12 @@ void Graphics::destroyDecalResources() {
         destroySampler(device, slot.normalGpu.sampler);
         destroySampler(device, slot.paramsGpu.sampler);
         slot.cameraUbo.release();
+        slot.patchPalettes.clear();
         slot.sets.clear();
     }
     decalSlots.clear();
     destroyPipeline(device, decalPipeline);
+    destroyPipeline(device, meshDecalPipeline);
     destroyPipelineLayout(device, decalPipelineLayout);
     if (decalSetLayoutUnique) decalSetLayoutUnique.reset();
     if (decalRenderPass) {
@@ -1324,13 +1347,15 @@ void Graphics::destroyDecalResources() {
 
 vkb::BoundSet Graphics::decalSetFor(DecalSlot &slot, GpuTexture *albedo, GpuTexture *normal,
                                     GpuTexture *params, GpuTexture *depth,
-                                    GpuTexture *gbNormal) {
+                                    GpuTexture *gbNormal, GpuTexture *gbEmissive,
+                                    const vkb::GenericBuffer* palette) {
     ASSERT(albedo != nullptr);
     ASSERT(normal != nullptr);
     ASSERT(params != nullptr);
     ASSERT(depth != nullptr);
     ASSERT(gbNormal != nullptr);
-    DecalSetKey key{albedo, normal, params, depth, gbNormal};
+    ASSERT(gbEmissive != nullptr);
+    DecalSetKey key{albedo, normal, params, depth, gbNormal, gbEmissive, palette ? palette->buffer : vk::Buffer{}};
     auto it = slot.sets.find(key);
     if (it != slot.sets.end()) return it->second;
 
@@ -1338,7 +1363,7 @@ vkb::BoundSet Graphics::decalSetFor(DecalSlot &slot, GpuTexture *albedo, GpuText
                     .layout(decalSetLayout)
                     .build(device.instance, descriptorPool);
     vkb::UnboundSet unbound{sets.front()};
-    vkb::DescriptorSetUpdater updater(1, 5, 0);
+    vkb::DescriptorSetUpdater updater(2, 6, 0);
     updater.beginDescriptorSet(unbound)
         .beginImages(0, 0, vk::DescriptorType::eCombinedImageSampler)
         .image(vkb::SampledImage::forLaterSample(albedo->sampler, albedo->imageView()))
@@ -1352,7 +1377,11 @@ vkb::BoundSet Graphics::decalSetFor(DecalSlot &slot, GpuTexture *albedo, GpuText
         .image(vkb::SampledImage::forLaterSample(gbNormal->sampler, gbNormal->imageView()))
         .beginBuffers(5, 0, vk::DescriptorType::eUniformBuffer)
         .buffer(slot.cameraUbo.buffer, 0, slot.cameraUbo.size)
-        .update(device.instance);
+        .beginImages(6, 0, vk::DescriptorType::eCombinedImageSampler)
+        .image(vkb::SampledImage::forLaterSample(gbEmissive->sampler, gbEmissive->imageView()));
+    if (palette)
+        updater.beginBuffers(7, 0, vk::DescriptorType::eStorageBuffer).buffer(palette->buffer, 0, VK_WHOLE_SIZE);
+    updater.update(device.instance);
 
     vkb::BoundSet bound = std::move(unbound).publish();
     slot.sets.emplace(key, bound);

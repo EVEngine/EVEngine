@@ -85,6 +85,12 @@ void exposeRenderable3DBindings(ssq::Table& table) {
     ent.addFunc("getVisible", &Renderable3D::getVisible);
     ent.addFunc("setLayer", &Renderable3D::setLayer);
     ent.addFunc("getLayer", &Renderable3D::getLayer);
+    ent.addFunc("setReceivesDecals", &Renderable3D::setReceivesDecals);
+    ent.addFunc("getReceivesDecals", &Renderable3D::getReceivesDecals);
+    ent.addFunc("setDecalLayer", [vm](Renderable3D* self, int layer) {
+        return script::projectResult(vm, self->setDecalLayer(layer));
+    });
+    ent.addFunc("getDecalLayer", &Renderable3D::getDecalLayer);
     ent.addFunc("setReflectionCaptureMask", &Renderable3D::setReflectionCaptureMask);
     ent.addFunc("getReflectionCaptureMask", &Renderable3D::getReflectionCaptureMask);
     ent.addFunc("setReceiveLight", &Renderable3D::setReceiveLight);
