@@ -1,2 +1,2 @@
-openai>=3.60.0
+openai>=3.65.0
 pytest>=9.2.0
