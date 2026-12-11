@@ -8,6 +8,7 @@
 #include <new>
 #include <string>
 #include <type_traits>
+#include "AllocationCheckDiagnostics.h"
 #include "attributes/AttributeSet.h"
 #include "common/Capability.h"
 #include "common/StateAccess.h"
@@ -39,7 +40,10 @@ bool configured(eve::rpg::RPGActor& actor) {
 }
 }  // namespace
 void* operator new(std::size_t size) {
-    if (measuring && allocations++ == failureIndex) throw std::bad_alloc();
+    if (measuring && allocations++ == failureIndex) {
+        test_allocation::injecting(failureIndex);
+        throw std::bad_alloc();
+    }
     if (auto* result = std::malloc(size ? size : 1)) return result;
     throw std::bad_alloc();
 }
@@ -637,7 +641,7 @@ int checkEventArchiveFailures() {
     return 0;
 }
 
-int main() {
+int checkActor() {
     {
         ecs::Table       warmTable;
         ecs::ScopedTable warmScope(warmTable);
@@ -713,3 +717,4 @@ int main() {
     const auto operations = checkOperationRegistration();
     return operations == 0 ? checkStackPolicyRegistration() : operations;
 }
+int main() { return test_allocation::run("RPG actor", checkActor); }

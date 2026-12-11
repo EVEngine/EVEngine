@@ -6,6 +6,7 @@
 #include <cstring>
 #include <limits>
 #include <new>
+#include "AllocationCheckDiagnostics.h"
 #include "common/Capability.h"
 #include "common/StateAccess.h"
 #include "unit/rpg_spawn/RPGSpawnFixture.h"
@@ -36,6 +37,7 @@ void* operator new(std::size_t size) {
     if (measuring && allocations++ == failureIndex) {
         injected        = true;
         injectedNothrow = nothrowAllocation;
+        test_allocation::injecting(failureIndex);
         throw std::bad_alloc();
     }
     if (auto* result = std::malloc(size ? size : 1)) return result;
@@ -61,7 +63,7 @@ void  operator delete(void* value) noexcept { std::free(value); }
 void  operator delete[](void* value) noexcept { std::free(value); }
 void  operator delete(void* value, std::size_t) noexcept { std::free(value); }
 void  operator delete[](void* value, std::size_t) noexcept { std::free(value); }
-int   main(int argc, char** argv) {
+int   checkFactory(int argc, char** argv) {
     const bool commitMode    = argc > 1 && std::strcmp(argv[1], "commit") == 0;
     const auto idleQueries   = eve::cap::listenerCount<eve::IStateQuery>();
     const auto idleMutations = eve::cap::listenerCount<eve::IStateMutation>();
@@ -176,4 +178,7 @@ int   main(int argc, char** argv) {
           "roots/index/receipt/capability/core-ledger atomic; retry and replay succeed\n",
         commitMode ? "commit" : "prepare", count, recovered);
     return 0;
+}
+int main(int argc, char** argv) {
+    return test_allocation::run("RPG factory", [&] { return checkFactory(argc, argv); });
 }

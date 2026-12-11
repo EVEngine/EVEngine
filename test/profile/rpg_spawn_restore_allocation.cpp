@@ -6,6 +6,7 @@
 #include <limits>
 #include <new>
 #include <optional>
+#include "AllocationCheckDiagnostics.h"
 #include "common/Capability.h"
 #include "common/ConditionKeys.h"
 #include "common/StateAccess.h"
@@ -41,6 +42,7 @@ eve::Result<eve::ContentId> hash(std::string_view text) {
 void* operator new(std::size_t size) {
     if (measuring && allocations++ == failureIndex) {
         injected = true;
+        test_allocation::injecting(failureIndex);
         throw std::bad_alloc();
     }
     if (auto* result = std::malloc(size ? size : 1)) return result;
@@ -804,7 +806,7 @@ int checkSessionRestoration() {
     return 0;
 }
 
-int main() {
+int checkRestore() {
     for (unsigned mode : {0u, 1u, 2u, 3u, 4u, 5u, 6u}) {
         const auto result = checkAdmission(mode);
         if (result != 0) return result;
@@ -821,3 +823,4 @@ int main() {
     if (activeActors != 0) return activeActors;
     return checkSessionRestoration();
 }
+int main() { return test_allocation::run("RPG restore", checkRestore); }
