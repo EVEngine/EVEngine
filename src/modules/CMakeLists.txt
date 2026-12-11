@@ -501,6 +501,11 @@ if(TARGET EVImage)
   target_link_libraries(EVImage PRIVATE webpdemux)
 endif()
 
+if(TARGET EVVideo)
+  include(${CMAKE_SOURCE_DIR}/cmake/video_codecs.cmake)
+  eve_link_video_codecs(EVVideo)
+endif()
+
 if(TARGET EVPhysicsDestruction OR TARGET EVPhysics_backend)
   include("${CMAKE_CURRENT_SOURCE_DIR}/physics/backend/bake/BakeBuildIdentity.cmake")
   set(_eve_bake_identity_dir "${CMAKE_CURRENT_BINARY_DIR}/generated/physics_bake")
