@@ -700,7 +700,10 @@ bool jdkHomeExists(const std::string& home) {
 // move 失败（跨盘符等）时退化为递归 copy。
 bool moveOrCopy(const std::filesystem::path& from, const std::filesystem::path& to) {
     std::error_code ec;
+    std::filesystem::create_directories(to.parent_path(), ec);
+    if (ec) return false;
     std::filesystem::remove_all(to, ec);
+    if (ec) return false;
     std::filesystem::rename(from, to, ec);
     if (!ec) return true;
     ec.clear();
