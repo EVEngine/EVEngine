@@ -210,6 +210,8 @@ TEST_CASE("pixelworld.spec.materialCatalogContract") {
         REQUIRE(made.ok());
         PixelWorld world(41, made.value());
         REQUIRE(world.setMaterialChecked(10, 10, "brine").ok());
+        REQUIRE(world.materialNameAt(10, 10) == "brine");
+        REQUIRE(world.materialNameAt(std::numeric_limits<int>::min(), -1) == "air");
         world.setMaterial(11, 10, "stone");
         world.setMaterial(9, 10, "stone");
         world.setMaterial(10, 11, "stone");

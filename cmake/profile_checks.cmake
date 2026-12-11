@@ -305,6 +305,13 @@ if(TARGET EVAsset)
     eve_append_system_libraries(_eve_gltf_system_libraries)
     target_link_libraries(eve_gltf_animation_check PRIVATE EVAsset EVData EVCommon zeroerr eve_engine_includes
         ${_eve_gltf_libraries} ${_eve_gltf_system_libraries})
+    if(TARGET EVAnimation)
+        target_compile_definitions(eve_gltf_animation_check PRIVATE EVE_PROFILE_COOKED_ANIMATION_PLAYBACK)
+        set(_eve_animation_profile_libraries ${EVE_LINK_TARGETS})
+        # The profile executable already compiles the glTF importer sources.
+        list(REMOVE_ITEM _eve_animation_profile_libraries EVAsset_import)
+        target_link_libraries(eve_gltf_animation_check PRIVATE ${_eve_animation_profile_libraries})
+    endif()
     add_test(NAME profile.gltf_animation COMMAND eve_gltf_animation_check)
     eve_label_test_group(profile.gltf_animation asset_import_gltf_animation.cpp asset_import_gltf_material.cpp
         asset_migration.cpp asset_mesh_uv.cpp asset_mesh_attributes.cpp asset_import_tiff.cpp asset_import_tga.cpp)

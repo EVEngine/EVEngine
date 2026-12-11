@@ -7,7 +7,7 @@ Control Rig 将控制器变换求解为原生 `AnimPose`。运行时属于 anima
 1. 用 `AnimationEditorModule.createRig(targetId)` 创建脚本拥有的编辑器，检查 Result。
 2. `initialize(skeleton)` 复制骨架并生成 FK 控制器，控制器局部变换以父控制器为参考。
 3. 使用 `setControl` 或 `moveControl` 调整姿态；`previewMoveControl` 只更新派生预览，松开时再 `moveControl` 提交一次事务。调用 `seek` 可取消预览。
-4. `addControl` 创建目标；`setNode` 创建 FK、Aim 或 TwoBoneIK 节点。节点 `after` 定义执行依赖，稳定声明顺序决定同优先级节点顺序。循环、缺失引用、非法链在发布前拒绝。
+4. `addControl` 创建目标；`setNode` 创建 FK、Aim、TwoBoneIK 或 FABRIK（`fabrik`）节点。节点 `after` 定义执行依赖，稳定声明顺序决定同优先级节点顺序。循环、缺失引用、非法链在发布前拒绝。
 5. 用 `seek(seconds)` 设置时间；`setControl(..., key=true)` 插入或替换关键帧，`deleteKey` 删除当前精确时间的关键帧。平移/缩放线性插值，旋转走最短弧四元数插值，首尾之外保持端点。
 6. `exportJson`/`importJson` 保存恢复 Rig 文档，`undo`/`redo` 使用既有本地编辑事务。
 7. `keyFromPose(pose)` 将已有 Clip 采样姿态反向匹配到唯一满权重 FK 控制器，并在当前时间一次性记录所有控制器关键帧；一次撤销恢复整个导入。
@@ -27,17 +27,73 @@ Control Rig 将控制器变换求解为原生 `AnimPose`。运行时属于 anima
 
 ## 持久化与限制
 
-- 文档：`eve.control-rig`，写入版本 2；版本 1 迁移为无限制，参考姿态取 initial。未知版本、未知字段、缺失字段、重复 ID、非有限值均拒绝。
+- 文档采用 `eve.control-rig`。包含 Full Body IK 的 Rig 写入版本 5，包含 Body Mover 的 Rig 写入版本 4。包含 FABRIK 或启用了 IK 末端旋转的 Rig 写入版本 3，其余写入版本 2。版本 1 迁移为无限制，参考姿态取 initial。未知版本、未知字段、缺失字段、重复 ID、非有限值均拒绝。
 - 变换：单位四元数、正的均匀缩放（容许 `1e-5` 相对导入误差）。非均匀缩放/剪切会明确拒绝，避免错误的父空间转换。
+- IK 节点通过 `control` 引用命名目标，同一个控制器可供多个节点使用。`weight` 混合位置，`setNodeTipRotationWeight(id, weight)` 独立混合末端朝向。
+- 用 `RigOperation::BodyMover`（JSON 的 `bodyMover`）把骨盆或根骨对齐到多个接触点。节点的 `bone` 是移动根，`control` 留空，`contacts` 提供 2 至 32 个不同的后代骨骼及其命名控制器。每个接触点的 `weight` 取 (0, 1]，节点的 `weight` 混合整体变换。接触点位置加权决定平移，跨度最大的加权骨骼对决定主要旋转方向，其余接触点参与绕该方向的旋转。腿部 IK 节点可在 `after` 中引用 Body Mover，再完成各腿的精确对齐。
 - Aim 使用骨骼局部 +Z；TwoBoneIK 使用直接 root-middle-tip 链，保留现有弯曲平面，不可达目标夹至可达距离。
 - `matchFK` 只接受唯一、满权重 FK 绑定；它不是任意求解图的通用反解。
 - 首版空间切换保持未动画化 Rig 的初始模型空间姿态；带关键帧的空间切换明确拒绝。
 - 示例采用正视图 XY 拖动，Z 深度在 Inspector 调整；求解图面板可以创建、替换、删除节点和指定前置节点。
 - 时间采样同一平台确定；跨平台浮点验收容差为 `1e-4`。不承诺 UE Control Rig/RigVM 资产兼容或全身多链优化求解。
 
+## Full Body IK 节点
+
+Full Body IK 节点通过 `contacts` 把多个骨骼绑定到现有命名控制器，根骨、权重和执行依赖与其他
+节点一致。`fullBody` 对象设置根骨模式、迭代预算、最大根位移和逐骨关节设置。
+编辑器可以用 `setSolverNodeJson(nodeJson)` 添加或替换完整节点；它走与导入相同的验证和撤销路径。
+
+例如，在已有名为 `handTarget` 和 `footTarget` 的控制器时，可提交：
+
+```json
+{
+  "id": "reachWhilePlanted",
+  "operation": "fullBodyIK",
+  "control": "",
+  "bone": "pelvis",
+  "middle": "",
+  "tip": "",
+  "weight": 1,
+  "tipRotationWeight": 0,
+  "after": [],
+  "contacts": [
+    {"bone": "hand", "control": "handTarget", "weight": 0.25},
+    {"bone": "foot", "control": "footTarget", "weight": 1}
+  ],
+  "fullBody": {"rootMode": "free", "iterations": 48, "maxRootOffset": 0.25, "joints": []}
+}
+```
+
+根模式使用 `fixed`、`rotationOnly` 或 `free`。每个关节设置包含 `bone`、`stiffness`、
+三个逐轴 `limits`、三个以度为单位的 `preferredAngles` 和 `preferenceWeight`。
+保存、重载和烘焙沿用已有 Rig 工作流。
+
+## 求解诊断
+
+`ControlRig::evaluateWithDiagnostics` 按执行顺序返回启用的 Two Bone IK、FABRIK、Body Mover 和 Full Body IK 步骤。
+每步提供耗时和位置求解迭代次数。每个目标包含模型空间的目标与实际变换、位置残差及启用末端旋转时的角残差。
+残差在当前步骤和关节限制应用后采样，后续步骤可能继续改变骨骼。FABRIK 诊断模式逐次调用内核来计数，
+所以诊断耗时包含额外开销。运行时预算使用普通 `evaluate` 的性能数据。
+
+编辑器的 `solveDiagnostics()` 返回当前播放位置的已提交 Rig 数据。可以用其中的目标和实际坐标绘制残差线。
+
+启用 `EVENGINE_BUILD_TEST_BENCHMARKS` 后运行 `animation.rig.benchSingleAndCrowdIK`，
+比较 1 和 64 个角色的每帧及每角色耗时。场景包含 Body Mover、两条 Two Bone IK 腿和一条 FABRIK 长链，
+先预热 60 帧，再计时 300 帧。测试不设固定耗时门槛。
+
+一次基线记录来自 Cloud Linux 的 AMD EPYC 9V74，GCC `-O2`，角色串行求解。单角色为
+8.9 微秒／帧，64 角色为 0.80 毫秒／帧（约 12.5 微秒／角色）。计时包含测试调用和成功检查，
+使用固定控制器姿态，适合比较该工作负载的后续改动。
+
+
 ## 验证入口
 
-原生测试：`animation.controlRig.*` 和 `editor.controlRig.*`；示例 smoke：`MIN_RUN_SECONDS=2 bash scripts/smoke_examples.sh control-rig-editor`。完整构建与截图的实际结果记录在开发实施方案中，源文件存在不等于运行验收完成。
+原生测试包括 `animation.rig.*`、`animation.rigLimits.*`、`editor.controlRig.*` 和
+`editor.animationRetarget.*`。验收使用带 `animation`、`animation_editor`、`ui` 和 `model3d`
+的 Linux 引擎构建。在各示例目录运行 `eve run` 时，`EVE_CONTROL_RIG_IK_PROOF=1` 会验证 Knight 的
+四目标求解、撤销、重载和烘焙，`EVE_IK_RETARGET_PROOF=1` 会验证两套骨架的并排预览与烘焙采样一致。
+两个示例均支持用 `EVE_IK_PROOF_OUTPUT` 指定截图路径。重定向示例的接触 RMS 从 0.3356 降到 0.0014
+目标姿态单位。
 
 
 ## Agent editing through the existing Editor MCP

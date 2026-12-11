@@ -1,0 +1,12 @@
+{
+  "schema": "eve.plugin.config-contract",
+  "version": 1,
+  "configSchema": "eve.steam.config",
+  "configVersion": 1,
+  "fields": {
+    "appId": {"type": "integer", "required": true, "minimum": 1, "maximum": 4294967295},
+    "availability": {"type": "string", "required": true, "choices": ["optional", "required"]},
+    "mode": {"type": "string", "required": true, "choices": ["development", "release"]},
+    "restart": {"type": "string", "required": true, "choices": ["never", "if-needed"]}
+  }
+}

@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include "building/BuildingAssemblyInternal.h"
 #include "building/PlacementSystem.h"
-#include "grid/GridConfig.h"
+#include "common/grid/GridConfig.h"
 
 namespace eve::building {
 using namespace assembly_detail;

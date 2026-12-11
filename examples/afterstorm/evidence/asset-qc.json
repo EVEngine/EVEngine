@@ -1,0 +1,80 @@
+{
+  "workshop": {
+    "frame_count": 1,
+    "valid_frame_count": 1,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.4879020725013369,
+    "output_subject_height_mean": 364.0,
+    "body_scale_cv": 0.0,
+    "anchor_x_std": 0.0,
+    "anchor_y_std": 0.0,
+    "anchor_y_mean": 0.7399678972712681
+  },
+  "airship": {
+    "frame_count": 1,
+    "valid_frame_count": 1,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.4746105875729448,
+    "output_subject_height_mean": 355.0,
+    "body_scale_cv": 0.0,
+    "anchor_x_std": 0.0,
+    "anchor_y_std": 0.0,
+    "anchor_y_mean": 0.7962598425196851
+  },
+  "bridge": {
+    "frame_count": 1,
+    "valid_frame_count": 1,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.324321136231293,
+    "output_subject_height_mean": 164.0,
+    "body_scale_cv": 0.0,
+    "anchor_x_std": 0.0,
+    "anchor_y_std": 0.0,
+    "anchor_y_mean": 0.47736220472440943
+  },
+  "generator": {
+    "frame_count": 1,
+    "valid_frame_count": 1,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.5411524140601975,
+    "output_subject_height_mean": 235.0,
+    "body_scale_cv": 0.0,
+    "anchor_x_std": 0.0,
+    "anchor_y_std": 0.0,
+    "anchor_y_mean": 0.8306581059390048
+  },
+  "supplies": {
+    "frame_count": 4,
+    "valid_frame_count": 4,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.4445033982362321,
+    "output_subject_height_mean": 101.0,
+    "body_scale_cv": 0.08394992550604957,
+    "anchor_x_std": 0.05402301327045546,
+    "anchor_y_std": 0.03913026315498016,
+    "anchor_y_mean": 0.7491922455573506
+  },
+  "hero": {
+    "frame_count": 16,
+    "valid_frame_count": 16,
+    "empty_count": 0,
+    "edge_touch_count": 0,
+    "paste_clamped_count": 0,
+    "body_scale_mean": 0.4507423165086827,
+    "output_subject_height_mean": 93.5,
+    "body_scale_cv": 0.02658998320067974,
+    "anchor_x_std": 0.027984444163806715,
+    "anchor_y_std": 0.01226772913696373,
+    "anchor_y_mean": 0.8934426229508197
+  }
+}

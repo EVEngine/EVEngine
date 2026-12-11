@@ -21,7 +21,7 @@ Windows 下可执行文件为 `build/win32-debug/src/engine/eve.exe`。
 ## 演示内容
 
 - 模块装配：`reset_demo` 创建 `eve.Attributes`、`eve.Social`、`eve.Orders`、`eve.Tags`、`eve.Effects`、
-  `eve.GameEvent`、`eve.Transaction`、`eve.StatePatch`、`eve.Definitions`、`eve.Authority`、`eve.Production`、
+  `eve.GameEvent`、`eve.Transaction`、`eve.Definitions`、`eve.Authority`、`eve.Production`、
   `eve.PolicyRegistryModule`、`eve.Sensing`、`eve.Math`、`eve.Decision`——引擎侧没有叛乱专用类型。
 - 事实与授权：`setBase` 写入 `administration` 80、`loyalty` 48、`ambition` 82 与 `production_speed` 1.0；
   `setOwner` / `assign` / `setRelation` 建立 `general.arden`、`base.north`、`army.first` 的归属和
@@ -35,7 +35,7 @@ Windows 下可执行文件为 `build/win32-debug/src/engine/eve.exe`。
   `loyalty_delta`，再用 `addModifier` 叠加 `loyalty` 负修正；`evaluate_rebellion` 按
   `getFinal("loyalty")`、`ambition`、`relation(..., "support")` 三重阈值判定，并由
   `Transaction.create` / `stage` / `markValid` / `validate` / `commit` 提交三步 `set_owner` 计划。
-- 原子切换与投影：`StatePatch.newBatch` + `setExpected(..., "faction.frontier", "faction.crown")`
+- 原子切换与投影：`Transaction.newStateStore()` 创建仓库后调用 `store.newBatch()` + `setExpected(..., "faction.frontier", "faction.crown")`
   校验后一次 `commit`，冲突则 `plan.fail("ownership_conflict")`；成功后 `Orders.newQueueOwned` /
   `append` 下发 `secure_assets`，`GameEvent.append` 记录 `rebellion_started`，
   `Social.setOwner` / `setRelation` 只作为查询投影同步。

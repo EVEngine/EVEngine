@@ -49,7 +49,9 @@
     "condition.cpp",
     "sdf_field3d.cpp",
     "ecs_view_preparation.cpp",
-    "action_guide_pack.cpp"
+    "action_guide_pack.cpp",
+    "identity_value_audit.cpp",
+    "grid.cpp"
   ]
 }
 */
@@ -3999,10 +4001,13 @@ TEST_CASE("ECS view supports explicit only components and constructor side effec
 }  // namespace test_ecs_view_contract
 #endif
 
+#if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_identity_value_audit)
 #include <limits>
 #include <type_traits>
 #include "common/Identity.h"
 #include "common/RuntimeHandle.h"
+#include "zeroerr/assert.h"
+#include "zeroerr/unittest.h"
 
 namespace test_identity_value_audit_unit {
 namespace {
@@ -4058,6 +4063,7 @@ TEST_CASE("identity.audit.runtimeHandleGenerationMakesStaleReuseObservable") {
     CHECK_EQ(Handle::fromPacked(oldHandle.packed()), oldHandle);
 }
 }  // namespace test_identity_value_audit_unit
+#endif
 
 
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_action_guide_pack)
@@ -4428,4 +4434,121 @@ TEST_CASE("common.actionGuideVerify.jointErrorGate") {
     CHECK(!report.value().passed);
 }
 
+#endif
+
+#if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_grid)
+#include "common/grid/GridConfig.h"
+#include "common/grid/GridProjection.h"
+#include "zeroerr/assert.h"
+#include "zeroerr/unittest.h"
+
+#include <cmath>
+#include <cstring>
+#include <tuple>
+#include <utility>
+
+namespace test_common_grid_projection {
+using namespace eve::grid;
+
+namespace {
+bool near(float actual, float expected) { return std::fabs(actual - expected) < 1e-4f; }
+
+void expectWorld(const GridConfig& cfg, int col, int row, float expectedX, float expectedY) {
+    const auto [x, y] = cellToWorld(cfg, col, row);
+    REQUIRE(near(x, expectedX));
+    REQUIRE(near(y, expectedY));
+    REQUIRE(near(cellToDepthY(cfg, col, row), expectedY + cfg.cellH));
+}
+
+}  // namespace
+
+TEST_CASE("grid.spec.coordinateProjection") {
+    SUB_CASE("rectangle: pitch, origin, and floor selection") {
+        GridConfig cfg;
+        cfg.cellW    = 32.f;
+        cfg.cellH    = 16.f;
+        cfg.cellGapX = 4.f;
+        cfg.cellGapY = 2.f;
+        cfg.originX  = 10.f;
+        cfg.originY  = 20.f;
+        expectWorld(cfg, 0, 0, 10.f, 20.f);
+        expectWorld(cfg, 3, 2, 118.f, 56.f);
+        for (const auto& [x, y, expectedCol, expectedRow] :
+             {std::tuple{10.f, 20.f, 0, 0}, std::tuple{45.9f, 37.9f, 0, 0}, std::tuple{46.f, 38.f, 1, 1},
+              std::tuple{9.9f, 19.9f, -1, -1}}) {
+            const auto [col, row] = worldToCell(cfg, x, y, 8, 8);
+            REQUIRE(col == expectedCol);
+            REQUIRE(row == expectedRow);
+        }
+    };
+
+    SUB_CASE("isometric and Z-as-Y: shared projection and interior inverse") {
+        GridConfig cfg;
+        cfg.cellW   = 64.f;
+        cfg.cellH   = 32.f;
+        cfg.originX = 10.f;
+        cfg.originY = 20.f;
+        for (auto layout : {GridLayout::Isometric, GridLayout::IsometricZAsY}) {
+            cfg.layout = layout;
+            expectWorld(cfg, 0, 0, 10.f, 20.f);
+            expectWorld(cfg, 1, 0, 42.f, 36.f);
+            expectWorld(cfg, 0, 1, -22.f, 36.f);
+            expectWorld(cfg, 2, 3, -22.f, 100.f);
+            const auto [col, row] = worldToCell(cfg, 10.f + 8.f, 20.f + 8.f, 8, 8);
+            REQUIRE(col == 0);
+            REQUIRE(row == 0);
+        }
+    };
+
+    SUB_CASE("staggered: axis, parity, and nearest center") {
+        GridConfig cfg;
+        cfg.layout = GridLayout::Staggered;
+        cfg.cellW = cfg.cellH = 32.f;
+        cfg.staggerAxis       = StaggerAxis::Y;
+        cfg.staggerIndex      = StaggerIndex::Odd;
+        expectWorld(cfg, 0, 0, 0.f, 0.f);
+        expectWorld(cfg, 0, 1, 16.f, 16.f);
+        expectWorld(cfg, 1, 2, 32.f, 32.f);
+        const auto [col, row] = worldToCell(cfg, 32.f, 32.f, 8, 8);
+        REQUIRE(col == 0);
+        REQUIRE(row == 1);
+        cfg.staggerIndex = StaggerIndex::Even;
+        expectWorld(cfg, 0, 0, 16.f, 0.f);
+        expectWorld(cfg, 0, 1, 0.f, 16.f);
+        cfg.staggerAxis  = StaggerAxis::X;
+        cfg.staggerIndex = StaggerIndex::Odd;
+        expectWorld(cfg, 0, 0, 0.f, 0.f);
+        expectWorld(cfg, 1, 0, 16.f, 16.f);
+    };
+
+    SUB_CASE("hexagon: side length changes the major-axis pitch") {
+        GridConfig cfg;
+        cfg.layout = GridLayout::Hexagon;
+        cfg.cellW = cfg.cellH = 32.f;
+        cfg.hexSideLength     = 14.f;
+        cfg.staggerAxis       = StaggerAxis::Y;
+        cfg.staggerIndex      = StaggerIndex::Odd;
+        expectWorld(cfg, 0, 0, 0.f, 0.f);
+        expectWorld(cfg, 0, 1, 16.f, 23.f);
+        cfg.staggerAxis = StaggerAxis::X;
+        expectWorld(cfg, 1, 0, 23.f, 16.f);
+    };
+}
+
+TEST_CASE("grid.spec.layoutAndPlaneNameContracts") {
+    for (const auto& [name, layout] :
+         {std::pair{"rectangle", GridLayout::Rectangle}, std::pair{"isometric", GridLayout::Isometric},
+          std::pair{"hexagon", GridLayout::Hexagon}, std::pair{"staggered", GridLayout::Staggered},
+          std::pair{"isometric-z-as-y", GridLayout::IsometricZAsY}}) {
+        REQUIRE(GridConfig::layoutFromName(name) == layout);
+        REQUIRE(std::strcmp(GridConfig::layoutName(layout), name) == 0);
+    }
+    REQUIRE(GridConfig::layoutFromName("iso") == GridLayout::Isometric);
+    REQUIRE(GridConfig::layoutFromName("hex") == GridLayout::Hexagon);
+    REQUIRE(GridConfig::layoutFromName("unknown") == GridLayout::Rectangle);
+    REQUIRE(GridConfig::planeFromName("xz") == GridPlane::XZ);
+    REQUIRE(GridConfig::planeFromName("unknown") == GridPlane::XY);
+    REQUIRE(std::strcmp(GridConfig::planeName(GridPlane::XY), "xy") == 0);
+}
+}  // namespace test_common_grid_projection
 #endif

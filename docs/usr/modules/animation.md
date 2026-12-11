@@ -610,6 +610,29 @@ C++ 入口：`setRootMotionPolicy(RootMotionPolicy)` / `applyRootMotionPolicy` /
 - `ControlAnim` / `ControlPose`：每帧更新目标后调用各自的 `update(dt)`；积分器字符串为 `secondOrder` | `spring` | `pd`。
 - `PhysicalBalancePose`：先 `setTargetPose` 再 `applyImpulse`，然后 `update(dt)`；蒙皮读 `getPose()`。
 
+### 组合求值与 Cook 资源
+
+每个姿态来源由一个调度者推进。Mixer 嵌套时由最外层调用
+`advance(step)`，重复挂接和循环引用会返回失败。失败后 Mixer 保留
+上一次发布的姿态、事件和 Root Motion。重试时使用相同的 tick 和 delta，
+也可先移除失败的层。已成功推进的来源在重试中保持原位。来源销毁时自动
+脱离 Mixer。调用方持有骨架、播放中的片段和希望保持活跃的来源。
+
+Mixer 的 Root Motion 来自基础来源。叠加层贡献姿态和通知。状态机转发
+当前状态跨过的通知，混合过渡期间由目标状态提供通知。动画图和 Motion
+Matching 当前通过姿态来源接口提供姿态。脚本可使用返回结构化结果的
+`setBaseSource`、`addPoseLayer` 和 `advance(tick, seconds)`，并用
+`getRootMotionDelta` 读取位移。
+
+编辑局部姿态后，先调用 `computeWorld(skeleton)` 再交给蒙皮。
+`hasCurrentWorld()` 可检查当前状态。由已知骨架采样或初始化的姿态会
+检查骨骼名称、顺序和父子结构是否匹配。
+
+C++ 的 `loadCookedSkeletalAnimation` 从已打开的 EVPACK 加载
+`eve.animation-clip/1` 及其骨架。传入同骨架的 `eve.skin/1` 引用
+可同时取得蒙皮和 CPU 网格数据。加载返回的骨架、片段和蒙皮各自拥有其
+数据。渲染端可以用已有的网格及蒙皮 API 处理求值结果。
+
 ## 目标导向指南
 
 ### 做 UI 滑入动画
@@ -721,9 +744,118 @@ anim->advance(step);
 - 远处角色可用 `AnimPlayer.setUpdateRate(hz)` 降低姿态求值频率（例如 15 Hz）；播放器会累积时间，达到间隔后一次推进，设为 `0` 恢复逐帧求值。姿态、Graph 中间结果以及 CPU 蒙皮矩阵均复用内部缓存，稳定播放不产生逐帧容器分配。
 - Graph、状态机或 Motion Matching 求值后，可对返回的 `AnimPose` 调用 `aimBone`（骨骼本地 +Z 朝向目标）或 `solveTwoBoneIK` 做世界空间后处理；两者都接受 `0..1` 权重并会更新 world pose。
 - `solveTwoBoneIK` 使用解析双骨求解，保持当前弯曲方向，并将不可达目标限制到肢体长度范围；不需要反复调用来逼近目标。精度测试覆盖刚性链和带旋转、均匀缩放的父节点，不保证非均匀缩放链具有相同的目标精度。
+
+在 VRoid Avatar 的蒙皮前约束栈中，可以用 `AnimIKGoal` 指定抓取位置、末端旋转和独立混合权重，用
+`AnimTwoBoneIKOptions` 指定肘膝方向与伸展上限。默认 `spaceBone = -1` 表示姿态空间，即
+`getWorldPosition*` 返回的位置所在空间。若目标来自场景世界坐标，先转换到角色姿态空间。
+也可以将 `spaceBone` 设为骨骼索引，使目标位置、旋转和极点相对求解前的该骨骼变换。
+
+```squirrel
+local stack = eve.Animation().newConstraintStack(skeleton);
+local goal = eve.AnimIKGoal();
+goal.spaceBone = chest;
+goal.x = 0.5;
+goal.y = 0.2;
+goal.z = 0.3;
+
+local options = eve.AnimTwoBoneIKOptions();
+options.usePole = true;
+options.poleX = 0.4;
+options.poleY = -0.4;
+options.maxStretchRatio = 1.1;
+
+stack.addTwoBoneIKGoal(shoulder, elbow, hand, goal, options);
+avatar.setAnimConstraintStack(stack);
+```
+
+`positionWeight` 默认是 1，`rotationWeight` 默认是 0。设置 `qx/qy/qz/qw` 和
+`rotationWeight` 可单独控制末端朝向。开启 `usePole` 后，`poleX`、`poleY` 和 `poleZ`
+指定肘膝朝向的目标点。`startStretchRatio` 是开始伸展时目标距离与输入链长的比值，
+默认是 1。`maxStretchRatio` 默认是 1，此时禁用伸展。
+约束栈复制目标和选项，Avatar 在设置时也复制约束栈。需要更新目标时，可清空并重建约束后重新设置到 Avatar。
+直接用 C++ 调用
+`AnimPose::solveTwoBoneIKGoal` 时，每帧应从新采样的姿态开始，避免在上帧已伸展的骨长上继续伸展。
+
+长链可用 `stack.addFabrikGoal(root, tip, goal, options)`，其中 `options = eve.AnimFabrikOptions()`。
+`iterations` 默认 24（允许 1 到 256），`tolerance` 默认 0.001 姿态单位。链根位置固定，
+局部骨长和缩放保持原值。目标超出范围时求解器会尽量伸直链条，末端朝向仍可独立混合。
+
+
 - GPU 蒙皮 shader 可调用 `AnimSkin.updateMatrixPalette(pose)` 后按骨骼读取 `getMatrixPaletteElement(bone, 0..15)` 上传调色板；顶点关节/权重由 `getVertexBone` / `getVertexWeight` 提供。CPU 路径复用同一调色板缓存。
 - 内建 GPU 蒙皮路径只需在 Mesh 创建后调用一次 `skin.bindGpuMesh(gfx, mesh)`，之后每帧在 `pose.computeWorld(skeleton)` 后调用 `skin.updateGpuMesh(mesh, pose)`；顶点保持 Bind Pose，Vulkan/WebGPU 顶点着色器读取四关节权重和最多 128 个骨骼矩阵完成变形，前向、阴影与 GBuffer 路径共享同一调色板。
 - 离线导入后可调用 `clip.compress(positionError, rotationErrorDegrees, scaleError)`，以逐轨道曲线误差为上限删除冗余关键帧；首尾关键帧、clip 属性和 gameplay notify 均保留。
+### Full Body IK
+
+`solveFullBodyIK(pose, skeleton, root, goals, joints, options)` 在同一姿态上求解根骨以下的多个手脚目标。
+`AnimFullBodyGoal` 复用 `AnimIKGoal` 的位置、旋转、权重和空间，并通过 `influence` 设置目标间的相对优先级。
+例如给双脚较高的 influence，可在手部目标不可达时减小脚底滑移。
+
+`AnimFullBodyOptions::rootMode` 支持固定根、仅旋转和可平移旋转，`maxRootOffset` 限制根相对输入的位移。
+`AnimFullBodyJoint` 可配置刚度、逐轴角度限制和偏好角。轴限制与偏好角使用相对绑定姿态的 XYZ 角度，
+单位为度。姿态需使用有限的变换及正的均匀缩放。
+
+结果包含已用迭代次数、收敛状态，以及各目标的未加权残差。冲突或不可达目标可返回成功的近似姿态，
+此时 `converged` 为 false。需要在角色蒙皮前执行时，可使用 C++ 的 `AnimConstraintStack::addFullBodyIK`，
+约束栈复制目标和关节设置，适用于现有 VRoid Avatar 后处理入口。
+
+`AnimGraph` 可在任意输入节点之后添加 Full Body IK。脚本入口返回 Result，先检查 `ok` 再读取 `value`：
+
+```squirrel
+local added = graph.addFullBodyIK(blendNode, pelvis, "free", 48, 0.25);
+if (!added.ok) throw added.status.summary;
+local ikNode = added.value;
+graph.setRoot(ikNode);
+
+local goal = eve.AnimIKGoal();
+goal.x = 0.45;
+goal.y = 1.20;
+goal.z = 0.60;
+local updated = graph.setFullBodyIKGoal(ikNode, hand, goal, 1.0);
+if (!updated.ok) throw updated.status.summary;
+```
+
+每次更新同一末端骨骼会替换它已有的目标。根模式接受 `fixed`、`rotationOnly` 和 `free`。
+`clearFullBodyIKGoals` 清空目标，节点透传输入。`getFullBodyIKReport` 返回最近一次求解的迭代次数及残差，
+残差在图节点的整体混合权重应用前测量。输入姿态无法求解时节点透传输入，并通过报告返回错误。
+更新目标会在下一次动画图求值时生效。
+
+### 按骨链重定向与足部接触
+
+在 `AnimRetargetProfile` 上添加 `AnimRetargetChain`，用 `sourceRoot`、`sourceTip`、`targetRoot` 和
+`targetTip` 指定两端骨骼。内部骨骼按各自在链中的进度建立 FK 映射，显式 `addBoneMapping` 优先。
+不同目标链需要各自独立的骨骼范围。较短或较长的目标链会按绑定链长比例转换末端位移。
+
+- `fkWeight` 混合目标绑定姿态与重定向后的 FK 姿态。`ikWeight` 混合长链末端修正，同时保持修正前的末端朝向。
+- `speedPlantThreshold` 以源姿态空间的距离／秒设置进入足部锁定的阈值，默认 0，表示禁用。源脚开始移动后在阈值的 1.5 倍释放，锁定期间锚定目标空间中的接触点。
+- `strideScale` 缩放链根局部 XZ 平面内相对绑定姿态的末端位移，默认 1。根运动缩放仍由 `setRootTranslationScale` 控制。
+
+```squirrel
+local chain = eve.AnimRetargetChain();
+chain.sourceRoot = "thigh_l";
+chain.sourceTip = "foot_l";
+chain.targetRoot = "UpperLeg.L";
+chain.targetTip = "Foot.L";
+chain.fkWeight = 1.0;
+chain.ikWeight = 1.0;
+chain.speedPlantThreshold = 0.03;
+chain.strideScale = 0.9;
+local added = profile.addRetargetChain(chain);
+if (!added.ok) throw added.status.summary;
+local baked = sourceClip.retargetWithProfile(sourceSkeleton, targetSkeleton, profile);
+local report = profile.getRetargetChainReports();
+```
+
+`getRetargetChainReports` 返回 `targetTip`、`rmsBefore`、`rmsAfter` 和 `plantedFrames`，
+可以对比同一组接触目标在 FK 混合后、IK 修正前后的均方根位置误差。
+用 `clearRetargetChains` 清空配置。烘焙返回可直接采样或播放的普通 Clip。
+
+编辑器中可通过 `AnimationEditorModule.createRetargetEditor()` 创建并排比较会话。
+`prepare(sourceSkeleton, targetSkeleton, sourceClip, profile)` 保留独立输入快照。
+修改链配置后调用 `setProfile` 更新候选，失败时保留上次预览。
+`sampleComparison(seconds, sourcePose, targetPose)` 在同一时间采样两套骨架，
+`getComparisonReports` 返回接触误差，`bakeInto(outputClip)` 发布独立 Clip。
+可运行示例见 [Animation Retarget Editor](../../../examples/animation-retarget-editor/README.md)。
+
 - 简单同构骨架可继续使用 `sourceClip.retarget(sourceSkeleton, targetSkeleton)`。它现在默认使用骨架空间 Bind Pose 校正，并支持忽略大小写、标点及 `mixamorig:` 等命名空间的骨名匹配；输出按 clip 的 sample rate 离线烘焙，可继续压缩、进入状态机或 Animation Graph。
 - 不同命名或体型应创建 AnimRetargetProfile 实例，用 `addBoneMapping(sourceName, targetName)` 建立 Avatar 式映射，`setRootBones(sourcePelvis, targetPelvis)` 指定 Retarget Root，随后调用 `sourceClip.retargetWithProfile(sourceSkeleton, targetSkeleton, profile)`。根位移默认按两副骨架的空间范围等比缩放，可用 `setAutoRootScale(false)` 或 `setRootTranslationScale(horizontal, vertical)` 调整；`getMatchedBoneCount()`、`getUnmatchedBoneCount()` 和 `getUnmatchedTargetBone(i)` 提供导入诊断。若需兼容旧的局部骨轴算法，可关闭 `setUseSkeletonSpaceRotation(false)`。
 - 体型差导致手贴胸、双脚交叉等部位关系被破坏时，可开启 `setSkinnedInteractionPreserve(true)`：引擎在 FK 烘焙后用骨骼附着传感器重建源动作的身体部位相对关系，并通过双骨 IK 拉回末端（经典 SMR/MeshRet 思路，不依赖神经网络权重）。可用 `addInteractionIkChain(root, mid, tip)` 指定手臂/腿链，用 `getInteractionContactThreshold()` / `getInteractionCorrectionWeight()` 读取阈值，用 `getInteractionCorrectionCount()` 确认修正帧数。若构建包含 `animation_tensor`，可再开 `setNeuralRetargetEnabled(true)`（`getNeuralRetargetEnabled()`）并用 `setNeuralBackend("tensor"|"onnx")` / `getNeuralBackend()`、`setNeuralModelPath` / `getNeuralModelPath()` 走 MeshRet 神经路径，用 `getNeuralInferenceCount()` 确认推理帧数；模块未加载或推理失败时自动回退到双骨 IK。
