@@ -2,16 +2,19 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import datetime
 from pathlib import Path
 import plistlib
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import apple_package as apple  # noqa: E402
+import test_apple_sdk as consumer  # noqa: E402
 
 
 class ApplePackageTests(unittest.TestCase):
@@ -116,6 +119,59 @@ class ApplePackageTests(unittest.TestCase):
     def test_simulator_cannot_use_device_options(self):
         with self.assertRaisesRegex(apple.PackageError, "Simulator"):
             apple.build(self.args(simulator=True, device="DEVICE"))
+
+
+class AppleConsumerTests(unittest.TestCase):
+    def exercise(self, *, simulator="SIM", failed=False, environment=None):
+        process = MagicMock()
+        process.poll.return_value = 7 if failed else None
+        process.wait.return_value = 7 if failed else 0
+        args = argparse.Namespace(host_sdk=Path("host"), target_sdk=Path("target"),
+                                  platform="ios" if simulator else "macos", simulator=simulator,
+                                  unsigned=False, device="")
+
+        def launch(*arguments, **options):
+            log = options["stdout"]
+            log.write("crash output" if failed else "EVE_CI_GAME_OK\nfirst present\n")
+            log.flush()
+            return process
+
+        def run(command, *, check, **options):
+            if "terminate" in command and failed and check:
+                raise consumer.subprocess.CalledProcessError(3, command)
+            return consumer.subprocess.CompletedProcess(command, 3 if "terminate" in command and failed else 0)
+
+        with patch.dict(consumer.os.environ, environment or {}, clear=True), \
+                patch.object(consumer.argparse.ArgumentParser, "parse_args", return_value=args), \
+                patch.object(consumer.subprocess, "Popen", side_effect=launch) as popen, \
+                patch.object(consumer.subprocess, "run", side_effect=run) as commands, \
+                patch.object(consumer.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            if failed:
+                with self.assertRaisesRegex(RuntimeError, "Game exited before startup marker.*"):
+                    consumer.main()
+            else:
+                consumer.main()
+        return popen.call_args, commands.call_args_list
+
+    def test_simulator_receives_requested_null_audio_and_keeps_strict_cleanup(self):
+        launch, commands = self.exercise(environment={"ALSOFT_DRIVERS": "null"})
+        self.assertEqual(launch.kwargs["env"]["SIMCTL_CHILD_ALSOFT_DRIVERS"], "null")
+        terminate = [call for call in commands if "terminate" in call.args[0]]
+        self.assertEqual(len(terminate), 1)
+        self.assertTrue(terminate[0].kwargs["check"])
+
+    def test_audio_forwarding_preserves_explicit_simulator_choice_and_desktop_environment(self):
+        launch, _ = self.exercise(environment={"ALSOFT_DRIVERS": "null",
+                                               "SIMCTL_CHILD_ALSOFT_DRIVERS": "core"})
+        self.assertEqual(launch.kwargs["env"]["SIMCTL_CHILD_ALSOFT_DRIVERS"], "core")
+        launch, _ = self.exercise(simulator="", environment={"ALSOFT_DRIVERS": "null"})
+        self.assertNotIn("SIMCTL_CHILD_ALSOFT_DRIVERS", launch.kwargs["env"])
+
+    def test_failed_app_retains_startup_error_when_nothing_remains_to_terminate(self):
+        _, commands = self.exercise(failed=True)
+        terminate = [call for call in commands if "terminate" in call.args[0]]
+        self.assertEqual(len(terminate), 1)
+        self.assertFalse(terminate[0].kwargs["check"])
 
 
 if __name__ == "__main__":

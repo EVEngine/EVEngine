@@ -69,7 +69,12 @@ def main() -> None:
         else:
             launch = [str(app / "Contents/MacOS/eve")]
         with (root / "runtime.log").open("w", encoding="utf-8") as log:
-            process = subprocess.Popen(launch, cwd=root, stdout=log, stderr=log)
+            environment = os.environ.copy()
+            if args.simulator and "ALSOFT_DRIVERS" in environment:
+                # simctl forwards only SIMCTL_CHILD_* variables to the app.
+                environment.setdefault("SIMCTL_CHILD_ALSOFT_DRIVERS", environment["ALSOFT_DRIVERS"])
+            process = subprocess.Popen(launch, cwd=root, stdout=log, stderr=log, env=environment)
+            startup_verified = False
             try:
                 deadline = time.monotonic() + 60
                 while time.monotonic() < deadline:
@@ -78,6 +83,7 @@ def main() -> None:
                         time.sleep(2)
                         if process.poll() is not None:
                             raise RuntimeError("Game exited immediately after startup")
+                        startup_verified = True
                         print(text)
                         break
                     if process.poll() is not None:
@@ -88,7 +94,7 @@ def main() -> None:
             finally:
                 if args.simulator:
                     subprocess.run(["xcrun", "simctl", "terminate", args.simulator,
-                                    "com.evengine.consumer"], check=True)
+                                    "com.evengine.consumer"], check=startup_verified)
                 if process.poll() is None:
                     process.terminate()
                 try:
