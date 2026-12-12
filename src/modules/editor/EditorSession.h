@@ -82,12 +82,14 @@ public:
     /**
      * @brief Bind a caller-managed editable target available to every tool callback.
      * @param target Borrowed target; the caller must clear the binding before destroying it.
+     * A captured gesture is rolled back and released. Its tool receives cancellation
+     * before the next callback, with no target in its cancellation context.
      * @thread Owner-thread only. Tool callbacks are never invoked by this function.
      */
     void bindTarget(IEditableTarget& target);
     /** @brief Compatibility-only nullable pointer facade over bindTarget() and clearTarget(). */
     void bindTarget(IEditableTarget* target);
-    /** @brief Clear the active target and invalidate retained plans derived from it. */
+    /** @brief Clear the active target, release its gesture and invalidate its retained plans. */
     void clearTarget();
     /** @brief Return the live borrowed target, or null after an explicit or tracked unbind. */
     IEditableTarget* target() const;
@@ -206,7 +208,10 @@ private:
     void invalidateTrackedTarget(EditorTargetCoordinator& coordinator, const TargetId& target,
                                  std::uint64_t generation);
     void coordinatorDestroyed(EditorTargetCoordinator& coordinator) noexcept;
+    void releaseTargetGesture() noexcept;
     void releaseTargetBinding();
+    void cancelPendingToolGesture();
+    void cancelToolGesture(IEditorTool& tool);
     void deactivateCurrent();
 
     std::vector<IEditorTool*> tools_;
@@ -227,6 +232,8 @@ private:
     SessionId                 sessionId_;
     std::uint64_t             receiptSequence_ = 0;
     std::uint64_t             toolGeneration_  = 0;
+    std::uint64_t             targetBindingSequence_ = 0;
+    bool                      pendingToolCancel_     = false;
     struct RetainedPlan {
         CommandPlan plan;
         EditorValue payload;

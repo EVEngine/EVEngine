@@ -15,5 +15,5 @@ eve_declare_module(NAME ui_editing LAYER 5
                    GROUP 3d web)
 
 # L7 -- ui
-eve_declare_module(NAME ui_editor LAYER 7 DEPS editor ui ui_editing
+eve_declare_module(NAME ui_editor LAYER 7 DEPS editor graphics_editing ui ui_editing
                    SCRIPT UiEditorModule SLOT uiEditor GROUP 3d web)

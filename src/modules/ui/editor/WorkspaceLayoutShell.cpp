@@ -19,8 +19,7 @@ std::vector<WidgetDesc> defaultContent(const WorkspacePanelDescriptor &panel) {
     body.push_back(ui::text(panel.title.empty() ? panel.id : panel.title,
                             panel.id.empty() ? "placeholder" : panel.id + "/title"));
     if (!panel.capability.empty() || !panel.context.empty()) {
-        body.push_back(ui::text("capability=" + panel.capability + "  context=" + panel.context,
-                                panel.id + "/meta"));
+        body.push_back(ui::text("capability=" + panel.capability + "\ncontext=" + panel.context, panel.id + "/meta"));
     }
     return body;
 }
