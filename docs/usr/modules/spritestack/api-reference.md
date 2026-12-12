@@ -7,18 +7,18 @@
 
 ## SpriteStack2D
 
-- `getOutlineWidth()` → `float`；[绑定实现 L243](../../../../src/modules/spritestack/SpriteStack2D.cpp#L243)。
-- `getShadowEnabled()` → `bool`；[绑定实现 L239](../../../../src/modules/spritestack/SpriteStack2D.cpp#L239)。
-- `getVisible()` → `bool`；[绑定实现 L237](../../../../src/modules/spritestack/SpriteStack2D.cpp#L237)。
-- `setOutlineColor(r: float, g: float, b: float)` → `void`；[绑定实现 L244](../../../../src/modules/spritestack/SpriteStack2D.cpp#L244)。
+- `getOutlineWidth()` → `float`；[绑定实现 L245](../../../../src/modules/spritestack/SpriteStack2D.cpp#L245)。
+- `getShadowEnabled()` → `bool`；[绑定实现 L241](../../../../src/modules/spritestack/SpriteStack2D.cpp#L241)。
+- `getVisible()` → `bool`；[绑定实现 L239](../../../../src/modules/spritestack/SpriteStack2D.cpp#L239)。
+- `setOutlineColor(r: float, g: float, b: float)` → `void`；[绑定实现 L246](../../../../src/modules/spritestack/SpriteStack2D.cpp#L246)。
 
 ## SpriteStackBatch
 
-- `getStackCount()` → `int`；[绑定实现 L253](../../../../src/modules/spritestack/SpriteStack2D.cpp#L253)。
+- `getStackCount()` → `int`；[绑定实现 L255](../../../../src/modules/spritestack/SpriteStack2D.cpp#L255)。
 
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L259](../../../../src/modules/spritestack/SpriteStack2D.cpp#L259)。
+- `getName()` → `string`；[绑定实现 L261](../../../../src/modules/spritestack/SpriteStack2D.cpp#L261)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，
