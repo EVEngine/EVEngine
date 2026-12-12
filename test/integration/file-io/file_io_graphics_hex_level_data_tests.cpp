@@ -1507,18 +1507,24 @@ private:
 
 // 写一个和官方 zip-sdk.py 布局一致的 fake SDK 包：
 // 顶层 eve-sdk/android/...（含标记、lib、platform 模板）。
-[[maybe_unused]] void writeFakeEveSdkZip(const std::filesystem::path &zipPath, const std::string &ver) {
+[[maybe_unused]] void writeFakeEveSdkZip(const std::filesystem::path &zipPath, const std::string &ver,
+                                         const std::string &platform = "android") {
     eve::cmdline::ZipWriter zw;
     REQUIRE(zw.open(zipPath.string()));
     const auto add = [&](const std::string &rel, const std::string &data) {
         REQUIRE(zw.addFile(rel, data.data(), data.size()));
     };
-    add("eve-sdk/android/share/eve/TARGET_PLATFORM", "android\n");
-    add("eve-sdk/android/share/eve/VERSION", ver + "\n");
-    add("eve-sdk/android/lib/libmain.so", "fake so");
-    add("eve-sdk/android/lib/libSDL2.so", "fake so");
-    add("eve-sdk/android/platform/apk/template.txt", "apk template");
-    add("eve-sdk/android/platform/game-shell/config.nut", "width=800\n");
+    const std::string root = "eve-sdk/" + platform + "/";
+    add(root + "share/eve/TARGET_PLATFORM", platform + "\n");
+    add(root + "share/eve/VERSION", ver + "\n");
+    if (platform == "ios") {
+        add(root + "bin/eve.app/eve", "simulated device executable");
+    } else {
+        add(root + "lib/libmain.so", "fake so");
+        add(root + "lib/libSDL2.so", "fake so");
+        add(root + "platform/apk/template.txt", "apk template");
+        add(root + "platform/game-shell/config.nut", "width=800\n");
+    }
     REQUIRE(zw.finish());
 }
 
@@ -1851,6 +1857,50 @@ TEST_CASE("cmdline.getAndroidInstallsEveSdkFromRelease") {
     std::filesystem::remove_all(rel, ec);
     std::filesystem::remove_all(tools, ec);
     std::filesystem::remove_all(installRoot, ec);
+}
+
+TEST_CASE("cmdline.getIosInstallsAndReusesSdkFromRelease") {
+    const std::string tag     = eve::cmd::sdk::sdkVersionTag();
+    const auto        release = tempDir("eve_ut_cmdline_ios_release");
+    const auto        archive = release / ("eve-sdk-ios-" + tag + ".zip");
+    writeFakeEveSdkZip(archive, sdkVersionNoV(), "ios");
+    writeSha256Sums(release, archive, true);
+    const auto     root = tempDir("eve_ut_cmdline_ios_install");
+    ScopedEnv      baseEnv("EVE_SDK_BASE_URL", fileUrl(release));
+    ScopedEnv      tagEnv("EVE_SDK_TAG", tag);
+    ScopedEnv      rootEnv("EVE_SDK_INSTALL_ROOT", root.string());
+    CaptureStreams capture;
+    REQUIRE(runCli({"eve", "get", "ios"}) == 0);
+    REQUIRE(std::filesystem::is_regular_file(root / "ios/bin/eve.app/eve"));
+    std::ifstream platformMarker(root / "ios/share/eve/TARGET_PLATFORM");
+    std::string   targetPlatform;
+    REQUIRE(static_cast<bool>(std::getline(platformMarker, targetPlatform)));
+    REQUIRE(targetPlatform == "ios");
+    REQUIRE(!std::filesystem::exists(root / "android"));
+    std::error_code error;
+    std::filesystem::remove_all(release, error);
+    REQUIRE(runCli({"eve", "get", "ios"}) == 0);
+    REQUIRE(capture.out().find("already installed") != std::string::npos);
+    std::filesystem::remove_all(root, error);
+}
+
+TEST_CASE("cmdline.getIosRejectsChecksumMismatch") {
+    const std::string tag     = eve::cmd::sdk::sdkVersionTag();
+    const auto        release = tempDir("eve_ut_cmdline_ios_bad_release");
+    const auto        archive = release / ("eve-sdk-ios-" + tag + ".zip");
+    writeFakeEveSdkZip(archive, sdkVersionNoV(), "ios");
+    writeSha256Sums(release, archive, false);
+    const auto     root = tempDir("eve_ut_cmdline_ios_bad_install");
+    ScopedEnv      baseEnv("EVE_SDK_BASE_URL", fileUrl(release));
+    ScopedEnv      tagEnv("EVE_SDK_TAG", tag);
+    ScopedEnv      rootEnv("EVE_SDK_INSTALL_ROOT", root.string());
+    CaptureStreams capture;
+    REQUIRE(runCli({"eve", "get", "ios"}) == 3);
+    REQUIRE(capture.all().find("SHA-256 verification failed") != std::string::npos);
+    REQUIRE(!std::filesystem::exists(root / "ios"));
+    std::error_code error;
+    std::filesystem::remove_all(release, error);
+    std::filesystem::remove_all(root, error);
 }
 
 TEST_CASE("cmdline.getAndroidChecksumMismatchFails") {
