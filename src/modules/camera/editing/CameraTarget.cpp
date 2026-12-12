@@ -1,6 +1,7 @@
 #include "camera/editing/CameraTarget.h"
 
 #include "common/ValueRead.h"
+#include "camera/CameraController.h"
 
 #include <algorithm>
 #include <cmath>
@@ -42,9 +43,13 @@ bool modeValid(const std::string& value) {
     return value == "follow" || value == "orbit" || value == "topdown" || value == "ortho" || value == "firstperson" ||
            value == "cinematic";
 }
-bool propertyValid(const std::string& value){return value=="fov"||value=="radius"||value=="smooth"||value=="compositionX"||value=="compositionY";}
+bool propertyValid(const std::string& value) { return camera::CameraController::isTimelineFloatProperty(value); }
 EditorValue rigValue(const CameraRigValue& r){return EditorValue::Object{{"id",r.id.value()},{"name",r.name},{"mode",r.mode},{"priority",int64_t{r.priority}},{"enabled",r.enabled},{"target",vec3(r.target)},{"offset",vec3(r.offset)},{"lookAhead",vec3(r.lookAhead)},{"composition",vec2(r.composition)},{"radius",r.radius},{"azimuth",r.azimuth},{"elevation",r.elevation},{"yaw",r.yaw},{"pitch",r.pitch},{"fov",r.fov},{"smooth",r.smooth},{"maxSpeed",r.maxSpeed}};}
-EditorValue keyValue(const CameraTimelineKeyValue& k){return EditorValue::Object{{"id",k.id.value()},{"kind",k.kind},{"time",k.time},{"rig",k.rig.value()},{"blend",k.blend},{"property",k.property},{"value",k.value},{"name",k.name},{"data",k.data}};}
+EditorValue keyValue(const CameraTimelineKeyValue& k) {
+    return EditorValue::Object{
+        {"id", k.id.value()},     {"kind", k.kind},   {"time", k.time}, {"rig", k.rig.value()}, {"blend", k.blend},
+        {"property", k.property}, {"value", k.value}, {"name", k.name}, {"data", k.data},       {"curve", k.curve}};
+}
 Result<CameraRigValue> parseRig(const EditorValue& value) {
     CameraRigValue r;
     const auto *   id = field(value, "id"), *name = field(value, "name"), *mode = field(value, "mode"),
@@ -96,6 +101,13 @@ Result<CameraTimelineKeyValue> parseKey(const EditorValue& value) {
     k.property           = *properties;
     k.name               = *names;
     k.data               = *datas;
+    if (const auto* curve = field(value, "curve")) {
+        const auto* name = curve->getIf<std::string>();
+        if (!name || !camera::CameraController::isBlendCurve(*name))
+            return eve::editing::failed<CameraTimelineKeyValue>(
+                EditorStatus::Rejected, RuleId("editor.camera.cut-curve"), "Camera cut blend curve is invalid");
+        k.curve = *name;
+    }
     float*      values[] = {&k.time, &k.blend, &k.value};
     const char* fields[] = {"time", "blend", "value"};
     for (int i = 0; i < 3; ++i) {
@@ -206,6 +218,20 @@ Result<DomainOperation> CameraDocumentTarget::makeReset(const SelectionSnapshot&
 Result<DomainOperation> CameraDocumentTarget::makeCreateRig(const CameraRigValue& rig)const{if(rig.id.empty()||std::any_of(rigs_.begin(),rigs_.end(),[&](const auto& v){return v.id==rig.id||v.name==rig.name;}))return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.camera.rig-id"), "Camera rig ID and name must be unique");auto candidate=*this;candidate.rigs_.push_back(rig);if(errors(candidate.validate()))return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.camera.rig"), "Camera rig is invalid");return replacement(candidate.contentValue());}
 Result<DomainOperation> CameraDocumentTarget::makeDeleteRig(const ObjectId& id)const{if(std::none_of(rigs_.begin(),rigs_.end(),[&](const auto& r){return r.id==id;}))return eve::editing::failed<DomainOperation>(EditorStatus::NotFound, RuleId("editor.camera.rig"), "Camera rig does not exist");if(std::any_of(keys_.begin(),keys_.end(),[&](const auto& k){return k.kind=="cut"&&k.rig==id;}))return eve::editing::failed<DomainOperation>(EditorStatus::Conflict, RuleId("editor.camera.rig-reference"), "Timeline cuts still reference this rig");auto candidate=*this;std::erase_if(candidate.rigs_,[&](const auto& r){return r.id==id;});return replacement(candidate.contentValue());}
 Result<DomainOperation> CameraDocumentTarget::makeCreateKey(const CameraTimelineKeyValue& key)const{if(key.id.empty()||std::any_of(keys_.begin(),keys_.end(),[&](const auto& v){return v.id==key.id;}))return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.camera.key-id"), "Camera key ID must be unique");auto candidate=*this;candidate.keys_.push_back(key);if(errors(candidate.validate()))return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.camera.key"), "Camera timeline key is invalid");return replacement(candidate.contentValue());}
+Result<DomainOperation> CameraDocumentTarget::makeUpdateKey(const CameraTimelineKeyValue& key) const {
+    auto       candidate = *this;
+    const auto found     = std::find_if(candidate.keys_.begin(), candidate.keys_.end(),
+                                        [&](const auto& current) { return current.id == key.id; });
+    if (found == candidate.keys_.end())
+        return eve::editing::failed<DomainOperation>(EditorStatus::NotFound, RuleId("editor.camera.key"),
+                                                     "Camera key does not exist");
+    *found = key;
+    if (errors(candidate.validate()))
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.camera.key"),
+                                                     "Camera key is invalid");
+    return replacement(candidate.contentValue(), "timeline." + key.id.value());
+}
+
 Result<DomainOperation> CameraDocumentTarget::makeDeleteKey(const ObjectId& id)const{if(std::none_of(keys_.begin(),keys_.end(),[&](const auto& k){return k.id==id;}))return eve::editing::failed<DomainOperation>(EditorStatus::NotFound, RuleId("editor.camera.key"), "Camera key does not exist");auto candidate=*this;std::erase_if(candidate.keys_,[&](const auto& k){return k.id==id;});return replacement(candidate.contentValue());}
 std::vector<CameraTimelineKeyValue> CameraDocumentTarget::timeline()const{auto out=keys_;std::stable_sort(out.begin(),out.end(),[](const auto& a,const auto& b){return a.time==b.time?a.id.value()<b.id.value():a.time<b.time;});return out;}
 std::vector<EditorDiagnostic> CameraDocumentTarget::validate() const {
@@ -242,6 +268,10 @@ std::vector<EditorDiagnostic> CameraDocumentTarget::validate() const {
             out.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument,
                                                        RuleId("editor.camera.key-range"), DiagnosticSeverity::Error,
                                                        "Camera timeline key is invalid or outside the 24-hour budget"));
+        else if (k.kind == "cut" && !camera::CameraController::isBlendCurve(k.curve))
+            out.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument,
+                                                       RuleId("editor.camera.cut-curve"), DiagnosticSeverity::Error,
+                                                       "Camera cut blend curve is invalid"));
         else if (k.kind == "cut" && !ids.contains(k.rig.value()))
             out.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument,
                                                        RuleId("editor.camera.cut-rig"), DiagnosticSeverity::Error,
@@ -315,7 +345,35 @@ Result<void> CameraDocumentTarget::loadSnapshot(const EditorValue& snapshot) {
     return result;
 }
 
-Result<CameraPreviewPose> CameraPreview::evaluate(const CameraDocumentTarget& document,float time)const{if(!finite(time)||time<0||time>86400)return eve::editing::failed<CameraPreviewPose>(EditorStatus::Rejected, RuleId("editor.camera.preview-time"), "Camera preview time is outside the 24-hour budget");const auto diagnostics=document.validate();if(errors(diagnostics))return eve::editing::failed<CameraPreviewPose>(EditorStatus::Rejected, RuleId("editor.camera.preview-invalid"), "Camera document is invalid");if(document.rigs().empty())return eve::editing::failed<CameraPreviewPose>(EditorStatus::NotFound, RuleId("editor.camera.preview-rig"), "Camera preview has no rig");const auto keys=document.timeline();const CameraRigValue* rig=nullptr;for(const auto& key:keys)if(key.time<=time&&key.kind=="cut"){const auto found=std::find_if(document.rigs().begin(),document.rigs().end(),[&](const auto& r){return r.id==key.rig&&r.enabled;});if(found!=document.rigs().end())rig=&*found;}if(!rig){const auto found=std::max_element(document.rigs().begin(),document.rigs().end(),[](const auto& a,const auto& b){if(a.enabled!=b.enabled)return !a.enabled;return a.priority<b.priority;});rig=&*found;}auto sample=[&](const std::string& property,float fallback){const CameraTimelineKeyValue* before=nullptr,*after=nullptr;for(const auto& key:keys){if(key.kind!="float"||key.property!=property)continue;if(key.time<=time)before=&key;else{after=&key;break;}}if(!before)return after?after->value:fallback;if(!after||after->time<=before->time)return before->value;const float alpha=(time-before->time)/(after->time-before->time);return glm::mix(before->value,after->value,alpha);};CameraPreviewPose pose;pose.rig=rig->id;pose.target=rig->target+rig->lookAhead;const float radius=std::max(.01f,sample("radius",rig->radius));const float az=glm::radians(rig->azimuth),el=glm::radians(rig->elevation),yaw=glm::radians(rig->yaw),pitch=glm::radians(rig->pitch);if(rig->mode=="follow")pose.eye=rig->target+rig->offset;else if(rig->mode=="orbit")pose.eye=rig->target+glm::vec3(std::cos(el)*std::sin(az),std::sin(el),std::cos(el)*std::cos(az))*radius;else if(rig->mode=="topdown")pose.eye=rig->target+glm::vec3(0,radius,0);else if(rig->mode=="firstperson"){pose.eye=rig->target;pose.target=pose.eye+glm::vec3(std::cos(pitch)*std::sin(yaw),std::sin(pitch),-std::cos(pitch)*std::cos(yaw));}else pose.eye=rig->target+rig->offset;pose.fov=glm::clamp(sample("fov",rig->fov),1.f,179.f);return eve::editing::applied<CameraPreviewPose>(pose);}
+Result<CameraPreviewPose> CameraPreview::evaluate(const CameraDocumentTarget& document, float time) const {
+    if (!finite(time) || time < 0 || time > 86400)
+        return eve::editing::failed<CameraPreviewPose>(EditorStatus::Rejected, RuleId("editor.camera.preview-time"),
+                                                       "Camera preview time is outside the 24-hour budget");
+
+    CameraDocumentRuntime runtime;
+    const auto            published = runtime.publish(document, nullptr);
+    if (!published.ok()) return Result<CameraPreviewPose>::failure(published.status());
+
+    const CameraRigValue* initial = nullptr;
+    for (const auto& rig : document.rigs())
+        if (rig.enabled && (!initial || rig.priority > initial->priority)) initial = &rig;
+    if (!initial)
+        return eve::editing::failed<CameraPreviewPose>(EditorStatus::NotFound, RuleId("editor.camera.preview-rig"),
+                                                       "Camera preview has no enabled rig");
+
+    auto& controller = *runtime.controller();
+    controller.activateRig(initial->id.value(), 0.f);
+    controller.seekTimeline(time);
+    controller.snap();
+    const auto        framing = controller.captureDebugState();
+    CameraPreviewPose pose;
+    pose.rig         = ObjectId(framing.activeRig);
+    pose.eye         = framing.eye;
+    pose.target      = framing.look;
+    pose.fov         = framing.fov;
+    pose.blendWeight = framing.blendWeight;
+    return eve::editing::applied<CameraPreviewPose>(pose);
+}
 Result<EditorGizmoSnapshot> CameraPreview::gizmo(const CameraDocumentTarget& document,float time)const{auto sampled=evaluate(document,time);if(!sampled.ok()) return Result<EditorGizmoSnapshot>::failure(sampled.status());const auto& pose=sampled.value();const glm::vec3 delta=pose.target-pose.eye;const float length=glm::length(delta);const glm::vec3 direction=length>1e-6f?delta/length:glm::vec3(0,0,-1);EditorGizmoSnapshot snapshot;snapshot.status=EditorStatus::Applied;snapshot.target=document.targetId().value();snapshot.targetRevision=document.revision();EditorGizmoPrimitive camera;camera.id="camera";camera.kind="camera";camera.position={pose.eye.x,pose.eye.y,pose.eye.z};camera.direction={direction.x,direction.y,direction.z};camera.length=length;camera.color={0.2,0.8,1,1};snapshot.primitives.push_back(camera);EditorGizmoPrimitive target;target.id="target";target.kind="point";target.position={pose.target.x,pose.target.y,pose.target.z};target.radius=.15;target.color={1,.7,.1,1};snapshot.primitives.push_back(target);EditorGizmoPrimitive frustum;frustum.id="frustum";frustum.kind="frustum";frustum.position=camera.position;frustum.direction=camera.direction;frustum.length=1;frustum.radius=std::tan(glm::radians(pose.fov*.5f));frustum.color={.2,.8,1,.6};snapshot.primitives.push_back(frustum);return eve::editing::applied<EditorGizmoSnapshot>(std::move(snapshot));}
 
 } // namespace eve::camera_editing

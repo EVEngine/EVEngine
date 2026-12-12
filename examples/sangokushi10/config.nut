@@ -18,7 +18,6 @@ config = {
         "production",
         "orders",
         "transaction",
-        "statepatch",
         "effects",
         "game_event",
         "math"

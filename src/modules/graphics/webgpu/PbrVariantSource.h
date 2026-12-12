@@ -31,10 +31,12 @@ struct PbrSpecializedSources {
 /**
  * @brief Specialize the generated WGSL for the resource reachability encoded by a checked plan.
  * @param gbuffer Select the five-attachment material evaluation variant instead of forward lighting.
+ * @param decals Include the forward-only decal layer and receiver depth bindings.
  * @param plan Plan returned by planPbrVariant for the same immutable draw snapshot.
  * @return Owning stages whose static texture declarations match the reachable resource set.
  */
 [[nodiscard]] EVENGINE_API_BACKENDS PbrSpecializedSources specializePbrVariantSources(const PbrVariantPlan& plan,
-                                                                                      bool gbuffer = false);
+                                                                                      bool gbuffer = false,
+                                                                                      bool decals = false);
 
 }  // namespace eve::graphics::webgpu

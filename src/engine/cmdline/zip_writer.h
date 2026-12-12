@@ -8,6 +8,7 @@
 
 #include "common/Result.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -264,11 +265,19 @@ private:
     // Exclude our output, but never silently omit a source because traversal or reading failed.
     const auto            outAbs = fs::absolute(outArchive).lexically_normal();
     std::vector<fs::path> files;
-    for (const auto& entry : fs::recursive_directory_iterator(gameDir)) {
-        if (!entry.is_regular_file()) continue;
-        if (fs::absolute(entry.path()).lexically_normal() == outAbs) continue;
-        files.push_back(entry.path());
+    for (auto it = fs::recursive_directory_iterator(gameDir); it != fs::recursive_directory_iterator(); ++it) {
+        const auto relative = it->path().lexically_relative(gameDir);
+        if (!relative.empty() && *relative.begin() == ".eve") {
+            if (it->is_directory()) it.disable_recursion_pending();
+            continue;
+        }
+        if (relative == "eve-project.json" || relative == "eve-plugins.lock" || relative == "steam_appid.txt") continue;
+        if (!it->is_regular_file() || fs::absolute(it->path()).lexically_normal() == outAbs) continue;
+        files.push_back(it->path());
     }
+    std::sort(files.begin(), files.end(), [&](const auto& left, const auto& right) {
+        return left.lexically_relative(gameDir).generic_string() < right.lexically_relative(gameDir).generic_string();
+    });
     constexpr size_t maxEntries = std::numeric_limits<uint16_t>::max() - 1u;
     if (files.size() > maxEntries || generatedEntries.size() > maxEntries - files.size())
         return failure(DiagnosticCode::Unsupported, "archive entry count requires ZIP64", outArchive);

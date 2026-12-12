@@ -1032,7 +1032,8 @@ public:
                                  Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                                  float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f,
                                  float metallic = 0.f, float tintA = 1.f,
-                                 const TemporalSurfaceMotion &temporal = {}) = 0;
+                                 const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) = 0;
     /**
      * @brief GBuffer fill with alpha-cutout discard (card/billboard geometry such as
      * sprite-stack slices): same outputs as drawMeshGBuffer, but transparent
@@ -1046,7 +1047,8 @@ public:
                                       Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f,
                                       float tintB = 1.f, float motionX = 0.f, float motionY = 0.f,
                                       float roughness = 0.45f, float metallic = 0.f, float tintA = 1.f,
-                                      const TemporalSurfaceMotion &temporal = {}) = 0;
+                                      const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) = 0;
     /** @brief Ends g buffer pass. */
     virtual void endGBufferPass() = 0;
 
@@ -1404,7 +1406,9 @@ public:
                            float emissiveStrength, int blendMode = 0, int projectionMode = 0,
                            float blendSharpness = 4.f, float parallaxScale = 0.f,
                            float parallaxMinLayers = 8.f, float parallaxMaxLayers = 24.f,
-                           float edgeFadeWidth = 0.06f) = 0;
+                           float edgeFadeWidth = 0.06f, uint16_t decalReceiver = 0,
+                           uint8_t decalLayerMask = kAllDecalReceiverLayers, Mesh* patch = nullptr,
+                           Mesh* poseSource = nullptr) = 0;
     /** @brief Ends decal pass. */
     virtual void endDecalPass() = 0;
 

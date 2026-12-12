@@ -378,6 +378,7 @@ install(FILES
     "${CMAKE_BINARY_DIR}/EVEngineConfig.cmake"
     "${CMAKE_BINARY_DIR}/EVEngineConfigVersion.cmake"
     "${CMAKE_SOURCE_DIR}/cmake/EVEnginePlugin.cmake"
+    "${CMAKE_SOURCE_DIR}/cmake/EVEnginePluginPackage.cmake"
     DESTINATION cmake
 )
 
@@ -398,3 +399,23 @@ if(BUILD_PLATFORM STREQUAL "android")
     install(SCRIPT "${CMAKE_BINARY_DIR}/android_sdk_strip.cmake")
 endif()
 
+# Exact compatibility metadata for desktop native platform plugins. Unsupported
+# target families do not advertise a speculative plugin ABI.
+if(BUILD_PLATFORM MATCHES "^(win32|linux|macosx)$")
+    if(BUILD_PLATFORM STREQUAL "win32")
+        set(_eve_plugin_os windows)
+    else()
+        set(_eve_plugin_os "${BUILD_PLATFORM}")
+    endif()
+    if(EVENGINE_TARGET_ARCHITECTURE)
+        set(_eve_plugin_arch "${EVENGINE_TARGET_ARCHITECTURE}")
+    elseif(EVENGINE_NATIVE_ARM64 OR CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+        set(_eve_plugin_arch arm64)
+    else()
+        set(_eve_plugin_arch x86_64)
+    endif()
+    install(CODE "set(EVE_PLUGIN_OS \"${_eve_plugin_os}\")
+        set(EVE_PLUGIN_ARCH \"${_eve_plugin_arch}\")
+        set(EVE_PLUGIN_CONFIG \"\${CMAKE_INSTALL_CONFIG_NAME}\")")
+    install(SCRIPT "${CMAKE_SOURCE_DIR}/cmake/sdk/plugin_identity.cmake")
+endif()

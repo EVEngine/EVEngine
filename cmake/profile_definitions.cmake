@@ -22,6 +22,6 @@ set(EVE_PROFILE_headless_SEEDS common data platform_event timer pixelworld)
 set(EVE_PROFILE_headless_CORE_KIND headless)
 set(EVE_PROFILE_server_SEEDS
     common data platform_event timer network authority definitions effects emergence
-    game_event orders schema social statepatch tags transaction economy attributes
+    game_event orders schema social tags transaction economy attributes
     sensing spatial action settlement tactics pixelworld)
 set(EVE_PROFILE_server_CORE_KIND server)

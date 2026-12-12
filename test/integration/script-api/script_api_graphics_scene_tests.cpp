@@ -20,9 +20,9 @@
     "sensing",
     "settlement",
     "social",
-    "statepatch",
     "tactics",
-    "tags"
+    "tags",
+    "transaction"
   ],
   "origins": [
     "runtime.cpp",
@@ -3348,7 +3348,7 @@ TEST_CASE("property_access.refresh_survives_schema_rebuild_and_owner_destruction
 #include "orders/CommandQueue.h"
 #include "procgen/Procgen.h"
 #include "production/Production.h"
-#include "statepatch/StatePatch.h"
+#include "transaction/StatePatch.h"
 // script_ownership.cpp
 namespace test_script_ownership {
 /**
@@ -3401,7 +3401,7 @@ TEST_CASE("scriptOwnership.procgenAndStateModulesOwnedBindings") {
         local context = procgen.beginSystem("ownership_probe", 7);
         local production = eve.Production().newWorkQueue();
         local authority = eve.Authority().newStore();
-        local statepatch = eve.StatePatch().newStore();
+        local statepatch = eve.Transaction().newStateStore();
         local decision = eve.Decision().newContext();
         local pointSet = procgen.newPointSet();
         local output = procgen.newOutput();
@@ -4390,8 +4390,9 @@ TEST_CASE("statepatch.script.batchConflictQueryAndSnapshot") {
     eve::ModuleManager::expose(vm);
     vm.run(vm.compileSource(R"(
         result <- "fail";
-        local module = eve.StatePatch();
-        local storeResult = module.newStore();
+        if ("StatePatch" in eve) throw "unexpected standalone StatePatch module";
+        local module = eve.Transaction();
+        local storeResult = module.newStateStore();
         local store = storeResult.ok ? storeResult.value : null;
         local firstResult = store != null ? store.newBatch() : { ok = false };
         local first = firstResult.ok ? firstResult.value : null;
@@ -4403,7 +4404,7 @@ TEST_CASE("statepatch.script.batchConflictQueryAndSnapshot") {
                 conflict.setExpected("actor-1", "rank", "4", "2").ok &&
                 !store.commit(conflict).ok && conflict.result().errorAt(0).getCode() == "conflict" &&
                 !store.has("actor-2", "rank")) {
-                local copyResult = module.newStore();
+                local copyResult = module.newStateStore();
                 local copy = copyResult.ok ? copyResult.value : null;
                 local restoredResult = copy != null ? copy.restoreJson(store.snapshotJson()) : { ok = false };
                 if (copy != null && restoredResult.ok && copy.queryKeys("actor-1") == 2)

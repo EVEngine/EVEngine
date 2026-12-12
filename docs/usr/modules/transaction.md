@@ -4,6 +4,9 @@
 它们不会看到字符串 `debit` 就自动扣款，也不会自动执行任意游戏回调。
 真正的跨域原子操作由拥有参与者的领域入口或 C++ Coordinator 管理。
 
+脚本自有的 JSON 事实可以通过 `eve.Transaction().newStateStore()` 批量提交与恢复。
+参见[事务状态仓库](transaction/state-store.md)。
+
 ## 任务一：建立并验证一份计划
 
 初始化或显式命令处理中执行，配置需 transaction。

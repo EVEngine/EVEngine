@@ -50,3 +50,41 @@ usage grows with reloads. Windows also retains `.eve-<pid>-<serial>-<library>`
 copies until the host exits; they can then be deleted. See the
 [plugin lifecycle contract](../../docs/usr/modules/plugins.md) for state,
 cross-generation objects, external services and binding restrictions.
+
+## Project-plugin package preparation (experimental)
+
+A newly installed desktop SDK also contains an exact `PLUGIN_SDK.json` identity.
+To prepare a verified local package with that SDK:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DEVEngine_DIR=/path/to/matching-release-sdk/cmake -DHELLO_PACKAGE_PLUGIN=ON
+cmake --build build --target hello_plugin_package
+/path/to/matching-sdk/bin/eve plugin add --project /path/to/game \
+  --sdk /path/to/matching-sdk --from build/hello_plugin-package/Release
+/path/to/matching-sdk/bin/eve plugin doctor --project /path/to/game --sdk /path/to/matching-sdk
+```
+
+The installed SDK executable discovers its own SDK directory. After installation:
+
+```sh
+/path/to/matching-sdk/bin/eve run /path/to/game
+/path/to/matching-sdk/bin/eve package /path/to/game --output /path/to/player
+```
+
+This example packages a `SESSION` plugin. Its `eve_platform_plugin_v1` factory
+owns a session that starts before the script VM, attaches by generation handle,
+pumps before gameplay (including pauses), and stops before VM destruction.
+`eve.HelloPlugin()` exposes readiness, pump count and attachment count for the
+example; the session holds no script VM pointer. Script soft reload keeps the
+session alive. The package command copies verified plugins beside the player,
+runs 30 acceptance frames and rechecks integrity before publishing.
+
+Project-managed images stay resident until process exit and support read-only
+plugin directories. Manual `loadPlugin`/`reloadPlugin` remains a separate explicit
+development workflow; do not mix it with project ownership of the same image.
+
+A complete SDK consumer check is available as
+`scripts/verify_project_plugins.py --sdk <sdk> --work <new-directory>` in the engine
+repository. It exercises native loading, pause pumping, soft reload, packaging,
+read-only player startup and isolated lifecycle failure cases.

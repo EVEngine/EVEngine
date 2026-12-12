@@ -36,19 +36,21 @@
 #include "animation/SpriteClip.h"
 #include "animation/SpriteSheet.h"
 
-#include "common/Exception.h"
-#include "common/Profile.h"
-#include "graphics/Graphics.h"
-#include "graphics/Texture.h"
-#include "graphics/Mesh.h"
-#include "image/Image.h"
-#include "image/ImageData.h"
-#include "data/DataModule.h"
-#include "data/JsonDocument.h"
-#include "filesystem/Filesystem.h"
-#include "filesystem/FileData.h"
 #include <Poco/JSON/Array.h>
 #include <Poco/JSON/Object.h>
+#include "common/Exception.h"
+#include "common/Profile.h"
+#include "common/SquirrelBindContext.h"
+#include "common/Value.h"
+#include "data/DataModule.h"
+#include "data/JsonDocument.h"
+#include "filesystem/FileData.h"
+#include "filesystem/Filesystem.h"
+#include "graphics/Graphics.h"
+#include "graphics/Mesh.h"
+#include "graphics/Texture.h"
+#include "image/Image.h"
+#include "image/ImageData.h"
 
 #include <algorithm>
 #include <cmath>
@@ -58,6 +60,7 @@
 namespace eve::animation {
 
 namespace {
+
 
 void copyFloatArray(ssq::Array arr, std::vector<float> &out) {
     const size_t n = arr.size();
@@ -762,6 +765,30 @@ void Animation::expose(ssq::Table &table) {
 
     exposeAnimClipBindings(table);
 
+    auto ikGoal = table.addClass("AnimIKGoal", ssq::Class::Ctor<AnimIKGoal()>());
+    ikGoal.addVar("spaceBone", &AnimIKGoal::spaceBone);
+    ikGoal.addVar("x", &AnimIKGoal::x);
+    ikGoal.addVar("y", &AnimIKGoal::y);
+    ikGoal.addVar("z", &AnimIKGoal::z);
+    ikGoal.addVar("qx", &AnimIKGoal::qx);
+    ikGoal.addVar("qy", &AnimIKGoal::qy);
+    ikGoal.addVar("qz", &AnimIKGoal::qz);
+    ikGoal.addVar("qw", &AnimIKGoal::qw);
+    ikGoal.addVar("positionWeight", &AnimIKGoal::positionWeight);
+    ikGoal.addVar("rotationWeight", &AnimIKGoal::rotationWeight);
+
+    auto ikOptions = table.addClass("AnimTwoBoneIKOptions", ssq::Class::Ctor<AnimTwoBoneIKOptions()>());
+    ikOptions.addVar("usePole", &AnimTwoBoneIKOptions::usePole);
+    ikOptions.addVar("poleX", &AnimTwoBoneIKOptions::poleX);
+    ikOptions.addVar("poleY", &AnimTwoBoneIKOptions::poleY);
+    ikOptions.addVar("poleZ", &AnimTwoBoneIKOptions::poleZ);
+    ikOptions.addVar("startStretchRatio", &AnimTwoBoneIKOptions::startStretchRatio);
+    ikOptions.addVar("maxStretchRatio", &AnimTwoBoneIKOptions::maxStretchRatio);
+
+    auto fabrikOptions = table.addClass("AnimFabrikOptions", ssq::Class::Ctor<AnimFabrikOptions()>());
+    fabrikOptions.addVar("iterations", &AnimFabrikOptions::iterations);
+    fabrikOptions.addVar("tolerance", &AnimFabrikOptions::tolerance);
+
     auto pose = table.addClass<AnimPose>(
         "AnimPose", std::function<AnimPose *()>([]() -> AnimPose * { return nullptr; }), true);
     pose.addFunc("resize", &AnimPose::resize);
@@ -782,6 +809,7 @@ void Animation::expose(ssq::Table &table) {
     pose.addFunc("getLocalScaleX", &AnimPose::getLocalScaleX);
     pose.addFunc("getLocalScaleY", &AnimPose::getLocalScaleY);
     pose.addFunc("getLocalScaleZ", &AnimPose::getLocalScaleZ);
+    pose.addFunc("hasCurrentWorld", [](const AnimPose *self) { return self->hasCurrentWorld(); });
     pose.addFunc("computeWorld", &AnimPose::computeWorld);
     pose.addFunc("aimBone", &AnimPose::aimBone);
     pose.addFunc("solveTwoBoneIK", &AnimPose::solveTwoBoneIK);
@@ -811,6 +839,8 @@ void Animation::expose(ssq::Table &table) {
     constraints.addFunc("getSkeleton", &AnimConstraintStack::getSkeleton);
     constraints.addFunc("addAim", &AnimConstraintStack::addAim);
     constraints.addFunc("addTwoBoneIK", &AnimConstraintStack::addTwoBoneIK);
+    constraints.addFunc("addTwoBoneIKGoal", &AnimConstraintStack::addTwoBoneIKGoal);
+    constraints.addFunc("addFabrikGoal", &AnimConstraintStack::addFabrikGoal);
     constraints.addFunc("addFootIK", &AnimConstraintStack::addFootIK);
     constraints.addFunc("apply", &AnimConstraintStack::apply);
 
@@ -885,7 +915,9 @@ void Animation::expose(ssq::Table &table) {
     lattice.addFunc("getPointOffsetX", &AnimLattice::getPointOffsetX);
     lattice.addFunc("getPointOffsetY", &AnimLattice::getPointOffsetY);
     lattice.addFunc("getPointOffsetZ", &AnimLattice::getPointOffsetZ);
+#if defined(EVE_ANIMATION_MODEL3D)
     lattice.addFunc("bindModel", &AnimLattice::bindModel);
+#endif
     lattice.addFunc("bindPositionsFromArray",
                     std::function<void(AnimLattice *, ssq::Array)>(bindPositionsFromArray));
     lattice.addFunc("clearBind", &AnimLattice::clearBind);
@@ -921,6 +953,43 @@ void Animation::expose(ssq::Table &table) {
     graph.addFunc("addAdditive", &AnimGraph::addAdditive);
     graph.addFunc("addLayer", &AnimGraph::addLayer);
     graph.addFunc("addOneShot", &AnimGraph::addOneShot);
+    const script::BindContext graphBind{table.getHandle(), "animation.graph"};
+    graph.addFunc("addFullBodyIK", [graphBind](AnimGraph *self, int child, int root, const std::string &rootMode,
+                                               int iterations, float maxRootOffset) {
+        AnimFullBodyOptions options;
+        if (rootMode == "fixed")
+            options.rootMode = AnimIKRootMode::Fixed;
+        else if (rootMode == "rotationOnly")
+            options.rootMode = AnimIKRootMode::RotationOnly;
+        else if (rootMode == "free")
+            options.rootMode = AnimIKRootMode::Free;
+        else
+            return graphBind.failInvalid("unknown Full Body IK root mode");
+        options.iterations    = iterations;
+        options.maxRootOffset = maxRootOffset;
+        return script::projectResult(graphBind.vm(), self->addFullBodyIK(child, root, options),
+                                     [](int node) { return Value(std::int64_t(node)); });
+    });
+    graph.addFunc(
+        "setFullBodyIKGoal", [graphBind](AnimGraph *self, int node, int bone, const AnimIKGoal *goal, float influence) {
+            if (!goal) return graphBind.failInvalid("Full Body IK goal is required");
+            return script::projectResult(graphBind.vm(), self->setFullBodyIKGoal(node, bone, *goal, influence));
+        });
+    graph.addFunc("clearFullBodyIKGoals", [graphBind](AnimGraph *self, int node) {
+        return script::projectResult(graphBind.vm(), self->clearFullBodyIKGoals(node));
+    });
+    graph.addFunc("getFullBodyIKReport", [graphBind](AnimGraph *self, int node) {
+        return script::projectResult(graphBind.vm(), self->getFullBodyIKReport(node), [](AnimFullBodyReport report) {
+            auto goals = Value::array({});
+            for (const auto &goal : report.goals)
+                goals.pushBack(Value::object({{"bone", std::int64_t(goal.bone)},
+                                              {"positionError", goal.positionError},
+                                              {"rotationErrorRadians", goal.rotationErrorRadians}}));
+            return Value::object({{"iterations", std::int64_t(report.iterations)},
+                                  {"converged", report.converged},
+                                  {"goals", std::move(goals)}});
+        });
+    });
     graph.addFunc("addBlendSpace1D", &AnimGraph::addBlendSpace1D);
     graph.addFunc("addBlendSpace2D", &AnimGraph::addBlendSpace2D);
     graph.addFunc("addBlendSpace1DPoint", &AnimGraph::addBlendSpace1DPoint);
@@ -941,41 +1010,7 @@ void Animation::expose(ssq::Table &table) {
     graph.addFunc("getPose", &AnimGraph::getPose);
     graph.addFunc("update", &AnimGraph::update);
 
-    auto mask = table.addClass<AnimBoneMask>(
-        "AnimBoneMask", std::function<AnimBoneMask*()>([]() -> AnimBoneMask* { return nullptr; }), true);
-    mask.addFunc("setAll", &AnimBoneMask::setAll);
-    mask.addFunc("setBoneWeight", &AnimBoneMask::setBoneWeight);
-    mask.addFunc("setBoneWeightByName", &AnimBoneMask::setBoneWeightByName);
-    mask.addFunc("setBoneAndChildren", &AnimBoneMask::setBoneAndChildren);
-    mask.addFunc("getBoneWeight", &AnimBoneMask::getBoneWeight);
-    mask.addFunc("getBoneCount", &AnimBoneMask::getBoneCount);
-
-    auto mixer = table.addClass<AnimLayerMixer>(
-        "AnimLayerMixer", std::function<AnimLayerMixer*()>([]() -> AnimLayerMixer* { return nullptr; }), true);
-    mixer.addFunc("setBasePlayer", &AnimLayerMixer::setBasePlayer);
-    mixer.addFunc("setBaseGraph", &AnimLayerMixer::setBaseGraph);
-    mixer.addFunc("setBaseStateMachine", &AnimLayerMixer::setBaseStateMachine);
-    mixer.addFunc("getBasePlayer", &AnimLayerMixer::getBasePlayer);
-    mixer.addFunc("addLayer", &AnimLayerMixer::addLayer);
-    mixer.addFunc("addGraphLayer", &AnimLayerMixer::addGraphLayer);
-    mixer.addFunc("addStateMachineLayer", &AnimLayerMixer::addStateMachineLayer);
-    mixer.addFunc("removeLayer", &AnimLayerMixer::removeLayer);
-    mixer.addFunc("setLayerWeight", &AnimLayerMixer::setLayerWeight);
-    mixer.addFunc("setLayerEnabled", &AnimLayerMixer::setLayerEnabled);
-    mixer.addFunc("setLayerAdditiveReference", &AnimLayerMixer::setLayerAdditiveReferenceCompat);
-    mixer.addFunc("getLayerCount", &AnimLayerMixer::getLayerCount);
-    mixer.addFunc("getLayerName", &AnimLayerMixer::getLayerName);
-    mixer.addFunc("getLayerWeight", &AnimLayerMixer::getLayerWeight);
-    mixer.addFunc("getLayerEnabled", &AnimLayerMixer::getLayerEnabled);
-    mixer.addFunc("getLayerMode", &AnimLayerMixer::getLayerMode);
-    mixer.addFunc("getLayerAdditiveReference", &AnimLayerMixer::getLayerAdditiveReference);
-    mixer.addFunc("update", &AnimLayerMixer::update);
-    mixer.addFunc("getPose", &AnimLayerMixer::getPose);
-    mixer.addFunc("getEventCount", &AnimLayerMixer::getEventCount);
-    mixer.addFunc("getEventLayer", &AnimLayerMixer::getEventLayer);
-    mixer.addFunc("getEventName", &AnimLayerMixer::getEventName);
-    mixer.addFunc("getEventPayload", &AnimLayerMixer::getEventPayload);
-    mixer.addFunc("clearEvents", &AnimLayerMixer::clearEvents);
+    exposeAnimLayerMixerBindings(table);
 
     auto sm = table.addClass<AnimStateMachine>(
         "AnimStateMachine",
@@ -983,6 +1018,9 @@ void Animation::expose(ssq::Table &table) {
     sm.addFunc("addState", &AnimStateMachine::addState);
     sm.addFunc("setEntry", &AnimStateMachine::setEntry);
     sm.addFunc("hasState", &AnimStateMachine::hasState);
+    sm.addFunc("getEventCount", &AnimStateMachine::getEventCount);
+    sm.addFunc("getEventName", &AnimStateMachine::getEventName);
+    sm.addFunc("getEventPayload", &AnimStateMachine::getEventPayload);
     sm.addFunc("getCurrentState", &AnimStateMachine::getCurrentState);
     sm.addFunc("getStateCount", &AnimStateMachine::getStateCount);
     sm.addFunc("addTransition", &AnimStateMachine::addTransition);

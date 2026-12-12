@@ -1003,12 +1003,14 @@ public:
     void drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                          Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                          float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                         float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}) override;
+                         float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) override;
     /** @brief Draws mesh g buffer alpha. */
     void drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                               Texture *albedo = nullptr, float tintR = 1.f, float tintG = 1.f, float tintB = 1.f,
                               float motionX = 0.f, float motionY = 0.f, float roughness = 0.45f, float metallic = 0.f,
-                              float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}) override;
+                              float tintA = 1.f, const TemporalSurfaceMotion &temporal = {}, uint16_t decalReceiver = 0,
+                                 uint8_t decalLayer = 0) override;
     /** @brief Ends g buffer pass. */
     void endGBufferPass() override;
 
@@ -1024,7 +1026,9 @@ public:
                    float metalStrength, float emissiveStrength, int blendMode = 0,
                    int projectionMode = 0, float blendSharpness = 4.f,
                    float parallaxScale = 0.f, float parallaxMinLayers = 8.f,
-                   float parallaxMaxLayers = 24.f, float edgeFadeWidth = 0.06f) override;
+                   float parallaxMaxLayers = 24.f, float edgeFadeWidth = 0.06f, uint16_t decalReceiver = 0,
+                           uint8_t decalLayerMask = kAllDecalReceiverLayers, Mesh* patch = nullptr,
+                           Mesh* poseSource = nullptr) override;
     /** @brief Ends decal pass. */
     void endDecalPass() override;
 
@@ -1204,7 +1208,8 @@ private:
     void ensureDecalUnitBox();
     void ensureDecalPlaceholders();
     vkb::BoundSet decalSetFor(DecalSlot &slot, GpuTexture *albedo, GpuTexture *normal,
-                              GpuTexture *params, GpuTexture *depth, GpuTexture *gbNormal);
+                              GpuTexture *params, GpuTexture *depth, GpuTexture *gbNormal, GpuTexture *gbEmissive,
+                              const vkb::GenericBuffer* palette);
     DecalSlot *currentDecalSlot();
     void createSceneColorResources(int width, int height);
     void destroySceneColorResources();
@@ -1235,7 +1240,7 @@ private:
     vk::DescriptorSet skinPassSetFor(GpuTexture *albedo, Mesh3dFrameSlots &fslots);
     bool                    prepareSkinPass(Mesh *mesh, Texture *albedo, const glm::mat4 &mvp, const glm::mat4 &model,
                                             const glm::vec4 &clip, vk::DescriptorSet &set, uint32_t &uboOffset,
-                                            uint32_t temporalIndex = 0);
+                                            uint32_t temporalIndex = 0, float decalReceiver = 0.f);
     void          ensureMesh3dClusteredRing(Mesh3dClusteredFrameSlots &fslots);
     vkb::BoundSet mesh3dClusteredSetFor(GpuTexture *gpuTex, GpuTexture *normalTex,
                                         GpuTexture *envTex, GpuTexture *heightTex,
@@ -1925,7 +1930,7 @@ private:
         vkb::ColorTarget depthColor;
         vkb::ColorTarget albedo;
         vkb::ColorTarget pbrParams;  // RGBA8: metallic, roughness, occlusion, specularFactor
-        vkb::ColorTarget emissive;   // RGB emissive (A unused)
+        vkb::ColorTarget emissive;   // RGB emissive, A = packed decal receiver and layer
         vkb::ColorTarget visID;    // R32G32UI: x = instance, y = pooled index offset
         vkb::ColorTarget visBary;  // R16G16F: barycentric (u, v)
         vkb::DepthTarget depth;
@@ -1985,7 +1990,7 @@ private:
         glm::mat4 model{1.f};
         glm::vec4 uvRect{0.f, 0.f, 1.f, 1.f};
         glm::vec4 fadeParams{1.f, 0.f, 0.f, 0.f};   // fade, normalStrength, roughStrength, metalStrength
-        glm::vec4 extraParams{0.f, 0.f, 0.f, 0.f};  // emissive, blendMode, projectionMode, sharpness
+        glm::vec4 extraParams{0.f, 0.f, 0.f, 0.f};  // emissive, receiverSelection, projectionMode, sharpness
         glm::vec4 surfaceParams{0.f, 8.f, 24.f, 0.06f};  // POM scale/min/max, edge fade width
     };
     static_assert(sizeof(DecalInstanceData) == 128, "DecalInstanceData must be 128 bytes");
@@ -1997,6 +2002,8 @@ private:
     /** @brief Hard cap on decal instances per frame (SSBO capacity). */
     static constexpr size_t kMaxDecalInstances = 512;
     struct DecalDraw {
+        Mesh* patch = nullptr;
+        Mesh* poseSource = nullptr;
         glm::mat4 model{1.f};
         Texture *albedo = nullptr;
         Texture *normal = nullptr;
@@ -2007,7 +2014,7 @@ private:
         float roughnessStrength = 0.f;
         float metalStrength = 0.f;
         float emissiveStrength = 0.f;
-        int blendMode = 0;       // 0 = premultiplied over, 1 = additive (emissive)
+        uint32_t receiverSelection = 0;  // blend, exact target and layer mask
         int projectionMode = 0;  // 0 = planar, 1 = local triplanar, 2 = spherical, 3 = world-aligned
         float blendSharpness = 4.f;
         float parallaxScale = 0.f;
@@ -2021,10 +2028,12 @@ private:
         GpuTexture *params = nullptr;
         GpuTexture *depth = nullptr;
         GpuTexture *gbNormal = nullptr;
+        GpuTexture *gbEmissive = nullptr;
+        vk::Buffer palette{};
         /** @brief Operator ==. */
         bool operator==(const DecalSetKey &o) const {
             return albedo == o.albedo && normal == o.normal && params == o.params &&
-                   depth == o.depth && gbNormal == o.gbNormal;
+                   depth == o.depth && gbNormal == o.gbNormal && gbEmissive == o.gbEmissive && palette == o.palette;
         }
     };
     struct DecalSetKeyHash {
@@ -2034,7 +2043,8 @@ private:
                    (std::hash<GpuTexture *>()(k.normal) << 1) ^
                    (std::hash<GpuTexture *>()(k.params) << 2) ^
                    (std::hash<GpuTexture *>()(k.depth) << 3) ^
-                   (std::hash<GpuTexture *>()(k.gbNormal) << 4);
+                   (std::hash<GpuTexture *>()(k.gbNormal) << 4) ^
+                   (std::hash<GpuTexture *>()(k.gbEmissive) << 5) ^ std::hash<VkBuffer>()(VkBuffer(k.palette));
         }
     };
     struct DecalSlot {
@@ -2049,6 +2059,7 @@ private:
         Texture normalTex{};
         Texture paramsTex{};
         vkb::GenericBuffer cameraUbo;  // capacity 1 per frame slot
+        std::vector<vkb::GenericBuffer> patchPalettes;
         std::unordered_map<DecalSetKey, vkb::BoundSet, DecalSetKeyHash> sets;
     };
     int decalWidth = 0;
@@ -2059,6 +2070,7 @@ private:
     vk::UniqueDescriptorSetLayout decalSetLayoutUnique;
     vk::PipelineLayout decalPipelineLayout{};
     vk::Pipeline decalPipeline{};
+    vk::Pipeline meshDecalPipeline{};
     bool decalPassActive = false;
     bool decalPending = false;
     /** @brief True once the decal layer was recorded this frame (else mesh3d

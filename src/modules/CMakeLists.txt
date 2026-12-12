@@ -396,6 +396,9 @@ if(_has_ik)
 endif()
 
 eve_module_enabled(animation _has_animation)
+if(_has_animation)
+  target_include_directories(EVAnimation PRIVATE ${CMAKE_SOURCE_DIR}/external/ik.hpp)
+endif()
 eve_module_enabled(model3d _has_model3d_for_animation_includes)
 if(_has_animation AND _has_model3d_for_animation_includes)
   # Assimp import bridge TUs only; runtime animation sources do not include Assimp.

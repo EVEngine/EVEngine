@@ -244,6 +244,8 @@ public:
     PixelCell getCell(int x, int y) const noexcept;
     /** @brief Convenience query returning the numeric material id. */
     int getMaterial(int x, int y) const noexcept;
+    /** @brief Copy the Catalog-owned name at world coordinates. Absent cells read as air. */
+    std::string materialNameAt(int x, int y) const;
     /** @brief Query whether a validated material id participates in structural solid collision. */
     bool isSolidMaterial(MaterialId material) const noexcept;
     /** @brief Query the Catalog-owned preview/render color encoded as 0xRRGGBBAA. */

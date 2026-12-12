@@ -1,0 +1,55 @@
+{
+  "schemaId": "afterstorm.asset-provenance",
+  "schemaVersion": 1,
+  "generator": "built-in ImageGen",
+  "assets": [
+    {
+      "id": "ground",
+      "generationId": "exec-834d57dd-053b-4757-9556-419f8e1f15c2",
+      "prompt": "../assets/base.prompt.txt",
+      "role": "runtime-art-source"
+    },
+    {
+      "id": "reference",
+      "generationId": "exec-60e409d8-9605-4b43-b80a-1d9f37f7c5e0",
+      "prompt": "../assets/reference.prompt.txt",
+      "role": "planning-only"
+    },
+    {
+      "id": "workshop",
+      "generationId": "exec-777da460-4e5b-4591-9d5e-458e914d94c3",
+      "prompt": "../assets/workshop.prompt.txt",
+      "role": "runtime-art-source"
+    },
+    {
+      "id": "airship",
+      "generationId": "exec-b69edca1-c039-47b4-8f38-b2c08530ea55",
+      "prompt": "../assets/airship.prompt.txt",
+      "role": "runtime-art-source"
+    },
+    {
+      "id": "bridge",
+      "generationId": "exec-05b1afa1-08cc-41ec-8f0e-bffcf346bf8d",
+      "prompt": "../assets/bridge.prompt.txt",
+      "role": "runtime-art-source"
+    },
+    {
+      "id": "hero",
+      "generationId": "exec-6d9cc7f9-75bc-41c4-a4df-0d822746b8f0",
+      "prompt": "../assets/hero.prompt.txt",
+      "role": "runtime-art-source"
+    },
+    {
+      "id": "generator",
+      "generationId": "exec-b8d13d6b-8a12-4e33-8c64-672e3fb3e061",
+      "prompt": "../assets/generator.prompt.txt",
+      "role": "runtime-art-source"
+    },
+    {
+      "id": "supplies",
+      "generationId": "exec-1eb6674a-ea67-4e9e-b4a3-3aaf835c5c91",
+      "prompt": "../assets/supplies.prompt.txt",
+      "role": "runtime-art-source"
+    }
+  ]
+}

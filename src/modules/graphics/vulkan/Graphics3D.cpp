@@ -828,9 +828,11 @@ void Graphics::beginGBufferPass(int w, int h) {
 
 void Graphics::drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                Texture *albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
-                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion &temporal) {
+                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion &temporal,
+                               uint16_t decalReceiver, uint8_t decalLayer) {
     if (!gbufferPassActive) throw Exception("drawMeshGBuffer: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBuffer: null mesh");
+    const float encodedReceiver = encodeDecalReceiver(decalReceiver, decalLayer);
     GBufferDraw d{};
     d.mesh = mesh;
     d.albedo = albedo;
@@ -841,7 +843,7 @@ void Graphics::drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4
     d.push.mvp = mvp;
     const glm::mat3 normal = glm::transpose(glm::inverse(glm::mat3(model)));
     d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], std::bit_cast<float>(temporalIndex));
-    d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], 0.f);
+    d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], encodedReceiver);
     d.push.modelR2         = glm::vec4(normal[0][2], normal[1][2], normal[2][2], 0.f);
     auto u6 = [](float x) -> uint32_t {
         return uint32_t(std::lround(std::clamp(x, 0.f, 1.f) * 63.f));
@@ -858,7 +860,7 @@ void Graphics::drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4
         d.pbrFactors = {metallic, roughness};
         drawPbrMesh(mesh, model, Color(tintR, tintG, tintB, tintA), &d);
     } else {
-        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset, temporalIndex);
+        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset, temporalIndex, encodedReceiver);
     }
     gbufferPassDraws.push_back(d);
 }
@@ -866,9 +868,11 @@ void Graphics::drawMeshGBuffer(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4
 void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm::mat4 &model, float nearZ, float farZ,
                                     Texture *albedo, float tintR, float tintG, float tintB, float motionX,
                                     float motionY, float roughness, float metallic, float tintA,
-                                    const TemporalSurfaceMotion &temporal) {
+                                    const TemporalSurfaceMotion &temporal,
+                                    uint16_t decalReceiver, uint8_t decalLayer) {
     if (!gbufferPassActive) throw Exception("drawMeshGBufferAlpha: call beginGBufferPass first");
     if (!mesh || !mesh->gpuHandle) throw Exception("drawMeshGBufferAlpha: null mesh");
+    const float encodedReceiver = encodeDecalReceiver(decalReceiver, decalLayer);
     GBufferDraw d{};
     d.mesh = mesh;
     d.albedo = albedo;
@@ -880,7 +884,7 @@ void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm:
     d.push.mvp = mvp;
     const glm::mat3 normal = glm::transpose(glm::inverse(glm::mat3(model)));
     d.push.modelR0         = glm::vec4(normal[0][0], normal[1][0], normal[2][0], std::bit_cast<float>(temporalIndex));
-    d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], 0.f);
+    d.push.modelR1         = glm::vec4(normal[0][1], normal[1][1], normal[2][1], encodedReceiver);
     d.push.modelR2         = glm::vec4(normal[0][2], normal[1][2], normal[2][2], 0.f);
     auto u6 = [](float x) -> uint32_t {
         return uint32_t(std::lround(std::clamp(x, 0.f, 1.f) * 63.f));
@@ -894,7 +898,7 @@ void Graphics::drawMeshGBufferAlpha(Mesh *mesh, const glm::mat4 &mvp, const glm:
         d.pbrFactors = {metallic, roughness};
         drawPbrMesh(mesh, model, Color(tintR, tintG, tintB, tintA), &d);
     } else {
-        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset, temporalIndex);
+        prepareSkinPass(mesh, albedo, mvp, model, d.push.clip, d.skinSet, d.skinUboOffset, temporalIndex, encodedReceiver);
     }
     gbufferPassDraws.push_back(d);
 }
@@ -951,9 +955,17 @@ void Graphics::drawDecal(const glm::mat4 &model, Texture *albedo, Texture *norma
                          float normalStrength, float roughnessStrength, float metalStrength,
                          float emissiveStrength, int blendMode, int projectionMode,
                          float blendSharpness, float parallaxScale, float parallaxMinLayers,
-                         float parallaxMaxLayers, float edgeFadeWidth) {
+                         float parallaxMaxLayers, float edgeFadeWidth, uint16_t decalReceiver,
+                         uint8_t decalLayerMask, Mesh* patch, Mesh* poseSource) {
     if (!decalPassActive) throw Exception("drawDecal: call beginDecalPass first");
+    if (decalReceiver > kMaxDecalReceiverIndex || decalLayerMask == 0) return;
+    if (patch && (!patch->gpuHandle || !decalReceiver ||
+                  (patch->hasGpuSkinning() &&
+                   (!poseSource || !poseSource->hasGpuSkinning() || poseSource->getSkinPaletteCount() == 0)))) return;
     DecalDraw d{};
+    d.patch = patch;
+    d.poseSource = poseSource;
+    d.receiverSelection = packDecalSelection(decalReceiver, decalLayerMask, blendMode);
     d.model = model;
     d.albedo = albedo;
     d.normal = normal;
@@ -966,7 +978,6 @@ void Graphics::drawDecal(const glm::mat4 &model, Texture *albedo, Texture *norma
     d.roughnessStrength = roughnessStrength;
     d.metalStrength = metalStrength;
     d.emissiveStrength = emissiveStrength;
-    d.blendMode = blendMode == 1 ? 1 : 0;
     d.projectionMode = std::clamp(projectionMode, 0, 3);
     d.blendSharpness = blendSharpness > 0.f ? blendSharpness : 4.f;
     d.parallaxScale = std::clamp(parallaxScale, 0.f, 1.f);
@@ -1040,6 +1051,7 @@ void Graphics::recordDecalPassInto(vk::CommandBuffer cb, DecalSlot &slot, GBuffe
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, decalPipeline);
     decalLayerFresh = true;
 
+    size_t patchIndex = 0;
     for (const auto &d : decalPassDraws) {
         GpuTexture *gpuAlb = d.albedo && d.albedo->gpuHandle
                                  ? static_cast<GpuTexture *>(d.albedo->gpuHandle)
@@ -1055,19 +1067,39 @@ void Graphics::recordDecalPassInto(vk::CommandBuffer cb, DecalSlot &slot, GBuffe
         inst.uvRect = glm::vec4(d.uvRect[0], d.uvRect[1], d.uvRect[2], d.uvRect[3]);
         inst.fadeParams =
             glm::vec4(d.fade, d.normalStrength, d.roughnessStrength, d.metalStrength);
-        inst.extraParams = glm::vec4(d.emissiveStrength, float(d.blendMode),
+        inst.extraParams = glm::vec4(d.emissiveStrength, float(d.receiverSelection),
                                      float(d.projectionMode), d.blendSharpness);
         inst.surfaceParams =
             glm::vec4(d.parallaxScale, d.parallaxMinLayers, d.parallaxMaxLayers, d.edgeFadeWidth);
+        const vkb::GenericBuffer* palette = nullptr;
+        if (d.patch) {
+            const bool skinned = d.patch->hasGpuSkinning();
+            const glm::mat4 identity(1.f);
+            const auto* data = skinned ? d.poseSource->skinPalette().data() : &identity[0][0];
+            const size_t size = skinned ? d.poseSource->skinPalette().size() * sizeof(float) : sizeof(identity);
+            if (size > device.physical_device.properties.limits.maxStorageBufferRange) continue;
+            if (slot.patchPalettes.size() <= patchIndex) slot.patchPalettes.resize(patchIndex + 1);
+            auto& buffer = slot.patchPalettes[patchIndex++];
+            buffer.allocate(frameToken(), device, vk::BufferUsageFlagBits::eStorageBuffer, size,
+                            kHostVisibleCoherent);
+            updateRingLocal(buffer, 0, data, size);
+            palette = &buffer;
+            inst.surfaceParams = glm::vec4(0.0001f, skinned ? float(d.poseSource->getSkinPaletteCount()) : 0.f,
+                                           0.f, 0.f);
+        }
+        cb.bindPipeline(vk::PipelineBindPoint::eGraphics, d.patch ? meshDecalPipeline : decalPipeline);
         const vkb::BoundSet set = decalSetFor(slot, gpuAlb, gpuNrm, gpuPrm, &gslot.depthGpu,
-                                              &gslot.normalGpu);
+                                              &gslot.normalGpu, &gslot.emissiveGpu, palette);
         cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, decalPipelineLayout, 0, 1,
                               set.ptr(), 0, nullptr);
         cb.pushConstants(decalPipelineLayout,
                          vk::ShaderStageFlagBits::eVertex |
                              vk::ShaderStageFlagBits::eFragment,
                          0, sizeof(inst), &inst);
-        cb.draw(3, 1, 0, 0);
+        if (d.patch)
+            drawIndexedMesh(cb, *static_cast<GpuMesh*>(d.patch->gpuHandle));
+        else
+            cb.draw(3, 1, 0, 0);
     }
     decalPassDraws.clear();
     cb.endRenderPass();

@@ -1,4 +1,7 @@
 #pragma once
+
+#include <cstdint>
+#include <optional>
 #include "common/Export.h"
 
 
@@ -34,6 +37,7 @@ struct AnimSkinStreamData {
     std::vector<std::array<float, 16>> inverseBindMatrices;
     std::vector<int> vertexSkinJoints;
     std::vector<float> vertexWeights;
+    std::optional<std::uint64_t>       topologyFingerprint;
 };
 
 /**
@@ -187,9 +191,11 @@ private:
         float weight = 0.f;
     };
 
+    [[nodiscard]] bool acceptsPose(const AnimPose* pose) const;
     void requireVertex(int vertexIndex) const;
     void requireSkinBone(int skinBoneIndex) const;
 
+    std::optional<std::uint64_t> topologyFingerprint_;
     int                        vertexCount_ = 0;
     std::vector<float>         bindPos_;       // xyz packed
     std::vector<Influence>     influences_;    // vertexCount_ * kMaxInfluences

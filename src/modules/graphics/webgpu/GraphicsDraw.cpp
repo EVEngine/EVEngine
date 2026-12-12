@@ -605,6 +605,8 @@ void Graphics::end3DFrameToCanvas() {
     wgpuInstanceProcessEvents(instance.Get());
     wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
     recordDirectionalShadowPasses(encoder);
+    if (decalPassPending) flushGBufferPassInto(encoder, false);
+    recordDecalPass(encoder);
     WGPURenderPassColorAttachment color{};
     color.view              = canvas->colorView.Get();
     color.depthSlice        = WGPU_DEPTH_SLICE_UNDEFINED;
@@ -631,6 +633,7 @@ void Graphics::end3DFrameToCanvas() {
     wgpu::CommandBuffer command = encoder.Finish();
     auto                completion = std::make_unique<std::shared_ptr<OffscreenCompletionState>>(offscreenCompletion_);
     queue.Submit(1, &command);
+    decalReady = false;
     ++offscreenWorkStats_.submitted;
     WGPUQueueWorkDoneCallbackInfo completed{};
     completed.mode      = WGPUCallbackMode_AllowProcessEvents;
@@ -912,6 +915,7 @@ void Graphics::beginGBufferPass(int width, int height) {
     if (!caps.supportsFiveTargetGBuffer())
         throw Exception("WebGPU: five-target GBuffer requires 40 color attachment bytes per sample");
     createGbufferResources(width, height);
+    decalReady         = false;
     gbufferPassActive  = true;
     gbufferPassPending = true;
     gbufferPassDraws.clear();
@@ -920,9 +924,12 @@ void Graphics::beginGBufferPass(int width, int height) {
 
 void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
                                Texture* albedo, float tintR, float tintG, float tintB, float motionX, float motionY,
-                               float roughness, float metallic, float tintA, const TemporalSurfaceMotion& temporal) {
+                               float roughness, float metallic, float tintA,
+                               const TemporalSurfaceMotion& temporal, uint16_t decalReceiver, uint8_t decalLayer) {
     if (!mesh || !mesh->gpuHandle) return;
+    const float encodedReceiver = encodeDecalReceiver(decalReceiver, decalLayer);
     GbufferDraw d;
+    d.decalReceiver = encodedReceiver;
     d.temporal           = appendTemporalSurface(temporal, {motionX, motionY},
                                        mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
                                                  gbufferTemporalPalettes);
@@ -943,6 +950,7 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
         pbr.tint               = Color(tintR, tintG, tintB, tintA);
         pbr.pbrSurface         = mesh3dPbrSurface;
         pbr.gbufferClip        = glm::vec4(nearZ, farZ, float(gbufferPassDraws.size() + 1), 0.f);
+        pbr.gbufferDecalReceiver = encodedReceiver;
         pbr.gbufferMvp         = mvp;
         pbr.view               = mesh3dView;
         pbr.cameraPos          = mesh3dCameraPos;
@@ -959,9 +967,11 @@ void Graphics::drawMeshGBuffer(Mesh* mesh, const glm::mat4& mvp, const glm::mat4
 void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm::mat4& model, float nearZ, float farZ,
                                     Texture* albedo, float tintR, float tintG, float tintB, float motionX,
                                     float motionY, float roughness, float metallic, float tintA,
-                                    const TemporalSurfaceMotion& temporal) {
+                                    const TemporalSurfaceMotion& temporal, uint16_t decalReceiver, uint8_t decalLayer) {
     if (!mesh || !mesh->gpuHandle) return;
+    const float encodedReceiver = encodeDecalReceiver(decalReceiver, decalLayer);
     GbufferDraw d;
+    d.decalReceiver = encodedReceiver;
     d.temporal           = appendTemporalSurface(temporal, {motionX, motionY},
                                        mesh->hasGpuSkinning() ? size_t(mesh->getSkinPaletteCount()) : 0,
                                                  gbufferTemporalPalettes);
@@ -983,6 +993,7 @@ void Graphics::drawMeshGBufferAlpha(Mesh* mesh, const glm::mat4& mvp, const glm:
         pbr.tint               = Color(tintR, tintG, tintB, tintA);
         pbr.pbrSurface         = mesh3dPbrSurface;
         pbr.gbufferClip        = glm::vec4(nearZ, farZ, float(gbufferPassDraws.size() + 1), 0.f);
+        pbr.gbufferDecalReceiver = encodedReceiver;
         pbr.gbufferMvp         = mvp;
         pbr.view               = mesh3dView;
         pbr.cameraPos          = mesh3dCameraPos;
@@ -1034,16 +1045,23 @@ void Graphics::drawDecal(const glm::mat4& model, Texture* albedo, Texture* norma
                          const float uvRect[4], float fade, float normalStrength, float roughnessStrength,
                          float metalStrength, float emissiveStrength, int blendMode, int projectionMode,
                          float blendSharpness, float parallaxScale, float parallaxMinLayers, float parallaxMaxLayers,
-                         float edgeFadeWidth) {
+                         float edgeFadeWidth, uint16_t decalReceiver,
+                         uint8_t decalLayerMask, Mesh* patch, Mesh* poseSource) {
     if (!decalPassActive) return;
+    if (decalReceiver > kMaxDecalReceiverIndex || decalLayerMask == 0) return;
+    if (patch && (!patch->gpuHandle || !decalReceiver ||
+                  (patch->hasGpuSkinning() &&
+                   (!poseSource || !poseSource->hasGpuSkinning() || poseSource->getSkinPaletteCount() == 0)))) return;
     DecalDraw draw;
+    draw.patch = patch;
+    draw.poseSource = poseSource;
     draw.model  = model;
     draw.albedo = albedo ? albedo : decalFlatAlbedo;
     draw.normal = normal ? normal : decalFlatNormal;
     draw.params = params ? params : decalFlatParams;
     if (uvRect) draw.uvRect = glm::vec4(uvRect[0], uvRect[1], uvRect[2], uvRect[3]);
     draw.fadeParams       = glm::vec4(fade, normalStrength, roughnessStrength, metalStrength);
-    draw.extraParams      = glm::vec4(emissiveStrength, float(blendMode == 1), float(std::clamp(projectionMode, 0, 3)),
+    draw.extraParams      = glm::vec4(emissiveStrength, float(packDecalSelection(decalReceiver, decalLayerMask, blendMode)), float(std::clamp(projectionMode, 0, 3)),
                                  blendSharpness > 0.f ? blendSharpness : 4.f);
     const float minLayers = std::clamp(parallaxMinLayers, 1.f, 64.f);
     draw.surfaceParams =

@@ -21,6 +21,10 @@
 #include <unistd.h>
 #endif
 
+#if defined(__APPLE__) && !defined(__EMSCRIPTEN__)
+#include <mach-o/dyld.h>
+#endif
+
 #if !defined(_WIN32)
 #include <sys/wait.h>
 #endif
@@ -287,6 +291,36 @@ bool isSdkRoot(const std::filesystem::path& dir) {
 
 }  // namespace
 
+Result<std::string> executablePath() {
+    namespace fs = std::filesystem;
+    std::error_code error;
+    fs::path        path;
+#if defined(_WIN32)
+    std::vector<wchar_t> buffer(32768);
+    const auto           size = GetModuleFileNameW(nullptr, buffer.data(), static_cast<DWORD>(buffer.size()));
+    if (size && size < buffer.size()) path = fs::path(std::wstring(buffer.data(), size));
+#elif defined(__APPLE__) && !defined(__EMSCRIPTEN__)
+    std::uint32_t size = 0;
+    _NSGetExecutablePath(nullptr, &size);
+    std::vector<char> buffer(size);
+    if (size && _NSGetExecutablePath(buffer.data(), &size) == 0) path = buffer.data();
+#elif defined(__linux__)
+    char       buffer[4096]{};
+    const auto size = readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
+    if (size > 0 && static_cast<std::size_t>(size) < sizeof(buffer) - 1)
+        path = std::string(buffer, static_cast<std::size_t>(size));
+#else
+    return Result<std::string>::failure(
+        Diagnostic::error(DiagnosticCode::Unsupported, "Executable path lookup is unavailable", {}, {}, "cmdline.sdk"));
+#endif
+    if (!path.empty()) {
+        auto absolute = fs::canonical(path, error);
+        if (!error) return Result<std::string>::success(absolute.string());
+    }
+    return Result<std::string>::failure(
+        Diagnostic::error(DiagnosticCode::Failed, "Cannot resolve the running executable", {}, {}, "cmdline.sdk"));
+}
+
 std::string findSdkRoot(const std::string& sdkArg) {
     std::error_code ec;
     if (!sdkArg.empty()) {
@@ -298,21 +332,12 @@ std::string findSdkRoot(const std::string& sdkArg) {
     if (!env.empty() && std::filesystem::is_directory(env, ec))
         return std::filesystem::absolute(env, ec).string();
 
-    // Running from <sdk>/bin/<runtime> -> root is two directories up.
-#if defined(_WIN32)
-    wchar_t buf[MAX_PATH + 1] = {0};
-    if (GetModuleFileNameW(nullptr, buf, MAX_PATH) != 0) {
-        const auto exeDir = std::filesystem::path(buf).parent_path();
+    // Resolve the process image on every desktop host, including macOS.
+    auto executable = executablePath();
+    if (executable.ok()) {
+        const auto exeDir = std::filesystem::path(executable.value()).parent_path();
         if (isSdkRoot(exeDir.parent_path())) return exeDir.parent_path().string();
     }
-#else
-    char buf[4096] = {0};
-    const ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
-    if (n > 0) {
-        const auto exeDir = std::filesystem::path(std::string(buf, static_cast<size_t>(n))).parent_path();
-        if (isSdkRoot(exeDir.parent_path())) return exeDir.parent_path().string();
-    }
-#endif
 
     const auto cwd = std::filesystem::current_path(ec);
     if (!ec && isSdkRoot(cwd)) return cwd.string();

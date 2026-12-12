@@ -2682,7 +2682,7 @@ TEST_CASE_FIXTURE(TimerTest, "TimerTest.basic") { REQUIRE(callScript("basic")); 
 #include <utility>
 #include "StatePatchTestSupport.h"
 #include "common/Module.h"
-#include "statepatch/StatePatch.h"
+#include "transaction/StatePatch.h"
 #include "transaction/Transaction.h"
 // transaction.cpp
 namespace test_transaction {

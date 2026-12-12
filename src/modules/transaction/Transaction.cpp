@@ -1,5 +1,6 @@
 #include "transaction/Transaction.h"
 #include "transaction/AtomicBatch.h"
+#include "transaction/StatePatch.h"
 
 #include "common/Json.h"
 #include "common/SquirrelBinding.h"
@@ -747,9 +748,15 @@ Ledger* Transaction::newLedger() {
     return module->ledgers_.back().get();
 }
 
+Transaction::Transaction() : stateStores_(std::make_shared<statepatch::StateStoreRegistry>()) {}
+Transaction::~Transaction()                        = default;
+Transaction::Transaction(Transaction&&)            = default;
+Transaction& Transaction::operator=(Transaction&&) = default;
+
 Module_IMPL(Transaction, new Transaction());
 
 void Transaction::expose(ssq::Table& table) {
+    statepatch::StateStoreRegistry::expose(table);
     const HSQUIRRELVM vm = table.getHandle();
     auto operation =
         table.addClass<Operation>("TransactionOperation", std::function<Operation*()>([] { return nullptr; }), false);
@@ -900,6 +907,7 @@ void Transaction::expose(ssq::Table& table) {
 }
 
 void Transaction::expose(ssq::Class& cls) {
+    statepatch::StateStoreRegistry::expose(cls);
     cls.addFunc("getName", &Transaction::getName);
     cls.addFunc("newLedger", [](Transaction*) { return Transaction::newLedger(); });
 }

@@ -6,7 +6,6 @@ demoTags <- eve.Tags();
 demoEffects <- eve.Effects();
 demoGameEvent <- eve.GameEvent();
 demoTransaction <- eve.Transaction();
-demoStatePatch <- eve.StatePatch();
 demoDefinitions <- eve.Definitions();
 demoAuthority <- eve.Authority();
 demoProduction <- eve.Production();
@@ -40,7 +39,7 @@ reset_demo <- function() {
     local commandQueueResult = demoOrders.newQueueOwned();
     local productionResult = demoProduction.newWorkQueue();
     local statusEffectsResult = demoEffects.newContainer();
-    local authoritativeStateResult = demoStatePatch.newStore();
+    local authoritativeStateResult = demoTransaction.newStateStore();
     local authorityResult = demoAuthority.newStore();
     local decisionsResult = demoDecision.newContext();
     local sensingResult = demoSensing.newWorld();

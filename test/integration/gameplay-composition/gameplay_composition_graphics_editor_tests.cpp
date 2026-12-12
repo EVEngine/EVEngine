@@ -73,8 +73,8 @@
 #include "dialogue/DialogueSequence.h"
 #include "dialogue/DialogueState.h"
 #include "dnut_interpreter/SequenceRuntime.h"
-#include "statepatch/StateAccessAdapter.h"
-#include "statepatch/StatePatch.h"
+#include "transaction/StatePatch.h"
+#include "transaction/StatePatchStateAccessAdapter.h"
 #include "transaction/Transaction.h"
 #include "zeroerr/unittest.h"
 // dialogue_state_integration.cpp
@@ -271,7 +271,7 @@ TEST_CASE("dialogueState.statePatchTransactionFailureDoesNotPartiallyModify") {
     eve::statepatch::Store store;
     auto                   seed = eve::test_support::openStatePatchBatch(store);
     REQUIRE(seed.view.isBound());
-    CHECK(seed.view->set("actor", "value", "1"));
+    CHECK(seed.view->set("actor", "value", "1") == eve::statepatch::PatchAppendStatus::Appended);
     REQUIRE(store.commit(seed.view.get()).ok());
     const std::string before         = store.snapshotJson();
     const auto        beforeRevision = store.revision();
@@ -291,8 +291,8 @@ TEST_CASE("dialogueState.statePatchTransactionFailureDoesNotPartiallyModify") {
 
     auto batch = eve::test_support::openStatePatchBatch(store);
     REQUIRE(batch.view.isBound());
-    CHECK(batch.view->set("actor", "value", "2"));
-    CHECK(!batch.view->set("actor", "broken", "{"));
+    CHECK(batch.view->set("actor", "value", "2") == eve::statepatch::PatchAppendStatus::Appended);
+    CHECK(batch.view->set("actor", "broken", "{") == eve::statepatch::PatchAppendStatus::InvalidJson);
     eve::statepatch::StoreTransactionParticipant              participant(store, *batch.view);
     std::array<eve::transaction::ITransactionParticipant*, 1> participants{&participant};
     eve::transaction::Coordinator                             coordinator;

@@ -14,6 +14,7 @@ layout(set = 0, binding = 1) uniform sampler2D decalNormal;
 layout(set = 0, binding = 2) uniform sampler2D decalParams;
 layout(set = 0, binding = 3) uniform sampler2D hwDepthTex;
 layout(set = 0, binding = 4) uniform sampler2D gbNormalTex;
+layout(set = 0, binding = 6) uniform sampler2D gbEmissiveTex;
 layout(set = 0, binding = 5, std140) uniform Camera {
     mat4 viewProj;
     mat4 invViewProj;
@@ -31,6 +32,10 @@ layout(push_constant) uniform DecalPush {
 layout(location = 0) flat in vec4 vUV;
 layout(location = 1) flat in vec4 vFade;
 layout(location = 2) flat in vec4 vExtra;
+#ifdef EVE_MESH_DECAL
+layout(location = 3) in vec2 vPatchUv;
+layout(location = 4) in vec3 vPatchWorld;
+#endif
 
 layout(location = 0) out vec4 outAlbedo;
 layout(location = 1) out vec4 outNormal;
@@ -71,14 +76,15 @@ vec2 parallaxUV(vec2 baseUV, vec3 viewTS, int wrapMode) {
     return currentUV;
 }
 
-vec3 worldNormalFromLocalBasis(vec4 packed, vec3 tangentLocal, vec3 bitangentLocal,
-                               vec3 normalLocal) {
+vec3 worldNormalFromLocalBasis(mat3 normalToWorld, vec4 packed, vec3 tangentLocal,
+                               vec3 bitangentLocal, vec3 normalLocal) {
     mat3 model3 = mat3(decal.model);
-    vec3 normalWorld = normalize(model3 * normalLocal);
+    vec3 normalWorld = normalize(normalToWorld * normalLocal);
     vec3 tangentWorld = normalize(model3 * tangentLocal);
     tangentWorld = normalize(tangentWorld - normalWorld * dot(normalWorld, tangentWorld));
-    vec3 bitangentWorld = normalize(model3 * bitangentLocal);
-    if (dot(cross(tangentWorld, bitangentWorld), normalWorld) < 0.0)
+    vec3 bitangentWorld = model3 * bitangentLocal;
+    bitangentWorld = normalize(bitangentWorld - tangentWorld * dot(tangentWorld, bitangentWorld));
+    if (dot(cross(tangentLocal, bitangentLocal), normalLocal) < 0.0)
         bitangentWorld = -bitangentWorld;
     vec3 tangentNormal = packed.xyz * 2.0 - 1.0;
     return normalize(tangentWorld * tangentNormal.x + bitangentWorld * tangentNormal.y +
@@ -108,11 +114,51 @@ float edgeMask(vec3 coordinates) {
     return edge.x * edge.y * edge.z;
 }
 
+#ifdef EVE_MESH_DECAL
+vec3 patchNormal(vec3 normal, vec2 uvDx, vec2 uvDy, vec3 worldDx, vec3 worldDy, vec3 mapped) {
+    float denominator = uvDx.x * uvDy.y - uvDx.y * uvDy.x;
+    if (abs(denominator) < 1e-9) return normal;
+    vec3 tangent = (worldDx * uvDy.y - worldDy * uvDx.y) / denominator;
+    tangent -= normal * dot(normal, tangent);
+    if (dot(tangent, tangent) < 1e-9) return normal;
+    tangent = normalize(tangent);
+    vec3 bitangent = (worldDy * uvDx.x - worldDx * uvDy.x) / denominator;
+    vec3 across = cross(normal, tangent);
+    return normalize(tangent * mapped.x + across * (dot(bitangent, across) < 0.0 ? -mapped.y : mapped.y)
+                     + normal * mapped.z);
+}
+#endif
+
 void main() {
+#ifdef EVE_MESH_DECAL
+    vec2 uvDx = dFdx(vPatchUv), uvDy = dFdy(vPatchUv);
+    vec3 worldDx = dFdx(vPatchWorld), worldDy = dFdy(vPatchWorld);
+#endif
     vec2 uv = gl_FragCoord.xy * cam.nearFarTexel.zw;
     float ndcZ = texture(hwDepthTex, uv).r;
     if (ndcZ <= 0.0 || ndcZ >= 1.0) discard;
+    uint selection = uint(vExtra.y);
+    uint requestedReceiver = (selection >> 1u) & 0xfffu;
+    uint layerMask = selection >> 13u;
+    uint encoded = packHalf2x16(vec2(textureLod(gbEmissiveTex, uv, 0.0).a, 0.0));
+    uint metadata = max(encoded, 0x400u) - 0x400u;
+    uint layer = metadata % 9u;
+    if (layer == 8u || (layerMask & (1u << layer)) == 0u) discard;
+    if (requestedReceiver != 0u && metadata / 9u != requestedReceiver) discard;
 
+    vec4 alb;
+    vec4 nrm;
+    vec4 prm;
+    float edgeFade;
+#ifdef EVE_MESH_DECAL
+    if (abs(gl_FragCoord.z - ndcZ) > decal.surfaceParams.x) discard;
+    vec3 baseNormal = normalize(texture(gbNormalTex, uv).xyz * 2.0 - 1.0);
+    alb = sampleAtlas(decalAlbedo, vPatchUv);
+    nrm = sampleAtlas(decalNormal, vPatchUv);
+    nrm.rgb = patchNormal(baseNormal, uvDx, uvDy, worldDx, worldDy, nrm.rgb * 2.0 - 1.0) * 0.5 + 0.5;
+    prm = sampleAtlas(decalParams, vPatchUv);
+    edgeFade = 1.0;
+#else
     vec4 clip = vec4(uv * 2.0 - 1.0, ndcZ, 1.0);
     vec4 wp = cam.invViewProj * clip;
     vec3 worldPos = wp.xyz / max(wp.w, 1e-6);
@@ -123,7 +169,8 @@ void main() {
     if (any(greaterThan(abs(local), vec3(0.5)))) discard;
 
     vec3 surfaceN = texture(gbNormalTex, uv).xyz * 2.0 - 1.0;
-    vec3 decalFwd = normalize(mat3(decal.model) * vec3(0.0, 0.0, 1.0));
+    mat3 normalToWorld = transpose(mat3(invModel));
+    vec3 decalFwd = normalize(normalToWorld[2]);
     int projectionMode = int(vExtra.z + 0.5);
     bool useTriplanar = projectionMode == 1;
     bool useSpherical = projectionMode == 2;
@@ -138,10 +185,6 @@ void main() {
         discard;
     }
 
-    vec4 alb;
-    vec4 nrm;
-    vec4 prm;
-    float edgeFade;
     vec4 nearWorld = cam.invViewProj * vec4(uv * 2.0 - 1.0, 0.0, 1.0);
     vec3 nearPos = nearWorld.xyz / max(nearWorld.w, 1e-6);
     vec3 viewWorld = normalize(nearPos - worldPos);
@@ -152,7 +195,7 @@ void main() {
         if (any(lessThan(decalUV, vec2(0.0))) || any(greaterThan(decalUV, vec2(1.0)))) discard;
         alb = sampleAtlas(decalAlbedo, decalUV);
         vec4 sampledNormal = sampleAtlas(decalNormal, decalUV);
-        vec3 normalWorld = worldNormalFromLocalBasis(sampledNormal, vec3(1.0, 0.0, 0.0),
+        vec3 normalWorld = worldNormalFromLocalBasis(normalToWorld, sampledNormal, vec3(1.0, 0.0, 0.0),
                                                      vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
         nrm = vec4(normalWorld * 0.5 + 0.5, sampledNormal.a);
         prm = sampleAtlas(decalParams, decalUV);
@@ -160,7 +203,7 @@ void main() {
     } else if (useTriplanar) {
         // Weights from surface normal in decal-local space so actor rotation /
         // non-uniform scale still align the blend axes with the volume.
-        vec3 nLocal = normalize(mat3(invModel) * surfaceN);
+        vec3 nLocal = normalize(transpose(mat3(decal.model)) * surfaceN);
         float sharpness = max(vExtra.w, 1.0);
         vec3 w = pow(abs(nLocal), vec3(sharpness));
         w /= max(w.x + w.y + w.z, 1e-5);
@@ -180,9 +223,9 @@ void main() {
         float sy = nLocal.y < 0.0 ? -1.0 : 1.0;
         float sz = nLocal.z < 0.0 ? -1.0 : 1.0;
         vec3 blendedNormal =
-            worldNormalFromLocalBasis(nrmX, vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, sx), vec3(sx, 0.0, 0.0)) * w.x +
-            worldNormalFromLocalBasis(nrmY, vec3(1.0, 0.0, 0.0), vec3(0.0, 0.0, -sy), vec3(0.0, sy, 0.0)) * w.y +
-            worldNormalFromLocalBasis(nrmZ, vec3(1.0, 0.0, 0.0), vec3(0.0, sz, 0.0), vec3(0.0, 0.0, sz)) * w.z;
+            worldNormalFromLocalBasis(normalToWorld, nrmX, vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, sx), vec3(sx, 0.0, 0.0)) * w.x +
+            worldNormalFromLocalBasis(normalToWorld, nrmY, vec3(1.0, 0.0, 0.0), vec3(0.0, 0.0, -sy), vec3(0.0, sy, 0.0)) * w.y +
+            worldNormalFromLocalBasis(normalToWorld, nrmZ, vec3(1.0, 0.0, 0.0), vec3(0.0, sz, 0.0), vec3(0.0, 0.0, sz)) * w.z;
         nrm = vec4(normalize(blendedNormal) * 0.5 + 0.5,
                    nrmX.a * w.x + nrmY.a * w.y + nrmZ.a * w.z);
         prm = sampleAtlas(decalParams, uvYZ) * w.x +
@@ -233,12 +276,14 @@ void main() {
         if (decalUV.y < 0.0 || decalUV.y > 1.0) discard;
         alb = sampleAtlas(decalAlbedo, decalUV);
         vec4 sampledNormal = sampleAtlas(decalNormal, decalUV);
-        vec3 normalWorld = worldNormalFromLocalBasis(sampledNormal, tangent, bitangent, direction);
+        vec3 normalWorld = worldNormalFromLocalBasis(normalToWorld, sampledNormal, tangent, bitangent, direction);
         nrm = vec4(normalWorld * 0.5 + 0.5, sampledNormal.a);
         prm = sampleAtlas(decalParams, decalUV);
         vec3 t = local + 0.5;
         edgeFade = edgeMask(t);
     }
+
+#endif
 
     float cov = alb.a * clamp(vFade.x, 0.0, 1.0) * edgeFade;
     if (cov <= 0.001) discard;

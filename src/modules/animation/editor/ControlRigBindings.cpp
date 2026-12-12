@@ -107,6 +107,10 @@ void exposeControlRigBindings(ssq::Table& table, ssq::Class& module) {
     cls.addFunc("getControlId", &ControlRigEditor::controlId);
     cls.addFunc("getTime", [](ControlRigEditor* self) { return static_cast<float>(self->time()); });
     cls.addFunc("getDuration", [](ControlRigEditor* self) { return static_cast<float>(self->duration()); });
+    cls.addFunc("solveDiagnostics", [bind](ControlRigEditor* self) {
+        if (!self) return bind.fail(DiagnosticCode::InvalidArgument, "editor required");
+        return script::projectResult(bind.vm(), self->solveDiagnostics(), [](Value value) { return value; });
+    });
     cls.addFunc("exportJson", [bind](ControlRigEditor* self) {
         if (!self) return bind.fail(DiagnosticCode::InvalidArgument, "editor required");
         auto snapshot = self->snapshot();
@@ -181,14 +185,64 @@ void exposeControlRigBindings(ssq::Table& table, ssq::Class& module) {
                     n.operation = animation::RigOperation::Aim;
                 else if (kind == "twoBoneIK")
                     n.operation = animation::RigOperation::TwoBoneIK;
+                else if (kind == "fabrik")
+                    n.operation = animation::RigOperation::Fabrik;
                 else
                     return invalid("unknown node operation");
                 auto found =
                     std::find_if(d.nodes.begin(), d.nodes.end(), [&](const auto& node) { return node.id == id; });
                 if (found == d.nodes.end())
                     d.nodes.push_back(n);
-                else
+                else {
+                    if (n.operation == animation::RigOperation::TwoBoneIK ||
+                        n.operation == animation::RigOperation::Fabrik)
+                        n.tipRotationWeight = found->tipRotationWeight;
                     *found = n;
+                }
+                return Result<void>::success();
+            });
+        });
+    });
+    cls.addFunc("setSolverNodeJson", [bind](ControlRigEditor* self, const std::string& json) {
+        return bind.checked(self, "editor required", [&] {
+            auto replacement = Value::fromJson(json);
+            if (!replacement.ok()) return Result<void>::failure(replacement.status());
+            const auto* id = replacement.value().find("id");
+            if (!id || !id->isString() || id->asString().empty()) return invalid("solver node ID required");
+            const std::string nodeId   = id->asString();
+            auto              snapshot = self->snapshot();
+            if (!snapshot.ok()) return Result<void>::failure(snapshot.status());
+            auto& document = snapshot.value();
+            document.set("version", std::int64_t{5});
+            auto* nodes = document.find("nodes");
+            if (!nodes || !nodes->isArray()) return invalid("missing solver node list");
+
+            auto defaults = [](Value& node) {
+                if (!node.find("tipRotationWeight")) node.set("tipRotationWeight", 0.f);
+                if (!node.find("contacts")) node.set("contacts", Value::array({}));
+                if (!node.find("fullBody")) node.set("fullBody", Value::object({}));
+            };
+            defaults(replacement.value());
+            bool found = false;
+            for (size_t i = 0; i < nodes->arraySize(); ++i) {
+                auto& current = nodes->at(i);
+                if (current.find("id")->asString() == nodeId) {
+                    current = std::move(replacement).takeValue();
+                    found   = true;
+                } else {
+                    defaults(current);
+                }
+            }
+            if (!found) nodes->pushBack(std::move(replacement).takeValue());
+            return self->restore(document);
+        });
+    });
+    cls.addFunc("setNodeTipRotationWeight", [bind](ControlRigEditor* self, const std::string& id, float weight) {
+        return bind.checked(self, "editor required", [&] {
+            return edit(self, [&](auto& d) {
+                auto found = std::find_if(d.nodes.begin(), d.nodes.end(), [&](const auto& n) { return n.id == id; });
+                if (found == d.nodes.end()) return invalid("unknown node");
+                found->tipRotationWeight = weight;
                 return Result<void>::success();
             });
         });

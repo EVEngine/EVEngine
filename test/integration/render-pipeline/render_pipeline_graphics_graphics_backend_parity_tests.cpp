@@ -2560,6 +2560,7 @@ TEST_CASE_FIXTURE(EcsPackRegisteredScriptEcsFixture, "gpgpu.ecsPack.registeredSc
 #include <glm/ext/matrix_clip_space.hpp>
 #include "GraphicsParitySupport.h"
 #include "common/Subscription.h"
+#include "graphics/PbrSurface.h"
 #include "common/config.h"
 #include "graphics/AlphaMask.h"
 #include "graphics/ClipSpace.h"
@@ -2655,6 +2656,23 @@ TEST_CASE("graphics.backendParity.pixelWorldCrossChunkIncrementalAtlas") {
     REQUIRE(renderer.uploadCount() == 2);
     REQUIRE(renderer.totalUploadedChunks() == 6);
     REQUIRE(renderer.renderedRevision() == world.revision());
+
+    world.clear();
+    world.setMaterial(4, 4, "fire");
+    REQUIRE(renderer.sync(&world, gfx) == 1);
+    REQUIRE(renderer.uploadCount() == 3);
+    REQUIRE(renderer.renderedRevision() == world.revision());
+
+    eve::pixelworld::PixelWorld other(7);
+    other.setMaterial(70, 4, "stone");
+    REQUIRE(other.revision() == world.revision());
+    REQUIRE(renderer.sync(&other, gfx) == 1);
+    REQUIRE(renderer.uploadCount() == 4);
+    REQUIRE(renderer.renderedRevision() == other.revision());
+
+    other.clear();
+    REQUIRE(renderer.sync(&other, gfx) == 0);
+    REQUIRE(renderer.uploadCount() == 5);
 }
 
 TEST_CASE("graphics.backendParity.pixelWorldAtlasFollowsWorldIdentityAndEpoch") {
@@ -3280,8 +3298,23 @@ TEST_CASE("graphics.backendParity.decalLayerProjection") {
     REQUIRE(base != nullptr);
     REQUIRE(decal != nullptr);
 
+    // Two neighbouring models overlap one projector, but have different receiver indices.
+    glm::mat4 left(1.f);
+    left[0][0] = 0.5f;
+    left[3][0] = -0.5f;
+    glm::mat4 right = left;
+    right[3][0] = 0.5f;
     gfx->beginGBufferPass(64, 64);
-    gfx->drawMeshGBuffer(mesh, glm::mat4(1.f), glm::mat4(1.f), 0.1f, 100.f, base);
+    gfx->drawMeshGBufferAlpha(mesh, left, left, 0.1f, 100.f, base, 1.f, 1.f, 1.f, 0.f, 0.f, 0.45f, 0.f,
+                             1.f, {}, eve::graphics::kMaxDecalReceiverIndex, 2);
+    gfx->drawMeshGBuffer(mesh, right, right, 0.1f, 100.f, base, 1.f, 1.f, 1.f, 0.f, 0.f, 0.45f, 0.f,
+                        1.f, {}, eve::graphics::kMaxDecalReceiverIndex - 1, 5);
+    glm::mat4 optOut = right;
+    optOut[1][1] = 0.2f;
+    optOut[3][1] = 0.35f;
+    optOut[3][2] = -0.005f;
+    gfx->drawMeshGBuffer(mesh, optOut, optOut, 0.1f, 100.f, base, 1.f, 1.f, 1.f, 0.f, 0.f, 0.45f, 0.f, 1.f,
+                        {}, 0, eve::graphics::kDisabledDecalReceiverLayer);
     gfx->endGBufferPass();
     gfx->beginDecalPass(64, 64);
     gfx->setDecalCamera(glm::mat4(1.f), 0.1f, 100.f);
@@ -3319,6 +3352,108 @@ TEST_CASE("graphics.backendParity.decalLayerProjection") {
     const bool     cornerHasBase    = compositedCorner[0] > 180 && compositedCorner[1] > 180;
     REQUIRE(cornerHasBase);
     writeParityArtifact(*composited, "decal_forward_composite", gfx->getBackendName());
+
+    // A white decal must leave a white receiver white at fractional coverage.
+    // Multiplying the accumulated decal RGB by coverage again makes it grey.
+    gfx->beginDecalPass(64, 64);
+    gfx->setDecalCamera(glm::mat4(1.f), 0.1f, 100.f);
+    gfx->drawDecal(decalModel, base, nullptr, nullptr, nullptr, 0.5f, 0.f, 0.f, 0.f, 0.f);
+    gfx->endDecalPass();
+
+    std::unique_ptr<eve::image::ImageData> partialLayer(gfx->readDecalLayerToImageData("albedo"));
+    REQUIRE(partialLayer.get() != nullptr);
+    const uint8_t *partialCenter = pixel(*partialLayer, 32, 32);
+    const bool fractionalCoverage = partialCenter[3] > 32 && partialCenter[3] < 224;
+    REQUIRE(fractionalCoverage);
+
+    gfx->begin3DFrameToCanvas(forwardTarget);
+    gfx->drawMesh(mesh, glm::mat4(1.f), base, Color(1.f));
+    gfx->end3DFrameToCanvas();
+    std::unique_ptr<eve::image::ImageData> partialComposite(forwardTarget->newImageData());
+    REQUIRE(partialComposite.get() != nullptr);
+    const uint8_t *whiteCenter = pixel(*partialComposite, 32, 32);
+    const uint8_t *whiteCorner = pixel(*partialComposite, 2, 2);
+    const bool whiteMatchesBase = std::abs(int(whiteCenter[0]) - int(whiteCorner[0])) <= 3;
+    REQUIRE(whiteMatchesBase);
+
+    // Restrict the projector to the left model in the existing G-buffer.
+    gfx->beginDecalPass(64, 64);
+    gfx->setDecalCamera(glm::mat4(1.f), 0.1f, 100.f);
+    gfx->drawDecal(decalModel, decal, nullptr, nullptr, nullptr, 1.f, 0.f, 0.f, 0.f, 0.f,
+                   0, 0, 4.f, 0.f, 8.f, 24.f, 0.06f, eve::graphics::kMaxDecalReceiverIndex);
+    gfx->endDecalPass();
+    std::unique_ptr<eve::image::ImageData> targeted(gfx->readDecalLayerToImageData("albedo"));
+    REQUIRE(targeted.get() != nullptr);
+    const bool receiverCovered = pixel(*targeted, 24, 32)[0] > 150;
+    const bool neighbourClear  = pixel(*targeted, 40, 32)[0] < 8;
+    REQUIRE(receiverCovered);
+    REQUIRE(neighbourClear);
+
+    const auto renderLayerSelection = [&](uint8_t mask) {
+        gfx->beginDecalPass(64, 64);
+        gfx->setDecalCamera(glm::mat4(1.f), 0.1f, 100.f);
+        auto projector = decalModel;
+        projector[1][1] = 1.4f;
+        gfx->drawDecal(projector, decal, nullptr, nullptr, nullptr, 1.f, 0.f, 0.f, 0.f, 0.f,
+                       0, 0, 4.f, 0.f, 8.f, 24.f, 0.06f, 0, mask);
+        gfx->endDecalPass();
+        return std::unique_ptr<eve::image::ImageData>(gfx->readDecalLayerToImageData("albedo"));
+    };
+    auto rightLayer = renderLayerSelection(1u << 5);
+    REQUIRE(rightLayer != nullptr);
+    const bool layerExcluded = pixel(*rightLayer, 24, 32)[0] < 8;
+    const bool layerIncluded = pixel(*rightLayer, 40, 32)[0] > 150;
+    REQUIRE(layerExcluded);
+    REQUIRE(layerIncluded);
+
+    auto allLayers = renderLayerSelection(eve::graphics::kAllDecalReceiverLayers);
+    REQUIRE(allLayers != nullptr);
+    const bool upperCovered = pixel(*allLayers, 40, 21)[0] > 150;
+    const bool lowerCovered = pixel(*allLayers, 40, 43)[0] > 150;
+    REQUIRE(upperCovered != lowerCovered);
+
+    // Dedicated PBR forward shading consumes the same decal layer at matching depth.
+    PbrSurface surface;
+    surface.textures[0].texture = base;
+    REQUIRE(gfx->setMesh3DPbrSurface(&surface).ok());
+    gfx->begin3DFrameToCanvas(forwardTarget);
+    gfx->drawMesh(mesh, glm::mat4(1.f), base, Color(1.f));
+    gfx->end3DFrameToCanvas();
+    REQUIRE(gfx->setMesh3DPbrSurface(nullptr).ok());
+    std::unique_ptr<eve::image::ImageData> pbrComposite(forwardTarget->newImageData());
+    REQUIRE(pbrComposite != nullptr);
+    const auto* pbrPixel = pixel(*pbrComposite, 24, 32);
+    const bool pbrHasDecal = pbrPixel[0] > pbrPixel[1] + 30;
+    REQUIRE(pbrHasDecal);
+
+    // A mesh decal samples authored UVs and uses the receiver's current skin pose.
+    const float patchPositions[] = {-0.61f, -0.15f, 0.5f, -0.49f, -0.15f, 0.5f,
+                                    -0.49f, 0.15f, 0.5f, -0.61f, 0.15f, 0.5f};
+    auto* patch = gfx->newMeshFromArrays(patchPositions, normals, uvs, 4, indices, 6);
+    auto* poseSource = gfx->newMeshFromArrays(positions, normals, uvs, 4, indices, 6);
+    const uint16_t joints[16]{};
+    const float weights[] = {1.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f,
+                             1.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f};
+    REQUIRE(patch != nullptr);
+    REQUIRE(poseSource != nullptr);
+    REQUIRE(gfx->setMeshSkinningData(patch, joints, weights, 4));
+    REQUIRE(gfx->setMeshSkinningData(poseSource, joints, weights, 4));
+    glm::mat4 pose(1.f);
+    pose[3][0] = 0.3f;
+    REQUIRE(poseSource->setSkinPalette(&pose[0][0], 1).ok());
+
+    gfx->beginDecalPass(64, 64);
+    gfx->setDecalCamera(glm::mat4(1.f), 0.1f, 100.f);
+    gfx->drawDecal(glm::mat4(1.f), decal, nullptr, nullptr, nullptr, 1.f, 0.f, 0.f, 0.f, 0.f,
+                   0, 0, 4.f, 0.f, 8.f, 24.f, 0.06f, eve::graphics::kMaxDecalReceiverIndex,
+                   eve::graphics::kAllDecalReceiverLayers, patch, poseSource);
+    gfx->endDecalPass();
+    std::unique_ptr<eve::image::ImageData> meshLayer(gfx->readDecalLayerToImageData("albedo"));
+    REQUIRE(meshLayer != nullptr);
+    const bool restPoseClear = pixel(*meshLayer, 14, 32)[0] < 8;
+    const bool skinnedPatchCovered = pixel(*meshLayer, 24, 32)[0] > 150;
+    REQUIRE(restPoseClear);
+    REQUIRE(skinnedPatchCovered);
 }
 
 TEST_CASE("graphics.backendParity.pbrNormalParallaxAndCellBomb") {

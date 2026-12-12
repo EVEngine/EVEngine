@@ -108,7 +108,12 @@ ui.mountBuildAs("nine-patch-demo")
 
 ### 创建可交互 HUD
 
-`beginBuild()` 后用 Window/Flex/Group/List 组织控件，给每个交互控件稳定 ID，完成后 `mountBuildAs("hud")`。更新阶段循环 `consumeClick()` / `consumeChange()`，渲染阶段调用 `beginFrameAndRender()`。
+多面板 HUD 可继承 `eve.UIComponent`，在 `build()` 中声明控件，通过
+`mountAs(name)` 挂载并用 `bindClick` 绑定玩法回调。画布和输入配置见下文的
+[游戏 HUD 画布与填充](#游戏-hud-画布与填充)。使用事件轮询时，可直接用
+`beginBuild()` 和 `mountBuildAs(name)` 构建带稳定 ID 的控件树，在更新阶段调用
+`consumeClick()` 和 `consumeChange()`。两种方式都在渲染阶段调用
+`beginFrameAndRender()`。
 
 ### 使用弹性布局（Flex）
 
@@ -563,7 +568,10 @@ Getter 不构建树。`rebuild(forceFull)` 保留为兼容的显式同步入口�
 
 ## 游戏 HUD 画布与填充
 
-完整示例见 [`examples/hud-gallery`](../../../examples/hud-gallery/README.md)。
+多面板 HUD 可参照 [HUD Gallery](../../../examples/hud-gallery/README.md)。
+示例用 `eve.UIComponent` 封装各个 Host，在挂载时统一应用画布和输入配置，用
+`bindClick` 绑定技能按钮。玩法提交 `setProps()`，组件从 props 构建界面，并在
+更新后衔接血条拖尾动画。
 
 挂载或选中 Host 后调用 `setHostHudCanvas(referenceWidth, referenceHeight, userScale)`，
 将该 Host 的尺寸、偏移和控件布局输入视为设计单位，按当前视口等比缩放。
