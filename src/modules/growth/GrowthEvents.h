@@ -7,6 +7,9 @@
 
 namespace eve::growth {
 
+/** @brief Logical birth identity within the current Growth simulation episode. */
+enum class OrganismId : std::uint64_t { Invalid = 0 };
+
 /** @brief Kind of a deterministic growth lifecycle event. */
 enum class GrowthEventKind : std::uint8_t {
     StageChanged = 0,
@@ -26,7 +29,7 @@ enum class GrowthEventKind : std::uint8_t {
 /** @brief One queued lifecycle observation. */
 struct GrowthEvent {
     GrowthEventKind kind       = GrowthEventKind::StageChanged;
-    std::uint64_t   organismId = 0;
+    OrganismId      organismId = OrganismId::Invalid;
     std::string     speciesId;
     std::string     detail;
 };

@@ -1,10 +1,13 @@
 #include "growth/Species.h"
+#include "growth/GrowthValueRead.h"
 
 #include "common/Diagnostic.h"
 #include "common/Value.h"
 
 #include <cctype>
 #include <cmath>
+#include <limits>
+#include <type_traits>
 
 namespace eve::growth {
 namespace {
@@ -91,17 +94,11 @@ Result<void> readInt(const Value::Object& object, const char* key, int& out, boo
         }
         return Result<void>::success();
     }
-    if (const auto* integer = value->getIf<std::int64_t>()) {
-        out = static_cast<int>(*integer);
-        return Result<void>::success();
-    }
-    if (const auto* number = value->getIf<double>()) {
-        out = static_cast<int>(*number);
-        return Result<void>::success();
-    }
-    return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                   std::string(key) + " must be an integer",
-                                                   std::string("growth.species.") + key));
+    const std::string path    = std::string("growth.species.") + key;
+    auto              integer = detail::readExactGrowthInt(*value, path.c_str());
+    if (!integer) return Result<void>::failure(integer.status());
+    out = integer.value();
+    return Result<void>::success();
 }
 
 Result<YieldDef> parseYield(const Value& value) {
@@ -392,7 +389,6 @@ Result<SpeciesDef> parseSpeciesObject(const Value::Object& object) {
         }
     }
 
-    if (auto ok = normalizeSpeciesDef(def); !ok) return fail<SpeciesDef>(ok.status());
     return Result<SpeciesDef>::success(std::move(def));
 }
 
@@ -473,35 +469,44 @@ Result<void> normalizeSpeciesDef(SpeciesDef& def) {
     return Result<void>::success();
 }
 
-std::unordered_map<std::string, SpeciesDef>& SpeciesRegistry::table() {
-    static std::unordered_map<std::string, SpeciesDef> instance;
-    return instance;
-}
+namespace {
 
-Result<void> SpeciesRegistry::registerSpecies(const SpeciesDef& def) {
-    SpeciesDef copy = def;
-    if (auto ok = normalizeSpeciesDef(copy); !ok) return ok;
-    if (copy.stages.empty()) {
+Result<void> prepareSpecies(SpeciesDef& def) {
+    if (auto normalized = normalizeSpeciesDef(def); !normalized) return normalized;
+    if (def.stages.empty()) {
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "species requires at least one stage", "growth.species.stages"));
     }
-    for (const GrowthStageDef& stage : copy.stages) {
+    for (const GrowthStageDef& stage : def.stages) {
         if (stage.id.empty() || !(stage.durationDays > 0.0) || !std::isfinite(stage.durationDays)) {
             return Result<void>::failure(
                 Diagnostic::error(DiagnosticCode::InvalidArgument, "invalid growth stage", "growth.species.stages"));
         }
     }
     // C++ authors may still fill only legacy-shaped fields via helpers; synthesize needs if empty.
-    if (copy.needs.empty()) {
-        if (copy.kind == OrganismKind::Animal) {
-            copy.needs.push_back(NeedMeterDef{"water", 50.0, 100.0, true, true});
-            copy.needs.push_back(NeedMeterDef{"food", 50.0, 100.0, true, true});
-        } else if (copy.kind == OrganismKind::Plant) {
-            copy.needs.push_back(NeedMeterDef{"water", 50.0, 100.0, true, true});
-            copy.needs.push_back(NeedMeterDef{"fertility", 20.0, 50.0, true, true});
+    if (def.needs.empty()) {
+        if (def.kind == OrganismKind::Animal) {
+            def.needs.push_back(NeedMeterDef{"water", 50.0, 100.0, true, true});
+            def.needs.push_back(NeedMeterDef{"food", 50.0, 100.0, true, true});
+        } else if (def.kind == OrganismKind::Plant) {
+            def.needs.push_back(NeedMeterDef{"water", 50.0, 100.0, true, true});
+            def.needs.push_back(NeedMeterDef{"fertility", 20.0, 50.0, true, true});
         }
     }
-    table()[copy.id] = std::move(copy);
+    return Result<void>::success();
+}
+
+}  // namespace
+
+std::unordered_map<std::string, SpeciesDef>& SpeciesRegistry::table() {
+    static std::unordered_map<std::string, SpeciesDef> instance;
+    return instance;
+}
+
+Result<void> SpeciesRegistry::registerSpecies(const SpeciesDef& def) {
+    SpeciesDef candidate = def;
+    if (auto prepared = prepareSpecies(candidate); !prepared) return prepared;
+    table().insert_or_assign(candidate.id, std::move(candidate));
     return Result<void>::success();
 }
 
@@ -510,31 +515,48 @@ Result<int> SpeciesRegistry::loadFromJson(std::string_view json) {
     if (!parsed) return fail<int>(parsed.status());
     Value root = std::move(parsed).takeValue();
 
-    int registered = 0;
+    std::unordered_map<std::string, SpeciesDef> staged;
+    auto                                        stage = [&staged](const Value::Object& object) -> Result<void> {
+        auto species = parseSpeciesObject(object);
+        if (!species) return fail<void>(species.status());
+        auto candidate = std::move(species).takeValue();
+        if (auto prepared = prepareSpecies(candidate); !prepared) return prepared;
+        staged.insert_or_assign(candidate.id, std::move(candidate));
+        return Result<void>::success();
+    };
+    int registered = 1;
     if (const auto* array = root.getIf<Value::Array>()) {
+        if (array->size() > static_cast<std::size_t>(std::numeric_limits<int>::max())) {
+            return Result<int>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                          "species array count is outside the supported range",
+                                                          "growth.species"));
+        }
         for (const Value& entry : *array) {
             const auto* object = entry.getIf<Value::Object>();
             if (!object) {
                 return Result<int>::failure(Diagnostic::error(
                     DiagnosticCode::InvalidArgument, "species array entries must be objects", "growth.species"));
             }
-            auto def = parseSpeciesObject(*object);
-            if (!def) return fail<int>(def.status());
-            if (auto ok = registerSpecies(def.value()); !ok) return fail<int>(ok.status());
-            ++registered;
+            if (auto prepared = stage(*object); !prepared) return fail<int>(prepared.status());
         }
-        return Result<int>::success(registered);
-    }
-
-    const auto* object = root.getIf<Value::Object>();
-    if (!object) {
+        registered = static_cast<int>(array->size());
+    } else if (const auto* object = root.getIf<Value::Object>()) {
+        if (auto prepared = stage(*object); !prepared) return fail<int>(prepared.status());
+    } else {
         return Result<int>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                       "species JSON must be an object or array", "growth.species"));
     }
-    auto def = parseSpeciesObject(*object);
-    if (!def) return fail<int>(def.status());
-    if (auto ok = registerSpecies(def.value()); !ok) return fail<int>(ok.status());
-    return Result<int>::success(1);
+
+    if (!staged.empty()) {
+        // Reserve before publishing. New records transfer their nodes and
+        // replacements reuse the entries already owned by the live registry.
+        static_assert(std::is_nothrow_move_assignable_v<SpeciesDef>);
+        auto& live = table();
+        live.reserve(live.size() + staged.size());
+        live.merge(staged);
+        for (auto& [id, candidate] : staged) live.find(id)->second = std::move(candidate);
+    }
+    return Result<int>::success(registered);
 }
 
 const SpeciesDef* SpeciesRegistry::find(const std::string& id) {

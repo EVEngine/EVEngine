@@ -9,6 +9,7 @@ from typing import List, Optional
 
 from .config import load_config
 from .models import OpenAIClient
+from .report import write_report
 
 
 def _build_client(cfg, tier: str):
@@ -16,16 +17,12 @@ def _build_client(cfg, tier: str):
     if not spec.get("enabled"):
         return None
     if not spec.get("model"):
-        return None
-    try:
-        return OpenAIClient(spec)
-    except Exception as e:
-        print(f"[warn] skip {tier}: {e}", file=sys.stderr)
-        return None
+        raise ValueError(f"enabled model tier {tier} has no model")
+    return OpenAIClient(spec)
 
 
 def build_runtime(cfg):
-    from .mcp_client import EvMcpClient, McpError
+    from .mcp_client import EvMcpClient
     from .tools import ToolRegistry
 
     dry = bool(cfg.get("dry_run", False))
@@ -34,15 +31,20 @@ def build_runtime(cfg):
         try:
             client = EvMcpClient(cfg)
             client.initialize()
-        except McpError as e:
-            print(f"[warn] engine MCP unavailable ({e}); falling back to dry-run", file=sys.stderr)
-            client = None
-            dry = True
-    registry = ToolRegistry(client, cfg, dry_run=dry)
-    local = None if dry else _build_client(cfg, "local_screen")
-    vlm = None if dry else _build_client(cfg, "vlm_review")
-    planner = None if dry else _build_client(cfg, "fix_planner")
-    return dry, registry, local, vlm, planner
+        except Exception:
+            if client is not None:
+                client.close()
+            raise
+    try:
+        registry = ToolRegistry(client, cfg, dry_run=dry)
+        local = None if dry else _build_client(cfg, "local_screen")
+        vlm = None if dry else _build_client(cfg, "vlm_review")
+        planner = None if dry else _build_client(cfg, "fix_planner")
+        return dry, registry, local, vlm, planner
+    except Exception:
+        if client is not None:
+            client.close()
+        raise
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -58,7 +60,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = ap.parse_args(argv)
 
     overrides = {}
-    if args.max_rounds:
+    if args.max_rounds is not None:
         overrides["iteration"] = {"max_rounds": args.max_rounds}
     overrides["dry_run"] = args.dry_run
     if args.trace:
@@ -79,7 +81,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     fixer = Fixer(registry, planner, cfg)
     brain = SceneQCBrain(pipeline, fixer, planner, cfg, trace=trace)
 
-    final_report, history, rounds = brain.run(args.scene_id, list(args.targets))
+    try:
+        final_report, history, rounds = brain.run(args.scene_id, list(args.targets))
+    finally:
+        if registry.client is not None:
+            registry.client.close()
 
     print(json.dumps({"passed": final_report.passed, "score": final_report.score,
                       "rounds_used": rounds, "summary": final_report.summary}, ensure_ascii=False))
@@ -89,16 +95,16 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     out_path = args.report or cfg.get("output", {}).get("report_path", "scene_qc_report.json")
     try:
-        with open(out_path, "w", encoding="utf-8") as fh:
-            fh.write(json.dumps({
-                "config_source": cfg.source,
-                "dry_run": dry,
-                "final": final_report.to_dict(),
-                "history": history,
-            }, ensure_ascii=False, indent=2))
+        write_report(out_path, {
+            "config_source": cfg.source,
+            "dry_run": dry,
+            "final": final_report.to_dict(),
+            "history": history,
+        })
         print(f"[info] report written to {out_path}", file=sys.stderr)
     except OSError as e:
         print(f"[warn] cannot write report: {e}", file=sys.stderr)
+        return 2
 
     return 0 if final_report.passed else 1
 

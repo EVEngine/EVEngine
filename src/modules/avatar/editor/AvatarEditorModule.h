@@ -5,6 +5,10 @@
 
 #include <memory>
 
+namespace eve::editing {
+class PlannedCommandRegistration;
+}
+
 namespace eve::avatar_editor {
 
 /** @brief Composition adapter that contributes avatar editing commands and automation targets. */
@@ -19,6 +23,7 @@ public:
 private:
     class TargetFactory;
     std::unique_ptr<TargetFactory> factory_;
+    std::unique_ptr<editing::PlannedCommandRegistration> commands_;
 };
 
 }  // namespace eve::avatar_editor

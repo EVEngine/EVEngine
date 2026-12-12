@@ -185,14 +185,15 @@ eve_update = function(dt) {
             lab.speed = ui.getValue("speed"); foreach (a in lab.actors) a.player.setSpeed(lab.speed);
         } else if (change == "lab/phase") {
             lab.paused = true;
+            local phase = ui.getValue("phase");
             foreach (a in lab.actors) {
                 a.player.play(a.clips[lab.selected]);
-                a.player.setTime(ui.getValue("phase") * a.clips[lab.selected].getDuration()); a.player.pause();
+                a.player.setTime(phase * a.clips[lab.selected].getDuration()); a.player.pause();
             }
         }
         change = ui.consumeChange();
     }
-    local down = ui.viewportHovered("stage") && mouse.isDown(3);
+    local down = ui.viewportHovered("stage") && mouse.isDown(2);
     local mx = ui.viewportMouseX("stage");
     if (down && lab.dragging) { lab.yaw += (mx-lab.mouseX)*0.008; labCamera(); }
     lab.dragging = down; lab.mouseX = mx;

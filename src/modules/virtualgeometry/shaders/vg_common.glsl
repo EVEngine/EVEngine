@@ -13,10 +13,6 @@
 #define VG_BIND_UNIFORMS  5u
 #define VG_BIND_STATS     6u
 
-// Max triangles any cluster may hold. Must match
-// VirtualGeometryBuilder::Options::maxTrianglesPerCluster.
-#define VG_MAX_TRI_PER_CLUSTER 124u
-
 // Pack the depth (high 16 bits, 0 = near) and cluster id (low 16 bits) into a
 // single uint so a single atomicMin yields a consistent (depth, cluster) pair.
 uint vg_pack(uint depthBits, uint clusterId) {

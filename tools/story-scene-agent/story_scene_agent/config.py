@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import copy
 from pathlib import Path
 from typing import Any, Dict
 
@@ -13,12 +14,12 @@ SCENE_QC_DIR = REPO_ROOT / "tools" / "scene-qc-agent"
 
 
 def _deep_merge(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any]:
-    out = dict(base)
+    out = copy.deepcopy(base)
     for k, v in override.items():
         if isinstance(v, dict) and isinstance(out.get(k), dict):
             out[k] = _deep_merge(out[k], v)
         else:
-            out[k] = v
+            out[k] = copy.deepcopy(v)
     return out
 
 
@@ -49,14 +50,15 @@ def load_config(path: str = "") -> Dict[str, Any]:
     if path:
         with open(path, "r", encoding="utf-8") as f:
             cfg = _deep_merge(cfg, json.load(f))
+        for section, key in (("creative", "catalog"), ("qc", "config")):
+            value = Path(cfg[section][key])
+            if not value.is_absolute():
+                cfg[section][key] = str((Path(path).resolve().parent / value).resolve())
     return cfg
 
 
 def load_scene_director_source() -> str:
-    try:
-        return SCENE_DIRECTOR_NUT.read_text(encoding="utf-8")
-    except OSError:
-        return ""
+    return SCENE_DIRECTOR_NUT.read_text(encoding="utf-8")
 
 
 def load_qc_config(path: str = "") -> Dict[str, Any]:

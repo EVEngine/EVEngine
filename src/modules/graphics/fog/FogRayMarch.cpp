@@ -3,6 +3,8 @@
 #include <cmath>
 #include <glm/common.hpp>
 #include <glm/geometric.hpp>
+#include <type_traits>
+#include <utility>
 #include "common/Diagnostic.h"
 #include "common/Status.h"
 #include "graphics/AtmosphereVolume.h"
@@ -86,8 +88,7 @@ Result<FogRayResult> FogRayMarch::integrate(const FogDensityField& field, const 
                                             const FogVolumeBound& bound, const glm::vec3& lightDir,
                                             const glm::vec3& lightColor, float lightIntensity,
                                             const glm::vec3& skyAmbient, const glm::vec3& groundAmbient,
-                                            int sampleCount, float sceneDepth, const BeerLightCache* beerCache,
-                                            bool useAnalyticSegments) const {
+                                            int sampleCount, float sceneDepth, const BeerLightCache* beerCache) const {
     if (sampleCount < 1 || sampleCount > 256) {
         return Result<FogRayResult>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "sampleCount must be in [1,256]", "sampleCount", {}, "graphics.fog"));
@@ -109,14 +110,13 @@ Result<FogRayResult> FogRayMarch::integrate(const FogDensityField& field, const 
         return Result<FogRayResult>::success(empty);
     }
 
-    const glm::vec3 L        = glm::length(lightDir) > 1e-6f ? glm::normalize(lightDir) : glm::vec3(0.f, 1.f, 0.f);
-    const float     cosTheta = glm::dot(-dir, L);
+    const glm::vec3 unitLight = glm::length(lightDir) > 1e-6f ? glm::normalize(lightDir) : glm::vec3(0.f, 1.f, 0.f);
+    const float     cosTheta  = glm::dot(-dir, unitLight);
     const float     phase    = profile.phase(cosTheta);
 
     FogRayResult result;
     float        T           = 1.f;
     const float  segLen      = interval->length() / static_cast<float>(sampleCount);
-    float        prevDensity = -1.f;
 
     for (int i = 0; i < sampleCount && T > 1e-4f; ++i) {
         const float     t       = interval->tEnter + (static_cast<float>(i) + 0.5f) * segLen;
@@ -125,20 +125,12 @@ Result<FogRayResult> FogRayMarch::integrate(const FogDensityField& field, const 
         const float     sigmaT  = profile.extinctionAt(density);
         const glm::vec3 sigmaS  = profile.scatteringAt(density);
 
-        float stepOptical = sigmaT * segLen;
-        float stepT;
-        if (useAnalyticSegments && prevDensity >= 0.f &&
-            std::fabs(density - prevDensity) < 0.02f * std::max(1.f, prevDensity)) {
-            // Closed-form Beer segment for locally stable media.
-            stepT = std::exp(-stepOptical);
-        } else {
-            stepT = std::exp(-stepOptical);
-        }
-        prevDensity = density;
+        const float stepOptical = sigmaT * segLen;
+        const float stepT       = std::exp(-stepOptical);
 
         float visibility = 1.f;
         if (beerCache && beerCache->valid()) {
-            visibility = beerCache->sampleTransmittance(field, p);
+            visibility = beerCache->sampleTransmittance(p);
         }
         const glm::vec3 ambient = profile.ambientRadiance(skyAmbient, groundAmbient, density);
         const glm::vec3 assist  = field.sampleLightAssist(p);
@@ -159,8 +151,26 @@ Result<FogRayResult> FogRayMarch::integrate(const FogDensityField& field, const 
 
 // FogSystem.cpp
 namespace eve::graphics::fog {
+namespace {
+
+constexpr int cacheSamplesPerCell = 6;
+
+Result<glm::vec3> normalizedLight(const glm::vec3& direction, const glm::vec3& color, float intensity) {
+    const float     length   = glm::length(direction);
+    const glm::vec3 radiance = color * intensity;
+    if (!std::isfinite(length) || !(length > 1e-6f) || !std::isfinite(intensity) || intensity < 0.f ||
+        !std::isfinite(radiance.x) || !std::isfinite(radiance.y) || !std::isfinite(radiance.z)) {
+        return Result<glm::vec3>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument,
+                              "fog light requires a finite nonzero direction and finite radiance", "light"));
+    }
+    return Result<glm::vec3>::success(direction / length);
+}
+
+}  // namespace
 
 Result<void> FogSystem::setQuality(FogQuality quality) {
+    if (quality == quality_) return Result<void>::success(Status::success(StatusCode::NoOp));
     quality_ = quality;
     beerCache_.invalidate();
     return Result<void>::success();
@@ -168,10 +178,16 @@ Result<void> FogSystem::setQuality(FogQuality quality) {
 
 Result<void> FogSystem::configureDomain(int simWidth, int simHeight, int simDepth, const FogWorldBounds& bounds,
                                         float fixedDt) {
-    auto resized = density_.resize(simWidth, simHeight, simDepth, bounds);
+    FogDensityField density;
+    MacFluidGrid    fluid;
+    auto            resized = density.resize(simWidth, simHeight, simDepth, bounds);
     if (!resized.ok()) return resized;
-    auto configured = fluid_.configure(density_, fixedDt);
+    auto configured = fluid.configure(density, fixedDt);
     if (!configured.ok()) return configured;
+
+    static_assert(std::is_nothrow_move_assignable_v<MacFluidGrid>);
+    density_.replaceDomain(std::move(density));
+    fluid_ = std::move(fluid);
     beerCache_.invalidate();
     return Result<void>::success();
 }
@@ -187,68 +203,97 @@ Result<void> FogSystem::seedHeightFog(float baseDensity, float baseHeight, float
 }
 
 Result<FogCflReport> FogSystem::stepSimulation(float dt) {
+    const auto priorSteps = fluid_.stepCount();
     auto stepped = fluid_.step(dt, wind_, &interactor_, simTime_);
     if (!stepped.ok()) return stepped;
-    auto pushed = fluid_.pushDensity(density_);
-    if (!pushed.ok()) return Result<FogCflReport>::failure(pushed.status());
+    if (fluid_.stepCount() != priorSteps) {
+        auto pushed = fluid_.pushDensity(density_);
+        if (!pushed.ok()) return Result<FogCflReport>::failure(pushed.status());
+        beerCache_.invalidate();
+    }
     simTime_ += dt;
     ++frameIndex_;
-    beerCache_.invalidate();
     return stepped;
 }
 
 Result<void> FogSystem::ensureBeerCache(const glm::vec3& lightDir, const glm::vec3& lightColor, float intensity) {
+    auto direction = normalizedLight(lightDir, lightColor, intensity);
+    if (!direction) return Result<void>::failure(direction.status());
+    return prepareBeerCache(direction.value());
+}
+
+Result<void> FogSystem::prepareBeerCache(const glm::vec3& unitLightDirection) {
     const auto budget = budgetFor(quality_);
     if (!budget.beerLightCache) {
-        beerCache_.invalidate();
         return Result<void>::success(Status::success(StatusCode::NoOp));
     }
-    if (beerCache_.matches(density_.revision(),
-                           glm::length(lightDir) > 1e-6f ? glm::normalize(lightDir) : glm::vec3(0, 1, 0), intensity)) {
+    if (beerCache_.matches(density_.revision(), profile_.extinctionPerDensity(), unitLightDirection,
+                           cacheSamplesPerCell)) {
         return Result<void>::success(Status::success(StatusCode::NoOp));
     }
-    return beerCache_.rebuild(density_, profile_, lightDir, lightColor, intensity, 6);
+    return beerCache_.rebuild(density_, profile_, unitLightDirection, cacheSamplesPerCell);
 }
 
 Result<FogRayResult> FogSystem::marchRay(const glm::vec3& origin, const glm::vec3& direction,
                                          const FogVolumeBound& bound, const glm::vec3& lightDir,
                                          const glm::vec3& lightColor, float lightIntensity, const glm::vec3& skyAmbient,
                                          const glm::vec3& groundAmbient, float sceneDepth) const {
-    const auto            budget = budgetFor(quality_);
-    const BeerLightCache* cache  = (budget.beerLightCache && beerCache_.valid()) ? &beerCache_ : nullptr;
-    return rayMarch_.integrate(density_, profile_, origin, direction, bound, lightDir, lightColor, lightIntensity,
-                               skyAmbient, groundAmbient, budget.raySamples, sceneDepth, cache,
-                               quality_ != FogQuality::PhysicalReference);
+    auto lightDirection = normalizedLight(lightDir, lightColor, lightIntensity);
+    if (!lightDirection) return Result<FogRayResult>::failure(lightDirection.status());
+    const auto budget = budgetFor(quality_);
+    const bool matchingCache =
+        budget.beerLightCache && beerCache_.matches(density_.revision(), profile_.extinctionPerDensity(),
+                                                    lightDirection.value(), cacheSamplesPerCell);
+    return rayMarch_.integrate(density_, profile_, origin, direction, bound, lightDirection.value(), lightColor,
+                               lightIntensity, skyAmbient, groundAmbient, budget.raySamples, sceneDepth,
+                               matchingCache ? &beerCache_ : nullptr);
+}
+
+Result<FogSystem::FroxelRender> FogSystem::prepareFroxels(const FogQualityBudget& budget, const glm::mat4& invViewProj,
+                                                          const glm::vec3& lightDir, const glm::vec3& lightColor,
+                                                          float intensity) {
+    if (density_.width() <= 0) {
+        return Result<FroxelRender>::failure(
+            Diagnostic::error(DiagnosticCode::PreconditionViolation, "density field is empty", "renderToFroxel"));
+    }
+    auto direction = normalizedLight(lightDir, lightColor, intensity);
+    if (!direction) return Result<FroxelRender>::failure(direction.status());
+    auto projection = FogFroxelBridge::prepareProjection(budget.froxelWidth, budget.froxelHeight, invViewProj);
+    if (!projection) return Result<FroxelRender>::failure(projection.status());
+    auto cache = prepareBeerCache(direction.value());
+    if (!cache) return Result<FroxelRender>::failure(cache.status());
+    return Result<FroxelRender>::success(
+        {std::move(projection).takeValue(), direction.value(), lightColor * intensity});
+}
+
+int FogSystem::publishFroxels(AtmosphereVolume& volume, const FogQualityBudget& budget, const FroxelRender& ready) {
+    const auto* cache = budget.beerLightCache ? &beerCache_ : nullptr;
+    const int   injected =
+        FogFroxelBridge::populate(volume, density_, profile_, ready.projection, budget.occupancySkip, cache);
+    volume.integrate(ready.radiance, profile_.phase(glm::dot(ready.lightDirection, glm::vec3(0.f, 0.f, -1.f))));
+    return injected;
 }
 
 Result<int> FogSystem::renderToFroxel(AtmosphereVolume& volume, const glm::mat4& invViewProj, const glm::vec3& lightDir,
                                       const glm::vec3& lightColor, float intensity) {
     const auto budget = budgetFor(quality_);
-    if (volume.getWidth() != budget.froxelWidth || volume.getHeight() != budget.froxelHeight ||
-        volume.getDepth() != budget.froxelDepth) {
+    const bool resize = volume.getWidth() != budget.froxelWidth || volume.getHeight() != budget.froxelHeight ||
+                        volume.getDepth() != budget.froxelDepth;
+    const float nearDistance = resize ? 0.1f : volume.getNearDistance();
+    const float farDistance  = resize ? std::max(density_.bounds().size().z, 40.f) : volume.getFarDistance();
+    if (!FogFroxelBridge::validDepthRange(nearDistance, farDistance)) {
+        return Result<int>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                      "froxel depth range is not representable", "depthRange"));
+    }
+    auto ready = prepareFroxels(budget, invViewProj, lightDir, lightColor, intensity);
+    if (!ready) return Result<int>::failure(ready.status());
+    if (resize) {
         volume.resize(budget.froxelWidth, budget.froxelHeight, budget.froxelDepth);
-        volume.setDepthRange(0.1f, std::max(density_.bounds().size().z, 40.f));
+        volume.setDepthRange(nearDistance, farDistance);
     } else {
         volume.clear();
     }
-
-    auto cacheReady = ensureBeerCache(lightDir, lightColor, intensity);
-    if (!cacheReady.ok()) return Result<int>::failure(cacheReady.status());
-
-    auto injected = froxelBridge_.inject(volume, density_, profile_, invViewProj, budget.occupancySkip);
-    if (!injected.ok()) return injected;
-
-    const BeerLightCache* cache = (budget.beerLightCache && beerCache_.valid()) ? &beerCache_ : nullptr;
-    auto                  integrated =
-        froxelBridge_.integrate(volume, density_, profile_, invViewProj, lightDir, lightColor, intensity, cache);
-    if (!integrated.ok()) return Result<int>::failure(integrated.status());
-
-    if (budget.temporalHistory && frameIndex_ > 1) {
-        // Lightweight self-history: blend with a cleared-then-reintegrated snapshot is
-        // intentionally skipped here; callers may keep an external history volume.
-        (void)budget.historyWeight;
-    }
-    return injected;
+    return Result<int>::success(publishFroxels(volume, budget, ready.value()));
 }
 
 Result<int> FogSystem::injectToFroxel(AtmosphereVolume& volume, const glm::mat4& invViewProj) {
@@ -287,36 +332,28 @@ Result<int> FogSystem::syncToVolumetric(Volumetric* volumetric, const glm::vec3&
             "atmosphereVolume", {}, "graphics.fog"));
     }
 
-    // Keep Volumetric atlas metadata in sync with the quality grid. Resizing the
-    // AtmosphereVolume alone leaves froxelAtlasCols_/Rows_ stale and corrupts upload.
     const auto budget       = budgetFor(quality_);
     float      nearDistance = volume->getNearDistance();
     float      farDistance  = volume->getFarDistance();
-    if (!(farDistance > nearDistance)) {
+    const bool validRange   = FogFroxelBridge::validDepthRange(nearDistance, farDistance);
+    if (!validRange) {
         nearDistance = 0.1f;
         farDistance  = std::max(density_.bounds().size().z, 40.f);
     }
-    volumetric->configureFroxelGrid(budget.froxelWidth, budget.froxelHeight, budget.froxelDepth, nearDistance,
-                                    farDistance);
-    volume = volumetric->getAtmosphereVolume();
-    if (!volume) {
-        return Result<int>::failure(Diagnostic::error(DiagnosticCode::Failed,
-                                                      "configureFroxelGrid left AtmosphereVolume empty",
-                                                      "atmosphereVolume", {}, "graphics.fog"));
+    if (!FogFroxelBridge::validDepthRange(nearDistance, farDistance)) {
+        return Result<int>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                      "froxel depth range is not representable", "depthRange"));
     }
-
-    auto cacheReady = ensureBeerCache(lightDir, lightColor, intensity);
-    if (!cacheReady.ok()) return Result<int>::failure(cacheReady.status());
-
-    const glm::mat4& invViewProj = volumetric->getInvViewProj();
-    auto             injected    = froxelBridge_.inject(*volume, density_, profile_, invViewProj, budget.occupancySkip);
-    if (!injected.ok()) return injected;
-
-    const BeerLightCache* cache = (budget.beerLightCache && beerCache_.valid()) ? &beerCache_ : nullptr;
-    auto                  integrated =
-        froxelBridge_.integrate(*volume, density_, profile_, invViewProj, lightDir, lightColor, intensity, cache);
-    if (!integrated.ok()) return Result<int>::failure(integrated.status());
-    return injected;
+    auto ready = prepareFroxels(budget, volumetric->getInvViewProj(), lightDir, lightColor, intensity);
+    if (!ready) return Result<int>::failure(ready.status());
+    if (!validRange || volume->getWidth() != budget.froxelWidth || volume->getHeight() != budget.froxelHeight ||
+        volume->getDepth() != budget.froxelDepth) {
+        volumetric->configureFroxelGrid(budget.froxelWidth, budget.froxelHeight, budget.froxelDepth, nearDistance,
+                                        farDistance);
+    } else {
+        volumetric->clearFroxelGrid();
+    }
+    return Result<int>::success(publishFroxels(*volume, budget, ready.value()));
 }
 
 Result<FogRayResult> FogSystem::integrateBeam(const AnalyticBeam& beam, const glm::vec3& origin,

@@ -14,12 +14,11 @@ namespace eve::graphics::fog {
 class MacFluidGrid;
 
 /**
- * @brief Analytic solid proxies that carve fog and inject wake into the MAC field.
+ * @brief Analytic solid proxies that carve fog in the MAC field.
  *
  * Sphere, capsule, and OBB proxies act as dynamic solid boundaries without a
- * second fog material. Surface velocity drives windward / leeward / tangential
- * drag; interiors clear concentration. Bounded grid traversal prevents thin
- * proxies from being skipped in one advection step.
+ * second fog material. Interiors clear concentration and stop adjoining faces.
+ * Bounded grid traversal prevents thin proxies from being skipped during advection.
  */
 class EVENGINE_API_WORLD FogInteractor {
 public:
@@ -33,8 +32,7 @@ public:
     [[nodiscard]] bool isSolidWorld(const glm::vec3& world) const noexcept;
 
     /**
-     * @brief Rasterize solids into the MAC solid mask, clear interior density,
-     * and inject wake / drag into face velocities.
+     * @brief Rasterize the solid mask, clear interior density and zero velocities on solid faces.
      */
     [[nodiscard]] Result<void> applyToGrid(MacFluidGrid& grid, float dt) const;
 
@@ -44,7 +42,7 @@ public:
      * @param deltaLocal Proposed displacement in cell units.
      * @param bounds World bounds of the MAC domain.
      * @param cellSize World size of one cell.
-     * @return Clipped end position in cell space.
+     * @return Clipped end in cell space, or the start when the trace cannot be represented.
      */
     [[nodiscard]] glm::vec3 clipAdvection(const glm::vec3& startLocal, const glm::vec3& deltaLocal,
                                           const FogWorldBounds& bounds,
@@ -52,8 +50,6 @@ public:
 
 private:
     [[nodiscard]] float signedDistance(const FogSolidProxy& proxy, const glm::vec3& world) const noexcept;
-    [[nodiscard]] glm::vec3 closestPoint(const FogSolidProxy& proxy, const glm::vec3& world) const noexcept;
-    [[nodiscard]] glm::vec3 surfaceNormal(const FogSolidProxy& proxy, const glm::vec3& world) const noexcept;
 
     std::vector<FogSolidProxy> proxies_;
 };

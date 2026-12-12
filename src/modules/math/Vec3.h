@@ -1,8 +1,6 @@
 #pragma once
 #include "common/Export.h"
-
-
-#include <cmath>
+#include "math/VectorMagnitudeInternal.h"
 
 namespace eve::math {
 
@@ -33,7 +31,7 @@ public:
     }
 
     /** @brief Magnitude (and squared magnitude). */
-    float length() const { return std::sqrt(x_ * x_ + y_ * y_ + z_ * z_); }
+    float length() const { return detail::magnitudeAsFloat(detail::vectorMagnitude(x_, y_, z_)); }
     /** @brief Squared Euclidean magnitude. */
     float lengthSquared() const { return x_ * x_ + y_ * y_ + z_ * z_; }
 

@@ -19,6 +19,9 @@ class Mat4;
  * Script: `math <- eve.Math();`
  *
  * No overloads: distinct names (length2/length3, noise1/noise2/…).
+ * Each instance owns one RNG stream. Callers serialize advances and reseeding
+ * on that instance. A seed repeats the same calls on the same standard
+ * library implementation, as distribution mappings can vary by library.
  */
 class EVENGINE_API_FOUNDATION Math : public Module {
 public:
@@ -249,19 +252,27 @@ public:
     float bilinear(float v00, float v10, float v01, float v11, float u, float v) const;
 
     // --- random ---
-    /** @brief Sets the module RNG seed. */
+    /** @brief Sets the module RNG seed. Zero selects the default seed of one. */
     void     setRandomSeed(uint32_t seed);
-    /** @brief Seeds the RNG from the system clock. */
+    /** @brief Seeds the RNG from the monotonic clock for non-replay use. */
     void     setRandomSeedFromTime();
     /** @brief Current RNG seed value. */
     uint32_t getRandomSeed() const;
     /** @brief Uniform float in [0, 1). */
     float    random();
-    /** @brief Uniform float in [min, max). */
+    /**
+     * @brief Uniform float between two finite bounds, accepting reversed bounds.
+     * @return A sample in [lower, upper), or the bound itself when they are equal.
+     * @throws eve::Exception If a bound is non-finite, before advancing the RNG.
+     */
     float    randomRange(float min, float max);
-    /** @brief Uniform inclusive integer in [min, maxInclusive]. */
+    /** @brief Uniform inclusive integer between the bounds, accepting reversed bounds. */
     int      randomInt(int min, int maxInclusive);
-    /** @brief Box-Muller Gaussian (mean, stddev). */
+    /**
+     * @brief Gaussian sample with a finite mean and positive finite standard deviation.
+     * @return A float sample, which can overflow to infinity for extreme parameters.
+     * @throws eve::Exception If a parameter is invalid, before advancing the RNG.
+     */
     float    randomGaussian(float mean, float stddev);
 
     // --- deterministic hash [0,1] (grid / WFC / tile seeds) ---
@@ -321,6 +332,9 @@ public:
     /**
      * @brief Worley / Voronoi F1 distance in [0, ~1.5] (cell size 1).
      * voronoiEdge2 = F2 - F1 (cell borders).
+     * @throws eve::Exception If a coordinate is non-finite or its floor cannot
+     * be represented as an int with both immediate neighbors. This applies
+     * to the Voronoi, Worley and Gabor lattice samplers.
      */
     float voronoi2(float x, float y) const;
     /** @brief 2D Worley F2-F1 edge distance. */

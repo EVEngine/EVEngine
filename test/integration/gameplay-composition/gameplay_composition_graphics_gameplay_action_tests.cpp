@@ -32,17 +32,27 @@
   ],
   "cases": {
     "concurrency": [
-      "editor.v2.task_queue_is_queryable_and_cancellable"
+      "editor.v2.task_queue_is_queryable_and_cancellable",
+      "editor.v2.material_compile_runs_on_background_task_service",
+      "editor.v2.material_compile_keeps_queue_identity_and_teardown_independent",
+      "editor.v2.material_compile_releases_owned_submissions"
+    ],
+    "render-offscreen": [
+      "editor.stylize.runtime_rejects_recreated_graphics_at_the_same_address"
     ],
     "script-binding": [
       "editor.script.composes_live_tile_layer_target_with_field_tool",
-      "editor.ui.theme_editor_script_composes_workspace_and_transactions"
+      "editor.ui.theme_editor_script_composes_workspace_and_transactions",
+      "editor.ui.theme_example_routes_changes_to_the_inspector_host"
     ]
   }
 }
 */
 // clang-format on
+#include <fstream>
+#include <iterator>
 #include <map>
+#include "common/Runtime.h"
 #include "editor_preview_script_test_support.h"
 #include "editor_preview_test_support.h"
 
@@ -628,6 +638,14 @@ TEST_CASE("editor.splinePath.gizmoStyleControlsNodeLineAndTextPresentation") {
 // Contract section: editor stylize mesh vfx
 #include "PrivateTestScope.h"
 
+#include "common/config.h"
+#if !defined(EVENGINE_WEBGPU)
+#include <cstdint>
+#include <optional>
+
+#include "graphics/Canvas.h"
+#include "graphics/vulkan/Graphics.h"
+#endif
 #include "stylize/MeshVfxAsset.h"
 #include "stylize/StyleInstance.h"
 #include "stylize/editing/MeshVfxTarget.h"
@@ -720,7 +738,8 @@ TEST_CASE("editor.stylize.recipe_supports_dynamic_parameters_order_and_undo") {
     CHECK_EQ(target.passes().size(), static_cast<std::size_t>(2));
     const auto selection = select(target, {"pixels"});
     CHECK(target.schema(selection).find(PropertyPath("parameter.pixelSize")) != nullptr);
-    auto parameter = target.makeSet(selection, PropertyPath("parameter.pixelSize"), 12.0, PropertySetMode::Absolute);
+    auto parameter =
+        target.makeSet(selection, PropertyPath("parameter.pixelSize"), std::int64_t{12}, PropertySetMode::Absolute);
     REQUIRE(parameter.ok());
     REQUIRE(target.applyDomainOperation(parameter.value()).ok());
     CHECK_EQ(target.passes()[1].overrides.at("pixelSize"), 12.0);
@@ -772,6 +791,41 @@ TEST_CASE("editor.stylize.runtime_rejects_stale_generation_before_graphics_use")
     CHECK_EQ(static_cast<int>(runtime.apply(nullptr, nullptr, nullptr, Revision(1)).code()),
              static_cast<int>(EditorStatus::Conflict));
 }
+
+#if !defined(EVENGINE_WEBGPU)
+TEST_CASE("editor.stylize.runtime_rejects_recreated_graphics_at_the_same_address") {
+    auto*                                          previous = eve::graphics::Graphics::create();
+    std::optional<eve::graphics::vulkan::Graphics> device;
+    struct RestoreGraphics {
+        eve::graphics::Graphics* previous;
+        ~RestoreGraphics() { eve::ModuleManager::insert("Graphics", previous); }
+    } restore{previous};
+
+    StylizeRecipeTarget target("look");
+    apply(target, target.makeCreate(ObjectId("pixels"), "pixel"));
+    StylizeRecipeRuntime runtime;
+    auto&                original = device.emplace();
+    eve::ModuleManager::insert("Graphics", &original);
+    original.initHeadless(32, 32);
+    REQUIRE(runtime.publish(target, &original).ok());
+    const auto address = reinterpret_cast<std::uintptr_t>(&original);
+    device.reset();
+
+    auto& replacement = device.emplace();
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(&replacement), address);
+    eve::ModuleManager::insert("Graphics", &replacement);
+    replacement.initHeadless(32, 32);
+    auto* source      = replacement.newCanvas(32, 32);
+    auto* destination = replacement.newCanvas(32, 32);
+    REQUIRE(source != nullptr);
+    REQUIRE(source->getTexture() != nullptr);
+    REQUIRE(destination != nullptr);
+    CHECK_EQ(static_cast<int>(runtime.apply(&replacement, source->getTexture(), destination, target.revision()).code()),
+             static_cast<int>(EditorStatus::Rejected));
+    CHECK_EQ(runtime.revision(), target.revision());
+    CHECK(runtime.publish(target, &replacement).ok());
+}
+#endif
 }  // namespace test_editor_stylize_mesh_vfx
 
 // Contract section: editor surface fluid preview
@@ -987,6 +1041,59 @@ TEST_CASE("editor.v2.material_compile_runs_on_background_task_service") {
     CHECK(!materials.previewArtifact(document).empty());
 }
 
+TEST_CASE("editor.v2.material_compile_keeps_queue_identity_and_teardown_independent") {
+    EditorTaskService     secondQueue;
+    MaterialEditorService materials;
+    MaterialGraphDomain   domain;
+    GraphDocument         valid;
+    GraphDocument         invalid;
+    REQUIRE(valid.createNode(asyncOutputNode()).ok());
+    const DocumentId document("document:async-material");
+    TaskId           firstId;
+    TaskId           secondId;
+    {
+        EditorTaskService firstQueue;
+        auto              first = materials.compileAsync(document, valid.snapshot(domain.domain()), domain, firstQueue);
+        REQUIRE(first.ok());
+        firstId     = std::move(first).takeValue();
+        auto second = materials.compileAsync(document, invalid.snapshot(domain.domain()), domain, secondQueue);
+        REQUIRE(second.ok());
+        secondId = std::move(second).takeValue();
+        REQUIRE(firstId != secondId);
+        REQUIRE(firstQueue.waitIdle(2s).ok());
+        REQUIRE(secondQueue.waitIdle(2s).ok());
+        auto succeeded = materials.result(firstId);
+        REQUIRE(succeeded.ok());
+        REQUIRE_EQ(static_cast<int>(succeeded.value().status), static_cast<int>(EditorStatus::Applied));
+        auto failed = materials.result(secondId);
+        REQUIRE(failed.ok());
+        REQUIRE_EQ(static_cast<int>(failed.value().status), static_cast<int>(EditorStatus::Failed));
+    }
+    REQUIRE_EQ(static_cast<int>(materials.result(firstId).code()), static_cast<int>(EditorStatus::NotFound));
+    REQUIRE_EQ(static_cast<int>(materials.cancel(firstId).code()), static_cast<int>(EditorStatus::NotFound));
+    REQUIRE(materials.result(secondId).ok());
+}
+
+TEST_CASE("editor.v2.material_compile_releases_owned_submissions") {
+    EditorTaskService queue;
+    auto unrelated = queue.submit("unrelated", [](const EditorTaskContext&) { return EditorTaskOutcome{}; });
+    REQUIRE(unrelated.ok());
+    const TaskId materialQueueId("editor.task.2");
+    {
+        MaterialEditorService materials;
+        MaterialGraphDomain   domain;
+        GraphDocument         graph;
+        REQUIRE(graph.createNode(asyncOutputNode()).ok());
+        auto task = materials.compileAsync(DocumentId("document:async-material"), graph.snapshot(domain.domain()),
+                                           domain, queue);
+        REQUIRE(task.ok());
+        REQUIRE(queue.waitIdle(2s).ok());
+        REQUIRE(queue.snapshot(materialQueueId).ok());
+    }
+    REQUIRE_EQ(static_cast<int>(queue.snapshot(materialQueueId).code()), static_cast<int>(EditorStatus::NotFound));
+    REQUIRE(queue.snapshot(unrelated.value()).ok());
+}
+
 TEST_CASE("editor.v2.validation_and_diagnostics_are_extension_owned") {
     EditorValidationService validation;
     REQUIRE(validation
@@ -1059,20 +1166,22 @@ TEST_CASE("editor.script.composes_live_tile_layer_target_with_field_tool") {
         session.dispatchPointer(2, 1, 0, 3.0, 4.0, 0.0, 0.0, 1.0);
         painted <- target.readInt(3, 4);
         targetRevision <- target.getRevision();
+        target = null;
+        collectgarbage();
         undone <- session.undo();
-        restored <- target.readInt(3, 4);
+        restored <- layer.getTile(3, 4);
         redone <- session.redo();
-        replayed <- target.readInt(3, 4);
+        replayed <- layer.getTile(3, 4);
     )"));
 
     CHECK(vm.find("added").toBool());
     CHECK(vm.find("activated").toBool());
     CHECK_EQ(vm.find("painted").toInt(), 17);
     CHECK_GT(vm.find("targetRevision").toInt(), vm.find("beforeRevision").toInt());
-    CHECK(vm.find("undone").toBool());
-    CHECK_EQ(vm.find("restored").toInt(), 0);
-    CHECK(vm.find("redone").toBool());
-    CHECK_EQ(vm.find("replayed").toInt(), 17);
+    REQUIRE(vm.find("undone").toBool());
+    REQUIRE_EQ(vm.find("restored").toInt(), 0);
+    REQUIRE(vm.find("redone").toBool());
+    REQUIRE_EQ(vm.find("replayed").toInt(), 17);
 }
 
 // editor_value_json_v2.cpp
@@ -2282,6 +2391,87 @@ TEST_CASE("editor.ui.theme_editor_script_composes_workspace_and_transactions") {
     CHECK_EQ(vm.find("stateSelected").toString(), std::string("studio"));
     CHECK_EQ(vm.find("stateCount").toInt(), 3);
 }
+
+TEST_CASE("editor.ui.theme_selection_and_preview_follow_delete_undo_and_redo") {
+    ssq::VM vm(2048, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        local editor = eve.UiEditorModule().create("test.theme-history").value;
+        created <- editor.createFromPreset("studio", "Studio", "light");
+        createdSelection <- editor.getSelectedId();
+        createdPreview <- editor.getPreviewRuntimeName();
+        removed <- editor.deleteSelected();
+        removedState <- editor.getState().value;
+        undone <- editor.undo();
+        restored <- editor.selectTheme("studio");
+        restoredState <- editor.getState().value;
+        redone <- editor.redo();
+        redoneState <- editor.getState().value;
+    )"));
+
+    REQUIRE(vm.find("created").toTable().get<bool>("ok"));
+    REQUIRE_EQ(vm.find("createdSelection").toString(), std::string("studio"));
+    REQUIRE_EQ(vm.find("createdPreview").toString(), std::string("custom"));
+    REQUIRE(vm.find("removed").toTable().get<bool>("ok"));
+    REQUIRE(vm.find("undone").toTable().get<bool>("ok"));
+    REQUIRE(vm.find("restored").toTable().get<bool>("ok"));
+    REQUIRE(vm.find("redone").toTable().get<bool>("ok"));
+    auto restored = vm.find("restoredState").toTable();
+    REQUIRE_EQ(restored.get<std::string>("selectedId"), std::string("studio"));
+    REQUIRE_EQ(restored.get<std::string>("previewRuntimeName"), std::string("custom"));
+    REQUIRE_EQ(restored.get<int>("themeCount"), 3);
+    for (const char* name : {"removedState", "redoneState"}) {
+        auto state = vm.find(name).toTable();
+        REQUIRE_EQ(state.get<std::string>("selectedId"), std::string("dark"));
+        REQUIRE_EQ(state.get<std::string>("previewRuntimeName"), std::string("dark"));
+        REQUIRE_EQ(state.get<int>("themeCount"), 2);
+    }
+}
+TEST_CASE("editor.ui.theme_example_routes_changes_to_the_inspector_host") {
+    const std::string path = std::string(EVENGINE_SOURCE_DIR) + "/examples/ui-theme-editor/main.nut";
+    std::ifstream     input(path, std::ios::binary);
+    REQUIRE(input.is_open());
+    eve::Runtime runtime(2048, ssq::Libs::ALL);
+    runtime.initialize();
+    runtime.runSource(R"(
+        eve_init <- null; eve_update <- null; eve_render <- null;
+        selectedHost <- "ui.themes";
+        changes <- [];
+        function requireInspector(id, expected) {
+            assert(selectedHost == "ui.inspector" && id == expected);
+        }
+        ui <- {
+            select = function(host) { selectedHost = host; },
+            consumeClick = function() { return ""; },
+            consumeChange = function() { return changes.len() ? changes.remove(0) : ""; },
+            getValue = function(id) { requireInspector(id, "frame-rounding"); return 9.0; },
+            getColorR = function(id) { requireInspector(id, "button-color"); return 0.25; },
+            getColorG = function(id) { requireInspector(id, "button-color"); return 0.50; },
+            getColorB = function(id) { requireInspector(id, "button-color"); return 0.75; },
+            getColorA = function(id) { requireInspector(id, "button-color"); return 1.0; }
+        };
+    )",
+                      "ui-theme-editor host fixture");
+    runtime.runSource(std::string(std::istreambuf_iterator<char>(input), {}), "game:/main.nut");
+    runtime.runSource(R"(
+        themeUi.themes = eve.UiEditorModule().create("test.theme-example").value;
+        local before = themeUi.themes.getRevision();
+        changes = ["ui.inspector/frame-rounding", "ui.preview/button-color"];
+        handleUiEvents();
+        assert(themeUi.themes.getRevision() == before + 1);
+        assert(themeUi.themes.getFloat("geometry.frameRounding") == 9.0);
+        ui.select("ui.themes");
+        changes = ["ui.inspector/button-color", "ui.preview/gallery-slider"];
+        handleUiEvents();
+        assert(themeUi.themes.getRevision() == before + 2);
+        assert(themeUi.themes.getColorR("color.button") == 0.25);
+        assert(themeUi.themes.getColorG("color.button") == 0.50);
+        assert(themeUi.themes.getColorB("color.button") == 0.75);
+        hostRoutingPassed <- true;
+    )",
+                      "ui-theme-editor host regression");
+    REQUIRE(runtime.vm().find("hostRoutingPassed").toBool());
+}
 }  // namespace test_editor_ui_document
 
 // Contract section: editor ui skin preview
@@ -2388,6 +2578,7 @@ TEST_CASE("editor.ui.skin_preview_resolves_assets_crops_cover_and_clips_to_paren
 // Contract section: editor voxel catalog
 #include "PrivateTestScope.h"
 
+#include <limits>
 #include "common/Capability.h"
 #include "common/EditorAutomation.h"
 #include "editor/Editor.h"
@@ -2400,6 +2591,7 @@ TEST_CASE("editor.ui.skin_preview_resolves_assets_crops_cover_and_clips_to_paren
 namespace test_editor_voxel_catalog {
 // editor_voxel_catalog.cpp
 using eve::voxel_editing::DomainOperation;
+using eve::voxel_editing::EditorValue;
 using eve::voxel_editing::ObjectId;
 using eve::voxel_editing::Result;
 using eve::voxel_editing::VoxelCatalogTarget;
@@ -2470,6 +2662,38 @@ TEST_CASE("editor.voxel.catalog_snapshot_roundtrip_preserves_occupancy") {
     REQUIRE_EQ(restored.findModel(ObjectId("block"))->voxels.size(), static_cast<std::size_t>(8));
 }
 
+TEST_CASE("editor.voxel.catalog_snapshot_rejects_noncanonical_cells_and_oversized_dimensions") {
+    VoxelCatalogTarget target("project");
+    apply(target, target.makeCreateModel(cube("block", 2)));
+    const auto original   = target.snapshotValue();
+    const auto revision   = target.describe().revision;
+    const auto firstModel = [](EditorValue& snapshot) -> EditorValue::Object& {
+        auto& content = *snapshot.getIf<EditorValue::Object>()->at("content").getIf<EditorValue::Object>();
+        return *content.at("models").getIf<EditorValue::Array>()->front().getIf<EditorValue::Object>();
+    };
+    auto  badCells = original;
+    auto& cells    = *firstModel(badCells).at("voxels").getIf<EditorValue::Array>();
+    cells.back()   = *cells.back().getIf<int64_t>() | (int64_t{1} << 24);
+    REQUIRE(!target.loadSnapshot(badCells).ok());
+    CHECK_EQ(target.snapshotValue(), original);
+    CHECK_EQ(target.describe().revision, revision);
+
+    auto badDimensions                 = original;
+    firstModel(badDimensions)["sizeX"] = int64_t{4294967298LL};
+    REQUIRE(!target.loadSnapshot(badDimensions).ok());
+    CHECK_EQ(target.snapshotValue(), original);
+    CHECK_EQ(target.describe().revision, revision);
+}
+
+TEST_CASE("editor.voxel.catalog_plan_rejects_payload_that_apply_cannot_accept") {
+    VoxelCatalogTarget target("project");
+    auto               model = cube("large", 1);
+    model.name.assign(1024 * 1024 + 1, 'v');
+    const auto original = target.snapshotValue();
+    REQUIRE(!target.makeCreateModel(model).ok());
+    CHECK_EQ(target.snapshotValue(), original);
+}
+
 TEST_CASE("editor.voxel.catalog_join_sockets_match_opposite_faces") {
     REQUIRE(eve::voxel_editing::canJoinVoxelSockets({"bed-rail", VoxelSocketKind::Male},
                                                     {"bed-rail", VoxelSocketKind::Female}));
@@ -2500,6 +2724,39 @@ TEST_CASE("editor.voxel.catalog_empty_canvas_attaches_first_in_bounds_cell") {
     REQUIRE_EQ(pick.prevZ, 1);
 }
 
+TEST_CASE("editor.voxel.catalog_ray_clips_before_index_conversion") {
+    const auto filled = cube("block", 2);
+    const auto pick   = eve::voxel_editing::pickVoxelModel(filled, -10000.f, 1.5f, 1.5f,
+                                                           (std::numeric_limits<float>::max)(), 0.f, 0.f, 10001.f);
+    REQUIRE(pick.hit);
+    CHECK(!pick.canAttach);
+    CHECK_EQ(pick.hitX, 0);
+    CHECK_EQ(pick.prevX, -1);
+    const auto upper = eve::voxel_editing::pickVoxelModel(filled, 10000.f, 1.5f, 1.5f, -1.f, 0.f, 0.f, 10001.f);
+    REQUIRE(upper.hit);
+    CHECK(!upper.canAttach);
+    CHECK_EQ(upper.hitX, 1);
+    CHECK_EQ(upper.prevX, 2);
+    const auto invalid = eve::voxel_editing::pickVoxelModel(filled, std::numeric_limits<float>::quiet_NaN(), 1.5f, 1.5f,
+                                                            1.f, 0.f, 0.f, 16.f);
+    CHECK(!invalid.hit);
+    CHECK(!invalid.canAttach);
+
+    auto corner         = filled;
+    corner.voxels       = {{0, 0, 0}};
+    const auto crossing = eve::voxel_editing::pickVoxelModel(corner, -1.f, 0.f, 0.5f, 1.f, 1.f, 0.f, 3.f);
+    REQUIRE(crossing.hit);
+    CHECK_EQ(crossing.hitY, 0);
+    CHECK_EQ(crossing.prevX, -1);
+
+    const auto touch = eve::voxel_editing::pickVoxelModel(corner, -1.f, 1.f, 0.5f, 1.f, -1.f, 0.f, 3.f);
+    REQUIRE(touch.hit);
+    CHECK_EQ(touch.prevX, -1);
+    const auto exitFirst = eve::voxel_editing::pickVoxelModel(corner, 1.f, -1.f, 0.5f, -1.f, 1.f, 0.f, 3.f);
+    CHECK(!exitFirst.hit);
+    CHECK(!exitFirst.canAttach);
+}
+
 // editor_voxel_editor.cpp
 using eve::editor::Editor;
 
@@ -2522,9 +2779,18 @@ TEST_CASE("editor.voxel.catalog_automation_owns_headless_targets") {
         R"({"target":"agent.voxel","command":"voxel.model.create.v1","payload":{"id":"brick","name":"brick","sizeX":4,"sizeY":4,"sizeZ":4}})");
     REQUIRE(model.find("\"status\":\"applied\"") != std::string::npos);
 
+    const std::string fractional = automation->invoke(
+        "execute",
+        R"({"target":"agent.voxel","command":"voxel.model.voxel.set.v1","payload":{"item":"brick","x":1.5,"y":2,"z":3,"occupied":true}})");
+    REQUIRE(fractional.find("\"status\":\"rejected\"") != std::string::npos);
+    const std::string tooWide = automation->invoke(
+        "execute",
+        R"({"target":"agent.voxel","command":"voxel.model.voxel.set.v1","payload":{"item":"brick","x":4294967297,"y":2,"z":3,"occupied":true}})");
+    REQUIRE(tooWide.find("\"status\":\"rejected\"") != std::string::npos);
+
     const std::string voxel = automation->invoke(
         "execute",
-        R"({"target":"agent.voxel","command":"voxel.model.voxel.set.v1","payload":{"item":"brick","x":1,"y":2,"z":3,"occupied":true}})");
+        R"({"target":"agent.voxel","command":"voxel.model.voxel.set.v1","payload":{"item":"brick","x":1.0,"y":2,"z":3,"occupied":true}})");
     REQUIRE(voxel.find("\"status\":\"applied\"") != std::string::npos);
 
     const std::string inspected = automation->invoke("inspect", R"({"target":"agent.voxel"})");
@@ -2595,6 +2861,23 @@ TEST_CASE("editor.voxel_palette.face_inspector_is_reversible_and_persistent") {
     VoxelPaletteTarget restored("copy");
     REQUIRE(restored.loadSnapshot(target.snapshotValue()).ok());
     CHECK(restored.entries().front().type.directional);
+}
+
+TEST_CASE("editor.voxel_palette.property_types_are_checked_before_editing") {
+    VoxelPaletteTarget target("blocks");
+    apply(target, target.makeCreate(cube("furnace")));
+    const auto selection = select(target, "editor-furnace");
+    const auto original  = target.snapshotValue();
+    const auto revision  = target.describe().revision;
+    REQUIRE(!target.makeSet(selection, PropertyPath("cube.directional"), "true", PropertySetMode::Absolute).ok());
+    REQUIRE(!target.makeSet(selection, PropertyPath("cube.composeGroup"), true, PropertySetMode::Absolute).ok());
+    REQUIRE(!target.makeSet(selection, PropertyPath("cube.connects"), int64_t{1}, PropertySetMode::Absolute).ok());
+    CHECK_EQ(target.snapshotValue(), original);
+    CHECK_EQ(target.describe().revision, revision);
+    apply(target, target.makeSet(selection, PropertyPath("cube.composeGroup"), "steel", PropertySetMode::Absolute));
+    apply(target, target.makeSet(selection, PropertyPath("cube.connects"), true, PropertySetMode::Absolute));
+    REQUIRE_EQ(target.entries().front().type.composeGroup, std::string("steel"));
+    CHECK(target.entries().front().type.connects);
 }
 TEST_CASE("editor.voxel_palette.enforces_variant_capacity_before_runtime") {
     VoxelPaletteTarget target("blocks");

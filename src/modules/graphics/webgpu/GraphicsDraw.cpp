@@ -3,9 +3,11 @@
 #include "graphics/Batcher.h"
 #include "graphics/ClusteredLight.h"
 #include "graphics/CubemapPrefilter.h"
+#include "graphics/DirectionalLightInternal.h"
 #include "graphics/GBuffer.h"
 #include "graphics/Light.h"
 #include "graphics/Mesh.h"
+#include "graphics/ParallaxMap.h"
 #include "graphics/PrimitiveDrawList.h"
 #include "graphics/PrimitiveTessellator.h"
 #include "graphics/ReflectionProbeUpload.h"
@@ -601,18 +603,6 @@ void Graphics::end3DFrameToCanvas() {
     vertexArena.reset();
 
     wgpuInstanceProcessEvents(instance.Get());
-    OffscreenTimestampReadback* timestampSlot = nullptr;
-    if (offscreenTimestampSupported && offscreenTimestampQuerySet && offscreenTimestampResolveBuffer) {
-        for (size_t candidate = 0; candidate < offscreenTimestampReadbacks.size(); ++candidate) {
-            const size_t index = (offscreenTimestampReadbackCursor + candidate) % offscreenTimestampReadbacks.size();
-            if (!offscreenTimestampReadbacks[index].pending) {
-                timestampSlot                    = &offscreenTimestampReadbacks[index];
-                offscreenTimestampReadbackCursor = (index + 1) % offscreenTimestampReadbacks.size();
-                break;
-            }
-        }
-    }
-
     wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
     recordDirectionalShadowPasses(encoder);
     if (decalPassPending) flushGBufferPassInto(encoder, false);
@@ -635,22 +625,11 @@ void Graphics::end3DFrameToCanvas() {
     descriptor.colorAttachmentCount   = 1;
     descriptor.colorAttachments       = &color;
     descriptor.depthStencilAttachment = &depth;
-    WGPUPassTimestampWrites timestampWrites{};
-    if (timestampSlot) {
-        timestampWrites.querySet                  = offscreenTimestampQuerySet.Get();
-        timestampWrites.beginningOfPassWriteIndex = 0;
-        timestampWrites.endOfPassWriteIndex       = 1;
-        descriptor.timestampWrites                = &timestampWrites;
-    }
     wgpu::RenderPassEncoder pass =
         encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor*>(&descriptor));
     flushMesh3D(pass, canvas->isHDR() ? WGPUTextureFormat_RGBA16Float : WGPUTextureFormat_RGBA8Unorm, true);
     flushPrimitive3D(pass, canvas->isHDR() ? WGPUTextureFormat_RGBA16Float : WGPUTextureFormat_RGBA8Unorm, 1);
     pass.End();
-    if (timestampSlot) {
-        encoder.ResolveQuerySet(offscreenTimestampQuerySet, 0, 2, offscreenTimestampResolveBuffer, 0);
-        encoder.CopyBufferToBuffer(offscreenTimestampResolveBuffer, 0, timestampSlot->buffer, 0, sizeof(uint64_t) * 2);
-    }
     wgpu::CommandBuffer command = encoder.Finish();
     auto                completion = std::make_unique<std::shared_ptr<OffscreenCompletionState>>(offscreenCompletion_);
     queue.Submit(1, &command);
@@ -811,9 +790,11 @@ void Graphics::setMesh3DTexCellBomb(float cellScale, float strength, float rotAm
     mesh3dTexBombRot      = rotAmount;
 }
 void Graphics::setMesh3DParallax(float scale, float minLayers, float maxLayers) {
-    mesh3dParallaxScale = scale;
-    mesh3dParallaxMin   = minLayers;
-    mesh3dParallaxMax   = maxLayers;
+    ParallaxParams params{scale, minLayers, maxLayers};
+    clampParallaxParams(params);
+    mesh3dParallaxScale = params.scale;
+    mesh3dParallaxMin   = params.minLayers;
+    mesh3dParallaxMax   = params.maxLayers;
 }
 void Graphics::setMesh3DLodDither(float weight, bool reverse, bool enabled) {
     mesh3dLodFade = glm::vec4(std::clamp(weight, 0.f, 1.f), reverse ? 1.f : 0.f, enabled ? 1.f : 0.f, 0.f);
@@ -863,7 +844,7 @@ void Graphics::uploadClusteredLighting(const ClusteredLightingUpload& upload) {
     if (!upload.lightIndices.empty()) queue.WriteBuffer(st.indices, 0, upload.lightIndices.data(), indicesBytes);
 }
 void Graphics::setMesh3DLight(const glm::vec3& dir, const glm::vec3& color) {
-    mesh3dLighting.lights[0].posRadius = glm::vec4(dir, 0.f);
+    mesh3dLighting.lights[0].posRadius = glm::vec4(eve::graphics::detail::normalizedDirectionalLight(dir), 0.f);
     mesh3dLighting.lights[0].color     = glm::vec4(color, 1.f);
 }
 void Graphics::setMesh3DCameraPos(const glm::vec3& eye) { mesh3dCameraPos = eye; }
@@ -1128,28 +1109,36 @@ Canvas* Graphics::getCanvas() const { return activeCanvas; }
 
 void Graphics::flush2DToCanvas(OffscreenCanvas* canvas) {
     if (!canvas || !canvas->getTexture()) return;
-    auto& uboArena = currentUboArena();
-    uboArena.reset();
-    auto& vtxArena = currentVertexArena();
-    vtxArena.reset();
+    submitCanvas2D(*canvas, true);
+}
+
+void Graphics::submitCanvas2D(OffscreenCanvas& canvas, bool drawQueuedBatches) {
+    if (!canvas.clearRequested &&
+        (!drawQueuedBatches || (solidBatches.empty() && texturedBatches.empty() && litBatches.empty())))
+        return;
+    if (drawQueuedBatches) {
+        currentUboArena().reset();
+        currentVertexArena().reset();
+    }
 
     wgpu::CommandEncoder          enc = device.CreateCommandEncoder();
     WGPURenderPassColorAttachment ca{};
-    ca.view       = canvas->colorView.Get();
+    ca.view       = canvas.colorView.Get();
     ca.depthSlice = WGPU_DEPTH_SLICE_UNDEFINED;
-    ca.loadOp     = canvas->clearRequested ? WGPULoadOp_Clear : WGPULoadOp_Load;
+    ca.loadOp     = canvas.clearRequested ? WGPULoadOp_Clear : WGPULoadOp_Load;
     ca.storeOp    = WGPUStoreOp_Store;
-    ca.clearValue = {canvas->clearColor.r, canvas->clearColor.g, canvas->clearColor.b, canvas->clearColor.a};
+    ca.clearValue = {canvas.clearColor.r, canvas.clearColor.g, canvas.clearColor.b, canvas.clearColor.a};
     WGPURenderPassDescriptor rp{};
     rp.colorAttachmentCount      = 1;
     rp.colorAttachments          = &ca;
     wgpu::RenderPassEncoder pass = enc.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor*>(&rp));
-    flush2D(pass, canvas->getWidth(), canvas->getHeight(),
-            canvas->isHDR() ? WGPUTextureFormat_RGBA16Float : WGPUTextureFormat_RGBA8Unorm);
+    if (drawQueuedBatches)
+        flush2D(pass, canvas.getWidth(), canvas.getHeight(),
+                canvas.isHDR() ? WGPUTextureFormat_RGBA16Float : WGPUTextureFormat_RGBA8Unorm);
     pass.End();
     wgpu::CommandBuffer cmd = enc.Finish();
     queue.Submit(1, &cmd);
-    canvas->clearRequested = false;
+    canvas.clearRequested = false;
 }
 
 Texture* Graphics::getTexture() {

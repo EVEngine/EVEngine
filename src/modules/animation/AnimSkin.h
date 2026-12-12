@@ -75,6 +75,16 @@ public:
      */
     [[nodiscard]] static Result<std::unique_ptr<AnimSkin>> fromStreams(AnimSkinStreamData streams);
 
+    /**
+     * @brief Copy the CPU bind geometry, influences and skeleton mapping.
+     * @return A caller-owned independent skin with empty pose and palette caches.
+     * @ownership Caller owns the returned skin.
+     * @thread Serialize with writes to this skin. The new skin has caller-selected thread affinity.
+     * @cost Copies every vertex and joint once; reuse the returned skin across poses.
+     * @throws std::bad_alloc if storage allocation fails.
+     */
+    [[nodiscard]] std::unique_ptr<AnimSkin> cloneBinding() const;
+
     int getVertexCount() const { return vertexCount_; }
     /** @brief Returns the bone count. */
     int getBoneCount() const { return static_cast<int>(skeletonBone_.size()); }

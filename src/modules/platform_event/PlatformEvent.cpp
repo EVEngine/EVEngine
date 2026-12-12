@@ -1,8 +1,6 @@
 #include "platform_event/PlatformEvent.h"
 #include "platform_event/sdl/Event.h"
 
-#include "common/Assert.h"
-
 #include <simplesquirrel/simplesquirrel.hpp>
 
 namespace eve::platform_event {
@@ -26,47 +24,13 @@ void PlatformEvent::expose(ssq::Class& cls) {
     cls.addFunc("pushData", &PlatformEvent::pushData);
 }
 
-PlatformEvent::~PlatformEvent() {}
-
 eve::Subscription PlatformEvent::subscribePoll(std::function<void(const Message&)> callback) {
     return pollObservers_.subscribe(std::move(callback));
 }
 
-void PlatformEvent::push(Message* msg) { push(std::unique_ptr<Message>(msg)); }
-
-void PlatformEvent::push(std::unique_ptr<Message> msg) {
-    EV_PARAM_CHECK(msg.get() != nullptr, "event message must not be null");
-    if (!msg) return;
-    {
-        std::lock_guard<std::mutex> lock(queueMu_);
-        queue.push(std::move(msg));
-    }
-    wakeWaiters();
-}
-
-void PlatformEvent::pushData(std::string eventName, std::string data) {
-    std::vector<Variant> args;
-    if (!data.empty()) args.push_back(Variant::makeString(std::move(data)));
-    push(std::make_unique<Message>(std::move(eventName), args));
-}
-
-Message* PlatformEvent::poll() { return pollOwned().release(); }
-
-std::unique_ptr<Message> PlatformEvent::pollOwned() {
-    std::unique_ptr<Message> msg;
-    {
-        std::lock_guard<std::mutex> lock(queueMu_);
-        if (queue.empty()) return nullptr;
-        msg = std::move(queue.front());
-        queue.pop();
-    }
-    // Report consumption outside the lock so observers may re-enter push/poll.
-    // The queue mutation is already committed; callback exceptions are
-    // contained and counted instead of making a successful poll look failed.
-    if (msg) {
-        static_cast<void>(pollObservers_.notifyChecked([this]() noexcept { ++pollObserverFailures_; }, *msg));
-    }
-    return msg;
+void PlatformEvent::notifyPolled(const Message& message) {
+    // The message is consumed before callbacks run. Observers may reenter push/poll.
+    static_cast<void>(pollObservers_.notifyChecked([this]() noexcept { ++pollObserverFailures_; }, message));
 }
 
 std::string PlatformEvent::pollName() {
@@ -98,11 +62,6 @@ std::string PlatformEvent::pollData() {
     }
     lastData_ = data;
     return data;
-}
-
-void PlatformEvent::clear() {
-    std::lock_guard<std::mutex> lock(queueMu_);
-    while (!queue.empty()) queue.pop();
 }
 
 }  // namespace eve::platform_event

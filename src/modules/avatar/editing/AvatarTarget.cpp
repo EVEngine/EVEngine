@@ -1,7 +1,9 @@
 #include "avatar/editing/AvatarTarget.h"
+#include "editing/EditingValueRead.h"
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <set>
 #include <sstream>
 #include <utility>
@@ -19,13 +21,20 @@ EditorValue floats(const float* v, int n) {
     for (int i = 0; i < n; ++i) a.push_back(v[i]);
     return a;
 }
+std::optional<float> readFloat(const EditorValue* value) {
+    if (!value) return std::nullopt;
+    auto number = editing::numericValue(*value);
+    if (!number || !std::isfinite(number.value()) || std::abs(number.value()) > (std::numeric_limits<float>::max)())
+        return std::nullopt;
+    return static_cast<float>(number.value());
+}
 bool readFloats(const EditorValue* v, float* out, int n) {
     const auto* a = v ? v->getIf<EditorValue::Array>() : nullptr;
     if (!a || static_cast<int>(a->size()) != n) return false;
     for (int i = 0; i < n; ++i) {
-        const auto* x = (*a)[i].getIf<double>();
-        if (!x || !std::isfinite(*x)) return false;
-        out[i] = static_cast<float>(*x);
+        const auto x = readFloat(&(*a)[i]);
+        if (!x) return false;
+        out[i] = *x;
     }
     return true;
 }
@@ -57,7 +66,7 @@ Result<AvatarLayerValue> parseLayer(const EditorValue& v) {
     const auto* textures = texture ? texture->getIf<std::string>() : nullptr;
     const auto* zs       = z ? z->getIf<int64_t>() : nullptr;
     const auto* vis      = visible ? visible->getIf<bool>() : nullptr;
-    if (!ids || ids->empty() || !names || !textures || !zs || !vis ||
+    if (!ids || ids->empty() || !names || !textures || !zs || *zs < -100000 || *zs > 100000 || !vis ||
         !readFloats(field(v, "offset"), out.offset.data(), 2) || !readFloats(field(v, "size"), out.size.data(), 2) ||
         !readFloats(field(v, "color"), out.color.data(), 4))
         return eve::editing::failed<AvatarLayerValue>(EditorStatus::Rejected, RuleId("editor.avatar.layer"),
@@ -82,12 +91,11 @@ Result<AvatarParameterValue> parseParameter(const EditorValue& v) {
     float*      values[] = {&out.defaultValue, &out.minimum, &out.maximum, &out.value};
     const char* fields[] = {"default", "minimum", "maximum", "value"};
     for (int i = 0; i < 4; ++i) {
-        const auto* x = field(v, fields[i]);
-        const auto* n = x ? x->getIf<double>() : nullptr;
-        if (!n || !std::isfinite(*n))
+        const auto n = readFloat(field(v, fields[i]));
+        if (!n)
             return eve::editing::failed<AvatarParameterValue>(
                 EditorStatus::Rejected, RuleId("editor.avatar.parameter-number"), "Avatar parameter number is invalid");
-        *values[i] = static_cast<float>(*n);
+        *values[i] = *n;
     }
     return eve::editing::applied<AvatarParameterValue>(std::move(out));
 }
@@ -103,12 +111,12 @@ Result<AvatarExpressionValue> parseExpression(const EditorValue& v) {
     out.id   = ObjectId(*ids);
     out.name = *names;
     for (const auto& [key, value] : *object) {
-        const auto* n = value.getIf<double>();
-        if (!n || !std::isfinite(*n))
+        const auto n = readFloat(&value);
+        if (!n)
             return eve::editing::failed<AvatarExpressionValue>(EditorStatus::Rejected,
                                                                RuleId("editor.avatar.expression-channel"),
                                                                "Avatar expression channel is invalid");
-        out.channels[key] = static_cast<float>(*n);
+        out.channels[key] = *n;
     }
     return eve::editing::applied<AvatarExpressionValue>(std::move(out));
 }
@@ -244,6 +252,10 @@ Result<DomainOperation> AvatarDocumentTarget::replacement(EditorValue content, s
     op.target      = TargetId(id_);
     op.payload     = std::move(content);
     op.inverse     = contentValue();
+    if (!op.payload.isWithinLimits(8, 100000, 8 * 1024 * 1024) ||
+        !op.inverse.isWithinLimits(8, 100000, 8 * 1024 * 1024))
+        return editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.avatar.budget"),
+                                                "Avatar edit exceeds the reversible document budget");
     op.hasInverse  = true;
     if (!property.empty()) op.affectedProperties.push_back(property);
     op.mergeKey = "avatar:" + id_ + ":" + (property.empty() ? "structure" : property);
@@ -267,24 +279,33 @@ Result<DomainOperation> AvatarDocumentTarget::makeSet(const SelectionSnapshot& s
                 v.zIndex = static_cast<int>(*value.getIf<int64_t>());
             else if (p == PropertyPath("layer.visible"))
                 v.visible = *value.getIf<bool>();
-            else if (p == PropertyPath("layer.offset"))
-                readFloats(&value, v.offset.data(), 2);
-            else if (p == PropertyPath("layer.size"))
-                readFloats(&value, v.size.data(), 2);
-            else
-                readFloats(&value, v.color.data(), 4);
+            else {
+                bool parsed;
+                if (p == PropertyPath("layer.offset"))
+                    parsed = readFloats(&value, v.offset.data(), 2);
+                else if (p == PropertyPath("layer.size"))
+                    parsed = readFloats(&value, v.size.data(), 2);
+                else
+                    parsed = readFloats(&value, v.color.data(), 4);
+                if (!parsed)
+                    return editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.avatar.layer"),
+                                                            "Avatar vector components must be finite floats");
+            }
         } else {
             auto&       v = *std::find_if(candidate.parameters_.begin(), candidate.parameters_.end(),
                                           [&](const auto& x) { return x.id.value() == i.item.value(); });
-            const float n = static_cast<float>(*value.getIf<double>());
+            const auto  n = readFloat(&value);
+            if (!n)
+                return editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.avatar.parameter"),
+                                                        "Avatar parameter must be a finite float");
             if (p == PropertyPath("parameter.default"))
-                v.defaultValue = n;
+                v.defaultValue = *n;
             else if (p == PropertyPath("parameter.minimum"))
-                v.minimum = n;
+                v.minimum = *n;
             else if (p == PropertyPath("parameter.maximum"))
-                v.maximum = n;
+                v.maximum = *n;
             else
-                v.value = n;
+                v.value = *n;
         }
     if (errors(candidate.validate()))
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.avatar.invalid"),
@@ -487,7 +508,7 @@ Result<void> AvatarDocumentTarget::commitDomainState(std::unique_ptr<IDomainOper
     if (!t || t->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.avatar.candidate"),
                                           "Avatar candidate mismatch");
-    *this = *t;
+    *this = std::move(*t);
     return eve::editing::applied<void>();
 }
 EditorValue AvatarDocumentTarget::snapshotValue() const {

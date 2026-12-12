@@ -11,13 +11,22 @@
 #include "XmlDocument.h"
 
 #include "common/Module.h"
+#include "common/Result.h"
+
+#include <memory>
 
 #include <string>
+
+namespace ssq {
+class Object;
+}
 
 namespace eve
 {
 namespace data
 {
+
+struct ScriptDataView;
 
 /** @brief ContainerType public API. */
 enum ContainerType
@@ -131,31 +140,41 @@ public:
 	/** @brief Creates a byte data. @ownership Caller deletes unless documented otherwise. */
 	ByteData *newByteData(void *d, size_t size, bool own);
 
-	/** @brief Creates a json document. @ownership Caller deletes unless documented otherwise. */
-	JsonDocument *newJsonDocument();
-	/** @brief Decode json. */
-	JsonDocument *decodeJson(const std::string &text);
-	/** @brief Decode json. */
-	JsonDocument *decodeJson(const std::string &text, std::string *error);
-	/** @brief Decode json. */
-	JsonDocument *decodeJson(Data *data, std::string *error = nullptr);
-	/** @brief Encode json. */
-	std::string   encodeJson(JsonDocument *doc, bool pretty = false);
-	/** @brief Encode json data. */
-	ByteData *    encodeJsonData(JsonDocument *doc, bool pretty = false);
+        /** @brief Creates a mutable JSON object document. @ownership Caller deletes. */
+        [[nodiscard]] JsonDocument *newJsonDocument();
+        /** @brief Parses complete JSON text into a caller-owned document.
+         * @return Owning document or ParseError. @cost Linear in text size, with DOM allocation. */
+        [[nodiscard]] Result<std::unique_ptr<JsonDocument>> decodeJson(const std::string &text);
+        /** @brief Parses JSON from a borrowed byte buffer, read only for this call.
+         * @return Owning document or a diagnostic. @cost Linear in bytes, with DOM allocation. */
+        [[nodiscard]] Result<std::unique_ptr<JsonDocument>> decodeJson(const Data *data);
+        /** @brief Serializes a borrowed JSON document read only for this call.
+         * @return Owning text or a diagnostic. @cost Linear in serialized size. */
+        [[nodiscard]] Result<std::string> encodeJson(const JsonDocument *doc, bool pretty = false);
+        /** @brief Serializes a borrowed JSON document into independent bytes.
+         * @return Owning bytes or a diagnostic. @cost Linear in serialized size. */
+        [[nodiscard]] Result<std::unique_ptr<ByteData>> encodeJsonData(const JsonDocument *doc, bool pretty = false);
 
-	/** @brief Creates a xml document. @ownership Caller deletes unless documented otherwise. */
-	XmlDocument *newXmlDocument();
-	/** @brief Decode xml. */
-	XmlDocument *decodeXml(const std::string &text);
-	/** @brief Decode xml. */
-	XmlDocument *decodeXml(const std::string &text, std::string *error);
-	/** @brief Decode xml. */
-	XmlDocument *decodeXml(Data *data, std::string *error = nullptr);
-	/** @brief Encode xml. */
-	std::string  encodeXml(XmlDocument *doc, bool pretty = false);
-	/** @brief Encode xml data. */
-	ByteData *   encodeXmlData(XmlDocument *doc, bool pretty = false);
+        /** @brief Creates a mutable XML document. @ownership Caller deletes. */
+        [[nodiscard]] XmlDocument *newXmlDocument();
+        /** @brief Parses complete XML text into a caller-owned document.
+         * @return Owning document or ParseError. @cost Linear in text size, with DOM allocation. */
+        [[nodiscard]] Result<std::unique_ptr<XmlDocument>> decodeXml(const std::string &text);
+        /** @brief Parses XML from a borrowed byte buffer, read only for this call.
+         * @return Owning document or a diagnostic. @cost Linear in bytes, with DOM allocation. */
+        [[nodiscard]] Result<std::unique_ptr<XmlDocument>> decodeXml(const Data *data);
+        /** @brief Serializes a borrowed XML document read only for this call.
+         * @return Owning text or a diagnostic. @cost Linear in serialized size. */
+        [[nodiscard]] Result<std::string> encodeXml(const XmlDocument *doc, bool pretty = false);
+        /** @brief Serializes a borrowed XML document into independent bytes.
+         * @return Owning bytes or a diagnostic. @cost Linear in serialized size. */
+        [[nodiscard]] Result<std::unique_ptr<ByteData>> encodeXmlData(const XmlDocument *doc, bool pretty = false);
+
+    private:
+        [[nodiscard]] ByteData       *newScriptByteData(size_t size);
+        [[nodiscard]] ScriptDataView *newScriptDataView(const ssq::Object &source, size_t offset, size_t size);
+        [[nodiscard]] JsonDocument   *decodeScriptJson(const std::string &text);
+        [[nodiscard]] XmlDocument    *decodeScriptXml(const std::string &text);
 
 };  // DataModule
 

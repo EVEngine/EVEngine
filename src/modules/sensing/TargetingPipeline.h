@@ -112,20 +112,20 @@ private:
     std::vector<Step> steps_;
     std::uint32_t     minCount_ = 0;
     std::uint32_t     maxCount_ = std::numeric_limits<std::uint32_t>::max();
+    CountPolicy       countPolicy_ = CountPolicy::TruncateToMax;
 };
 
 /**
  * @brief In-memory task + preset registry and synchronous executor.
  *
  * @thread Not synchronized; use on one simulation thread.
- * @reentrancy Tasks must not re-enter executePreset on the same pipeline.
+ * @reentrancy Tasks may register or replace a preset during execution. The running
+ * plan is retained through the call. Tasks must not re-enter executePreset on the same pipeline.
  */
 class EVENGINE_API_PLATFORM TargetingPipeline {
 public:
     /** @brief Creates an empty pipeline. */
-    TargetingPipeline() = default;
-    // Class-level dllexport instantiates every member; `tasks_` is a map of
-    // unique_ptr, so the implicit copy assignment would be a hard C2280.
+    TargetingPipeline()                                    = default;
     TargetingPipeline(const TargetingPipeline&)            = delete;
     TargetingPipeline& operator=(const TargetingPipeline&) = delete;
     /** @brief Targeting pipeline. */
@@ -168,7 +168,7 @@ public:
 
 private:
     std::map<std::string, std::shared_ptr<const ITargetingTask>, std::less<>> tasks_;
-    std::map<std::string, TargetingPlan, std::less<>>                         presets_;
+    std::map<std::string, std::shared_ptr<const TargetingPlan>, std::less<>>  presets_;
 };
 
 }  // namespace eve::sensing

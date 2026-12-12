@@ -52,6 +52,22 @@ if(_has_graphics)
         VERBATIM)
       add_dependencies(EVGraphics webgpu_shaders)
     endif()
+
+    # Parse the actual hand-written shader modules with the same pinned reader
+    # as Dawn, without building the Dawn device, the engine, or Tint's CLI.
+    if(TARGET tint_lang_wgsl_reader AND TARGET tint_utils_diagnostic)
+      FetchContent_GetProperties(dawn SOURCE_DIR _graphics_dawn_source)
+      add_executable(eve_wgsl_tint_probe EXCLUDE_FROM_ALL
+        ${CMAKE_SOURCE_DIR}/test/graphics_wgsl/graphics_wgsl_contract.cpp)
+      set_target_properties(eve_wgsl_tint_probe PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+      target_compile_features(eve_wgsl_tint_probe PRIVATE cxx_std_20)
+      target_include_directories(eve_wgsl_tint_probe PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${_graphics_dawn_source})
+      target_link_libraries(eve_wgsl_tint_probe PRIVATE
+        tint_lang_wgsl_reader tint_utils_diagnostic)
+    endif()
   endif()
 
   # Runtime GLSL compilation (newShader / newMeshShader / gpgpu compute codegen).

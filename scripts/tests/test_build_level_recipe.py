@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -10,6 +11,7 @@ MODULE_PATH = (
     / "unreal-uasset-converter"
     / "build_level_recipe.py"
 )
+sys.path.insert(0, str(MODULE_PATH.parent))
 SPEC = importlib.util.spec_from_file_location("build_level_recipe", MODULE_PATH)
 recipe = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
@@ -18,6 +20,35 @@ SPEC.loader.exec_module(recipe)
 
 
 class BuildLevelRecipeTests(unittest.TestCase):
+    def test_empty_instanced_component_is_not_an_extra_mesh(self):
+        report = {"actors": [{"components": [{
+            "mesh": "/Game/Kit/Tree", "class": "InstancedStaticMeshComponent", "instances": []
+        }]}]}
+        self.assertEqual(recipe.collect_placements(report, "/Game/Kit", (0, 0, 0)), [])
+
+    def test_placement_boundary_rejects_invalid_filter_parameters(self):
+        for options in ({"radius_cm": float("nan")}, {"min_radius_cm": float("inf")},
+                        {"sample_rules": (("Tree", 0),)}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                recipe.collect_placements({}, "/Game", (0, 0, 0), **options)
+
+    def test_generated_recipe_escapes_resource_name_and_rejects_nonfinite_pose(self):
+        item = {"file": 'a"\\b\n.glb', "x": 1, "y": 2, "z": 3,
+                "yaw": 0, "pitch": 0, "roll": 0, "scale": [1, 1, 1]}
+        rendered = recipe.render_squirrel("level\nname", "prefix", (0, 0, 0), [item])
+        self.assertIn("file = " + json.dumps(item["file"]), rendered)
+        self.assertIn('sourceLevel="level\\nname"', rendered)
+        with self.assertRaises(ValueError):
+            recipe.render_squirrel("level", "prefix", (0, 0, 0), [item], "bad\nvariable")
+        item["x"] = float("nan")
+        with self.assertRaisesRegex(ValueError, "finite number"):
+            recipe.render_squirrel("level", "prefix", (0, 0, 0), [item])
+
+    def test_invalid_quaternion_is_rejected_before_rendering(self):
+        for value in (float('nan'), float('inf')):
+            with self.assertRaisesRegex(ValueError, "finite numbers"):
+                recipe.unreal_quaternion_to_ev_euler_degrees([0, 0, 0, value])
+
     def test_collects_components_with_unreal_to_evengine_transform(self):
         report = {
             "actors": [{"components": [{

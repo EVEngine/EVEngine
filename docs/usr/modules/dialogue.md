@@ -162,7 +162,7 @@ view.mount();
   `setEnvelopeRate/getEnvelopeRate` 控制。可把返回值传给 Avatar 参数。
 
 locale 精确匹配失败时回退到空 locale 的默认语音。Source 的生命周期仍由游戏持有，
-切换台词或销毁 `DialogueVoice` 时会停止当前 Source。
+切换台词、换绑正在播放的音源或销毁 `DialogueVoice` 时会停止原音源。Source 由调用方拥有，绑定、播放和销毁在播放所有者线程上进行。已销毁的 Source 使原绑定失效，同址创建的新 Source 需要重新绑定。当前绑定失效时不会触发自动推进，重新播放可按已有语言回退规则选择可用片段。只注册元数据的片段继续模拟播放时间。
 
 ### `DialogueFlow`（参数化流程与内容工具）
 

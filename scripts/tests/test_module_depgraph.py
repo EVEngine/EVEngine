@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 import unittest
+import tempfile
 import sys
 from pathlib import Path
 from unittest import mock
@@ -13,6 +14,22 @@ import module_depgraph as md
 
 
 class DeclaredLayersTest(unittest.TestCase):
+    def test_scan_ignores_commented_and_quoted_includes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            roots = {name: str(root / name) for name in ("base", "top")}
+            for path in roots.values():
+                Path(path).mkdir()
+            (root / "base/Api.h").write_text(
+                '/*\n#include "top/Fake.h"\n*/\n'
+                'const char* text = R"(\n#include "top/Fake2.h"\n)";\n'
+                '#include /* note */ "top/Real.h"\n', encoding="utf-8")
+            with mock.patch.object(md, "MODULES_DIR", str(root)), \
+                    mock.patch.object(md, "module_source_roots", return_value=roots):
+                _, edges, headers = md.scan()
+            self.assertEqual(edges["base"]["top"], {"top/Real.h"})
+            self.assertEqual(headers["base"]["top"], {"top/Real.h"})
+
     def test_combined_checks_scan_once_and_report_on_failure(self):
         for graph_status, declared_status in [(True, 0), (False, 1), (False, 0)]:
             with self.subTest(graph_failure=graph_status, declared_status=declared_status):
@@ -54,7 +71,12 @@ class CheckDeclaredLayersTest(unittest.TestCase):
         edge_dict = {}
         for src, dst in edges:
             edge_dict.setdefault(src, set()).add(dst)
-        return md.check_declared_layers(edge_dict, header_edges=set())
+        return md.check_declared_layers(edge_dict, header_edges={})
+
+    def test_public_header_edge_is_marked(self):
+        with mock.patch("builtins.print") as output:
+            self.assertEqual(md.check_declared_layers({"base": {"top"}}, {"base": {"top": {"top/Api.h"}}}), 1)
+        self.assertTrue(any("top(L6)*" in call.args[0] for call in output.call_args_list))
 
     def test_upward_edge_is_reported(self):
         # base (L0) including mid (L3) must fail.

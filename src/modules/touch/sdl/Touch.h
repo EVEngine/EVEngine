@@ -10,9 +10,9 @@ namespace eve::touch::sdl
 class EVENGINE_API_BACKENDS Touch : public eve::touch::Touch {
 public:
     /** @brief Binds this backend into the SDL event sink. */
-    Touch();
-    /** @brief Releases active touch tracking and clears the event-sink owner. */
-    ~Touch() override;
+    EVENGINE_API_BACKENDS Touch();
+    /** @brief Releases tracking and clears the event sink only if this is still its current owner. */
+    EVENGINE_API_BACKENDS ~Touch() override;
 
     /** @brief @copydoc eve::touch::Touch::getTouches */
     const std::vector<TouchInfo> &getTouches() const override;

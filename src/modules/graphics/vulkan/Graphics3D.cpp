@@ -5,9 +5,11 @@
 
 #include "graphics/AmbientOcclusion.h"
 #include "graphics/AntiAliasing.h"
+#include "graphics/DirectionalLightInternal.h"
 #include "graphics/GlobalIllumination.h"
 #include "graphics/Light.h"
 #include "graphics/Outline.h"
+#include "graphics/ParallaxMap.h"
 #include "graphics/PrimitiveDrawList.h"
 #include "graphics/PrimitiveTessellator.h"
 #include "graphics/ReflectionProbeUpload.h"
@@ -323,8 +325,10 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
             offscreen3DCommand().resetQueryPool(work.timestamps, 0, 2);
             offscreen3DCommand().writeTimestamp(vk::PipelineStageFlagBits::eTopOfPipe, work.timestamps, 0);
         }
+        const Color canvasClear =
+            oc->isClearPending() ? oc->pendingClearColor() : Color(clearColor.r, clearColor.g, clearColor.b, 1.f);
         std::array<vk::ClearValue, 2> clears{};
-        clears[0].color = vk::ClearColorValue(std::array<float, 4>{clearColor.r, clearColor.g, clearColor.b, 1.f});
+        clears[0].color = vk::ClearColorValue(std::array<float, 4>{canvasClear.r, canvasClear.g, canvasClear.b, canvasClear.a});
         clears[1].depthStencil = vk::ClearDepthStencilValue{1.0f, 0};
         vk::RenderPassBeginInfo rpBegin{};
         rpBegin.renderPass      = getOffscreen3DRenderPass(offscreen3DHDRActive);
@@ -358,6 +362,8 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
         abort3DFrameToCanvas();
         throw;
     }
+    oc->takePendingClear();
+    hasPendingClear = false;
 }
 
 void Graphics::end3DFrameToCanvas() {
@@ -392,8 +398,7 @@ void Graphics::end3DFrameToCanvas() {
 }
 
 void Graphics::setMesh3DLight(const glm::vec3 &dir, const glm::vec3 &color) {
-    glm::vec3 d = glm::normalize(dir);
-    if (glm::length(d) < 1e-6f) d = glm::vec3(0.f, 1.f, 0.f);
+    const glm::vec3 d       = eve::graphics::detail::normalizedDirectionalLight(dir);
     mesh3dFrameUbo.lightDir = glm::vec4(d, mesh3dFrameUbo.lightDir.w);
     // Preserve .w (envIntensity) — filled per-draw in drawMeshShader.
     mesh3dFrameUbo.lightColor = glm::vec4(color, mesh3dFrameUbo.lightColor.w);
@@ -1143,12 +1148,11 @@ void Graphics::setMesh3DTexCellBomb(float cellScale, float strength, float rotAm
 }
 
 void Graphics::setMesh3DParallax(float scale, float minLayers, float maxLayers) {
-    mesh3dParallaxScale = scale < 0.f ? 0.f : (scale > 0.25f ? 0.25f : scale);
-    float minL = minLayers < 1.f ? 1.f : minLayers;
-    float maxL = maxLayers < minL ? minL : maxLayers;
-    if (maxL > 64.f) maxL = 64.f;
-    mesh3dParallaxMinLayers = minL;
-    mesh3dParallaxMaxLayers = maxL;
+    ParallaxParams params{scale, minLayers, maxLayers};
+    clampParallaxParams(params);
+    mesh3dParallaxScale     = params.scale;
+    mesh3dParallaxMinLayers = params.minLayers;
+    mesh3dParallaxMaxLayers = params.maxLayers;
     mesh3dFrameUbo.parallax =
         glm::vec4(mesh3dParallaxScale, mesh3dParallaxMinLayers, mesh3dParallaxMaxLayers, 0.f);
 }
@@ -1182,9 +1186,7 @@ void Graphics::setMesh3DLighting(const Lighting3DPack &pack) {
         }
     }
     if (dirI >= 0) {
-        glm::vec3 d(pack.lights[dirI].posRadius);
-        if (glm::length(d) < 1e-6f) d = glm::vec3(0.f, 1.f, 0.f);
-        else d = glm::normalize(d);
+        const glm::vec3 d = eve::graphics::detail::normalizedDirectionalLight(glm::vec3(pack.lights[dirI].posRadius));
         mesh3dFrameUbo.lightDir = glm::vec4(d, float(n));
         mesh3dFrameUbo.lightColor =
             glm::vec4(glm::vec3(pack.lights[dirI].color), mesh3dFrameUbo.lightColor.w);

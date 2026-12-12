@@ -13,12 +13,14 @@ const vscode = require('vscode');
 const { spawn } = require('child_process');
 const fs = require('fs');
 const net = require('net');
+const { waitForPort } = require('./lib/debugTransport');
 const path = require('path');
-const { resolveEvePath } = require('./lib/evePath');
+const { resolveEvePath, findProjectRoot } = require('./lib/evePath');
 const { activateLanguageService } = require('./lib/language');
 
-/** @type {import('child_process').ChildProcess | null} */
-let launched = null;
+/** @type {Map<string, import('child_process').ChildProcess>} */
+const launched = new Map();
+const inspectors = new Map();
 
 /** @type {vscode.OutputChannel | null} */
 let output = null;
@@ -120,33 +122,6 @@ async function showErrorSlice() {
 }
 
 /**
- * @param {string} host
- * @param {number} port
- * @param {number} timeoutMs
- * @returns {Promise<void>}
- */
-function waitForPort(host, port, timeoutMs) {
-  const start = Date.now();
-  return new Promise((resolve, reject) => {
-    const tryOnce = () => {
-      const socket = net.connect({ host, port }, () => {
-        socket.end();
-        resolve();
-      });
-      socket.on('error', () => {
-        socket.destroy();
-        if (Date.now() - start > timeoutMs) {
-          reject(new Error(`Timed out waiting for DAP on ${host}:${port}`));
-          return;
-        }
-        setTimeout(tryOnce, 100);
-      });
-    };
-    tryOnce();
-  });
-}
-
-/**
  * Pick a free local TCP port.
  * @returns {Promise<number>}
  */
@@ -230,7 +205,8 @@ function buildInspectHtml(rootName) {
     (function () {
       const vscode = acquireVsCodeApi();
       const cache = new Map();      // ref -> { loading, loaded, children }
-      const containers = new Map(); // ref -> children DOM element
+      const containers = new Map(); // ref -> all visible aliases
+      const rowChildren = new WeakMap();
       const rootEl = document.getElementById('root');
 
       function makeRow(node) {
@@ -257,11 +233,12 @@ function buildInspectHtml(rootName) {
 
       function toggle(ref, row) {
         const twist = row.querySelector('.twist');
-        const kids = containers.get(ref);
+        const kids = rowChildren.get(row);
         if (kids) {
           const expanded = twist.textContent === '\\u25BE';
           twist.textContent = expanded ? '\\u25B8' : '\\u25BE';
           kids.style.display = expanded ? 'none' : 'block';
+          if (!expanded) requestChildren(ref);
           return;
         }
         twist.textContent = '\\u25BE';
@@ -269,30 +246,41 @@ function buildInspectHtml(rootName) {
         childrenEl.className = 'children';
         childrenEl.textContent = '加载中…';
         row.after(childrenEl);
-        containers.set(ref, childrenEl);
+        rowChildren.set(row, childrenEl);
+        if (!containers.has(ref)) containers.set(ref, new Set());
+        containers.get(ref).add(childrenEl);
+        requestChildren(ref, childrenEl);
+      }
+
+      function requestChildren(ref, target) {
         const entry = cache.get(ref) || { loading: false, loaded: false, children: [] };
         if (!entry.loaded && !entry.loading) {
           entry.loading = true;
           cache.set(ref, entry);
           vscode.postMessage({ type: 'expand', ref });
-        } else if (entry.loaded) {
-          renderChildren(ref);
+        } else if (entry.loaded && target) {
+          renderChildren(ref, target);
         }
       }
 
-      function renderChildren(ref) {
+      function renderChildren(ref, target) {
         const entry = cache.get(ref);
-        const el = containers.get(ref);
-        if (!entry || !el) return;
-        el.textContent = '';
-        for (const child of entry.children) el.appendChild(makeRow(child));
-        if (!entry.children.length) el.textContent = '(空)';
+        const elements = target ? new Set([target]) : containers.get(ref);
+        if (!entry || !elements) return;
+        for (const el of elements) {
+          if (!el.isConnected) { elements.delete(el); continue; }
+          el.textContent = '';
+          for (const child of entry.children) el.appendChild(makeRow(child));
+          if (!entry.children.length) el.textContent = '(空)';
+        }
       }
 
       window.addEventListener('message', (event) => {
         const msg = event.data;
         if (!msg) return;
         if (msg.type === 'root') {
+          cache.clear();
+          containers.clear();
           rootEl.textContent = '';
           rootEl.appendChild(makeRow(msg.node));
           cache.set(msg.node.ref, { loading: false, loaded: false, children: [] });
@@ -304,8 +292,10 @@ function buildInspectHtml(rootName) {
           cache.set(msg.ref, entry);
           renderChildren(msg.ref);
         } else if (msg.type === 'error') {
-          const el = containers.get(msg.ref);
-          if (el) el.textContent = '读取失败: ' + (msg.message || 'unknown error');
+          cache.delete(msg.ref);
+          for (const el of containers.get(msg.ref) || []) {
+            el.textContent = '读取失败: ' + (msg.message || 'unknown error') + '（重新展开可重试）';
+          }
         }
       });
 
@@ -341,6 +331,15 @@ function inspectVariable(variable) {
     vscode.ViewColumn.Two,
     { enableScripts: true, retainContextWhenHidden: true }
   );
+  if (!inspectors.has(session.id)) inspectors.set(session.id, new Set());
+  const panels = inspectors.get(session.id);
+  panels.add(panel);
+  let disposed = false;
+  panel.onDidDispose(() => {
+    disposed = true;
+    panels.delete(panel);
+    if (panels.size === 0) inspectors.delete(session.id);
+  });
   panel.webview.html = buildInspectHtml(root.name);
   panel.webview.onDidReceiveMessage((msg) => {
     if (!msg) return;
@@ -351,12 +350,14 @@ function inspectVariable(variable) {
     if (msg.type === 'expand') {
       session.customRequest('variables', { variablesReference: msg.ref }).then(
         (resp) => {
+          if (disposed) return;
           const children = (
             resp && Array.isArray(resp.variables) ? resp.variables : []
           ).map(sanitizeVariable);
           panel.webview.postMessage({ type: 'children', ref: msg.ref, children });
         },
         (err) => {
+          if (disposed) return;
           panel.webview.postMessage({
             type: 'error',
             ref: msg.ref,
@@ -369,28 +370,34 @@ function inspectVariable(variable) {
   return panel;
 }
 
+function closeInspectors(sessionId) {
+  for (const panel of inspectors.get(sessionId) || []) panel.dispose();
+}
+
 /**
  * Kill a previously launched eve process if still alive.
  */
-function killLaunched() {
-  if (!launched || launched.killed) {
-    launched = null;
-    return;
-  }
-  try {
+function killLaunched(sessionId) {
+  const entries = sessionId === undefined ? [...launched] : [[sessionId, launched.get(sessionId)]];
+  for (const [id, child] of entries) {
+    launched.delete(id);
+    if (!child?.pid || child.exitCode !== null || child.signalCode !== null) continue;
     if (process.platform === 'win32') {
-      spawn('taskkill', ['/pid', String(launched.pid), '/T', '/F']);
+      const killer = spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], {
+        windowsHide: true, stdio: 'ignore',
+      });
+      killer.on('error', (err) => {
+        getOutput().appendLine(`[eve-debug] taskkill failed: ${err.message}`);
+        child.kill('SIGKILL');
+      });
     } else {
-      launched.kill('SIGTERM');
-      const child = launched;
-      setTimeout(() => {
-        if (child && !child.killed) child.kill('SIGKILL');
+      child.kill('SIGTERM');
+      const timer = setTimeout(() => {
+        if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
       }, 1500);
+      child.once('exit', () => clearTimeout(timer));
     }
-  } catch (_) {
-    /* ignore */
   }
-  launched = null;
 }
 
 /**
@@ -450,6 +457,9 @@ function activate(context) {
           },
           onDidSendMessage: (m) => {
             if (trace) ch.appendLine(`← ${JSON.stringify(m)}`);
+            if (m?.type === 'event' && (m.event === 'continued' || m.event === 'terminated')) {
+              closeInspectors(session.id);
+            }
             if (m && m.type === 'event' && m.event === 'stopped' && m.body?.reason === 'exception') {
               void session
                 .customRequest('errorSlice', {})
@@ -485,8 +495,8 @@ function activate(context) {
       if (!target) {
         return vscode.window.showInformationMessage('Open a .nut file or game folder first.');
       }
-      const folder = path.dirname(target.fsPath);
       const ws = vscode.workspace.getWorkspaceFolder(target);
+      const folder = findProjectRoot(target.fsPath, ws?.uri.fsPath);
       return vscode.debug.startDebugging(ws, {
         type: 'eve',
         request: 'launch',
@@ -526,7 +536,8 @@ function activate(context) {
   context.subscriptions.push(
     vscode.debug.onDidTerminateDebugSession((session) => {
       if (session.type === 'eve') {
-        killLaunched();
+        killLaunched(session.id);
+        closeInspectors(session.id);
         getSliceDiagnostics().clear();
       }
     })
@@ -543,6 +554,7 @@ function activate(context) {
 
 function deactivate() {
   killLaunched();
+  for (const sessionId of inspectors.keys()) closeInspectors(sessionId);
 }
 
 class EveConfigurationProvider {
@@ -563,7 +575,7 @@ class EveConfigurationProvider {
       config.name = 'EVEngine: Debug game';
       config.request = 'launch';
       if (isNut) {
-        config.program = path.dirname(editor.document.uri.fsPath);
+        config.program = findProjectRoot(editor.document.uri.fsPath, folder?.uri.fsPath);
       } else if (folder) {
         config.program = folder.uri.fsPath;
       } else {
@@ -631,23 +643,24 @@ class EveDebugAdapterDescriptorFactory {
     const ch = getOutput();
 
     if (session.configuration.request === 'launch') {
-      killLaunched();
+      killLaunched(session.id);
 
       const evePath = String(cfg.evePath || 'eve');
       const program = String(cfg.program || '.');
       const cwd = String(cfg.cwd || program);
       const extra = Array.isArray(cfg.args) ? cfg.args.map(String) : [];
 
-      // Chdir into the game folder; pass "." so Run mounts the correct root.
-      const args = ['run', '--debug', `--dap-port=${port}`, '.', ...extra];
+      const args = ['run', '--debug', `--dap-port=${port}`, path.resolve(program), ...extra];
       ch.appendLine(`[eve-debug] ${evePath} ${args.join(' ')}`);
       ch.appendLine(`[eve-debug] cwd=${cwd}  dap=${host}:${port}`);
 
-      launched = spawn(evePath, args, {
+      const child = spawn(evePath, args, {
         cwd,
         env: process.env,
         stdio: ['ignore', 'pipe', 'pipe'],
+        windowsHide: true,
       });
+      launched.set(session.id, child);
 
       const sessionId = session.id;
       const mirror = (buf) => {
@@ -659,15 +672,16 @@ class EveDebugAdapterDescriptorFactory {
           /* Debug Console may not be ready yet */
         }
       };
-      launched.stdout?.on('data', mirror);
-      launched.stderr?.on('data', mirror);
-      launched.on('error', (err) => {
+      child.stdout?.on('data', mirror);
+      child.stderr?.on('data', mirror);
+      child.on('error', (err) => {
         ch.appendLine(`[eve-debug] failed to spawn: ${err.message}`);
         void vscode.window.showErrorMessage(`Failed to launch eve: ${err.message}`);
       });
-      launched.on('exit', (code, signal) => {
+      child.on('exit', (code, signal) => {
         ch.appendLine(`[eve-debug] eve exited code=${code} signal=${signal}`);
-        launched = null;
+        if (launched.get(sessionId) !== child) return;
+        launched.delete(sessionId);
         // End the VS Code session if the game process dies first.
         const active = vscode.debug.activeDebugSession;
         if (active && active.id === sessionId) {
@@ -677,8 +691,11 @@ class EveDebugAdapterDescriptorFactory {
 
       try {
         await waitForPort(host, port, 20000);
+        if (launched.get(sessionId) !== child || child.exitCode !== null || child.signalCode !== null) {
+          throw new Error('eve process ended before debugger connection');
+        }
       } catch (e) {
-        killLaunched();
+        if (launched.get(sessionId) === child) killLaunched(sessionId);
         throw e;
       }
     } else {

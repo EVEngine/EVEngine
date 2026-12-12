@@ -114,6 +114,10 @@ struct Register {
 
 }  // namespace
 
-void bindJoystickEventSinkOwner(eve::joystick::Joystick *owner) noexcept { g_owner = owner; }
+void bindJoystickEventSinkOwner(eve::joystick::Joystick &owner) noexcept { g_owner = &owner; }
+
+void unbindJoystickEventSinkOwner(eve::joystick::Joystick &owner) noexcept {
+    if (g_owner == &owner) g_owner = nullptr;
+}
 
 }  // namespace eve::joystick::sdl

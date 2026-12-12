@@ -36,6 +36,7 @@ const net = require('net');
 const path = require('path');
 const readline = require('readline');
 const { spawn } = require('child_process');
+const { stopChild } = require('./process-lifecycle');
 
 /** @type {Record<string, string>} */
 const PROFILE_TOOLSETS = {
@@ -127,23 +128,6 @@ async function connectWithRetry(deadlineMs) {
   throw lastErr || new Error(`cannot connect to ${HOST}:${PORT}`);
 }
 
-function stopChild() {
-  if (!child || child.killed) return;
-  try {
-    child.kill('SIGTERM');
-  } catch (_) {
-    /* ignore */
-  }
-  const proc = child;
-  setTimeout(() => {
-    try {
-      if (!proc.killed) proc.kill('SIGKILL');
-    } catch (_) {
-      /* ignore */
-    }
-  }, 2000).unref?.();
-}
-
 function startEngine() {
   const args = ['run', '--debug', `--mcp-port=${PORT}`, ...EXTRA_ARGS, GAME];
   log('eve-mcp: auto-starting', EVE_BIN, args.join(' '));
@@ -209,10 +193,15 @@ function bridge(sock) {
   log(`eve-mcp: bridged stdio ↔ ${HOST}:${PORT}` + (child ? ' (auto-started)' : '') + profileNote);
 }
 
-function shutdown(code) {
+async function shutdown(code) {
   if (shuttingDown) return;
   shuttingDown = true;
-  stopChild();
+  try {
+    await stopChild(child);
+  } catch (error) {
+    log('eve-mcp: engine shutdown failed:', error.message);
+    code = 1;
+  }
   process.exit(code);
 }
 

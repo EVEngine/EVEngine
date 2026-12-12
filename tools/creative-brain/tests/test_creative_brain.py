@@ -171,3 +171,115 @@ def test_run_batch_no_engine_missing():
     assert results[1]["action"] == "install_plan"
     assert results[1]["ok"] is True
     assert len(results) == 2 + len(plan.steps)
+
+
+def test_mcp_utf8_split_between_network_chunks():
+    class FragmentedSocket:
+        def __init__(self):
+            self.chunks = iter([bytes([b]) for b in '中文帧\n'.encode('utf-8')])
+
+        def recv(self, size):
+            return next(self.chunks, b'')
+
+    client = mcp.McpClient()
+    client._sock = FragmentedSocket()
+    assert client._read_line() == '中文帧'
+
+
+def test_mcp_tool_failure_and_script_error_are_observable(monkeypatch):
+    client = mcp.McpClient()
+    monkeypatch.setattr(client, '_send', lambda value: None)
+    monkeypatch.setattr(client, '_read_response', lambda rid: {
+        'result': {'isError': True, 'content': [{'type': 'text', 'text': 'refused'}]}})
+    with pytest.raises(mcp.McpError, match='refused'):
+        client.call_tool('test')
+    monkeypatch.setattr(client, 'call_tool', lambda *args: 'error: invalid action')
+    with pytest.raises(mcp.McpError, match='invalid action'):
+        client.run_script('bad script')
+
+
+def test_failed_install_stops_batch(monkeypatch):
+    client = mcp.McpClient()
+    calls = []
+
+    def reject(source):
+        calls.append(source)
+        raise mcp.McpError('kit failed')
+
+    monkeypatch.setattr(client, 'run_script', reject)
+    result = mcp.run_batch(build_plan('forest', seed=1), client)
+    assert result == [{'action': 'install_scene_director', 'ok': False}]
+    assert len(calls) == 1
+
+
+def test_squirrel_literals_escape_controls_and_reject_nonfinite():
+    assert mcp._squirrel_literal({'a-b': 'line\nnext'}) == '{["a-b"] = "line\\nnext"}'
+    with pytest.raises(ValueError):
+        mcp._squirrel_literal(float('nan'))
+    with pytest.raises(TypeError):
+        mcp._squirrel_literal(object())
+
+
+def test_full_road_coverage_keeps_terrain_and_lighting():
+    config = intent.parse_intent_deterministic('grid city', seed=1)
+    config.roads.noBuildBuffer = config.width
+    steps = layout.build_placement_steps(config, [], seed=1)
+    assert [step.action for step in steps] == ['terrain', 'set_lighting']
+
+
+def test_large_map_placements_carry_actual_dimensions():
+    plan = build_plan('large forest', seed=1)
+    placements = [step for step in plan.steps if step.action == 'place']
+    assert placements
+    assert all(step.params['mapWidth'] == 64 and step.params['mapHeight'] == 64 for step in placements)
+
+
+def test_missing_assets_enqueue_through_real_broker(tmp_path, monkeypatch):
+    from brain.plan import run_pipeline
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    monkeypatch.setenv('EVE_CB_RESOURCE_QUEUE', str(tmp_path / 'queue.json'))
+    catalog = tmp_path / 'empty.json'
+    catalog.write_text('[]', encoding='utf-8')
+    plan, _ = run_pipeline('treasure cave', catalog_path=str(catalog), seed=1)
+    assert plan.missing_assets
+    queued = json.loads((tmp_path / 'queue.json').read_text(encoding='utf-8'))
+    assert {row['asset_id'] for row in queued} == set(plan.missing_assets)
+
+
+def test_broker_write_failure_preserves_disk_and_memory(tmp_path, monkeypatch):
+    queue = tmp_path / 'queue.json'
+    broker = resource_proto.ResourceBroker(queue)
+    request = broker.request('rock')
+    old = queue.read_bytes()
+
+    def fail_replace(*args):
+        raise OSError('replace failed')
+
+    monkeypatch.setattr(resource_proto.os, 'replace', fail_replace)
+    with pytest.raises(OSError, match='replace failed'):
+        broker.mark(request.request_id, 'ready')
+    assert broker.status(request.request_id) == 'queued'
+    assert queue.read_bytes() == old
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['queue.json']
+
+
+def test_corrupt_queue_is_not_silently_reset(tmp_path):
+    queue = tmp_path / 'queue.json'
+    queue.write_text('{broken', encoding='utf-8')
+    with pytest.raises(json.JSONDecodeError):
+        resource_proto.ResourceBroker(queue)
+    assert queue.read_text(encoding='utf-8') == '{broken'
+
+
+def test_asset_match_does_not_substitute_unrelated_prop_or_material():
+    from brain.schema import AssetRef, PropRule
+    config = intent.parse_intent_deterministic('cave', seed=1)
+    config.exploration.propRules = [PropRule(asset='torch', count=1)]
+    catalog = Catalog([
+        AssetRef(id='chest', category='prop', tags=['prop', 'chest']),
+        AssetRef(id='torch', category='prop', tags=['prop', 'torch']),
+        AssetRef(id='water', category='material', tags=['material'], recipe='pbr.water'),
+    ])
+    selected, missing = catalog.match_to_config(config)
+    assert [asset.id for asset in selected] == ['torch']
+    assert missing == ['pbr.stone']

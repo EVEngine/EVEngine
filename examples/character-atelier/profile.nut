@@ -2,7 +2,7 @@ dofile("rig-data.nut");
 persist atelierFields = [
     ["happy","Smile","Expression",0.0,1.0,0.0],
     ["angry","Angry brows","Expression",0.0,1.0,0.0],
-    ["sad","Sad (binary)","Expression",0.0,1.0,0.0],
+    ["sad","Sad","Expression",0.0,1.0,0.0],
     ["surprised","Surprised","Expression",0.0,1.0,0.0],
     ["blink","Close eyelids","Expression",0.0,1.0,0.0],
     ["aa","Mouth / A","Expression",0.0,1.0,0.0],

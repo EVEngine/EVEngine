@@ -130,50 +130,6 @@ Value Value::object(Object value) { return Value(std::move(value)); }
 Value Value::array(std::initializer_list<Value> values) { return Value(Array(values)); }
 Value Value::object(std::initializer_list<Object::value_type> members) { return Value(Object(members)); }
 
-namespace {
-
-Result<Value> copyJsonValue(const json::Value& source) {
-    if (source.isNull()) return Result<Value>::success(Value());
-    if (source.isBool()) return Result<Value>::success(Value(source.asBool()));
-    if (source.isString()) return Result<Value>::success(Value(source.asString()));
-
-    if (source.isNumber()) {
-        if (source.isIntegerLiteral()) {
-            if (!source.isInt64()) {
-                return Result<Value>::failure(
-                    Diagnostic::error(DiagnosticCode::ParseError, "JSON integer is outside the canonical Int64 range"));
-            }
-            return Result<Value>::success(Value(source.asInt64()));
-        }
-        return Result<Value>::success(Value(source.asDouble()));
-    }
-
-    if (source.isArray()) {
-        Value::Array result;
-        result.reserve(source.size());
-        for (std::size_t index = 0; index < source.size(); ++index) {
-            auto element = copyJsonValue(source.at(index));
-            if (!element.ok()) return Result<Value>::failure(element.status());
-            result.push_back(std::move(element).takeValue());
-        }
-        return Result<Value>::success(Value(std::move(result)));
-    }
-
-    if (source.isObject()) {
-        Value::Object result;
-        for (const std::string& key : source.keys()) {
-            auto member = copyJsonValue(source.get(key.c_str()));
-            if (!member.ok()) return Result<Value>::failure(member.status());
-            result.emplace(key, std::move(member).takeValue());
-        }
-        return Result<Value>::success(Value(std::move(result)));
-    }
-
-    return Result<Value>::failure(Diagnostic::error(DiagnosticCode::ParseError, "unsupported JSON value kind"));
-}
-
-}  // namespace
-
 Result<Value> Value::fromJson(std::string_view jsonText) {
     const std::string input(jsonText);
     std::string       error;
@@ -181,7 +137,7 @@ Result<Value> Value::fromJson(std::string_view jsonText) {
     if (!document.valid()) {
         return Result<Value>::failure(Diagnostic::error(DiagnosticCode::ParseError, error));
     }
-    return copyJsonValue(document.root());
+    return json::copyOwnedValue(document.root());
 }
 
 Result<std::string> Value::toJson() const { return json::stringify(*this); }

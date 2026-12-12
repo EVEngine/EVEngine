@@ -5,14 +5,23 @@ import json
 import sys
 import unittest
 import tempfile
+from argparse import Namespace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from road_bundled_alignment import canonical_network, shader_ambient, sha
-from road_bundled_report import referenced_bounds, validate_capture, validate_derivation
+from road_bundled_report import referenced_bounds, validate_capture, validate_derivation, publish
 
 
 class BundledAuthorTests(unittest.TestCase):
+    def test_empty_inventory_does_not_publish_gallery(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            gallery = root / "gallery"
+            with self.assertRaisesRegex(ValueError, "No bundled scenes"):
+                publish(Namespace(root=root, gallery=gallery))
+            self.assertFalse(gallery.exists())
+
     def setUp(self):
         shape = [{"x": 3.0, "y": 0.0}, {"x": -3.0, "y": 0.0}]
         self.road = {

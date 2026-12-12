@@ -146,3 +146,11 @@ python3 scripts/module_depgraph.py --check --check-layers
 build/win32-debug/test/unit_test.exe "dnut.*"
 build/win32-debug/test/unit_test.exe "rpg.dnut.*"
 ```
+
+## module-interface: dnut_interpreter
+
+- 能力输入与输出：解释器同步调用宿主显式绑定的资产解析器、条件函数和 step/command 回调，无 capability 注册。
+- 数据与 Link：调用方拥有资产与词汇表。运行时借用已解析资产，拥有游标、参数、调用栈和等待状态。注册表持有回调，当前调用保留同一个回调实例到返回，允许自注销而不重置可变捕获。
+- 事件：恢复拒绝保留旧游标与瞬态，不发布事件。成功恢复先发布完整候选，再通知已恢复的待处理命令。
+- 脚本：底层解释器无直接 VM 工厂，现有游戏模块按各自接口提供解释器。
+- 工具协议与存档：无独立 MCP 功能。沿用 eve.dialogue.runner v2/v3，v2 不含循环或并行栈。恢复用当前资产验证栈和等待关联，不重发已派发的命令。

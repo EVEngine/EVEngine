@@ -1,4 +1,5 @@
 #include "cmdline.h"
+#include "common/Json.h"
 
 #include <CLI11.hpp>
 #include <filesystem>
@@ -49,8 +50,8 @@ int Cmdline::Create(std::string path, std::string projectName) {
 config <- {
     width = 800
     height = 600
-    title = ")" + projectName +
-                               R"("
+    title = )" + eve::json::quoteString(projectName, eve::json::StringEscapeStyle::Canonical) +
+                               R"(
     hotReload = true
     modules = ["gfx"]
 }
@@ -80,15 +81,26 @@ eve_render = function() {
     auto writeIfMissing = [&](const char* file, const std::string& content) {
         auto p = dir / file;
         if (std::filesystem::exists(p)) {
+            if (!std::filesystem::is_regular_file(p))
+                throw std::filesystem::filesystem_error("project file is not a regular file", p,
+                                                        std::make_error_code(std::errc::invalid_argument));
             cout << "  skip existing " << file << endl;
             return;
         }
-        std::ofstream out(p, std::ios::binary);
+        std::ofstream out;
+        out.exceptions(std::ios::failbit | std::ios::badbit);
+        out.open(p, std::ios::binary);
         out << content;
         out.close();
     };
-    writeIfMissing("config.nut", config);
-    writeIfMissing("main.nut", main);
+    try {
+        writeIfMissing("config.nut", config);
+        writeIfMissing("main.nut", main);
+    } catch (const std::exception& error) {
+        cerr << rang::fg::red << "Failed to write project in " << dir << ": " << error.what() << rang::fg::reset
+             << endl;
+        return 1;
+    }
     return 0;
 }
 

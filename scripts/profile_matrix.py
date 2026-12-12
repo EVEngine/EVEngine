@@ -41,24 +41,19 @@ import check_module_manifest as manifest  # noqa: E402
 import utf8_stdio  # noqa: E402
 
 
-PROFILES = (
-    "minimal",
-    "2d",
-    "3d",
-    "runtime-3d",
-    "web",
-    "procgen-core-only",
-    "physics-core-only",
-    "physics-bake-only",
-    "physics-bake-script-only",
-    "physics-bake-render",
-    "asset-core-only",
-    "crowd-core-only",
-    "crowd-thread-core-only",
-    "headless",
-    "server",
-)
-HOSTLESS = {"procgen-core-only", "physics-core-only", "physics-bake-only", "physics-bake-script-only", "asset-core-only", "crowd-core-only", "crowd-thread-core-only", "headless", "server"}
+def literal_sets(path: Path) -> dict[str, tuple[str, ...]]:
+    """Read the literal set declarations used by the shared profile catalogue."""
+    text = path.read_text(encoding="utf-8")
+    return {name: tuple(shlex.split(body.split("CACHE INTERNAL", 1)[0], comments=True))
+            for name, body in re.findall(r"(?m)^set\(\s*(EVE_[A-Za-z0-9_-]+)\s+([^()]*)\)", text)}
+
+
+PROFILE_DEFINITIONS = literal_sets(ROOT / "cmake/profile_definitions.cmake")
+PROFILES = tuple(profile for profile in PROFILE_DEFINITIONS["EVE_PROFILES"] if profile != "full")
+CORE_SEEDS = {name.removeprefix("EVE_PROFILE_").removesuffix("_SEEDS"): seeds
+              for name, seeds in PROFILE_DEFINITIONS.items() if name.endswith("_SEEDS")}
+HOSTLESS = frozenset(CORE_SEEDS)
+THIRD_PARTY_ORDER = literal_sets(manifest.MANIFEST)["EVE_TP_ORDER"]
 RUNTIME_ONLY = {"runtime-3d"}
 _MODULE_DIRS: dict[str, str] | None = None
 
@@ -70,38 +65,6 @@ def is_editor_module(name: str) -> bool:
     return manifest.is_authoring_facet(name, _MODULE_DIRS.get(name))
 
 
-CORE_SEEDS = {
-    "procgen-core-only": ("common",),
-    "physics-core-only": ("common", "platform_event"),
-    "physics-bake-only": ("common", "physics_backend"),
-    "physics-bake-script-only": ("common", "physics_backend"),
-    "asset-core-only": ("common", "data", "asset"),
-    "crowd-core-only": ("common", "crowd"),
-    "crowd-thread-core-only": ("common", "crowd", "crowd_thread"),
-    "headless": ("common", "data", "platform_event", "timer"),
-    "server": (
-        "common",
-        "data",
-        "platform_event",
-        "timer",
-        "network",
-        "authority",
-        "definitions",
-        "effects",
-        "game_event",
-        "orders",
-        "schema",
-        "social",
-        "tags",
-        "transaction",
-        "economy",
-        "attributes",
-        "sensing",
-        "spatial",
-        "action",
-        "settlement",
-    ),
-}
 FORBIDDEN_HOSTLESS = {"cmdline", "window", "graphics", "physics", "procgen"}
 PHYSICS_CORE_SOURCES = (
     "physics/Body.cpp",
@@ -160,60 +123,27 @@ _ONE_VALUE = {"NAME", "LIB", "LAYER", "DIR"}
 _MULTI_VALUE = {"DEPS", "OPTIONAL_DEPS", "THIRDPARTY", "SCRIPT", "SLOT", "GROUP"}
 
 
-def _cmake_blocks(path: Path) -> list[str]:
-    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-    blocks: list[str] = []
-    for start, line in enumerate(lines):
-        if not line.lstrip().startswith("eve_declare_module("):
-            continue
-        depth = 0
-        quoted = False
-        escaped = False
-        block: list[str] = []
-        for current in lines[start:]:
-            block.append(current)
-            for char in current:
-                if escaped:
-                    escaped = False
-                elif char == "\\" and quoted:
-                    escaped = True
-                elif char == '"':
-                    quoted = not quoted
-                elif not quoted and char == "(":
-                    depth += 1
-                elif not quoted and char == ")":
-                    depth -= 1
-            if depth == 0:
-                blocks.append("".join(block))
-                break
-        else:
-            raise ValueError(f"unterminated eve_declare_module at line {start + 1}")
-    return blocks
-
-
 def _parse_contract(block: str) -> ModuleContract:
-    tokens = shlex.split(block.replace("\n", " "))
-    if not tokens or not tokens[0].startswith("eve_declare_module("):
+    command = re.fullmatch(r"\s*eve_declare_module\s*\((.*)\)\s*", block, re.DOTALL)
+    if command is None:
         raise ValueError(f"invalid module declaration: {block!r}")
-    tokens[0] = tokens[0][len("eve_declare_module("):]
-    if not tokens[0]:
-        tokens.pop(0)
+    tokens = shlex.split(command[1])
     values: dict[str, list[str] | bool] = {}
     index = 0
     while index < len(tokens):
-        key = tokens[index].rstrip(")")
+        key = tokens[index]
         index += 1
         if key in {"REQUIRED", "CORE"}:
             values[key] = True
         elif key in _ONE_VALUE:
             if index >= len(tokens):
                 raise ValueError(f"{key} has no value in {block!r}")
-            values[key] = [tokens[index].rstrip(")")]
+            values[key] = [tokens[index]]
             index += 1
         elif key in _MULTI_VALUE:
             result: list[str] = []
-            while index < len(tokens) and tokens[index].rstrip(")") not in _KEYWORDS:
-                result.append(tokens[index].rstrip(")"))
+            while index < len(tokens) and tokens[index] not in _KEYWORDS:
+                result.append(tokens[index])
                 index += 1
             values[key] = result
         else:
@@ -225,13 +155,9 @@ def _parse_contract(block: str) -> ModuleContract:
         raise ValueError(f"manifest declaration has no NAME: {block!r}")
     return ModuleContract(
         name=name[0],
-        deps=tuple(values.get("DEPS", []) if isinstance(values.get("DEPS", []), list) else []),
-        third_party=tuple(
-            values.get("THIRDPARTY", [])
-            if isinstance(values.get("THIRDPARTY", []), list)
-            else []
-        ),
-        groups=tuple(values.get("GROUP", []) if isinstance(values.get("GROUP", []), list) else []),
+        deps=tuple(values.get("DEPS", [])),
+        third_party=tuple(values.get("THIRDPARTY", [])),
+        groups=tuple(values.get("GROUP", [])),
         required=bool(values.get("REQUIRED", False)),
         core=bool(values.get("CORE", False)),
     )
@@ -241,12 +167,12 @@ def contracts() -> list[ModuleContract]:
     return [
         _parse_contract(block)
         for path in manifest.manifest_files()
-        for block in _cmake_blocks(path)
+        for block, _line, _section in manifest.module_blocks(path)
     ]
 
 
 def resolve(profile: str, declared: list[ModuleContract] | None = None) -> tuple[list[str], list[str]]:
-    modules = declared or contracts()
+    modules = contracts() if declared is None else declared
     by_name = {module.name: module for module in modules}
     if profile in CORE_SEEDS:
         wanted = list(CORE_SEEDS[profile])
@@ -283,7 +209,10 @@ def resolve(profile: str, declared: list[ModuleContract] | None = None) -> tuple
             for group in module.third_party:
                 if group not in groups:
                     groups.append(group)
-    return ordered, groups
+    unknown = set(groups) - set(THIRD_PARTY_ORDER)
+    if unknown:
+        raise ValueError(f"profile {profile}: undeclared third-party groups {sorted(unknown)}")
+    return ordered, [group for group in THIRD_PARTY_ORDER if group in groups]
 
 
 def module_build_text(root: Path) -> str:
@@ -408,6 +337,8 @@ def run_smoke(args: argparse.Namespace, profile: str) -> None:
     directory = build_directory(Path(args.build_root), profile)
     candidates: list[Path] = []
     stems = ["eve_capability_present_check", "eve_capability_absent_check"]
+    if profile == "web":
+        stems.append("eve_web_platform_check")
     if profile in {"physics-bake-only", "physics-bake-script-only"}:
         stems.append("eve_bake_playback_check")
     if profile == "physics-bake-script-only":

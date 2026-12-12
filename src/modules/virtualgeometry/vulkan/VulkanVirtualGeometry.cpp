@@ -8,6 +8,7 @@
 #include "gpgpu/vulkan/VulkanGpgpu.h"
 #include "gpgpu/vulkan/VulkanUtil.h"
 
+#include <algorithm>
 #include <cstring>
 #include <vector>
 
@@ -33,6 +34,8 @@ struct VgState {
 };
 
 namespace {
+
+constexpr int kStatsBytes = 8 * static_cast<int>(sizeof(uint32_t));
 
 gpgpu::ComputeShader *makeShader(const std::vector<uint32_t> &spv) {
     return gpgpu::vulkanNewShaderFromSpirv(spv);
@@ -137,8 +140,7 @@ void vgUpload(VgBackend &be, const VirtualGeometryAsset &asset) {
     if (!st->visible)
         st->visible = gpgpu::vulkanNewBuffer((st->visibleCapacity + 1) * (int)sizeof(uint32_t),
                                              "storage");
-    if (!st->stats)
-        st->stats = gpgpu::vulkanNewBuffer(4 * (int)sizeof(uint32_t), "storage");
+    if (!st->stats) st->stats = gpgpu::vulkanNewBuffer(vulkan::kStatsBytes, "storage");
     vulkan::ensurePixels(st, st->viewW, st->viewH);
 
     vulkan::bindStandard(st->cull, st);
@@ -164,7 +166,7 @@ void vgReset(VgBackend &be, int visibleCapacity) {
     delete st->stats;
     // [counter, data...]
     st->visible = gpgpu::vulkanNewBuffer((visibleCapacity + 1) * (int)sizeof(uint32_t), "storage");
-    st->stats = gpgpu::vulkanNewBuffer(4 * (int)sizeof(uint32_t), "storage");
+    st->stats   = gpgpu::vulkanNewBuffer(vulkan::kStatsBytes, "storage");
     st->cull->bindBuffer(3, st->visible);
     st->cull->bindBuffer(6, st->stats);
     st->raster->bindBuffer(3, st->visible);
@@ -184,13 +186,11 @@ int vgUpdate(VgBackend &be, int clusterCount, int visibleCapacity, int viewW, in
     st->pixels->fillFloat32(allOnes);
     int cullGroups = (clusterCount + 63) / 64;
     gpgpu::vulkanDispatch(st->cull, cullGroups, 1, 1);
-    int rasterThreads = visibleCapacity * 124;
-    int rasterGroups = (rasterThreads + 127) / 128;
-    gpgpu::vulkanDispatch(st->raster, rasterGroups, 1, 1);
+    gpgpu::vulkanDispatch(st->raster, visibleCapacity, 1, 1);
 
     uint32_t counter = 0;
     st->visible->downloadBytes(&counter, sizeof(counter), 0);
-    st->lastVisible = (int)counter;
+    st->lastVisible = static_cast<int>(std::min(counter, static_cast<uint32_t>(visibleCapacity)));
     return st->lastVisible;
 }
 

@@ -13,8 +13,9 @@
 #include <SDL.h>
 #endif
 
-#include <algorithm>
+#include <cmath>
 #include <cstring>
+#include <limits>
 #include <string>
 #include <string_view>
 
@@ -29,12 +30,22 @@ Result<void> pushEvent(SDL_Event& event) {
     return Result<void>::success();
 }
 
+bool fitsCoordinate(float value) {
+    const double integral = std::trunc(static_cast<double>(value));
+    return integral >= std::numeric_limits<Sint32>::min() && integral <= std::numeric_limits<Sint32>::max();
+}
+
+Result<void> invalidCoordinate() {
+    return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                   "SDL coordinates must fit in a signed 32-bit integer", "input"));
+}
+
 class SdlInputInjection final : public eve::IInputInjection {
 public:
     [[nodiscard]] Result<void> injectKey(std::string_view key, bool down, bool repeat) override {
-        if (key.empty()) {
+        if (key.empty() || key.find('\0') != std::string_view::npos) {
             return Result<void>::failure(
-                Diagnostic::error(DiagnosticCode::ParseError, "key name is required", "key"));
+                Diagnostic::error(DiagnosticCode::ParseError, "key name must be nonempty and contain no NUL", "key"));
         }
         const std::string keyName(key);
         const SDL_Keycode keycode = SDL_GetKeyFromName(keyName.c_str());
@@ -58,6 +69,7 @@ public:
             return Result<void>::failure(Diagnostic::error(
                 DiagnosticCode::ParseError, "mouse button must be 1..5 (SDL button index)", "button"));
         }
+        if (!fitsCoordinate(x) || !fitsCoordinate(y)) return invalidCoordinate();
         SDL_Event event{};
         event.type           = down ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP;
         event.button.type    = event.type;
@@ -70,6 +82,8 @@ public:
     }
 
     [[nodiscard]] Result<void> injectMouseMove(float x, float y, float dx, float dy) override {
+        if (!fitsCoordinate(x) || !fitsCoordinate(y) || !fitsCoordinate(dx) || !fitsCoordinate(dy))
+            return invalidCoordinate();
         SDL_Event event{};
         event.type       = SDL_MOUSEMOTION;
         event.motion.type = SDL_MOUSEMOTION;
@@ -81,6 +95,7 @@ public:
     }
 
     [[nodiscard]] Result<void> injectWheel(float x, float y) override {
+        if (!fitsCoordinate(x) || !fitsCoordinate(y)) return invalidCoordinate();
         SDL_Event event{};
         event.type             = SDL_MOUSEWHEEL;
         event.wheel.type       = SDL_MOUSEWHEEL;
@@ -95,17 +110,15 @@ public:
     }
 
     [[nodiscard]] Result<void> injectText(std::string_view text) override {
-        if (text.empty()) {
-            return Result<void>::failure(
-                Diagnostic::error(DiagnosticCode::ParseError, "text payload is required", "text"));
+        if (text.empty() || text.size() >= static_cast<std::size_t>(SDL_TEXTINPUTEVENT_TEXT_SIZE) ||
+            text.find('\0') != std::string_view::npos) {
+            return Result<void>::failure(Diagnostic::error(DiagnosticCode::ParseError,
+                                                           "text must fit in one SDL input event without NUL", "text"));
         }
         SDL_Event event{};
         event.type = SDL_TEXTINPUT;
         event.text.type = SDL_TEXTINPUT;
-        const std::size_t n =
-            std::min(text.size(), static_cast<std::size_t>(SDL_TEXTINPUTEVENT_TEXT_SIZE - 1));
-        std::memcpy(event.text.text, text.data(), n);
-        event.text.text[n] = '\0';
+        std::memcpy(event.text.text, text.data(), text.size());
         return pushEvent(event);
     }
 };

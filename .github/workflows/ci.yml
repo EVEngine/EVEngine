@@ -141,6 +141,18 @@ jobs:
         if: needs.change-scope.outputs.source_mode == 'full' || needs.change-scope.outputs.source_mode == 'scripts'
         run: python3 -m pip install --user --quiet numpy pillow ruff
 
+      - name: Prepare headers for nodiscard probes
+        if: needs.change-scope.outputs.source_mode == 'full'
+        shell: bash
+        run: |
+          git submodule update --init --depth 1 -- external/ECS.hpp external/zeroerr
+          pin="$(sed -nE 's/^[[:space:]]*set\(EVENGINE_THIRD_PARTY_PIN "([0-9a-f]{40})".*/\1/p' cmake/third_party_pin.cmake)"
+          [[ "$pin" =~ ^[0-9a-f]{40}$ ]]
+          git init -q third-party
+          git -C third-party sparse-checkout set glm squirrel/include simplesquirrel/include
+          git -C third-party fetch --depth 1 https://github.com/EVEngine/third-party.git "$pin"
+          git -C third-party checkout --detach FETCH_HEAD
+
       - name: Run source-quality gate
         # Same entry point as local `make check`. Groups inside
         # scripts/check_source_quality.sh show up in the job log.

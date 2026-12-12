@@ -19,16 +19,8 @@ persist mill = {
     orbitRadius = 20.0,
     orbitElev = 9.0,
     visit = {x = 0.35, y = 1.70, z = -2.35, yaw = 3.05, pitch = -0.05},
-    keyWas = {v = false, o = false, space = false, h = false, r = false},
     jointNames = ["building", "race", "sluice", "drive", "main", "runner", "hoist"]
 };
-
-function millPressed(name) {
-    local down = keyboard.isDown(name);
-    local was = mill.keyWas[name];
-    mill.keyWas[name] = down;
-    return down && !was;
-}
 
 function millLoadPart(name) {
     local data = model3d.newModelDataFromFile("assets/" + name + ".obj");
@@ -261,9 +253,8 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    // Edge-detect held keys so MCP eve_input_batch injection also switches modes.
-    if (millPressed("h") || key_just_pressed("h")) mill.hud = !mill.hud;
-    if (millPressed("r") || key_just_pressed("r")) {
+    if (key_just_pressed("h")) mill.hud = !mill.hud;
+    if (key_just_pressed("r")) {
         mill.auto = true;
         mill.time = 0.0;
         mill.assembly.angles.drive = 0.0;
@@ -274,12 +265,12 @@ eve_update = function(dt) {
         if (mill.mode == "orbit") millApplyOrbitCamera();
         else millApplyVisitCamera();
     }
-    if (millPressed("space") || key_just_pressed("space")) mill.auto = !mill.auto;
-    if (millPressed("v") || key_just_pressed("v")) {
+    if (key_just_pressed("space")) mill.auto = !mill.auto;
+    if (key_just_pressed("v")) {
         mill.mode = "visit";
         millApplyVisitCamera();
     }
-    if (millPressed("o") || key_just_pressed("o")) {
+    if (key_just_pressed("o")) {
         mill.mode = "orbit";
         millApplyOrbitCamera();
     }
@@ -301,11 +292,11 @@ eve_update = function(dt) {
     if (key_just_pressed("down") || key_just_pressed("s")) {
         if (mill.mode == "orbit") millNudge(-6.0);
     }
-    if (key_just_pressed("leftbracket") || key_just_pressed("[")) {
+    if (key_just_pressed("[")) {
         mill.assembly.angles.sluice = mill.assembly.angles.sluice - 5.0;
         if (mill.assembly.angles.sluice < 0.0) mill.assembly.angles.sluice = 0.0;
     }
-    if (key_just_pressed("rightbracket") || key_just_pressed("]")) {
+    if (key_just_pressed("]")) {
         mill.assembly.angles.sluice = mill.assembly.angles.sluice + 5.0;
         if (mill.assembly.angles.sluice > 75.0) mill.assembly.angles.sluice = 75.0;
     }

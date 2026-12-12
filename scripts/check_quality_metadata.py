@@ -203,7 +203,7 @@ def validate_metadata(metadata: Any, today: date | None = None) -> list[str]:
             errors.append(f"{prefix}.id duplicates '{entry_id}'")
         if isinstance(entry_id, str):
             seen.add(entry_id)
-        if entry.get("kind") not in KINDS:
+        if not isinstance(entry.get("kind"), str) or entry["kind"] not in KINDS:
             errors.append(f"{prefix}.kind must be one of {', '.join(sorted(KINDS))}")
         growth = entry.get("max_net_growth")
         if isinstance(growth, bool) or not isinstance(growth, int) or growth < 0:
@@ -247,18 +247,21 @@ def _load_json(path: Path) -> Any:
         raise ValueError(f"invalid JSON in {path}: {error}")
 
 
-def _entries(metadata: Mapping[str, Any]) -> list[Mapping[str, Any]]:
-    return [entry for entry in metadata.get("entries", []) if isinstance(entry, Mapping)]
-
-
-def _matching_entries(finding: Finding, entries: list[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
-    return [
-        entry
-        for entry in entries
-        if entry.get("kind") == finding.kind
-        and isinstance(entry.get("scope"), str)
-        and fnmatch.fnmatchcase(finding.path, entry["scope"])
-    ]
+def count_findings(entries: list[Mapping[str, Any]], findings: list[Finding]) -> tuple[list[str], dict[str, int]]:
+    """Count against validated metadata, retaining entries with zero remaining debt."""
+    errors = []
+    counts = Counter({entry["id"]: 0 for entry in entries})
+    for finding in findings:
+        matches = [entry for entry in entries if entry["kind"] == finding.kind
+                   and fnmatch.fnmatchcase(finding.path, entry["scope"])]
+        if not matches:
+            errors.append(f"unallowlisted {finding.kind} at {finding.path}:{finding.line}: {finding.text}")
+        elif len(matches) > 1:
+            ids = ", ".join(entry["id"] for entry in matches)
+            errors.append(f"ambiguous metadata for {finding.kind} at {finding.path}:{finding.line}: {ids}")
+        else:
+            counts[matches[0]["id"]] += 1
+    return errors, dict(counts)
 
 
 def evaluate(
@@ -271,54 +274,28 @@ def evaluate(
 
     errors = validate_metadata(metadata, today=today)
     errors.extend(validate_baseline(baseline))
-    entries = _entries(metadata)
-    counts: Counter[str] = Counter()
-    entry_ids = {entry.get("id") for entry in entries}
-    baseline_counts = baseline.get("counts", {})
-    if not isinstance(baseline_counts, Mapping):
-        baseline_counts = {}
-
-    for finding in findings:
-        matches = _matching_entries(finding, entries)
-        if not matches:
-            errors.append(
-                f"unallowlisted {finding.kind} at {finding.path}:{finding.line}: {finding.text}"
-            )
-            continue
-        if len(matches) > 1:
-            ids = ", ".join(str(entry.get("id")) for entry in matches)
-            errors.append(
-                f"ambiguous metadata for {finding.kind} at {finding.path}:{finding.line}: {ids}"
-            )
-            continue
-        entry_id = matches[0].get("id")
-        if isinstance(entry_id, str):
-            counts[entry_id] += 1
-
-    if isinstance(baseline_counts, Mapping):
-        unknown_baseline = sorted(set(baseline_counts) - entry_ids)
-        for entry_id in unknown_baseline:
-            errors.append(f"baseline has no metadata entry for '{entry_id}'")
-
+    if errors:
+        return errors, {}
+    entries = metadata["entries"]
+    errors, counts = count_findings(entries, findings)
+    baseline_counts = baseline["counts"]
+    for entry_id in sorted(set(baseline_counts) - counts.keys()):
+        errors.append(f"baseline has no metadata entry for '{entry_id}'")
     for entry in entries:
-        entry_id = entry.get("id")
-        if not isinstance(entry_id, str):
-            continue
+        entry_id = entry["id"]
         if entry_id not in baseline_counts:
             errors.append(f"baseline has no count for metadata entry '{entry_id}'")
             continue
-        current = counts.get(entry_id, 0)
+        current = counts[entry_id]
         previous = baseline_counts[entry_id]
-        if not isinstance(previous, int) or isinstance(previous, bool):
-            continue
         delta = current - previous
-        budget = entry.get("max_net_growth", 0)
-        if isinstance(budget, int) and not isinstance(budget, bool) and delta > budget:
+        budget = entry["max_net_growth"]
+        if delta > budget:
             errors.append(
                 f"{entry_id}: net growth {delta} exceeds budget {budget} "
                 f"(baseline={previous}, current={current})"
             )
-    return errors, dict(counts)
+    return errors, counts
 
 
 def write_baseline(path: Path, counts: Mapping[str, int]) -> None:
@@ -379,23 +356,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     findings = discover_findings(args.root)
-    metadata_errors: list[str] = []
-
     if args.write_baseline:
-        metadata_errors.extend(validate_metadata(metadata))
-        entries = _entries(metadata)
-        counts: Counter[str] = Counter()
-        for finding in findings:
-            matches = _matching_entries(finding, entries)
-            if len(matches) != 1 or not isinstance(matches[0].get("id"), str):
-                metadata_errors.append(
-                    f"cannot baseline unallowlisted/ambiguous finding: "
-                    f"{finding.kind} at {finding.path}:{finding.line}"
-                )
-            else:
-                counts[matches[0]["id"]] += 1
-        if metadata_errors:
-            return _report(metadata_errors, findings, counts, args.json)
+        errors = validate_metadata(metadata)
+        if errors:
+            return _report(errors, findings, {}, args.json)
+        errors, counts = count_findings(metadata["entries"], findings)
+        if errors:
+            return _report(errors, findings, counts, args.json)
         write_baseline(args.baseline, counts)
         print(f"wrote quality debt baseline: {args.baseline}")
         return 0
@@ -409,7 +376,6 @@ def main(argv: list[str] | None = None) -> int:
         print("FAIL baseline root must be an object", file=sys.stderr)
         return 1
     errors, counts = evaluate(metadata, baseline, findings)
-    errors = metadata_errors + errors
     return _report(errors, findings, counts, args.json)
 
 

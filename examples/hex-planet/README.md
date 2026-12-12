@@ -40,7 +40,7 @@ mapped actions for tools without using `eve_eval`.
 
 Orbit camera around a generated planet, with a hexagonal tessellation you can read at
 the limb and in the faceted coastlines. `hex-planet.png` in this directory is captured
-by the example itself after 90 frames through the engine readback. Cyan markers
+through engine readback. The example writes a fresh frame to `hex-planet-capture.png`. Cyan markers
 show your cities, white the expedition, green reachable cells and yellow selection.
 
 ## Controls
@@ -57,7 +57,7 @@ show your cities, white the expedition, green reachable cells and yellow selecti
 | `[` `]` | subdivision level down / up |
 | `-` `=` | land share down / up |
 | `esc` | reset the view |
-| `F5` | save `hex-planet.png` |
+| `F5` | save `hex-planet-capture.png` |
 
 ## How it is put together
 

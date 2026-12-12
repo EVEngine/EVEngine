@@ -1,7 +1,7 @@
 # Fluid3D Lab（3D 体积流体实验室）
 
 交互式 3D 体积流体 / 颗粒实验室：一个可运行项目里覆盖 19 个场景模式（`mode` 0–18），
-外加 70 多个 opt-in 数值验收脚本。窗口标题 `EVEngine | Fluid3D Lab`，启动后默认**暂停**。
+外加 70 多个 opt-in 数值验收脚本。窗口标题 `EVEngine | Fluid3D Lab`，启动后默认运行。
 
 演示的能力：体积流体求解器（SPH 类）的材质 / 相态、表面重建与各向异性、颗粒发射器与
 生命周期、碰撞体与接触抓取、热耦合、泡沫池、移动 SDF 障碍、重叠查询、网格化输出，
@@ -24,17 +24,17 @@ make run/<platform>-debug GAME=examples/fluid3d      # <platform> = win32 / linu
 
 | 按键 | 作用 |
 |---|---|
-| `Space` | 暂停 / 继续（启动时是暂停状态） |
+| `Space` | 暂停 / 继续 |
 | `R` | 按当前模式重建场景 |
 | `1`–`9` | Water / Viscous / Smoke / Granular / Jet / Mesh / Moving / Multiphase / Wheel |
-| `0` | Mixing（左侧加热、右侧冷却，颜色跟随黏度） |
-| `T` | Thermal（热耦合与热色） |
+| `0` | Mixing（颜色及材质通道混合） |
+| `T` | Thermal（左侧加热、右侧冷却，颜色随黏度） |
 | `S` | Solid attachment（固体附着，跟随运动碰撞体） |
 | `F` | Foam（泡沫池与合成耗时） |
 | `D` | SDF（只做变换更新的移动 SDF 障碍） |
 | `Q` | Query（重叠触发器，红 / 黄计数） |
 | `M` | Maze（迷宫；模式内用 `A` / `D` 调角速度） |
-| `B` | Bucket（水桶） |
+| `B` | Bucket（水桶；按住 `D` 倾倒） |
 | `W` | Bottle（威士忌瓶；按住 `D` 倾倒） |
 | `K` | Wake（卡门涡街尾流） |
 

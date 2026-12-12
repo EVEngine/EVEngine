@@ -19,6 +19,25 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CleanupSdkWorkTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == "nt", "requires Windows junctions")
+    def test_junction_cannot_redirect_cleanup_to_marked_target(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target = root / "owned-target"
+            target.mkdir()
+            (target / cleaner.MARKER).touch()
+            link = root / "junction"
+            result = subprocess.run(["cmd.exe", "/c", "mklink", "/J", str(link), str(target)],
+                                    capture_output=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            try:
+                with self.assertRaises(ValueError):
+                    cleaner.cleanup(link)
+                self.assertTrue((target / cleaner.MARKER).exists())
+            finally:
+                # rmdir removes only the junction, never traversing its target.
+                link.rmdir()
+
     def test_unmarked_directory_is_not_deleted(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

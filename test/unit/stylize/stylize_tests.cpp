@@ -1233,6 +1233,7 @@ TEST_CASE("stylize.meshBatch.spec.lodOrderingAndRefresh") {
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_stylize_mesh_vfx_benchmark)
 #include <array>
 #include <cstdint>
+#include <limits>
 #include <vector>
 #include "PrivateTestScope.h"
 #include "stylize/MeshVfxBatchSubmission.h"
@@ -1284,6 +1285,22 @@ TEST_CASE("stylize.meshLod.spec.budgetOrderingAndCull") {
         for (const auto &decision : decisions) {
             REQUIRE(static_cast<int>(decision.tier) == static_cast<int>(MeshVfxLodTier::Culled));
             REQUIRE_EQ(decision.workUnits, 0u);
+        }
+    };
+    SUB_CASE("nonfinite distance cannot change budget order for finite candidates") {
+        MeshVfxScalabilityPolicy policy;
+        policy.workUnitBudget = policy.fullWorkUnits;
+        const std::array candidates{
+            MeshVfxLodCandidate{2, std::numeric_limits<float>::quiet_NaN(), 120.f},
+            MeshVfxLodCandidate{1, 8.f, 120.f},
+            MeshVfxLodCandidate{4, 6.f, 120.f},
+            MeshVfxLodCandidate{5, std::numeric_limits<float>::quiet_NaN(), 120.f},
+            MeshVfxLodCandidate{3, 4.f, 120.f},
+        };
+        const auto decisions = MeshVfxScalabilityPlanner(policy).plan(candidates);
+        for (const auto& decision : decisions) {
+            const auto expected = decision.stableInstanceId == 3 ? policy.fullWorkUnits : 0u;
+            REQUIRE_EQ(decision.workUnits, expected);
         }
     };
 }

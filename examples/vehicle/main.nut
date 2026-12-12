@@ -32,7 +32,6 @@ persist carRespawn = -1.0
 persist enemyRespawn = -1.0
 persist eventLog = []
 persist tracers = []
-persist prevKeys = {}
 persist prevMouse = { left = false, right = false }
 persist texTankBody = null
 persist texTankTurret = null
@@ -90,12 +89,6 @@ function logLine(text) {
     while (eventLog.len() > 2) eventLog.remove(0);
 }
 
-function clampf(v, lo, hi) {
-    if (v < lo) return lo;
-    if (v > hi) return hi;
-    return v;
-}
-
 function randf(a, b) {
     return a + (b - a) * (rand().tofloat() / 2147483647.0);
 }
@@ -104,14 +97,6 @@ function randf(a, b) {
 function texHeight(tex, width) {
     if (tex == null) return width;
     return width * tex.getHeight().tofloat() / tex.getWidth().tofloat();
-}
-
-function keyPressed(name) {
-    local down = keyboard.isDown(name);
-    local key = "k_" + name;
-    local was = (key in prevKeys) ? prevKeys[key] : false;
-    prevKeys[key] <- down;
-    return down && !was;
 }
 
 function mousePressed(button) {
@@ -221,17 +206,19 @@ function aimAt(mount, fromX, fromY, toX, toY, baseHeading) {
 
 eve_update = function(dt) {
     // ============ RTS 指挥（命令队列 + 自动瞄准） ============
-    if (!ui.wantCaptureMouse() && mousePressed(0)) {
+    local leftPressed = mousePressed(0);
+    local rightPressed = mousePressed(2);
+    if (!ui.wantCaptureMouse() && leftPressed) {
         vehicle.moveTo(rtsTank, mouse.getX().tofloat(), mouse.getY().tofloat());
         logLine("命令：移动到 (" + mouse.getX() + ", " + mouse.getY() + ")");
     }
-    if (!ui.wantCaptureMouse() && mousePressed(2)) {
+    if (!ui.wantCaptureMouse() && rightPressed) {
         vehicle.attack(rtsTank, vehicle.getX(enemyCar), vehicle.getY(enemyCar), 0);
         logLine("命令：攻击敌车");
     }
-    if (keyPressed("s") || keyPressed("S")) { vehicle.stop(rtsTank); logLine("命令：停止"); }
-    if (keyPressed("h") || keyPressed("H")) { vehicle.hold(rtsTank); logLine("命令：待命"); }
-    if (keyPressed("t") || keyPressed("T")) {
+    if (key_just_pressed("s")) { vehicle.stop(rtsTank); logLine("命令：停止"); }
+    if (key_just_pressed("h")) { vehicle.hold(rtsTank); logLine("命令：待命"); }
+    if (key_just_pressed("t")) {
         patrol = !patrol;
         logLine(patrol ? "巡逻开启（attackMove）" : "巡逻关闭");
     }
@@ -239,12 +226,12 @@ eve_update = function(dt) {
     // ============ 玩家车输入（驾驶座 + 炮手座） ============
     local throttle = 0.0;
     local steer = 0.0;
-    if (keyboard.isDown("w") || keyboard.isDown("W")) throttle = 1.0;
-    if (keyboard.isDown("s") || keyboard.isDown("S")) throttle = -0.6;
-    if (keyboard.isDown("a") || keyboard.isDown("A")) steer = -1.0;
-    if (keyboard.isDown("d") || keyboard.isDown("D")) steer = 1.0;
+    if (keyboard.isDown("w")) throttle = 1.0;
+    if (keyboard.isDown("s")) throttle = -0.6;
+    if (keyboard.isDown("a")) steer = -1.0;
+    if (keyboard.isDown("d")) steer = 1.0;
     local fire = keyboard.isDown("Space");
-    if (keyPressed("e") || keyPressed("E")) {
+    if (key_just_pressed("e")) {
         if (vehicle.isSeatOccupied(fpsCar, 0)) {
             vehicle.exitSeat(fpsCar, 0);
             logLine("离开驾驶座（车停了）");

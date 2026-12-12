@@ -1,3 +1,4 @@
+#include <charconv>
 #include <chrono>
 #include <cstdlib>
 #include "tensor/OnnxModel.h"
@@ -12,7 +13,37 @@
 #include <cstring>
 #include <fstream>
 #include <iostream>
-#include <sstream>
+#include <string_view>
+
+namespace {
+
+template <class Integer>
+bool parseDecimal(std::string_view text, Integer& value) {
+    constexpr std::string_view spaces = " \t\r\n\f\v";
+    const auto                 first  = text.find_first_not_of(spaces);
+    if (first == std::string_view::npos) return false;
+    text = text.substr(first, text.find_last_not_of(spaces) - first + 1);
+    if (text.front() == '+') {
+        text.remove_prefix(1);
+        if (text.empty() || text.front() < '0' || text.front() > '9') return false;
+    }
+    const auto* end    = text.data() + text.size();
+    const auto  parsed = std::from_chars(text.data(), end, value);
+    return parsed.ec == std::errc{} && parsed.ptr == end;
+}
+
+bool parseTokenIds(std::string_view text, std::vector<std::int64_t>& ids) {
+    for (;;) {
+        const auto   separator = text.find(',');
+        std::int64_t id        = 0;
+        if (!parseDecimal(text.substr(0, separator), id)) return false;
+        ids.push_back(id);
+        if (separator == std::string_view::npos) return true;
+        text.remove_prefix(separator + 1);
+    }
+}
+
+}  // namespace
 
 int main(int argc, char** argv) {
 #ifdef EVE_ONNX_ENGINE_PROVIDER
@@ -20,9 +51,26 @@ int main(int argc, char** argv) {
 #endif
     std::cout.setf(std::ios::unitbuf);
     if (argc < 2) {
-        std::cerr << "Usage: onnx_probe MODEL [OUTPUT_NAME RAW_OUTPUT_FILE [COMMA_SEPARATED_TOKEN_IDS]]\n";
+        std::cerr << "Usage: onnx_probe MODEL [OUTPUT_NAME RAW_OUTPUT_FILE [COMMA_SEPARATED_TOKEN_IDS [STYLE_FILE]]]\n";
         return 2;
     }
+    const auto* gpuSetting = std::getenv("EVE_ONNX_GPU");
+    const bool  gpu        = gpuSetting && std::string_view(gpuSetting) == "1";
+#ifdef EVE_ONNX_ENGINE_PROVIDER
+    uint32_t compilerWorkers = 4;
+    if (const auto* value = std::getenv("EVE_ONNX_COMPILER_WORKERS");
+        argc >= 4 && gpu && value &&
+        (!parseDecimal(value, compilerWorkers) || compilerWorkers < 1 || compilerWorkers > 8)) {
+        std::cerr << "EVE_ONNX_COMPILER_WORKERS must be an integer in 1..8\n";
+        return 2;
+    }
+#endif
+    std::vector<std::int64_t> ids;
+    if (argc > 4 && !parseTokenIds(argv[4], ids)) {
+        std::cerr << "Token IDs must be a nonempty comma-separated list of signed 64-bit integers\n";
+        return 2;
+    }
+
     std::ifstream file(argv[1], std::ios::binary | std::ios::ate);
     if (!file || file.tellg() <= 0 || file.tellg() > 512 * 1024 * 1024) return 2;
     std::vector<uint8_t> bytes(static_cast<size_t>(file.tellg()));
@@ -47,17 +95,9 @@ int main(int argc, char** argv) {
     }
     std::vector<eve::tensor::OnnxNamedTensor> feeds;
     if (argc > 4) {
-        std::vector<int64_t> ids;
-        std::istringstream   text(argv[4]);
-        std::string          item;
-        try {
-            while (std::getline(text, item, ',')) ids.push_back(std::stoll(item));
-        } catch (const std::exception&) {
-            return 2;
-        }
         eve::tensor::OnnxTensor tokens{eve::tensor::OnnxElement::Int64,
                                        {1, static_cast<int64_t>(ids.size())},
-                                       std::vector<uint8_t>(ids.size() * 8)};
+                                       std::vector<uint8_t>(ids.size() * sizeof(std::int64_t))};
         if (!ids.empty()) std::memcpy(tokens.bytes.data(), ids.data(), tokens.bytes.size());
         feeds.push_back({"tokens", std::move(tokens)});
     }
@@ -78,7 +118,6 @@ int main(int argc, char** argv) {
     }
     const std::vector<std::string> outputs{argv[2]};
     size_t                         dispatches = 0;
-    const bool                     gpu = std::getenv("EVE_ONNX_GPU") && std::string(std::getenv("EVE_ONNX_GPU")) == "1";
     eve::tensor::OnnxRunOptions    options;
     options.requireFinite = std::getenv("EVE_ONNX_CHECK_FINITE") != nullptr;
     auto execute          = [&]() -> eve::Result<std::vector<eve::tensor::OnnxNamedTensor>> {
@@ -92,9 +131,6 @@ int main(int argc, char** argv) {
         std::cout << "ONNX_GPU_ABSENT_PASS\n";
         auto* graphics = eve::graphics::Graphics::create();
         graphics->initHeadless(64, 64);
-        uint32_t compilerWorkers = 4;
-        if (const auto* value = std::getenv("EVE_ONNX_COMPILER_WORKERS"))
-            compilerWorkers = static_cast<uint32_t>(std::stoul(value));
         auto provider = eve::tensor::createOnnxGpuCompute(compilerWorkers);
 #else
         auto provider = createVulkanProbeCompute();

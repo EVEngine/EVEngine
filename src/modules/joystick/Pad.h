@@ -73,7 +73,8 @@ public:
 
     /** @brief True when haptic/rumble output is available. */
     virtual bool isVibrationSupported() = 0;
-    /** @brief Starts rumble; duration &lt; 0 means until stopped. @return false if unsupported. */
+    /** @brief Starts rumble; finite negative duration means until stopped.
+     * @return False for non-finite input or when the device cannot run the requested effect. */
     virtual bool setVibration(float left, float right, float duration = -1.0f) = 0;
     /** @brief Stops active rumble. */
     virtual bool setVibration() = 0;

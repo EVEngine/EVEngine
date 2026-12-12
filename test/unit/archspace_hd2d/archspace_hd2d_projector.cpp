@@ -34,6 +34,47 @@ TEST_CASE("archspace.hd2d.spec.sync_rejects_invalid_configuration") {
     CHECK(projector.tiles().layer() == nullptr);
 }
 
+TEST_CASE("archspace.hd2d.spec.failed_resync_preserves_projection") {
+    Document document;
+    REQUIRE(document.bootstrap("site", "cave", "level0").ok());
+    REQUIRE(document.setTopology(TopologyKind::Cave).ok());
+    REQUIRE(document.createRegion("level0", "chamber", "Chamber", {{0, 0}, {5, 0}, {5, 5}, {0, 5}}).ok());
+    Hd2dSpaceProjector projector;
+    projector.setLevelId("level0");
+    REQUIRE(projector.sync(document, 9).ok());
+
+    auto*      layer = projector.tiles().layer();
+    const auto grid  = projector.tiles().grid();
+    REQUIRE(layer != nullptr);
+    REQUIRE(grid.width > 0);
+    REQUIRE(grid.height > 0);
+    const int gid = layer->getTile(0, 0);
+
+    const auto checkProjection = [&] {
+        CHECK_EQ(projector.revision(), 9);
+        REQUIRE(projector.tiles().layer() == layer);
+        CHECK_EQ(layer->getTile(0, 0), gid);
+        const auto& retained = projector.tiles().grid();
+        CHECK_EQ(retained.width, grid.width);
+        CHECK_EQ(retained.height, grid.height);
+        CHECK_EQ(retained.originX, grid.originX);
+        CHECK_EQ(retained.originZ, grid.originZ);
+        CHECK_EQ(retained.cellSize, grid.cellSize);
+        CHECK_EQ(retained.orientation, grid.orientation);
+        CHECK(retained.cells == grid.cells);
+        CHECK(retained.regionIds == grid.regionIds);
+    };
+
+    projector.setCellSize(std::numeric_limits<float>::infinity());
+    CHECK(!projector.sync(document, 10).ok());
+    checkProjection();
+
+    projector.setCellSize(1.f);
+    projector.setLevelId("missing");
+    CHECK(!projector.sync(document, 11).ok());
+    checkProjection();
+}
+
 // Projection contract: sync bakes a positive grid into an orthogonal layer and
 // records the caller's revision. Clear releases owned state and permits resync.
 TEST_CASE("archspace.hd2d.spec.sync_clear_and_resync") {

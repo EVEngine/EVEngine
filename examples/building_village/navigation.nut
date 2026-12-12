@@ -170,7 +170,9 @@ function navToggleDoor() {
     local found=false,closed=false;
     foreach(p in members)if(p.buildingId=="village.door"){if(!found)closed=!villageDoorClosed(p);found=true;p.properties.closed <- closed?"true":"false";}
     if(!found){message="This house has no door member";return;}
-    remember(callHouse(town,{op="remodel",assemblyId=selected,members=members}));
+    local receipt=callHouse(town,{op="remodel",assemblyId=selected,members=members});
+    if(receipt==null)return;
+    remember(receipt);
     message=closed?"Door closed; route rechecked":"Door open; route rechecked";
 }
 

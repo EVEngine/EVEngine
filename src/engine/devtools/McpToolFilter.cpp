@@ -304,8 +304,10 @@ std::string mcpToolFilteredPayload(std::string_view name) {
     std::optional<McpProfileEscalate> escalate;
     if (!activeProfile.empty() && !mcpProfileAllowsTool(activeProfile, name)) {
         error = "tool '" + std::string(name) + "' is outside task profile '" + activeProfile + "'";
-        hint = "Call eve_agent_session_escalate with an allowed target, or start a new session with the needed profile";
-        next = {"eve_agent_session_status", "eve_agent_session_escalate"};
+        hint =
+            "No task profile escalation is suggested for this tool; inspect the active session with "
+            "eve_agent_session_status";
+        next     = {"eve_agent_session_status"};
         escalate = mcpProfileEscalateHint(activeProfile, name);
         if (escalate) {
             hint = "Escalate to profile '" + escalate->to + "': " + escalate->reason;

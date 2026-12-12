@@ -4,7 +4,7 @@ persist modifierMaterials=[]
 persist modifierObjects = []
 persist modifierCamera = null
 persist modifierFrame = 0
-persist modifierScreenshotSaved = false
+persist modifierCaptureAttempted = false
 
 function modifierRequire(result, context) {
     if (!result.ok) throw context + ": " + result.status.summary;
@@ -41,7 +41,7 @@ function modifierGraph(source, nodes, links, parameters, outputNode) {
     return output.value;
 }
 
-function modifierAdd(mesh, x, tintR, tintG, tintB) {
+function modifierAdd(mesh, tintR, tintG, tintB) {
     local uploaded = modifierRequire(procgen.uploadMesh(mesh, gfx), "upload mesh").value;
     local object = eve.Renderable3D();
     object.setMesh(uploaded);
@@ -49,8 +49,8 @@ function modifierAdd(mesh, x, tintR, tintG, tintB) {
     object.setPosition(10.0-(i%5)*5.0, 4.0-(i/5).tointeger()*6.0, 0.0);
     local mat=gfx.newMaterial();mat.setTint(tintR,tintG,tintB,1.0);mat.setRoughness(0.72);
     modifierMaterials.append(mat);object.setMaterial(mat);
-    object.setRoughness(0.72);
-    object.setMetallic(0.04);
+    mat.setMetallic(0.04);
+    object.setYaw(0.25);
     object.setCastShadow(true);
     object.setReceiveShadow(true);
     modifierObjects.append(object);
@@ -69,7 +69,7 @@ function modifierColliderArrays(mesh) {
 
 function modifierBuildShowcase() {
     local source = modifierSourceMesh();
-    modifierAdd(source, -6.0, 0.62, 0.67, 0.75);
+    modifierAdd(source, 0.62, 0.67, 0.75);
 
     local twist = modifierGraph(source,
         [["bend", "deform.bend"], ["twist", "deform.twist"], ["out", "mesh.output"]],
@@ -77,7 +77,7 @@ function modifierBuildShowcase() {
         [["bend", "axis", "string", "y"], ["bend", "angle", "float", 28.0],
          ["bend", "extent", "float", 4.0], ["twist", "axis", "string", "y"],
          ["twist", "angle", "float", 150.0], ["twist", "extent", "float", 4.0]], "out");
-    modifierAdd(twist, -3.0, 0.28, 0.72, 0.95);
+    modifierAdd(twist, 0.28, 0.72, 0.95);
 
     local organic = modifierGraph(source,
         [["noise", "deform.noise"], ["sphere", "deform.spherify"], ["out", "mesh.output"]],
@@ -85,14 +85,14 @@ function modifierBuildShowcase() {
         [["noise", "amplitude", "float", 0.28], ["noise", "frequency", "float", 3.2],
          ["noise", "seed", "int", 17], ["sphere", "radius", "float", 1.7],
          ["sphere", "y", "float", 2.0], ["sphere", "weight", "float", 0.68]], "out");
-    modifierAdd(organic, 0.0, 0.87, 0.45, 0.25);
+    modifierAdd(organic, 0.87, 0.45, 0.25);
 
     local ffd = modifierGraph(source,
         [["ffd", "deform.ffd"], ["out", "mesh.output"]],
         [["source", "ffd"], ["ffd", "out"]],
         [["ffd", "p010x", "float", -0.9], ["ffd", "p011x", "float", -0.9],
          ["ffd", "p110x", "float", 0.9], ["ffd", "p111x", "float", 0.9]], "out");
-    modifierAdd(ffd, 3.0, 0.46, 0.84, 0.43);
+    modifierAdd(ffd, 0.46, 0.84, 0.43);
 
     local cut = modifierGraph(source,
         [["cut", "mesh.cutPlane"], ["out", "mesh.output"]],
@@ -100,7 +100,7 @@ function modifierBuildShowcase() {
         [["cut", "normalX", "float", 0.0],
          ["cut", "normalY", "float", 1.0], ["cut", "distance", "float", 0.0],
          ["cut", "cap", "int", 1]], "out");
-    modifierAdd(cut, 6.0, 0.82, 0.65, 0.25);
+    modifierAdd(cut, 0.82, 0.65, 0.25);
 
     local path = modifierRequire(procgen.newSplinePath(), "new spline path").value;
     modifierRequire(path.setKind("catmullRom"), "set spline kind");
@@ -123,7 +123,7 @@ function modifierBuildShowcase() {
     modifierRequire(splineGraph.connect("subdivide", "path", 0), "connect spline path");
     modifierRequire(splineGraph.connect("path", "out", 0), "connect spline output");
     local spline = modifierRequire(splineGraph.executeResult("out"), "execute spline path").value;
-    modifierAdd(spline, 9.0, 0.68, 0.48, 0.92);
+    modifierAdd(spline, 0.68, 0.48, 0.92);
     print("mesh-modifier-lab: splinePath length=" + splineLength + " segments=" + path.getSegmentCount() + "\n");
 
     local sculpt = modifierRequire(procgen.newMeshDeformationSession(), "new deformation session").value;
@@ -134,7 +134,7 @@ function modifierBuildShowcase() {
     modifierRequire(sculpt.applyImpact(0.0, 2.8, -1.0, 0.4, -1.8, 0.2, 1.1, 0.22, 1.6, 0.55),
                     "plastic impact");
     local sculpted = modifierRequire(sculpt.currentMeshResult(), "sculpt snapshot").value;
-    modifierAdd(sculpted, 12.0, 0.82, 0.34, 0.58);
+    modifierAdd(sculpted, 0.82, 0.34, 0.58);
 
     local effector = modifierGraph(source,
         [["effector", "deform.effector"], ["out", "mesh.output"]],
@@ -144,7 +144,7 @@ function modifierBuildShowcase() {
          ["effector", "p0dx", "float", -3.0], ["effector", "p0dy", "float", 0.4],
          ["effector", "p1y", "float", 4.0], ["effector", "p1radius", "float", 3.0],
          ["effector", "p1dx", "float", 3.0], ["effector", "p1dy", "float", -0.3]], "out");
-    modifierAdd(effector, 15.0, 0.35, 0.82, 0.72);
+    modifierAdd(effector, 0.35, 0.82, 0.72);
 
     local surface = modifierRequire(procgen.newMeshDeformationSession(), "new interactive surface").value;
     modifierRequire(surface.initialize(source), "initialize interactive surface");
@@ -165,7 +165,6 @@ function modifierBuildShowcase() {
     local oldCollider = colliderBody.newTriangleMeshShape(colliderGeometry.vertices, colliderGeometry.indices);
     colliderWorld.rayCast(0.0, 2.0, -5.0, 0.0, 2.0, 5.0);
     if (!colliderWorld.hasRayHit()) throw "initial deformation collider was not queryable";
-    oldCollider.destroy();
     modifierRequire(surface.applyBrush("inflate", 0.0, 2.0, -1.0, 0.8, 0.25, 1.0),
                     "deform before collider replacement");
     modifierRequire(surface.configureColliderRefresh("manual", 0.0, 0.0, -0.05, 0.0),
@@ -176,10 +175,13 @@ function modifierBuildShowcase() {
     colliderSnapshot = modifierRequire(surface.colliderMeshResult(), "build replacement collider snapshot").value;
     colliderGeometry = modifierColliderArrays(colliderSnapshot);
     local newCollider = colliderBody.newTriangleMeshShape(colliderGeometry.vertices, colliderGeometry.indices);
+    if (newCollider == null) throw "deformation collider replacement failed";
+    oldCollider.destroy();
     colliderWorld.rayCast(0.0, 2.0, -5.0, 0.0, 2.0, 5.0);
     if (!colliderWorld.hasRayHit()) throw "replacement deformation collider was not queryable";
+    colliderWorld.destroy();
     modifierAdd(modifierRequire(surface.currentMeshResult(), "interactive surface snapshot").value,
-                18.0, 0.92, 0.48, 0.30);
+                0.92, 0.48, 0.30);
 
     local slime = modifierRequire(procgen.newMeshDeformationSession(), "new mesh slime").value;
     modifierRequire(slime.initialize(source), "initialize mesh slime");
@@ -188,7 +190,7 @@ function modifierBuildShowcase() {
     for (local step = 0; step < 18; ++step)
         modifierRequire(slime.stepSlime(0.016, 9.0, 1.2, 4.0), "advance mesh slime");
     modifierAdd(modifierRequire(slime.currentMeshResult(), "mesh slime snapshot").value,
-                21.0, 0.52, 0.76, 0.98);
+                0.52, 0.76, 0.98);
     local fitGraph = modifierRequire(procgen.newMeshModifierGraph(), "new mesh fit graph").value;
     modifierRequire(fitGraph.addNode("source", "mesh.input"), "add mesh fit source");
     modifierRequire(fitGraph.addNode("surface", "mesh.input"), "add mesh fit surface");
@@ -204,7 +206,7 @@ function modifierBuildShowcase() {
     modifierRequire(fitGraph.connect("source", "fit", 0), "connect mesh fit source");
     modifierRequire(fitGraph.connect("moveSurface", "fit", 1), "connect mesh fit target");
     modifierAdd(modifierRequire(fitGraph.executeResult("fit"), "execute mesh fit").value,
-                24.0, 0.70, 0.48, 0.92);
+                0.70, 0.48, 0.92);
     local vertexEditor = modifierRequire(procgen.newMeshDeformationSession(), "new runtime vertex editor").value;
     modifierRequire(vertexEditor.initialize(source), "initialize runtime vertex editor");
     local selected = modifierRequire(vertexEditor.selectVerticesBox(-2.0, 1.8, -2.0, 2.0, 5.0, 2.0, true),
@@ -216,14 +218,14 @@ function modifierBuildShowcase() {
                                                             0.0, 0.0, 0.0, 0.42),
                     "pull selected vertices");
     modifierAdd(modifierRequire(vertexEditor.currentMeshResult(), "runtime vertex editor snapshot").value,
-                27.0, 0.96, 0.58, 0.20);
+                0.96, 0.58, 0.20);
     local soundReact = modifierGraph(source,
         [["sound", "deform.soundReact"], ["out", "mesh.output"]],
         [["source", "sound"], ["sound", "out"]],
         [["sound", "level", "float", 0.9], ["sound", "threshold", "float", 0.2],
          ["sound", "strength", "float", 0.85], ["sound", "frequency", "float", 0.42],
          ["sound", "phase", "float", 1.1], ["sound", "axis", "string", "y"]], "out");
-    modifierAdd(soundReact, 30.0, 0.86, 0.36, 0.82);
+    modifierAdd(soundReact, 0.86, 0.36, 0.82);
     print("MESH_MODIFIER_LAB_PASS variants=13 graph=typed fusion=enabled effector=two-point meshFit=surface-snapshot " +
           "surface=elastic-plastic slime=spring-damper colliderRefresh=replace-tested sculpt=undoable impact=bounded " +
           "vertexEditor=box-axis-pull soundReact=analyzed-level splinePath=arcLength cap=closed\n");
@@ -245,10 +247,13 @@ if (modifierObjects.len() == 0) modifierBuildShowcase();
 
 function eve_update(dt) {
     modifierFrame += 1;
-    foreach (object in modifierObjects) object.setYaw(0.25);
-    if (!modifierScreenshotSaved && modifierFrame > 12 && gfx.saveFramePng("mesh-modifier-lab.png")) {
-        modifierScreenshotSaved = true;
-        print("mesh-modifier-lab: screenshot saved\n");
+    if (modifierFrame == 1) gfx.saveFramePng("mesh-modifier-lab-capture.png");
+    if (!modifierCaptureAttempted && modifierFrame > 12) {
+        modifierCaptureAttempted = true;
+        if (gfx.saveFramePng("mesh-modifier-lab-capture.png"))
+            print("mesh-modifier-lab: screenshot saved\n");
+        else
+            print("mesh-modifier-lab: could not save screenshot\n");
     }
 }
 
@@ -259,11 +264,11 @@ if(labelFont==null) {
     local data=labelOwner.newFontDataFromFile("assets/DejaVuSans-Bold.ttf",18);
     labelFont=gfx.newFont(data," ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/|:+-");
 }
+local modifierLabels=["01 Source","02 Bend + twist","03 Noise + sphere","04 FFD cage","05 Plane cut","06 Spline path","07 Sculpt + impact","08 Effector","09 Surface contact","10 Slime","11 Mesh fit","12 Vertex edit","13 Sound react"];
 function eve_render() {
     gfx.clear();gfx.render3D();
     gfx.drawText(labelFont,"MESH MODIFIER LAB / 13 real mesh outputs",26.0,16.0,0.9,0.94,1.0,1.0,1.0);
-    local names=["01 Source","02 Bend + twist","03 Noise + sphere","04 FFD cage","05 Plane cut","06 Spline path","07 Sculpt + impact","08 Effector","09 Surface contact","10 Slime","11 Mesh fit","12 Vertex edit","13 Sound react"];
-    foreach(i,name in names) {
+    foreach(i,name in modifierLabels) {
         local x=225.0+(i%5)*165.0,y=239.0+(i/5).tointeger()*198.0;
         gfx.drawText(labelFont,name,x,y,0.72,0.82,0.88,1.0,0.76);
     }

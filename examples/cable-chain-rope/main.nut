@@ -59,56 +59,36 @@ local RECIPES = [
     },
 ]
 
-function buildOne(spec) {
-    local paramsResult = procgen.newParams()
-    if (!paramsResult.ok) {
-        if (lab.uiReady) {
-            ui.select("lab")
-            ui.setText("status", "PARAMS FAIL: " + paramsResult.status.summary)
-        }
-        return null
-    }
-    local p = paramsResult.value
-    p.setInt("segments", lab.segments)
-    p.setFloat("segLength", lab.segLength)
-    p.setFloat("radius", spec.radius)
-    p.setFloat("thickness", spec.thickness)
-    p.setInt("strands", spec.strands)
-    p.setInt("twists", spec.twists)
-    p.setFloat("uvRepeat", 2.0)
-    p.setInt("lengthSegs", 20)
-    p.setInt("radialSegs", 8)
-    p.setInt("majorSegs", 20)
-    p.setInt("minorSegs", 8)
+function fixtureValue(result, operation) {
+    if (!result.ok) throw operation + ": " + result.status.summary
+    return result.value
+}
 
-    local meshResult = procgen.generateMesh(spec.mesh, p, gfx)
-    if (!meshResult.ok) {
-        if (lab.uiReady) {
-            ui.select("lab")
-            ui.setText("status", "MESH FAIL " + spec.mesh + ": " + meshResult.status.summary)
-        }
-        return null
-    }
+function buildOne(spec, segments, segLength, seed) {
+    local p = fixtureValue(procgen.newParams(), "Mesh parameters")
+    fixtureValue(p.setInt("segments", segments), "Set fixture parameter")
+    fixtureValue(p.setFloat("segLength", segLength), "Set fixture parameter")
+    fixtureValue(p.setFloat("radius", spec.radius), "Set fixture parameter")
+    fixtureValue(p.setFloat("thickness", spec.thickness), "Set fixture parameter")
+    fixtureValue(p.setInt("strands", spec.strands), "Set fixture parameter")
+    fixtureValue(p.setInt("twists", spec.twists), "Set fixture parameter")
+    fixtureValue(p.setFloat("uvRepeat", 2.0), "Set fixture parameter")
+    fixtureValue(p.setInt("lengthSegs", 20), "Set fixture parameter")
+    fixtureValue(p.setInt("radialSegs", 8), "Set fixture parameter")
+    fixtureValue(p.setInt("majorSegs", 20), "Set fixture parameter")
+    fixtureValue(p.setInt("minorSegs", 8), "Set fixture parameter")
 
-    local tpResult = procgen.newParams()
-    if (!tpResult.ok) return null
-    local tp = tpResult.value
-    tp.setSeed(lab.seed)
-    tp.setSize(256, 256)
-    tp.setInt("seamless", 1)
-    tp.setInt("strands", spec.strands)
-    tp.setFloat("twist", 2.5)
-    tp.setFloat("gap", 0.12)
-    tp.setFloat("wear", 0.25)
-    local pbrResult = procgen.generatePbrMaterial(spec.pbr, tp)
-    if (!pbrResult.ok) {
-        if (lab.uiReady) {
-            ui.select("lab")
-            ui.setText("status", "PBR FAIL " + spec.pbr + ": " + pbrResult.status.summary)
-        }
-        return null
-    }
-    local maps = pbrResult.value
+    local mesh = fixtureValue(procgen.generateMesh(spec.mesh, p, gfx), spec.mesh)
+
+    local tp = fixtureValue(procgen.newParams(), "Material parameters")
+    fixtureValue(tp.setSeed(seed), "Material seed")
+    fixtureValue(tp.setSize(256, 256), "Material texture size")
+    fixtureValue(tp.setInt("seamless", 1), "Set fixture parameter")
+    fixtureValue(tp.setInt("strands", spec.strands), "Set fixture parameter")
+    fixtureValue(tp.setFloat("twist", 2.5), "Set fixture parameter")
+    fixtureValue(tp.setFloat("gap", 0.12), "Set fixture parameter")
+    fixtureValue(tp.setFloat("wear", 0.25), "Set fixture parameter")
+    local maps = fixtureValue(procgen.generatePbrMaterial(spec.pbr, tp), spec.pbr)
     local albedo = gfx.newTexture(maps.getAlbedo(), true, true)
     local normal = gfx.newTexture(maps.getNormal(), true, true)
     local height = gfx.newTexture(maps.getHeight(), true, true)
@@ -123,7 +103,8 @@ function buildOne(spec) {
     mat.setParallax(0.018, 8.0, 20.0)
 
     local ent = eve.Renderable3D()
-    ent.setMesh(meshResult.value)
+    ent.setVisible(false)
+    ent.setMesh(mesh)
     ent.setMaterial(mat)
     ent.setTexture(albedo)
     ent.setNormalTexture(normal)
@@ -133,35 +114,42 @@ function buildOne(spec) {
     ent.setRoughness(spec.roughness)
     ent.setCastShadow(true)
     ent.setReceiveShadow(true)
-    local half = lab.segments * lab.segLength * 0.5
-    ent.setPosition(-half, 0.0, 0.0)
-    return { ent = ent, label = spec.label, mesh = spec.mesh, pbr = spec.pbr }
+    return { ent = ent }
 }
 
-function rebuild() {
-    foreach (item in lab.items) {
-        if (item != null && item.ent != null) item.ent.setVisible(false)
-    }
-    lab.items = []
-    foreach (spec in RECIPES) {
-        lab.items.push(buildOne(spec))
-    }
-    for (local i = 0; i < lab.items.len(); i++) {
-        local item = lab.items[i]
-        if (item == null || item.ent == null) continue
-        item.ent.setVisible(true)
-        item.ent.setPosition((-lab.segments*lab.segLength*0.5).tofloat(),0.0,(i-1)*1.1)
-    }
+function refreshFixtureSelection() {
     if (lab.uiReady) {
-        local cur = lab.items[lab.active]
-        local name = cur != null ? cur.label : "?"
+        local cur = RECIPES[lab.active]
         ui.select("lab")
         ui.setValue("segments",lab.segments.tofloat())
         ui.setValue("segLength",lab.segLength)
-        ui.setText("status", name + "  segs=" + lab.segments + "  seed=" + lab.seed)
-        if (cur != null) ui.setText("recipe", cur.mesh + " + " + cur.pbr)
+        ui.setText("status", cur.label + "  segs=" + lab.segments + "  seed=" + lab.seed)
+        ui.setText("recipe", cur.mesh + " + " + cur.pbr)
     }
     fitFixtureGallery()
+}
+
+function rebuild(segments, segLength, seed) {
+    local candidates = []
+    try {
+        foreach (i, spec in RECIPES) {
+            local item = buildOne(spec, segments, segLength, seed)
+            item.ent.setPosition(-segments * segLength * 0.5, 0.0, (i - 1) * 1.1)
+            candidates.push(item)
+        }
+    } catch (error) {
+        if (lab.items.len() == 0) throw error
+        refreshFixtureSelection()
+        ui.setText("status", error.tostring())
+        return
+    }
+    foreach (item in lab.items) if (item != null) item.ent.setVisible(false)
+    lab.items = candidates
+    lab.segments = segments
+    lab.segLength = segLength
+    lab.seed = seed
+    foreach (item in candidates) item.ent.setVisible(true)
+    refreshFixtureSelection()
     print("CABLE_CHAIN_ROPE_PASS active=" + lab.active + " segments=" + lab.segments)
 }
 
@@ -198,7 +186,7 @@ eve_init = function() {
     lab.camera.setAmbient(0.32, 0.33, 0.35)
     gfx.setDirectionalLight(-0.45, 0.9, 0.3, 1.85, 1.7, 1.5)
     if (!lab.uiReady) buildPanel()
-    rebuild()
+    rebuild(lab.segments, lab.segLength, lab.seed)
 }
 
 eve_update = function(dt) {
@@ -215,11 +203,11 @@ eve_update = function(dt) {
     while (changed != "") {
         ui.select("lab")
         if (changed == "lab/segments") {
-            lab.segments = ui.getValue("segments").tointeger()
-            rebuild()
+            local segments = ui.getValue("segments").tointeger()
+            if (segments != lab.segments) rebuild(segments, lab.segLength, lab.seed)
         } else if (changed == "lab/segLength") {
-            lab.segLength = ui.getValue("segLength")
-            rebuild()
+            local length = ui.getValue("segLength")
+            if (length != lab.segLength) rebuild(lab.segments, length, lab.seed)
         }
         changed = ui.consumeChange()
     }
@@ -228,12 +216,11 @@ eve_update = function(dt) {
     while (clicked != "") {
         if (clicked == "lab/next") {
             lab.active = (lab.active + 1) % RECIPES.len()
-            rebuild()
+            refreshFixtureSelection()
         } else if (clicked == "lab/rebuild") {
-            rebuild()
+            rebuild(lab.segments, lab.segLength, lab.seed)
         } else if (clicked == "lab/randomize") {
-            lab.seed = (lab.seed * 1664525 + 1013904223) & 0x7fffffff
-            rebuild()
+            rebuild(lab.segments, lab.segLength, (lab.seed * 1664525 + 1013904223) & 0x7fffffff)
         } else if (clicked == "lab/spin") {
             lab.autoSpin = !lab.autoSpin
         }
@@ -245,32 +232,26 @@ eve_update = function(dt) {
     lab.tabWas = tabDown
     if (tabPressed) {
         lab.active = (lab.active + 1) % RECIPES.len()
-        rebuild()
+        refreshFixtureSelection()
     }
 
     local plus = keyboard.isDown("plus") || keyboard.isDown("equals")
     local wasPlus = lab.plusWas
     lab.plusWas = plus
-    if (plus && !wasPlus) {
-        lab.segments = lab.segments + 1
-        if (lab.segments > 24) lab.segments = 24
-        rebuild()
-    }
+    if (plus && !wasPlus && lab.segments < 24) rebuild(lab.segments + 1, lab.segLength, lab.seed)
 
     local minus = keyboard.isDown("minus")
     local wasMinus = lab.minusWas
     lab.minusWas = minus
     if (minus && !wasMinus && lab.segments > 1) {
-        lab.segments = lab.segments - 1
-        rebuild()
+        rebuild(lab.segments - 1, lab.segLength, lab.seed)
     }
 
     local rDown = keyboard.isDown("r") || keyboard.isDown("R")
     local rPressed = rDown && !lab.rWasDown
     lab.rWasDown = rDown
     if (rPressed) {
-        lab.seed = (lab.seed * 1664525 + 1013904223) & 0x7fffffff
-        rebuild()
+        rebuild(lab.segments, lab.segLength, (lab.seed * 1664525 + 1013904223) & 0x7fffffff)
     }
 }
 
@@ -285,9 +266,12 @@ function fitFixtureGallery() {
     lab.camera.setClipPlanes(0.05,500.0);
     lab.camera.setEye(0.5,fixtureMax(3.2,half*0.75),fixtureMax(6.0,half*3.1));
     lab.camera.setTarget(0.65,-0.1,0.0);
-    if(lab.supports.len()==0)for(local i=0;i<7;i++) {
-        local e=eve.Renderable3D();e.setMesh(gfx.newMeshCube(1.0));e.setRoughness(0.85);
-        e.setTint(0.18,0.23,0.25,1.0);lab.supports.push(e);
+    if(lab.supports.len()==0) {
+        local mesh=gfx.newMeshCube(1.0);
+        for(local i=0;i<7;i++) {
+            local e=eve.Renderable3D();e.setMesh(mesh);e.setRoughness(0.85);
+            e.setTint(0.18,0.23,0.25,1.0);lab.supports.push(e);
+        }
     }
     local i=0;
     for(local row=-1;row<=1;row++)for(local side=-1;side<=1;side+=2) {

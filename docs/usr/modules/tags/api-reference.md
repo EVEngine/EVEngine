@@ -7,16 +7,16 @@
 
 ## 接收者见绑定源码
 
-- `capabilityAt(subject: string, index: int)` → `string`；[绑定实现 L127](../../../../src/modules/tags/Tags.cpp#L127)。
-- `capabilityCount(subject: string)` → `int`；[绑定实现 L126](../../../../src/modules/tags/Tags.cpp#L126)。
-- `count(subject: string)` → `int`；[绑定实现 L117](../../../../src/modules/tags/Tags.cpp#L117)。
-- `eventAction(index: int)` → `string`；[绑定实现 L134](../../../../src/modules/tags/Tags.cpp#L134)。
-- `eventSequence(index: int)` → `int`；[绑定实现 L133](../../../../src/modules/tags/Tags.cpp#L133)。
-- `eventSubject(index: int)` → `string`；[绑定实现 L135](../../../../src/modules/tags/Tags.cpp#L135)。
-- `eventValue(index: int)` → `string`；[绑定实现 L136](../../../../src/modules/tags/Tags.cpp#L136)。
-- `getName()` → `string`；[绑定实现 L113](../../../../src/modules/tags/Tags.cpp#L113)。
-- `removeCapability(subject: string, capability: string)` → `bool`；[绑定实现 L124](../../../../src/modules/tags/Tags.cpp#L124)。
-- `requireAnyCapability(subject: string, requested: Array<dynamic>)` → `bool`；[绑定实现 L129](../../../../src/modules/tags/Tags.cpp#L129)。
+- `capabilityAt(subject: string, index: int)` → `string`；[绑定实现 L132](../../../../src/modules/tags/Tags.cpp#L132)。
+- `capabilityCount(subject: string)` → `int`；[绑定实现 L131](../../../../src/modules/tags/Tags.cpp#L131)。
+- `count(subject: string)` → `int`；[绑定实现 L122](../../../../src/modules/tags/Tags.cpp#L122)。
+- `eventAction(index: int)` → `string`；[绑定实现 L139](../../../../src/modules/tags/Tags.cpp#L139)。
+- `eventSequence(index: int)` → `int`；[绑定实现 L138](../../../../src/modules/tags/Tags.cpp#L138)。
+- `eventSubject(index: int)` → `string`；[绑定实现 L140](../../../../src/modules/tags/Tags.cpp#L140)。
+- `eventValue(index: int)` → `string`；[绑定实现 L141](../../../../src/modules/tags/Tags.cpp#L141)。
+- `getName()` → `string`；[绑定实现 L118](../../../../src/modules/tags/Tags.cpp#L118)。
+- `removeCapability(subject: string, capability: string)` → `bool`；[绑定实现 L129](../../../../src/modules/tags/Tags.cpp#L129)。
+- `requireAnyCapability(subject: string, requested: Array<dynamic>)` → `bool`；[绑定实现 L134](../../../../src/modules/tags/Tags.cpp#L134)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

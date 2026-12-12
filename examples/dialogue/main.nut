@@ -38,10 +38,6 @@ function edgePressed(key, down) {
     return down && !was;
 }
 
-function keyPressed(name) {
-    return edgePressed("k_" + name, keyboard.isDown(name));
-}
-
 function mouseClicked() {
     // 1 = 左键（与 engine mouse::isDown 一致）。
     return edgePressed("m0", mouse.isDown(1));
@@ -93,15 +89,17 @@ function presentFlowNode() {
     local kind = dialogueFlow.getNodeKind();
     if (kind == "line") {
         local speaker = dialogueFlow.getSpeaker();
-        if (speaker == "alice") dlg.show("alice", "left");
-        if (speaker == "bob") dlg.show("bob", "right");
+        if (speaker == "alice" && !dlg.show("alice", "left")) throw "Alice portrait is unavailable";
+        if (speaker == "bob" && !dlg.show("bob", "right")) throw "Bob portrait is unavailable";
         local pool = dialogueFlow.getPool();
         if (pool == "" || !dlg.playPool(pool, { name = tr("name.player") }))
             dlg.say(speaker, dialogueFlow.getText());
     } else if (kind == "choice") {
         dlg.clearChoices();
-        for (local i = 0; i < dialogueFlow.getRouteCount(); ++i)
-            dlg.addChoice(dialogueFlow.getRouteId(i), dialogueFlow.getRouteText(i));
+        for (local i = 0; i < dialogueFlow.getRouteCount(); ++i) {
+            if (!dlg.addChoice(dialogueFlow.getRouteId(i), dialogueFlow.getRouteText(i)))
+                throw "Dialogue choice projection failed";
+        }
         dlg.presentChoices();
     } else if (kind == "wait") {
         dlg.narrate("[wait] 点击继续");
@@ -110,23 +108,25 @@ function presentFlowNode() {
         dlg.narrate("[async command] 正在准备资源…");
         if (!restoredCommandOnce) {
             local saved = dialogueFlow.captureStateJsonChecked();
-            local restored = saved.ok ? dialogueFlow.restoreStateJsonChecked(saved.value) : null;
-            restoredCommandOnce = restored != null && restored.ok;
+            if (reportFlowFailure(saved, "capture pending command")) return;
+            local restored = dialogueFlow.restoreStateJsonChecked(saved.value);
+            restoredCommandOnce = !reportFlowFailure(restored, "restore pending command");
         }
     }
 }
 
 function buildScenes() {
+    if (sceneReady) return;
     // 两个最小 Scene host：按键 3 切换，演示 scene 变量区随场景切换自动清空。
     scene.beginBuild();
     scene.beginNode("root", "Root");
     scene.end();
-    scene.mountBuildAs("town");
+    if (!scene.mountBuildAs("town")) throw "Cannot mount town";
     scene.beginBuild();
     scene.beginNode("root", "Root");
     scene.end();
-    scene.mountBuildAs("tavern");
-    scene.select("town");
+    if (!scene.mountBuildAs("tavern")) throw "Cannot mount tavern";
+    if (!scene.select(curSceneName)) throw "Cannot select scene " + curSceneName;
     sceneReady = true;
 }
 
@@ -134,8 +134,8 @@ function eve_asset_reload(path) {
     // Pools and conversations reload as one transaction; failure keeps the live workspace.
     if (path == "pools.dnut") {
         local loaded = dialogueFlow.reloadDnutFileChecked("pools.dnut");
-        if (!loaded.ok || loaded.value <= 0) print("dialogue dnut reload rolled back: " + path + "\n");
-        else print("dialogue dnut workspace reloaded: " + path + "\n");
+        if (reportFlowFailure(loaded, "reload " + path)) return;
+        print("dialogue dnut workspace reloaded: " + path + "\n");
     }
 }
 
@@ -218,9 +218,11 @@ function tryAdvance() {
         return;
     }
     if (dlg.isWaitingAdvance()) {
-        dlg.advance();
         local advanced = dialogueFlow.advanceChecked();
-        if (!reportFlowFailure(advanced, "advance")) presentFlowNode();
+        if (!reportFlowFailure(advanced, "advance")) {
+            dlg.advance();
+            presentFlowNode();
+        }
         return;
     }
     if (dialogueFlow.getNodeKind() == "wait") {
@@ -232,9 +234,11 @@ function tryAdvance() {
 function tryChoice(index) {
     if (dialogueFlow.getNodeKind() != "choice") return;
     local routeId = dialogueFlow.getRouteId(index);
-    if (dlg.isWaitingChoice()) dlg.selectChoice(index);
+    if (routeId == "") return;
     local selected = dialogueFlow.select(routeId);
-    if (!reportFlowFailure(selected, "select")) presentFlowNode();
+    if (reportFlowFailure(selected, "select")) return;
+    if (dlg.isWaitingChoice() && !dlg.selectChoice(index)) throw "Dialogue choice projection failed";
+    presentFlowNode();
 }
 
 function eve_init() {
@@ -242,17 +246,18 @@ function eve_init() {
     if (dlg == null) dlg = dialogue;
     if (dialogueImages == null) dialogueImages = eve.Image();
     // 载入翻译表：en / zh，默认中文；1 / 2 键可切换（热重载开）。
-    if (!i18n.hasLanguage("en")) {
-        i18n.loadFromFile("en", "locales/en.json");
-        i18n.loadFromFile("zh", "locales/zh.json");
-        i18n.setDefaultLanguage("en");
-        i18n.setLanguage("zh");
-        i18n.setAutoReload(true);
-    }
+    local firstLocale = !i18n.hasLanguage("zh");
+    if (!i18n.hasLanguage("en") && !i18n.loadFromFile("en", "locales/en.json"))
+        throw "English dialogue locale failed to load";
+    if (firstLocale && !i18n.loadFromFile("zh", "locales/zh.json"))
+        throw "Chinese dialogue locale failed to load";
+    i18n.setDefaultLanguage("en");
+    if (firstLocale && !i18n.setLanguage("zh")) throw "Chinese dialogue locale is unavailable";
+    i18n.setAutoReload(true);
     // One versioned dnut transaction installs pools and conversations.
     local loaded = dialogueFlow.loadDnutFileChecked("pools.dnut");
-    if (!loaded.ok || loaded.value <= 0)
-        throw "dialogue: failed to load canonical dnut workspace";
+    if (!loaded.ok) throw loaded.status.summary;
+    if (loaded.value <= 0) throw "Canonical dialogue workspace was empty";
     dialogueFlow.setLocale(i18n.getLanguage());
     dialogueFlow.setManualCommandMode(true);
     local evaluatorResult = dialogueFlow.setExpressionEvaluatorChecked(function(ctx) { return true; });
@@ -288,15 +293,15 @@ function eve_update(dt) {
             if (!reportFlowFailure(resumed, "resume command")) presentFlowNode();
         }
     }
-    if (keyPressed("4")) { viewStyle = 0; buildUI(); }
-    if (keyPressed("5")) { viewStyle = 1; buildUI(); }
-    if (keyPressed("6")) { viewStyle = 2; buildUI(); }
+    if (key_just_pressed("4")) { viewStyle = 0; buildUI(); }
+    if (key_just_pressed("5")) { viewStyle = 1; buildUI(); }
+    if (key_just_pressed("6")) { viewStyle = 2; buildUI(); }
     local picked = dialogueView.consumeChoice();
     if (picked >= 0) tryChoice(picked);
-    // Sample each edge once: keyPressed() updates its edge-detection state.
-    local key1 = keyPressed("1");
-    local key2 = keyPressed("2");
-    local key3 = keyPressed("3");
+    // Use one sampled edge for dialogue choice and locale selection.
+    local key1 = key_just_pressed("1");
+    local key2 = key_just_pressed("2");
+    local key3 = key_just_pressed("3");
 
     // 1 / 2 select choices while a choice is active; otherwise they switch language.
     if (dlg.isWaitingChoice()) {
@@ -305,21 +310,19 @@ function eve_update(dt) {
     } else {
         if (key1 && i18n.setLanguage("en")) {
             dialogueFlow.setLocale("en");
-            dlg.reset();
             startScene();
         }
         if (key2 && i18n.setLanguage("zh")) {
             dialogueFlow.setLocale("zh");
-            dlg.reset();
             startScene();
         }
     }
     // 3 = 切换场景：Dialogue 感知 Scene host 变化并自动清空 scene 变量区。
     if (key3) {
-        curSceneName = (curSceneName == "town") ? "tavern" : "town";
-        scene.select(curSceneName);
-        dlg.setVar("met", true, "scene");
-        dlg.reset();
+        local next = curSceneName == "town" ? "tavern" : "town";
+        if (!scene.select(next)) throw "Cannot select scene " + next;
+        curSceneName = next;
+        if (!dlg.setVar("met", true, "scene")) throw "Cannot set scene dialogue state";
         startScene();
     }
     dlg.update(dt);
@@ -327,8 +330,8 @@ function eve_update(dt) {
     dlg.syncStage(config.width.tofloat(), config.height.tofloat());
 
     local pointerClick = mouseClicked();
-    local space = keyPressed("Space");
-    local enter = keyPressed("Return");
+    local space = key_just_pressed("space");
+    local enter = key_just_pressed("return");
     local tapped = touchTapped();
     local clicked = pointerClick || space || enter || tapped;
 

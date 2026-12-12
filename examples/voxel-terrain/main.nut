@@ -45,7 +45,7 @@ persist fpsAvg = 60.0
 persist uiReady = false
 persist shownHelp = false
 persist statsPrinted = false
-persist shotPending = true   // 首帧自动截一张便于冒烟验证
+persist shotPending = false  // F12 explicitly requests a capture
 persist shotPath = "screenshot.png"
 
 const TILE = 32;            // atlas tile size in pixels
@@ -97,9 +97,10 @@ function mat4Perspective(fovyDeg, aspect, near, far) {
     local m = math.newMat4();
     m.set(0, f / aspect);
     m.set(5, -f);   // Vulkan NDC Y 向下
-    m.set(10, (far + near) / (near - far));
+    m.set(10, far / (near - far));
     m.set(11, -1.0);
-    m.set(14, (2.0 * far * near) / (near - far));
+    m.set(14, (far * near) / (near - far));
+    m.set(15, 0.0);
     return m;
 }
 
@@ -276,41 +277,45 @@ function updateCamera(dt) {
     local f = forwardVec();
     local r = [-cos(yaw), 0.0, sin(yaw)];  // 水平右向量
 
-    if (keyboard.isDown("w") || keyboard.isDown("W")) {
+    if (keyboard.isDown("w")) {
         playerPos[0] += f[0] * speed * dt;
         playerPos[1] += f[1] * speed * dt;
         playerPos[2] += f[2] * speed * dt;
     }
-    if (keyboard.isDown("s") || keyboard.isDown("S")) {
+    if (keyboard.isDown("s")) {
         playerPos[0] -= f[0] * speed * dt;
         playerPos[1] -= f[1] * speed * dt;
         playerPos[2] -= f[2] * speed * dt;
     }
-    if (keyboard.isDown("d") || keyboard.isDown("D")) {
+    if (keyboard.isDown("d")) {
         playerPos[0] += r[0] * speed * dt;
         playerPos[2] += r[2] * speed * dt;
     }
-    if (keyboard.isDown("a") || keyboard.isDown("A")) {
+    if (keyboard.isDown("a")) {
         playerPos[0] -= r[0] * speed * dt;
         playerPos[2] -= r[2] * speed * dt;
     }
-    if (keyboard.isDown("space") || keyboard.isDown("Space"))
+    if (keyboard.isDown("space"))
         playerPos[1] += speed * dt;
-    if (keyboard.isDown("c") || keyboard.isDown("C"))
+    if (keyboard.isDown("c"))
         playerPos[1] -= speed * dt;
 }
 
 function setMouseCaptured(captured) {
-    mouseCaptured = captured;
-    mouse.setVisible(!captured);
     // Relative mode reports true motion; warping to the window centre on
     // Windows injects a reverse SDL event (look left, then snap back).
-    mouse.setRelativeMode(captured);
+    local result = mouse.setRelativeMode(captured);
+    if (!result.ok) {
+        print(result.diagnostics[0].message + "\n");
+        return;
+    }
+    mouseCaptured = captured;
+    mouse.setVisible(!captured);
     mouse.getMovementX();  // drain pending delta
 }
 
 function updateMouseLook() {
-    if (key_just_pressed("escape", "Escape")) setMouseCaptured(!mouseCaptured);
+    if (key_just_pressed("escape")) setMouseCaptured(!mouseCaptured);
     local dx = mouse.getMovementX();
     local dy = mouse.getMovementY();
     if (!mouseCaptured) return;
@@ -435,13 +440,13 @@ eve_update = function(dt) {
 
     if (mouseLeftPressed()) placeAtCrosshair();
     if (mouseRightPressed()) breakAtCrosshair();
-    if (key_just_pressed("z") || key_just_pressed("Z")) {
+    if (key_just_pressed("z")) {
         if (editSession.undo()) {
             world.remeshDirty();
             lastEdit = "已撤销体素笔刷";
         }
     }
-    if (key_just_pressed("y") || key_just_pressed("Y")) {
+    if (key_just_pressed("y")) {
         if (editSession.redo()) {
             world.remeshDirty();
             lastEdit = "已重做体素笔刷";
@@ -455,7 +460,7 @@ eve_update = function(dt) {
     if (key_just_pressed("2")) { presetIdx = 1; applyTerrainPreset(presetIdx, seed); }
     if (key_just_pressed("3")) { presetIdx = 2; applyTerrainPreset(presetIdx, seed); }
     if (key_just_pressed("4")) { presetIdx = 3; applyTerrainPreset(presetIdx, seed); }
-    if (key_just_pressed("r") || key_just_pressed("R")) {
+    if (key_just_pressed("r")) {
         seed = (clock() * 2654435761.0).tointeger() & 0x7FFFFFFF;
         applyTerrainPreset(presetIdx, seed);
     }

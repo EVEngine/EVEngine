@@ -80,19 +80,15 @@ class Catalog:
             wanted.append(asset)
 
         material = config.terrain.material
-        found = self.query(tags=["material"]) or self.query(
-            style_tags=[material.split(".")[-1]]
-        )
-        found = [a for a in found if a.recipe == material] or found
+        found = [asset for asset in self.assets if asset.recipe == material or asset.id == material]
         if found:
             add(found[0])
         else:
             missing.append(material)
 
         for rule in config.exploration.propRules:
-            candidates = self.query(tags=["prop", rule.asset]) or self.query(
-                tags=[rule.asset]
-            )
+            candidates = [asset for asset in self.assets
+                          if rule.asset in asset.tags or rule.asset in (asset.id, asset.recipe)]
             candidates = sorted(
                 candidates, key=lambda a: self.style_score(a, config), reverse=True
             )

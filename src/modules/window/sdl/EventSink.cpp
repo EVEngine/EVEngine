@@ -10,41 +10,38 @@
 #include "common/Capability.h"
 #include "common/WindowSurfaceHost.h"
 #include "platform_event/PlatformEventSink.h"
-#include "window/Window.h"
 #include "window/sdl/EventSinkOwner.h"
 #include "window/sdl/Window.h"
 
 #include <SDL2/SDL.h>
-#include <SDL2/SDL_vulkan.h>
 
 #include <algorithm>
+#include <limits>
 
 namespace eve::window::sdl {
 namespace {
 
-eve::window::Window *g_owner = nullptr;
+Window *g_owner        = nullptr;
+bool    watchInstalled = false;
+
+bool belongsToWindow(Uint32 id) {
+    auto *native = activeNativeWindow();
+    return native && SDL_GetWindowID(native) == id;
+}
 
 /** Re-reads the real window size after a resize, rotation or resume. */
 void syncWindowPixelSize() {
-    auto *win = g_owner;
-    if (!win) return;
-    auto *sdlWin = dynamic_cast<Window *>(win);
-    if (!sdlWin) return;
-    SDL_Window *native = static_cast<SDL_Window *>(sdlWin->getHandle());
+    auto *native = activeNativeWindow();
     if (!native) return;
 
-    int lw = 0, lh = 0, pw = 0, ph = 0;
+    int lw = 0, lh = 0;
     SDL_GetWindowSize(native, &lw, &lh);
-    SDL_Vulkan_GetDrawableSize(native, &pw, &ph);
-    if (pw <= 0 || ph <= 0) {
-        pw = lw;
-        ph = lh;
-    }
-    WindowSettings s = win->getWindowSettings();
-    s.width = static_cast<uint16_t>(std::max(lw, 1));
-    s.height = static_cast<uint16_t>(std::max(lh, 1));
+    constexpr int  maximum = (std::numeric_limits<uint16_t>::max)();
+    WindowSettings s       = g_owner->getWindowSettings();
+    s.width                = static_cast<uint16_t>(std::clamp(lw, 1, maximum));
+    s.height               = static_cast<uint16_t>(std::clamp(lh, 1, maximum));
     // Keep settings + graphics viewport aligned after rotation / resume.
-    sdlWin->updateSettings(s, true);
+    g_owner->updateSettings(s, true);
 }
 
 /** Pause presenting while minimized/hidden; resume when shown again. */
@@ -70,6 +67,7 @@ void resumePresenting(IWindowSurfaceHost *surfaceHost, bool recreateSurface) {
  * the next frame touches a zero-extent swapchain.
  */
 int SDLCALL watchAppEvents(void * /*udata*/, SDL_Event *event) {
+    if (!activeNativeWindow()) return 1;
     auto *surfaceHost = eve::cap::query<IWindowSurfaceHost>();
     if (!surfaceHost) return 1;
 
@@ -85,6 +83,7 @@ int SDLCALL watchAppEvents(void * /*udata*/, SDL_Event *event) {
             resumePresenting(surfaceHost, /*recreateSurface=*/true);
             break;
         case SDL_WINDOWEVENT:
+            if (!belongsToWindow(event->window.windowID)) break;
             switch (event->window.event) {
                 case SDL_WINDOWEVENT_MINIMIZED:
                 case SDL_WINDOWEVENT_HIDDEN:
@@ -111,8 +110,9 @@ class WindowEventSink : public eve::platform_event::IPlatformEventSink {
 public:
     bool shouldConsumePlatformEvent(const void *nativeEvent) override {
         const auto &e = *static_cast<const SDL_Event *>(nativeEvent);
-        if (e.type == SDL_WINDOWEVENT && (e.window.event == SDL_WINDOWEVENT_SIZE_CHANGED ||
-                                          e.window.event == SDL_WINDOWEVENT_RESIZED))
+        if (e.type == SDL_WINDOWEVENT &&
+            (e.window.event == SDL_WINDOWEVENT_SIZE_CHANGED || e.window.event == SDL_WINDOWEVENT_RESIZED) &&
+            belongsToWindow(e.window.windowID))
             syncWindowPixelSize();
         // Never consume: SDL_WINDOWEVENT_CLOSE still has to reach the pump,
         // which turns it into "quit".
@@ -122,13 +122,10 @@ public:
     void onPumpFinished() override {
         // Deferred to the first pump because the watch can only be added once
         // SDL is initialized, which is later than static registration.
-        if (watchInstalled_) return;
-        watchInstalled_ = true;
+        if (!g_owner || watchInstalled) return;
+        watchInstalled = true;
         SDL_AddEventWatch(watchAppEvents, nullptr);
     }
-
-private:
-    bool watchInstalled_ = false;
 };
 
 struct Register {
@@ -141,6 +138,17 @@ struct Register {
 
 }  // namespace
 
-void bindWindowEventSinkOwner(eve::window::Window *owner) noexcept { g_owner = owner; }
+SDL_Window *activeNativeWindow() noexcept {
+    return g_owner ? static_cast<SDL_Window *>(g_owner->getHandle()) : nullptr;
+}
+
+void bindWindowEventSinkOwner(Window &owner) noexcept { g_owner = &owner; }
+
+void unbindWindowEventSinkOwner(Window &owner) noexcept {
+    if (g_owner != &owner) return;
+    if (watchInstalled) SDL_DelEventWatch(watchAppEvents, nullptr);
+    watchInstalled = false;
+    g_owner        = nullptr;
+}
 
 }  // namespace eve::window::sdl

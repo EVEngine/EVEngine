@@ -1,5 +1,6 @@
 #include "effects/Effects.h"
 
+#include "common/Exception.h"
 #include "common/SquirrelBinding.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
@@ -20,6 +21,50 @@ struct ScriptEffectContainer {
     }
     EffectContainerHandleRef reference;
 };
+
+struct ScriptEffect {
+    EffectContainerHandleRef container;
+    EffectHandle             handle;
+};
+
+struct ScriptEffectPayload {
+    ScriptEffect effect;
+};
+
+Effect* resolveEffect(const ScriptEffect* reference) {
+    if (!reference) return nullptr;
+    const auto container = Effects::resolve(reference->container);
+    if (!container.isBound() || container->generation() != reference->handle.containerGeneration) return nullptr;
+    return container->find(reference->handle.instanceId);
+}
+
+EffectPayload* resolvePayload(ScriptEffectPayload* reference) {
+    if (!reference) return nullptr;
+    auto* effect = resolveEffect(&reference->effect);
+    return effect ? &effect->payload : nullptr;
+}
+
+eve::Result<void> staleEffect() {
+    return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle, "effect handle is stale",
+                                                             "effect", {}, "effects.squirrel"));
+}
+
+template <class T>
+ssq::Object ownedChild(HSQUIRRELVM vm, T value) {
+    auto owned = eve::script::makeOwnedSquirrelInstance<T>(vm, std::make_unique<T>(std::move(value)));
+    if (!owned) throw eve::Exception("%s", owned.status().describe().c_str());
+    return std::move(owned).takeValue();
+}
+
+template <class Lookup, class... Args>
+ssq::Object projectEffect(HSQUIRRELVM vm, ScriptEffectContainer* value, Lookup lookup, const Args&... arguments) {
+    if (!value) return ssq::Object(vm);
+    const auto container = Effects::resolve(value->reference);
+    if (!container.isBound()) return ssq::Object(vm);
+    const auto* effect = std::invoke(lookup, *container, arguments...);
+    if (!effect) return ssq::Object(vm);
+    return ownedChild(vm, ScriptEffect{value->reference, EffectHandle{effect->id, container->generation()}});
+}
 
 eve::Result<EffectDefinition> effectDefinitionFromBinding(const std::string& type, int priority, float duration,
                                                           const std::string& stackKey,
@@ -52,17 +97,12 @@ eve::Value effectUpdateProjection(const EffectUpdateSummary& summary) {
     });
 }
 
-template <class Ref, class Proxy, class Release>
-ssq::Table makeOwnedProxy(HSQUIRRELVM vm, eve::Result<Ref>&& reference, Release&& release) {
+ssq::Table makeOwnedContainer(HSQUIRRELVM vm, eve::Result<EffectContainerHandleRef> reference) {
     if (!reference) return eve::script::projectStatusResult(vm, reference.status());
-    const Ref ref    = std::move(reference).takeValue();
-    auto      object = eve::script::makeOwnedSquirrelInstance<Proxy>(vm, std::make_unique<Proxy>(ref));
-    if (!object) {
-        const eve::Status status = object.status();
-        object.ignore("failed to create owned effects proxy");
-        std::invoke(std::forward<Release>(release), ref).ignore("rollback failed owned effects allocation");
-        return eve::script::projectStatusResult(vm, status);
-    }
+    const auto ref = std::move(reference).takeValue();
+    auto       object =
+        eve::script::makeOwnedSquirrelInstance<ScriptEffectContainer>(vm, std::make_unique<ScriptEffectContainer>(ref));
+    if (!object) return eve::script::projectStatusResult(vm, object.status());
     ssq::Object owned = std::move(object).takeValue();
     auto        result = eve::script::projectStatusResult(vm, eve::Status::success(eve::StatusCode::Applied));
     result.set("value", owned);
@@ -104,65 +144,110 @@ Module_IMPL(Effects, new Effects());
 
 void Effects::expose(ssq::Table& table) {
     const HSQUIRRELVM vm      = table.getHandle();
-    auto payload = table.addClass<EffectPayload>(
-        "EffectPayload", std::function<EffectPayload*()>([]() -> EffectPayload* { return nullptr; }), false);
-    payload.addFunc("setString", &EffectPayload::setString);
-    payload.addFunc("setNumber", [](EffectPayload* value, const std::string& key, float number) {
-        if (value) value->setNumber(key, number);
+    auto              payload = table.addClass<ScriptEffectPayload>(
+        "EffectPayload", std::function<ScriptEffectPayload*()>([]() -> ScriptEffectPayload* { return nullptr; }),
+        false);
+    payload.addFunc("setString", [](ScriptEffectPayload* value, const std::string& key, const std::string& text) {
+        if (auto* target = resolvePayload(value)) target->setString(key, text);
     });
-    payload.addFunc("setBool", &EffectPayload::setBool);
-    payload.addFunc("setNull", &EffectPayload::setNull);
-    payload.addFunc("setJson", [vm](EffectPayload* value, const std::string& key, const std::string& json) {
-        if (!value)
-            return eve::script::projectResult(
-                vm, eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                      "effect payload must not be null", "payload", {},
-                                                                      "effects.squirrel")));
-        return eve::script::projectResult(vm, value->setJson(key, json));
+    payload.addFunc("setNumber", [](ScriptEffectPayload* value, const std::string& key, float number) {
+        if (auto* target = resolvePayload(value)) target->setNumber(key, number);
     });
-    payload.addFunc("has", &EffectPayload::has);
-    payload.addFunc("erase", [vm](EffectPayload* value, const std::string& key) {
-        if (!value)
-            return eve::script::projectResult(
-                vm, eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                      "effect payload must not be null", "payload", {},
-                                                                      "effects.squirrel")));
-        return eve::script::projectResult(vm, value->erase(key));
+    payload.addFunc("setBool", [](ScriptEffectPayload* value, const std::string& key, bool flag) {
+        if (auto* target = resolvePayload(value)) target->setBool(key, flag);
     });
-    payload.addFunc("getJson", &EffectPayload::getJson);
-    payload.addFunc("toJson", &EffectPayload::toJson);
-    payload.addFunc("clear", &EffectPayload::clear);
+    payload.addFunc("setNull", [](ScriptEffectPayload* value, const std::string& key) {
+        if (auto* target = resolvePayload(value)) target->setNull(key);
+    });
+    payload.addFunc("setJson", [vm](ScriptEffectPayload* value, const std::string& key, const std::string& json) {
+        auto* target = resolvePayload(value);
+        return eve::script::projectResult(vm, target ? target->setJson(key, json) : staleEffect());
+    });
+    payload.addFunc("has", [](ScriptEffectPayload* value, const std::string& key) {
+        const auto* target = resolvePayload(value);
+        return target && target->has(key);
+    });
+    payload.addFunc("erase", [vm](ScriptEffectPayload* value, const std::string& key) {
+        auto* target = resolvePayload(value);
+        return eve::script::projectResult(vm, target ? target->erase(key) : staleEffect());
+    });
+    payload.addFunc("getJson", [](ScriptEffectPayload* value, const std::string& key) {
+        const auto* target = resolvePayload(value);
+        return target ? target->getJson(key) : std::string{};
+    });
+    payload.addFunc("toJson", [](ScriptEffectPayload* value) {
+        const auto* target = resolvePayload(value);
+        return target ? target->toJson() : std::string{};
+    });
+    payload.addFunc("clear", [](ScriptEffectPayload* value) {
+        if (auto* target = resolvePayload(value)) target->clear();
+    });
 
-    auto effect =
-        table.addClass<Effect>("Effect", std::function<Effect*()>([]() -> Effect* { return nullptr; }), false);
-    effect.addFunc("getId", [](Effect* value) { return value ? value->id : std::string{}; });
-    effect.addFunc("getSubject", [](Effect* value) { return value ? value->subject : std::string{}; });
-    effect.addFunc("getType", [](Effect* value) { return value ? value->type : std::string{}; });
-    effect.addFunc("getSource", [](Effect* value) { return value ? value->source : std::string{}; });
-    effect.addFunc("getStackKey", [](Effect* value) { return value ? value->stackKey : std::string{}; });
-    effect.addFunc("getPriority", [](Effect* value) { return value ? value->priority : 0; });
-    effect.addFunc("getDuration", [](Effect* value) { return value ? static_cast<float>(value->duration) : 0.0f; });
-    effect.addFunc("getRemaining", [](Effect* value) { return value ? static_cast<float>(value->remaining) : 0.0f; });
-    effect.addFunc("getMagnitude", [](Effect* value) { return value ? static_cast<float>(value->magnitude) : 0.0f; });
-    effect.addFunc("getStackCount", [](Effect* value) { return value ? static_cast<int>(value->stackCount) : 0; });
-    effect.addFunc("getPayload", [](Effect* value) -> EffectPayload* { return value ? &value->payload : nullptr; });
-    effect.addFunc("addTag", [vm](Effect* value, const std::string& tag) {
-        if (!value)
-            return eve::script::projectResult(vm, eve::Result<void>::failure(eve::Diagnostic::error(
-                                                      eve::DiagnosticCode::InvalidArgument, "effect must not be null",
-                                                      "effect", {}, "effects.squirrel")));
-        return eve::script::projectResult(vm, value->addTag(tag));
+    auto effect = table.addClass<ScriptEffect>(
+        "Effect", std::function<ScriptEffect*()>([]() -> ScriptEffect* { return nullptr; }), false);
+    effect.addFunc("getId", [](ScriptEffect* value) -> std::string {
+        const auto* target = resolveEffect(value);
+        return target ? target->id : std::string{};
     });
-    effect.addFunc("removeTag", [vm](Effect* value, const std::string& tag) {
-        if (!value)
-            return eve::script::projectResult(vm, eve::Result<void>::failure(eve::Diagnostic::error(
-                                                      eve::DiagnosticCode::InvalidArgument, "effect must not be null",
-                                                      "effect", {}, "effects.squirrel")));
-        return eve::script::projectResult(vm, value->removeTag(tag));
+    effect.addFunc("getSubject", [](ScriptEffect* value) -> std::string {
+        const auto* target = resolveEffect(value);
+        return target ? target->subject : std::string{};
     });
-    effect.addFunc("hasTag", [](Effect* value, const std::string& tag) { return value && value->hasTag(tag); });
-    effect.addFunc("tagCount", &Effect::tagCount);
-    effect.addFunc("tagAt", &Effect::tagAt);
+    effect.addFunc("getType", [](ScriptEffect* value) -> std::string {
+        const auto* target = resolveEffect(value);
+        return target ? target->type : std::string{};
+    });
+    effect.addFunc("getSource", [](ScriptEffect* value) -> std::string {
+        const auto* target = resolveEffect(value);
+        return target ? target->source : std::string{};
+    });
+    effect.addFunc("getStackKey", [](ScriptEffect* value) -> std::string {
+        const auto* target = resolveEffect(value);
+        return target ? target->stackKey : std::string{};
+    });
+    effect.addFunc("getPriority", [](ScriptEffect* value) -> int {
+        const auto* target = resolveEffect(value);
+        return target ? target->priority : 0;
+    });
+    effect.addFunc("getDuration", [](ScriptEffect* value) -> float {
+        const auto* target = resolveEffect(value);
+        return target ? static_cast<float>(target->duration) : 0.f;
+    });
+    effect.addFunc("getRemaining", [](ScriptEffect* value) -> float {
+        const auto* target = resolveEffect(value);
+        return target ? static_cast<float>(target->remaining) : 0.f;
+    });
+    effect.addFunc("getMagnitude", [](ScriptEffect* value) -> float {
+        const auto* target = resolveEffect(value);
+        return target ? static_cast<float>(target->magnitude) : 0.f;
+    });
+    effect.addFunc("getStackCount", [](ScriptEffect* value) -> int {
+        const auto* target = resolveEffect(value);
+        return target ? static_cast<int>(target->stackCount) : 0;
+    });
+    effect.addFunc("tagCount", [](ScriptEffect* value) {
+        const auto* target = resolveEffect(value);
+        return target ? target->tagCount() : 0;
+    });
+    effect.addFunc("getPayload", [vm](ScriptEffect* value) {
+        return resolveEffect(value) ? ownedChild(vm, ScriptEffectPayload{*value}) : ssq::Object(vm);
+    });
+    effect.addFunc("addTag", [vm](ScriptEffect* value, const std::string& tag) {
+        auto* target = resolveEffect(value);
+        return eve::script::projectResult(vm, target ? target->addTag(tag) : staleEffect());
+    });
+    effect.addFunc("removeTag", [vm](ScriptEffect* value, const std::string& tag) {
+        auto* target = resolveEffect(value);
+        return eve::script::projectResult(vm, target ? target->removeTag(tag) : staleEffect());
+    });
+    effect.addFunc("hasTag", [](ScriptEffect* value, const std::string& tag) {
+        const auto* target = resolveEffect(value);
+        return target && target->hasTag(tag);
+    });
+    effect.addFunc("tagAt", [](ScriptEffect* value, int index) {
+        const auto* target = resolveEffect(value);
+        return target ? target->tagAt(index) : std::string{};
+    });
 
     auto event = table.addClass<EffectEvent>(
         "EffectEvent", std::function<EffectEvent*()>([]() -> EffectEvent* { return nullptr; }), false);
@@ -175,98 +260,6 @@ void Effects::expose(ssq::Table& table) {
     event.addFunc("getType", [](EffectEvent* value) { return value ? value->type : std::string{}; });
     event.addFunc("getSource", [](EffectEvent* value) { return value ? value->source : std::string{}; });
     event.addFunc("getReason", [](EffectEvent* value) { return value ? value->reason : std::string{}; });
-
-    auto container = table.addClass<EffectContainer>(
-        "EffectContainer", std::function<EffectContainer*()>([]() -> EffectContainer* { return nullptr; }), false);
-    container.addFunc("apply", [vm](EffectContainer* value, const std::string& subject, const std::string& type,
-                                    const std::string& source, int priority, float duration,
-                                    const std::string& stackKey, const std::string& policyNameValue) {
-        if (!value)
-            return eve::script::projectResult(
-                vm,
-                eve::Result<std::string>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                         "effect container must not be null",
-                                                                         "container", {}, "effects.squirrel")),
-                [](std::string&& id) { return eve::Value(std::move(id)); });
-        auto definition = effectDefinitionFromBinding(type, priority, duration, stackKey, policyNameValue);
-        if (!definition.ok())
-            return eve::script::projectResult(
-                vm,
-                eve::Result<std::string>::failure(eve::Diagnostic::error(
-                    definition.code() == eve::StatusCode::Rejected ? eve::DiagnosticCode::InvalidArgument
-                                                                   : eve::DiagnosticCode::Failed,
-                    definition.status().describe(), "definition", {}, "effects.squirrel")),
-                [](std::string&& id) { return eve::Value(std::move(id)); });
-        EffectDefinition input = std::move(definition).takeValue();
-        return eve::script::projectResult(vm, value->apply(input, subject, source),
-                                          [](std::string&& id) { return eve::Value(std::move(id)); });
-    });
-    container.addFunc(
-        "applyCanonical",
-        [vm](EffectContainer* value, const std::string& subject, const std::string& type, const std::string& source,
-             int priority, float duration, const std::string& stackKey, const std::string& policyNameValue) {
-            if (!value)
-                return eve::script::projectResult(
-                    vm,
-                    eve::Result<eve::EffectId>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                               "effect container must not be null",
-                                                                               "container", {}, "effects.squirrel")),
-                    [](eve::EffectId id) { return eve::Value(id.isNil() ? std::string{} : id.format()); });
-            auto definition = effectDefinitionFromBinding(type, priority, duration, stackKey, policyNameValue);
-            if (!definition.ok())
-                return eve::script::projectResult(
-                    vm,
-                    eve::Result<eve::EffectId>::failure(eve::Diagnostic::error(
-                        definition.code() == eve::StatusCode::Rejected ? eve::DiagnosticCode::InvalidArgument
-                                                                       : eve::DiagnosticCode::Failed,
-                        definition.status().describe(), "definition", {}, "effects.squirrel")),
-                    [](eve::EffectId id) { return eve::Value(id.isNil() ? std::string{} : id.format()); });
-            EffectDefinition input = std::move(definition).takeValue();
-            return eve::script::projectResult(vm, value->applyCanonical(input, subject, source), [](eve::EffectId id) {
-                return eve::Value(id.isNil() ? std::string{} : id.format());
-            });
-        });
-    container.addFunc("remove", [vm](EffectContainer* value, const std::string& id, const std::string& reason) {
-        if (!value)
-            return eve::script::projectResult(
-                vm, eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                      "effect container must not be null", "container",
-                                                                      {}, "effects.squirrel")));
-        return eve::script::projectResult(vm, value->remove(id, reason));
-    });
-    container.addFunc("update", [vm](EffectContainer* value, float dtSeconds) {
-        if (!value)
-            return eve::script::projectResult(
-                vm,
-                eve::Result<EffectUpdateSummary>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                                 "effect container must not be null",
-                                                                                 "container", {}, "effects.squirrel")),
-                [](const EffectUpdateSummary& summary) { return effectUpdateProjection(summary); });
-        return eve::script::projectResult(vm, value->update(dtSeconds), [](const EffectUpdateSummary& summary) {
-            return effectUpdateProjection(summary);
-        });
-    });
-    container.addFunc("clear", &EffectContainer::clear);
-    container.addFunc("find", [](EffectContainer* value, const std::string& id) -> Effect* {
-        return value ? value->find(id) : nullptr;
-    });
-    container.addFunc("effectCount", &EffectContainer::effectCount);
-    container.addFunc("effectAt", [](EffectContainer* value, int index) -> Effect* {
-        return value ? value->effectAt(index) : nullptr;
-    });
-    container.addFunc("subjectCount", &EffectContainer::subjectCount);
-    container.addFunc("subjectAt", [](EffectContainer* value, const std::string& subject, int index) -> Effect* {
-        return value ? value->subjectAt(subject, index) : nullptr;
-    });
-    container.addFunc("taggedCount", &EffectContainer::taggedCount);
-    container.addFunc("taggedAt",
-                      [](EffectContainer* value, const std::string& subject, const std::string& tag,
-                         int index) -> Effect* { return value ? value->taggedAt(subject, tag, index) : nullptr; });
-    container.addFunc("eventCount", &EffectContainer::eventCount);
-    container.addFunc("eventAt", [](EffectContainer* value, int index) -> EffectEvent* {
-        return value ? value->eventAt(index) : nullptr;
-    });
-    container.addFunc("clearEvents", &EffectContainer::clearEvents);
 
     // Canonical script ownership path. The proxy is owned by Squirrel through
     // a release hook; each operation resolves its RuntimeHandleRef as a
@@ -348,45 +341,53 @@ void Effects::expose(ssq::Table& table) {
         auto containerView = Effects::resolve(value->reference);
         if (containerView.isBound()) containerView->clear();
     });
-    ownedContainer.addFunc("find", [](ScriptEffectContainer* value, const std::string& id) -> Effect* {
-        auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
-        return containerView.isBound() ? containerView->find(id) : nullptr;
+    ownedContainer.addFunc("find", [vm](ScriptEffectContainer* value, const std::string& id) {
+        return projectEffect(
+            vm, value, [](const EffectContainer& container, const std::string& key) { return container.find(key); },
+            id);
     });
     ownedContainer.addFunc("effectCount", [](ScriptEffectContainer* value) {
         auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
         return containerView.isBound() ? containerView->effectCount() : 0;
     });
-    ownedContainer.addFunc("effectAt", [](ScriptEffectContainer* value, int index) -> Effect* {
-        auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
-        return containerView.isBound() ? containerView->effectAt(index) : nullptr;
+    ownedContainer.addFunc("effectAt", [vm](ScriptEffectContainer* value, int index) {
+        return projectEffect(
+            vm, value, [](const EffectContainer& container, int offset) { return container.effectAt(offset); }, index);
     });
     ownedContainer.addFunc("subjectCount", [](ScriptEffectContainer* value, const std::string& subject) {
         auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
         return containerView.isBound() ? containerView->subjectCount(subject) : 0;
     });
-    ownedContainer.addFunc(
-        "subjectAt", [](ScriptEffectContainer* value, const std::string& subject, int index) -> Effect* {
-            auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
-            return containerView.isBound() ? containerView->subjectAt(subject, index) : nullptr;
-        });
+    ownedContainer.addFunc("subjectAt", [vm](ScriptEffectContainer* value, const std::string& subject, int index) {
+        return projectEffect(
+            vm, value,
+            [](const EffectContainer& container, const std::string& key, int offset) {
+                return container.subjectAt(key, offset);
+            },
+            subject, index);
+    });
     ownedContainer.addFunc(
         "taggedCount", [](ScriptEffectContainer* value, const std::string& subject, const std::string& tag) {
             auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
             return containerView.isBound() ? containerView->taggedCount(subject, tag) : 0;
         });
     ownedContainer.addFunc(
-        "taggedAt",
-        [](ScriptEffectContainer* value, const std::string& subject, const std::string& tag, int index) -> Effect* {
-            auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
-            return containerView.isBound() ? containerView->taggedAt(subject, tag, index) : nullptr;
+        "taggedAt", [vm](ScriptEffectContainer* value, const std::string& subject, const std::string& tag, int index) {
+            return projectEffect(
+                vm, value,
+                [](const EffectContainer& container, const std::string& key, const std::string& category, int offset) {
+                    return container.taggedAt(key, category, offset);
+                },
+                subject, tag, index);
         });
     ownedContainer.addFunc("eventCount", [](ScriptEffectContainer* value) {
         auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
         return containerView.isBound() ? containerView->eventCount() : 0;
     });
-    ownedContainer.addFunc("eventAt", [](ScriptEffectContainer* value, int index) -> EffectEvent* {
-        auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
-        return containerView.isBound() ? containerView->eventAt(index) : nullptr;
+    ownedContainer.addFunc("eventAt", [vm](ScriptEffectContainer* value, int index) {
+        const auto  container = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
+        const auto* found     = container.isBound() ? container->eventAt(index) : nullptr;
+        return found ? ownedChild(vm, *found) : ssq::Object(vm);
     });
     ownedContainer.addFunc("clearEvents", [](ScriptEffectContainer* value) {
         auto containerView = value ? Effects::resolve(value->reference) : eve::script::Borrowed<EffectContainer>();
@@ -447,8 +448,7 @@ void Effects::expose(ssq::Table& table) {
 void Effects::expose(ssq::Class& cls) {
     cls.addFunc("getName", &Effects::getName);
     cls.addFunc("newContainer", [vm = cls.getHandle()](Effects*) -> ssq::Table {
-        return makeOwnedProxy<EffectContainerHandleRef, ScriptEffectContainer>(
-            vm, Effects::newContainer(), [](EffectContainerHandleRef ref) { return Effects::release(ref); });
+        return makeOwnedContainer(vm, Effects::newContainer());
     });
 }
 

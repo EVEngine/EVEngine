@@ -4,10 +4,37 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <limits>
 #include <queue>
 #include <utility>
 
 namespace eve::level_editing {
+namespace {
+
+using Wide = std::int64_t;
+using Step = std::uint64_t;
+
+TileBuffer& requireBuffer(TileBuffer* buffer) {
+    if (!buffer) throw Exception("Brush: null TileBuffer");
+    return *buffer;
+}
+
+template <class Coordinate>
+Step firstStepAtLeast(Step steps, Coordinate coordinate, Wide threshold) {
+    Step lo = 0;
+    Step hi = steps + 1;
+    while (lo < hi) {
+        const Step middle = lo + (hi - lo) / 2;
+        if (coordinate(middle) < threshold)
+            lo = middle + 1;
+        else
+            hi = middle;
+    }
+    return lo;
+}
+
+}  // namespace
 
 Brush::Brush() = default;
 
@@ -37,9 +64,15 @@ void Brush::setEraseTile(int gid) { eraseTile_ = gid; }
 
 void Brush::setStampSize(int width, int height) {
     if (width < 0 || height < 0) throw Exception("Brush::setStampSize: size must be >= 0");
+    const auto columns  = static_cast<std::size_t>(width);
+    const auto rows     = static_cast<std::size_t>(height);
+    const auto capacity = std::min(stamp_.max_size(), static_cast<std::size_t>(std::numeric_limits<int>::max()));
+    if (columns != 0 && rows > capacity / columns)
+        throw Exception("Brush::setStampSize: cell count exceeds the supported index range");
+    std::vector<int> next(columns * rows, 0);
+    stamp_.swap(next);
     stampW_ = width;
     stampH_ = height;
-    stamp_.assign(static_cast<size_t>(width) * static_cast<size_t>(height), 0);
 }
 
 void Brush::setStampTile(int lx, int ly, int gid) {
@@ -66,142 +99,135 @@ void Brush::clearChanges() { changes_.clear(); }
 
 void Brush::clearPreview() { preview_.clear(); }
 
-void Brush::collectBrushCells(int tx, int ty, std::vector<std::pair<int, int>> &out) const {
-    out.clear();
-    int r = size_ / 2;
-    for (int dy = -r; dy <= r; ++dy) {
-        for (int dx = -r; dx <= r; ++dx) {
-            if (shape_ == "circle") {
-                float d = std::sqrt(static_cast<float>(dx * dx + dy * dy));
-                if (d > static_cast<float>(r) + 0.01f) continue;
+void Brush::appendBrushCells(const TileBuffer& buffer, Wide tx, Wide ty, Coordinates& out) const {
+    const Wide r      = size_ / 2;
+    const Wide firstX = std::max(Wide{0}, tx - r);
+    const Wide lastX  = std::min<Wide>(buffer.getWidth(), tx + r + 1);
+    const Wide firstY = std::max(Wide{0}, ty - r);
+    const Wide lastY  = std::min<Wide>(buffer.getHeight(), ty + r + 1);
+    if (firstX >= lastX || firstY >= lastY) return;
+    const bool circle   = shape_ == "circle";
+    const auto capacity = std::min(out.max_size(), static_cast<std::size_t>(std::numeric_limits<int>::max()));
+    for (Wide y = firstY; y < lastY; ++y) {
+        for (Wide x = firstX; x < lastX; ++x) {
+            if (circle) {
+                const Wide  dx = x - tx, dy = y - ty;
+                const float distance = std::sqrt(static_cast<float>(dx * dx + dy * dy));
+                if (distance > static_cast<float>(r) + 0.01f) continue;
             }
-            out.emplace_back(tx + dx, ty + dy);
+            if (out.size() == capacity) throw Exception("Brush: projected cell count exceeds the supported range");
+            out.emplace_back(static_cast<int>(x), static_cast<int>(y));
         }
     }
 }
 
-void Brush::collectLineCells(int x0, int y0, int x1, int y1,
-                             std::vector<std::pair<int, int>> &out) const {
-    out.clear();
-    int dx = std::abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
-    int dy = -std::abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
-    int err = dx + dy;
-    int x = x0, y = y0;
-    while (true) {
-        std::vector<std::pair<int, int>> brush;
-        collectBrushCells(x, y, brush);
-        out.insert(out.end(), brush.begin(), brush.end());
-        if (x == x1 && y == y1) break;
-        int e2 = 2 * err;
-        if (e2 >= dy) {
-            err += dy;
-            x += sx;
-        }
-        if (e2 <= dx) {
-            err += dx;
-            y += sy;
+void Brush::collectLineCells(const TileBuffer& buffer, int x0, int y0, int x1, int y1, Coordinates& out) const {
+    const Wide deltaX = static_cast<Wide>(x1) - x0;
+    const Wide deltaY = static_cast<Wide>(y1) - y0;
+    const Step dx     = static_cast<Step>(std::abs(deltaX));
+    const Step dy     = static_cast<Step>(std::abs(deltaY));
+    const Step steps  = std::max(dx, dy);
+    const Wide signX  = deltaX < 0 ? -1 : 1;
+    const Wide signY  = deltaY < 0 ? -1 : 1;
+    const Wide r      = size_ / 2;
+
+    // Recover the original Bresenham point at an arbitrary step. Clipping
+    // endpoints and restarting the rasterizer would change half-step ties.
+    auto xAt      = [&](Step k) { return x0 + signX * static_cast<Wide>(dx >= dy ? k : (k * dx + dy / 2) / dy); };
+    auto yAt      = [&](Step k) { return y0 + signY * static_cast<Wide>(dy >= dx ? k : (k * dy + dx / 2) / dx); };
+    auto clipAxis = [&](auto coordinate, Wide sign, Wide extent) {
+        auto       ascending = [&](Step k) { return sign * coordinate(k); };
+        const Wide first     = sign > 0 ? -r : 1 - extent - r;
+        const Wide last      = sign > 0 ? extent + r : r + 1;
+        return std::pair{firstStepAtLeast(steps, ascending, first), firstStepAtLeast(steps, ascending, last)};
+    };
+    const auto [firstX, lastX] = clipAxis(xAt, signX, buffer.getWidth());
+    const auto [firstY, lastY] = clipAxis(yAt, signY, buffer.getHeight());
+    const Step last            = std::min(lastX, lastY);
+    for (Step k = std::max(firstX, firstY); k < last; ++k) appendBrushCells(buffer, xAt(k), yAt(k), out);
+}
+
+void Brush::collectRectCells(const TileBuffer& buffer, int x0, int y0, int x1, int y1, bool filled,
+                             Coordinates& out) const {
+    const Wide minX = std::min(x0, x1), maxX = std::max(x0, x1);
+    const Wide minY = std::min(y0, y1), maxY = std::max(y0, y1);
+    const Wide firstX = std::max(Wide{0}, minX);
+    const Wide lastX  = std::min<Wide>(buffer.getWidth(), maxX + 1);
+    const Wide firstY = std::max(Wide{0}, minY);
+    const Wide lastY  = std::min<Wide>(buffer.getHeight(), maxY + 1);
+    if (firstX >= lastX || firstY >= lastY) return;
+    for (Wide y = firstY; y < lastY; ++y) {
+        if (filled || y == minY || y == maxY) {
+            for (Wide x = firstX; x < lastX; ++x) out.emplace_back(static_cast<int>(x), static_cast<int>(y));
+        } else {
+            if (minX >= firstX && minX < lastX) out.emplace_back(static_cast<int>(minX), static_cast<int>(y));
+            if (maxX != minX && maxX >= firstX && maxX < lastX)
+                out.emplace_back(static_cast<int>(maxX), static_cast<int>(y));
         }
     }
 }
 
-void Brush::collectRectCells(int x0, int y0, int x1, int y1, bool filled,
-                             std::vector<std::pair<int, int>> &out) const {
-    out.clear();
-    int minX = std::min(x0, x1), maxX = std::max(x0, x1);
-    int minY = std::min(y0, y1), maxY = std::max(y0, y1);
-    for (int y = minY; y <= maxY; ++y) {
-        for (int x = minX; x <= maxX; ++x) {
-            if (!filled && x != minX && x != maxX && y != minY && y != maxY) continue;
-            out.emplace_back(x, y);
-        }
-    }
-}
-
-int Brush::applyCells(TileBuffer *buffer, const std::vector<std::pair<int, int>> &cells, int gid) {
-    if (!buffer) throw Exception("Brush: null TileBuffer");
+int Brush::applyCells(TileBuffer& buffer, const Coordinates& cells, int gid) {
     clearChanges();
-    // Deduplicate while preserving first occurrence
-    std::vector<std::pair<int, int>> unique;
-    unique.reserve(cells.size());
-    for (const auto &c : cells) {
-        bool found = false;
-        for (const auto &u : unique) {
-            if (u.first == c.first && u.second == c.second) {
-                found = true;
-                break;
-            }
-        }
-        if (!found) unique.push_back(c);
-    }
-    for (const auto &c : unique) {
-        if (!buffer->containsCell(c.first, c.second)) continue;
-        int old = buffer->getGid(c.first, c.second);
+    // The previous write already has this gid when the brush revisits a cell.
+    for (const auto& [x, y] : cells) {
+        const int old = buffer.getGid(x, y);
         if (old == gid) continue;
-        buffer->setGid(c.first, c.second, gid);
-        Cell ch;
-        ch.x = c.first;
-        ch.y = c.second;
-        ch.oldGid = old;
-        ch.gid = gid;
-        changes_.push_back(ch);
+        buffer.setGid(x, y, gid);
+        changes_.push_back(Cell{x, y, gid, old});
     }
     return static_cast<int>(changes_.size());
 }
 
-int Brush::applyStamp(TileBuffer *buffer, int tx, int ty) {
-    if (!buffer) throw Exception("Brush: null TileBuffer");
-    if (stampW_ <= 0 || stampH_ <= 0) return 0;
-    clearChanges();
-    int ox = tx - stampW_ / 2;
-    int oy = ty - stampH_ / 2;
-    for (int ly = 0; ly < stampH_; ++ly) {
-        for (int lx = 0; lx < stampW_; ++lx) {
-            int gid = stamp_[static_cast<size_t>(ly * stampW_ + lx)];
-            int x = ox + lx;
-            int y = oy + ly;
-            if (!buffer->containsCell(x, y)) continue;
-            int old = buffer->getGid(x, y);
-            if (old == gid) continue;
-            buffer->setGid(x, y, gid);
-            Cell ch;
-            ch.x = x;
-            ch.y = y;
-            ch.oldGid = old;
-            ch.gid = gid;
-            changes_.push_back(ch);
+void Brush::collectStamp(const TileBuffer& buffer, int tx, int ty, std::vector<Cell>& out) const {
+    out.clear();
+    const Wide originX = static_cast<Wide>(tx) - stampW_ / 2;
+    const Wide originY = static_cast<Wide>(ty) - stampH_ / 2;
+    const Wide firstX  = std::max(Wide{0}, originX);
+    const Wide lastX   = std::min<Wide>(buffer.getWidth(), originX + stampW_);
+    const Wide firstY  = std::max(Wide{0}, originY);
+    const Wide lastY   = std::min<Wide>(buffer.getHeight(), originY + stampH_);
+    if (firstX >= lastX || firstY >= lastY) return;
+    for (Wide y = firstY; y < lastY; ++y) {
+        for (Wide x = firstX; x < lastX; ++x) {
+            const int u     = static_cast<int>(x - originX);
+            const int v     = static_cast<int>(y - originY);
+            const int gid   = stamp_[static_cast<std::size_t>(v * stampW_ + u)];
+            const int cellX = static_cast<int>(x);
+            const int cellY = static_cast<int>(y);
+            out.push_back(Cell{cellX, cellY, gid, buffer.getGid(cellX, cellY)});
         }
     }
+}
+
+int Brush::applyStamp(TileBuffer& buffer, int tx, int ty) {
+    collectStamp(buffer, tx, ty, changes_);
+    std::erase_if(changes_, [](const Cell& cell) { return cell.oldGid == cell.gid; });
+    for (const auto& cell : changes_) buffer.setGid(cell.x, cell.y, cell.gid);
     return static_cast<int>(changes_.size());
 }
 
-int Brush::previewCells(TileBuffer *buffer, const std::vector<std::pair<int, int>> &cells, int gid) {
-    if (!buffer) throw Exception("Brush: null TileBuffer");
+int Brush::previewCells(const TileBuffer& buffer, const Coordinates& cells, int gid) {
     clearPreview();
-    for (const auto &c : cells) {
-        if (!buffer->containsCell(c.first, c.second)) continue;
-        Cell p;
-        p.x = c.first;
-        p.y = c.second;
-        p.gid = gid;
-        p.oldGid = buffer->getGid(c.first, c.second);
-        preview_.push_back(p);
-    }
+    for (const auto& [x, y] : cells) preview_.push_back(Cell{x, y, gid, buffer.getGid(x, y)});
     return static_cast<int>(preview_.size());
 }
 
 int Brush::paintAt(TileBuffer *buffer, int tx, int ty) {
-    if (tool_ == "stamp") return applyStamp(buffer, tx, ty);
+    if (tool_ == "stamp") return applyStamp(requireBuffer(buffer), tx, ty);
     if (tool_ == "erase") return eraseAt(buffer, tx, ty);
     if (tool_ == "fill") return floodFill(buffer, tx, ty);
-    std::vector<std::pair<int, int>> cells;
-    collectBrushCells(tx, ty, cells);
-    return applyCells(buffer, cells, tile_);
+    auto&       target = requireBuffer(buffer);
+    Coordinates cells;
+    appendBrushCells(target, tx, ty, cells);
+    return applyCells(target, cells, tile_);
 }
 
 int Brush::eraseAt(TileBuffer *buffer, int tx, int ty) {
-    std::vector<std::pair<int, int>> cells;
-    collectBrushCells(tx, ty, cells);
-    return applyCells(buffer, cells, eraseTile_);
+    auto&       target = requireBuffer(buffer);
+    Coordinates cells;
+    appendBrushCells(target, tx, ty, cells);
+    return applyCells(target, cells, eraseTile_);
 }
 
 int Brush::floodFill(TileBuffer *buffer, int tx, int ty) {
@@ -241,57 +267,45 @@ int Brush::floodFill(TileBuffer *buffer, int tx, int ty) {
 }
 
 int Brush::paintLine(TileBuffer *buffer, int x0, int y0, int x1, int y1) {
-    std::vector<std::pair<int, int>> cells;
-    collectLineCells(x0, y0, x1, y1, cells);
-    int gid = (tool_ == "erase") ? eraseTile_ : tile_;
-    return applyCells(buffer, cells, gid);
+    auto&       target = requireBuffer(buffer);
+    Coordinates cells;
+    collectLineCells(target, x0, y0, x1, y1, cells);
+    return applyCells(target, cells, tool_ == "erase" ? eraseTile_ : tile_);
 }
 
 int Brush::paintRect(TileBuffer *buffer, int x0, int y0, int x1, int y1, bool filled) {
-    std::vector<std::pair<int, int>> cells;
-    collectRectCells(x0, y0, x1, y1, filled, cells);
-    int gid = (tool_ == "erase") ? eraseTile_ : tile_;
-    return applyCells(buffer, cells, gid);
+    auto&       target = requireBuffer(buffer);
+    Coordinates cells;
+    collectRectCells(target, x0, y0, x1, y1, filled, cells);
+    return applyCells(target, cells, tool_ == "erase" ? eraseTile_ : tile_);
 }
 
 int Brush::previewAt(TileBuffer *buffer, int tx, int ty) {
     if (tool_ == "stamp") {
-        clearPreview();
-        if (stampW_ <= 0 || stampH_ <= 0 || !buffer) return 0;
-        int ox = tx - stampW_ / 2;
-        int oy = ty - stampH_ / 2;
-        for (int ly = 0; ly < stampH_; ++ly) {
-            for (int lx = 0; lx < stampW_; ++lx) {
-                int x = ox + lx, y = oy + ly;
-                if (!buffer->containsCell(x, y)) continue;
-                Cell p;
-                p.x = x;
-                p.y = y;
-                p.gid = stamp_[static_cast<size_t>(ly * stampW_ + lx)];
-                p.oldGid = buffer->getGid(x, y);
-                preview_.push_back(p);
-            }
-        }
+        if (buffer)
+            collectStamp(*buffer, tx, ty, preview_);
+        else
+            clearPreview();
         return static_cast<int>(preview_.size());
     }
-    std::vector<std::pair<int, int>> cells;
-    collectBrushCells(tx, ty, cells);
-    int gid = (tool_ == "erase") ? eraseTile_ : tile_;
-    return previewCells(buffer, cells, gid);
+    const auto& target = requireBuffer(buffer);
+    Coordinates cells;
+    appendBrushCells(target, tx, ty, cells);
+    return previewCells(target, cells, tool_ == "erase" ? eraseTile_ : tile_);
 }
 
 int Brush::previewLine(TileBuffer *buffer, int x0, int y0, int x1, int y1) {
-    std::vector<std::pair<int, int>> cells;
-    collectLineCells(x0, y0, x1, y1, cells);
-    int gid = (tool_ == "erase") ? eraseTile_ : tile_;
-    return previewCells(buffer, cells, gid);
+    const auto& target = requireBuffer(buffer);
+    Coordinates cells;
+    collectLineCells(target, x0, y0, x1, y1, cells);
+    return previewCells(target, cells, tool_ == "erase" ? eraseTile_ : tile_);
 }
 
 int Brush::previewRect(TileBuffer *buffer, int x0, int y0, int x1, int y1, bool filled) {
-    std::vector<std::pair<int, int>> cells;
-    collectRectCells(x0, y0, x1, y1, filled, cells);
-    int gid = (tool_ == "erase") ? eraseTile_ : tile_;
-    return previewCells(buffer, cells, gid);
+    const auto& target = requireBuffer(buffer);
+    Coordinates cells;
+    collectRectCells(target, x0, y0, x1, y1, filled, cells);
+    return previewCells(target, cells, tool_ == "erase" ? eraseTile_ : tile_);
 }
 
 bool Brush::validChange(int index) const {

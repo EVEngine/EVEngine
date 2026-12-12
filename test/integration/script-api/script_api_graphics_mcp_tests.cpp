@@ -115,6 +115,7 @@
 #include "devtools/AiPanel.hpp"
 #include "devtools/Debugger.hpp"
 #include "devtools/DevTool.hpp"
+#include "devtools/GameWorldContext.hpp"
 #include "devtools/McpServer.hpp"
 #include "editor/Editor.h"
 #include "pixelworld/PixelWorldModule.h"
@@ -363,6 +364,32 @@ private:
 };
 
 }  // namespace
+
+TEST_CASE("devtools.mcp.liveModuleEnumerationSkipsMissingSlotsWithoutStackLoss") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    vm.run(vm.compileSource(R"(
+        class LiveModule {}
+        loaded <- LiveModule();
+        eve <- { moduleList = [
+            { label = "missing slot" },
+            "not a module entry",
+            { slot = "notInstantiated" },
+            { slot = "loaded" },
+            { slot = "loaded" }
+        ] };
+    )"));
+    const auto handle = vm.getHandle();
+    sq_pushstring(handle, _SC("caller stack"), -1);
+    const auto top     = sq_gettop(handle);
+    const auto modules = eve::dev::readLiveModules(handle);
+    REQUIRE_EQ(sq_gettop(handle), top);
+    const SQChar* sentinel = nullptr;
+    REQUIRE(SQ_SUCCEEDED(sq_getstring(handle, -1, &sentinel)));
+    REQUIRE_EQ(std::string(sentinel), "caller stack");
+    sq_poptop(handle);
+    REQUIRE_EQ(modules.size(), 1U);
+    REQUIRE_EQ(modules.front(), "loaded");
+}
 
 TEST_CASE("devtools.mcp.initializeToolsStatus") {
     eve::procgen::Procgen procgenModule;
@@ -2790,6 +2817,55 @@ TEST_CASE("orders.script.ownedQueueReplace") {
     )"));
     CHECK_EQ(vm.find("result").toString(), std::string("replaced"));
 }
+TEST_CASE("orders.script.livePayloadAndOwnedEventRespectQueueContentLifetime") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        function checked(outcome) {
+            if (!outcome.ok) throw outcome.status.summary;
+            return "value" in outcome ? outcome.value : null;
+        }
+        local module = eve.Orders();
+        local queue = checked(module.newQueueOwned());
+        assert(queue instanceof eve.CommandQueue);
+        local first = checked(queue.append("move", 1, 0.0));
+        local oldOrder = queue.current();
+        local oldPayload = oldOrder.getPayload();
+        oldPayload.setNumber("x", 12.0);
+        local snapshot = checked(queue.snapshot());
+        assert(!queue.restore("{}").ok);
+        assert(!oldOrder.isStale() && oldPayload.has("x"));
+        assert(queue.orderCount() == 1 && queue.queuedCount() == 0);
+        assert(queue.orderAt(0).getId() == first && queue.eventCount() == 2);
+        local event = queue.eventAt(1);
+        queue.clearEvents();
+        assert(event.getOrderId() == first && event.getTo() == "active" && event.getSequenceText() == "2");
+        assert(queue.eventCount() == 0);
+        checked(queue.restore(snapshot));
+        assert(oldOrder.isStale() && oldPayload.isStale());
+        assert(!oldPayload.setJson("x", "44").ok);
+        local restoredPayload = queue.find(first).getPayload();
+        assert(restoredPayload.getJson("x").tofloat() == 12.0);
+
+        queue.clear();
+        local reused = checked(queue.append("move", 1, 0.0));
+        assert(reused == first && restoredPayload.isStale());
+        assert(!restoredPayload.setJson("x", "44").ok && !queue.current().getPayload().has("x"));
+        local current = queue.current();
+        checked(queue.release());
+        assert(queue.isStale() && current.isStale());
+        assert(event.getKind() == "move");
+
+        local scoped = checked(module.newQueueOwned());
+        checked(scoped.append("temporary", 1, 0.0));
+        local afterGc = scoped.current().getPayload();
+        scoped = null;
+        collectgarbage();
+        assert(afterGc.isStale() && !afterGc.setJson("x", "9").ok);
+        ordersLifetimePassed <- true;
+    )"));
+    REQUIRE(vm.find("ordersLifetimePassed").toBool());
+}
 }  // namespace test_orders
 
 // Contract section: pcg biome controller
@@ -2910,9 +2986,18 @@ TEST_CASE("procgen.animation.pcgSkinnedMesh.realVmCombinesOwnedResult") {
         local output=eve.PcgSkinnedMeshResult();
         local module=eve.ProcgenAnimation();
         assert(module.combinePcgSkinnedMeshes(output,plan).ok);
-        assert(output.isValid() && output.getSkin().getVertexCount()==3);
+        assert(output.isValid());
+        local originalSkin=output.copySkin();
+        assert(originalSkin.getVertexCount()==3);
         local combined=output.copyMesh();
         assert(combined.getVertexCount()==3 && combined.getIndexCount()==3);
+        assert(plan.appendSource(pcgSkinMesh(),pcgSkin(),transform,"skin").ok);
+        assert(module.combinePcgSkinnedMeshes(output,plan).ok);
+        local currentSkin=output.copySkin();
+        assert(currentSkin.getVertexCount()==6 && originalSkin.getVertexCount()==3);
+        output=null;
+        collectgarbage();
+        assert(currentSkin.getVertexCount()==6 && originalSkin.getVertexCount()==3);
     )"));
 }
 
@@ -3102,6 +3187,34 @@ TEST_CASE("policyregistry.scriptDiscoversButDoesNotStoreCallbacks") {
         }
     )"));
     CHECK_EQ(vm.find("result").toString(), std::string("general-7:handled"));
+}
+
+TEST_CASE("policyregistry.scriptEnumerationOwnsDetachedValues") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        local module = eve.PolicyRegistryModule();
+        local registry = module.newRegistry();
+        local directRejected = false;
+        try { eve.PolicyRegistry(); } catch (error) { directRejected = true; }
+        assert(directRejected);
+        assert(registry.select("target") == null);
+        assert(registry.at(0) == null);
+        assert(registry.atDomain("target", 0) == null);
+        assert(registry.eventAt(0) == null);
+        assert(registry.insert("target", "first", 1, 9, true, "script", "", "{}").ok);
+        local selected = registry.select("target");
+        local indexed = registry.at(0);
+        local scoped = registry.atDomain("target", 0);
+        local event = registry.eventAt(0);
+        assert(registry.replace("target", "first", 2, 1, false, "script", "", "{}").ok);
+        registry.clearEvents();
+        registry = null;
+        collectgarbage();
+        result <- selected.getName() == "first" && indexed.getVersion() == 1 &&
+                  scoped.getPriority() == 9 && event.getName() == "policy_registered";
+    )"));
+    REQUIRE(vm.find("result").toBool());
 }
 }  // namespace test_policyregistry
 

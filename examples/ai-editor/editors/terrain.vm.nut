@@ -5,6 +5,7 @@
     strength = 0.3,
     tool = "Raise",
     wireframe = false,
+    previewEntity = "Preview entity pending",
 
     // 值变化回调（widgetId, value）。
     onChange = function(widget, value) {

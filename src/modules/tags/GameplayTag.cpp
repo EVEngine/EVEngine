@@ -1,13 +1,16 @@
 #include "tags/GameplayTag.h"
 
 #include <algorithm>
-#include <cctype>
 #include <iomanip>
 #include <sstream>
 #include <utility>
 
 namespace eve::tags {
 namespace {
+
+bool asciiLetter(unsigned char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+
+char asciiLower(unsigned char c) { return static_cast<char>(c >= 'A' && c <= 'Z' ? c + ('a' - 'A') : c); }
 
 std::string idText(GameplayTagId id) {
     std::ostringstream stream;
@@ -17,8 +20,7 @@ std::string idText(GameplayTagId id) {
 
 std::string lower(std::string_view value) {
     std::string result(value);
-    std::transform(result.begin(), result.end(), result.begin(),
-                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    std::transform(result.begin(), result.end(), result.begin(), asciiLower);
     return result;
 }
 
@@ -35,7 +37,7 @@ bool isValidGameplayTagName(std::string_view name) noexcept {
             segmentHasCharacter = false;
             continue;
         }
-        if (!(std::isalnum(c) || c == '_' || c == '-')) return false;
+        if (!(asciiLetter(c) || (c >= '0' && c <= '9') || c == '_' || c == '-')) return false;
         segmentHasCharacter = true;
     }
     return segmentHasCharacter;

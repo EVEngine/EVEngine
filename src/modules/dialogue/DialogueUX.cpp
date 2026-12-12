@@ -1,9 +1,13 @@
 #include "dialogue/DialogueUX.h"
 #include <algorithm>
 #include <cctype>
-#include <cstdlib>
+#include <charconv>
+#include <cmath>
+#include <limits>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <sstream>
+#include <string_view>
+#include <utility>
 #include "audio/Source.h"
 #include "dialogue/DialogueVoice.h"
 
@@ -152,42 +156,49 @@ std::string DialogueVoice::key(const std::string& lineId, const std::string& loc
 
 bool DialogueVoice::registerClip(const std::string& lineId, const std::string& locale, float duration,
                                  const std::string& envelope) {
-    if (lineId.empty() || duration < 0.f) return false;
-    Clip& clip    = clips_[key(lineId, locale)];
-    clip.lineId   = lineId;
-    clip.locale   = locale;
-    clip.duration = duration;
-    clip.envelope.clear();
+    if (lineId.empty() || !std::isfinite(duration) || duration < 0.f) return false;
+    std::vector<float> samples;
     std::istringstream input(envelope);
     std::string        item;
     while (std::getline(input, item, ',')) {
-        char*       end   = nullptr;
-        const float value = std::strtof(item.c_str(), &end);
-        if (end == item.c_str()) return false;
-        clip.envelope.push_back(std::clamp(value, 0.f, 1.f));
+        const auto first = item.find_first_not_of(" \t\r\n\v\f");
+        if (first == std::string::npos) return false;
+        const auto       last = item.find_last_not_of(" \t\r\n\v\f");
+        std::string_view token(item.data() + first, last - first + 1);
+        if (token.starts_with('+')) {
+            token.remove_prefix(1);
+            if (token.starts_with('-')) return false;
+        }
+        if (token.empty()) return false;
+        float      value  = 0.f;
+        const auto end    = token.data() + token.size();
+        const auto parsed = std::from_chars(token.data(), end, value);
+        if (parsed.ec != std::errc{} || parsed.ptr != end || !std::isfinite(value)) return false;
+        samples.push_back(std::clamp(value, 0.f, 1.f));
     }
+    Clip& clip    = clips_[key(lineId, locale)];
+    clip.duration = duration;
+    clip.envelope = std::move(samples);
     return true;
 }
 
 bool DialogueVoice::bindSource(const std::string& lineId, const std::string& locale, audio::Source* source) {
     if (!source || lineId.empty()) return false;
-    Clip& clip    = clips_[key(lineId, locale)];
-    clip.lineId   = lineId;
-    clip.locale   = locale;
-    clip.source   = source;
+    Clip&      clip           = clips_[key(lineId, locale)];
+    const auto sourceLifetime = source->lifetime();
+    if (current_ == &clip && !clip.sourceLifetime.hasSameOwner(sourceLifetime)) stop();
+    clip.source         = source;
+    clip.sourceLifetime = sourceLifetime;
     clip.duration = static_cast<float>(source->getDuration());
     return true;
 }
 
-DialogueVoice::Clip* DialogueVoice::resolve(const std::string& lineId, const std::string& locale) {
-    const auto exact = clips_.find(key(lineId, locale));
-    if (exact != clips_.end()) return &exact->second;
-    const auto fallback = clips_.find(key(lineId, ""));
-    return fallback == clips_.end() ? nullptr : &fallback->second;
-}
-
 const DialogueVoice::Clip* DialogueVoice::resolve(const std::string& lineId, const std::string& locale) const {
-    return const_cast<DialogueVoice*>(this)->resolve(lineId, locale);
+    const auto exact = clips_.find(key(lineId, locale));
+    if (exact != clips_.end() && exact->second.isAvailable()) return &exact->second;
+    if (locale.empty()) return nullptr;
+    const auto fallback = clips_.find(key(lineId, ""));
+    return fallback != clips_.end() && fallback->second.isAvailable() ? &fallback->second : nullptr;
 }
 
 bool DialogueVoice::hasClip(const std::string& lineId, const std::string& locale) const {
@@ -211,7 +222,7 @@ bool DialogueVoice::play(const std::string& lineId, const std::string& locale) {
 }
 
 void DialogueVoice::stop() {
-    if (current_ && current_->source) current_->source->stop();
+    if (const auto* clip = activeClip(); clip && clip->source) clip->source->stop();
     current_ = nullptr;
     currentLineId_.clear();
     elapsed_          = 0.f;
@@ -219,31 +230,47 @@ void DialogueVoice::stop() {
 }
 
 void DialogueVoice::update(float dt) {
-    if (!current_ || current_->source) return;
-    elapsed_ += std::max(dt, 0.f);
-    if (elapsed_ >= current_->duration) simulatedPlaying_ = false;
+    const auto* clip = activeClip();
+    if (!clip || clip->source || !std::isfinite(dt) || dt <= 0.f) return;
+    elapsed_ = static_cast<float>(
+        std::min(static_cast<double>(elapsed_) + dt, static_cast<double>(std::numeric_limits<float>::max())));
+    if (elapsed_ >= clip->duration) simulatedPlaying_ = false;
 }
 
 bool DialogueVoice::isPlaying() const {
-    return current_ && (current_->source ? current_->source->isPlaying() : simulatedPlaying_);
+    const auto* clip = activeClip();
+    return clip && (clip->source ? clip->source->isPlaying() : simulatedPlaying_);
 }
 
 float DialogueVoice::getTime() const {
-    return current_ && current_->source ? static_cast<float>(current_->source->tell()) : elapsed_;
+    const auto* clip = activeClip();
+    return clip && clip->source ? static_cast<float>(clip->source->tell()) : elapsed_;
 }
 
-float DialogueVoice::getDuration() const { return current_ ? current_->duration : 0.f; }
+float DialogueVoice::getDuration() const {
+    const auto* clip = activeClip();
+    return clip ? clip->duration : 0.f;
+}
+
+std::string DialogueVoice::getCurrentLineId() const { return activeClip() ? currentLineId_ : std::string{}; }
 
 float DialogueVoice::getAmplitude() const {
-    if (!current_ || current_->envelope.empty()) return 0.f;
-    const size_t index = std::min(static_cast<size_t>(getTime() * envelopeRate_), current_->envelope.size() - 1);
-    return current_->envelope[index];
+    const auto* clip = activeClip();
+    if (!clip || clip->envelope.empty()) return 0.f;
+    const double position = static_cast<double>(getTime()) * envelopeRate_;
+    if (!std::isfinite(position) || position < 0.0) return 0.f;
+    const size_t last  = clip->envelope.size() - 1;
+    const size_t index = position >= static_cast<double>(last) ? last : static_cast<size_t>(position);
+    return clip->envelope[index];
 }
 
-bool DialogueVoice::shouldAutoAdvance() const { return current_ && !isPlaying() && getTime() >= current_->duration; }
+bool DialogueVoice::shouldAutoAdvance() const {
+    const auto* clip = activeClip();
+    return clip && !isPlaying() && getTime() >= clip->duration;
+}
 
 void DialogueVoice::setEnvelopeRate(float samplesPerSecond) {
-    envelopeRate_ = samplesPerSecond > 0.f ? samplesPerSecond : 1.f;
+    envelopeRate_ = std::isfinite(samplesPerSecond) && samplesPerSecond > 0.f ? samplesPerSecond : 1.f;
 }
 
 void DialogueVoice::expose(ssq::Table& table) {

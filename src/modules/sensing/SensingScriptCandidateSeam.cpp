@@ -4,13 +4,17 @@
 #include "common/CrashLog.h"
 #include "common/ScriptProvider.h"
 #include "common/Value.h"
+#include "common/ValueRead.h"
 #include "sensing/Targeting.h"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <memory>
+#include <new>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <type_traits>
@@ -92,31 +96,24 @@ const Value* field(const Value& object, std::string_view key) {
 
 bool isNull(const Value* value) { return value == nullptr || value->type() == Value::Type::Null; }
 
-/** @brief 读一个有限数值；整数与浮点都收。 */
-bool readNumber(const Value& value, double& out) {
-    if (const auto* integer = value.getIf<std::int64_t>()) {
-        out = static_cast<double>(*integer);
-        return true;
+std::optional<std::int32_t> gridCoordinate(const Value* value) {
+    if (value == nullptr) return std::nullopt;
+    if (const auto* integer = value->getIf<std::int64_t>()) {
+        if (std::in_range<std::int32_t>(*integer)) return static_cast<std::int32_t>(*integer);
     }
-    if (const auto* number = value.getIf<double>()) {
-        out = *number;
-        return std::isfinite(*number);
+    if (const auto* number = value->getIf<double>()) {
+        if (*number >= std::numeric_limits<std::int32_t>::min() &&
+            *number <= std::numeric_limits<std::int32_t>::max() && std::trunc(*number) == *number)
+            return static_cast<std::int32_t>(*number);
     }
-    return false;
+    return std::nullopt;
 }
 
-/** @brief 读一个整数：整数直收，浮点必须精确（不做截断）。 */
-bool readInteger(const Value& value, std::int64_t& out) {
-    if (const auto* integer = value.getIf<std::int64_t>()) {
-        out = *integer;
-        return true;
-    }
-    if (const auto* number = value.getIf<double>()) {
-        if (!std::isfinite(*number) || std::floor(*number) != *number) return false;
-        out = static_cast<std::int64_t>(*number);
-        return true;
-    }
-    return false;
+std::optional<float> worldCoordinate(const Value* value) {
+    if (value == nullptr) return std::nullopt;
+    const auto number = readFiniteFloatValue(*value);
+    if (!number.ok()) return std::nullopt;
+    return number.value();
 }
 
 /** @brief 读一个字符串数组；缺失算空数组，出现非字符串就失败。 */
@@ -262,31 +259,26 @@ Result<TargetLocation> locationFromScript(const Value& value, CoordinateSpace qu
     const Value* zField = field(value, "z");
     const bool   isGrid = space == CoordinateSpace::Grid2D || space == CoordinateSpace::Grid3D;
     if (isGrid) {
-        std::int64_t x = 0;
-        std::int64_t y = 0;
-        std::int64_t z = 0;
-        if (xField == nullptr || yField == nullptr || !readInteger(*xField, x) || !readInteger(*yField, y) ||
-            (zField != nullptr && !isNull(zField) && !readInteger(*zField, z)))
+        const auto x = gridCoordinate(xField);
+        const auto y = gridCoordinate(yField);
+        const auto z = isNull(zField) ? std::optional<std::int32_t>{0} : gridCoordinate(zField);
+        if (!x || !y || !z)
             return scriptFailure<TargetLocation>(DiagnosticCode::InvalidArgument,
-                                                 "grid candidate location requires integral x/y", "candidate.location");
+                                                 "grid candidate coordinates must be signed 32-bit integers",
+                                                 "candidate.location");
         if (space == CoordinateSpace::Grid2D)
-            return Result<TargetLocation>::success(TargetLocation(GridPoint::grid2D(int32_t(x), int32_t(y))));
-        return Result<TargetLocation>::success(TargetLocation(GridPoint::grid3D(int32_t(x), int32_t(y), int32_t(z))));
+            return Result<TargetLocation>::success(TargetLocation(GridPoint::grid2D(*x, *y)));
+        return Result<TargetLocation>::success(TargetLocation(GridPoint::grid3D(*x, *y, *z)));
     }
 
-    double x = 0.0;
-    double y = 0.0;
-    double z = 0.0;
-    if (xField == nullptr || yField == nullptr || !readNumber(*xField, x) || !readNumber(*yField, y) ||
-        (zField != nullptr && !isNull(zField) && !readNumber(*zField, z)))
+    const auto x = worldCoordinate(xField);
+    const auto y = worldCoordinate(yField);
+    const auto z = isNull(zField) ? std::optional<float>{0.0f} : worldCoordinate(zField);
+    if (!x || !y || !z)
         return scriptFailure<TargetLocation>(DiagnosticCode::InvalidArgument,
-                                             "world candidate location requires finite x/y", "candidate.location");
-    if (space == CoordinateSpace::World2D) {
-        auto point = WorldPoint::world2D(float(x), float(y));
-        if (!point.ok()) return Result<TargetLocation>::failure(point.status());
-        return Result<TargetLocation>::success(TargetLocation(std::move(point).takeValue()));
-    }
-    auto point = WorldPoint::world3D(float(x), float(y), float(z));
+                                             "world candidate coordinates must fit in finite float range",
+                                             "candidate.location");
+    auto point = space == CoordinateSpace::World2D ? WorldPoint::world2D(*x, *y) : WorldPoint::world3D(*x, *y, *z);
     if (!point.ok()) return Result<TargetLocation>::failure(point.status());
     return Result<TargetLocation>::success(TargetLocation(std::move(point).takeValue()));
 }
@@ -355,7 +347,8 @@ Result<TargetCandidate> candidateFromScript(const Value& entry, CoordinateSpace 
 // ---------------------------------------------------------------------------
 
 /** @brief 脚本提供方实现的 `ISensingCandidateProvider`。 */
-class ScriptSensingCandidateProvider final : public ISensingCandidateProvider {
+class ScriptSensingCandidateProvider final : public ISensingCandidateProvider,
+                                             public std::enable_shared_from_this<ScriptSensingCandidateProvider> {
 public:
     explicit ScriptSensingCandidateProvider(ScriptProviderHandle handle) : handle_(std::move(handle)) {}
 
@@ -363,8 +356,10 @@ public:
     [[nodiscard]] const ScriptProviderHandle& handle() const noexcept { return handle_; }
 
     Result<std::vector<TargetCandidate>> query(const TargetingQuery& query) const override {
+        // The callback can unload or replace this generation before returning.
+        const auto      lease  = shared_from_this();
         const ScriptArg args[] = {ScriptArg::fromTable(queryValue(query))};
-        auto            answer = ScriptProviderRegistry::instance().callValue(handle_, "queryCandidates", args);
+        auto            answer = ScriptProviderRegistry::instance().callValue(lease->handle_, "queryCandidates", args);
         if (!answer.ok()) return Result<std::vector<TargetCandidate>>::failure(answer.status());
 
         const auto* entries = answer.value().getIf<Value::Array>();
@@ -389,8 +384,7 @@ private:
 
 /** @brief 进程级持有脚本适配器（理由同其它接缝：能力表是进程级的）。 */
 struct ScriptSensingCandidateProviders {
-    std::vector<std::unique_ptr<ScriptSensingCandidateProvider>> live;
-    std::vector<std::unique_ptr<ScriptSensingCandidateProvider>> retired;
+    std::vector<std::shared_ptr<ScriptSensingCandidateProvider>> live;
 };
 
 ScriptSensingCandidateProviders& scriptSensingCandidateProviders() {
@@ -405,30 +399,29 @@ EVENGINE_API_PLATFORM void declareScriptSensingCandidateSeam() {
     ScriptProviderRegistry::instance().declareCapability(
         ISensingCandidateProvider::capabilityName,
         [&owned](const ScriptProviderHandle& handle) -> Result<void> {
-            // 单实现槽位：`provide` 会顶掉当前实现，顶掉必须可见（否则原生 provider 会"悄悄失效"，
-            // 而症状只是候选变少）。
-            if (cap::query<ISensingCandidateProvider>() != nullptr) {
-                recordLogEvent("warn", "script sensing candidate provider '" + handle.name +
-                                           "' replaced the provider that owned ISensingCandidateProvider");
+            try {
+                if (cap::query<ISensingCandidateProvider>() != nullptr) {
+                    recordLogEvent("warn", "script sensing candidate provider '" + handle.name +
+                                               "' replaced the provider that owned ISensingCandidateProvider");
+                }
+
+                // The registry runs the same generation's unbinder if binding fails.
+                owned.live.push_back(std::make_shared<ScriptSensingCandidateProvider>(handle));
+                cap::provide<ISensingCandidateProvider>(owned.live.back().get());
+            } catch (const std::bad_alloc&) {
+                return scriptFailure<void>(DiagnosticCode::Failed, "could not allocate script sensing provider",
+                                           handle.name);
             }
-            auto                            adapter = std::make_unique<ScriptSensingCandidateProvider>(handle);
-            ScriptSensingCandidateProvider* raw     = adapter.get();
-            // 先注册再交所有权：从这一刻起能力槽位持有裸指针，`owned.live` 是让它有效的唯一原因。
-            cap::provide<ISensingCandidateProvider>(raw);
-            owned.live.push_back(std::move(adapter));
             return Result<void>::success();
         },
         [&owned](const ScriptProviderHandle& handle) -> Result<void> {
             const auto match = std::find_if(owned.live.begin(), owned.live.end(),
-                                            [&handle](const std::unique_ptr<ScriptSensingCandidateProvider>& adapter) {
-                                                return adapter->handle() == handle;
-                                            });
+                                            [&handle](const auto& adapter) { return adapter->handle() == handle; });
             if (match == owned.live.end()) {
                 // 幂等：后置条件是"这一代没有适配器"，模块退出时可能已经撤过了。
                 return Result<void>::success();
             }
             cap::revoke<ISensingCandidateProvider>(match->get());
-            owned.retired.push_back(std::move(*match));
             owned.live.erase(match);
             return Result<void>::success();
         });
@@ -438,7 +431,6 @@ EVENGINE_API_PLATFORM void withdrawScriptSensingCandidateSeam() {
     ScriptSensingCandidateProviders& owned = scriptSensingCandidateProviders();
     for (auto& adapter : owned.live) {
         cap::revoke<ISensingCandidateProvider>(adapter.get());
-        owned.retired.push_back(std::move(adapter));
     }
     owned.live.clear();
 

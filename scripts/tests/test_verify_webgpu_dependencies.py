@@ -1,10 +1,12 @@
 import hashlib
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.verify_webgpu_dependencies import DependencyContractError, verify
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from verify_webgpu_dependencies import DependencyContractError, verify  # noqa: E402
 
 
 class VerifyWebgpuDependenciesTest(unittest.TestCase):

@@ -11,9 +11,11 @@ from __future__ import annotations
 import os
 import sys
 
+from .runtime import bpy_available
+
 
 def _check():
-    if _bpy_available():
+    if bpy_available():
         import bpy
         print(f"bpy OK ({bpy.app.version_string})")
         return 0
@@ -28,37 +30,17 @@ def _list(converter_dir: str):
     return 0
 
 
-def _bpy_available() -> bool:
-    try:
-        import bpy  # noqa: F401
-        return True
-    except Exception:
-        return False
-
-
 def _convert(job_path: str):
-    from .job import Job, Result
+    from .job import Job
     job = Job.from_file(job_path)
     # The plugin expects result at <job>.result.txt
     result_path = job_path + ".result.txt"
     if job.temp_dir:
         result_path = os.path.join(job.temp_dir, "modelconverter_result.txt")
 
-    if not _bpy_available():
-        result = Result()
-        result.ok = False
-        result.error = ("bpy is not installed/importable. Install it with: pip install bpy")
-        result.write(result_path)
-        if not os.path.exists(result_path):
-            result.write(job_path + ".result.txt")
-        return 1
-
     from .runtime import run
     result = run(job)
     result.write(result_path)
-    if not os.path.exists(result_path):
-        # Fallback next to the job file if temp_dir was unusable.
-        result.write(job_path + ".result.txt")
     return 0 if result.ok else 1
 
 

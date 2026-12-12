@@ -19,6 +19,7 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <numeric>
 #include <vector>
 
@@ -106,6 +107,20 @@ std::vector<std::uint32_t> select(const VirtualGeometryAsset& asset, float dista
 
 }  // namespace
 
+TEST_CASE("virtualgeometry.builder.admitsFullConfiguredTriangleBudget") {
+    constexpr float            positions[] = {0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 1.f, 0.f};
+    std::vector<std::uint32_t> indices;
+    for (int i = 0; i < 512; ++i) indices.insert(indices.end(), {0, 1, 2});
+    const VirtualGeometryBuilder::MeshInput input{3, positions, nullptr, indices.data(),
+                                                  static_cast<int>(indices.size())};
+    VirtualGeometryBuilder::Options         options;
+    options.maxTrianglesPerCluster = 512;
+    VirtualGeometryAsset asset;
+    REQUIRE(VirtualGeometryBuilder().build(input, options, asset));
+    REQUIRE_EQ(asset.clusters.size(), 1U);
+    REQUIRE_EQ(asset.clusters.front().triCount, 512U);
+}
+
 TEST_CASE("VirtualGeometryBuilder validates input and publishes a bounded LOD hierarchy") {
     SUB_CASE("invalid mesh input returns false") {
         VirtualGeometryBuilder            builder;
@@ -123,6 +138,51 @@ TEST_CASE("VirtualGeometryBuilder validates input and publishes a bounded LOD hi
         input            = source.input();
         input.indexCount = 2;
         CHECK(!builder.build(input, {}, asset));
+    };
+
+    SUB_CASE("invalid mesh and options preserve the published asset") {
+        SphereInput source;
+        source.make(0);
+        VirtualGeometryBuilder builder;
+        VirtualGeometryAsset   asset;
+        REQUIRE(builder.build(source.input(), {}, asset));
+        const auto originalTriangles    = asset.triangles;
+        const auto originalPositions    = asset.positions;
+        const auto originalClusterCount = asset.clusters.size();
+
+        auto input = source.input();
+        --input.indexCount;
+        REQUIRE(!builder.build(input, {}, asset));
+        input                  = source.input();
+        const auto firstIndex  = source.indices.front();
+        source.indices.front() = static_cast<std::uint32_t>(input.vertexCount);
+        REQUIRE(!builder.build(input, {}, asset));
+        source.indices.front() = firstIndex;
+
+        VirtualGeometryBuilder::Options bad;
+        bad.mergeFactor = 0;
+        REQUIRE(!builder.build(input, bad, asset));
+        bad.mergeFactor = 5;
+        REQUIRE(!builder.build(input, bad, asset));
+        bad              = {};
+        bad.minLodLevels = 0;
+        REQUIRE(!builder.build(input, bad, asset));
+        bad                       = {};
+        bad.maxVerticesPerCluster = 2;
+        REQUIRE(!builder.build(input, bad, asset));
+        bad.maxVerticesPerCluster = 257;
+        REQUIRE(!builder.build(input, bad, asset));
+        bad                        = {};
+        bad.maxTrianglesPerCluster = 0;
+        REQUIRE(!builder.build(input, bad, asset));
+        bad.maxTrianglesPerCluster = 513;
+        REQUIRE(!builder.build(input, bad, asset));
+        bad                = {};
+        bad.lodTargetRatio = std::numeric_limits<float>::quiet_NaN();
+        REQUIRE(!builder.build(input, bad, asset));
+        REQUIRE_EQ(asset.triangles, originalTriangles);
+        REQUIRE_EQ(asset.positions, originalPositions);
+        REQUIRE_EQ(asset.clusters.size(), originalClusterCount);
     };
 
     SUB_CASE("leaf clusters partition all source triangles within budget") {

@@ -12,6 +12,8 @@
 */
 // clang-format on
 
+#include "audio/Audio.h"
+#include "audio/Source.h"
 #include "avatar/Avatar.h"
 #include "common/Capability.h"
 #include "common/GameplayControl.h"
@@ -30,10 +32,13 @@
 #include "dialogue/DnutParser.h"
 #include "dnut_interpreter/DnutCompiler.h"
 #include "dnut_interpreter/SequenceRuntime.h"
+#include "sound/SoundData.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
 #include <cstdint>
+#include <limits>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -438,6 +443,57 @@ TEST_CASE("dialogue.gameplay.startSelectAdvanceAndEventSequence") {
     CHECK_EQ(events.value()[0].type, std::string("dialogue.started"));
     CHECK_EQ(events.value()[1].type, std::string("dialogue.selected"));
     CHECK_EQ(events.value()[2].type, std::string("dialogue.finished"));
+    const eve::SimulationStep step{eve::SimulationTick(1), eve::Duration::zero()};
+    auto                      advanced = provider.advanceGameplay(fixture.player, fixture.instance, step);
+    REQUIRE(advanced.ok());
+    REQUIRE(advanced.value().tick == step.tick);
+    auto afterAdvance = provider.observeGameplay(fixture.player, fixture.instance);
+    REQUIRE(afterAdvance.ok());
+    REQUIRE(afterAdvance.value().tick == step.tick);
+}
+
+TEST_CASE("dialogue.gameplay.synchronousHandlerCannotUnpublishActiveCommand") {
+    PublishedFlow fixture;
+    auto&         provider = fixture.provider();
+    SequenceAsset asset;
+    asset.id    = "callback.scene";
+    asset.entry = "command";
+    auto call   = node("command", "command", "end");
+    call.payload.set("name", eve::Value("test.callback"));
+    asset.nodes = {std::move(call), node("end", "end")};
+    ConversationDocument document(std::move(asset));
+    REQUIRE(fixture.flow->applyDocumentChecked(&document).ok());
+
+    bool                            unpublishRejected   = false;
+    bool                            observationRejected = false;
+    DialogueFlow::IntegrationConfig config;
+    config.operationHandler = [&](const CommandRequest&) {
+        auto unpublish = fixture.flow->unpublishGameplay(instanceId);
+        unpublishRejected =
+            !unpublish.ok() && unpublish.error() && unpublish.error()->code() == eve::DiagnosticCode::Conflict;
+        auto observation = provider.observeGameplay(fixture.player, fixture.instance);
+        observationRejected =
+            !observation.ok() && observation.error() && observation.error()->code() == eve::DiagnosticCode::Conflict;
+        return CommandResponse{};
+    };
+    fixture.flow->configureIntegration(std::move(config));
+    auto started = provider.submitGameplay(
+        fixture.player, fixture.instance,
+        command(fixture.owner, "start", "dialogue:start", 0, stringParameter("conversation", "callback.scene")));
+    fixture.flow->clearIntegration();
+    REQUIRE(started.ok());
+    REQUIRE(unpublishRejected);
+    REQUIRE(observationRejected);
+    REQUIRE_EQ(started.value().resultingRevision, std::uint64_t{1});
+    REQUIRE(fixture.flow->unpublishGameplay(instanceId).ok());
+}
+
+TEST_CASE("dialogue.condition.stateExistsReadsQualifiedState") {
+    DialogueStateContext context;
+    auto                 condition = context.compileCondition(eve::Value::object({{"state", eve::Value("flag")}}));
+    REQUIRE(condition.ok());
+    REQUIRE_EQ(condition.value().key(), std::string("state:flag"));
+    REQUIRE(condition.value().compareOperator() == eve::condition::CompareOperator::Exists);
 }
 
 TEST_CASE("dialogue.gameplay.invalidConversationRevisionRouteAndOperationDoNotAdvance") {
@@ -621,6 +677,15 @@ Sailor: Winds.)";
     CHECK_EQ(sequencePayloadString(*asset.findNode("Market"), "text"), std::string("Fruit!"));
 }
 
+TEST_CASE("dialogue.import.yarnShortcutWithoutJumpReturnsLocatedError") {
+    std::vector<ConversationDiagnostic> diagnostics;
+    auto result = importYarnConversation("title: Start\n---\n-> continue\n===\n", "invalid.yarn", diagnostics);
+    REQUIRE(!result.ok());
+    REQUIRE_EQ(diagnostics.size(), 1u);
+    REQUIRE_EQ(diagnostics.front().line, 3);
+    REQUIRE_EQ(diagnostics.front().path, std::string("invalid.yarn"));
+}
+
 // Text/UX/voice: formatting, reading state and audio completion use observable time.
 TEST_CASE("dialogue.text.localsFallbackTransformsAndUnknownPlaceholders") {
     eve::Value bindings = eve::Value::Object{{"speaker", eve::Value::Object{{"name", eve::Value("mara")}}},
@@ -671,6 +736,86 @@ TEST_CASE("dialogue.voice.localeFallbackEnvelopeAndAutoAdvance") {
     CHECK(voice->shouldAutoAdvance());
     REQUIRE(voice->play("intro.1", "zh"));
     CHECK_EQ(voice->getDuration(), .5f);
+}
+
+TEST_CASE("dialogue.voice.source_binding_expires_and_does_not_revive_at_same_address") {
+    auto* audio = eve::audio::Audio::create();
+    REQUIRE(audio != nullptr);
+    eve::sound::SoundData             pcm(std::vector<std::uint8_t>(16000), 8000, 16, 1);
+    std::optional<eve::audio::Source> source;
+    auto&                             original      = source.emplace(audio, &pcm);
+    const auto                        sourceAddress = reinterpret_cast<std::uintptr_t>(&original);
+    original.setLooping(true);
+
+    {
+        DialogueVoice voice;
+        REQUIRE(voice.bindSource("line", "en", &original));
+        REQUIRE(voice.play("line", "en"));
+        REQUIRE(original.isPlaying());
+
+        eve::audio::Source other(audio, &pcm);
+        other.setLooping(true);
+        REQUIRE(voice.bindSource("line", "en", &other));
+        REQUIRE(!original.isPlaying());
+        REQUIRE(voice.play("line", "en"));
+        REQUIRE(other.isPlaying());
+
+        // Rebind the owned slot, then destroy it while it is active.
+        REQUIRE(voice.bindSource("line", "en", &original));
+        REQUIRE(!other.isPlaying());
+        REQUIRE(voice.play("line", "en"));
+        source.reset();
+        auto& replacement = source.emplace(audio, &pcm);
+        REQUIRE_EQ(reinterpret_cast<std::uintptr_t>(&replacement), sourceAddress);
+        REQUIRE(!voice.isPlaying());
+        REQUIRE(voice.getCurrentLineId().empty());
+        REQUIRE(!voice.shouldAutoAdvance());
+        REQUIRE(!voice.hasClip("line", "en"));
+        REQUIRE(!voice.play("line", "en"));
+        REQUIRE(!replacement.isPlaying());
+
+        REQUIRE(voice.registerClip("line", "", 1.f, "0,1"));
+        REQUIRE(voice.play("line", "en"));
+        voice.update(1.f);
+        REQUIRE(voice.shouldAutoAdvance());
+        replacement.setLooping(true);
+        REQUIRE(voice.bindSource("line", "en", &replacement));
+        REQUIRE(voice.play("line", "en"));
+        REQUIRE(replacement.isPlaying());
+    }
+    REQUIRE(!source->isPlaying());
+}
+
+TEST_CASE("dialogue.voice.invalidEnvelopeKeepsRegisteredClip") {
+    auto* voice = DialogueVoice::create();
+    REQUIRE(voice != nullptr);
+    voice->clear();
+    voice->setEnvelopeRate(4.f);
+    REQUIRE(voice->registerClip("line", "en", 1.f, "0, +0.25 ,0.75,1"));
+    REQUIRE(voice->play("line", "en"));
+    REQUIRE(!voice->registerClip("line", "en", 3.f, "0,0.25bad"));
+    REQUIRE(!voice->registerClip("line", "en", 3.f, "nan"));
+    REQUIRE(!voice->registerClip("missing", "en", std::numeric_limits<float>::infinity(), "0"));
+    REQUIRE(!voice->hasClip("missing", "en"));
+    voice->update(std::numeric_limits<float>::quiet_NaN());
+    voice->update(.5f);
+    REQUIRE_EQ(voice->getDuration(), 1.f);
+    REQUIRE_EQ(voice->getAmplitude(), .75f);
+    voice->setEnvelopeRate(std::numeric_limits<float>::max());
+    REQUIRE_EQ(voice->getAmplitude(), 1.f);
+}
+
+TEST_CASE("dialogue.text.evaluatorEditsApplyToNextRender") {
+    ConversationTextRenderer renderer;
+    renderer.addToneRule("change", "[", "]", "", "");
+    renderer.addToneRule("", "{", "}", "", "");
+    auto evaluate = [&](const std::string&) {
+        renderer.clearToneRules();
+        renderer.addToneRule("", "<", ">", "", "");
+        return true;
+    };
+    REQUIRE_EQ(renderer.render("line", {}, {}, evaluate), std::string("{[line]}"));
+    REQUIRE_EQ(renderer.render("line", {}, {}), std::string("<line>"));
 }
 
 // Facade: speaker registration, choices and UTF-8 typewriter transitions.
@@ -786,6 +931,23 @@ TEST_CASE("dialogue.facade.stageProjectionTracksSlotAndVisibility") {
     dialogue->reset();
     portrait->release();
     delete portrait;
+}
+
+TEST_CASE("dialogue.facade.avatarAndDialogueMayBeDestroyedInEitherOrder") {
+    eve::avatar::AvatarInstance firstPortrait("image");
+    eve::avatar::AvatarInstance secondPortrait("image");
+    std::optional<Dialogue>     dialogue(std::in_place);
+    REQUIRE(dialogue->registerCharacter("alice", "Alice"));
+    REQUIRE(dialogue->bindAvatar("alice", &firstPortrait));
+    dialogue.reset();
+
+    auto& replacement = dialogue.emplace();
+    REQUIRE(replacement.registerCharacter("alice", "Alice"));
+    REQUIRE(replacement.bindAvatar("alice", &secondPortrait));
+    firstPortrait.release();
+    REQUIRE(replacement.getAvatar("alice") == &secondPortrait);
+    secondPortrait.release();
+    REQUIRE(replacement.getAvatar("alice") == nullptr);
 }
 
 TEST_CASE("dialogue.text.multipleToneRulesPreserveOrderAndOwnedOutput") {

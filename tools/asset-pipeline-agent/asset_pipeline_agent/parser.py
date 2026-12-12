@@ -7,6 +7,8 @@
 from __future__ import annotations
 
 import json
+import logging
+from dataclasses import fields, replace
 from typing import List, Optional
 
 from .models import OpenAIClient, parse_json_block
@@ -28,7 +30,8 @@ _FORMAT_HINTS = {
 
 def _pick_license(text: str, fallback: str) -> str:
     low = text.lower()
-    for code in ALLOWED_LICENSES:
+    # Match the longer identifier before its cc-by prefix.
+    for code in sorted(ALLOWED_LICENSES, key=len, reverse=True):
         for hint in _LICENSE_HINTS[code]:
             if hint in low:
                 return code
@@ -61,7 +64,7 @@ def _extract_ints(text: str) -> List[int]:
     import re
 
     out: List[int] = []
-    for m in re.finditer(r"(\d[\d,]*)", text):
+    for m in re.finditer(r"(?<![A-Za-z0-9_.])(\d[\d,]*)(?![A-Za-z0-9_.])", text):
         try:
             out.append(int(m.group(1).replace(",", "")))
         except ValueError:
@@ -115,6 +118,7 @@ class RequirementParser:
     def parse(self, text: str, request: Optional[AssetRequest] = None) -> AssetRequest:
         """解析需求文本，返回校验后的 AssetRequest（不合规字段就地纠正并记录 tags）。"""
         base = request or AssetRequest()
+        candidate = replace(base)
         if self.client is not None:
             try:
                 prompt = (
@@ -129,17 +133,23 @@ class RequirementParser:
                 raw = self.client.complete([{"role": "user", "content": prompt}])
                 parsed = parse_json_block(raw)
                 if isinstance(parsed, dict):
-                    for k, v in parsed.items():
-                        if hasattr(base, k) and v is not None:
-                            setattr(base, k, v)
-            except Exception:
-                pass
-        req = self._fallback(text, base)
-        # 规范化 + 校验；不合规自动纠正（宁可保守，不引入违规素材）。
-        req.license = _pick_license(text, req.license)
-        req.output_format = _pick_format(text, req.output_format)
-        req.up_axis = _pick_up_axis(text, req.up_axis)
-        req.tags = [t for t in req.tags if isinstance(t, str)]
+                    names = {item.name for item in fields(AssetRequest)}
+                    candidate = replace(base, **{k: v for k, v in parsed.items() if k in names and v is not None})
+                    errors = candidate.validate()
+                    if errors:
+                        raise ValueError("; ".join(errors))
+            except Exception as error:
+                logging.getLogger(__name__).warning("Requirement model rejected; using heuristics: %s", error)
+                candidate = replace(base)
+        req = self._fallback(text, candidate)
+        # _fallback 已统一规范化授权、格式和上轴；这里只处理标签。
+        if isinstance(req.tags, list):
+            req.tags = [t for t in req.tags if isinstance(t, str)]
+        errors = req.validate()
+        if errors:
+            raise ValueError("Invalid asset request: " + "; ".join(errors))
         if "合规" not in req.tags:
             req.tags.append("合规")
-        return req
+        for item in fields(AssetRequest):
+            setattr(base, item.name, getattr(req, item.name))
+        return base

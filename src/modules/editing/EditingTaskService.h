@@ -2,6 +2,7 @@
 #include "common/Export.h"
 
 
+#include "common/LifetimeWitness.h"
 #include "editing/EditingProtocol.h"
 
 #include <atomic>
@@ -70,6 +71,13 @@ public:
     TaskService(const TaskService&)            = delete;
     TaskService& operator=(const TaskService&) = delete;
 
+    /**
+     * @brief Observe this queue's lifetime without retaining the worker.
+     * @return Witness invalidated before queue teardown begins.
+     * @thread Host thread only. Callers synchronize queue destruction with borrowed access.
+     */
+    [[nodiscard]] LifetimeWitness lifetimeWitness() const noexcept;
+
     /** @brief Queue background work and return its stable task identity. */
     [[nodiscard]] Result<TaskId> submit(std::string name, Work work);
     /** @brief Request cooperative cancellation of queued or running work. */
@@ -99,6 +107,7 @@ private:
     std::thread                                                                         worker_;
     bool                                                                                stopping_ = false;
     std::uint64_t                                                                       sequence_ = 0;
+    LifetimeOwner                                                                       lifetime_;
 };
 
 }  // namespace eve::editing

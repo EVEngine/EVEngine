@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <exception>
+#include <functional>
 #include <numeric>
 #include <set>
 
@@ -32,15 +33,20 @@ bool validLocation(const TargetLocation& location, CoordinateSpace space) {
 }
 
 struct CompiledTest {
-    EnvironmentTest           definition;
-    std::size_t               context = 0;
+    std::reference_wrapper<const EnvironmentTest> source;
+    std::size_t                                   context = 0;
     EnvironmentMetricContract contract;
+
+    const EnvironmentTest& definition() const noexcept { return source.get(); }
 };
+
 struct CompiledOption {
-    EnvironmentOption         definition;
-    std::size_t               generatorContext = 0;
+    std::reference_wrapper<const EnvironmentOption> source;
+    std::size_t                                     generatorContext = 0;
     std::vector<CompiledTest> tests;
-    bool                      deferred = false;
+    bool                                            deferred = false;
+
+    const EnvironmentOption& definition() const noexcept { return source.get(); }
 };
 
 Result<std::size_t> contextSlot(const EnvironmentQueryDefinition& definition, const std::string& name) {
@@ -75,14 +81,14 @@ Result<CompiledTest> compileTest(const EnvironmentQueryDefinition& definition, c
         contract.cost                = EnvironmentCost::High;
         contract.requiresLineOfSight = true;
     }
-    return Result<CompiledTest>::success(CompiledTest{test, slot.value(), contract});
+    return Result<CompiledTest>::success(CompiledTest{std::cref(test), slot.value(), contract});
 }
 
 void optimize(CompiledOption& option, EnvironmentRunMode mode) {
     // Population-relative normalization is order-sensitive: retain authored order.
     if (std::any_of(option.tests.begin(), option.tests.end(), [](const auto& test) {
-            return scores(test.definition) &&
-                   test.definition.normalization == EnvironmentNormalization::ActivePopulation;
+            return scores(test.definition()) &&
+                   test.definition().normalization == EnvironmentNormalization::ActivePopulation;
         }))
         return;
     auto begin = option.tests.begin();
@@ -95,8 +101,8 @@ void optimize(CompiledOption& option, EnvironmentRunMode mode) {
         std::stable_sort(begin, end, [](const auto& a, const auto& b) {
             // Preserve authored score accumulation order, including FilterAndScore,
             // so floating-point rounding cannot change a close ranking after optimization.
-            if (scores(a.definition) != scores(b.definition)) return !scores(a.definition);
-            if (scores(a.definition)) return false;
+            if (scores(a.definition()) != scores(b.definition())) return !scores(a.definition());
+            if (scores(a.definition())) return false;
             return a.contract.cost < b.contract.cost;
         });
         begin = end;
@@ -106,7 +112,7 @@ void optimize(CompiledOption& option, EnvironmentRunMode mode) {
         return;
     std::size_t best = noIndex;
     for (std::size_t i = 0; i < option.tests.size(); ++i) {
-        if (option.tests[i].definition.purpose == EnvironmentPurpose::Filter &&
+        if (option.tests[i].definition().purpose == EnvironmentPurpose::Filter &&
             option.tests[i].contract.cost != EnvironmentCost::Low &&
             (best == noIndex || option.tests[i].contract.cost > option.tests[best].contract.cost))
             best = i;
@@ -121,10 +127,10 @@ void optimize(CompiledOption& option, EnvironmentRunMode mode) {
 
 Result<std::vector<EnvironmentItem>> generate(const CompiledOption& option, const EnvironmentRequest& request,
                                               CoordinateSpace space) {
-    const auto& generator = option.definition.generator;
+    const auto& generator = option.definition().generator;
     if (generator.kind == EnvironmentGeneratorKind::Input) {
         if (request.input.size() > generator.maxItems)
-            return invalid<std::vector<EnvironmentItem>>("input exceeds candidate budget", option.definition.id);
+            return invalid<std::vector<EnvironmentItem>>("input exceeds candidate budget", option.definition().id);
         return Result<std::vector<EnvironmentItem>>::success(request.input);
     }
     const auto&  centers   = request.contexts[option.generatorContext].locations;
@@ -132,7 +138,7 @@ Result<std::vector<EnvironmentItem>> generate(const CompiledOption& option, cons
     const double perCenter =
         generator.kind == EnvironmentGeneratorKind::Ring ? double(generator.samples) : sideValue * sideValue;
     if (!std::isfinite(perCenter) || perCenter * double(centers.size()) > generator.maxItems)
-        return invalid<std::vector<EnvironmentItem>>("generated candidate budget exceeded", option.definition.id);
+        return invalid<std::vector<EnvironmentItem>>("generated candidate budget exceeded", option.definition().id);
     std::vector<EnvironmentItem> items;
     items.reserve(static_cast<std::size_t>(perCenter) * centers.size());
     auto append = [&](double x, double y, double z) -> Result<void> {
@@ -172,15 +178,16 @@ struct Measurement {
 };
 Result<Measurement> measure(const CompiledTest& test, const EnvironmentItem& item,
                             std::span<const TargetLocation> contexts, const EnvironmentServices& services) {
+    const auto& definition = test.definition();
     Measurement result;
     std::size_t passed = 0;
     for (const auto& context : contexts) {
         double raw = 0;
-        if (test.definition.metric == EnvironmentMetricKind::Custom) {
-            auto measured = test.definition.custom->measure(item, context, services);
+        if (definition.metric == EnvironmentMetricKind::Custom) {
+            auto measured = definition.custom->measure(item, context, services);
             if (!measured) return Result<Measurement>::failure(measured.status());
             raw = measured.value();
-        } else if (test.definition.metric == EnvironmentMetricKind::LineOfSight) {
+        } else if (definition.metric == EnvironmentMetricKind::LineOfSight) {
             auto visible = services.lineOfSight->get().query(context, item.location);
             if (!visible) return Result<Measurement>::failure(visible.status());
             raw = visible.value().visible ? 1 : 0;
@@ -188,20 +195,20 @@ Result<Measurement> measure(const CompiledTest& test, const EnvironmentItem& ite
             const auto a = position(item.location), b = position(context);
             raw = std::hypot(a.x - b.x, a.y - b.y, a.z - b.z);
         }
-        if (!std::isfinite(raw)) return invalid<Measurement>("metric produced a non-finite value", test.definition.id);
-        if (raw >= test.definition.minimum && raw <= test.definition.maximum) ++passed;
+        if (!std::isfinite(raw)) return invalid<Measurement>("metric produced a non-finite value", definition.id);
+        if (raw >= definition.minimum && raw <= definition.maximum) ++passed;
         ++result.calls;
         if (result.calls == 1)
             result.raw = raw;
-        else if (test.definition.aggregate == EnvironmentAggregate::Minimum)
+        else if (definition.aggregate == EnvironmentAggregate::Minimum)
             result.raw = std::min(result.raw, raw);
-        else if (test.definition.aggregate == EnvironmentAggregate::Maximum)
+        else if (definition.aggregate == EnvironmentAggregate::Maximum)
             result.raw = std::max(result.raw, raw);
         else
             result.raw = std::lerp(result.raw, raw, 1.0 / double(result.calls));
     }
-    result.passed = !filters(test.definition) ||
-                    (test.definition.filterOp == EnvironmentFilterOp::All ? passed == contexts.size() : passed > 0);
+    result.passed = !filters(definition) ||
+                    (definition.filterOp == EnvironmentFilterOp::All ? passed == contexts.size() : passed > 0);
     return Result<Measurement>::success(result);
 }
 
@@ -222,6 +229,7 @@ double utility(const EnvironmentTest& test, double raw, double lower, double upp
 }  // namespace
 
 struct EnvironmentPlanData {
+    // Resolved options and tests refer to this immutable, plan-owned copy.
     EnvironmentQueryDefinition  definition;
     std::vector<CompiledOption> options;
 };
@@ -241,8 +249,9 @@ Result<EnvironmentQueryPlan> EnvironmentQueryPlan::compile(const EnvironmentQuer
     }
     auto plan        = std::make_shared<EnvironmentPlanData>();
     plan->definition = definition;
+    const auto& snapshot = plan->definition;
     names.clear();
-    for (const auto& option : definition.options) {
+    for (const auto& option : snapshot.options) {
         const auto& generator = option.generator;
         if (option.id.empty() || !names.insert(option.id).second || option.tests.size() > 64 ||
             generator.kind > EnvironmentGeneratorKind::Grid || generator.maxItems == 0 ||
@@ -251,23 +260,22 @@ Result<EnvironmentQueryPlan> EnvironmentQueryPlan::compile(const EnvironmentQuer
             generator.samples > itemLimit) {
             return invalid<EnvironmentQueryPlan>("invalid option or generator", option.id);
         }
-        CompiledOption compiled;
-        compiled.definition = option;
+        CompiledOption compiled{std::cref(option), 0, {}, false};
         if (generator.kind != EnvironmentGeneratorKind::Input) {
-            if (definition.space != CoordinateSpace::World2D && definition.space != CoordinateSpace::World3D)
+            if (snapshot.space != CoordinateSpace::World2D && snapshot.space != CoordinateSpace::World3D)
                 return invalid<EnvironmentQueryPlan>("ring/grid generators require world coordinates", option.id);
-            auto slot = contextSlot(definition, generator.context);
+            auto slot = contextSlot(snapshot, generator.context);
             if (!slot) return Result<EnvironmentQueryPlan>::failure(slot.status());
             compiled.generatorContext = slot.value();
         }
         std::set<std::string> testNames;
         for (const auto& test : option.tests) {
             if (!testNames.insert(test.id).second) return invalid<EnvironmentQueryPlan>("duplicate test id", test.id);
-            auto compiledTest = compileTest(definition, test);
+            auto compiledTest = compileTest(snapshot, test);
             if (!compiledTest) return Result<EnvironmentQueryPlan>::failure(compiledTest.status());
             compiled.tests.push_back(std::move(compiledTest).takeValue());
         }
-        if (definition.optimize) optimize(compiled, definition.mode);
+        if (snapshot.optimize) optimize(compiled, snapshot.mode);
         plan->options.push_back(std::move(compiled));
     }
     return Result<EnvironmentQueryPlan>::success(EnvironmentQueryPlan{std::move(plan)});
@@ -337,7 +345,7 @@ Result<EnvironmentQueryResult> EnvironmentQueryInstance::evaluate(const Environm
             if (test.contract.requiresLineOfSight && !services.lineOfSight) {
                 return Result<EnvironmentQueryResult>::failure(
                     Diagnostic::error(DiagnosticCode::Unsupported, "query requires a line-of-sight provider",
-                                      test.definition.id, {}, "sensing"));
+                                      test.definition().id, {}, "sensing"));
             }
         }
         auto generated = generate(option, request_, definition.space);
@@ -346,30 +354,32 @@ Result<EnvironmentQueryResult> EnvironmentQueryInstance::evaluate(const Environm
         std::vector<std::size_t> active(items.size());
         std::iota(active.begin(), active.end(), 0);
         std::vector<double>      totals(items.size(), 0);
-        std::vector<std::size_t> traceIndex(items.size(), noIndex);
+        std::vector<std::size_t> traceIndex;
         if (definition.trace != EnvironmentTraceLevel::None)
-            trace_.stages.push_back({option.definition.id, "generate", 0, items.size(), 0, false});
+            trace_.stages.push_back({option.definition().id, "generate", 0, items.size(), 0, false});
         if (definition.trace == EnvironmentTraceLevel::Detailed) {
+            traceIndex.resize(items.size(), noIndex);
             for (std::size_t i = 0; i < items.size(); ++i) {
                 if (trace_.items.size() >= definition.maxTraceItems) {
                     trace_.truncated = true;
                     break;
                 }
                 traceIndex[i] = trace_.items.size();
-                trace_.items.push_back({option.definition.id, items[i].id, {}, {}});
+                trace_.items.push_back({option.definition().id, items[i].id, {}, {}});
             }
         }
         auto rank = [&](std::size_t a, std::size_t b) {
             if (totals[a] != totals[b]) return totals[a] > totals[b];
             return items[a].id < items[b].id;
         };
+        std::vector<std::pair<std::size_t, Measurement>> measured;
         for (std::size_t ti = 0; ti < option.tests.size() && !active.empty(); ++ti) {
             const auto& compiled = option.tests[ti];
-            const auto& test     = compiled.definition;
+            const auto& test     = compiled.definition();
             const bool  deferred = option.deferred && ti + 1 == option.tests.size();
             if (deferred) std::sort(active.begin(), active.end(), rank);
-            EnvironmentStageTrace stage{option.definition.id, test.id, active.size(), 0, 0, deferred};
-            std::vector<std::pair<std::size_t, Measurement>> measured;
+            EnvironmentStageTrace stage{option.definition().id, test.id, active.size(), 0, 0, deferred};
+            measured.clear();
             measured.reserve(active.size());
             for (auto index : active) {
                 auto measurement =
@@ -409,7 +419,7 @@ Result<EnvironmentQueryResult> EnvironmentQueryInstance::evaluate(const Environm
                         return invalid<EnvironmentQueryResult>("score accumulation overflow", test.id);
                     active.push_back(index);
                 }
-                if (traceIndex[index] != noIndex) {
+                if (!traceIndex.empty() && traceIndex[index] != noIndex) {
                     auto& detail = trace_.items[traceIndex[index]];
                     detail.contributions.push_back(
                         {test.id, value.raw, lower, upper, normalized, weighted, value.passed});
@@ -423,7 +433,7 @@ Result<EnvironmentQueryResult> EnvironmentQueryInstance::evaluate(const Environm
         const auto count = definition.mode == EnvironmentRunMode::Best ? 1u : definition.maxResults;
         if (active.size() > count) active.resize(count);
         EnvironmentQueryResult output;
-        output.option = option.definition.id;
+        output.option = option.definition().id;
         for (auto index : active) output.ranked.push_back({std::move(items[index]), totals[index]});
         return Result<EnvironmentQueryResult>::success(std::move(output));
     }

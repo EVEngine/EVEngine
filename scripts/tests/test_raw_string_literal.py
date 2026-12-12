@@ -28,7 +28,7 @@ def run_cmake(harness: pathlib.Path, out: pathlib.Path) -> None:
         ],
         check=True,
         capture_output=True,
-        text=True,
+        encoding="utf-8",
     )
 
 
@@ -37,11 +37,29 @@ def roundtrip(literal: str) -> str:
     m = re.match(r'^R"([A-Za-z_][A-Za-z0-9_]*)\((.*)\)\1"$', literal, re.S)
     assert m, f"literal is not a valid raw string: {literal!r}"
     delim, content = m.group(1), m.group(2)
+    assert len(delim) <= 16, "C++ raw-string delimiters are limited to 16 characters"
     assert f"){delim}\"" not in content, "terminator leaked into content"
     return content
 
 
 class RawStringLiteralTest(unittest.TestCase):
+    def test_delimiter_limit_is_checked_before_emitting_invalid_cpp(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = pathlib.Path(tmp)
+            harness = directory / "harness.cmake"
+            out = directory / "out.txt"
+            # Exhaust every permitted member of the generator's delimiter family.
+            content = " ".join(')eve' + 'x' * count + '"' for count in range(14))
+            harness.write_text(
+                'include("${RAW_LITERAL}")\n'
+                + f'set(content [====[{content}]====])\n'
+                + 'eve_raw_string_literal(literal "${content}")\n'
+                + 'file(WRITE "${OUT}" "${literal}")\n', encoding="utf-8")
+            with self.assertRaises(subprocess.CalledProcessError) as failure:
+                run_cmake(harness, out)
+            self.assertIn("no raw-string delimiter fits", failure.exception.stderr)
+            self.assertFalse(out.exists())
+
     def test_delimiter_selection_and_roundtrip(self):
         cases = {
             # Plain script: default delimiter.

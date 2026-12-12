@@ -1,10 +1,17 @@
 #include "common/ProfilerQuery.h"
+#include "profiler/Profiler.h"
 
 #include "common/Capability.h"
+#include "common/Exception.h"
 #include "common/GpuTimer.h"
+#include "common/Json.h"
 #include "common/Profile.h"
 
+#include <charconv>
+#include <cmath>
 #include <cstdio>
+#include <iterator>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -13,32 +20,16 @@ namespace {
 
 /** JSON number with a fixed, locale-independent representation. */
 void appendNumber(std::string& out, double value) {
-    char buffer[64];
-    std::snprintf(buffer, sizeof(buffer), "%.4f", value);
-    out += buffer;
+    if (!std::isfinite(value)) throw eve::Exception("Profiler JSON values must be finite.");
+    // Fixed notation needs at most max_exponent10 + 1 integer digits,
+    // a sign, decimal point and four fractional digits.
+    char       buffer[std::numeric_limits<double>::max_exponent10 + 16];
+    const auto converted = std::to_chars(std::begin(buffer), std::end(buffer), value, std::chars_format::fixed, 4);
+    out.append(buffer, converted.ptr);
 }
 
 void appendString(std::string& out, const std::string& value) {
-    out += '"';
-    for (char c : value) {
-        switch (c) {
-            case '"': out += "\\\""; break;
-            case '\\': out += "\\\\"; break;
-            case '\n': out += "\\n"; break;
-            case '\r': out += "\\r"; break;
-            case '\t': out += "\\t"; break;
-            default:
-                if (static_cast<unsigned char>(c) < 0x20) {
-                    char escape[8];
-                    std::snprintf(escape, sizeof(escape), "\\u%04x", static_cast<unsigned>(c));
-                    out += escape;
-                } else {
-                    out += c;
-                }
-                break;
-        }
-    }
-    out += '"';
+    out += eve::json::quoteString(value, eve::json::StringEscapeStyle::UnicodeBackspaceFormFeed);
 }
 
 /**
@@ -134,6 +125,44 @@ public:
 };
 
 }  // namespace
+
+float Profiler::gpuFrameMs() const {
+    const auto* timer = eve::cap::query<eve::service::IGpuTimer>();
+    return timer ? timer->gpuFrameMs() : 0.f;
+}
+
+eve::Result<ProfilerFrameSnapshot> Profiler::captureFrame() const {
+    if (!hasFrame()) {
+        return eve::Result<ProfilerFrameSnapshot>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::NotFound, "No completed profiler frame is available",
+                                   "profiler.frame", {}, "profiler.capture-frame"));
+    }
+    ProfilerFrameSnapshot snapshot;
+    snapshot.sequence   = captureSequence_;
+    snapshot.cpuFrameMs = frameMs_;
+    if (const auto* timer = eve::cap::query<eve::service::IGpuTimer>()) {
+        snapshot.gpuTimingAvailable = timer->gpuTimingAvailable();
+        if (snapshot.gpuTimingAvailable) snapshot.gpuFrameMs = timer->gpuFrameMs();
+    }
+    const auto& samples = eve::prof::Profiler::lastFrame();
+    snapshot.zones.reserve(samples.size());
+    for (const auto& sample : samples) {
+        snapshot.zones.push_back(
+            {sample.module, sample.name, sample.thread, sample.selfMs, sample.totalMs, sample.count, sample.minDepth});
+    }
+    return eve::Result<ProfilerFrameSnapshot>::success(std::move(snapshot));
+}
+
+std::string Profiler::textReport() const {
+    std::string report = eve::prof::Profiler::textReport();
+    const auto* timer  = eve::cap::query<eve::service::IGpuTimer>();
+    if (timer && timer->gpuTimingAvailable()) {
+        char buf[64];
+        std::snprintf(buf, sizeof(buf), "  GPU graphics-queue span (delayed): %.2f ms\n", timer->gpuFrameMs());
+        report += buf;
+    }
+    return report;
+}
 
 void registerProfilerCapabilities() {
     static ProfilerQueryImpl impl;

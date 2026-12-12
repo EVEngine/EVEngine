@@ -1,6 +1,7 @@
 #include "graphics/lighting/editing/LightingTarget.h"
 
 #include <cmath>
+#include <limits>
 #include <utility>
 
 namespace eve::lighting_editing {
@@ -15,6 +16,10 @@ PropertyDescriptor property(const char* path, const char* label, const char* cat
     result.type           = type;
     result.flags          = PropertyFlag::Runtime;
     result.defaultValue   = std::move(defaultValue);
+    if (type == PropertyType::Vec3 || type == PropertyType::Color) {
+        result.numeric.minimum = -std::numeric_limits<float>::max();
+        result.numeric.maximum = std::numeric_limits<float>::max();
+    }
     return result;
 }
 
@@ -103,6 +108,18 @@ const EditorValue* field(const EditorValue& value, const char* key) {
     return found == object->end() ? nullptr : &found->second;
 }
 
+EditorValue runtimeValue(EditorValue value) {
+    const auto useDouble = [](EditorValue& entry) {
+        if (const auto* integer = entry.getIf<std::int64_t>()) entry = static_cast<double>(*integer);
+    };
+    if (auto* components = value.getIf<EditorValue::Array>()) {
+        for (auto& component : *components) useDouble(component);
+    } else {
+        useDouble(value);
+    }
+    return value;
+}
+
 }  // namespace
 
 LightingPropertyTargetBase::LightingPropertyTargetBase(std::string id, std::string targetType, PropertySchema schema)
@@ -141,7 +158,7 @@ Result<void> LightingPropertyTargetBase::applyDomainOperation(const DomainOperat
                                           "Lighting operation requires a known path and value");
     auto valid = validatePropertyValue(*descriptor, *assigned);
     if (!valid.ok()) return valid;
-    values_[*path] = *assigned;
+    values_[*path] = runtimeValue(*assigned);
     bumpRevision();
     widenDirty(0, 0);
     return eve::editing::applied<void>();
@@ -230,7 +247,7 @@ Result<void> LightingPropertyTargetBase::loadSnapshot(const EditorValue& snapsho
                                               "Lighting snapshot contains an unknown property: " + path);
         auto valid = validatePropertyValue(*descriptor, assigned);
         if (!valid.ok()) return valid;
-        candidate[path] = assigned;
+        candidate[path] = runtimeValue(assigned);
     }
     values_ = std::move(candidate);
     bumpRevision();
@@ -255,19 +272,13 @@ std::vector<EditorDiagnostic> Light3DDocumentTarget::validate() const {
     const auto*                   type       = value("light.type")->getIf<std::string>();
     const auto*                   direction  = value("transform.direction")->getIf<EditorValue::Array>();
     const auto*                   castShadow = value("shadow.cast")->getIf<bool>();
-    const auto*                   methodName = value("shadow.method") ? value("shadow.method")->getIf<std::string>()
-                                                                      : nullptr;
-    if (direction && direction->size() == 3) {
-        double lengthSquared = 0.0;
-        for (const EditorValue& component : *direction) {
-            const auto* number = component.getIf<double>();
-            if (number) lengthSquared += *number * *number;
-        }
-        if (lengthSquared <= 1e-12)
-            diagnostics.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument,
-                RuleId("editor.light.zero-direction"), DiagnosticSeverity::Error, "Light direction cannot be zero"));
-    }
-    const std::string method = methodName ? *methodName : "auto";
+    const auto&                   method     = *value("shadow.method")->getIf<std::string>();
+    const double length = std::hypot(*(*direction)[0].getIf<double>(), *(*direction)[1].getIf<double>(),
+                                     *(*direction)[2].getIf<double>());
+    if (length <= 1e-6)
+        diagnostics.push_back(
+            eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument, RuleId("editor.light.zero-direction"),
+                                         DiagnosticSeverity::Error, "Light direction cannot be zero"));
     if (type && castShadow && *castShadow) {
         if (*type == "point" && (method == "auto" || method == "cube"))
             diagnostics.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::Unsupported,

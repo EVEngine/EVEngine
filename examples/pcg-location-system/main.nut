@@ -15,6 +15,7 @@ eve_init = function() {
     pcgLocationCamera.setTarget(0.0, 1.5, -10.0);
     pcgLocationCamera.setAmbient(0.28, 0.32, 0.38);
     pcgLocationCamera.setClipPlanes(0.1, 100.0);
+    pcgLocationCamera.setActive(true);
 
     pcgLocationProfile = eve.LocationProfile();
     local overlook = eve.LocationPose(); overlook.x = 13.0; overlook.y = 8.0; overlook.z = 15.0;
@@ -22,9 +23,11 @@ eve_init = function() {
     local bookmark = eve.LocationBookmark(); bookmark.name = "Overlook";
     bookmark.controller = "FlyingCamera"; bookmark.scene = "PcgLocationDemo";
     bookmark.setCamera(overlook); bookmark.setPlayer(player);
-    assert(pcgLocationProfile.addBookmark(bookmark).ok);
+    local added = pcgLocationProfile.addBookmark(bookmark);
+    if (!added.ok) throw added.status.summary;
     local loaded = pcgLocationProfile.loadBookmark(0);
-    assert(loaded.ok && loaded.value.hasPlayer);
+    if (!loaded.ok) throw loaded.status.summary;
+    if (!loaded.value.hasPlayer) throw "bookmark lost its player pose";
     pcgLocationCamera.setEye(loaded.value.camera.x, loaded.value.camera.y, loaded.value.camera.z);
 
     local cube = gfx.newMeshCube(1.0);
@@ -32,9 +35,14 @@ eve_init = function() {
     addLandmark(cube, -5.0, 1.5, -10.0, 2.4, 5.0, 2.4, 0.20, 0.75, 0.35);
     addLandmark(cube, 0.0, 2.5, -10.0, 3.0, 7.0, 3.0, 0.20, 0.48, 0.95);
     addLandmark(cube, 5.0, 1.0, -10.0, 2.0, 4.0, 2.0, 0.95, 0.48, 0.16);
-    print("PCG_LOCATION_SYSTEM_READY bookmark=Overlook controller=" +
-          pcgLocationProfile.getBookmarkController(0).value + " scene=" +
-          pcgLocationProfile.getBookmarkScene(0).value + "\n");
+    local controller = pcgLocationProfile.getBookmarkController(0);
+    if (!controller.ok) throw controller.status.summary;
+    local scene = pcgLocationProfile.getBookmarkScene(0);
+    if (!scene.ok) throw scene.status.summary;
+    if (controller.value != bookmark.controller || scene.value != bookmark.scene)
+        throw "bookmark controller or scene changed during round trip";
+    print("PCG_LOCATION_SYSTEM_READY bookmark=Overlook controller=" + controller.value +
+          " scene=" + scene.value + "\n");
 };
 
 eve_update = function(dt) {};

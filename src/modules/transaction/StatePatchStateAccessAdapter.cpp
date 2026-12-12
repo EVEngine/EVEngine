@@ -19,20 +19,40 @@ eve::Result<eve::MutationReceipt> failure(eve::DiagnosticCode code, std::string 
         eve::Diagnostic::error(code, std::move(message), std::move(path)));
 }
 
-eve::Result<eve::Value> readJsonValue(const Store& store, std::string_view subject, std::string_view key) {
-    if (!store.has(std::string(subject), std::string(key)))
-        return eve::Result<eve::Value>::failure(
-            eve::Diagnostic::error(eve::DiagnosticCode::NotFound, "state value is absent", "state"));
-    auto parsed = eve::Value::fromJson(store.get(std::string(subject), std::string(key)));
-    if (!parsed) return eve::Result<eve::Value>::failure(parsed.status());
-    return parsed;
+using StoredValue = std::optional<eve::Value>;
+
+eve::Result<StoredValue> readJsonValue(const Store& store, const std::string& subject, const std::string& key) {
+    const std::string json = store.get(subject, key);
+    if (json.empty()) return eve::Result<StoredValue>::success(std::nullopt);
+    auto parsed = eve::Value::fromJson(json);
+    if (!parsed) return eve::Result<StoredValue>::failure(parsed.status());
+    return eve::Result<StoredValue>::success(std::move(parsed).takeValue());
 }
 
-bool numeric(const eve::Value& value, double& output) {
-    auto parsed = eve::readNumericDoubleValue(value);
-    if (!parsed) return false;
-    output = parsed.value();
-    return std::isfinite(output);
+eve::Result<eve::Value> addNumbers(const eve::Value& base, const eve::Value& delta, const std::string& path) {
+    const auto* integerBase  = base.getIf<std::int64_t>();
+    const auto* integerDelta = delta.getIf<std::int64_t>();
+    if (integerBase && integerDelta) {
+        if ((*integerDelta > 0 && *integerBase > std::numeric_limits<std::int64_t>::max() - *integerDelta) ||
+            (*integerDelta < 0 && *integerBase < std::numeric_limits<std::int64_t>::min() - *integerDelta))
+            return eve::Result<eve::Value>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvalidArgument, "AddNumber result exceeds Int64 range", path));
+        return eve::Result<eve::Value>::success(eve::Value::integer(*integerBase + *integerDelta));
+    }
+
+    const auto parsedDelta = eve::readNumericDoubleValue(delta);
+    if (!parsedDelta || !std::isfinite(parsedDelta.value()))
+        return eve::Result<eve::Value>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::InvalidArgument, "AddNumber requires a finite numeric value", path + ".value"));
+    const auto parsedBase = eve::readNumericDoubleValue(base);
+    if (!parsedBase || !std::isfinite(parsedBase.value()))
+        return eve::Result<eve::Value>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::InvalidArgument, "AddNumber cannot add to a non-numeric state value", path));
+    const double total = parsedBase.value() + parsedDelta.value();
+    if (!std::isfinite(total))
+        return eve::Result<eve::Value>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "AddNumber result must be finite", path));
+    return eve::Result<eve::Value>::success(eve::Value(total));
 }
 
 std::string tagKey(std::string_view tag) { return "tag." + std::string(tag); }
@@ -40,18 +60,17 @@ std::string tagKey(std::string_view tag) { return "tag." + std::string(tag); }
 }  // namespace
 
 std::optional<eve::Value> StatePatchStateAdapter::value(std::string_view subject, std::string_view key) const {
-    auto result = readJsonValue(store_, subject, key);
+    auto result = readJsonValue(store_, std::string(subject), std::string(key));
     if (!result) return std::nullopt;
     return std::move(result).takeValue();
 }
 
 std::optional<bool> StatePatchStateAdapter::hasTag(std::string_view subject, std::string_view tag) const {
     if (subject.empty() || tag.empty()) return std::nullopt;
-    const std::string key = tagKey(tag);
-    if (!store_.has(std::string(subject), key)) return false;
-    auto value = readJsonValue(store_, subject, key);
+    const auto value = readJsonValue(store_, std::string(subject), tagKey(tag));
     if (!value) return std::nullopt;
-    const eve::Value& parsed = value.value();
+    if (!value.value()) return false;
+    const eve::Value& parsed = *value.value();
     if (!parsed.isBool()) return std::nullopt;
     return parsed.asBool();
 }
@@ -96,15 +115,6 @@ eve::Result<eve::MutationReceipt> StatePatchStateAdapter::apply(std::span<const 
                 ? tagKey(sourceKey)
                 : sourceKey;
         const Key pendingKey{mutation.subject, key};
-        auto      current = [&]() -> std::optional<eve::Value> {
-            const auto found = pending.find(pendingKey);
-            if (found != pending.end()) return found->second;
-            if (!store_.has(mutation.subject, key)) return std::nullopt;
-            auto existing = readJsonValue(store_, mutation.subject, key);
-            if (!existing) return std::nullopt;
-            return std::move(existing).takeValue();
-        };
-
         bool appended = false;
         switch (mutation.kind) {
             case eve::MutationKind::Set: {
@@ -130,19 +140,14 @@ eve::Result<eve::MutationReceipt> StatePatchStateAdapter::apply(std::span<const 
                 if (appended) pending[pendingKey] = std::nullopt;
                 break;
             case eve::MutationKind::AddNumber: {
-                double delta = 0.0;
-                if (!numeric(mutation.value, delta))
-                    return failure(eve::DiagnosticCode::InvalidArgument, "AddNumber requires a finite numeric value",
-                                   path + ".value");
-                const auto existing = current();
-                double     base     = 0.0;
-                if (existing && !numeric(*existing, base))
-                    return failure(eve::DiagnosticCode::InvalidArgument,
-                                   "AddNumber cannot add to a non-numeric state value", path);
-                const double total = base + delta;
-                if (!std::isfinite(total))
-                    return failure(eve::DiagnosticCode::InvalidArgument, "AddNumber result must be finite", path);
-                const eve::Value result(total);
+                const auto staged   = pending.find(pendingKey);
+                const auto existing = staged != pending.end() ? eve::Result<StoredValue>::success(staged->second)
+                                                              : readJsonValue(store_, mutation.subject, key);
+                if (!existing) return eve::Result<eve::MutationReceipt>::failure(existing.status());
+                const eve::Value zero  = eve::Value::integer(0);
+                const auto       total = addNumbers(existing.value() ? *existing.value() : zero, mutation.value, path);
+                if (!total) return eve::Result<eve::MutationReceipt>::failure(total.status());
+                const eve::Value& result = total.value();
                 auto             json = result.toJson();
                 if (!json)
                     return failure(eve::DiagnosticCode::SerializationError, "AddNumber result cannot be serialized",

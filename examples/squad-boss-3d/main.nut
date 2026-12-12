@@ -9,7 +9,6 @@ dofile("verification.nut");
 
 local simulation = null;
 local accumulator = 0.0;
-local previous = {};
 
 squadObservation <- {
     tick = 0,
@@ -40,13 +39,6 @@ game.verify <- function() {
     squadObservation.tests = "passed";
 };
 
-function sbPressed(key) {
-    local down = keyboard.isDown(key);
-    local was = key in previous ? previous[key] : false;
-    previous[key] <- down;
-    return down && !was;
-}
-
 eve_init <- function() {
     sbPresentationInit();
     game.reset();
@@ -54,16 +46,16 @@ eve_init <- function() {
 };
 
 eve_update <- function(dt) {
-    if (sbPressed("1")) game.balanced();
-    if (sbPressed("2")) game.focus();
-    if (sbPressed("3")) game.protect();
-    if (sbPressed("4")) game.retreat();
-    if (sbPressed("p")) game.toggleAuto();
-    if (sbPressed("r")) game.reset();
-    if (sbPressed("v")) game.verify();
-    if (sbPressed("j")) simulation.activatePlayerSkill(0);
-    if (sbPressed("k")) simulation.activatePlayerSkill(1);
-    if (sbPressed("l")) simulation.activatePlayerSkill(2);
+    if (key_just_pressed("1")) game.balanced();
+    if (key_just_pressed("2")) game.focus();
+    if (key_just_pressed("3")) game.protect();
+    if (key_just_pressed("4")) game.retreat();
+    if (key_just_pressed("p")) game.toggleAuto();
+    if (key_just_pressed("r")) game.reset();
+    if (key_just_pressed("v")) game.verify();
+    if (key_just_pressed("j")) simulation.activatePlayerSkill(0);
+    if (key_just_pressed("k")) simulation.activatePlayerSkill(1);
+    if (key_just_pressed("l")) simulation.activatePlayerSkill(2);
 
     local input = { x = 0.0, z = 0.0, attack = false };
     if (keyboard.isDown("a") || keyboard.isDown("left")) input.x -= 1.0;

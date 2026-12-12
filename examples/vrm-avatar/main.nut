@@ -6,8 +6,6 @@ persist elapsed = 0.0;
 persist expressionIndex = 0;
 persist activeExpressions = ["neutral", "happy", "angry", "sad", "relaxed", "surprised"];
 persist autoPose = true;
-persist previousSpace = false;
-persist previousP = false;
 function checked(result) { if(!result.ok) throw result.status.summary; }
 eve_init = function() {
     ready = false;
@@ -30,10 +28,8 @@ eve_init = function() {
 eve_update = function(dt) {
     if (!ready) return;
     elapsed += dt;
-    local space=keyboard.isDown("space"), p=keyboard.isDown("p");
-    if(space && !previousSpace && activeExpressions.len() > 0) { expressionIndex=(expressionIndex+1)%activeExpressions.len(); avatar.setExpression(activeExpressions[expressionIndex]); }
-    if(p && !previousP) autoPose=!autoPose;
-    previousSpace=space; previousP=p;
+    if(key_just_pressed("space") && activeExpressions.len() > 0) { expressionIndex=(expressionIndex+1)%activeExpressions.len(); avatar.setExpression(activeExpressions[expressionIndex]); }
+    if(key_just_pressed("p")) autoPose=!autoPose;
     if(autoPose) checked(avatar.setHumanoidBoneRotation("head",0.12*sin(elapsed),0.0,0.035*sin(elapsed*0.7)));
     avatar.setLookAtTarget(0.7*sin(elapsed*0.65),1.5,2.0);
     local phase=(elapsed%4.0)-3.7; if(phase<0) phase=-phase;

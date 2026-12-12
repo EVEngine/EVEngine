@@ -1,7 +1,8 @@
 // Place this file under an Editor folder in the source Unity project.
 // It uses only public UnityEditor/UnityEngine APIs and writes no project assets.
-#if UNITY_EDITOR && UNITY_2021_2_OR_NEWER
+#if UNITY_EDITOR && UNITY_2022_2_OR_NEWER
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -24,13 +25,36 @@ public static class ExportEvEngineTerrainDetails
             "Export EVEngine terrain details", Path.GetDirectoryName(sourcePath),
             Path.GetFileName(sourcePath) + ".eve-details", "json");
         if (string.IsNullOrEmpty(destination)) return;
-        File.WriteAllText(destination, Build(terrain.terrainData), new UTF8Encoding(false));
+        string contents = Build(terrain.terrainData);
+        string candidate = destination + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            using (var stream = new FileStream(candidate, FileMode.CreateNew, FileAccess.Write))
+            using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
+                writer.Write(contents);
+            if (File.Exists(destination)) File.Replace(candidate, destination, null);
+            else File.Move(candidate, destination);
+        }
+        finally
+        {
+            if (File.Exists(candidate)) File.Delete(candidate);
+        }
         Debug.Log("EVEngine terrain detail sidecar written: " + destination);
     }
 
     /// <summary>Build a deterministic sidecar without mutating the TerrainData.</summary>
     public static string Build(TerrainData data)
     {
+        if (data == null) throw new ArgumentNullException(nameof(data));
+        DetailPrototype[] prototypes = data.detailPrototypes;
+        var prototypeIds = new string[prototypes.Length];
+        var uniqueIds = new HashSet<string>(StringComparer.Ordinal);
+        for (int layer = 0; layer < prototypes.Length; ++layer)
+        {
+            prototypeIds[layer] = PrototypeId(prototypes[layer]);
+            if (!uniqueIds.Add(prototypeIds[layer]))
+                throw new InvalidOperationException("Terrain detail schema 3 requires a distinct asset for each prototype.");
+        }
         var text = new StringBuilder(1024 * 1024);
         text.Append("{\"schema\":\"eve.unity-terrain-details\",\"schemaVersion\":3,\"wavingGrass\":{");
         text.Append("\"amount\":"); Number(text, data.wavingGrassAmount);
@@ -38,12 +62,11 @@ public static class ExportEvEngineTerrainDetails
         text.Append(",\"strength\":"); Number(text, data.wavingGrassStrength);
         text.Append(",\"tint\":"); ColorValue(text, data.wavingGrassTint);
         text.Append("},\"prototypes\":[");
-        DetailPrototype[] prototypes = data.detailPrototypes;
         for (int layer = 0; layer < prototypes.Length; ++layer)
         {
             if (layer != 0) text.Append(',');
             DetailPrototype prototype = prototypes[layer];
-            string id = PrototypeId(prototype);
+            string id = prototypeIds[layer];
             text.Append("{\"prototype\":"); String(text, id);
             text.Append(",\"renderMode\":"); String(text, prototype.renderMode.ToString());
             text.Append(",\"usePrototypeMesh\":").Append(prototype.usePrototypeMesh ? "true" : "false");
@@ -57,15 +80,12 @@ public static class ExportEvEngineTerrainDetails
             text.Append(",\"density\":"); Number(text, prototype.density);
             text.Append(",\"alignToGround\":"); Number(text, prototype.alignToGround);
             text.Append(",\"positionJitter\":"); Number(text, prototype.positionJitter);
-            text.Append(",\"bendFactor\":"); Number(text, prototype.bendFactor);
+            // Unity 2022.2's obsolete property always returns zero; retain the schema field.
+            text.Append(",\"bendFactor\":0");
             text.Append(",\"healthyColor\":"); ColorValue(text, prototype.healthyColor);
             text.Append(",\"dryColor\":"); ColorValue(text, prototype.dryColor);
-#if UNITY_2022_2_OR_NEWER
             text.Append(",\"holeEdgePadding\":"); Number(text, prototype.holeEdgePadding);
             text.Append(",\"useDensityScaling\":").Append(prototype.useDensityScaling ? "true" : "false");
-#else
-            text.Append(",\"holeEdgePadding\":0,\"useDensityScaling\":true");
-#endif
             text.Append('}');
         }
         text.Append("],\"instances\":[");
@@ -73,7 +93,7 @@ public static class ExportEvEngineTerrainDetails
         int patches = data.detailPatchCount;
         for (int layer = 0; layer < prototypes.Length; ++layer)
         {
-            string id = PrototypeId(prototypes[layer]);
+            string id = prototypeIds[layer];
             for (int patchY = 0; patchY < patches; ++patchY)
             for (int patchX = 0; patchX < patches; ++patchX)
             {
@@ -101,13 +121,13 @@ public static class ExportEvEngineTerrainDetails
 
     private static string PrototypeId(DetailPrototype prototype)
     {
-        UnityEngine.Object source = prototype.prototype != null
+        UnityEngine.Object source = prototype.usePrototypeMesh
             ? (UnityEngine.Object)prototype.prototype : prototype.prototypeTexture;
         string path = source != null ? AssetDatabase.GetAssetPath(source) : string.Empty;
         string guid = string.IsNullOrEmpty(path) ? string.Empty : AssetDatabase.AssetPathToGUID(path);
         if (string.IsNullOrEmpty(guid))
             throw new InvalidOperationException("Every Terrain detail prototype must reference a project asset.");
-        return (prototype.prototype != null ? "unity-guid:" : "unity-texture-guid:") + guid.ToLowerInvariant();
+        return (prototype.usePrototypeMesh ? "unity-guid:" : "unity-texture-guid:") + guid.ToLowerInvariant();
     }
 
     private static void Number(StringBuilder text, float value)

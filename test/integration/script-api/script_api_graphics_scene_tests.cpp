@@ -10,6 +10,7 @@
     "authority",
     "common",
     "devtools",
+    "graphics_editor",
     "map",
     "property_access",
     "rx",
@@ -66,6 +67,7 @@
       "Scene.link.physics2D"
     ],
     "script-binding": [
+      "graphics_editor.reflectionProbeVisualizerObservesProbeLifetime",
       "Scene.script.apiCompleteness",
       "Scene.script.attachRejectsPlainEntity",
       "Scene.script.componentOnMount",
@@ -127,6 +129,7 @@
       "scriptModule.defaultProviderUsesPlatformVirtualFileSystem",
       "scriptModule.dofileInstantiatesImports",
       "scriptModule.instantiationFailureCarriesTheScriptError",
+      "scriptModule.loadAndDependencyFailuresCanBeRetried",
       "scriptModule.rejectsCyclesBeforeExecution",
       "scriptModule.reloadAffectedRebuildsReverseDependencyGenerations",
       "scriptModule.reloadAffectedRollsBackWholeGenerationGroup",
@@ -139,6 +142,8 @@
       "sensing.script.candidateProviderAnswersTheResolver",
       "sensing.script.candidateProviderFailureIsReportedNotSwallowed",
       "sensing.script.candidateProviderSeamIsAbsentWithoutTheModule",
+      "sensing.script.candidateProviderKeepsInFlightGenerationAlive",
+      "sensing.script.candidateCoordinatesAreCheckedBeforeNarrowing",
       "sensing.script.coordinateSpaceSpellingMatchesTheModuleName",
       "sensing.worldHandleAndScriptResultContract",
       "settlementScript.rejectsUnknownKindAndNormalizesSubjectCase",
@@ -516,6 +521,19 @@ TEST_CASE("rx.script.observableBindingContract") {
     )");
         REQUIRE_EQ(out, std::string("12"));
     };
+    SUB_CASE("rx.script.take completes only once including on source completion") {
+        const auto out = runRxSnippet(*sharedVm, R"(
+            result <- "";
+            local s = rx.newSubject();
+            local empty = s.take(0).subscribe3(null, null, function() { result += "empty;"; });
+            local first = s.take(1).subscribe3(function(v) { result += v; }, null,
+                                               function() { result += "done;"; });
+            s.onNext(7);
+            s.onNext(8);
+            s.onCompleted();
+        )");
+        REQUIRE_EQ(out, std::string("empty;7done;"));
+    };
     SUB_CASE("rx.script.replaySubject") {
         std::string out = runRxSnippet(*sharedVm, R"(
         result <- "";
@@ -546,6 +564,43 @@ TEST_CASE("rx.script.fromEvent.pump") {
         rx.pump(ev2);
     )");
     REQUIRE_EQ(out, std::string("AB"));
+}
+
+TEST_CASE("rx.script.event_observers_are_vm_local_and_operator_sources_survive_gc") {
+    ssq::VM first(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(first);
+    runRxSnippet(first, R"(
+        result <- "";
+        local a = rx.fromEvent("quest");
+        local b = rx.fromEvent("quest");
+        pipeline <- a.filter(function(value) { return value == "first"; })
+                     .map(function(value) { return value + ";"; });
+        a = null;
+        collectgarbage();
+        pipeline.subscribe(function(value) { result += value; });
+        b.subscribe(function(value) { result += "[" + value + "]"; });
+        eventQueue <- eve.PlatformEvent();
+    )");
+
+    {
+        ssq::VM second(1024, ssq::Libs::ALL);
+        eve::ModuleManager::expose(second);
+        const auto secondResult = runRxSnippet(second, R"(
+            result <- "";
+            rx.fromEvent("quest").subscribe(function(value) { result += value; });
+            local events = eve.PlatformEvent();
+            events.pushData("quest", "second");
+            rx.pump(events);
+        )");
+        REQUIRE_EQ(secondResult, "second");
+        REQUIRE_EQ(first.find("result").toString(), "");
+    }
+
+    first.run(first.compileSource(R"(
+        eventQueue.pushData("quest", "first");
+        rx.pump(eventQueue);
+    )"));
+    REQUIRE_EQ(first.find("result").toString(), "first;[first]");
 }
 
 TEST_CASE("rx.script.throwingSubscriberIsReported") {
@@ -1807,6 +1862,28 @@ TEST_CASE("schema.module.scriptBinding") {
     REQUIRE(vm.callFunc(vm.findFunc("schemaBindingTest"), vm).toBool());
 }
 
+TEST_CASE("schema.reflection.preservesIntegerAndFractionalAttributeBounds") {
+    eve::schema::SchemaRegistry::clear();
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    vm.run(vm.compileSource(R"(
+        class Measured </ id = "test:measured" /> {
+            </ minimum = 0.25, maximum = 2.5 /> distance = 1.0;
+            </ minimum = 1, maximum = 8 /> count = 4;
+        }
+    )"));
+    eve::schema::Schema facade;
+    REQUIRE(facade.registerFromClass(vm.find("Measured")).ok());
+    const auto* schema = eve::schema::SchemaRegistry::find("test:measured");
+    REQUIRE(schema != nullptr);
+    REQUIRE_EQ(schema->fields.size(), size_t{2});
+    for (const auto& field : schema->fields) {
+        REQUIRE(field.minimum.has_value());
+        REQUIRE(field.maximum.has_value());
+        REQUIRE_EQ(*field.minimum, field.name == "distance" ? .25 : 1.);
+        REQUIRE_EQ(*field.maximum, field.name == "distance" ? 2.5 : 8.);
+    }
+}
+
 TEST_CASE("schema.module.reflectFromClass") {
     SchemaRegistry::clear();
     ssq::VM vm(1024, ssq::Libs::ALL);
@@ -2334,10 +2411,22 @@ TEST_CASE("scriptConfig.allowGlobalsAbsentKeepsDofile") {
 // Contract section: script module
 #include "PrivateTestScope.h"
 
+#include <functional>
 #include <limits>
+#include <memory>
+#include <stdexcept>
 #include <unordered_map>
 #include "common/ServiceInterfaces.h"
+#include "editing/EditingTargetOperations.h"
+#include "editor/EditorSession.h"
+#include "editor/EditorTargetCoordinator.h"
 #include "filesystem/physfs/FileApi.h"
+#include "map/level/editing/Brush.h"
+#include "map/level/editing/EditorHistory.h"
+#include "map/level/editing/FieldTargets.h"
+#include "map/level/editing/TileBuffer.h"
+#include "map/level/editor/LevelEditorModule.h"
+#include "map/level/editor/LevelEditorScriptObjects.h"
 #include "property_access/PropertyAccess.h"
 #include "property_access/squirrel/ReflectedPropertyModel.h"
 // script_module.cpp
@@ -2577,6 +2666,34 @@ TEST_CASE("scriptModule.instantiationFailureCarriesTheScriptError") {
     REQUIRE(message.find("module body exploded") != std::string::npos);
 }
 
+TEST_CASE("scriptModule.loadAndDependencyFailuresCanBeRetried") {
+    Runtime runtime(512, ssq::Libs::ALL);
+    auto    provider = std::make_shared<MemoryModuleProvider>();
+    provider->sources["mem:/parent.nut"] =
+        "import { VALUE } from \"mem:/leaf.nut\"\nexport function answer() { return VALUE; }\n";
+    runtime.scriptModules().registerProvider(provider, 100);
+    const auto run = [&] {
+        runtime.runSource("import { answer } from \"mem:/parent.nut\"\nretry_result <- answer()\n", "game:/retry.nut");
+    };
+    const auto failure = [&]() -> std::string {
+        try {
+            run();
+        } catch (const std::exception& error) {
+            return error.what();
+        }
+        return {};
+    };
+
+    REQUIRE(failure().find("missing memory module: mem:/leaf.nut") != std::string::npos);
+    provider->sources["mem:/leaf.nut"] =
+        "if (!::allow_retry) throw \"retry leaf is blocked\";\nexport const VALUE = 42\n";
+    runtime.runSource("allow_retry <- false\n", "game:/setup-retry.nut");
+    REQUIRE(failure().find("retry leaf is blocked") != std::string::npos);
+    runtime.runSource("allow_retry = true\n", "game:/allow-retry.nut");
+    run();
+    REQUIRE_EQ(runtime.vm().get<int64_t>("retry_result"), int64_t(42));
+}
+
 TEST_CASE("scriptModule.dofileInstantiatesImports") {
     cap::detail::clearAllRaw();
     VirtualFileSystem filesystem;
@@ -2803,6 +2920,421 @@ TEST_CASE("property_access.script_validation_matches_shared_contract") {
     CHECK(!runtimeArity.ok());
     CHECK_EQ(writeRule(sharedArity), std::string("property_access.property.arity"));
     CHECK_EQ(writeRule(runtimeArity), std::string("property_access.script.arity"));
+}
+namespace {
+template <class T>
+struct LevelReleaseProbe {
+    static inline thread_local int           count    = 0;
+    static inline thread_local SQRELEASEHOOK original = nullptr;
+    static SQInteger                         release(SQUserPointer pointer, SQInteger size) noexcept {
+        ++count;
+        return original(pointer, size);
+    }
+    static bool watch(const ssq::Object& object) {
+        auto vm = object.getHandle();
+        sq_pushobject(vm, object.getRaw());
+        original = sq_getreleasehook(vm, -1);
+        if (original) sq_setreleasehook(vm, -1, &release);
+        sq_pop(vm, 1);
+        return original != nullptr;
+    }
+};
+using LevelScriptBuffer = eve::level_editor::detail::ScriptTileBuffer;
+using LevelScriptTarget = eve::level_editor::detail::ScriptTileTarget;
+}  // namespace
+
+TEST_CASE("levelEditor.scriptFactoriesRejectDirectNullConstruction") {
+    using namespace eve::level_editing;
+    LevelReleaseProbe<LevelScriptBuffer>::count = 0;
+    LevelReleaseProbe<LevelScriptTarget>::count = 0;
+    LevelReleaseProbe<Brush>::count             = 0;
+    LevelReleaseProbe<EditorHistory>::count     = 0;
+    ssq::VM vm(512, ssq::Libs::ALL);
+    auto    types = vm.addTable("levelTypes");
+    eve::level_editor::LevelEditorModule::expose(types);
+    vm.addFunc("watchBuffer", &LevelReleaseProbe<LevelScriptBuffer>::watch);
+    vm.addFunc("watchTarget", &LevelReleaseProbe<LevelScriptTarget>::watch);
+    vm.addFunc("watchBrush", &LevelReleaseProbe<Brush>::watch);
+    vm.addFunc("watchHistory", &LevelReleaseProbe<EditorHistory>::watch);
+    vm.run(vm.compileSource(R"(
+        local rejected = 0;
+        foreach (kind in [levelTypes.TileBuffer, levelTypes.Brush, levelTypes.EditorHistory,
+                          levelTypes.TileBufferTarget]) {
+            try { kind(); } catch (error) { rejected++; }
+        }
+        if (rejected != 4) throw "direct constructors must reject";
+        local module = levelTypes.LevelEditorModule();
+        local buffer = module.newTileBuffer(2, 3);
+        local brush = module.newBrush();
+        local history = module.newHistory();
+        local target = module.createTarget("tiles", buffer);
+        assert(watchBuffer(buffer) && watchTarget(target) && watchBrush(brush) && watchHistory(history));
+        if (buffer.getWidth() != 2 || target.getHeight() != 3) throw "factory lost native object";
+        brush.setTile(7);
+        assert(brush.paintAt(buffer, 0, 0) == 1);
+        assert(target.readInt(0, 0) == 7);
+        history.beginGroup("paint");
+        history.recordTile(0, 0, 0, 7);
+        history.endGroup();
+        assert(history.undo() && history.applyLastToBuffer(buffer));
+        assert(target.readInt(0, 0) == 0);
+        _level_factory_ok <- true;
+    )"));
+    sq_collectgarbage(vm.getHandle());
+    REQUIRE(vm.get<bool>("_level_factory_ok"));
+    REQUIRE_EQ(LevelReleaseProbe<LevelScriptBuffer>::count, 1);
+    REQUIRE_EQ(LevelReleaseProbe<LevelScriptTarget>::count, 1);
+    REQUIRE_EQ(LevelReleaseProbe<Brush>::count, 1);
+    REQUIRE_EQ(LevelReleaseProbe<EditorHistory>::count, 1);
+}
+
+TEST_CASE("levelEditor.scriptOwnersSurviveGcInEitherOrderAndVmShutdown") {
+    using namespace eve::level_editing;
+    eve::editor::EditorSession      session;
+    std::weak_ptr<TileBuffer>       buffer;
+    std::weak_ptr<TileBufferTarget> target;
+    {
+        ssq::VM vm(512, ssq::Libs::ALL);
+        auto    types = vm.addTable("levelTypes");
+        eve::level_editor::LevelEditorModule::expose(types);
+        vm.addClass("LevelTestSession", ssq::Class::Ctor<eve::editor::EditorSession()>());
+        vm.addFunc("nativeSession", [&] { return &session; });
+        vm.addFunc("observeBuffer", [&](LevelScriptBuffer* object) { buffer = object->value; });
+        vm.addFunc("observeTarget", [&](LevelScriptTarget* object) { target = object->value; });
+        vm.run(vm.compileSource(R"(
+            module <- levelTypes.LevelEditorModule();
+            buffer <- module.newTileBuffer(2, 3);
+            target <- module.createTarget("tiles", buffer);
+            observeBuffer(buffer); observeTarget(target);
+            buffer.setGid(0, 0, 9);
+            module.bind(nativeSession(), target);
+            buffer = null;
+            collectgarbage();
+            assert(target.readInt(0, 0) == 9);
+            target = null;
+            collectgarbage();
+        )"));
+        REQUIRE(!buffer.expired());
+        REQUIRE(!target.expired());
+        REQUIRE_EQ(target.lock()->readInt(0, 0), 9);
+        session.clearTarget();
+        REQUIRE(buffer.expired());
+        REQUIRE(target.expired());
+
+        vm.run(vm.compileSource(R"(
+            buffer = module.newTileBuffer(4, 5);
+            target = module.createTarget("target-first", buffer);
+            observeBuffer(buffer); observeTarget(target);
+            target = null;
+            collectgarbage();
+            assert(buffer.getWidth() == 4);
+        )"));
+        REQUIRE(target.expired());
+        REQUIRE(!buffer.expired());
+        vm.run(vm.compileSource("buffer = null; collectgarbage();"));
+        REQUIRE(buffer.expired());
+
+        vm.run(vm.compileSource(R"(
+            buffer = module.newTileBuffer(6, 7);
+            target = module.createTarget("vm-first", buffer);
+            observeBuffer(buffer); observeTarget(target);
+            module.bind(nativeSession(), target);
+        )"));
+    }
+    REQUIRE(!buffer.expired());
+    REQUIRE(!target.expired());
+    REQUIRE_EQ(target.lock()->height(), 7);
+    session.clearTarget();
+    REQUIRE(buffer.expired());
+    REQUIRE(target.expired());
+}
+
+TEST_CASE("levelEditor.sessionDestroyedBeforeScriptOwners") {
+    auto                                                session = std::make_unique<eve::editor::EditorSession>();
+    std::weak_ptr<eve::level_editing::TileBufferTarget> target;
+    ssq::VM                                             vm(512, ssq::Libs::ALL);
+    auto                                                types = vm.addTable("levelTypes");
+    eve::level_editor::LevelEditorModule::expose(types);
+    vm.addClass("LevelTestSession", ssq::Class::Ctor<eve::editor::EditorSession()>());
+    vm.addFunc("nativeSession", [&] { return session.get(); });
+    vm.addFunc("observeTarget", [&](LevelScriptTarget* object) { target = object->value; });
+    vm.run(vm.compileSource(R"(
+        local module = levelTypes.LevelEditorModule();
+        target <- module.createTarget("session-first", module.newTileBuffer(3, 4));
+        observeTarget(target);
+        module.bind(nativeSession(), target);
+    )"));
+    session.reset();
+    REQUIRE(!target.expired());
+    vm.run(vm.compileSource("assert(target.getWidth() == 3); target = null; collectgarbage();"));
+    REQUIRE(target.expired());
+}
+
+namespace {
+class LevelRollbackProbe final : public eve::editor::IEditCommand {
+public:
+    LevelRollbackProbe(bool& fail, std::weak_ptr<eve::editing::IEditableTarget> target, bool& destroyedWhileAlive)
+        : fail_(fail), target_(std::move(target)), destroyedWhileAlive_(destroyedWhileAlive) {}
+    ~LevelRollbackProbe() override { destroyedWhileAlive_ = !target_.expired(); }
+    const std::string& name() const override { return name_; }
+    bool               apply() override { return true; }
+    void               revert() override {
+        if (fail_) throw std::runtime_error("injected rollback failure");
+    }
+    eve::editor::EditRegion dirtyRegion() const override { return {}; }
+
+private:
+    std::string                                  name_ = "lifetime rollback probe";
+    bool&                                        fail_;
+    std::weak_ptr<eve::editing::IEditableTarget> target_;
+    bool&                                        destroyedWhileAlive_;
+};
+
+class LevelTrackedProbe final : public eve::editing::EditableTargetState, public eve::editing::IDomainOperationTarget {
+public:
+    eve::editing::TargetId     targetId() const override { return eve::editing::TargetId("tracked"); }
+    eve::editing::Result<void> applyDomainOperation(const eve::editing::DomainOperation&) override {
+        return eve::editing::noOp();
+    }
+};
+}  // namespace
+
+TEST_CASE("levelEditor.ownedBindingRejectsFailedRollbackAndPreservesOwner") {
+    using namespace eve::editor;
+    auto                                         buffer = std::make_shared<eve::level_editing::TileBuffer>(2, 2);
+    LevelScriptTarget                            original("original", buffer);
+    LevelScriptTarget                            replacement("replacement", buffer);
+    std::weak_ptr<eve::editing::IEditableTarget> originalLifetime    = original.value;
+    bool                                         fail                = true;
+    bool                                         destroyedWhileAlive = false;
+    EditorCommandService                         commands;
+    CommandDescriptor                            descriptor;
+    descriptor.id          = eve::editor::CommandId("level.lifetime.plan");
+    descriptor.ownerModule = "level-lifetime-test";
+    REQUIRE(commands
+                .registerPlannedCommand(
+                    descriptor, [](const CommandRequest&) { return eve::editing::applied<CommandPlan>(CommandPlan{}); },
+                    [](const CommandRequest&, const CommandPlan&) {
+                        return eve::editing::applied<TransactionReceipt>(TransactionReceipt{});
+                    })
+                .ok());
+    EditorSession session;
+    session.bindCommandService(commands);
+    REQUIRE(session.bindOwnedTarget(original.value).ok());
+    auto plan = session.retainPlan(descriptor.id);
+    REQUIRE(plan.ok());
+    original.value.reset();
+    const auto context = session.contextSnapshot();
+    REQUIRE(session.transactions().beginTransaction("pending").ok());
+    REQUIRE(session.transactions()
+                .append(std::make_unique<LevelRollbackProbe>(fail, originalLifetime, destroyedWhileAlive))
+                .ok());
+    auto rejected = session.bindOwnedTarget(replacement.value);
+    REQUIRE(!rejected.ok());
+    REQUIRE(!originalLifetime.expired());
+    REQUIRE(session.transactions().isActive());
+    REQUIRE_EQ(session.contextSnapshot().targetGeneration, context.targetGeneration);
+    REQUIRE_EQ(session.boundTargetId().value(), "original");
+    bool threw = false;
+    try {
+        session.bindTarget(*replacement.value);
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+    REQUIRE(threw);
+    threw = false;
+    try {
+        session.clearTarget();
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+    REQUIRE(threw);
+    REQUIRE(!originalLifetime.expired());
+    REQUIRE(session.cancelRetainedPlan(plan.value()).ok());
+    auto nextPlan = session.retainPlan(descriptor.id);
+    REQUIRE(nextPlan.ok());
+    auto                    tracked = std::make_shared<LevelTrackedProbe>();
+    EditorTargetCoordinator coordinator(commands);
+    REQUIRE(coordinator.registerTarget(*tracked).ok());
+    auto trackedRejected = coordinator.bind(session, tracked->targetId());
+    REQUIRE(!trackedRejected.ok());
+    REQUIRE_EQ(session.boundTargetId().value(), "original");
+    fail = false;
+    REQUIRE(session.bindOwnedTarget(replacement.value).ok());
+    REQUIRE(destroyedWhileAlive);
+    REQUIRE(originalLifetime.expired());
+    REQUIRE(!session.transactions().isActive());
+    auto clearedPlan = session.cancelRetainedPlan(nextPlan.value());
+    REQUIRE(!clearedPlan.ok());
+    std::weak_ptr<eve::editing::IEditableTarget> replacementLifetime = replacement.value;
+    replacement.value.reset();
+    eve::level_editing::TileBufferTarget borrowed("borrowed", buffer.get());
+    session.bindTarget(borrowed);
+    REQUIRE(replacementLifetime.expired());
+    REQUIRE(session.target() == &borrowed);
+    LevelScriptTarget again("owned-again", buffer);
+    REQUIRE(session.bindOwnedTarget(again.value).ok());
+    REQUIRE_EQ(session.boundTargetId().value(), "owned-again");
+    REQUIRE(session.bindOwnedTarget(nullptr).ok());
+    REQUIRE(session.target() == nullptr);
+}
+
+TEST_CASE("levelEditor.sessionDestructionKeepsFailedCommandsTargetAlive") {
+    bool                                         fail                = true;
+    bool                                         destroyedWhileAlive = false;
+    std::weak_ptr<eve::editing::IEditableTarget> lifetime;
+    {
+        auto              buffer = std::make_shared<eve::level_editing::TileBuffer>(1, 1);
+        LevelScriptTarget owner("owned", buffer);
+        lifetime = owner.value;
+        eve::editor::EditorSession session;
+        REQUIRE(session.bindOwnedTarget(owner.value).ok());
+        owner.value.reset();
+        REQUIRE(session.transactions().beginTransaction("pending").ok());
+        REQUIRE(session.transactions()
+                    .append(std::make_unique<LevelRollbackProbe>(fail, lifetime, destroyedWhileAlive))
+                    .ok());
+    }
+    REQUIRE(destroyedWhileAlive);
+    REQUIRE(lifetime.expired());
+}
+
+TEST_CASE("levelEditor.trackedUnregisterRetainsEntryAfterLaterSessionRollbackFailure") {
+    using namespace eve::editor;
+    EditorCommandService    commands;
+    auto                    target = std::make_shared<LevelTrackedProbe>();
+    EditorTargetCoordinator coordinator(commands);
+    REQUIRE(coordinator.registerTarget(*target).ok());
+    EditorSession a, b;
+    // Coordinator sessions use std::map pointer order; put the failing session second.
+    auto* first  = std::less<EditorSession*>{}(&a, &b) ? &a : &b;
+    auto* second = first == &a ? &b : &a;
+    REQUIRE(coordinator.bind(*first, target->targetId()).ok());
+    REQUIRE(coordinator.bind(*second, target->targetId()).ok());
+    const auto generation          = second->contextSnapshot().targetGeneration;
+    bool       fail                = true;
+    bool       destroyedWhileAlive = false;
+    REQUIRE(second->transactions().beginTransaction("pending").ok());
+    REQUIRE(
+        second->transactions().append(std::make_unique<LevelRollbackProbe>(fail, target, destroyedWhileAlive)).ok());
+    auto rejected = coordinator.unregisterTarget(target->targetId());
+    REQUIRE(!rejected.ok());
+    REQUIRE(first->target() == nullptr);
+    REQUIRE(second->target() == target.get());
+    REQUIRE_EQ(second->contextSnapshot().targetGeneration, generation);
+    REQUIRE_EQ(coordinator.targets().size(), 1U);
+    fail = false;
+    REQUIRE(coordinator.unregisterTarget(target->targetId()).ok());
+    REQUIRE(destroyedWhileAlive);
+    REQUIRE(second->target() == nullptr);
+    REQUIRE(coordinator.targets().empty());
+}
+
+TEST_CASE("levelEditor.failedTrackedSessionDestructionDetachesCoordinator") {
+    using namespace eve::editor;
+    EditorCommandService    commands;
+    auto                    target = std::make_shared<LevelTrackedProbe>();
+    EditorTargetCoordinator coordinator(commands);
+    REQUIRE(coordinator.registerTarget(*target).ok());
+    bool fail                = true;
+    bool destroyedWhileAlive = false;
+    {
+        EditorSession session;
+        REQUIRE(coordinator.bind(session, target->targetId()).ok());
+        REQUIRE(session.transactions().beginTransaction("pending").ok());
+        REQUIRE(session.transactions()
+                    .append(std::make_unique<LevelRollbackProbe>(fail, target, destroyedWhileAlive))
+                    .ok());
+    }
+    REQUIRE(destroyedWhileAlive);
+    REQUIRE(coordinator.unregisterTarget(target->targetId()).ok());
+    REQUIRE(coordinator.targets().empty());
+}
+
+TEST_CASE("levelEditor.throwingTargetIdentityPreservesPreviousBinding") {
+    class ThrowingIdentityTarget final : public eve::editing::EditableTargetState {
+    public:
+        eve::editing::TargetId targetId() const override { throw std::runtime_error("injected identity failure"); }
+    };
+    eve::editor::EditorSession                   session;
+    auto                                         buffer = std::make_shared<eve::level_editing::TileBuffer>(1, 1);
+    LevelScriptTarget                            original("original", buffer);
+    std::weak_ptr<eve::editing::IEditableTarget> lifetime = original.value;
+    REQUIRE(session.bindOwnedTarget(original.value).ok());
+    const auto generation = session.contextSnapshot().targetGeneration;
+    original.value.reset();
+    auto invalid  = std::make_shared<ThrowingIdentityTarget>();
+    auto rejected = session.bindOwnedTarget(invalid);
+    REQUIRE(!rejected.ok());
+    bool threw = false;
+    try {
+        session.bindTarget(*invalid);
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+    REQUIRE(threw);
+    REQUIRE(!lifetime.expired());
+    REQUIRE_EQ(session.boundTargetId().value(), "original");
+    REQUIRE_EQ(session.contextSnapshot().targetGeneration, generation);
+    // A same-target borrowed binding is legal only with an independently retained owner.
+    auto callerOwner = lifetime.lock();
+    REQUIRE(callerOwner.get() != nullptr);
+    session.bindTarget(*callerOwner);
+    REQUIRE(session.target() == callerOwner.get());
+    session.clearTarget();
+    callerOwner.reset();
+    REQUIRE(lifetime.expired());
+}
+
+TEST_CASE("property_access.rejects_invalid_container_input_before_mutation") {
+    Runtime runtime(512, ssq::Libs::ALL);
+    runtime.initialize();
+    runtime.runSource(kModelScript, "property_access.nut");
+    ssq::Object            hero = runtime.createInstance("ModelHero");
+    ReflectedPropertyModel model(runtime, hero);
+    const auto             tags          = model.read("tags");
+    const auto             stats         = model.read("stats");
+    const auto             revision      = model.revision();
+    int                    notifications = 0;
+    auto                   subscription  = model.subscribe([&](const PropertyChange&) { ++notifications; });
+    auto invalidArray = model.write("tags", Value(Value::Array{Value("changed"), Value(Value::Array{})}));
+    REQUIRE(!invalidArray.ok());
+    REQUIRE(model.read("tags") == tags);
+    auto invalidMap = model.write("stats", Value(Value::Object{{"new", Value(Value::Object{})}}));
+    REQUIRE(!invalidMap.ok());
+    REQUIRE(model.read("stats") == stats);
+    REQUIRE_EQ(model.revision(), revision);
+    REQUIRE_EQ(notifications, 0);
+    model.refresh();
+    REQUIRE_EQ(notifications, 0);
+}
+
+TEST_CASE("property_access.refresh_survives_schema_rebuild_and_owner_destruction") {
+    Runtime runtime(512, ssq::Libs::ALL);
+    runtime.initialize();
+    runtime.runSource(kModelScript, "property_access.nut");
+    ssq::Object    hero         = runtime.createInstance("ModelHero");
+    auto           model        = std::make_unique<ReflectedPropertyModel>(runtime, hero);
+    bool           rebuilt      = false;
+    auto           subscription = model->subscribe([&](const PropertyChange&) {
+        if (!rebuilt) {
+            rebuilt = true;
+            model->rebuildSchema();
+        }
+    });
+    ReflectedValue changed;
+    changed.kind     = ReflectedValueKind::Float;
+    changed.floating = 33.0;
+    REQUIRE(runtime.writeProperty(hero, "hp", changed));
+    model->refresh();
+    REQUIRE(rebuilt);
+    REQUIRE(model->read("hp").has_value());
+    subscription.dispose();
+    auto destroy     = model->subscribe([&](const PropertyChange&) { model.reset(); });
+    changed.floating = 44.0;
+    REQUIRE(runtime.writeProperty(hero, "hp", changed));
+    model->refresh();
+    REQUIRE(!model);
 }
 }  // namespace test_script_module
 
@@ -3844,6 +4376,8 @@ TEST_CASE("squirrel_binding.call_arguments_and_stack_contract") {
 #include "PrivateTestScope.h"
 
 #include "StatePatchTestSupport.h"
+#include "common/Capability.h"
+#include "common/StateAccess.h"
 // statepatch.cpp
 namespace test_statepatch {
 using namespace eve::statepatch;
@@ -3879,6 +4413,71 @@ TEST_CASE("statepatch.script.batchConflictQueryAndSnapshot") {
         }
     )"));
     CHECK_EQ(vm.find("result").toString(), std::string("3"));
+}
+
+TEST_CASE("statepatch.script.observations_survive_clear_restore_and_release") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        function value(r) {
+            if (!r.ok) throw r.status.summary;
+            return ("value" in r) ? r.value : null;
+        }
+        local store = value(eve.StatePatch().newStore());
+        local batch = value(store.newBatch());
+        value(batch.set("actor", "health", "5"));
+        value(store.commit(batch));
+        local event = store.eventAt(0);
+        local success = batch.result();
+        local snapshot = store.snapshotJson();
+        store.clearEvents();
+        if (store.eventAt(0) != null) throw "event log was not cleared";
+
+        batch.clear();
+        value(batch.setExpected("actor", "health", "4", "1"));
+        if (store.commit(batch).ok) throw "expected a conflict";
+        local rejected = batch.result();
+        local error = rejected.errorAt(0);
+        if (rejected.errorAt(1) != null) throw "unexpected error";
+        batch.clear();
+        value(store.restoreJson(snapshot));
+        if (!batch.isStale() || batch.result() != null) throw "old batch survived restore";
+        value(store.release());
+        if (store.eventAt(0) != null) throw "released store returned an event";
+
+        observationsPreserved <- event.getKey() == "health" && event.getNewJson() == "5" &&
+            success.isSuccess() && success.getChangedCount() == 1 && !rejected.isSuccess() &&
+            rejected.errorAt(0).getKey() == "health" && error.getCode() == "conflict";
+    )"));
+    REQUIRE(vm.find("observationsPreserved").toBool());
+}
+
+TEST_CASE("statepatch.script.store_lifecycle_unregisters_both_state_access_faces") {
+    const auto queryCount    = eve::cap::listenerCount<eve::IStateQuery>();
+    const auto mutationCount = eve::cap::listenerCount<eve::IStateMutation>();
+    {
+        ssq::VM vm(1024, ssq::Libs::ALL);
+        eve::ModuleManager::expose(vm);
+        vm.run(vm.compileSource(R"(
+            local module = eve.StatePatch();
+            local firstResult = module.newStore();
+            local secondResult = module.newStore();
+            if (!firstResult.ok || !secondResult.ok) throw "could not create both stores";
+            first <- firstResult.value;
+            second <- secondResult.value;
+        )"));
+        REQUIRE_EQ(eve::cap::listenerCount<eve::IStateQuery>(), queryCount + 2);
+        REQUIRE_EQ(eve::cap::listenerCount<eve::IStateMutation>(), mutationCount + 2);
+
+        vm.run(vm.compileSource(R"(
+            if (!first.release().ok) throw "first release failed";
+            if (first.release().ok) throw "duplicate release succeeded";
+        )"));
+        REQUIRE_EQ(eve::cap::listenerCount<eve::IStateQuery>(), queryCount + 1);
+        REQUIRE_EQ(eve::cap::listenerCount<eve::IStateMutation>(), mutationCount + 1);
+    }
+    REQUIRE_EQ(eve::cap::listenerCount<eve::IStateQuery>(), queryCount);
+    REQUIRE_EQ(eve::cap::listenerCount<eve::IStateMutation>(), mutationCount);
 }
 }  // namespace test_statepatch
 
@@ -5800,6 +6399,45 @@ TEST_CASE_FIXTURE(ScriptSensingProviderTest, "sensing.script.candidateProviderAn
     REQUIRE_EQ(static_cast<int>(absent.code()), static_cast<int>(StatusCode::Unsupported));
 }
 
+TEST_CASE_FIXTURE(ScriptSensingProviderTest, "sensing.script.target_counts_and_orders_unique_subjects") {
+    declareScriptSensingCandidateSeam();
+    vm.run(vm.compileSource(R"SQ(
+        onlyDuplicate <- false;
+        repeatedProvider <- class {
+            function queryCandidates(query) {
+                local b={subject="00000000-0000-7000-8000-000000000004", location={space="world2d",x=4.0,y=0.0}};
+                local aFar={subject="00000000-0000-7000-8000-000000000002", location={space="world2d",x=3.0,y=0.0}};
+                local aNear={subject="00000000-0000-7000-8000-000000000002", location={space="world2d",x=1.0,y=0.0}};
+                local c={subject="00000000-0000-7000-8000-000000000003", location={space="world2d",x=4.0,y=0.0}};
+                return onlyDuplicate ? [aFar,aNear] : [b,aFar,aNear,c];
+            }
+        }();
+    )SQ"));
+    REQUIRE(publish("test.sensing.repeated", "repeatedProvider").find("ok").toBool());
+    auto query          = minimalWorldQuery(_ZEROERR_TEST_CONTEXT);
+    query.spec.minCount = 2;
+    query.spec.maxCount = 3;
+    const auto a        = subject(_ZEROERR_TEST_CONTEXT, "00000000-0000-7000-8000-000000000002");
+    const auto b        = subject(_ZEROERR_TEST_CONTEXT, "00000000-0000-7000-8000-000000000004");
+    const auto c        = subject(_ZEROERR_TEST_CONTEXT, "00000000-0000-7000-8000-000000000003");
+    const auto strict   = TargetingResolver{}.resolve(query);
+    REQUIRE(strict.ok());
+    const auto ordered = strict.value().subjects();
+    REQUIRE_EQ(ordered.size(), std::size_t{3});
+    REQUIRE(ordered[0] == b && ordered[1] == a && ordered[2] == c);
+
+    query.spec.countPolicy = CountPolicy::TruncateToMax;
+    query.spec.maxCount    = 2;
+    const auto truncated   = TargetingResolver{}.resolve(query);
+    REQUIRE(truncated.ok());
+    const auto nearest = truncated.value().subjects();
+    REQUIRE_EQ(nearest.size(), std::size_t{2});
+    REQUIRE(nearest[0] == a && nearest[1] == c);
+    vm.run(vm.compileSource("onlyDuplicate = true;"));
+    REQUIRE(!TargetingResolver{}.resolve(query).ok());
+    unload(_ZEROERR_TEST_CONTEXT, "test.sensing.repeated");
+}
+
 TEST_CASE_FIXTURE(ScriptSensingProviderTest, "sensing.script.candidateProviderSeamIsAbsentWithoutTheModule") {
     // 没有声明接缝时，发布被明确拒绝；resolver 报 Unsupported，而不是"绑了但不响"。
     REQUIRE(!ScriptProviderRegistry::instance().hasCapabilitySeam(ISensingCandidateProvider::capabilityName));
@@ -5867,6 +6505,98 @@ TEST_CASE_FIXTURE(ScriptSensingProviderTest, "sensing.script.candidateAnswerVali
     };
 }
 
+TEST_CASE_FIXTURE(ScriptSensingProviderTest, "sensing.script.candidateCoordinatesAreCheckedBeforeNarrowing") {
+    declareScriptSensingCandidateSeam();
+    vm.run(vm.compileSource(R"SQ(
+coordinateX <- -2147483648
+coordinateY <- 2147483647
+class NumericProvider {
+    function queryCandidates(query) {
+        return [{ subject = "00000000-0000-7000-8000-000000000002",
+                  location = { space = query.space, x = coordinateX, y = coordinateY } }]
+    }
+}
+numericProvider <- NumericProvider()
+)SQ"));
+    REQUIRE(publish("test.sensing.numeric", "numericProvider").find("ok").toBool());
+    const auto* provider = cap::query<ISensingCandidateProvider>();
+    REQUIRE(provider != nullptr);
+
+    TargetingSpec spec;
+    spec.space = CoordinateSpace::Grid2D;
+    TargetingQuery grid{subject(_ZEROERR_TEST_CONTEXT, kOriginId), TargetLocation(GridPoint::grid2D(0, 0)), spec};
+    const auto     valid = provider->query(grid);
+    REQUIRE(valid.ok());
+    REQUIRE_EQ(valid.value().size(), std::size_t{1});
+    REQUIRE_EQ(std::get<GridPoint>(valid.value().front().location),
+               GridPoint::grid2D(std::numeric_limits<std::int32_t>::min(), std::numeric_limits<std::int32_t>::max()));
+
+    for (const char* source :
+         {"coordinateX = 4294967297", "coordinateX = -2147483649", "coordinateX = 9.223372036854776e18"}) {
+        vm.run(vm.compileSource(source));
+        const auto invalid = provider->query(grid);
+        REQUIRE(!invalid.ok());
+        REQUIRE_EQ(static_cast<int>(invalid.code()), static_cast<int>(StatusCode::Rejected));
+        REQUIRE(invalid.error() != nullptr);
+        REQUIRE_EQ(invalid.error()->path(), "candidate.location");
+    }
+
+    vm.run(vm.compileSource("coordinateX = 1e39"));
+    const auto invalid = provider->query(minimalWorldQuery(_ZEROERR_TEST_CONTEXT));
+    REQUIRE(!invalid.ok());
+    REQUIRE_EQ(static_cast<int>(invalid.code()), static_cast<int>(StatusCode::Rejected));
+}
+
+TEST_CASE_FIXTURE(ScriptSensingProviderTest, "sensing.script.candidateProviderKeepsInFlightGenerationAlive") {
+    declareScriptSensingCandidateSeam();
+    vm.run(vm.compileSource(R"SQ(
+class ReplacementProvider {
+    function queryCandidates(query) {
+        return [{ subject = "00000000-0000-7000-8000-000000000004",
+                  location = { space = query.space, x = 2.0, y = 0.0 } }]
+    }
+}
+class SelfReplacingProvider {
+    function queryCandidates(query) {
+        local removed = eve.provider.unload("test.sensing.reentrant")
+        if (!removed.ok) throw "could not unload the original generation"
+        local replacement = eve.provider.publishFor(
+            "eve.sensing.ISensingCandidateProvider", "test.sensing.reentrant", ReplacementProvider())
+        if (!replacement.ok) throw "could not publish the replacement generation"
+        return [{ subject = "00000000-0000-7000-8000-000000000002",
+                  location = { space = query.space, x = 3.0, y = 0.0 } }]
+    }
+}
+selfReplacing <- SelfReplacingProvider()
+)SQ"));
+    constexpr auto name = "test.sensing.reentrant";
+    REQUIRE(publish(name, "selfReplacing").find("ok").toBool());
+    auto&       registry   = ScriptProviderRegistry::instance();
+    const auto  generation = registry.generationOf(name);
+    const auto* original   = cap::query<ISensingCandidateProvider>();
+    REQUIRE(original != nullptr);
+
+    REQUIRE(!publish(name, "42").find("ok").toBool());
+    REQUIRE_EQ(registry.generationOf(name), generation);
+    REQUIRE(cap::query<ISensingCandidateProvider>() == original);
+
+    const auto query = minimalWorldQuery(_ZEROERR_TEST_CONTEXT);
+    const auto first = TargetingResolver{}.resolve(query);
+    REQUIRE(first.ok());
+    REQUIRE_EQ(first.value().subjects().size(), std::size_t{1});
+    REQUIRE_EQ(first.value().subjects().front(), subject(_ZEROERR_TEST_CONTEXT, kEnemyId));
+    REQUIRE(registry.generationOf(name) > generation);
+
+    const auto second = TargetingResolver{}.resolve(query);
+    REQUIRE(second.ok());
+    REQUIRE_EQ(second.value().subjects().size(), std::size_t{1});
+    REQUIRE_EQ(second.value().subjects().front(), subject(_ZEROERR_TEST_CONTEXT, kAllyId));
+    unload(_ZEROERR_TEST_CONTEXT, name);
+    const auto absent = TargetingResolver{}.resolve(query);
+    REQUIRE(!absent.ok());
+    REQUIRE_EQ(static_cast<int>(absent.code()), static_cast<int>(StatusCode::Unsupported));
+}
+
 TEST_CASE_FIXTURE(ScriptSensingProviderTest, "sensing.script.candidateProviderFailureIsReportedNotSwallowed") {
     declareScriptSensingCandidateSeam();
     REQUIRE(publish("test.sensing.broken", "brokenProvider").find("ok").toBool());
@@ -5909,3 +6639,46 @@ TEST_CASE("sensing.script.coordinateSpaceSpellingMatchesTheModuleName") {
     }
 }
 }  // namespace test_sensing_script_provider
+
+// Contract section: reflection probe visualizer script ownership
+#include "common/Module.h"
+#include "graphics/ReflectionProbeCapture.h"
+#include "zeroerr/assert.h"
+#include "zeroerr/unittest.h"
+
+#include <simplesquirrel/simplesquirrel.hpp>
+
+#include <memory>
+
+TEST_CASE("graphics_editor.reflectionProbeVisualizerObservesProbeLifetime") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+
+    auto probe = std::make_unique<eve::graphics::ReflectionProbeCapture>(nullptr);
+    probe->configure(3.f, 4.f, 5.f, 32, 0.1f, 10.f);
+    vm.set("nativeProbe", probe.get());
+    vm.run(vm.compileSource(R"(
+        local editor = eve.GraphicsEditorModule();
+        visualizer <- editor.createReflectionProbeVisualizer(nativeProbe);
+        attached <- visualizer.getCenterX();
+        constructionRejected <- false;
+        try {
+            eve.ReflectionProbeVisualizer();
+        } catch (error) {
+            constructionRejected = true;
+        }
+    )"));
+    REQUIRE_EQ(vm.find("attached").toFloat(), 3.f);
+    REQUIRE(vm.find("constructionRejected").toBool());
+
+    probe.reset();
+    vm.run(vm.compileSource(R"(
+        detached <- visualizer.getStatusLabel();
+        visualizer.setExtents(1.0, 2.0, 3.0);
+        detachedCenter <- visualizer.getCenterX();
+        visualizer = null;
+        collectgarbage();
+    )"));
+    REQUIRE_EQ(vm.find("detached").toString(), "Reflection probe: detached");
+    REQUIRE_EQ(vm.find("detachedCenter").toFloat(), 0.f);
+}

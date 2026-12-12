@@ -4,6 +4,9 @@
   "schema": "evengine.test-policy",
   "version": 1,
   "module": "physics_destruction_dust",
+  "cases": {
+    "render-window": ["physics_collapse_dust.failedAtlasPublicationAllowsIdenticalRetry"]
+  },
   "origins": [
     "physics_collapse_dust.cpp"
   ]
@@ -23,13 +26,16 @@
 #include "fluids/VolumeFluid.h"
 #include "graphics/AtmosphereVolume.h"
 #include "graphics/FogVolume.h"
+#include "graphics/Graphics.h"
 #include "graphics/RenderSystem3D.h"
+#include "graphics/Volumetric.h"
 #include "physics/World3D.h"
 #include "physics/destruction/CollapseAnimation.h"
 #include "physics/destruction/GeometryCollectionInstance.h"
 #include "physics/destruction/cook/AssemblyFractureSettings.h"
 #include "physics/destruction/cook/VoronoiCook.h"
 #include "physics/destruction/fx/CollapseDust.h"
+#include "window/Window.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 using namespace eve::physics;
@@ -212,33 +218,44 @@ TEST_CASE("physics_collapse_dust.savedGasInjectsExistingFogWithBoundedFootprints
     REQUIRE(maxDifference < 0.00001f);
     REQUIRE(!clip.injectFog(actual, inverse, 0, -1.f, 1.3f).ok());
     REQUIRE(!clip.injectFog(actual, glm::mat4(0.f), 0, 0.9f, 1.3f).ok());
+    auto horizon      = glm::mat4(1.f);
+    horizon[2][3]     = 1.f;
+    horizon[3][3]     = 0.f;
+    horizon[3][2]     = 1.f;
+    const auto before = actual.at(32, 22, 30).extinction;
+    REQUIRE(!clip.injectFog(actual, horizon, 0, 0.9f, 1.3f).ok());
+    REQUIRE_EQ(actual.at(32, 22, 30).extinction, before);
 }
+
+namespace {
+void prepareDustFixture(CollapseDust& dust) {
+    auto asset = GeometryCollectionAsset::makeWeldedBoxesFixture(1.f).expect("asset");
+    destruction_cook::AssemblyFractureSettings settings;
+    REQUIRE(settings.setGroupPolicy(0, {1, 20.f, 20.f}).ok());
+    auto    cooked = destruction_cook::cookVoronoiAssembly(asset, settings).expect("cook");
+    World3D world(0, -9.8f, 0, true);
+    auto    instance = GeometryCollectionInstance::createFractured(world, cooked.collection, cooked.geometry, 0, 0, 0)
+                        .expect("instance");
+    CollapseAnimation rigid;
+    REQUIRE(rigid.capture(*instance, 0).ok());
+    VolumeFluidSettings gas;
+    gas.capacity               = 8;
+    gas.minimum                = {-8, -2, -8};
+    gas.maximum                = {8, 12, 8};
+    auto                source = VolumeFluid::create(gas).expect("source");
+    VolumeFluidParticle p;
+    p.position       = {0, 1, 1};
+    p.material.phase = VolumeFluidPhase::Gas;
+    p.color          = {0.7f, 0.6f, 0.5f, 0.4f};
+    REQUIRE(source->emit(std::span(&p, 1)).ok());
+    REQUIRE(dust.capture(*source, 0).ok());
+    REQUIRE(dust.prepareFog(rigid, 64, 64, 32, 24, 32).ok());
+}
+}  // namespace
 
 TEST_CASE("physics_collapse_dust.ownedWorkerIsBoundedNonblockingAndOutlivesSources") {
     CollapseDust dust;
-    {
-        auto asset = GeometryCollectionAsset::makeWeldedBoxesFixture(1.f).expect("asset");
-        destruction_cook::AssemblyFractureSettings settings;
-        REQUIRE(settings.setGroupPolicy(0, {1, 20.f, 20.f}).ok());
-        auto    cooked = destruction_cook::cookVoronoiAssembly(asset, settings).expect("cook");
-        World3D world(0, -9.8f, 0, true);
-        auto instance = GeometryCollectionInstance::createFractured(world, cooked.collection, cooked.geometry, 0, 0, 0)
-                            .expect("instance");
-        CollapseAnimation rigid;
-        REQUIRE(rigid.capture(*instance, 0).ok());
-        VolumeFluidSettings gas;
-        gas.capacity               = 8;
-        gas.minimum                = {-8, -2, -8};
-        gas.maximum                = {8, 12, 8};
-        auto                source = VolumeFluid::create(gas).expect("source");
-        VolumeFluidParticle p;
-        p.position       = {0, 1, 1};
-        p.material.phase = VolumeFluidPhase::Gas;
-        p.color          = {0.7f, 0.6f, 0.5f, 0.4f};
-        REQUIRE(source->emit(std::span(&p, 1)).ok());
-        REQUIRE(dust.capture(*source, 0).ok());
-        REQUIRE(dust.prepareFog(rigid, 64, 64, 32, 24, 32).ok());
-    }
+    prepareDustFixture(dust);
     DustFogView view;
     view.view       = glm::lookAtRH(glm::vec3(0, 1, 8), glm::vec3(0, 1, 0), glm::vec3(0, 1, 0));
     auto projection = glm::perspectiveRH_ZO(glm::radians(view.fov), 1.f, view.nearDistance, view.farDistance);
@@ -269,4 +286,75 @@ TEST_CASE("physics_collapse_dust.ownedWorkerIsBoundedNonblockingAndOutlivesSourc
     REQUIRE(!dust.requestFog(1, invalid, 0.9f, 1.3f).ok());
     REQUIRE(dust.requestFog(1, view, 0.9f, 1.3f).expect("teardown job") == DustFogRequest::Started);
     // Destruction joins the sole CPU job; its captured sources are all owning values.
+}
+
+TEST_CASE("physics_collapse_dust.failedAtlasPublicationAllowsIdenticalRetry") {
+    auto*                       window   = eve::window::Window::create();
+    auto*                       graphics = eve::graphics::Graphics::create();
+    eve::window::WindowSettings settings;
+    settings.width  = 128;
+    settings.height = 128;
+    REQUIRE(window->setWindowSettings(settings));
+    auto* camera = eve::graphics::Camera3D::createCamera();
+    camera->setEye(0.f, 1.f, 8.f);
+    camera->setTarget(0.f, 1.f, 0.f);
+    camera->setFov(39.f);
+    camera->setClipPlanes(0.2f, 65.f);
+    eve::graphics::Volumetric fog(graphics);
+    auto                      projection = glm::perspectiveRH_ZO(glm::radians(39.f), 1.f, 0.2f, 65.f);
+    projection[1][1] *= -1.f;
+    fog.setInvViewProj(
+        glm::inverse(projection * glm::lookAtRH(glm::vec3(0, 1, 8), glm::vec3(0, 1, 0), glm::vec3(0, 1, 0))));
+    CollapseDust dust;
+    prepareDustFixture(dust);
+    const auto update = [&] { return dust.updateFog(fog, *graphics, -1.f, *camera, 0.9f, 1.3f); };
+    REQUIRE(update().expect("submit before atlas") == DustFogDisplay::Pending);
+    bool missingAtlas = false;
+    for (int attempt = 0; attempt < 2000; ++attempt) {
+        auto result = update();
+        if (!result) {
+            missingAtlas =
+                result.status().diagnostics().front().message() == "prepare matching fog atlas before update";
+            break;
+        }
+        REQUIRE(result.value() == DustFogDisplay::Pending);
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    REQUIRE(missingAtlas);
+    fog.configureFroxelGrid(32, 24, 32, 0.2f, 65.f);
+    fog.uploadFroxel(graphics);
+    const auto waitForPublication = [&](eve::graphics::Volumetric& target) {
+        for (int attempt = 0; attempt < 2000; ++attempt) {
+            if (dust.updateFog(target, *graphics, -1.f, *camera, 0.9f, 1.3f).expect("publish to configured atlas") ==
+                DustFogDisplay::Ready)
+                return true;
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+        return false;
+    };
+    REQUIRE(waitForPublication(fog));
+
+    eve::graphics::Volumetric other(graphics);
+    other.setInvViewProj(fog.getInvViewProj());
+    other.configureFroxelGrid(32, 24, 32, 0.2f, 65.f);
+    other.uploadFroxel(graphics);
+    other.uploadFroxel(graphics);
+    const auto original   = fog.froxelAtlasStamp();
+    const auto otherBlank = other.froxelAtlasStamp();
+    REQUIRE_EQ(original.revision, otherBlank.revision);
+    REQUIRE(!original.owner.hasSameOwner(otherBlank.owner));
+    REQUIRE(dust.updateFog(other, *graphics, -1.f, *camera, 0.9f, 1.3f).expect("switch destination") ==
+            DustFogDisplay::Pending);
+    REQUIRE(waitForPublication(other));
+
+    const auto published = other.froxelAtlasStamp();
+    REQUIRE(!other.publishFroxelAtlas(*graphics, 192, 144, {}).ok());
+    REQUIRE_EQ(other.froxelAtlasStamp().revision, published.revision);
+    REQUIRE(dust.updateFog(other, *graphics, -1.f, *camera, 0.9f, 1.3f).expect("retain successful publication") ==
+            DustFogDisplay::Ready);
+    other.uploadFroxel(graphics);
+    REQUIRE(other.froxelAtlasStamp().revision > published.revision);
+    REQUIRE(dust.updateFog(other, *graphics, -1.f, *camera, 0.9f, 1.3f).expect("overwrite atlas") ==
+            DustFogDisplay::Pending);
+    REQUIRE(waitForPublication(other));
 }

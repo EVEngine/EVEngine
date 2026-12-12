@@ -2,6 +2,7 @@
 #include "common/StringMapInstances.h"
 
 #include "common/Value.h"
+#include "common/ValueRead.h"
 #include "inventory/Bag.h"
 #include "inventory/Equipment.h"
 #include "inventory/InventorySystem.h"
@@ -9,6 +10,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <memory>
 #include <unordered_set>
 
@@ -86,10 +88,20 @@ eve::Result<ItemStack> decodeStack(const eve::Value &encoded, const std::string 
     const eve::Value *itemId = encoded.find("itemId");
     const eve::Value *quantity = encoded.find("quantity");
     const eve::Value *durability = encoded.find("durability");
-    if (!instanceId || !instanceId->isInt64() || !itemId || !itemId->isString() || !quantity ||
-        !quantity->isInt64() || !durability || !durability->isNumeric() || !std::isfinite(number(*durability)))
+    if (!instanceId || !instanceId->isInt64() || !itemId || !itemId->isString() || !quantity || !quantity->isInt64() ||
+        !durability)
         return eve::Result<ItemStack>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::ParseError, "item stack fields are invalid", path));
+
+    const auto id              = eve::readIntValue(*instanceId);
+    const auto stackQuantity   = eve::readIntValue(*quantity);
+    const auto stackDurability = eve::readFiniteFloatValue(*durability);
+    const bool idValid         = id.ok();
+    const bool quantityValid   = stackQuantity.ok();
+    const bool durabilityValid = stackDurability.ok();
+    if (!idValid || !quantityValid || !durabilityValid || id.value() == std::numeric_limits<int>::max())
+        return eve::Result<ItemStack>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "item stack fields are out of range", path));
 
     auto props = decodeMap(encoded.find("props"), path + ".props");
     if (!props.ok()) return eve::Result<ItemStack>::failure(props.status());
@@ -97,10 +109,10 @@ eve::Result<ItemStack> decodeStack(const eve::Value &encoded, const std::string 
     if (!tags.ok()) return eve::Result<ItemStack>::failure(tags.status());
 
     ItemStack stack;
-    stack.instanceId = static_cast<int>(instanceId->asInt());
+    stack.instanceId = id.value();
     stack.itemId = itemId->asString();
-    stack.quantity = static_cast<int>(quantity->asInt());
-    stack.durability = static_cast<float>(number(*durability));
+    stack.quantity   = stackQuantity.value();
+    stack.durability = stackDurability.value();
     stack.props = std::move(props).takeValue();
     stack.tags = std::move(tags).takeValue();
     if (stack.itemId.empty() || stack.quantity <= 0) {
@@ -226,11 +238,13 @@ eve::Result<InventorySaveSession::PreparedRestore> InventorySaveSession::prepare
     const eve::Value *capacityPolicy = bag->find("capacityPolicy");
     const eve::Value *stackRule = bag->find("stackRule");
     const eve::Value *slots = bag->find("slots");
-    if (!bagId || !bagId->isString() || !kind || !kind->isString() || kind->asString().empty() ||
-        !maxWeight || !maxWeight->isNumeric() || !maxVolume || !maxVolume->isNumeric() ||
-        !std::isfinite(number(*maxWeight)) || number(*maxWeight) < 0.0 || !std::isfinite(number(*maxVolume)) ||
-        number(*maxVolume) < 0.0 || !acceptRule || !acceptRule->isString() || !capacityPolicy ||
-        !capacityPolicy->isString() || !stackRule || !stackRule->isString() || !slots || !slots->isArray())
+    if (!bagId || !bagId->isString() || !kind || !kind->isString() || kind->asString().empty() || !maxWeight ||
+        !maxWeight->isNumeric() || !maxVolume || !maxVolume->isNumeric() || !std::isfinite(number(*maxWeight)) ||
+        number(*maxWeight) < 0.0 || !std::isfinite(number(*maxVolume)) || number(*maxVolume) < 0.0 ||
+        number(*maxWeight) > std::numeric_limits<float>::max() ||
+        number(*maxVolume) > std::numeric_limits<float>::max() || !acceptRule || !acceptRule->isString() ||
+        !capacityPolicy || !capacityPolicy->isString() || !stackRule || !stackRule->isString() || !slots ||
+        !slots->isArray() || slots->arraySize() > static_cast<std::size_t>(std::numeric_limits<int>::max()))
         return eve::Result<PreparedRestore>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::ParseError, "bag configuration is invalid", "$.bag"));
     if (!InventorySystem::hasAcceptRule(acceptRule->asString()) ||

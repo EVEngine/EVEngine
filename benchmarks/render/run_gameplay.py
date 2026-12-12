@@ -3,12 +3,31 @@
 import argparse
 import hashlib
 import json
-import math
 import os
 import platform
 import statistics
 import subprocess
 from pathlib import Path
+
+from reporting import finite_float, reject_nonfinite, require_timings
+
+
+def validate_phases(phases):
+    required = {
+        "frame",
+        "edits",
+        "animationAndPalette",
+        "clipSamplingAndBlend",
+        "boneWorldTransforms",
+        "skinPalettePublication",
+        "sceneTransforms",
+        "render3dIncludingWaits",
+        "compositeAndPresentIncludingWaits",
+    }
+    if not isinstance(phases, dict) or not required <= phases.keys():
+        raise ValueError("missing gameplay timing phases")
+    for phase in phases.values():
+        require_timings(phase, ("meanMs", "p50Ms", "p95Ms", "p99Ms"))
 
 
 def main():
@@ -112,6 +131,7 @@ def main():
                 "GameplayBenchmark.h",
                 "main.cpp",
                 "run_gameplay.py",
+                "reporting.py",
             )
         },
         "render_environment": {
@@ -179,9 +199,12 @@ def main():
                     raise RuntimeError(
                         f"{key}: exit {proc.returncode}, expected one report; inspect log"
                     )
-                result = json.loads(lines[0])
+                result = json.loads(
+                    lines[0], parse_constant=reject_nonfinite, parse_float=finite_float
+                )
                 if (
-                    result.get("schema") != "evengine.gameplay-benchmark"
+                    not isinstance(result, dict)
+                    or result.get("schema") != "evengine.gameplay-benchmark"
                     or result.get("version") != 1
                 ):
                     raise RuntimeError(f"{key}: unknown result schema")
@@ -197,9 +220,8 @@ def main():
                     raise RuntimeError(f"{key}: workload mismatch")
                 if result["characters"] != (actors if scene in ("animated", "mixed") else 0):
                     raise RuntimeError(f"{key}: character workload mismatch")
-                for phase in result["phases"].values():
-                    if any(not math.isfinite(value) or value < 0 for value in phase.values()):
-                        raise RuntimeError(f"{key}: invalid timing")
+                validate_phases(result["phases"])
+                require_timings(result, ("setupMs", "ecsTeardownMs", "profilerAggregationMeanMs"))
                 previous = checksums.setdefault(key, result["stateChecksum"])
                 if previous != result["stateChecksum"]:
                     raise RuntimeError(f"{key}: repeated run changed simulation state")
@@ -225,12 +247,17 @@ def main():
             for key in checksums
         }
         report["status"] = "passed"
-    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+    except subprocess.TimeoutExpired as error:
+        (args.output / f"{key}-{repeat + 1}.log").write_bytes(error.stdout or b"")
+        report["status"] = "failed"
+        report["error"] = f"{key}: {error}"
+        raise
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError, OverflowError) as error:
         report["status"] = "failed"
         report["error"] = str(error)
         raise
     finally:
-        output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

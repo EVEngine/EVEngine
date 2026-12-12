@@ -8,6 +8,14 @@
 #include "physics/jolt/JoltJoint.h"
 #include "physics/jolt/JoltWorld.h"
 namespace eve::physics::jolt {
+namespace {
+eve::Result<std::vector<float>> legacyVector(eve::Result<PhysicsVector3D> result) {
+    if (!result) return eve::Result<std::vector<float>>::failure(result.status());
+    const auto& value = result.value();
+    return eve::Result<std::vector<float>>::success({value.x, value.y, value.z}, result.status());
+}
+}  // namespace
+
 eve::Result<void> BodyBackend::setPosition(float x, float y, float z) {
     using R [[maybe_unused]] = eve::Result<void>;
     if (!isValid()) return rejected<void>("Object expired", eve::DiagnosticCode::StaleHandle);
@@ -110,12 +118,7 @@ eve::Result<float> BodyBackend::getAngularVelocityZ() const {
     return R::success(body->api().GetAngularVelocity(body->id).GetZ());
 }
 eve::Result<std::vector<float>> BodyBackend::localToWorldPoint(float x, float y, float z) const {
-    using R [[maybe_unused]] = eve::Result<std::vector<float>>;
-    if (!isValid()) return rejected<std::vector<float>>("Object expired", eve::DiagnosticCode::StaleHandle);
-    auto* native = body->world.lock()->system.GetBodyLockInterfaceNoLock().TryGetBody(body->id);
-    if (!isFinite(x, y, z)) return rejected<std::vector<float>>("Invalid vector", eve::DiagnosticCode::InvalidArgument);
-    auto v = native->GetWorldTransform() * JPH::Vec3(x, y, z);
-    return R::success({static_cast<float>(v.GetX()), static_cast<float>(v.GetY()), static_cast<float>(v.GetZ())});
+    return legacyVector(localToWorldPointOwned(x, y, z));
 }
 eve::Result<PhysicsVector3D> BodyBackend::localToWorldPointOwned(float x, float y, float z) const {
     using R [[maybe_unused]] = eve::Result<PhysicsVector3D>;
@@ -126,12 +129,7 @@ eve::Result<PhysicsVector3D> BodyBackend::localToWorldPointOwned(float x, float 
     return R::success({static_cast<float>(v.GetX()), static_cast<float>(v.GetY()), static_cast<float>(v.GetZ())});
 }
 eve::Result<std::vector<float>> BodyBackend::worldToLocalPoint(float x, float y, float z) const {
-    using R [[maybe_unused]] = eve::Result<std::vector<float>>;
-    if (!isValid()) return rejected<std::vector<float>>("Object expired", eve::DiagnosticCode::StaleHandle);
-    auto* native = body->world.lock()->system.GetBodyLockInterfaceNoLock().TryGetBody(body->id);
-    if (!isFinite(x, y, z)) return rejected<std::vector<float>>("Invalid vector", eve::DiagnosticCode::InvalidArgument);
-    auto v = native->GetWorldTransform().Inversed() * JPH::RVec3(x, y, z);
-    return R::success({static_cast<float>(v.GetX()), static_cast<float>(v.GetY()), static_cast<float>(v.GetZ())});
+    return legacyVector(worldToLocalPointOwned(x, y, z));
 }
 eve::Result<PhysicsVector3D> BodyBackend::worldToLocalPointOwned(float x, float y, float z) const {
     using R [[maybe_unused]] = eve::Result<PhysicsVector3D>;
@@ -142,12 +140,7 @@ eve::Result<PhysicsVector3D> BodyBackend::worldToLocalPointOwned(float x, float 
     return R::success({static_cast<float>(v.GetX()), static_cast<float>(v.GetY()), static_cast<float>(v.GetZ())});
 }
 eve::Result<std::vector<float>> BodyBackend::localToWorldVector(float x, float y, float z) const {
-    using R [[maybe_unused]] = eve::Result<std::vector<float>>;
-    if (!isValid()) return rejected<std::vector<float>>("Object expired", eve::DiagnosticCode::StaleHandle);
-    auto* native = body->world.lock()->system.GetBodyLockInterfaceNoLock().TryGetBody(body->id);
-    if (!isFinite(x, y, z)) return rejected<std::vector<float>>("Invalid vector", eve::DiagnosticCode::InvalidArgument);
-    auto v = native->GetRotation() * JPH::Vec3(x, y, z);
-    return R::success({static_cast<float>(v.GetX()), static_cast<float>(v.GetY()), static_cast<float>(v.GetZ())});
+    return legacyVector(localToWorldVectorOwned(x, y, z));
 }
 eve::Result<PhysicsVector3D> BodyBackend::localToWorldVectorOwned(float x, float y, float z) const {
     using R [[maybe_unused]] = eve::Result<PhysicsVector3D>;
@@ -166,12 +159,7 @@ eve::Result<std::vector<float>> BodyBackend::worldToLocalVector(float x, float y
     return R::success({static_cast<float>(v.GetX()), static_cast<float>(v.GetY()), static_cast<float>(v.GetZ())});
 }
 eve::Result<std::vector<float>> BodyBackend::getLocalPointVelocity(float x, float y, float z) const {
-    using R [[maybe_unused]] = eve::Result<std::vector<float>>;
-    if (!isValid()) return rejected<std::vector<float>>("Object expired", eve::DiagnosticCode::StaleHandle);
-    auto* native = body->world.lock()->system.GetBodyLockInterfaceNoLock().TryGetBody(body->id);
-    if (!isFinite(x, y, z)) return rejected<std::vector<float>>("Invalid vector", eve::DiagnosticCode::InvalidArgument);
-    auto v = native->GetPointVelocity(native->GetWorldTransform() * JPH::Vec3(x, y, z));
-    return R::success({static_cast<float>(v.GetX()), static_cast<float>(v.GetY()), static_cast<float>(v.GetZ())});
+    return legacyVector(getLocalPointVelocityOwned(x, y, z));
 }
 eve::Result<PhysicsVector3D> BodyBackend::getLocalPointVelocityOwned(float x, float y, float z) const {
     using R [[maybe_unused]] = eve::Result<PhysicsVector3D>;

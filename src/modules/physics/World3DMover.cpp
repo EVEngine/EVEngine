@@ -26,6 +26,7 @@ bool World3D::moveCapsule(float ax, float ay, float az, float bx, float by, floa
 eve::Result<CapsuleMove3D> World3D::moveCapsuleOwned(float ax, float ay, float az, float bx, float by, float bz,
                                                      float radius, float dx, float dy, float dz, QueryFilter3D filter,
                                                      CapsuleMovePolicy3D policy) {
+    if (!hasValidQueryExclusions(filter)) return invalidQueryExclusions<CapsuleMove3D>();
     return rigidBackend_->moveCapsuleOwned(ax, ay, az, bx, by, bz, radius, dx, dy, dz, filter, policy);
 }
 

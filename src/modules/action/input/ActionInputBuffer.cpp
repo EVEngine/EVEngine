@@ -30,42 +30,41 @@ Result<void> ActionInputBuffer::push(BufferedInput input) {
 }
 
 Result<void> ActionInputBuffer::expire(SimulationTick now) {
-    while (!entries_.empty()) {
-        const auto& front = entries_.front();
-        if (now.value() <= front.tick.value() + lifetimeTicks_) break;
-        entries_.pop_front();
-    }
+    std::erase_if(entries_, [&](const BufferedInput& entry) {
+        return now > entry.tick && now.value() - entry.tick.value() > lifetimeTicks_;
+    });
     return Result<void>::success(Status::success(StatusCode::Applied));
 }
 
-Result<BufferedInput> ActionInputBuffer::peek(SubjectRef subject, const std::vector<std::string>& allows) const {
-    const BufferedInput* best = nullptr;
-    for (const auto& entry : entries_) {
-        if (entry.subject != subject) continue;
-        if (!matchesAllow(entry.input, allows)) continue;
-        if (!best || entry.priority > best->priority ||
-            (entry.priority == best->priority && entry.tick.value() < best->tick.value()))
-            best = &entry;
+auto ActionInputBuffer::bestMatch(SubjectRef subject, const std::vector<std::string>& allows) const
+    -> std::deque<BufferedInput>::const_iterator {
+    auto best = entries_.end();
+    for (auto entry = entries_.begin(); entry != entries_.end(); ++entry) {
+        if (entry->subject != subject || !matchesAllow(entry->input, allows)) continue;
+        if (best == entries_.end() || entry->priority > best->priority ||
+            (entry->priority == best->priority && entry->tick < best->tick))
+            best = entry;
     }
-    if (!best)
+    return best;
+}
+
+Result<BufferedInput> ActionInputBuffer::peek(SubjectRef subject, const std::vector<std::string>& allows) const {
+    const auto best = bestMatch(subject, allows);
+    if (best == entries_.end())
         return Result<BufferedInput>::failure(
             Diagnostic::error(DiagnosticCode::NotFound, "no buffered input matched", "input"));
     return Result<BufferedInput>::success(*best);
 }
 
 Result<BufferedInput> ActionInputBuffer::consume(SubjectRef subject, const std::vector<std::string>& allows) {
-    auto peeked = peek(subject, allows);
-    if (!peeked) return peeked;
-    for (auto it = entries_.begin(); it != entries_.end(); ++it) {
-        if (it->subject == peeked.value().subject && it->input == peeked.value().input &&
-            it->tick == peeked.value().tick && it->priority == peeked.value().priority) {
-            BufferedInput value = *it;
-            entries_.erase(it);
-            return Result<BufferedInput>::success(std::move(value), Status::success(StatusCode::Applied));
-        }
-    }
-    return Result<BufferedInput>::failure(
-        Diagnostic::error(DiagnosticCode::NotFound, "buffered input disappeared", "input"));
+    const auto best = bestMatch(subject, allows);
+    if (best == entries_.end())
+        return Result<BufferedInput>::failure(
+            Diagnostic::error(DiagnosticCode::NotFound, "no buffered input matched", "input"));
+    auto          selected = entries_.begin() + (best - entries_.cbegin());
+    BufferedInput value    = std::move(*selected);
+    entries_.erase(selected);
+    return Result<BufferedInput>::success(std::move(value), Status::success(StatusCode::Applied));
 }
 
 void ActionInputBuffer::clear(SubjectRef subject) {

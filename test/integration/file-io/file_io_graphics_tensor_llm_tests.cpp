@@ -1368,66 +1368,58 @@ TEST_CASE("rpg.classic.mainScriptCompilesThroughEveScriptFrontend") {
     source << input.rdbuf();
     const std::string script = source.str();
 
-    CHECK(script.find("const SAVE_SLOT_COUNT = 3") != std::string::npos);
-    CHECK(script.find("function inspectSaveSlot(slot)") != std::string::npos);
-    CHECK(script.find("function migrateLegacySingleSlot()") != std::string::npos);
-    CHECK(script.find("loadCheckpoint(true)") != std::string::npos);
-    CHECK(script.find("newRunBeforeFirstSave") != std::string::npos);
-    CHECK(script.find("const SETTINGS_SCHEMA = \"rpg-classic.settings.v2\"") != std::string::npos);
-    CHECK(script.find("const LEGACY_SETTINGS_SCHEMA = \"rpg-classic.settings.v1\"") != std::string::npos);
-    CHECK(script.find("function selectProductLanguage(language)") != std::string::npos);
-    CHECK(script.find("dialogueFlow.validateLocalization(text, language)") != std::string::npos);
-    CHECK(script.find("function validateProductLocalization()") != std::string::npos);
-    CHECK(script.find("function openPauseMenu()") != std::string::npos);
-    CHECK(script.find("function confirmDeleteSaveSlot()") != std::string::npos);
-    CHECK(script.find("function confirmReturnToTitle()") != std::string::npos);
-    CHECK(script.find("saveFs.writeTextAtomic(SETTINGS_PATH") != std::string::npos);
-    CHECK(script.find("const SAVE_CONTENT_VERSION = \"rpg-classic.content.v11\"") != std::string::npos);
-    CHECK(script.find("function updateStoryPresentation(dt)") != std::string::npos);
-    CHECK(script.find("function beginStoryCamera()") != std::string::npos);
-    CHECK(script.find("function beginStoryMove()") != std::string::npos);
-    CHECK(script.find("function beginStoryAnimation()") != std::string::npos);
-    CHECK(script.find("function loadWorldMap(mapId, x, y, fx, fy)") != std::string::npos);
-    CHECK(script.find("function transitionThroughPortal(index)") != std::string::npos);
-    CHECK(script.find("function beginQuestNpcDialogue(index)") != std::string::npos);
-    CHECK(script.find("function openLootObject(index)") != std::string::npos);
-    CHECK(script.find("function claimQuestRewards(questId)") != std::string::npos);
-    CHECK(script.find("rpg.replaceQuestsFromJson(questsJson)") != std::string::npos);
-    CHECK(script.find("rpg.replaceEncountersFromJson(encounterJson)") != std::string::npos);
-    CHECK(script.find("rpg.newEncounterMemberActor(activeEncounterId, memberIndex)") != std::string::npos);
-    CHECK(script.find("function selectNextEnemy()") != std::string::npos);
-    CHECK(script.find("rpg.settleEncounterVictory(") != std::string::npos);
-    CHECK(script.find("previous catalogue retained") != std::string::npos);
-    CHECK(script.find("function validateWorldContentLinks()") != std::string::npos);
-    CHECK(script.find("dialogueFlow.hasConversation(conversationId)") != std::string::npos);
-    CHECK(script.find("rpg.hasQuestDefinition(questId)") != std::string::npos);
-    CHECK(script.find("persist acceptedQuestContent = null") != std::string::npos);
-    CHECK(script.find("function publishNarrativeContentPackage(reload = false)") != std::string::npos);
-    CHECK(script.find(
-              "function restoreNarrativeContent(previousQuest, previousDialogue, previousShop, previousEncounter,") !=
-          std::string::npos);
-    CHECK(script.find("rpg.replaceStoriesFromDnut(storyDnut, \"data/stories.dnut\")") != std::string::npos);
-    CHECK(script.find("text.replaceBundleFromJson(source)") != std::string::npos);
-    CHECK(script.find("dialogueFlow.validateLocalization(text, language)") != std::string::npos);
-    CHECK(script.find("function resumePendingStoryEvent()") != std::string::npos);
-    CHECK(script.find("rpg.newStorySession()") != std::string::npos);
-    CHECK(script.find("function presentStoryStep()") != std::string::npos);
-    CHECK(script.find("accepted content restored") != std::string::npos);
-    CHECK(script.find("publishNarrativeContentPackage(true)") != std::string::npos);
-    CHECK(script.find("loadFromFileWithObjectContract(path, worldObjectContract)") != std::string::npos);
-    CHECK(script.find("allowCompatibleContentVersion(PREVIOUS_SAVE_CONTENT_VERSION)") != std::string::npos);
-    CHECK(script.find("addQuestAdditionMigration(LEGACY_QUEST_CONTENT_VERSION") != std::string::npos);
-    CHECK(script.find("worldState.consumeObject(worldMapId, map.getObjectName(index))") != std::string::npos);
-    CHECK(script.find("save.mapCode") != std::string::npos);
+    eve::Runtime runtime(4096, ssq::Libs::ALL);
+    runtime.runSource(R"nut(
+        // Load the real example functions with only its top-level service hooks stubbed.
+        dofile = function(path) {};
+        eve <- { I18n = function() { return {}; } };
+        eve_init <- null; eve_update <- null; eve_render <- null; eve_quit <- null;
+    )nut");
+    runtime.runSource(script, "examples/rpg-classic/main.nut");
+    runtime.runSource(R"nut(
+        local calls = 0;
+        local rollbackCalls = 0;
+        local failAt = -1;
+        local rollbackOk = true;
+        local stages = ["registerContent", "loadLocalizationContent", "loadDialogueContent",
+                        "validateProductLocalization", "validateWorldContentLinks"];
+        foreach (name in stages) {
+            getroottable()[name] = function(...) {
+                local index = calls++;
+                return index != failAt;
+            };
+        }
+        restoreNarrativeContent = function(...) { rollbackCalls++; return rollbackOk; };
+        acceptedQuestContent = "old";
+        for (local failed = 0; failed < stages.len(); failed++) {
+            calls = 0; rollbackCalls = 0; failAt = failed;
+            if (publishNarrativeContentPackage(true)) throw "rejected phase committed";
+            if (calls != failed + 1 || rollbackCalls != 1) throw "phase or rollback repeated";
+            if (acceptedQuestContent != "old") throw "rejection changed accepted content";
+        }
+        calls = 0; rollbackCalls = 0; failAt = 0; rollbackOk = false;
+        local rollbackFailed = false;
+        try { publishNarrativeContentPackage(true); } catch (error) { rollbackFailed = true; }
+        if (!rollbackFailed || rollbackCalls != 1) throw "rollback failure was hidden";
+        calls = 0; rollbackCalls = 0; failAt = -1; rollbackOk = true;
+        pendingQuestContent = "new";
+        if (!publishNarrativeContentPackage(true) || calls != 5 || rollbackCalls != 0)
+            throw "valid content did not commit";
+        if (acceptedQuestContent != "new" || pendingQuestContent != null)
+            throw "candidate was not published and cleared";
 
-    eve::Runtime runtime(2048, ssq::Libs::ALL);
-    bool         compiled = true;
-    try {
-        runtime.compileSource(script, "examples/rpg-classic/main.nut");
-    } catch (...) {
-        compiled = false;
-    }
-    CHECK(compiled);
+        // Rebuilding localized UI while a conversation is active must restore its modal presentation.
+        local refreshed = 0;
+        local modal = false;
+        screen = "dialogue"; state = "idle"; player = null;
+        ui <- { select = function(name) {}, setHostModal = function(value) { modal = value; } };
+        buildUI = function(remount) { modal = false; };
+        setScreen = function(value) { screen = value; };
+        refreshDialogueUI = function() { refreshed++; };
+        refreshLocalizedPresentation();
+        if (refreshed != 1 || !modal || screen != "dialogue")
+            throw "active dialogue presentation was lost";
+    )nut");
 }
 
 TEST_CASE("rpg.classic.villageSupportsExplorationInteractionAndThreeEncounters") {

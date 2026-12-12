@@ -1,6 +1,7 @@
 #include "asset/EvpackRange.h"
 
 #include "asset/EvpackCompression.h"
+#include "asset/EvpackHeaderInternal.h"
 
 #include "data/HashFunction.h"
 
@@ -10,12 +11,6 @@
 
 namespace eve::asset {
 namespace {
-
-std::uint64_t little64(std::span<const std::uint8_t> bytes, std::size_t offset) {
-    std::uint64_t value = 0;
-    for (unsigned index = 0; index != 8; ++index) value |= std::uint64_t(bytes[offset + index]) << (index * 8);
-    return value;
-}
 
 std::array<std::uint8_t, 32> sha256(std::span<const std::uint8_t> bytes) {
     data::HashFunction::Value digest{};
@@ -70,32 +65,21 @@ Result<EvpackRangeMount> prepareEvpackRangeMount(std::shared_ptr<const EvpackRan
             DiagnosticCode::InvalidArgument, "range source is required", {}, {}, "asset.evpack.range"));
     auto sourceSize = source->size();
     if (!sourceSize) return Result<EvpackRangeMount>::failure(sourceSize.status());
-    if (sourceSize.value() < 128 || sourceSize.value() > limits.maximumPackageBytes)
+    if (sourceSize.value() < detail::kHeaderSize || sourceSize.value() > limits.maximumPackageBytes)
         return Result<EvpackRangeMount>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                    "range source size is outside package limits", {},
                                                                    {}, "asset.evpack.range"));
-    auto header = source->read(0, 128);
+    auto header = source->read(0, detail::kHeaderSize);
     if (!header) return Result<EvpackRangeMount>::failure(header.status());
-    if (header.value().size() != 128)
+    if (header.value().size() != detail::kHeaderSize)
         return Result<EvpackRangeMount>::failure(Diagnostic::error(
             DiagnosticCode::Failed, "range source returned a short header", {}, {}, "asset.evpack.range"));
-    // Header offsets are still untrusted here; only use them to request the bounded metadata prefix.
-    const std::uint64_t tocOffset = little64(header.value(), 48);
-    const std::uint64_t tocSize = little64(header.value(), 56);
-    const std::uint64_t signatureOffset = little64(header.value(), 80);
-    const std::uint64_t signatureSize = little64(header.value(), 88);
-    if (tocOffset > sourceSize.value() || tocSize > sourceSize.value() - tocOffset ||
-        tocOffset + tocSize > limits.maximumMetadataBytes + 128)
+    const auto plan = detail::planEvpackHeader(header.value(), sourceSize.value(), limits);
+    if (!plan) return Result<EvpackRangeMount>::failure(plan.status());
+    const auto metadataSize = plan.value().metadataEnd;
+    if (metadataSize > std::vector<std::uint8_t>{}.max_size())
         return Result<EvpackRangeMount>::failure(Diagnostic::error(
-            DiagnosticCode::ParseError, "runtime package metadata extent is invalid", {}, {}, "asset.evpack.range"));
-    std::uint64_t metadataSize = tocOffset + tocSize;
-    if (signatureSize != 0) {
-        if (signatureOffset > sourceSize.value() || signatureSize > sourceSize.value() - signatureOffset)
-            return Result<EvpackRangeMount>::failure(Diagnostic::error(DiagnosticCode::ParseError,
-                                                                       "runtime package signature extent is invalid",
-                                                                       {}, {}, "asset.evpack.range"));
-        metadataSize = std::max(metadataSize, signatureOffset + signatureSize);
-    }
+            DiagnosticCode::InvalidArgument, "metadata size cannot be represented", {}, {}, "asset.evpack.range"));
     auto metadata = source->read(0, metadataSize);
     if (!metadata) return Result<EvpackRangeMount>::failure(metadata.status());
     if (metadata.value().size() != metadataSize)

@@ -11,6 +11,7 @@ from pathlib import Path
 import utf8_stdio
 
 from check_examples import NON_RUNNABLE_EXAMPLES
+from cpp_source import mask_cpp
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD_SCOPES = ("windows", "android", "macos", "ios", "linux", "asan", "fuzz", "webgpu", "dawn")
@@ -77,7 +78,8 @@ def classify_tests(paths: list[str], force_all: bool = False) -> tuple[str, str]
     if force_all:
         return "full", ""
 
-    relevant = [path.replace("\\", "/") for path in paths
+    paths = [path.replace("\\", "/") for path in paths]
+    relevant = [path for path in paths
                 if classify_path(path) and not path.startswith(("examples/", "tools/"))]
     if not relevant:
         return "none", ""
@@ -100,7 +102,7 @@ def classify_tests(paths: list[str], force_all: bool = False) -> tuple[str, str]
             return "full", ""
         # New/modified helper translation units without zeroerr declarations
         # can affect arbitrary tests, so they also select the full suite.
-        if not TEST_CASE_RE.search(source.read_text(encoding="utf-8")):
+        if not TEST_CASE_RE.search(mask_cpp(source.read_text(encoding="utf-8"))):
             return "full", ""
         test_sources.append(source.name)
 

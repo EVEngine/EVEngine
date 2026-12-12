@@ -35,7 +35,10 @@ GeometryCollectionInstance::GeometryCollectionInstance(PhysicsWorldHandle worldH
                                                        float originZ)
     : worldHandle_(worldHandle), originX_(originX), originY_(originY), originZ_(originZ) {}
 
-GeometryCollectionInstance::~GeometryCollectionInstance() { releaseBodies(); }
+GeometryCollectionInstance::~GeometryCollectionInstance() {
+    lifetime_.reset();
+    releaseBodies();
+}
 
 eve::Result<std::unique_ptr<GeometryCollectionInstance>> GeometryCollectionInstance::create(
     World3D& world, const GeometryCollectionAsset& asset, float originX, float originY, float originZ) {
@@ -201,7 +204,6 @@ eve::Result<FieldApplicationReceipt> GeometryCollectionInstance::applyField(cons
             eve::DiagnosticCode::InvalidArgument, "impulse field direction must be finite", "field"));
     World3D* world = resolveWorld();
     if (!world) {
-        orphanedPhysics_ = true;
         return eve::Result<FieldApplicationReceipt>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::StaleHandle, "geometry-collection world is gone", "world"));
     }
@@ -401,11 +403,9 @@ eve::Result<DestructionStepReceipt> GeometryCollectionInstance::step(SimulationS
             eve::DiagnosticCode::InvalidArgument, "geometry-collection step tick must advance", "step"));
     World3D* world = resolveWorld();
     if (!world) {
-        orphanedPhysics_ = true;
         return eve::Result<DestructionStepReceipt>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::StaleHandle, "geometry-collection world is gone", "world"));
     }
-    orphanedPhysics_ = false;
     detachEvents_.clear();
     clusterBreakEvents_.clear();
 
@@ -552,7 +552,6 @@ eve::Result<void> GeometryCollectionInstance::restoreSnapshot(const GeometryColl
             "instance-snapshot bone/edge counts must match the live instance", "snapshot"));
     World3D* world = resolveWorld();
     if (!world) {
-        orphanedPhysics_ = true;
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::StaleHandle, "geometry-collection world is gone", "world"));
     }
@@ -625,7 +624,6 @@ eve::Result<void> GeometryCollectionInstance::restoreSnapshot(const GeometryColl
     detachEvents_.clear();
     clusterBreakEvents_.clear();
     pendingEdgeBreaks_.clear();
-    orphanedPhysics_ = false;
     return eve::Result<void>::success();
 }
 
@@ -643,7 +641,6 @@ void GeometryCollectionInstance::releaseBodies() {
         destroyOwnedBodies(*world);
     } else {
         for (auto& bone : bones_) bone.link = {};
-        orphanedPhysics_ = true;
     }
 }
 

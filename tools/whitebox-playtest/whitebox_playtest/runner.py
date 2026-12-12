@@ -138,10 +138,11 @@ def run_recipe(
                     payload["capturePath"] = recipe["capturePath"]
             if recipe.get("play"):
                 payload["play"] = recipe["play"]
-            try:
+            available = client.available_tools()
+            if "eve_whitebox_playtest" in available:
                 live = client.tool("eve_whitebox_playtest", payload)
-            except McpError:
-                live = _run_via_primitives(client, recipe)
+            else:
+                live = _run_via_primitives(client, recipe, available)
             if not isinstance(live, dict):
                 raise McpError(f"unexpected whitebox response: {live!r}")
             report.update(live)
@@ -182,7 +183,7 @@ def run_recipe(
     return report
 
 
-def _run_via_primitives(client: McpClient, recipe: Dict[str, Any]) -> Dict[str, Any]:
+def _run_via_primitives(client: McpClient, recipe: Dict[str, Any], available: set[str]) -> Dict[str, Any]:
     report: Dict[str, Any] = {
         "schemaId": "eve.whitebox.playtest-report",
         "schemaVersion": 1,
@@ -194,12 +195,12 @@ def _run_via_primitives(client: McpClient, recipe: Dict[str, Any]) -> Dict[str, 
         report["reset"] = client.tool("eve_scene_reset", {})
     scene_actions = list(recipe.get("scene") or [])
     if scene_actions:
-        try:
+        if "eve_scene_batch" in available:
             report["scene"] = client.tool(
                 "eve_scene_batch",
                 {"actions": scene_actions, "stopOnError": bool(recipe.get("stopOnError", True))},
             )
-        except McpError:
+        else:
             results = []
             applied = 0
             for item in scene_actions:

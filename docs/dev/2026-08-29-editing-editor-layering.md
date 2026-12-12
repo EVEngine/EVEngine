@@ -280,6 +280,17 @@ untrusted input
 - map/voxel/heightmap target factory 与 heightmap brush 已归属各自 satellite；高度图 preview
   mesh 的 Graphics bridge 位于 `procgen_graphics_editing`，`Editor` 只保留旧脚本兼容投影。
 
+#### Procgen Graphics Editing 的模块接口
+
+该桥接模块在编译和链接时依赖 `editing`、`graphics` 和 `procgen`。它同步读取调用方的
+`Heightmap`，通过 Graphics 创建或更新预览 mesh。创建入口在运行态没有 Graphics 实例时返回
+`Unsupported`。更新入口使用调用方提供的 Graphics，保留 mesh 身份。模块只通过原生函数供
+`heightmap_target` 组合使用，未注册 capability、ECS Link、事件、直接脚本绑定或工具协议。
+
+关闭 `procgen` 的 3d profile 同时裁掉桥接模块和依赖它的高度图 target。裁剪以 CMake 配置、
+Ninja 编译与链接产物及剩余宿主启动验证。运行态 Graphics 有无实例由 `authoringPreview.heightmap`
+两项测试验证。
+
 ### Phase C：大领域迁移
 
 按 scene/map、animation/particles、graphics 内容、其余 specialist domain 分批迁移。每批只移动一组

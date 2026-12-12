@@ -10,6 +10,7 @@
     "agent",
     "agent_tensor",
     "animation",
+    "attributes",
     "authority",
     "avatar",
     "buildingfx",
@@ -20,7 +21,9 @@
     "crowd",
     "devtools",
     "dialogue",
+    "growth",
     "platform_event",
+    "spatial",
     "ui"
   ],
   "origins": [
@@ -3074,6 +3077,53 @@ TEST_CASE("authority.script.explainQueryAndLifecycle") {
     )"));
     CHECK_EQ(vm.find("result").toString(), std::string("ok"));
 }
+TEST_CASE("authority.script.ruleAndEventSnapshotsSurviveMutationAndRelease") {
+    Store   native;
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.addFunc("nativeAuthorityStore", [&native]() { return &native; });
+    vm.run(vm.compileSource(R"(
+        local snapshot = function(store) {
+            local grant = store.grant("actor", "scope", "operate", "fixture", 2, 2.0);
+            if (!grant.ok || store.queryActor("actor") != 1)
+                throw "could not admit the authority fixture";
+            local byId = store.find(grant.value);
+            local byQuery = store.queryAt(0);
+            local event = store.eventAt(0);
+            if (byId == null || byQuery == null || event == null)
+                throw "authority lookup did not return a rule or event";
+            store.update(0.5);
+            if (byId.getRemaining() != 2.0 || byQuery.getRemaining() != 2.0)
+                throw "script rules changed with the native rule";
+            if (!store.setEventCapacity(1).ok || !store.revoke(grant.value, "removed").ok)
+                throw "could not revoke the authority fixture";
+            if (store.find(grant.value) != null || store.queryAt(0) != null ||
+                store.eventCount() != 1 || store.eventAt(0).getKind() != "revoked")
+                throw "authority store did not expose the new generation";
+            store.clearEvents();
+            if (store.eventAt(0) != null)
+                throw "cleared event was still returned by lookup";
+            return { id = grant.value, byId = byId, byQuery = byQuery, event = event };
+        };
+        local owner = eve.Authority().newStore();
+        if (!owner.ok)
+            throw "could not create the authority store";
+        local proxy = owner.value;
+        local owned = snapshot(proxy);
+        local borrowed = snapshot(nativeAuthorityStore());
+        if (!proxy.release().ok || proxy.find(owned.id) != null ||
+            proxy.queryAt(0) != null || proxy.eventAt(0) != null)
+            throw "released authority store still exposed live data";
+        proxy = null;
+        owner = null;
+        collectgarbage();
+        foreach (saved in [owned, borrowed]) {
+            if (saved.byId.getId() != saved.id || saved.byQuery.getSource() != "fixture" ||
+                saved.event.getKind() != "granted" || saved.event.getRuleId() != saved.id)
+                throw "saved authority data did not survive mutation or owner release";
+        }
+    )"));
+}
 }  // namespace test_authority
 
 // Contract section: avatar
@@ -3238,6 +3288,104 @@ TEST_CASE("binding.selfcheck.scriptSurface") {
     )");
 }
 }  // namespace test_binding_selfcheck
+
+TEST_CASE("spatial.scriptFactoriesAttachReleaseHooks") {
+    ssq::VM vm(2048, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        spatial <- eve.Spatial();
+        quad <- spatial.newQuadTree(0.0, 0.0, 10.0, 10.0, 4, 1);
+        oct <- spatial.newOctree(0.0, 0.0, 0.0, 10.0, 10.0, 10.0, 4, 1);
+        hash2 <- spatial.newSpatialHash2D(1.0);
+        hash3 <- spatial.newSpatialHash3D(1.0);
+        bsp2 <- spatial.newBSPTree2D(0.0, 0.0, 10.0, 10.0, 4, 1);
+        bsp3 <- spatial.newBSPTree3D(0.0, 0.0, 0.0, 10.0, 10.0, 10.0, 4, 1);
+        validQueries <- quad.insert(7, 0.0, 0.0, 1.0, 1.0) && quad.queryPoint(0.0, 0.0) == 1
+            && hash3.insert(8, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0) && hash3.queryPoint(0.0, 0.0, 0.0) == 1;
+    )"));
+    REQUIRE(vm.find("validQueries").toBool());
+    for (const char* name : {"quad", "oct", "hash2", "hash3", "bsp2", "bsp3"}) {
+        const auto index = vm.find(name);
+        sq_pushobject(vm.getHandle(), index.getRaw());
+        const auto hook = sq_getreleasehook(vm.getHandle(), -1);
+        sq_pop(vm.getHandle(), 1);
+        REQUIRE(hook != nullptr);
+    }
+    vm.run(vm.compileSource(R"(
+        local cycle = [quad, oct, hash2, hash3, bsp2, bsp3];
+        cycle.push(cycle);
+        quad = oct = hash2 = hash3 = bsp2 = bsp3 = null;
+    )"));
+    REQUIRE(sq_collectgarbage(vm.getHandle()) > 0);
+}
+
+#include "common/Capability.h"
+#include "common/StateAccess.h"
+
+TEST_CASE("attributes.spec.scriptFactoryOwnsSetAndKeepsNumericBoundaries") {
+    const auto before = eve::cap::listenerCount<eve::IStateQuery>();
+    {
+        ssq::VM vm(1024, ssq::Libs::ALL);
+        eve::ModuleManager::expose(vm);
+        vm.run(vm.compileSource(R"(
+            local directRejected = false;
+            try { eve.AttributeSet(); } catch (error) { directRejected = true; }
+            if (!directRejected) throw "factory was bypassed";
+            attributes <- eve.Attributes();
+            stats <- attributes.newSet("unit.script.attributes");
+            stats.setBase("health", 16777216.0);
+            stats.modifyBase("health", 1.0);
+            stats.modifyBase("health", 1.0);
+            if (stats.getBase("health", 0.0) != 16777218.0) throw "base was prematurely rounded";
+            if (!stats.addModifier("gain", "health", "gear", "add", 2.0, 0)) throw "modifier rejected";
+            if (stats.getModifierSequence(0) != 1) throw "modifier sequence was lost";
+            local cloneRejected = false;
+            try { local copy = clone stats; copy.has("health"); } catch (error) { cloneRejected = true; }
+            if (!cloneRejected) throw "cloned instance accepted a missing native owner";
+            stats.setBase("limit", 3.0e38);
+            local overflowRejected = false;
+            try { stats.modifyBase("limit", 3.0e38); } catch (error) { overflowRejected = true; }
+            if (!overflowRejected || stats.getBase("limit", 0.0) != 3.0e38) throw "overflow modified the base";
+        )"));
+        if constexpr (sizeof(SQInteger) > sizeof(int)) {
+            vm.run(vm.compileSource(R"(
+                if (stats.getModifierId(4294967296) != "") throw "index was narrowed";
+                if (stats.addModifier("overflow", "health", "gear", "add", 2.0, 4294967296))
+                    throw "priority was narrowed";
+            )"));
+        }
+        REQUIRE_EQ(eve::cap::listenerCount<eve::IStateQuery>(), before + 1);
+        vm.run(vm.compileSource(R"(
+            local cycle = [stats];
+            cycle.push(cycle);
+            stats = null;
+        )"));
+        REQUIRE(sq_collectgarbage(vm.getHandle()) > 0);
+        REQUIRE_EQ(eve::cap::listenerCount<eve::IStateQuery>(), before);
+        vm.run(vm.compileSource(R"(stats = attributes.newSet("unit.script.vm-close");)"));
+        REQUIRE_EQ(eve::cap::listenerCount<eve::IStateQuery>(), before + 1);
+    }
+    REQUIRE_EQ(eve::cap::listenerCount<eve::IStateQuery>(), before);
+}
+
+TEST_CASE("growth.script.organisms_require_a_growth_factory") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        local rejected = false;
+        try { eve.Organism(); } catch (error) { rejected = true; }
+        if (!rejected) throw "Organism factory was bypassed";
+        local growth = eve.Growth();
+        growth.resetWorld();
+        local registered = growth.registerSpeciesFromJson(@"{""id"":""seed"",""stages"":[{""id"":""young"",""durationDays"":1}]}");
+        if (!registered.ok) throw "Species registration failed";
+        local specimen = growth.spawn("seed");
+        if (specimen == null || specimen.speciesId() != "seed") throw "Growth factory did not return an organism";
+        growth.resetWorld();
+        passed <- true;
+    )"));
+    REQUIRE(vm.find("passed").toBool());
+}
 
 // Contract section: building placement regression
 #include "PrivateTestScope.h"
@@ -4543,6 +4691,27 @@ private:
     std::vector<std::string> declaredBefore_;
 };
 
+TEST_CASE("ScriptProvider.runtimeShutdownOnlyRetiresItsProviders") {
+    eve::Runtime first(512, ssq::Libs::ALL);
+    eve::Runtime second(512, ssq::Libs::ALL);
+    first.runSource(kScriptProviderContent, "game:/first-provider.nut");
+    second.runSource(kScriptProviderContent, "game:/second-provider.nut");
+    auto& registry = eve::ScriptProviderRegistry::instance();
+    auto  retired  = registry.publish("test.first", first.vm().find("provider"));
+    auto  survivor = registry.publish("test.second", second.vm().find("provider"));
+    REQUIRE(retired.ok());
+    REQUIRE(survivor.ok());
+
+    first.shutdown();
+    REQUIRE(!registry.call(retired.value(), "ping").ok());
+    REQUIRE(registry.call(survivor.value(), "ping").ok());
+    registry.clearAll();
+    auto replacement = registry.publish("test.first", second.vm().find("provider"));
+    REQUIRE(replacement.ok());
+    REQUIRE(!registry.call(retired.value(), "ping").ok());
+    REQUIRE(registry.call(replacement.value(), "ping").ok());
+}
+
 TEST_CASE_FIXTURE(ScriptProviderTest, "ScriptProvider.publishAndCallNumber") {
     auto& registry = eve::ScriptProviderRegistry::instance();
 
@@ -4552,10 +4721,12 @@ TEST_CASE_FIXTURE(ScriptProviderTest, "ScriptProvider.publishAndCallNumber") {
     REQUIRE(published.value().generation != 0);
     REQUIRE_EQ(registry.size(), std::size_t{1});
     REQUIRE(registry.contains("test.counter"));
+    const SQInteger top = sq_gettop(vm.getHandle());
 
     auto first = registry.callNumber(published.value(), "onTick", 0.5);
     REQUIRE(first.ok());
     REQUIRE(std::abs(first.value() - 0.5) < 1e-6);
+    REQUIRE_EQ(sq_gettop(vm.getHandle()), top);
 
     // The call runs on the live instance, so state persists across invocations.
     auto second = registry.callNumber(published.value(), "onTick", 0.25);

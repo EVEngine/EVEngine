@@ -80,8 +80,10 @@ bool readOptionalEnum(const eve::Value::Object& object, const char* name, const 
     return readEnum(object, name, names, values, count, output);
 }
 
-eve::Result<EffectRuntimeState> parseState(const eve::definitions::Definition& definition,
-                                           const eve::DefinitionRef&           reference) {
+}  // namespace
+
+eve::Result<EffectRuntimeState> EffectDefinitionRuntime::parseState(const eve::definitions::Definition& definition,
+                                                                    const eve::DefinitionRef&           reference) {
     auto parsed = eve::Value::fromJson(definition.json);
     if (!parsed) return eve::Result<EffectRuntimeState>::failure(parsed.status());
     auto        value  = std::move(parsed).takeValue();
@@ -199,34 +201,28 @@ eve::Result<EffectRuntimeState> parseState(const eve::definitions::Definition& d
         std::sort(state.tags.begin(), state.tags.end());
         state.tags.erase(std::unique(state.tags.begin(), state.tags.end()), state.tags.end());
     }
-    if (const auto* value = field(*object, "payload")) {
-        const auto* payload = value->getIf<eve::Value::Object>();
+    if (const auto* member = field(*object, "payload")) {
+        const auto* payload = member->getIf<eve::Value::Object>();
         if (!payload)
             return eve::Result<EffectRuntimeState>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "effect payload must be an object",
                                        "payload", {}, "effects.definition_runtime"));
-        for (const auto& [key, item] : *payload) {
-            auto json = item.toJson();
-            if (!json) return eve::Result<EffectRuntimeState>::failure(json.status());
-            auto stored = state.payload.setJson(key, std::move(json).takeValue());
-            if (!stored.ok())
-                return eve::Result<EffectRuntimeState>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::InvalidArgument, "effect payload member could not be stored", "payload." + key,
-                    {}, "effects.definition_runtime"));
-        }
+        if (payload->contains(""))
+            return eve::Result<EffectRuntimeState>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvalidArgument, "effect payload member could not be stored", "payload.", {},
+                "effects.definition_runtime"));
+        state.payload.values_ = *payload;
     }
     return eve::Result<EffectRuntimeState>::success(std::move(state));
 }
 
-eve::Result<EffectRuntimeState> resolveState(eve::definitions::DefinitionRegistry&    registry,
-                                             const eve::DefinitionRef&                reference,
-                                             const eve::definition::DefinitionHandle& handle) {
+eve::Result<EffectRuntimeState> EffectDefinitionRuntime::resolveState(eve::definitions::DefinitionRegistry& registry,
+                                                                      const eve::DefinitionRef&             reference,
+                                                                      const eve::definition::DefinitionHandle& handle) {
     auto definition = registry.resolveHandle(handle);
     if (!definition) return eve::Result<EffectRuntimeState>::failure(definition.status());
     return parseState(definition.value().get(), reference);
 }
-
-}  // namespace
 
 eve::Result<EffectDefinitionRuntime> EffectDefinitionRuntime::create(eve::definitions::DefinitionRegistry& registry,
                                                                      eve::DefinitionRef definition, std::string subject,

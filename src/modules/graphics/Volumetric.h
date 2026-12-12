@@ -2,14 +2,17 @@
 #include "common/Export.h"
 
 
+#include "common/LifetimeWitness.h"
 #include "common/Result.h"
 #include "graphics/AtmosphereVolume.h"
 
-#include <string>
-#include <memory>
-#include <vector>
+#include <cstdint>
 #include <glm/mat4x4.hpp>
 #include <glm/vec3.hpp>
+#include <memory>
+#include <span>
+#include <string>
+#include <vector>
 
 namespace eve::graphics {
 
@@ -291,7 +294,27 @@ public:
     [[nodiscard]] Result<void> injectEmissiveLightProxy(float x, float y, float z, float r, float g,
                                                         float b, float radius, float intensity);
 
-    /** @brief Upload integrated froxels into a slice atlas sampled by applyFroxel. */
+    /** @brief Owning identity value for one successful atlas publication, with no resource ownership. */
+    struct FroxelAtlasStamp {
+        LifetimeWitness owner;
+        std::uint64_t   revision = 0;  ///< Zero when the current configuration has no prepared atlas.
+    };
+
+    /** @brief Get the current atlas publication stamp on the render thread, without allocation. */
+    [[nodiscard]] FroxelAtlasStamp froxelAtlasStamp() const noexcept;
+    /** @brief Publish one packed RGBA8 image for the configured slice layout.
+     * @param gfx Graphics owner supplied at construction; render-thread only, borrowed during this call.
+     * @param width Packed atlas width in pixels.
+     * @param height Packed atlas height in pixels.
+     * @param rgba Borrowed packed RGBA8 bytes, used synchronously and never retained.
+     * @return Current publication stamp, or a diagnostic without advancing publication.
+     * @cost Linear in atlas pixels for GPU upload; allocates a texture when the configured dimensions change.
+     */
+    [[nodiscard]] Result<FroxelAtlasStamp> publishFroxelAtlas(Graphics &gfx, int width, int height,
+                                                              std::span<const std::uint8_t> rgba);
+    /** @brief Upload integrated froxels into a slice atlas sampled by applyFroxel.
+     * @throws eve::Exception when atlas preparation or upload fails.
+     */
     void uploadFroxel(Graphics *gfx);
     /** @brief Composite the uploaded froxel volume over the current target using scene depth. */
     void applyFroxel(Graphics *gfx, Texture *linearDepth);
@@ -329,7 +352,10 @@ public:
     Shader *getCloudShader() const { return cloudShader_; }
     /** @brief Returns the froxel shader. */
     Shader *getFroxelShader() const { return froxelShader_; }
-    /** @brief Returns the froxel atlas. */
+    /** @brief Borrow the Graphics-owned froxel texture for compositing and inspection.
+     * @lifetime Render-thread only, valid until atlas replacement or Graphics teardown.
+     * @note Use publishFroxelAtlas to write pixels and advance the publication stamp.
+     */
     Texture *getFroxelAtlas() const { return froxelAtlas_; }
 
 private:
@@ -351,6 +377,9 @@ private:
     Shader *froxelShader_ = nullptr; // owned by Graphics (froxel atlas composite)
     std::unique_ptr<AtmosphereVolume> atmosphereVolume_;
     Texture *froxelAtlas_ = nullptr; // owned by Graphics
+    LifetimeOwner                     froxelAtlasOwner_;
+    std::uint64_t                     froxelAtlasRevision_      = 0;
+    bool                              froxelAtlasLayoutCurrent_ = false;
     int froxelAtlasCols_ = 1;
     int froxelAtlasRows_ = 1;
     std::string quality_ = "medium";

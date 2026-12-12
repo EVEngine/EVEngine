@@ -13,7 +13,7 @@ print(demo.getName() + "\n");
 
 ## 对象关系与调用时机
 
-`Demo` 是可选模块，生成程序纹理和 SoundData 供 Graphics/Audio 使用。它没有游戏循环所有权，也不是通用资产管理器。
+`Demo` 是可选模块，生成程序纹理和 SoundData 供 Graphics/Audio 使用。Graphics 拥有生成的纹理，脚本 VM 拥有生成的 SoundData。Audio 创建静态音源时同步复制 PCM，音源之后独立播放。
 
 ## 目标导向指南
 
@@ -29,7 +29,7 @@ print(demo.getName() + "\n");
 
 - 关闭 `EVENGINE_BUILD_DEMO` 后仍依赖 Demo。
 - 把验证资产当最终内容。
-- 生成后未保留 Texture/SoundData 生命周期。
+- 在 Graphics 释放纹理后继续使用借用的纹理对象。
 
 ## 使用要点
 

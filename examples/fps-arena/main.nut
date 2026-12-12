@@ -16,6 +16,7 @@ persist cam = null
 persist ctrl = null
 persist font = null
 persist visuals = []
+persist cubeMesh = null
 persist targets = []
 persist impacts = []
 persist impactCursor = 0
@@ -26,7 +27,6 @@ persist wasGrounded = true
 persist lookYaw = 180.0
 persist lookPitch = 0.0
 persist mouseCaptured = false
-persist prevKeys = {}
 persist tick = 0
 persist hudMessage = "LMB fire | RMB ADS | Shift sprint | Ctrl crouch | R reload"
 persist hitFlash = 0.0
@@ -68,13 +68,6 @@ function requireOk(result, label) {
     return result.value;
 }
 
-function edgePressed(name) {
-    local down = keyboard.isDown(name);
-    local was = (name in prevKeys) ? prevKeys[name] : false;
-    prevKeys[name] <- down;
-    return down && !was;
-}
-
 function clampf(v, lo, hi) {
     if (v < lo) return lo;
     if (v > hi) return hi;
@@ -84,7 +77,7 @@ function clampf(v, lo, hi) {
 function makeBox(x, y, z, sx, sy, sz, r, g, b) {
     x=x.tofloat();y=y.tofloat();z=z.tofloat();sx=sx.tofloat();sy=sy.tofloat();sz=sz.tofloat();r=r.tofloat();g=g.tofloat();b=b.tofloat();
     local part = eve.Renderable3D();
-    part.setMesh(gfx.newMeshCube(1.0));
+    part.setMesh(cubeMesh);
     part.setPosition(x, y, z);
     part.setScale(sx, sy, sz);
     part.setTint(r, g, b, 1.0);
@@ -110,15 +103,13 @@ function yawPitchForward(yawDeg, pitchDeg) {
 }
 
 function setMouseCaptured(captured) {
-    mouseCaptured = captured;
-    mouse.setVisible(!captured);
-    local ok = mouse.setRelativeMode(captured);
-    if (!ok) {
-        hudMessage = "relative mouse rejected by SDL";
-        mouseCaptured = false;
-        mouse.setVisible(true);
+    local result = mouse.setRelativeMode(captured);
+    if (!result.ok) {
+        hudMessage = result.status.summary;
         return;
     }
+    mouseCaptured = captured;
+    mouse.setVisible(!captured);
     mouse.getMovementX();
     mouse.getMovementY();
 }
@@ -130,9 +121,8 @@ function findTargetByBody(bodyId) {
     return null;
 }
 
-function refreshTargetViews() {
+function refreshTargetVisuals() {
     foreach (t in targets) {
-        t.view = requireOk(combat.state(t.id), "state " + t.id);
         local alive = t.view.health > 0.0;
         local flash = t.flash > 0.0 ? 1.0 : 0.0;
         local tintR = alive ? (0.85 + 0.15 * flash) : 0.22;
@@ -173,7 +163,7 @@ function spawnTarget(index, x, z, hp) {
 function buildImpactPool() {
     for (local i = 0; i < IMPACT_POOL; i += 1) {
         local mark = eve.Renderable3D();
-        mark.setMesh(gfx.newMeshCube(1.0));
+        mark.setMesh(cubeMesh);
         mark.setPosition(0.0, -40.0, 0.0);
         mark.setScale(0.08, 0.08, 0.08);
         mark.setTint(0.9, 0.85, 0.55, 1.0);
@@ -211,6 +201,7 @@ function updateImpacts(dt) {
 }
 
 function buildArena() {
+    if (cubeMesh == null) cubeMesh = gfx.newMeshCube(1.0);
     makeStaticBox(0.0, -0.25, 0.0, 24.0, 0.5, 24.0, 0.18, 0.22, 0.28);
     makeStaticBox(-8.0, 2.25, 0.0, 0.4, 4.5, 12.0, 0.22, 0.26, 0.32);
     makeStaticBox(8.0, 2.25, 0.0, 0.4, 4.5, 12.0, 0.22, 0.26, 0.32);
@@ -306,7 +297,6 @@ function probeCanStand() {
     local y = playerFeet[1];
     local z = playerFeet[2];
     local rise = STAND_HEIGHT - CROUCH_HEIGHT;
-    world.setMoverSlopeLimit(0.55);
     world.moveCapsule(x, y + CAP_RADIUS, z, x, y + CROUCH_HEIGHT - CAP_RADIUS, z,
                       CAP_RADIUS, 0.0, rise, 0.0);
     return world.getMoverDeltaY() >= rise - 0.03;
@@ -381,11 +371,11 @@ function consumeWeaponEvents() {
 }
 
 function tryFire() {
-    if (rifle == null || !rifle.canFire()) return;
+    if (rifle == null || !rifle.canFire()) return false;
     local eye = eyePos();
     local fwd = yawPitchForward(lookYaw, lookPitch);
     rifle.setAim(lookYaw, lookPitch);
-    rifle.fireAt(eye[0] + fwd[0] * RIFLE_RANGE, eye[1] + fwd[1] * RIFLE_RANGE,
+    return rifle.fireAt(eye[0] + fwd[0] * RIFLE_RANGE, eye[1] + fwd[1] * RIFLE_RANGE,
                  eye[2] + fwd[2] * RIFLE_RANGE, 1);
 }
 
@@ -415,7 +405,8 @@ function updateMovement(dt) {
         ix = 0.0;
         iz = 0.0;
     }
-    if (grounded && gaitName != "crouch" && (edgePressed("Space") || edgePressed(" "))) {
+    local wantsJump = key_just_pressed("space");
+    if (grounded && gaitName != "crouch" && wantsJump) {
         playerVelY = JUMP_SPEED;
         grounded = false;
     }
@@ -425,7 +416,6 @@ function updateMovement(dt) {
     local x = playerFeet[0];
     local y = playerFeet[1];
     local z = playerFeet[2];
-    world.setMoverSlopeLimit(0.55);
     world.moveCapsule(x, y + CAP_RADIUS, z, x, y + capsuleHeight - CAP_RADIUS, z,
                       CAP_RADIUS, ix, dy, iz);
     local mx = world.getMoverDeltaX();
@@ -448,8 +438,8 @@ function updateMovement(dt) {
 }
 
 function updateLook() {
-    if (edgePressed("Escape")) setMouseCaptured(!mouseCaptured);
-    if (edgePressed("b") || edgePressed("B")) {
+    if (key_just_pressed("escape")) setMouseCaptured(!mouseCaptured);
+    if (key_just_pressed("b")) {
         headBobEnabled = !headBobEnabled;
         hudMessage = headBobEnabled ? "head bob on" : "head bob off";
     }
@@ -463,7 +453,7 @@ function updateLook() {
 }
 
 function updateAiming() {
-    local ads = mouse.isDown(3) || mouse.isDown(2) || keyboard.isDown("q") || keyboard.isDown("Q");
+    local ads = mouse.isDown(2) || keyboard.isDown("q") || keyboard.isDown("Q");
     rifle.setAiming(ads);
     local fov = ads ? rifle.getZoomFov() : HIP_FOV;
     if (fov <= 1.0) fov = HIP_FOV;
@@ -480,9 +470,14 @@ function runAutoVerify() {
     local eye = eyePos();
     ctrl.setTarget(eye[0], eye[1], eye[2]);
     ctrl.snap();
-    tryFire();
+    local first = targets[0];
+    local health = first.view.health;
+    local ammo = rifle.getMagAmmo();
+    if (!tryFire()) throw "Arena smoke did not fire";
     weaponMod.update(0.0);
     consumeWeaponEvents();
+    if (rifle.getMagAmmo() != ammo - 1 || first.view.health >= health)
+        throw "Arena smoke did not consume ammunition and reduce target health";
     verified = true;
     print("FPS_ARENA_PASS auto-verify fired gait=" + gaitName + "\n");
 }
@@ -492,6 +487,7 @@ eve_init <- function() {
     lookSens = LOOK_SENS_DEFAULT;
     if (physicsMod == null) physicsMod = eve.Physics();
     world = physicsMod.newWorld3D(0.0, -9.8, 0.0, true);
+    world.setMoverSlopeLimit(0.55);
     setupCombat();
     buildArena();
     setupWeapon();
@@ -517,14 +513,14 @@ eve_update <- function(dt) {
     local eye = eyePos();
     ctrl.setTarget(eye[0], eye[1], eye[2]);
     updateAiming();
-    if (edgePressed("r") || edgePressed("R")) rifle.startReload();
+    if (key_just_pressed("r")) rifle.startReload();
     if (mouse.isDown(1) || keyboard.isDown("f") || keyboard.isDown("F")) tryFire();
     weaponMod.update(dt);
     consumeWeaponEvents();
     world.update(dt);
     ctrl.update(dt);
     arenaSyncViewmodel();
-    refreshTargetViews();
+    refreshTargetVisuals();
     updateImpacts(dt);
     if (hitFlash > 0.0) hitFlash -= dt;
     foreach (t in targets) {

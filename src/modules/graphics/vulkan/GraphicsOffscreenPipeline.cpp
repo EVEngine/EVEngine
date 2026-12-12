@@ -159,15 +159,7 @@ void Graphics::ensureShaderOffscreenPipeline(Shader *shader) {
 }
 
 void Graphics::ensureHdrOffscreenPipelines() {
-    if (!hdrOffscreenRenderPass) {
-        hdrOffscreenRenderPass =
-            device.createRenderPass()
-                .addSampledColorAttachment(vk::Format::eR16G16B16A16Sfloat)
-                .addSubpass(vkb::SubpassBuilder().addAttachmentRef(
-                    0, vk::ImageLayout::eColorAttachmentOptimal))
-                .addExternalShaderReadDependencies()
-                .build();
-    }
+    if (!hdrOffscreenRenderPass) hdrOffscreenRenderPass = persistentColorPass(device, vk::Format::eR16G16B16A16Sfloat);
     if (!pipelineLayout) pipelineLayout = createPipelineLayout(device);
     if (!hdrOffscreenSolidPipeline) {
         hdrOffscreenSolidPipeline =
@@ -217,6 +209,18 @@ void Graphics::ensureHdrOffscreenPipelines() {
     }
     ensureHdrGpuParticleDrawPipelines();
     for (auto &shader : ownedShaders) ensureShaderHdrOffscreenPipeline(shader.get());
+}
+
+vk::Pipeline Graphics::offscreenSolidPipelineFor(BlendMode mode, bool hdr) const {
+    switch (mode) {
+        case BlendMode::Additive: return hdr ? hdrOffscreenAdditiveSolidPipeline : offscreenAdditiveSolidPipeline;
+        case BlendMode::Premultiplied:
+            return hdr ? hdrOffscreenPremultipliedSolidPipeline : offscreenPremultipliedSolidPipeline;
+        case BlendMode::Multiply: return hdr ? hdrOffscreenMultiplySolidPipeline : offscreenMultiplySolidPipeline;
+        case BlendMode::Alpha: return hdr ? hdrOffscreenSolidAlphaPipeline : offscreenSolidAlphaPipeline;
+        case BlendMode::Opaque:
+        default: return hdr ? hdrOffscreenSolidPipeline : offscreenSolidPipeline;
+    }
 }
 
 void Graphics::ensureShaderHdrOffscreenPipeline(Shader *shader) {

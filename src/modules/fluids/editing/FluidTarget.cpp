@@ -1,4 +1,5 @@
 #include "fluids/editing/FluidTarget.h"
+#include "fluids/editing/FluidSettingsRead.h"
 
 #include <algorithm>
 #include <cmath>
@@ -40,23 +41,20 @@ Result<FluidSimulationSettings> parseSettings(const EditorValue& value) {
         const auto* entry = field(value, key);
         return entry ? entry->getIf<int64_t>() : nullptr;
     };
-    const auto number = [&](const char* key) {
-        const auto* entry = field(value, key);
-        return entry ? entry->getIf<double>() : nullptr;
-    };
+    const auto  number       = [&](const char* key) { return detail::readSolverNumber(field(value, key)); };
     const auto* max          = integer("maxParticles");
     const auto* preview      = integer("previewParticles");
-    const auto* radius       = number("particleRadius");
-    const auto* support      = number("supportRadius");
-    const auto* density      = number("restDensity");
+    const auto  radius       = number("particleRadius");
+    const auto  support      = number("supportRadius");
+    const auto  density      = number("restDensity");
     const auto* gravityValue = field(value, "gravity");
     const auto* gravity      = gravityValue ? gravityValue->getIf<EditorValue::Array>() : nullptr;
-    const auto* viscosity    = number("viscosity");
-    const auto* yield        = number("yieldStress");
-    const auto* cohesion     = number("cohesion");
-    const auto* adhesion     = number("adhesion");
-    const auto* damping      = number("damping");
-    const auto* velocity     = number("maximumVelocity");
+    const auto  viscosity    = number("viscosity");
+    const auto  yield        = number("yieldStress");
+    const auto  cohesion     = number("cohesion");
+    const auto  adhesion     = number("adhesion");
+    const auto  damping      = number("damping");
+    const auto  velocity     = number("maximumVelocity");
     const auto* iterations   = integer("iterations");
     const auto* pbf          = integer("pbfIterations");
     if (!max || !preview || !radius || !support || !density || !gravity || gravity->size() != 3 || !viscosity ||
@@ -65,17 +63,16 @@ Result<FluidSimulationSettings> parseSettings(const EditorValue& value) {
             EditorStatus::Rejected, RuleId("editor.fluid.invalid-settings"), "Fluid settings are incomplete");
     double gravityComponents[3];
     for (int i = 0; i < 3; ++i) {
-        const auto* component = (*gravity)[i].getIf<double>();
-        if (!component || !std::isfinite(*component))
+        const auto component = detail::readSolverNumber(&(*gravity)[i]);
+        if (!component)
             return eve::editing::failed<FluidSimulationSettings>(
                 EditorStatus::Rejected, RuleId("editor.fluid.invalid-gravity"), "Fluid gravity must be finite");
         gravityComponents[i] = *component;
     }
-    const double values[]{*radius, *support, *density, *viscosity, *yield, *cohesion, *adhesion, *damping, *velocity};
-    if (std::any_of(std::begin(values), std::end(values), [](double component) { return !std::isfinite(component); }) ||
-        *max <= 0 || *max > 10000000 || *preview < 0 || *preview > *max || *radius <= 0.0 || *support <= 0.0 ||
-        *density <= 0.0 || *viscosity < 0.0 || *yield < 0.0 || *cohesion < 0.0 || *adhesion < 0.0 || *damping < 0.0 ||
-        *velocity <= 0.0 || *iterations <= 0 || *iterations > 1024 || *pbf <= 0 || *pbf > 1024)
+    if (*max <= 0 || *max > 10000000 || *preview < 0 || *preview > *max || static_cast<float>(*radius) <= 0.f ||
+        static_cast<float>(*support) <= 0.f || static_cast<float>(*density) <= 0.f || *viscosity < 0.0 ||
+        *yield < 0.0 || *cohesion < 0.0 || *adhesion < 0.0 || *damping < 0.0 || static_cast<float>(*velocity) <= 0.f ||
+        *iterations <= 0 || *iterations > 1024 || *pbf <= 0 || *pbf > 1024)
         return eve::editing::failed<FluidSimulationSettings>(EditorStatus::Rejected,
                                                              RuleId("editor.fluid.settings-range"),
                                                              "Fluid settings are outside safe solver ranges");

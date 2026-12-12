@@ -42,16 +42,11 @@ void hostPrintFunc(HSQUIRRELVM, const SQChar* s, ...) {
     fputs(buf, stderr);
 }
 
-bool endsWith(const std::string& value, const std::string& suffix) {
-    return value.size() >= suffix.size() &&
-           value.compare(value.size() - suffix.size(), suffix.size(), suffix) == 0;
-}
-
 bool isEditorHostResource(const std::string& path) {
     if (path == "mcp.nut") return true;
-    if (path.rfind("mcp/", 0) == 0 && endsWith(path, ".nut")) return true;
+    if (path.rfind("mcp/", 0) == 0 && path.ends_with(".nut")) return true;
     if (path.rfind("editors/", 0) != 0) return false;
-    return endsWith(path, ".vm.nut") || endsWith(path, ".editor.json");
+    return path.ends_with(".vm.nut") || path.ends_with(".editor.json");
 }
 
 }  // namespace

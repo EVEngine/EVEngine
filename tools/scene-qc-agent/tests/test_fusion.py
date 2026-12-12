@@ -9,6 +9,30 @@ W = {"geometry": 0.35, "local": 0.35, "vlm": 0.30}
 
 
 class TestFusion(unittest.TestCase):
+    def test_absent_sources_do_not_contribute_perfect_scores(self):
+        geometry = GeometryInfo(score=0.8)
+        review = VlmReview(score=0.6, passed=True)
+        verdict = F.fuse_frame("f", {}, geometry, None, review, W, 0.7, 0.75)
+        self.assertAlmostEqual(verdict.score, (0.8 * 0.35 + 0.6 * 0.30) / 0.65)
+        self.assertEqual(verdict.verdict, F.FAIL)
+        empty = F.fuse_frame("f", {}, None, None, None, W, 0.7, 0.75)
+        self.assertEqual((empty.verdict, empty.score), (F.FAIL, 0.0))
+
+    def test_geometry_only_reports_only_geometry_evidence(self):
+        issue = Issue("geometry", "small defect", "low")
+        verdict = F.fuse_frame("f", {}, GeometryInfo(score=0.9, issues=[issue]),
+                               None, None, W, 0.7, 0.75)
+        self.assertEqual(verdict.verdict, F.PASS)
+        self.assertEqual(verdict.score, 0.9)
+        self.assertEqual(verdict.issues, [issue])
+        self.assertIsNone(verdict.local)
+        self.assertIsNone(verdict.vlm)
+
+    def test_no_frames_cannot_pass_inspection(self):
+        report = F.aggregate_frames("scene", 0, [], 0.75)
+        self.assertFalse(report.passed)
+        self.assertEqual(report.score, 0.0)
+
     def test_geometry_score_default(self):
         self.assertAlmostEqual(F.geometry_score(GeometryInfo()), 1.0)
 

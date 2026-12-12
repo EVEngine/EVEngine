@@ -306,12 +306,8 @@ public:
         if (!isClickable(node)) return "error: widget is not clickable: " + resolvedHost.getName() + "/" + widgetId;
 
         UIEvent event;
-        event.host         = matches[0].host;
-        event.hostName     = resolvedHost.getName();
-        event.nodeId       = node.id;
-        event.nodeIndex    = matches[0].nodeIndex;
-        event.kind         = "click";
-        event.handlerIndex = node.handlerClick;
+        event.target = {matches[0].host, tree->generation, static_cast<std::size_t>(matches[0].nodeIndex)};
+        event.kind   = "click";
         UISystem::pendingEvents().push_back(std::move(event));
 
         Poco::JSON::Object::Ptr out(new Poco::JSON::Object());

@@ -8,9 +8,6 @@ persist avTiles = null
 persist avMannequin = null
 persist avStaff = null
 persist avDummy = null
-persist avDummyCap = null
-persist avDummyEyeL = null
-persist avDummyEyeR = null
 persist avDecal = null
 persist avAction = null
 persist avParticles = null
@@ -206,7 +203,7 @@ function makePart(mesh, x, y, z, sx, sy, sz, r, g, b, roughness) {
     return p;
 }
 
-function buildMannequin(cube, cyl, sphere) {
+function buildMannequin(cyl, sphere) {
     // Featureless white humanoid in a forward-lean attack pose.
     avMannequin = [];
     avMannequin.push(makePart(cyl, SRC_X, 0.55, SRC_Z, 0.22, 0.7, 0.22, 0.92, 0.92, 0.94, 0.55)); // torso
@@ -223,16 +220,16 @@ function buildMannequin(cube, cyl, sphere) {
     avStaff.setRotation(0.2, 0.15, 1.35);
 }
 
-function buildDummy(cyl, cube, sphere) {
-    avDummy = makePart(cyl, TGT_X, 0.95, TGT_Z, 0.55, 1.9, 0.55, 0.62, 0.32, 0.95, 0.55);
-    avDummyCap = makePart(cyl, TGT_X, 1.92, TGT_Z, 0.52, 0.08, 0.52, 0.95, 0.95, 0.97, 0.4);
+function buildDummy(cyl, sphere) {
+    local body = makePart(cyl, TGT_X, 0.95, TGT_Z, 0.55, 1.9, 0.55, 0.62, 0.32, 0.95, 0.55);
+    local cap = makePart(cyl, TGT_X, 1.92, TGT_Z, 0.52, 0.08, 0.52, 0.95, 0.95, 0.97, 0.4);
     local pedestal = makePart(cyl, TGT_X, 0.06, TGT_Z, 0.7, 0.12, 0.7, 0.5, 0.28, 0.82, 0.7);
-    avDummyEyeL = makePart(sphere, TGT_X - 0.14, 1.45, TGT_Z + 0.48, 0.1, 0.12, 0.06, 0.98, 0.98, 1.0, 0.3);
-    avDummyEyeR = makePart(sphere, TGT_X + 0.14, 1.45, TGT_Z + 0.48, 0.1, 0.12, 0.06, 0.98, 0.98, 1.0, 0.3);
+    local eyeL = makePart(sphere, TGT_X - 0.14, 1.45, TGT_Z + 0.48, 0.1, 0.12, 0.06, 0.98, 0.98, 1.0, 0.3);
+    local eyeR = makePart(sphere, TGT_X + 0.14, 1.45, TGT_Z + 0.48, 0.1, 0.12, 0.06, 0.98, 0.98, 1.0, 0.3);
     local pupilL = makePart(sphere, TGT_X - 0.14, 1.45, TGT_Z + 0.52, 0.04, 0.05, 0.04, 0.08, 0.08, 0.1, 0.2);
     local pupilR = makePart(sphere, TGT_X + 0.14, 1.45, TGT_Z + 0.52, 0.04, 0.05, 0.04, 0.08, 0.08, 0.1, 0.2);
     // Keep pedestal/pupils reachable via dummy list for lifetime; store on arrays.
-    avDummy = [avDummy, avDummyCap, pedestal, avDummyEyeL, avDummyEyeR, pupilL, pupilR];
+    avDummy = [body, cap, pedestal, eyeL, eyeR, pupilL, pupilR];
 }
 
 function buildFxPools(cube, cyl, sphere) {
@@ -296,8 +293,8 @@ function buildArena() {
         }
     }
 
-    buildMannequin(cube, cyl, sphere);
-    buildDummy(cyl, cube, sphere);
+    buildMannequin(cyl, sphere);
+    buildDummy(cyl, sphere);
     buildFxPools(cube, cyl, sphere);
     hideAllFx();
 
@@ -369,7 +366,7 @@ function updateChargeAura(skin, t) {
     }
 }
 
-function updateWaterWhip(skin, t) {
+function updateWaterWhip(t) {
     // Dense cyan arc whip + bulbous head + spray (video water whip shape).
     local n = 20;
     for (local i = 0; i < n; ++i) {
@@ -414,7 +411,6 @@ function updateWaterWhip(skin, t) {
 }
 
 function updateEarthCones(skin, t) {
-    hideProp(avChargeRing);
     local pathN = 12;
     local idx = 0;
     for (local i = 0; i < pathN; ++i) {
@@ -459,7 +455,7 @@ function updateEarthCones(skin, t) {
     while (idx < avFxCones.len()) { hideProp(avFxCones[idx]); idx += 1; }
 }
 
-function updateFireBurst(skin, t) {
+function updateFireBurst(t) {
     local travel = smooth(clamp01(t / 0.32));
     local px = lerp(SRC_X + 0.5, TGT_X, travel);
     local pz = lerp(SRC_Z + 0.3, TGT_Z, travel);
@@ -506,11 +502,11 @@ function updateFireBurst(skin, t) {
     }
 }
 
-function updateAirSlash(skin, t) {
+function updateAirSlash(t) {
     local n = 20;
     local sweep = smooth(clamp01(t / 0.4));
     for (local i = 0; i < n; ++i) {
-        local u = n <= 1 ? 0.0 : i.tofloat() / (n.tofloat() - 1.0);
+        local u = i.tofloat() / (n.tofloat() - 1.0);
         local appear = clamp01(sweep * 1.5 - u * 0.4);
         if (appear <= 0.01) { hideProp(avFxSegs[i]); continue; }
         local ang = -0.85 + u * 2.7;
@@ -550,10 +546,9 @@ function updateAirSlash(skin, t) {
     }
 }
 
-function updatePresentation(dt) {
+function updatePresentation() {
     local skin = skins[avSkinIndex];
     if (avPhase == "idle") {
-        hideAllFx();
         // Soft idle bob on staff.
         if (avStaff != null) {
             avStaff.setPosition(SRC_X + 0.45, HAND_Y + 0.03 * sin(avTime * 2.0), SRC_Z + 0.35);
@@ -584,10 +579,10 @@ function updatePresentation(dt) {
     }
     // release
     local t = clamp01(avTimer / RELEASE_SEC);
-    if (skin.label == "WATER") updateWaterWhip(skin, t);
+    if (skin.label == "WATER") updateWaterWhip(t);
     else if (skin.label == "EARTH") updateEarthCones(skin, t);
-    else if (skin.label == "FIRE") updateFireBurst(skin, t);
-    else updateAirSlash(skin, t);
+    else if (skin.label == "FIRE") updateFireBurst(t);
+    else updateAirSlash(t);
 }
 
 eve_init <- function() {
@@ -640,7 +635,7 @@ eve_update <- function(dt) {
         }
     }
 
-    updatePresentation(dt);
+    updatePresentation();
 
     // Slow orbit so screenshots read depth; keep video-like high angle.
     local yaw = 0.55 + avTime * 0.08;

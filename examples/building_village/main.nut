@@ -40,10 +40,10 @@ function callHouse(world, request) {
     if (!result.ok) { message = "Rejected: " + result.code; if(result.diagnostics.len()>0)message += " / " + result.diagnostics[0].message; return null; }
     return result.value;
 }
-function refresh() {
+function refresh(rebuildNavigation = true) {
     state = callHouse(currentWorld(), {op="snapshot"});
     previewKey = "";viewDirty=true;ghostDirty=true;
-    if(navMap!=null)navRebuild(mode=="workshop"?requireHouse(town,{op="snapshot"}):state);
+    if(navMap!=null && rebuildNavigation)navRebuild(mode=="workshop"?requireHouse(town,{op="snapshot"}):state);
 }
 function remember(receipt) {
     if (receipt == null) return;
@@ -67,12 +67,13 @@ function captureHouse(save = true) {
     local members=[];
     for(local i=0;i<workshop.getBuildingCount();i++) members.push(workshop.getBuildingInstanceAt(i));
     local value=callHouse(workshop,{op="capture",blueprintId="00000000-0000-7000-8000-000000000001",members=members,pose=pose(0,0)});
-    if(value==null)return;
+    if(value==null)return null;
     blueprint=value;previewKey="";ghostDirty=true;
     if(save)persistValue("saves/house-blueprint.json",blueprint);
+    return value;
 }
 function chooseMode(next) {
-    mode=next;cutaway=mode=="workshop" || mode=="interior";preview=[];refresh();
+    mode=next;cutaway=mode=="workshop" || mode=="interior";preview=[];refresh(false);
     message=mode=="workshop"?"Workshop: edit parts, then capture blueprint":(mode=="interior"?"Interior: select a part tool; Roof removes by its footprint":(mode=="visit"?"Walk: click a destination, or use WASD / direction buttons":"Village: place houses or select one to remodel"));
 }
 function selectedAt(x,y) {
@@ -121,7 +122,7 @@ function editWorkshop(x,y,remove) {
         }
         if(id<=0)message="Part placement rejected (roof needs a complete floor footprint)";
     }
-    workshopRecord(before);refresh();
+    workshopRecord(before);refresh(false);
 }
 function remodelAt(x,y,remove) {
     if(!remove && palette==6 && editLevel==3){message="Stairs must start below level 3";return;}
@@ -157,8 +158,12 @@ function requireHouse(world,request) {
 }
 function runWorkflow() {
     if(town.getBuildingCount()>0){message="Demo requires an empty village. Continue editing these houses or restart the example.";return;}
-    captureHouse();
-    local loaded=requireHouse(workshop,{op="decode",json=fs.readText("saves/house-blueprint.json")});
+    local captured=captureHouse(false);
+    if(captured==null)throw message;
+    local recipePath="saves/workflow-check-blueprint.json";
+    local recipeText=requireHouse(workshop,{op="encode",value=captured});
+    if(fs.writeTextAtomic(recipePath,recipeText)!=1)throw "Workflow blueprint save failed";
+    local loaded=requireHouse(workshop,{op="decode",json=fs.readText(recipePath)});
     chooseMode("town");
     local first=newHouseId();
     remember(requireHouse(town,{op="place",blueprint=loaded,assemblyId=first,pose=pose(5,5)}));serial++;
@@ -189,8 +194,9 @@ function runWorkflow() {
     if(requireHouse(town,{op="encode",value=requireHouse(town,{op="snapshot"})})!=beforeRejected)throw "Roof undo differed";
     local saved=requireHouse(town,{op="snapshot"});
     local savedText=requireHouse(town,{op="encode",value=saved});
-    if(fs.writeTextAtomic("saves/village-world.json",savedText)!=1)throw "Village save failed";
-    local restored=requireHouse(town,{op="decode",json=fs.readText("saves/village-world.json")});
+    local worldPath="saves/workflow-check-world.json";
+    if(fs.writeTextAtomic(worldPath,savedText)!=1)throw "Village save failed";
+    local restored=requireHouse(town,{op="decode",json=fs.readText(worldPath)});
     requireHouse(town,{op="restore",state=restored});
     requireHouse(town,{op="applyReceipt",expected=remodel.after,state=remodel.before});
     requireHouse(town,{op="applyReceipt",expected=remodel.before,state=remodel.after});
@@ -241,7 +247,7 @@ function action(id) {
     else if(id=="load") {
         local text=fs.readText("saves/village-world.json");
         local value=callHouse(town,{op="decode",json=text});
-        if(value!=null && callHouse(town,{op="restore",state=value})!=null){history.clear();redoHistory.clear();selected="";chooseMode("town");}
+        if(value!=null && callHouse(town,{op="restore",state=value})!=null){history.clear();redoHistory.clear();selected="";chooseMode("town");navRebuild(state);}
     } else if(id=="remove" && selected!="")remember(callHouse(town,{op="remove",assemblyId=selected}));
     else if(id=="move" && selected!="") {
         // The move destination is the upper-right reserved area; preview remains an owning value.
@@ -302,13 +308,18 @@ eve_init <- function() {
         ui.beginRow("levels",4.0);ui.button("Floor +","levelUp");ui.button("Stairs","part6");ui.button("Go up","upper");ui.button("Go down","ground");ui.end();
         ui.beginRow("multiTests",4.0);ui.button("Test floors","multiDemo");ui.button("Remove stairs","removeStairs");ui.button("Drop floor","dropFloor");ui.end();
         ui.textWrapped("",340.0,"navigation");
-        ui.textWrapped("",340.0,"status");ui.end();ui.end();ui.mountBuildAs("village");ui.select("village");
+        ui.textWrapped("",340.0,"status");ui.end();ui.end();
+        if(!ui.mountBuildAs("village") || !ui.select("village"))throw "Village controls could not mount";
         ui.setHostPos(890.0,16.0,0.0,0.0);ui.setHostSize(375.0,770.0);uiReady=true;
     }
     gfx.setBackgroundColor(0.055,0.07,0.10,1.0);
 };
 eve_update <- function(dt) {
-    local clicked=ui.consumeClick();while(clicked!=""){action(clicked.slice(8));clicked=ui.consumeClick();}
+    local clicked=ui.consumeClick();
+    while(clicked!=""){
+        if(clicked.find("village/")==0)action(clicked.slice(8));
+        clicked=ui.consumeClick();
+    }
     if(key_just_pressed("r"))action("rotate");if(key_just_pressed("z"))undoStep(false);if(key_just_pressed("y"))undoStep(true);
     villageSyncView();
     local hit=villageMouseCell();local inside=hit!=null;

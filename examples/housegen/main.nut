@@ -4,14 +4,10 @@ import { generateHouse, houseSettings } from "./generators/house.nut";
 local houseConfig = houseSettings();
 
 persist housegen = null
-persist layout = null
-persist camera = null
+persist houseCamera = null
 persist cubeMesh = null
 persist boxes = []
 persist boxIdx = 0
-persist retained = []
-
-function keep(value) { retained.append(value); return value; }
 function need(result, label) {
     if (!result.ok) throw "housegen: " + label + " failed: " + result.status.summary;
     return result.value;
@@ -78,29 +74,26 @@ function addDoor(x, y, floor, rot, fh) {
 
 function buildHouse() {
     // Complete staging succeeds before replacing the displayed layout.
-    local candidate = generateHouse(housegen, houseConfig);
-    boxIdx = 0;
-    retained.clear();
-    layout = candidate;
-
-    local footprint = keep(need(procgen.newGrid(1, 1), "footprint grid"));
-    local points = keep(need(procgen.newPointSet(), "component points"));
+    local layout = generateHouse(housegen, houseConfig);
+    local footprint = need(procgen.newGrid(1, 1), "footprint grid");
+    local points = need(procgen.newPointSet(), "component points");
     need(layout.writeFootprintGrid(footprint), "Grid2D export");
     need(layout.writeComponentPoints(points), "PointSet export");
-    local gridGraph = keep(need(procgen.newGridGraph(), "grid graph"));
+    local gridGraph = need(procgen.newGridGraph(), "grid graph");
     need(gridGraph.addNode("footprint", "grid.input"), "grid input node");
     need(gridGraph.addNode("occupied", "convert.grid_to_points"), "grid conversion node");
     need(gridGraph.connect("footprint", "occupied", 0), "grid graph edge");
     need(gridGraph.setNodeGrid("footprint", footprint), "grid graph input");
-    local occupied = keep(need(gridGraph.execute("occupied"), "grid graph execution"));
-    local pointGraph = keep(need(procgen.newPointGraph(), "point graph"));
+    local occupied = need(gridGraph.execute("occupied"), "grid graph execution");
+    local pointGraph = need(procgen.newPointGraph(), "point graph");
     if (!pointGraph.addNode("components", "input") || !pointGraph.addNode("display", "transform"))
         throw "housegen: point graph node failed";
     if (!pointGraph.connect("components", "display", 0) ||
         !pointGraph.setNodePoints("components", points) || !pointGraph.setNodeFloat("display", "y", 0.15))
         throw "housegen: point graph setup failed";
-    local displayed = keep(need(pointGraph.executeResult("display"), "point graph execution"));
+    local displayed = need(pointGraph.executeResult("display"), "point graph execution");
 
+    boxIdx = 0;
     local fh = layout.getFloorHeight();
     for (local i = 0; i < layout.getInstanceCount(); ++i) {
         local id = layout.getInstanceComponentId(i);
@@ -147,8 +140,8 @@ function buildHouse() {
     }
     box(centerX, -0.30, centerZ, roofWidth + 4.0, 0.25, roofDepth + 4.0, 0.20, 0.42, 0.18, 0.0);
     for (local i = boxIdx; i < boxes.len(); ++i) boxes[i].setVisible(false);
-    camera.setTarget(centerX * houseConfig.moduleSize, eaveY * 0.5 + 0.2, centerZ * houseConfig.moduleSize);
-    camera.setEye((centerX + roofWidth + 3.0) * houseConfig.moduleSize, eaveY + 4.5,
+    houseCamera.setTarget(centerX * houseConfig.moduleSize, eaveY * 0.5 + 0.2, centerZ * houseConfig.moduleSize);
+    houseCamera.setEye((centerX + roofWidth + 3.0) * houseConfig.moduleSize, eaveY + 4.5,
                   (centerZ - roofDepth - 9.0) * houseConfig.moduleSize);
     print("HOUSEGEN_VISUAL_BASELINE seed=" + houseConfig.seed + " grid=" + footprint.getWidth() + "x" +
           footprint.getHeight() + " occupied=" + occupied.getCount() +
@@ -161,9 +154,11 @@ eve_init = function() {
     cubeMesh = gfx.newMeshCube(1.0);
     gfx.setBackgroundColor(0.58, 0.75, 0.90, 1.0);
     gfx.setDirectionalLight(-0.7, -1.0, -0.45, 1.2, 1.1, 1.0);
-    camera = keep(eve.Camera3D());
-    camera.setUp(0.0, 1.0, 0.0); camera.setFov(45.0);
-    camera.setAmbient(0.34, 0.34, 0.38); camera.setActive(true);
+    if (houseCamera == null) {
+        houseCamera = eve.Camera3D();
+        houseCamera.setUp(0.0, 1.0, 0.0); houseCamera.setFov(45.0);
+        houseCamera.setAmbient(0.34, 0.34, 0.38); houseCamera.setActive(true);
+    }
     buildHouse();
 };
 

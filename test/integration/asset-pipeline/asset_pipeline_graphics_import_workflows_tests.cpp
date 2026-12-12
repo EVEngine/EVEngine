@@ -377,6 +377,11 @@ TEST_CASE("asset.procgen.terrainAtlasesResolveFiveLayersAcrossTwoControlGroups")
     CHECK(atlases.value().groups[0].normal.pixels[1] == std::uint8_t(255 - data.pixels[1]));
     CHECK(std::abs(int(atlases.value().groups[0].mask.pixels[0]) - 51) <= 1);
     CHECK(atlases.value().holes.width == 4);
+    asset_procgen::TerrainMaterialAtlasLimits limits;
+    limits.maximumOutputBytes = atlases.value().groups[0].albedo.pixels.size();
+    auto tooSmall             = asset_procgen::buildTerrainMaterialAtlases(reader, material, capabilities, limits);
+    REQUIRE(!tooSmall.ok());
+    CHECK(tooSmall.error()->code() == DiagnosticCode::InvalidArgument);
 }
 
 TEST_CASE("asset.procgen.terrainAtlasesRequireControlForEveryAdditionalGroup") {
@@ -843,6 +848,41 @@ MonoBehaviour:
                    bytes("fileFormatVersion: 2\nguid: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n")},
         {request.prefabPath, bytes(prefab)},
         {request.prefabPath + ".meta", bytes("fileFormatVersion: 2\nguid: ffffffffffffffffffffffffffffffff\n")}};
+    const auto rejectYaml = [&](const std::string& path, std::string_view original, std::string_view field,
+                                std::string_view invalid, const char* expectedPath) {
+        std::string mutated(original);
+        const auto  at = mutated.find(field);
+        REQUIRE(at != std::string::npos);
+        mutated.replace(at, field.size(), invalid);
+        request.files[path] = bytes(mutated);
+        auto rejected       = prepareUnityProjectImport(request);
+        REQUIRE(!rejected.ok());
+        REQUIRE(rejected.error() != nullptr);
+        REQUIRE_EQ(rejected.error()->code(), DiagnosticCode::ParseError);
+        REQUIRE_EQ(rejected.error()->path(), expectedPath);
+        request.files[path] = bytes(original);
+    };
+    rejectYaml(request.terrainDataPath, terrain, "m_HeightmapScale: {x: 2, y: 100, z: 2}",
+               "m_HeightmapScale: {x: bad, y: bad, z: 2}", "m_HeightmapScale.x");
+    rejectYaml(request.terrainDataPath, terrain, "m_HeightmapScale: {x: 2, y: 100, z: 2}",
+               "m_HeightmapScale: {x: 2, y: bad, z: 2}", "m_HeightmapScale.y");
+    rejectYaml(request.terrainDataPath, terrain, "m_HeightmapScale: {x: 2, y: 100, z: 2}",
+               "m_HeightmapScale: {x: 2, y: 100, z: bad}", "m_HeightmapScale.z");
+    rejectYaml(request.terrainDataPath, terrain, "position: {x: 0.25, y: 0.5, z: 0.75}",
+               "position: {x: bad, y: 0.5, z: bad}", "tree.position.x");
+    rejectYaml(request.terrainDataPath, terrain, "position: {x: 0.25, y: 0.5, z: 0.75}",
+               "position: {x: 0.25, y: bad, z: 0.75}", "tree.position.y");
+    rejectYaml(request.terrainDataPath, terrain, "position: {x: 0.25, y: 0.5, z: 0.75}",
+               "position: {x: 0.25, y: 0.5, z: bad}", "tree.position.z");
+    rejectYaml("Assets/Terrain/Grass.terrainlayer", layer, "m_TileSize: {x: 8, y: 12}", "m_TileSize: {x: bad, y: bad}",
+               "Assets/Terrain/Grass.terrainlayer.m_TileSize.x");
+    rejectYaml("Assets/Terrain/Grass.terrainlayer", layer, "m_TileSize: {x: 8, y: 12}", "m_TileSize: {x: 8, y: bad}",
+               "Assets/Terrain/Grass.terrainlayer.m_TileSize.y");
+    rejectYaml("Assets/Terrain/Grass.terrainlayer", layer, "m_TileOffset: {x: 2, y: 3}",
+               "m_TileOffset: {x: bad, y: bad}", "Assets/Terrain/Grass.terrainlayer.m_TileOffset.x");
+    rejectYaml("Assets/Terrain/Grass.terrainlayer", layer, "m_TileOffset: {x: 2, y: 3}", "m_TileOffset: {x: 2, y: bad}",
+               "Assets/Terrain/Grass.terrainlayer.m_TileOffset.y");
+
     auto prepared = prepareUnityProjectImport(request);
     REQUIRE(prepared.ok());
     CHECK_EQ(prepared.value().manifest.assets.size(), std::size_t(4));
@@ -1120,6 +1160,46 @@ TerrainData:
         AssetRef::fromId(unityIdentity().packageId.child("unity-prefab:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"));
     REQUIRE(expectedResource.ok());
     CHECK_EQ(prototype->at("resourceAsset").asString(), expectedResource.value().format());
+
+    auto document = Value::fromJson(details);
+    REQUIRE(document.ok());
+    const auto rejectDetail = [&](std::string_view group, const char* field, Value invalid, DiagnosticCode code,
+                                  const char* alsoInvalid = nullptr) {
+        auto       mutated    = document.value();
+        auto&      groupValue = mutated.getIf<Value::Object>()->at(std::string(group));
+        const bool grouped    = group != "wavingGrass";
+        auto&      fields     = grouped ? *groupValue.getIf<Value::Array>()->front().getIf<Value::Object>()
+                                        : *groupValue.getIf<Value::Object>();
+        fields.at(field)      = std::move(invalid);
+        if (alsoInvalid) fields.at(alsoInvalid) = Value("invalid");
+        auto encoded = mutated.toJson();
+        REQUIRE(encoded.ok());
+        request.files[adjacentDetails] = bytes(encoded.value());
+        auto rejected                  = prepareUnityProjectImport(request);
+        REQUIRE(!rejected.ok());
+        REQUIRE(rejected.error() != nullptr);
+        REQUIRE_EQ(rejected.error()->code(), code);
+        REQUIRE_EQ(rejected.error()->path(), "$." + std::string(group) + (grouped ? "[0]." : ".") + field);
+    };
+    for (const char* field : {"amount", "speed", "strength", "tint"})
+        rejectDetail("wavingGrass", field, Value("invalid"), DiagnosticCode::ParseError);
+    rejectDetail("wavingGrass", "amount", Value("invalid"), DiagnosticCode::ParseError, "strength");
+    rejectDetail("wavingGrass", "speed", Value(-1.0), DiagnosticCode::InvalidArgument);
+    rejectDetail("wavingGrass", "tint", Value::Array{0.3, 1.1, 0.4, 1}, DiagnosticCode::InvalidArgument);
+    for (const char* field :
+         {"minWidth", "maxWidth", "minHeight", "maxHeight", "noiseSpread", "density", "alignToGround", "positionJitter",
+          "healthyColor", "dryColor", "bendFactor", "holeEdgePadding", "useDensityScaling"})
+        rejectDetail("prototypes", field, Value("invalid"), DiagnosticCode::ParseError);
+    rejectDetail("prototypes", "minWidth", Value("invalid"), DiagnosticCode::ParseError, "positionJitter");
+    rejectDetail("prototypes", "healthyColor", Value("invalid"), DiagnosticCode::ParseError, "holeEdgePadding");
+    rejectDetail("prototypes", "dryColor", Value::Array{0.7, 0.5, -0.2, 1}, DiagnosticCode::InvalidArgument);
+    for (const char* field : {"position", "rotation", "scale"})
+        rejectDetail("instances", field, Value("invalid"), DiagnosticCode::ParseError);
+    rejectDetail("instances", "position", Value("invalid"), DiagnosticCode::ParseError, "scale");
+
+    request.files[adjacentDetails] = bytes(details);
+    auto acceptedAfterFailures     = prepareUnityProjectImport(request);
+    REQUIRE(acceptedAfterFailures.ok());
 
     request.files[adjacentDetails] = bytes(
         R"json({"schema":"eve.unity-terrain-details","schemaVersion":1,"prototypes":[{"prototype":"unity-texture-guid:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","renderMode":"GrassBillboard","usePrototypeMesh":false,"useInstancing":true,"minWidth":1,"maxWidth":2,"minHeight":1,"maxHeight":2,"noiseSeed":1,"noiseSpread":0.1,"density":1,"alignToGround":0,"positionJitter":0}],"instances":[{"prototype":"unity-texture-guid:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","position":[0,0,0],"rotation":[0,0,0,2],"scale":[1,1,1]}]})json");
@@ -2313,6 +2393,80 @@ TEST_CASE("asset.packageStore.reopensBeforeAtomicPublishAndFailureKeepsOldEvpack
     auto stillValid = parseEvpack(readFile(destination));
     REQUIRE(stillValid.ok());
     CHECK_EQ(stillValid.value().buildId(), packageStoreId("018f6f22-2490-7ad2-bf58-4f1dbca31041"));
+
+    std::error_code ignored;
+    std::filesystem::remove_all(root, ignored);
+}
+
+TEST_CASE("asset.packageStore.reentrantPublishKeepsEachTemporaryOwner") {
+    const auto root        = packageStoreRoot();
+    const auto destination = root / "nested.evpack";
+    const auto outerBytes  = buildEvpack(packageBuild("018f6f22-2490-7ad2-bf58-4f1dbca31043", 1));
+    const auto innerBytes  = buildEvpack(packageBuild("018f6f22-2490-7ad2-bf58-4f1dbca31044", 2));
+    REQUIRE(outerBytes.ok());
+    REQUIRE(innerBytes.ok());
+
+    std::filesystem::path   innerPath;
+    AtomicAssetPackageStore inner([&](const auto& temporary, const auto&) {
+        innerPath = temporary;
+        return PackagePublishGateDecision::Reject;
+    });
+    std::filesystem::path   outerPath;
+    bool                    innerRejected   = false;
+    bool                    outerStillOwned = false;
+    AtomicAssetPackageStore outer([&](const auto& temporary, const auto& path) {
+        outerPath         = temporary;
+        const auto nested = inner.publishEvpack(path, innerBytes.value());
+        innerRejected     = !nested.ok() && nested.code() == StatusCode::Cancelled;
+        outerStillOwned   = readFile(temporary) == outerBytes.value();
+        return PackagePublishGateDecision::Proceed;
+    });
+    const auto              published = outer.publishEvpack(destination, outerBytes.value());
+    REQUIRE(published.ok());
+    REQUIRE(innerRejected);
+    REQUIRE(outerStillOwned);
+    REQUIRE(!innerPath.empty());
+    const bool differentTemporaryPaths = innerPath != outerPath;
+    REQUIRE(differentTemporaryPaths);
+    REQUIRE(!std::filesystem::exists(innerPath));
+    REQUIRE(!std::filesystem::exists(outerPath));
+    REQUIRE_EQ(readFile(destination), outerBytes.value());
+
+    std::error_code ignored;
+    std::filesystem::remove_all(root, ignored);
+}
+
+TEST_CASE("asset.packageStore.rejectsReplacementOfVerifiedBytesByGate") {
+    const auto root        = packageStoreRoot();
+    const auto destination = root / "tampered.evpack";
+    const auto original    = buildEvpack(packageBuild("018f6f22-2490-7ad2-bf58-4f1dbca31045", 1));
+    const auto proposed    = buildEvpack(packageBuild("018f6f22-2490-7ad2-bf58-4f1dbca31046", 2));
+    auto       alternative = buildEvpack(packageBuild("018f6f22-2490-7ad2-bf58-4f1dbca31047", 3));
+    REQUIRE(original.ok());
+    REQUIRE(proposed.ok());
+    REQUIRE(alternative.ok());
+
+    AtomicAssetPackageStore initial;
+    REQUIRE(initial.publishEvpack(destination, original.value()).ok());
+    bool                    changed = false;
+    std::filesystem::path   temporaryPath;
+    AtomicAssetPackageStore mutating([&](const auto& temporary, const auto&) {
+        temporaryPath = temporary;
+        std::ofstream replacement(temporary, std::ios::binary | std::ios::trunc);
+        const auto&   bytes = alternative.value();
+        replacement.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+        replacement.close();
+        changed = replacement.good();
+        return PackagePublishGateDecision::Proceed;
+    });
+
+    const auto refused = mutating.publishEvpack(destination, proposed.value());
+    REQUIRE(changed);
+    REQUIRE(!refused.ok());
+    REQUIRE(refused.error() != nullptr);
+    REQUIRE(refused.error()->code() == DiagnosticCode::Conflict);
+    REQUIRE_EQ(readFile(destination), original.value());
+    REQUIRE(!std::filesystem::exists(temporaryPath));
 
     std::error_code ignored;
     std::filesystem::remove_all(root, ignored);
@@ -6749,7 +6903,8 @@ Value::Object definition() {
                                                      {"enabled", true}}}}};
 }
 
-Result<asset_scene::LoadedSceneTemplate> load(Value::Object root, unsigned version = 2) {
+Result<asset_scene::LoadedSceneTemplate> load(Value::Object root, unsigned version = 2,
+                                              const asset_scene::SceneTemplateLoadLimits& limits = {}) {
     auto encoded = encodeRuntimeDefinition(Value(std::move(root)));
     REQUIRE(encoded.ok());
     EvpackBuild build;
@@ -6773,7 +6928,7 @@ Result<asset_scene::LoadedSceneTemplate> load(Value::Object root, unsigned versi
     EvpackResourceReader reader(std::make_shared<const Evpack>(std::move(parsed).takeValue()));
     auto                 ref = AssetRef::fromId(*PersistentId::parse(assetId));
     REQUIRE(ref.ok());
-    return asset_scene::EvpackSceneTemplateLoader(reader).load(ref.value(), caps);
+    return asset_scene::EvpackSceneTemplateLoader(reader).load(ref.value(), caps, limits);
 }
 
 std::array<double, 4> yxz(double yaw, double pitch, double roll) {
@@ -6823,6 +6978,44 @@ TEST_CASE("asset.sceneBindingsPreserveCombinedAndGimbalRotations") {
         for (std::size_t i = 0; i < 4; ++i) dot += expected[i] * actual[i];
         REQUIRE(std::abs(std::abs(dot) - 1.0) < 1e-6);
     }
+}
+
+TEST_CASE("asset.sceneBindingsPreserveSiblingOrderAndValidateHierarchy") {
+    auto       definitionValue = definition();
+    auto&      nodes           = *definitionValue.at("nodes").getIf<Value::Array>();
+    const auto nodeTemplate    = *nodes.front().getIf<Value::Object>();
+    auto       append          = [&](int id, int parent, const char* persistentId) {
+        auto node                  = nodeTemplate;
+        node["sourceFileId"]       = id;
+        node["parentSourceFileId"] = parent;
+        node["objectId"]           = persistentId;
+        nodes.emplace_back(std::move(node));
+    };
+    append(5, 1, "018f6f22-2490-7ad2-bf58-4f1dbca31045");
+    append(3, 1, "018f6f22-2490-7ad2-bf58-4f1dbca31043");
+    append(4, 3, "018f6f22-2490-7ad2-bf58-4f1dbca31044");
+
+    auto loaded = load(definitionValue);
+    REQUIRE(loaded.ok());
+    const auto& root = loaded.value().root;
+    REQUIRE_EQ(root.children.size(), std::size_t{1});
+    const auto& siblings = root.children.front().children;
+    REQUIRE_EQ(siblings.size(), std::size_t{2});
+    REQUIRE_EQ(siblings[0].id, "3");
+    REQUIRE_EQ(siblings[1].id, "5");
+    REQUIRE_EQ(siblings[0].children.size(), std::size_t{1});
+    REQUIRE_EQ(siblings[0].children.front().id, "4");
+
+    asset_scene::SceneTemplateLoadLimits limits;
+    limits.maximumDepth = 2;
+    auto tooDeep        = load(definitionValue, 2, limits);
+    REQUIRE(!tooDeep.ok());
+    REQUIRE_EQ(tooDeep.error()->code(), DiagnosticCode::InvalidArgument);
+
+    (*nodes[2].getIf<Value::Object>())["parentSourceFileId"] = 4;
+    auto cycle                                               = load(std::move(definitionValue));
+    REQUIRE(!cycle.ok());
+    REQUIRE_EQ(cycle.error()->code(), DiagnosticCode::Conflict);
 }
 }  // namespace test_asset_scene_bindings
 

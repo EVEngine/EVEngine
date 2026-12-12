@@ -29,6 +29,7 @@ int World3D::rayCastFiltered(float x1, float y1, float z1, float x2, float y2, f
 
 eve::Result<RayHit3D> World3D::rayCastOwned(float x1, float y1, float z1, float x2, float y2, float z2,
                                             QueryFilter3D filter) {
+    if (!hasValidQueryExclusions(filter)) return invalidQueryExclusions<RayHit3D>();
     return rigidBackend_->rayCastOwned(x1, y1, z1, x2, y2, z2, filter);
 }
 
@@ -45,6 +46,7 @@ int World3D::queryAABB(float minX, float minY, float minZ, float maxX, float max
 
 eve::Result<BroadPhaseAabb3D> World3D::queryAabbBroadPhaseOwned(float minX, float minY, float minZ, float maxX,
                                                                 float maxY, float maxZ, QueryFilter3D filter) {
+    if (!hasValidQueryExclusions(filter)) return invalidQueryExclusions<BroadPhaseAabb3D>();
     return rigidBackend_->queryAabbBroadPhaseOwned(minX, minY, minZ, maxX, maxY, maxZ, filter);
 }
 
@@ -61,6 +63,7 @@ int World3D::queryCapsule(float ax, float ay, float az, float bx, float by, floa
 
 eve::Result<CapsuleOverlap3D> World3D::queryCapsuleOwned(float ax, float ay, float az, float bx, float by, float bz,
                                                          float radius, QueryFilter3D filter) {
+    if (!hasValidQueryExclusions(filter)) return invalidQueryExclusions<CapsuleOverlap3D>();
     return rigidBackend_->queryCapsuleOwned(ax, ay, az, bx, by, bz, radius, filter);
 }
 
@@ -123,7 +126,8 @@ eve::Result<std::vector<eve::WorldSphereContact>> World3D::sweepSphereOwned(doub
             return Output::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                           "Sweep coordinates exceed the finite physics float domain",
                                                           "motion"));
-    if (!isValid() || !std::isfinite(settings.radius) || settings.radius <= 0 || settings.ignoredBodyId < -1)
+    if (!isQueryExclusionId(settings.ignoredBodyId)) return invalidQueryExclusions<std::vector<WorldSphereContact>>();
+    if (!isValid() || !std::isfinite(settings.radius) || settings.radius <= 0)
         return Output::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                       "Sphere sweep requires a live world and valid radius/filter",
                                                       "worldSweep"));

@@ -1,6 +1,7 @@
 #include "growth/Growth.h"
 
 #include "common/Diagnostic.h"
+#include "common/Exception.h"
 #include "common/SquirrelBinding.h"
 #include "common/Time.h"
 #include "common/Value.h"
@@ -56,27 +57,11 @@ std::string Growth::seasonName() const { return GrowthWorld::instance().calendar
 Result<Organism*> Growth::spawn(const std::string& speciesId) { return Organism::createOrganism(speciesId); }
 
 Result<Organism*> Growth::plant(const std::string& speciesId) {
-    auto organism = Organism::createOrganism(speciesId);
-    if (!organism) return organism;
-    Organism* created = organism.value();
-    if (created->kindId() != "plant") {
-        created->release();
-        return Result<Organism*>::failure(
-            Diagnostic::error(DiagnosticCode::InvalidArgument, "species is not a plant", "growth.plant"));
-    }
-    return organism;
+    return Organism::createChecked(speciesId, "plant", "growth.plant");
 }
 
 Result<Organism*> Growth::spawnAnimal(const std::string& speciesId) {
-    auto organism = Organism::createOrganism(speciesId);
-    if (!organism) return organism;
-    Organism* created = organism.value();
-    if (created->kindId() != "animal") {
-        created->release();
-        return Result<Organism*>::failure(
-            Diagnostic::error(DiagnosticCode::InvalidArgument, "species is not an animal", "growth.spawnAnimal"));
-    }
-    return organism;
+    return Organism::createChecked(speciesId, "animal", "growth.spawnAnimal");
 }
 
 Result<void> Growth::tryBreed(Organism* carrier, Organism* partner) {
@@ -107,7 +92,7 @@ std::string Growth::eventKind(int index) const {
 
 std::uint64_t Growth::eventOrganismId(int index) const {
     const GrowthEvent* event = GrowthWorld::instance().events().at(index);
-    return event ? event->organismId : 0;
+    return event ? static_cast<std::uint64_t>(event->organismId) : 0;
 }
 
 std::string Growth::eventSpeciesId(int index) const {
@@ -130,7 +115,10 @@ void Growth::expose(ssq::Table& table) {
     expose(cls);
 
     auto organism =
-        table.addClass<Organism>("Organism", std::function<Organism*()>([]() -> Organism* { return nullptr; }), false);
+        table.addClass<Organism>("Organism", std::function<Organism*()>([]() -> Organism* {
+                                     throw Exception("Use Growth.spawn, Growth.plant, or Growth.spawnAnimal");
+                                 }),
+                                 false);
     organism.addFunc("destroy", &Organism::destroy);
     organism.addFunc("speciesId", &Organism::speciesId);
     organism.addFunc("stageIndex", &Organism::stageIndex);

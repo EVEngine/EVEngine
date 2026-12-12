@@ -2,7 +2,9 @@
 
 #include <utility>
 
+#include "common/Exception.h"
 #include "common/SquirrelBinding.h"
+#include "common/SquirrelOwnership.h"
 
 #include "common/Json.h"
 #include "schema/SchemaRegistry.h"
@@ -13,8 +15,10 @@
 #include <cmath>
 #include <iomanip>
 #include <limits>
+#include <locale>
 #include <sstream>
 #include <string_view>
+#include <unordered_set>
 
 namespace eve::game_event {
 namespace {
@@ -104,6 +108,20 @@ bool parseI64(const eve::json::Value& value, int64_t& out) {
     } catch (...) {
         return false;
     }
+}
+
+bool parseTick(const eve::json::Value& value, int snapshotVersion, uint64_t& tick) {
+    if (snapshotVersion == 1) {
+        int64_t legacyTick = 0;
+        if (!parseI64(value, legacyTick) || legacyTick < 0) return false;
+        tick = static_cast<uint64_t>(legacyTick);
+        return true;
+    }
+    if (!value.isString()) return false;
+    auto parsed = eve::json::scanUnsignedInteger(value.asString(), eve::json::UnsignedIntegerSyntax::Decimal);
+    if (!parsed || parsed.value().consumed != parsed.value().size) return false;
+    tick = parsed.value().value;
+    return true;
 }
 
 std::string canonicalJson(const eve::json::Value& value) {
@@ -197,6 +215,13 @@ const eve::SnapshotMigrationChain& eventStreamMigrations() {
     return chain;
 }
 
+ssq::Object scriptEvent(HSQUIRRELVM vm, const GameEvent* event) {
+    if (!event) return ssq::Object(vm);
+    auto owned = eve::script::makeOwnedSquirrelInstance<GameEvent>(vm, std::make_unique<GameEvent>(*event));
+    if (!owned) throw eve::Exception("%s", owned.status().describe().c_str());
+    return std::move(owned).takeValue();
+}
+
 }  // namespace
 
 EventConsumer::EventConsumer(GameEventLog* stream, EventSequence sequence)
@@ -230,12 +255,28 @@ void EventConsumer::seek(EventSequence sequence) {
 
 void EventConsumer::seek(uint64_t sequence) { seek(EventSequence(sequence)); }
 
+GameEventLog::GameEventLog(GameEventLog&& source) { *this = std::move(source); }
+
+GameEventLog& GameEventLog::operator=(GameEventLog&& source) {
+    if (this == &source) return *this;
+    eventIdGenerator_ = std::move(source.eventIdGenerator_);
+    instanceId_       = source.instanceId_;
+    revision_         = source.revision_;
+    snapshotTick_     = source.snapshotTick_;
+    nextSequence_     = source.nextSequence_;
+    events_           = std::move(source.events_);
+    query_            = std::move(source.query_);
+    consumers_        = std::move(source.consumers_);
+    for (const auto& consumer : consumers_) consumer->stream_ = this;
+    return *this;
+}
+
 GameEventLog::GameEventLog(eve::UuidEntropySource entropy, eve::UuidClock clock)
     : eventIdGenerator_(std::in_place, std::move(entropy), std::move(clock)) {}
 
-eve::Result<EventSequence> GameEventLog::append(GameEvent envelope) {
+eve::Result<void> GameEventLog::prepareEnvelope(GameEvent& envelope) {
     const auto failure = [](eve::DiagnosticCode code, std::string message) {
-        return eve::Result<EventSequence>::failure(eve::Diagnostic::error(code, std::move(message)));
+        return eve::Result<void>::failure(eve::Diagnostic::error(code, std::move(message)));
     };
     if (envelope.type.empty()) return failure(eve::DiagnosticCode::InvalidArgument, "event type must not be empty");
     if (!envelope.schemaId.isValid())
@@ -244,34 +285,89 @@ eve::Result<EventSequence> GameEventLog::append(GameEvent envelope) {
         return failure(eve::DiagnosticCode::InvalidArgument, "event schemaVersion must be non-zero");
     auto payloadDocument = eve::json::Document::parse(envelope.payload);
     if (!payloadDocument.valid()) return failure(eve::DiagnosticCode::ParseError, "payload must be valid JSON");
-    const auto next = nextSequence_.incremented();
-    if (!next) return failure(eve::DiagnosticCode::Failed, "event sequence exhausted");
-    if (!revision_.incremented()) return failure(eve::DiagnosticCode::Failed, "event stream revision exhausted");
 
     if (envelope.eventId.isNil()) {
-        if (eventIdGenerator_) {
-            const auto generated = eventIdGenerator_->generate();
-            if (!generated) return failure(eve::DiagnosticCode::Failed, "event ID generation failed");
-            envelope.eventId = EventId::fromUuid(*generated);
-        } else {
+        if (!eventIdGenerator_)
             return failure(eve::DiagnosticCode::InvalidArgument,
                            "eventId is required when no UUIDv7 generator is configured");
-        }
+        const auto generated = eventIdGenerator_->generate();
+        if (!generated) return failure(eve::DiagnosticCode::Failed, "event ID generation failed");
+        envelope.eventId = EventId::fromUuid(*generated);
     }
-    if (!envelope.eventId.isNil()) {
-        for (const auto& existing : events_) {
-            if (existing.eventId == envelope.eventId)
-                return failure(eve::DiagnosticCode::Conflict, "eventId already exists in this stream");
-        }
+    envelope.payload = canonicalJson(payloadDocument.root());
+    return eve::Result<void>::success();
+}
+
+eve::Result<EventSequence> GameEventLog::append(GameEvent envelope) {
+    auto prepared = prepareEnvelope(envelope);
+    if (!prepared) return eve::Result<EventSequence>::failure(prepared.status());
+    const auto next = nextSequence_.incremented();
+    if (!next)
+        return eve::Result<EventSequence>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::Failed, "event sequence exhausted"));
+    const auto nextRevision = revision_.incremented();
+    if (!nextRevision)
+        return eve::Result<EventSequence>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::Failed, "event stream revision exhausted"));
+    for (const auto& existing : events_) {
+        if (existing.eventId == envelope.eventId)
+            return eve::Result<EventSequence>::failure(
+                eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "eventId already exists in this stream"));
     }
 
     envelope.sequence = nextSequence_;
-    envelope.payload  = canonicalJson(payloadDocument.root());
     events_.push_back(std::move(envelope));
     nextSequence_ = *next;
-    revision_     = *revision_.incremented();
-    if (events_.back().tick > snapshotTick_) snapshotTick_ = events_.back().tick;
+    revision_     = *nextRevision;
+    snapshotTick_ = std::max(snapshotTick_, events_.back().tick);
     return eve::Result<EventSequence>::success(events_.back().sequence);
+}
+
+eve::Result<std::vector<GameEvent>> GameEventLog::appendBatch(std::vector<GameEvent> envelopes) {
+    using R = eve::Result<std::vector<GameEvent>>;
+    if (envelopes.empty()) return R::success({}, eve::Status::success(eve::StatusCode::NoOp));
+    for (auto& envelope : envelopes) {
+        auto prepared = prepareEnvelope(envelope);
+        if (!prepared) return R::failure(prepared.status());
+    }
+
+    auto                        sequence = nextSequence_;
+    auto                        revision = revision_;
+    auto                        tick     = snapshotTick_;
+    std::unordered_set<EventId> ids;
+    ids.reserve(envelopes.size());
+    for (auto& envelope : envelopes) {
+        const auto nextSequence = sequence.incremented();
+        if (!nextSequence)
+            return R::failure(eve::Diagnostic::error(eve::DiagnosticCode::Failed, "event sequence exhausted"));
+        const auto nextRevision = revision.incremented();
+        if (!nextRevision)
+            return R::failure(eve::Diagnostic::error(eve::DiagnosticCode::Failed, "event stream revision exhausted"));
+        if (!ids.insert(envelope.eventId).second)
+            return R::failure(
+                eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "eventId already exists in this stream"));
+        envelope.sequence = sequence;
+        sequence          = *nextSequence;
+        revision          = *nextRevision;
+        tick              = std::max(tick, envelope.tick);
+    }
+    for (const auto& existing : events_) {
+        if (ids.contains(existing.eventId))
+            return R::failure(
+                eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "eventId already exists in this stream"));
+    }
+
+    const auto originalSize = events_.size();
+    try {
+        for (const auto& envelope : envelopes) events_.push_back(envelope);
+    } catch (...) {
+        while (events_.size() > originalSize) events_.pop_back();
+        throw;
+    }
+    nextSequence_ = sequence;
+    revision_     = revision;
+    snapshotTick_ = tick;
+    return R::success(std::move(envelopes));
 }
 
 const GameEvent* GameEventLog::find(EventSequence sequence) const {
@@ -332,14 +428,17 @@ EventConsumer* GameEventLog::newConsumer(uint64_t firstSequence) { return newCon
 
 void GameEventLog::clearBefore(EventSequence firstSequence) {
     while (!events_.empty() && events_.front().sequence.value() < firstSequence.value()) events_.pop_front();
-    query_.clear();
-    for (auto& consumer : consumers_) consumer->batch_.clear();
+    invalidateViews();
 }
 
 void GameEventLog::clearBefore(uint64_t firstSequence) { clearBefore(EventSequence(firstSequence)); }
 
 void GameEventLog::clear() {
     events_.clear();
+    invalidateViews();
+}
+
+void GameEventLog::invalidateViews() noexcept {
     query_.clear();
     for (auto& consumer : consumers_) consumer->batch_.clear();
 }
@@ -349,11 +448,12 @@ void GameEventLog::reset() {
     nextSequence_ = EventSequence(1);
     revision_     = eve::Revision::zero();
     snapshotTick_ = eve::SimulationTick::zero();
-    for (auto& consumer : consumers_) consumer->seek(1);
+    for (auto& consumer : consumers_) consumer->nextSequence_ = nextSequence_;
 }
 
 std::string GameEventLog::snapshotJson() const {
     std::ostringstream out;
+    out.imbue(std::locale::classic());
     out << "{\"version\":2,\"revision\":" << quote(std::to_string(revision_.value()))
         << ",\"nextSequence\":" << quote(std::to_string(nextSequence_.value())) << ",\"events\":[";
     bool first = true;
@@ -403,21 +503,19 @@ eve::Result<void> GameEventLog::restore(std::string_view json) {
     }
     std::deque<GameEvent>    restored;
     uint64_t                 previous = 0;
-    std::vector<std::string> restoredEventIds;
+    std::unordered_set<EventId> restoredEventIds;
     for (size_t i = 0; i < values.size(); ++i) {
         const auto value = values.at(i);
         GameEvent  event;
-        int64_t    restoredTick     = 0;
+        uint64_t   restoredTick     = 0;
         uint64_t   restoredSequence = 0;
         if (!value.isObject() || !parseU64(value.get("sequence"), restoredSequence) || restoredSequence <= previous ||
-            !parseI64(value.get("tick"), restoredTick) || !value.get("flags").isNumber() || !value.get("payload")) {
+            !parseTick(value.get("tick"), snapshotVersion, restoredTick) || !value.get("flags").isNumber() ||
+            !value.get("payload")) {
             return invalid(eve::DiagnosticCode::ParseError, "invalid event at index " + std::to_string(i));
         }
         event.sequence = EventSequence(restoredSequence);
-        if (restoredTick < 0) {
-            return invalid(eve::DiagnosticCode::ParseError, "invalid tick at index " + std::to_string(i));
-        }
-        event.tick = SimulationTick(static_cast<uint64_t>(restoredTick));
+        event.tick     = SimulationTick(restoredTick);
         event.type = value.getString("type");
         if (event.type.empty()) {
             return invalid(eve::DiagnosticCode::ParseError, "event type must not be empty");
@@ -430,13 +528,9 @@ eve::Result<void> GameEventLog::restore(std::string_view json) {
             if (!parsedId)
                 return invalid(eve::DiagnosticCode::ParseError, "invalid eventId at index " + std::to_string(i));
             event.eventId = *parsedId;
-            if (!event.eventId.isNil()) {
-                const auto formattedId = event.eventId.format();
-                if (std::find(restoredEventIds.begin(), restoredEventIds.end(), formattedId) != restoredEventIds.end())
-                    return invalid(eve::DiagnosticCode::Conflict,
-                                   "duplicate non-nil eventId at index " + std::to_string(i));
-                restoredEventIds.push_back(formattedId);
-            }
+            if (!event.eventId.isNil() && !restoredEventIds.insert(event.eventId).second)
+                return invalid(eve::DiagnosticCode::Conflict,
+                               "duplicate non-nil eventId at index " + std::to_string(i));
         }
         event.source                      = value.getString("source");
         event.subject                     = value.getString("subject");
@@ -496,8 +590,7 @@ eve::Result<void> GameEventLog::restore(std::string_view json) {
     snapshotTick_ = eve::SimulationTick::zero();
     for (const auto& event : events_)
         if (event.tick > snapshotTick_) snapshotTick_ = event.tick;
-    query_.clear();
-    consumers_.clear();
+    invalidateViews();
     return eve::Result<void>::success();
 }
 
@@ -525,25 +618,21 @@ eve::Result<void> GameEventLog::restoreSnapshot(const eve::SnapshotEnvelope&    
     if (!payload.ok()) return eve::Result<void>::failure(payload.status());
 
     GameEventLog candidate(instanceId_);
-    candidate.eventIdGenerator_ = eventIdGenerator_;
     auto restored               = candidate.restore(std::move(payload).takeValue());
     if (!restored.ok()) return eve::Result<void>::failure(restored.status());
-    if (candidate.snapshotTick_ != migrated.value().tick)
+    // Compaction can discard the event that established the stream's highest tick.
+    if (candidate.snapshotTick_ > migrated.value().tick)
         return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Conflict, "event stream payload tick disagrees with snapshot envelope"));
+            eve::DiagnosticCode::Conflict, "retained event tick exceeds the snapshot envelope tick"));
     candidate.instanceId_   = migrated.value().instanceId;
     candidate.revision_     = migrated.value().revision;
     candidate.snapshotTick_ = migrated.value().tick;
-    // The UUID generator is a runtime capability, not persisted state. Keep
-    // it across the atomic payload replacement and invalidate old cursors.
-    eventIdGenerator_ = std::move(candidate.eventIdGenerator_);
-    instanceId_       = candidate.instanceId_;
-    revision_         = candidate.revision_;
-    snapshotTick_     = candidate.snapshotTick_;
-    nextSequence_     = candidate.nextSequence_;
-    events_           = std::move(candidate.events_);
-    query_.clear();
-    consumers_.clear();
+    instanceId_             = candidate.instanceId_;
+    revision_               = candidate.revision_;
+    snapshotTick_           = candidate.snapshotTick_;
+    nextSequence_           = candidate.nextSequence_;
+    events_                 = std::move(candidate.events_);
+    invalidateViews();
     return eve::Result<void>::success();
 }
 
@@ -610,8 +699,8 @@ void GameEventModule::expose(ssq::Table& table) {
         "EventConsumer", std::function<EventConsumer*()>([]() -> EventConsumer* { return nullptr; }), false);
     consumer.addFunc("read", &EventConsumer::read);
     consumer.addFunc("batchCount", &EventConsumer::batchCount);
-    consumer.addFunc("batchAt", [](EventConsumer* c, int index) -> GameEvent* {
-        return c ? const_cast<GameEvent*>(c->batchAt(index)) : nullptr;
+    consumer.addFunc("batchAt", [vm = table.getHandle()](EventConsumer* c, int index) -> ssq::Object {
+        return scriptEvent(vm, c ? c->batchAt(index) : nullptr);
     });
     consumer.addFunc("position",
                      [](EventConsumer* c) { return c ? static_cast<int64_t>(c->position().value()) : int64_t{0}; });
@@ -675,8 +764,8 @@ void GameEventModule::expose(ssq::Table& table) {
             return eve::Value::integer(static_cast<std::int64_t>(sequence.value()));
         });
     });
-    stream.addFunc("find", [](GameEventLog* s, int64_t sequence) -> GameEvent* {
-        return s && sequence > 0 ? const_cast<GameEvent*>(s->find(uint64_t(sequence))) : nullptr;
+    stream.addFunc("find", [vm](GameEventLog* s, int64_t sequence) -> ssq::Object {
+        return scriptEvent(vm, s && sequence > 0 ? s->find(uint64_t(sequence)) : nullptr);
     });
     stream.addFunc("queryType", &GameEventLog::queryType);
     stream.addFunc("querySource", &GameEventLog::querySource);
@@ -684,13 +773,12 @@ void GameEventModule::expose(ssq::Table& table) {
     stream.addFunc("querySequence", [](GameEventLog* s, int64_t sequence) {
         return s ? s->querySequence(sequence > 0 ? uint64_t(sequence) : 1) : 0;
     });
-    stream.addFunc("queryAt", [](GameEventLog* s, int index) -> GameEvent* {
-        return s ? const_cast<GameEvent*>(s->queryAt(index)) : nullptr;
+    stream.addFunc("queryAt", [vm](GameEventLog* s, int index) -> ssq::Object {
+        return scriptEvent(vm, s ? s->queryAt(index) : nullptr);
     });
     stream.addFunc("size", &GameEventLog::size);
-    stream.addFunc("at", [](GameEventLog* s, int index) -> GameEvent* {
-        return s ? const_cast<GameEvent*>(s->at(index)) : nullptr;
-    });
+    stream.addFunc(
+        "at", [vm](GameEventLog* s, int index) -> ssq::Object { return scriptEvent(vm, s ? s->at(index) : nullptr); });
     stream.addFunc("newConsumer", [](GameEventLog* s, int64_t sequence) {
         return s ? s->newConsumer(sequence > 0 ? uint64_t(sequence) : 1) : nullptr;
     });

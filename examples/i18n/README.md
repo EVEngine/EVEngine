@@ -17,7 +17,7 @@ make run/macosx-debug GAME=examples/i18n
 
 ## 要点
 
-- `loadFromFile` 从 VFS 读 JSON；`setDefaultLanguage` 提供缺失键回退。
+- `replaceLocaleFromFile` 从 VFS 读 JSON 并检查结果；`setDefaultLanguage` 提供缺失键回退。
 - `getWithParams("greeting", {name = ...})` 做占位符替换。
 - `getPlural("items", n)` 按当前语言的复数规则选 `one/other`（法语、俄语等有更多形式）。
 - 每帧调用 `i18n.update(dt)` 检测文件修改并重载。

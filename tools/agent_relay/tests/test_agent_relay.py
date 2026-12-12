@@ -15,6 +15,7 @@ from agent_relay import (  # noqa: E402
     Adapter,
     build_prompt,
     GitHub,
+    GitHubError,
     lease_ref,
     load_adapters,
     parse_state,
@@ -26,6 +27,18 @@ from agent_relay import (  # noqa: E402
 
 
 class AgentRelayTest(unittest.TestCase):
+    def test_http_status_is_not_inferred_from_error_text(self):
+        gh = GitHub("owner/repo", "fixture")
+        with patch.object(gh, "request", side_effect=GitHubError(500, "path contains 404 and 422")):
+            with self.assertRaises(GitHubError):
+                gh.ref_exists("ref-404")
+            with self.assertRaises(GitHubError):
+                gh.acquire_lease("ref-422", "sha")
+        with patch.object(gh, "request", side_effect=GitHubError(404, "missing")):
+            self.assertFalse(gh.ref_exists("missing"))
+        with patch.object(gh, "request", side_effect=GitHubError(422, "exists")):
+            self.assertFalse(gh.acquire_lease("existing", "sha"))
+
     def test_parse_state_rejects_other_schema(self):
         self.assertIsNone(parse_state('<!-- evengine-agent-repair-state -->\n```json\n{"schema":"other"}\n```'))
 

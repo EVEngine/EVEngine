@@ -42,7 +42,10 @@ public:
 
     /**
      * @brief Creates a static (non-streaming) Source from decoded sound data.
-     * @param data Decoded audio (must be non-null; the caller keeps ownership).
+     * @param data Decoded audio borrowed for a synchronous OpenAL copy.
+     * @return Caller-owned source that retains no reference to the decoded PCM.
+     * @ownership Audio tracks the source without owning its wrapper.
+     * @lifetime The caller may discard the PCM after this function returns.
      */
     Source *newSource(sound::SoundData *data);
     /** @brief Creates a Source from a decoder; type must be "static" or "stream". */

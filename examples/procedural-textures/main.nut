@@ -32,9 +32,9 @@ persist floorLab = {
     autoSpin = true,
     yaw = 0.0,
     uiReady = false,
-    rWasDown = false,
-    tabWasDown = false,
 }
+
+persist floorTextureScratch = null
 
 WOOD_LAYOUTS <- ["planks", "staggered", "herringbone", "chevron", "parquet", "basket", "diagonal", "ladder", "versailles"]
 WOOD_TONES <- ["oak", "walnut", "pine", "cherry", "ebony", "ash", "maple", "teak"]
@@ -133,60 +133,44 @@ function applyParams(p) {
 
 function rebuildTextures() {
     local paramsResult = procgen.newParams()
-    if (!paramsResult.ok) {
-        if (floorLab.uiReady) {
-            ui.select("lab")
-            ui.setText("status", "PARAMS FAIL: " + paramsResult.status.summary)
-        }
-        return
-    }
+    if (!paramsResult.ok) throw paramsResult.status.summary
     local p = paramsResult.value
     applyParams(p)
 
     local matResult = procgen.generatePbrMaterial(recipeId(), p)
-    if (!matResult.ok) {
-        if (floorLab.uiReady) {
-            ui.select("lab")
-            ui.setText("status", "PBR FAIL: " + matResult.status.summary)
-        }
-        return
-    }
+    if (!matResult.ok) throw matResult.status.summary
     local maps = matResult.value
-    floorLab.albedo = gfx.newTexture(maps.getAlbedo(), true, true)
-    floorLab.normal = gfx.newTexture(maps.getNormal(), true, true)
-    floorLab.height = gfx.newTexture(maps.getHeight(), true, true)
+    local textures = floorTextureScratch
+    if (textures == null) {
+        // Single-mip textures can update in place without replacing their descriptor sets.
+        textures = {
+            albedo=gfx.newTextureWithSampler(maps.getAlbedo(), true, true, false, 1.0, "linear", "none", 0.0),
+            normal=gfx.newTextureWithSampler(maps.getNormal(), true, true, false, 1.0, "linear", "none", 0.0),
+            height=gfx.newTextureWithSampler(maps.getHeight(), true, true, false, 1.0, "linear", "none", 0.0)
+        }
+    } else {
+        gfx.updateTextureFromImageData(textures.albedo,maps.getAlbedo())
+        gfx.updateTextureFromImageData(textures.normal,maps.getNormal())
+        gfx.updateTextureFromImageData(textures.height,maps.getHeight())
+    }
+    maps.destroy()
 
     local metallic = p.getFloat("metallic", 0.0)
     local roughness = (p.getFloat("roughnessLow", 0.5) + p.getFloat("roughnessHigh", 0.8)) * 0.5
     local parallax = p.getFloat("heightStrength", 1.0) * 0.022
 
-    floorLab.material = gfx.newMaterial()
-    floorLab.material.setAlbedoTexture(floorLab.albedo)
-    floorLab.material.setNormalTexture(floorLab.normal)
-    floorLab.material.setHeightTexture(floorLab.height)
+    local previous = floorLab.albedo == null ? null :
+        {albedo=floorLab.albedo,normal=floorLab.normal,height=floorLab.height}
+    floorLab.material.setAlbedoTexture(textures.albedo)
+    floorLab.material.setNormalTexture(textures.normal)
+    floorLab.material.setHeightTexture(textures.height)
     floorLab.material.setMetallic(metallic)
     floorLab.material.setRoughness(roughness)
     floorLab.material.setParallax(parallax, 8.0, 24.0)
-    maps.destroy()
-
-    if (floorLab.preview != null) {
-        floorLab.preview.setMaterial(floorLab.material)
-        floorLab.preview.setTexture(floorLab.albedo)
-        floorLab.preview.setNormalTexture(floorLab.normal)
-        floorLab.preview.setHeightTexture(floorLab.height)
-        floorLab.preview.setMetallic(metallic)
-        floorLab.preview.setRoughness(roughness)
-    }
-
-    foreach (tile in floorLab.tiles) {
-        if (tile == null) continue
-        tile.setMaterial(floorLab.material)
-        tile.setTexture(floorLab.albedo)
-        tile.setNormalTexture(floorLab.normal)
-        tile.setHeightTexture(floorLab.height)
-        tile.setMetallic(metallic)
-        tile.setRoughness(roughness)
-    }
+    floorLab.albedo = textures.albedo
+    floorLab.normal = textures.normal
+    floorLab.height = textures.height
+    floorTextureScratch = previous
 
     if (floorLab.uiReady) {
         ui.select("lab")
@@ -196,7 +180,7 @@ function rebuildTextures() {
 }
 
 function buildGallery() {
-    floorLab.tiles = []
+    floorLab.material = gfx.newMaterial()
     local mesh = gfx.newMeshCube(1.0)
     local spacing = 2.35
     local startX = -spacing * 1.5
@@ -206,8 +190,7 @@ function buildGallery() {
         ent.setScale(2.0, 0.06, 2.0)
         ent.setPosition(startX + i * spacing, 0.0, 0.0)
         ent.setTint(1.0, 1.0, 1.0, 1.0)
-        ent.setMetallic(0.02)
-        ent.setRoughness(0.45)
+        ent.setMaterial(floorLab.material)
         ent.setCastShadow(true)
         ent.setReceiveShadow(true)
         floorLab.tiles.append(ent)
@@ -218,14 +201,12 @@ function buildGallery() {
     floorLab.preview.setScale(3.4, 0.08, 3.4)
     floorLab.preview.setPosition(0.0, 0.0, -3.6)
     floorLab.preview.setTint(1.0, 1.0, 1.0, 1.0)
-    floorLab.preview.setMetallic(0.02)
-    floorLab.preview.setRoughness(0.45)
+    floorLab.preview.setMaterial(floorLab.material)
     floorLab.preview.setCastShadow(true)
     floorLab.preview.setReceiveShadow(true)
 }
 
 function applyPreset(index) {
-    if (index < 0 || index >= PRESETS.len()) return statusLabel()
     presetIndex = index
     local pr = PRESETS[index]
     floorLab.mode = pr.mode
@@ -248,9 +229,6 @@ function applyPreset(index) {
         floorLab.motif = pr.motif
         floorLab.speckles = pr.speckles
     }
-    if (floorLab.uiReady) syncSliders()
-    rebuildTextures()
-    return statusLabel()
 }
 
 function syncSliders() {
@@ -309,7 +287,7 @@ function buildPanel() {
     ui.text("Tab switches wood/tile · R new seed · presets cycle looks", "hint")
     ui.text("Generating…", "status")
     ui.end()
-    ui.mountBuildAs("lab")
+    if (!ui.mountBuildAs("lab")) throw "Could not mount floor lab"
     ui.select("lab")
     ui.setHostOverlay(true)
     ui.setHostPos(860.0, 24.0, 300.0, 680.0)
@@ -319,34 +297,23 @@ function buildPanel() {
 
 function randomizeSeed() {
     floorLab.seed = (floorLab.seed * 1664525 + 1013904223) & 0x7fffffff
-    rebuildTextures()
-}
-
-function keyPressedR() {
-    local down = keyboard.isDown("r") || keyboard.isDown("R")
-    local pressed = down && !floorLab.rWasDown
-    floorLab.rWasDown = down
-    return pressed
-}
-
-function keyPressedTab() {
-    local down = keyboard.isDown("tab") || keyboard.isDown("Tab")
-    local pressed = down && !floorLab.tabWasDown
-    floorLab.tabWasDown = down
-    return pressed
 }
 
 eve_init = function() {
     gfx.setBackgroundColor(0.07, 0.075, 0.085, 1.0)
-    floorLab.camera = eve.Camera3D()
+    if (floorLab.camera == null) floorLab.camera = eve.Camera3D()
     floorLab.camera.setEye(0.0, 5.8, 8.2)
     floorLab.camera.setTarget(0.0, 0.0, -1.2)
     floorLab.camera.setFov(40.0)
     floorLab.camera.setAmbient(0.28, 0.28, 0.30)
+    floorLab.camera.setActive(true)
     gfx.setDirectionalLight(-0.45, 0.9, 0.25, 1.9, 1.75, 1.55)
-    buildGallery()
+    if (floorLab.preview == null) {
+        buildGallery()
+        applyPreset(0)
+    }
     if (!floorLab.uiReady) buildPanel()
-    applyPreset(0)
+    rebuildTextures()
 }
 
 eve_update = function(dt) {
@@ -360,51 +327,42 @@ eve_update = function(dt) {
         }
     }
 
-    if (keyPressedR()) randomizeSeed()
-    if (keyPressedTab()) {
-        floorLab.mode = floorLab.mode == 0 ? 1 : 0
-        if (floorLab.uiReady) syncSliders()
-        rebuildTextures()
-    }
-
+    local rebuild = false
+    local reseed = key_just_pressed("r", "R")
+    local toggleMode = key_just_pressed("tab")
     local clicked = ui.consumeClick()
     while (clicked != "") {
-        if (clicked == "lab/randomize") randomizeSeed()
-        else if (clicked == "lab/rebuild") rebuildTextures()
-        else if (clicked == "lab/nextPreset") applyPreset((presetIndex + 1) % PRESETS.len())
-        else if (clicked == "lab/modeBtn") {
-            floorLab.mode = floorLab.mode == 0 ? 1 : 0
-            syncSliders()
-            rebuildTextures()
-        }
+        if (clicked == "lab/randomize") reseed = true
+        else if (clicked == "lab/rebuild") rebuild = true
+        else if (clicked == "lab/nextPreset") {
+            applyPreset((presetIndex + 1) % PRESETS.len())
+            rebuild = true
+        } else if (clicked == "lab/modeBtn") toggleMode = !toggleMode
         else if (clicked == "lab/variantBtn") {
-            if (floorLab.mode == 0) {
-                floorLab.layoutIndex = (floorLab.layoutIndex + 1) % WOOD_LAYOUTS.len()
-            } else {
-                floorLab.patternIndex = (floorLab.patternIndex + 1) % TILE_PATTERNS.len()
-            }
-            syncSliders()
-            rebuildTextures()
-        }
-        else if (clicked == "lab/paletteBtn") {
-            if (floorLab.mode == 0) {
-                floorLab.toneIndex = (floorLab.toneIndex + 1) % WOOD_TONES.len()
-            } else {
-                floorLab.paletteIndex = (floorLab.paletteIndex + 1) % TILE_PALETTES.len()
-            }
-            syncSliders()
-            rebuildTextures()
-        }
-        else if (clicked == "lab/spin") {
+            if (floorLab.mode == 0) floorLab.layoutIndex = (floorLab.layoutIndex + 1) % WOOD_LAYOUTS.len()
+            else floorLab.patternIndex = (floorLab.patternIndex + 1) % TILE_PATTERNS.len()
+            rebuild = true
+        } else if (clicked == "lab/paletteBtn") {
+            if (floorLab.mode == 0) floorLab.toneIndex = (floorLab.toneIndex + 1) % WOOD_TONES.len()
+            else floorLab.paletteIndex = (floorLab.paletteIndex + 1) % TILE_PALETTES.len()
+            rebuild = true
+        } else if (clicked == "lab/spin") {
             floorLab.autoSpin = !floorLab.autoSpin
             ui.select("lab")
             ui.setText("spin", floorLab.autoSpin ? "Pause rotation" : "Resume rotation")
         }
         clicked = ui.consumeClick()
     }
+    if (toggleMode) {
+        floorLab.mode = floorLab.mode == 0 ? 1 : 0
+        rebuild = true
+    }
+    if (reseed) {
+        randomizeSeed()
+        rebuild = true
+    }
 
     local changed = ui.consumeChange()
-    local rebuild = false
     while (changed != "") {
         ui.select("lab")
         if (changed == "lab/rows") { floorLab.rows = ui.getValue("rows"); rebuild = true }
@@ -421,7 +379,14 @@ eve_update = function(dt) {
         else if (changed == "lab/speckles") { floorLab.speckles = ui.getValue("speckles"); rebuild = true }
         changed = ui.consumeChange()
     }
-    if (rebuild) rebuildTextures()
+    if (rebuild) {
+        syncSliders()
+        try {
+            rebuildTextures()
+        } catch (error) {
+            ui.setText("status", "Retained previous material: " + error)
+        }
+    }
 }
 
 eve_render = function() {

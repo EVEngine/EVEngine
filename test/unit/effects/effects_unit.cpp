@@ -79,15 +79,23 @@ TEST_CASE("effects.lifecycle_finite_effects_expire_and_permanent_effect_survives
     REQUIRE(first.ok());
     REQUIRE(permanent.ok());
     REQUIRE(second.ok());
-    container.clearEvents();
+    const auto address    = reinterpret_cast<std::uintptr_t>(container.find(permanent.value()));
+    const auto historical = reinterpret_cast<std::uintptr_t>(container.eventAt(0));
+    REQUIRE(address != 0);
+    REQUIRE(historical != 0);
+    REQUIRE(container.update(0.0).ok());
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.find(permanent.value())), address);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.eventAt(0)), historical);
     const auto halfway = container.update(.25);
     REQUIRE(halfway.ok());
     CHECK_EQ(container.find(first.value())->remaining, .25);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.eventAt(0)), historical);
+    container.clearEvents();
     const auto expired = container.update(.25);
     REQUIRE(expired.ok());
     CHECK(container.find(first.value()) == nullptr);
     CHECK(container.find(second.value()) == nullptr);
-    CHECK(container.find(permanent.value()) != nullptr);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.find(permanent.value())), address);
     REQUIRE_EQ(container.eventCount(), 2);
     CHECK_EQ(container.eventAt(0)->effectId, first.value());
     CHECK_EQ(container.eventAt(1)->effectId, second.value());
@@ -235,6 +243,10 @@ TEST_CASE("effects.dispel_filters_category_strength_and_lock_in_priority_order")
     REQUIRE(otherId.ok());
     const auto handle = container.handleFor(strongId.value());
     REQUIRE(handle.ok());
+    const auto lockedAddress = reinterpret_cast<std::uintptr_t>(container.find(lockedId.value()));
+    const auto originalEvent = reinterpret_cast<std::uintptr_t>(container.eventAt(0));
+    REQUIRE(lockedAddress != 0);
+    REQUIRE(originalEvent != 0);
     const auto removed = container.dispel("unit:4", "dispel:magic", 5, 2);
     REQUIRE(removed.ok());
     REQUIRE_EQ(removed.value().size(), 2U);
@@ -242,7 +254,8 @@ TEST_CASE("effects.dispel_filters_category_strength_and_lock_in_priority_order")
     CHECK_EQ(removed.value()[1], weakId.value());
     CHECK(container.find(strongId.value()) == nullptr);
     CHECK(container.find(weakId.value()) == nullptr);
-    CHECK(container.find(lockedId.value()) != nullptr);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.find(lockedId.value())), lockedAddress);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.eventAt(0)), originalEvent);
     CHECK(container.find(otherId.value()) != nullptr);
     const auto stale = container.resolve(handle.value());
     CHECK(!stale.ok());
@@ -293,5 +306,37 @@ TEST_CASE("identity.audit.canonicalEffectUsesUuidAndLegacyFacadeProjectsLocally"
     CHECK(legacyResult.value().starts_with("effect-"));
     REQUIRE(legacy.find(legacyResult.value()) != nullptr);
     CHECK(legacy.find(legacyResult.value())->identity.isNil());
+}
+
+TEST_CASE("effects.rejected_replacement_keeps_current_instance_and_events") {
+    int                           calls = 0;
+    eve::effects::EffectContainer container(
+        [&calls](std::span<std::uint8_t> bytes) {
+            for (auto& byte : bytes) byte = 1;
+            return ++calls == 1;
+        },
+        [] { return std::chrono::system_clock::time_point{std::chrono::milliseconds{1}}; });
+    eve::effects::EffectDefinition definition;
+    definition.id = "effect:poison";
+    auto applied  = container.applyCanonical(definition, "subject");
+    REQUIRE(applied.ok());
+    CHECK(!container.applyCanonical(definition, "subject").ok());
+    CHECK_EQ(container.effectCount(), 1);
+    CHECK_EQ(container.eventCount(), 1);
+    CHECK(container.find(applied.value()) != nullptr);
+}
+
+TEST_CASE("effects.step_rejects_unbounded_periodic_work_without_advancing") {
+    eve::effects::EffectContainer  container;
+    eve::effects::EffectDefinition definition;
+    definition.id     = "effect:periodic";
+    definition.period = 1e-20;
+    auto applied      = container.apply(definition, "subject");
+    REQUIRE(applied.ok());
+    CHECK(!container.update(1.0).ok());
+    CHECK_EQ(container.currentTick().value(), 0u);
+    CHECK_EQ(container.eventCount(), 1);
+    REQUIRE(container.effectAt(0) != nullptr);
+    CHECK_EQ(container.effectAt(0)->periodElapsed, 0.0);
 }
 }  // namespace test_identity_effects_audit_unit

@@ -261,24 +261,18 @@ std::string viewportKey(UIHost *host, const UINode &n) {
     return hostName + "/" + (n.id.empty() ? "viewport" : n.id);
 }
 
-void pushPending(UIHost *host, const UINode &n, const char *kind, uint32_t handlerIndex,
-                 bool toggleValue = false, float floatValue = 0.f, std::string textValue = {}) {
-    if (!n.enabled || n.mouseFilter == MouseFilter::Ignore) return;
-    UIEvent ev;
-    if (!host) return;
-    ev.host     = host->handle();
-    ev.hostName = host ? host->meta()->name : "";
-    ev.nodeId = n.id;
-    if (host) {
-        auto tree = host->tree();
-        if (!tree->nodes.empty()) ev.nodeIndex = int(&n - tree->nodes.data());
-    }
-    ev.kind = kind;
-    ev.handlerIndex = handlerIndex;
-    ev.toggleValue = toggleValue;
-    ev.floatValue = floatValue;
-    ev.textValue = std::move(textValue);
-    g_pending.push_back(std::move(ev));
+void pushPending(UIHost *host, const UINode &node, const char *kind, bool toggleValue = false, float floatValue = 0.f,
+                 std::string textValue = {}) {
+    if (!host || !node.enabled || node.mouseFilter == MouseFilter::Ignore) return;
+    const auto tree  = host->tree();
+    const auto index = static_cast<std::size_t>(&node - tree->nodes.data());
+    UIEvent    event;
+    event.target      = {host->handle(), tree->generation, index};
+    event.kind        = kind;
+    event.toggleValue = toggleValue;
+    event.floatValue  = floatValue;
+    event.textValue   = std::move(textValue);
+    g_pending.push_back(std::move(event));
 }
 
 std::string nodeLabel(const UINode &node, const char *fallback) {
@@ -397,7 +391,7 @@ void commitPaletteColor(UIHost *host, UINode &n, const float col[4]) {
     n.tintB = col[2];
     n.tintA = col[3];
     n.value = col[0];
-    pushPending(host, n, "value", n.handlerValue, false, col[0]);
+    pushPending(host, n, "value", false, col[0]);
 }
 
 bool keyPressed(ImGuiKey key) {
@@ -991,7 +985,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         break;
     case NodeType::Link: {
         if (controls::textLink(nodeLabel(n, "Link").c_str()) == controls::ControlEdit::Changed)
-            pushPending(host, n, "click", n.handlerClick);
+            pushPending(host, n, "click");
         break;
     }
     case NodeType::Button: {
@@ -1035,7 +1029,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
                                                     n.text.c_str());
             }
         }
-        if (clicked) pushPending(host, n, "click", n.handlerClick);
+        if (clicked) pushPending(host, n, "click");
         break;
     }
     case NodeType::SameLine:
@@ -1054,7 +1048,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         if (controls::checkbox(n.text.empty() ? "Check" : n.text.c_str(), checked) ==
             controls::ControlEdit::Changed) {
             n.checked = checked;
-            pushPending(host, n, "toggle", n.handlerToggle, checked);
+            pushPending(host, n, "toggle", checked);
         }
         break;
     }
@@ -1064,7 +1058,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         if (controls::slider(label, v, n.minValue, n.maxValue) ==
             controls::ControlEdit::Changed) {
             n.value = v;
-            pushPending(host, n, "value", n.handlerValue, false, v);
+            pushPending(host, n, "value", false, v);
         }
         break;
     }
@@ -1226,7 +1220,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
             ImGui::GetWindowDrawList()->AddRectFilled(pmin, pmax, col, n.cornerRadius);
         }
         ImGui::PopID();
-        if (clicked) pushPending(host, n, "click", n.handlerClick);
+        if (clicked) pushPending(host, n, "click");
         break;
     }
     case NodeType::Combo: {
@@ -1247,7 +1241,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         const char *label = n.text.empty() ? "Combo" : n.text.c_str();
         if (controls::combo(label, idx, items) == controls::ControlEdit::Changed) {
             n.value = float(idx);
-            pushPending(host, n, "value", n.handlerValue, false, float(idx));
+            pushPending(host, n, "value", false, float(idx));
         }
         break;
     }
@@ -1257,7 +1251,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         if (controls::inputText(label, edited, n.multiline, ImVec2(n.sizeX, n.sizeY > 0.f ? n.sizeY : 96.f), n.readOnly,
                                 n.placeholder.c_str()) == controls::ControlEdit::Changed) {
             n.valueText = std::move(edited);
-            pushPending(host, n, "text", n.handlerText, false, 0.f, n.valueText);
+            pushPending(host, n, "text", false, 0.f, n.valueText);
         }
         break;
     }
@@ -1278,7 +1272,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         if (controls::inputTextWithHint(label.c_str(), hint.c_str(), edited) ==
             controls::ControlEdit::Changed) {
             n.valueText = std::move(edited);
-            pushPending(host, n, "text", n.handlerText, false, 0.f, n.valueText);
+            pushPending(host, n, "text", false, 0.f, n.valueText);
         }
         ImGui::PopStyleVar();
         ImGui::PopItemWidth();
@@ -1301,7 +1295,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         const ImVec2 pos = ImGui::GetCursorScreenPos();
         if (ImGui::InvisibleButton(id.c_str(), ImVec2(trackW, height))) {
             n.checked = !n.checked;
-            pushPending(host, n, "toggle", n.handlerToggle, n.checked);
+            pushPending(host, n, "toggle", n.checked);
         }
         const bool hovered = ImGui::IsItemHovered();
         const ImU32 bg = ImGui::GetColorU32(
@@ -1456,8 +1450,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
     case NodeType::MenuItem: {
         const std::string label = nodeLabel(n, "Command");
         const char *shortcut = n.valueText.empty() ? nullptr : n.valueText.c_str();
-        if (ImGui::MenuItem(label.c_str(), shortcut, n.checked, true))
-            pushPending(host, n, "click", n.handlerClick);
+        if (ImGui::MenuItem(label.c_str(), shortcut, n.checked, true)) pushPending(host, n, "click");
         break;
     }
     case NodeType::Toolbar:
@@ -1599,7 +1592,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
             if (next != ratio) {
                 n.value = next;
                 ImGui::GetStateStorage()->SetFloat(ratioStateId, next);
-                pushPending(host, n, "value", n.handlerValue, false, next);
+                pushPending(host, n, "value", false, next);
             }
         }
         if (row) ImGui::SameLine(0.f, 0.f);
@@ -1720,7 +1713,7 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         ImGui::PushStyleColor(ImGuiCol_ButtonActive,
                               ImVec4(theme.tabActive[0], theme.tabActive[1], theme.tabActive[2], theme.tabActive[3]));
         ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, theme.tabRounding * themeUiScale());
-        if (ImGui::Button(label.c_str())) pushPending(host, n, "click", n.handlerClick);
+        if (ImGui::Button(label.c_str())) pushPending(host, n, "click");
         ImGui::PopStyleVar();
         ImGui::PopStyleColor(3);
         break;
@@ -1777,14 +1770,14 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
                 walkNode(host, tree, tabBarIndex);
                 const size_t pendingAfter = g_pending.size();
                 for (size_t i = pendingBefore; i < pendingAfter; ++i) {
-                    const UIEvent &ev = g_pending[i];
-                    if (ev.kind != "click") continue;
+                    if (g_pending[i].kind != "click") continue;
+                    const auto target = g_pending[i].target;
                     for (int t = bar.firstChild; t >= 0; t = tree->nodes[size_t(t)].nextSibling) {
                         UINode &tabNode = tree->nodes[size_t(t)];
-                        if (tabNode.type != NodeType::Tab || ev.nodeId != tabNode.id) continue;
+                        if (tabNode.type != NodeType::Tab || target.index != static_cast<std::size_t>(t)) continue;
                         if (tabNode.valueText.empty() || tabNode.valueText == n.valueText) continue;
                         n.valueText = tabNode.valueText;
-                        pushPending(host, n, "text", n.handlerText, false, 0.f, n.valueText);
+                        pushPending(host, n, "text", false, 0.f, n.valueText);
                         for (int u = bar.firstChild; u >= 0; u = tree->nodes[size_t(u)].nextSibling) {
                             UINode &sibling = tree->nodes[size_t(u)];
                             if (sibling.type == NodeType::Tab) sibling.checked = sibling.valueText == n.valueText;
@@ -2121,77 +2114,73 @@ void UISystem::render() {
     }
 }
 
-void UISystem::dispatchEvents() {
-    auto events = std::move(g_pending);
-    g_pending.clear();
-    for (auto &ev : events) {
-        auto resolvedHost = UIHost::resolve(ev.host);
-        if (!resolvedHost) continue;
-        UIHost *host = &resolvedHost->get();
+void UISystem::dispatchEvents() { dispatchEvents({}); }
 
-        if (ev.kind == "click" && !ev.nodeId.empty()) {
-            UIClick c;
-            c.hostName = ev.hostName.empty() ? host->meta()->name : ev.hostName;
-            c.nodeId = ev.nodeId;
-            g_clicks.push_back(std::move(c));
+void UISystem::dispatchEvents(const std::function<void(const UIEvent &)> &afterNative) {
+    static bool dispatching = false;
+    if (dispatching) return;
+    dispatching = true;
+    struct DispatchGuard {
+        bool &active;
+        ~DispatchGuard() { active = false; }
+    } guard{dispatching};
+
+    std::vector<UIEvent> events;
+    events.swap(g_pending);
+    for (auto &event : events) {
+        const auto host = UIHost::resolve(event.target.host);
+        const auto node = UIHost::resolveNode(event.target);
+        if (!host || !node || !host->get().meta()->visible || !node->get().visible || !node->get().enabled ||
+            node->get().mouseFilter == MouseFilter::Ignore) {
+            event.target = {};
+            continue;
         }
 
-        if ((ev.kind == "toggle" || ev.kind == "value" || ev.kind == "text") && !ev.nodeId.empty()) {
-            UIChange ch;
-            ch.hostName = ev.hostName.empty() ? host->meta()->name : ev.hostName;
-            ch.nodeId = ev.nodeId;
-            ch.kind = ev.kind;
-            g_changes.push_back(std::move(ch));
-        }
-
-        if (ev.kind == "click") {
-            auto tree  = host->tree();
-            int index = ev.nodeIndex;
-            if (index < 0 || index >= int(tree->nodes.size()) ||
-                tree->nodes[size_t(index)].id != ev.nodeId) {
-                auto target = host->findById(ev.nodeId);
-                index       = target && !tree->nodes.empty() ? int(&target->get() - tree->nodes.data()) : -1;
-            }
-
-            bool first = true;
-            while (index >= 0 && index < int(tree->nodes.size())) {
-                const UINode &node = tree->nodes[size_t(index)];
-                if (!node.visible || !node.enabled) break;
-                const uint32_t handler = first ? ev.handlerIndex : node.handlerClick;
-                if (node.mouseFilter != MouseFilter::Ignore && handler != 0) {
-                    const size_t handlerSlot = size_t(handler - 1);
-                    if (handlerSlot < tree->clickHandlers.size() &&
-                        tree->clickHandlers[handlerSlot])
-                        tree->clickHandlers[handlerSlot]();
+        if (event.kind == "click") {
+            if (!node->get().id.empty()) g_clicks.push_back({host->get().getName(), node->get().id});
+            auto target = event.target;
+            for (;;) {
+                auto owner = UIHost::resolve(target.host);
+                auto hit   = UIHost::resolveNode(target);
+                if (!owner || !hit || !owner->get().meta()->visible || !hit->get().visible || !hit->get().enabled)
+                    break;
+                const auto filter  = hit->get().mouseFilter;
+                const int  parent  = hit->get().parent;
+                const auto handler = hit->get().handlerClick;
+                if (filter != MouseFilter::Ignore && handler != 0) {
+                    const auto tree = owner->get().tree();
+                    const auto slot = static_cast<std::size_t>(handler - 1);
+                    if (slot < tree->clickHandlers.size()) {
+                        const auto callback = tree->clickHandlers[slot];
+                        if (callback) callback();
+                    }
                 }
-                if (node.mouseFilter == MouseFilter::Stop) break;
-                index = node.parent;
-                first = false;
+                if (filter == MouseFilter::Stop || parent < 0) break;
+                target.index = static_cast<std::size_t>(parent);
             }
             continue;
         }
 
-        if (ev.kind == "toggle" && ev.handlerIndex != 0) {
-            auto   t   = host->tree();
-            size_t idx = size_t(ev.handlerIndex - 1);
-            if (idx < t->toggleHandlers.size() && t->toggleHandlers[idx])
-                t->toggleHandlers[idx](ev.toggleValue);
-            continue;
-        }
-        if (ev.kind == "value" && ev.handlerIndex != 0) {
-            auto   t   = host->tree();
-            size_t idx = size_t(ev.handlerIndex - 1);
-            if (idx < t->valueHandlers.size() && t->valueHandlers[idx])
-                t->valueHandlers[idx](ev.floatValue);
-            continue;
-        }
-        if (ev.kind == "text" && ev.handlerIndex != 0) {
-            auto   t   = host->tree();
-            size_t idx = size_t(ev.handlerIndex - 1);
-            if (idx < t->textHandlers.size() && t->textHandlers[idx])
-                t->textHandlers[idx](ev.textValue);
-            continue;
-        }
+        const auto  tree    = host->get().tree();
+        const auto &widget  = node->get();
+        const auto  deliver = [&](const auto &handlers, uint32_t handler, const auto &value) {
+            if (!widget.id.empty()) g_changes.push_back({host->get().getName(), widget.id, event.kind});
+            if (handler == 0) return;
+            const auto slot = static_cast<std::size_t>(handler - 1);
+            if (slot >= handlers.size()) return;
+            const auto callback = handlers[slot];
+            if (callback) callback(value);
+        };
+        if (event.kind == "toggle")
+            deliver(tree->toggleHandlers, widget.handlerToggle, event.toggleValue);
+        else if (event.kind == "value")
+            deliver(tree->valueHandlers, widget.handlerValue, event.floatValue);
+        else if (event.kind == "text")
+            deliver(tree->textHandlers, widget.handlerText, event.textValue);
+    }
+
+    if (afterNative) {
+        for (const auto &event : events) afterNative(event);
     }
 }
 

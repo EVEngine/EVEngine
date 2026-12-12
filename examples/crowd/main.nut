@@ -8,13 +8,16 @@ persist goalX = 0.0
 persist goalY = 0.0
 persist paused = false
 persist mouseWasDown = false
+persist xs = []
+persist ys = []
+persist hs = []
 
 const AGENT_COUNT = 2000;
 const GRID_W = 80;      // 80 * 12 = 960 px
 const GRID_H = 52;      // 52 * 12 = 624 px
 const CELL = 12.0;
 
-function hueToRgb(h) {
+function hueToRgb(h, color) {
     local i = (h * 6.0).tointeger() % 6;
     local f = h * 6.0 - i.tofloat();
     local r = 0.0, g = 0.0, b = 0.0;
@@ -26,28 +29,21 @@ function hueToRgb(h) {
         case 4: r = f; b = 1.0; break;
         default: r = 1.0; b = 1.0 - f; break;
     }
-    return { r = r, g = g, b = b };
+    color.r = r; color.g = g; color.b = b;
 }
 
-function retarget(gx, gy) {
-    goalX = gx;
-    goalY = gy;
-    if (mode == "flow") {
-        local cx = ((gx - 0.0) / CELL).tointeger();
-        local cy = ((gy - 0.0) / CELL).tointeger();
-        crowd.buildFlowField(cx, cy);
+function applyMode(next, gx, gy) {
+    if (gx < 0.0 || gx >= GRID_W * CELL || gy < 0.0 || gy >= GRID_H * CELL) return;
+    if (next == "flow") {
+        crowd.buildFlowField((gx / CELL).tointeger(), (gy / CELL).tointeger());
     }
-}
-
-function applyMode() {
     local n = crowd.getAgentCount();
     for (local i = 0; i < n; i += 1) {
-        crowd.setAgentAction(i, mode);
-        if (mode == "seek" || mode == "boids")
-            crowd.setAgentTarget(i, goalX, goalY);
-        else
-            crowd.clearAgentTarget(i);
+        if (!crowd.setAgentAction(i, next)) throw "Cannot set crowd action: " + next;
+        local targetChanged = next == "flow" ? crowd.clearAgentTarget(i) : crowd.setAgentTarget(i, gx, gy);
+        if (!targetChanged) throw "Cannot set crowd target for agent " + i;
     }
+    mode = next; goalX = gx; goalY = gy;
 }
 
 eve_init = function() {
@@ -73,14 +69,12 @@ eve_init = function() {
         crowd.setWanderWeight(0.15);
         crowd.setGoalWeight(0.8);
 
-        retarget(GRID_W * CELL - 30.0, GRID_H * CELL * 0.5);
-
         for (local i = 0; i < AGENT_COUNT; i += 1) {
             local x = 24.0 + (i % 44) * 6.0;
             local y = 40.0 + ((i / 44) % 52) * 6.0;
-            crowd.addAgent(x, y, 0.0, 3.5);
+            if (crowd.addAgent(x, y, 0.0, 3.5) < 0) throw "Cannot create crowd agent " + i;
         }
-        applyMode();
+        applyMode(mode, GRID_W * CELL - 30.0, GRID_H * CELL * 0.5);
     }
 };
 
@@ -90,15 +84,11 @@ eve_reload <- function() {
 
 eve_update = function(dt) {
     if (key_just_pressed("1")) {
-        mode = "flow";
-        retarget(goalX, goalY);
-        applyMode();
+        applyMode("flow", goalX, goalY);
     } else if (key_just_pressed("2")) {
-        mode = "seek";
-        applyMode();
+        applyMode("seek", goalX, goalY);
     } else if (key_just_pressed("3")) {
-        mode = "boids";
-        applyMode();
+        applyMode("boids", goalX, goalY);
     } else if (key_just_pressed("space")) {
         paused = !paused;
     }
@@ -108,8 +98,7 @@ eve_update = function(dt) {
     if (down && !mouseWasDown) {
         local mx = mouse.getX().tofloat();
         local my = mouse.getY().tofloat();
-        mode = "flow";
-        retarget(mx, my);
+        applyMode("flow", mx, my);
     }
     mouseWasDown = down;
 
@@ -135,14 +124,15 @@ eve_render = function() {
 
     // 单位：方块颜色随朝向变化，白色小点为头部。
     local n = crowd.getAgentCount();
-    local xs = array(n);
-    local ys = array(n);
-    local hs = array(n);
+    if (xs.len() != n) {
+        xs.resize(n); ys.resize(n); hs.resize(n);
+    }
     crowd.getPositions(xs, ys);
     crowd.getHeadings(hs);
+    local c = { r = 0.0, g = 0.0, b = 0.0 };
     for (local i = 0; i < n; i += 1) {
         local h = (hs[i] / 6.2831853 + 0.5) % 1.0;
-        local c = hueToRgb(h);
+        hueToRgb(h, c);
         local r = 3.0;
         gfx.drawSolidRect(xs[i] - r, ys[i] - r, r * 2.0, r * 2.0, c.r, c.g, c.b, 0.85);
         gfx.drawSolidRect(xs[i] + cos(hs[i]) * 5.0 - 1.0,

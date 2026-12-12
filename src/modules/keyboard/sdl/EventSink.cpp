@@ -67,6 +67,10 @@ struct Register {
 
 }  // namespace
 
-void bindKeyboardEventSinkOwner(eve::keyboard::Keyboard *owner) noexcept { g_owner = owner; }
+void bindKeyboardEventSinkOwner(eve::keyboard::Keyboard &owner) noexcept { g_owner = &owner; }
+
+void unbindKeyboardEventSinkOwner(eve::keyboard::Keyboard &owner) noexcept {
+    if (g_owner == &owner) g_owner = nullptr;
+}
 
 }  // namespace eve::keyboard::sdl

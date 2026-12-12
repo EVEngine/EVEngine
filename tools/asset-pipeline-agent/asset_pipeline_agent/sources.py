@@ -21,6 +21,22 @@ class SourceError(RuntimeError):
     pass
 
 
+def resolve_download(candidate: Candidate, cfg) -> str:
+    """Resolve expiring archive links only for the selected candidate."""
+    if candidate.source != "sketchfab":
+        return candidate.download_url
+    spec = cfg["sources"]["sketchfab"]
+    token = os.environ.get(spec.get("token_env", "SKETCHFAB_TOKEN"), "")
+    if not token:
+        raise SourceError("Sketchfab download requires a token")
+    metadata = _http_json(candidate.download_url, int(spec.get("timeout_s", 30)), token)
+    archive = metadata.get("gltf", {}) if isinstance(metadata, dict) else {}
+    url = archive.get("url") if isinstance(archive, dict) else None
+    if not isinstance(url, str) or not url:
+        raise SourceError("Sketchfab did not provide a glTF archive URL")
+    return url
+
+
 def _http_json(url: str, timeout: int = 30, token: str = "") -> Any:
     headers = {"User-Agent": "EVEngine-asset-pipeline/0.1"}
     if token:
@@ -51,7 +67,7 @@ class PolyHavenSource:
         if not isinstance(data, dict):
             return []
         out: List[Candidate] = []
-        query = (request.description + " " + request.style).lower()
+        query = (request.description + " " + request.style).lower().split()
         for asset_id, meta in data.items():
             if not isinstance(meta, dict):
                 continue
@@ -61,9 +77,9 @@ class PolyHavenSource:
                 continue
             if request.min_triangles and tri < request.min_triangles:
                 continue
-            score = 1.0
+            score = 0.0
             # 语义相关初筛（简单关键词命中 + 始终保留候选让 LLM 精排）。
-            if query and (query.split()[0] in name.lower()):
+            if query and (query[0] in name.lower()):
                 score = 0.95
             out.append(Candidate(
                 source="poly_haven",
@@ -71,7 +87,7 @@ class PolyHavenSource:
                 name=name,
                 download_url=f"{self.file_root}/{asset_id}/blend/{asset_id}.blend",
                 license="cc0",                      # Poly Haven 全部 CC0
-                author=str(meta.get("author", {}) or {}).get("name", "") if isinstance(meta.get("author"), dict) else "",
+                author=str(meta["author"].get("name", "")) if isinstance(meta.get("author"), dict) else "",
                 author_url="https://polyhaven.com",
                 attribution=f"Poly Haven '{name}' (CC0 1.0) by {meta.get('author', 'unknown')} — https://polyhaven.com/a/{asset_id}",
                 triangles=tri,
@@ -101,7 +117,7 @@ class SketchfabSource:
             "q": f"{request.description} {request.style}",
             "downloadable": "true",
             "formats": "gltf",
-            "licenses": ",".join(request.license if request.license in ALLOWED_LICENSES else ["cc0"]),
+            "licenses": request.license if request.license in ALLOWED_LICENSES else "cc0",
             "count": 24,
         }
         url = self.search_url + "?" + urllib.parse.urlencode(params)
@@ -110,7 +126,7 @@ class SketchfabSource:
         for it in data.get("results", []):
             if not isinstance(it, dict):
                 continue
-            lic = (it.get("license") or {}).get("id") or (it.get("license") or {}).get("slug") or "cc0"
+            lic = (it.get("license") or {}).get("slug") or (it.get("license") or {}).get("id")
             if lic not in ALLOWED_LICENSES:
                 continue  # 硬过滤：仅合规授权
             if not it.get("isDownloadable"):

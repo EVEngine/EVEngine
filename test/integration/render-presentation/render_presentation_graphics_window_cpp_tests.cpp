@@ -25,7 +25,9 @@
 #include "zeroerr/assert.h"
 
 #include <cstdlib>
+#include <limits>
 #include <vector>
+#include "common/Exception.h"
 #include "graphics/Graphics.h"
 #include "image/ImageData.h"
 #include "window/Window.h"
@@ -325,6 +327,25 @@ TEST_CASE("window.setIconRGBANullFails") {
     CHECK(!win->setIconRGBA(nullptr, 32, 32));
 }
 
+TEST_CASE("window.rejects_size_and_icon_pitch_overflow_before_recreating") {
+    eve::window::Window*     win = nullptr;
+    eve::graphics::Graphics* gfx = nullptr;
+    WindowCleanup            cleanup{win};
+    openWindow(_ZEROERR_TEST_CONTEXT, win, gfx);
+    void* const native   = win->getHandle();
+    bool        rejected = false;
+    try {
+        win->setSize(65536, 240);
+    } catch (const eve::Exception&) {
+        rejected = true;
+    }
+    CHECK(rejected);
+    CHECK(win->getHandle() == native);
+    CHECK_EQ(win->getWidth(), 320);
+    const std::uint8_t pixel[4]{255, 255, 255, 255};
+    CHECK(!win->setIconRGBA(pixel, (std::numeric_limits<int>::max)(), 1));
+}
+
 TEST_CASE("window.showMessageBoxOptional") {
     const char* run = std::getenv("EVENGINE_TEST_MSGBOX");
     if (!run || std::string(run) != "1") {
@@ -354,7 +375,17 @@ TEST_CASE("window.showMessageBoxOptional") {
 #include <chrono>
 #include <memory>
 #include <optional>
+#include <utility>
+#include "common/Capability.h"
+#include "common/GpuTimer.h"
+#include "common/Subscription.h"
+#include "common/config.h"
 #include "graphics/Color.h"
+#ifdef EVENGINE_WEBGPU
+#include "graphics/webgpu/Graphics.h"
+#else
+#include "graphics/vulkan/Graphics.h"
+#endif
 #include "platform_event/PlatformEvent.h"
 
 namespace test_window_lifecycle {
@@ -449,6 +480,110 @@ TEST_CASE("window.lifecycle.desktopEventContract") {
         verifyResumedFrame(_ZEROERR_TEST_CONTEXT, graphics);
     };
 }
+
+TEST_CASE("window.lifecycle.foreignWindowEventsSurviveEngineWindowClose") {
+    eve::window::Window*     window   = nullptr;
+    eve::graphics::Graphics* graphics = nullptr;
+    CloseWindow              cleanup{nullptr};
+    initialize(_ZEROERR_TEST_CONTEXT, window, graphics);
+    cleanup.window            = window;
+    const auto engineWindowId = SDL_GetWindowID(static_cast<SDL_Window*>(window->getHandle()));
+    std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)> other(
+        SDL_CreateWindow("unrelated", 0, 0, 32, 32, SDL_WINDOW_HIDDEN), SDL_DestroyWindow);
+    REQUIRE(other);
+    const auto otherWindowId = SDL_GetWindowID(other.get());
+
+    SDL_Event event{};
+    event.type            = SDL_WINDOWEVENT;
+    event.window.windowID = otherWindowId;
+    event.window.event    = SDL_WINDOWEVENT_MINIMIZED;
+    REQUIRE_EQ(SDL_PushEvent(&event), 1);
+    CHECK(graphics->isActive());
+    pushWindowEvent(_ZEROERR_TEST_CONTEXT, window, SDL_WINDOWEVENT_FOCUS_LOST);
+    window->close();
+
+    bool foreignMinimizeSeen = false;
+    while (SDL_PeepEvents(&event, 1, SDL_GETEVENT, SDL_WINDOWEVENT, SDL_WINDOWEVENT) == 1) {
+        CHECK_NE(event.window.windowID, engineWindowId);
+        if (event.window.windowID == otherWindowId && event.window.event == SDL_WINDOWEVENT_MINIMIZED)
+            foreignMinimizeSeen = true;
+    }
+    CHECK(foreignMinimizeSeen);
+}
+
+TEST_CASE("window.lifecycle.surfaceHostRetiresBeforeCallbacksWithoutErasingReplacement") {
+#ifdef EVENGINE_WEBGPU
+    using Backend = eve::graphics::webgpu::Graphics;
+#else
+    using Backend = eve::graphics::vulkan::Graphics;
+#endif
+    using eve::IWindowSurfaceHost;
+    const auto queryHost = [] { return eve::cap::query<IWindowSurfaceHost>(); };
+    auto       first     = std::make_unique<Backend>();
+    REQUIRE(queryHost() == first.get());
+    auto replacement = std::make_unique<Backend>();
+    REQUIRE(queryHost() == replacement.get());
+    first.reset();
+    REQUIRE(queryHost() == replacement.get());
+
+    bool sawRetiredHost = false;
+    bool callbackRan    = false;
+    auto registration   = replacement->onResourcesRetiring([&] {
+        callbackRan    = true;
+        sawRetiredHost = queryHost() != nullptr;
+    });
+    REQUIRE(registration.ok());
+    auto subscription = std::move(registration).takeValue();
+    replacement.reset();
+    REQUIRE(callbackRan);
+    CHECK(!sawRetiredHost);
+    CHECK(queryHost() == nullptr);
+}
+
+#ifndef EVENGINE_WEBGPU
+TEST_CASE("window.lifecycle.vulkanTimerPublishesAfterSuccessfulInitAndRetiresWithOwner") {
+    using eve::service::IGpuTimer;
+    using Backend         = eve::graphics::vulkan::Graphics;
+    const auto queryTimer = [] { return eve::cap::query<IGpuTimer>(); };
+    REQUIRE(SDL_InitSubSystem(SDL_INIT_VIDEO) == 0);
+    struct SdlVideoLease {
+        ~SdlVideoLease() { SDL_QuitSubSystem(SDL_INIT_VIDEO); }
+    } video;
+    using NativeWindow = std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)>;
+    NativeWindow valid(SDL_CreateWindow("timer-1", 0, 0, 64, 64, SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN),
+                       SDL_DestroyWindow);
+    NativeWindow invalid(SDL_CreateWindow("non-vulkan", 0, 0, 64, 64, SDL_WINDOW_HIDDEN), SDL_DestroyWindow);
+    NativeWindow next(SDL_CreateWindow("timer-2", 0, 0, 64, 64, SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN),
+                      SDL_DestroyWindow);
+    REQUIRE(valid != nullptr);
+    REQUIRE(invalid != nullptr);
+    REQUIRE(next != nullptr);
+
+    auto first = std::make_unique<Backend>();
+    REQUIRE(queryTimer() == nullptr);
+    first->initWithWindow(valid.get());
+    REQUIRE(queryTimer() == first.get());
+    first->initWithWindow(valid.get());
+    REQUIRE(queryTimer() == first.get());
+
+    auto candidate = std::make_unique<Backend>();
+    bool rejected  = false;
+    try {
+        candidate->initWithWindow(invalid.get());
+    } catch (const eve::Exception&) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    REQUIRE(queryTimer() == first.get());
+
+    candidate->initWithWindow(next.get());
+    REQUIRE(queryTimer() == candidate.get());
+    first.reset();
+    REQUIRE(queryTimer() == candidate.get());
+    candidate.reset();
+    REQUIRE(queryTimer() == nullptr);
+}
+#endif
 
 TEST_CASE("graphics.lifecycle.appBackgroundForegroundResume") {
     eve::window::Window*     window   = nullptr;

@@ -96,7 +96,44 @@ TEST_CASE("Archspace map projection contract") {
         REQUIRE(projector.sync(document, 4).ok());
         REQUIRE_EQ(projector.revision(), 4);
         REQUIRE_EQ(projector.grid().orientation, "isometric");
+        REQUIRE(projector.layer()->config()->orientation == eve::map::MapOrientation::Isometric);
         expectTilesMatchGrid(projector, palette);
+    };
+
+    SUB_CASE("archspace.map contract: rejected grid sizes preserve the borrowed layer and committed projection") {
+        auto             document = roomDocument();
+        auto*            layer    = eve::map::TileLayer::createLayer(2, 2, 1.f, 1.f);
+        TileMapProjector projector;
+        projector.setLayer(layer);
+        projector.setLevelId("level0");
+        REQUIRE(projector.sync(document, 1).ok());
+        layer->setTile(0, 0, 99);
+        const auto committedWidth  = projector.grid().width;
+        const auto committedHeight = projector.grid().height;
+        const auto layerRevision   = layer->getRevision();
+        REQUIRE(projector.setOrientation("isometric").ok());
+        for (float rejectedSize : {0.0005f, 1.1e-8f, std::numeric_limits<float>::max()}) {
+            projector.setCellSize(rejectedSize);
+            REQUIRE(!projector.sync(document, 2).ok());
+            REQUIRE(projector.layer() == layer);
+            REQUIRE_EQ(projector.revision(), 1);
+            REQUIRE_EQ(projector.grid().width, committedWidth);
+            REQUIRE_EQ(projector.grid().height, committedHeight);
+            REQUIRE_EQ(projector.grid().orientation, "orthogonal");
+            REQUIRE_EQ(layer->getMapWidth(), committedWidth);
+            REQUIRE_EQ(layer->getMapHeight(), committedHeight);
+            REQUIRE_EQ(layer->getTile(0, 0), 99);
+            REQUIRE_EQ(layer->getRevision(), layerRevision);
+            REQUIRE(layer->config()->orientation == eve::map::MapOrientation::Orthogonal);
+        }
+        projector.setCellSize(1.f);
+        REQUIRE(projector.sync(document, 3).ok());
+        REQUIRE_EQ(projector.revision(), 3);
+        REQUIRE(layer->config()->orientation == eve::map::MapOrientation::Isometric);
+        const auto borrowedLayer = ecs::handle_of(layer);
+        projector.clear();
+        REQUIRE(ecs::try_get(borrowedLayer) == layer);
+        ecs::DestroyEntity(layer);
     };
 
     SUB_CASE("archspace.map contract: repeated sync replaces tiles and clear discards owned projection") {
@@ -106,12 +143,15 @@ TEST_CASE("Archspace map projection contract") {
         REQUIRE(projector.sync(document, 1).ok());
         auto* layer = projector.layer();
         REQUIRE(layer != nullptr);
+        const auto ownedLayer = ecs::handle_of(layer);
+        projector.setLayer(layer);
         layer->setTile(0, 0, 99);
         REQUIRE(projector.sync(document, 2).ok());
         REQUIRE(projector.layer() == layer);
         expectTilesMatchGrid(projector, ArchSpaceTilePalette{});
         projector.clear();
         REQUIRE(projector.layer() == nullptr);
+        REQUIRE(ecs::try_get(ownedLayer) == nullptr);
         REQUIRE_EQ(projector.revision(), 0);
         REQUIRE_EQ(projector.grid().width, 0);
         REQUIRE(projector.sync(document, 3).ok());

@@ -19,10 +19,14 @@ namespace eve::os {
 class EVENGINE_API_FOUNDATION OS : public Module, public IFramePacing {
 public:
     Module_REG(OS);
-    /** @brief Os. */
+    /** @brief Acquires one SDL timer reference and publishes frame pacing.
+     * @throws eve::Exception if SDL timer initialization fails.
+     * @thread Main/composition thread only. @reentrancy Do not reenter construction or teardown. */
     OS();
-    /** @brief Os. */
+    /** @brief Withdraws this provider and releases only this instance's SDL timer reference. */
     ~OS() override;
+    OS(const OS&)            = delete;
+    OS& operator=(const OS&) = delete;
     /** @brief Sets the vertical sync count. */
     [[nodiscard]] Result<void> setVerticalSyncCount(int count) override;
     /** @brief Returns the vertical sync count. */
@@ -72,9 +76,14 @@ public:
     /** @brief Battery percent 0–100, or -1 if unknown. */
     int getPowerPercent() const;
 
-    /** @brief Returns the clipboard text. */
+    /** @brief Reads the SDL video clipboard on the main thread.
+     * @return UTF-8 clipboard text, or an empty string if unavailable or empty.
+     */
     std::string getClipboardText() const;
-    /** @brief Sets the clipboard text. */
+    /** @brief Sets the SDL video clipboard on the main thread.
+     * @param text UTF-8 text to copy.
+     * @throws eve::Exception If SDL video or its clipboard is unavailable.
+     */
     void        setClipboardText(const std::string &text);
 
     /** @brief GPU queries — empty/0 if Graphics not initialized yet. */

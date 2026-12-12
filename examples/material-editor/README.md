@@ -21,9 +21,9 @@ software Vulkan, null OpenAL and Xvfb as described in the repository AGENTS.md.
 
 - A UE5-inspired Material Ball with two diagonal recessed rings, a beveled/inset
   top cap and a turned pedestal, plus sphere, cube, cylinder and torus models.
-- Switchable Photo Studio, Daylight and Sunset skyboxes. Background geometry and
-  prefiltered reflection lighting share the same six textures. The example opens
-  in Daylight; the reusable factory defaults to Photo Studio.
+- Switchable Outdoor Sky, Photo Studio, Daylight and Sunset skyboxes. Background
+  geometry and prefiltered reflection lighting share the same six textures.
+  The example opens in Outdoor Sky.
 - Project-relative GLB/glTF/OBJ/FBX static-model loading, with all uploaded mesh
   parts normalized together and assigned the edited material. Native importing
   requires `model3d` (enabled in normal 3D profiles); a host resolver can replace it.

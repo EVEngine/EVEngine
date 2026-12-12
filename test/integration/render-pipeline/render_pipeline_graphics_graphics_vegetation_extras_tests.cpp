@@ -2510,6 +2510,59 @@ TEST_CASE("virtualgeometry.gpu.cullRasterResolve") {
     delete r;
 }
 
+TEST_CASE("virtualgeometry.gpu.rasterizesTrianglesPastFirstWorkgroupStride") {
+    REQUIRE(tryInitHeadlessGfx());
+    auto *module = VirtualGeometry::create();
+    REQUIRE(module->isAvailable());
+    std::unique_ptr<VirtualGeometryRenderer> renderer(module->newRenderer());
+    REQUIRE(renderer);
+
+    // Simplification removes the first coplanar block as a single edge collapse.
+    // The root retains 128 collinear triangles and one CCW triangle. Lane zero
+    // must continue to that triangle after the initial collinear triangle is culled.
+    constexpr float positions[] = {
+        -.75f, -.75f, .5f,   -.25f, -.75f, .5f,   -.75f, -.25f, .5f,  .25f, -.75f,
+        .5f,   .5f,   -.75f, .5f,   .75f,  -.75f, .5f,   .25f,  .25f, .5f,
+    };
+    std::vector<std::uint32_t> indices;
+    for (int i = 0; i < 130; ++i) indices.insert(indices.end(), {0, 1, 2});
+    for (int i = 0; i < 128; ++i) indices.insert(indices.end(), {3, 4, 5});
+    indices.insert(indices.end(), {3, 5, 6});
+    const VirtualGeometryBuilder::MeshInput input{7, positions, nullptr, indices.data(),
+                                                  static_cast<int>(indices.size())};
+    VirtualGeometryAsset                    asset;
+    REQUIRE(VirtualGeometryBuilder().build(input, {}, asset));
+    REQUIRE_EQ(asset.clusters.size(), 5U);
+    const auto &root = asset.clusters.back();
+    REQUIRE_EQ(root.childCount, 4U);
+    REQUIRE_EQ(root.triCount, 129U);
+    for (std::uint32_t i = 0; i < 128; ++i) {
+        const auto offset = 3U * (root.triStart + i);
+        REQUIRE_EQ(asset.triangles[offset], 3U);
+        REQUIRE_EQ(asset.triangles[offset + 1], 4U);
+        REQUIRE_EQ(asset.triangles[offset + 2], 5U);
+    }
+    const auto tail = 3U * (root.triStart + 128U);
+    REQUIRE_EQ(asset.triangles[tail], 3U);
+    REQUIRE_EQ(asset.triangles[tail + 1], 5U);
+    REQUIRE_EQ(asset.triangles[tail + 2], 6U);
+
+    REQUIRE(renderer->build(input));
+    constexpr float identity[] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    constexpr float camera[]   = {0, 0, -1};
+    constexpr int   size       = 64;
+    renderer->setViewport(size, size, 60.f, 1.0f);
+    renderer->setCamera(identity, identity, nullptr, camera);
+    REQUIRE_EQ(renderer->update(), 1);
+    std::unique_ptr<eve::data::ByteData> rgba(renderer->resolveByteData());
+    REQUIRE(rgba);
+    REQUIRE_EQ(rgba->getSize(), std::size_t(size * size * 4));
+    const auto   *pixels   = static_cast<const unsigned char *>(rgba->getData());
+    constexpr int interior = (19 * size + 44) * 4;
+    constexpr int outside  = (19 * size + 19) * 4;
+    REQUIRE(!std::equal(pixels + interior, pixels + interior + 4, pixels + outside));
+}
+
 // Sweep the camera distance through the real GPU pipeline and verify LOD
 // transitions are smooth: fine detail up close, coarse detail far away, with a
 // continuous, hole-free cover the whole time.

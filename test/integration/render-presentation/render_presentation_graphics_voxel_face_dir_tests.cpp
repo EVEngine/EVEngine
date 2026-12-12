@@ -1291,6 +1291,13 @@ TEST_CASE("stylize.meshVfx.gpuBatchQueueSubmission") {
     auto *target = graphics->newCanvas(64, 64);
     REQUIRE(target != nullptr);
     graphics->begin3DFrameToCanvas(target);
+    {
+        std::array commands{command, eve::stylize::MeshVfxRendererCommand{}};
+        const auto rejected = renderer->submitQueue(queue, commands);
+        REQUIRE(!rejected.ok());
+        REQUIRE(!rejected.diagnostics().empty());
+        REQUIRE(rejected.diagnostics().front().code() == eve::DiagnosticCode::InvalidArgument);
+    }
     const auto submitted =
         renderer->submitQueue(queue, std::span<const eve::stylize::MeshVfxRendererCommand>(&command, 1));
     REQUIRE(submitted.ok());

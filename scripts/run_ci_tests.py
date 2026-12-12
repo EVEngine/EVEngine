@@ -34,7 +34,8 @@ def main():
     # CI already built this target. Keep Make's canonical CTest options without
     # re-entering its phony build prerequisite with different configure args.
     command = [os.environ.get("MAKE", "make"), "--no-print-directory",
-               "--old-file=build/" + args.platform, "test/" + args.platform,
+               "--old-file=build/" + args.platform, "--old-file=ensure-built/" + args.platform,
+               "test/" + args.platform,
                "CTEST_JOBS=" + str(args.jobs), "LABEL_FILTER=" + args.label_regex]
     return subprocess.run(command, check=False).returncode
 

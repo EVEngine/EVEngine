@@ -47,7 +47,7 @@ function sbRobot(r, g, b) {
     foreach (d in definitions) {
         local p = sbBox(d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7], d[8],
             parts.len() != 12 && parts.len() != 13);
-        parts.push({ object = p, x = d[0], y = d[1], z = d[2] });
+        parts.push({ object = p, x = d[0], y = d[1], z = d[2], r = d[6], g = d[7], b = d[8] });
     }
     return parts;
 }
@@ -133,7 +133,7 @@ function sbPoseRobot(parts, u, scale = 1.0) {
         p.object.setPosition(wx, alive ? ly : ly * 0.35, wz);
         p.object.setYaw(yaw + (i == 13 ? swing : 0.0));
         p.object.setVisible(true);
-        if (!alive) p.object.setTint(0.25, 0.25, 0.28, 1.0);
+        p.object.setTint(alive ? p.r : 0.25, alive ? p.g : 0.25, alive ? p.b : 0.28, 1.0);
     }
 }
 

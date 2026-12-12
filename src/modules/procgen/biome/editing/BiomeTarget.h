@@ -93,6 +93,7 @@ private:
     std::string asset;
     float       weight = 1, minScale = 1, maxScale = 1;
     bool        randomYaw = true;
+    friend bool operator==(const BiomeAssetValue&, const BiomeAssetValue&) = default;
 };
 /** @brief Stable authored biome layer referencing a spatial asset. */ struct BiomeLayerValue {
     ObjectId                     id;
@@ -100,6 +101,7 @@ private:
     int                          priority = 0;
     float                        density  = 1;
     std::vector<BiomeAssetValue> assets;
+    friend bool                  operator==(const BiomeLayerValue&, const BiomeLayerValue&) = default;
 };
 /** @brief Revisioned BiomeRules asset. */
 class EVENGINE_API_ORCHESTRATION BiomeDocumentTarget final : public ::eve::editing::EditableTargetState,
@@ -219,7 +221,8 @@ public:
     [[nodiscard]] Result<BiomeRegionBinding> restoreRegion(const EditorValue&) const;
     /** @brief Generate using the region's domain, seed and current published rules.
      * @ownership Resolver and binding borrowed only during call; output belongs to caller.
-     * @thread Owner thread; resolver must not reenter/mutate this runtime.
+     * @thread Owner thread.
+     * @reentrancy Synchronous resolver may publish; a changed generation rejects this preview.
      * @cost Spatial sampling and asset selection per explicit generation, amortized per region rebuild.
      */
     [[nodiscard]] Result<std::unique_ptr<procgen::PointSet>> previewRegion(const BiomeRegionBinding&,
@@ -227,7 +230,9 @@ public:
                                                                            float jitter);
     /** @brief Publish rules and scheme references together; failure preserves all bound regions' previous state.
      * @ownership Document and resolver borrowed during this call; only owning projections are retained.
-     * @thread Owner thread; resolver must not reenter or mutate the document/runtime.
+     * @thread Owner thread.
+     * @reentrancy Synchronous resolver may edit or publish; a changed source or runtime generation rejects this
+     * publication.
      * @cost Copies and resolves all authored layers once per explicit document publication.
      */
     [[nodiscard]] Result<void> publish(const BiomeDocumentTarget&, const IBiomeSpatialResolver&);
@@ -246,13 +251,11 @@ public:
      * @lifetime Valid until the next publish() or this runtime is destroyed.
      * @thread Owner-thread only.
      */
-    procgen::BiomeRules* rules() const { return rules_.get(); }
+    procgen::BiomeRules* rules() const;
     /** @brief Revision. */
-    Revision                                         revision() const { return revision_; }
+    Revision revision() const;
 
 private:
-    std::unique_ptr<procgen::BiomeRules> rules_;
-    Revision                             revision_ = 0;
     std::shared_ptr<BiomePublication>    publication_;
 };
 }  // namespace eve::biome_editing

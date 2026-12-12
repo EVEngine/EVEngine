@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include "voxel/Chunk.h"
@@ -65,6 +66,13 @@ public:
     ~VoxelWorld();
     /** @brief Voxel world. */
     explicit VoxelWorld(const CubeTypeRegistry &types);
+
+    /**
+     * @brief Observe this world's lifetime from its owner thread.
+     * @return A non-owning witness invalidated before destruction releases world state.
+     * @thread Use on the world owner thread. Does not synchronize with destruction.
+     */
+    [[nodiscard]] LifetimeWitness lifetimeWitness() const noexcept { return lifetime_.witness(); }
 
     /** @brief Returns the or create chunk. */
     Chunk *getOrCreateChunk(int cx, int cy, int cz);
@@ -320,6 +328,7 @@ private:
 
     std::unordered_map<uint64_t, std::unique_ptr<Chunk>> chunks_;
     int streamCacheChunks_ = 0;
+    LifetimeOwner                                        lifetime_;
     uint64_t revision_ = 0;
     std::vector<DrawBatch> visible_;
     std::vector<uint64_t> visibleChunkKeys_;

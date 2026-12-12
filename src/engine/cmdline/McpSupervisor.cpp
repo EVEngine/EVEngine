@@ -112,7 +112,8 @@ public:
             try {
                 Poco::JSON::Parser parser;
                 request = parser.parse(line).extract<Object::Ptr>();
-                if (!request || request->getValue<std::string>("jsonrpc") != "2.0" || !request->has("method"))
+                if (!request || request->getValue<std::string>("jsonrpc") != "2.0" ||
+                    !request->get("method").isString())
                     throw std::runtime_error("invalid request");
             } catch (const std::exception&) {
                 Object::Ptr error = new Object;
@@ -125,8 +126,27 @@ public:
                 std::cout << json(response) << std::endl;
                 continue;
             }
-            auto              params = request->getObject("params");
-            const std::string tool   = params ? params->optValue<std::string>("name", "") : "";
+            std::string tool;
+            if (request->getValue<std::string>("method") == "tools/call") {
+                try {
+                    const auto params = request->getObject("params");
+                    if (!params || !params->get("name").isString())
+                        throw std::runtime_error("tools/call requires an object params with a string name");
+                    tool = params->getValue<std::string>("name");
+                } catch (const std::exception& error) {
+                    if (request->has("id")) {
+                        Object::Ptr detail = new Object;
+                        detail->set("code", -32602);
+                        detail->set("message", error.what());
+                        Object::Ptr response = new Object;
+                        response->set("jsonrpc", "2.0");
+                        response->set("id", request->get("id"));
+                        response->set("error", detail);
+                        std::cout << json(response) << std::endl;
+                    }
+                    continue;
+                }
+            }
             if (tool == "eve_error_slice" && !lastDiagnostic_.empty()) {
                 if (request->has("id")) reply(request, lastDiagnostic_, false);
                 continue;

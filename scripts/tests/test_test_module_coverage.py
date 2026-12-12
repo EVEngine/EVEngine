@@ -68,6 +68,22 @@ class ModuleCoverageTests(unittest.TestCase):
         self.assertEqual(editor["status"], "referenced-by-other-tests")
         self.assertEqual(report["tasks"]["save-restore"]["modules"], ["rules", "rules_editor"])
 
+    def test_comment_and_string_examples_do_not_invent_header_evidence(self):
+        data, inventory, modules = self.fixture()
+        inventory["integration/save-restore/journey.cpp"]["text"] = '''
+// #include "rules/editor/Session.h"
+/* #include "rules/editor/Session.h" */
+const char *example = R"fixture(
+#include "rules/editor/Session.h"
+)fixture";
+# /* actual dependency */ include <rules/Rules.h>
+'''
+        report, errors = coverage.audit(data, inventory, modules)
+        self.assertEqual(errors, [])
+        self.assertEqual(report["modules"]["rules_editor"]["references"], [])
+        self.assertEqual(report["tasks"]["save-restore"]["modules"], ["rules"])
+        self.assertEqual(len(report["modules"]["rules"]["references"]), 2)
+
     def test_mixed_or_wrongly_owned_unit_source_is_rejected(self):
         data, inventory, modules = self.fixture()
         policy = data["sources"]["unit/rules/rules.cpp"]

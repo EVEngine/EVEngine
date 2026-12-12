@@ -59,15 +59,20 @@ Module_IMPL(BiomeEditorModule, new BiomeEditorModule());
 
 BiomeEditorModule::BiomeEditorModule() : factory_(std::make_unique<TargetFactory>()) {
     auto* registry = eve::cap::query<editing::IEditingCommandRegistry>();
-    if (!registry || !biome_editing::registerEditingCommands(*registry).ok())
-        throw std::runtime_error("Failed to register biome editing commands");
-    eve::cap::addListener<editor::IEditorAutomationTargetFactory>(factory_.get());
+    if (!registry) throw std::runtime_error("Biome editing requires a command registry");
+    commands_       = std::make_unique<editing::PlannedCommandRegistration>(*registry, "biome_editing");
+    auto registered = biome_editing::registerEditingCommands(*commands_);
+    if (!registered) throw std::runtime_error(registered.status().describe());
+    try {
+        eve::cap::addListener<editor::IEditorAutomationTargetFactory>(factory_.get());
+    } catch (...) {
+        eve::cap::removeListener<editor::IEditorAutomationTargetFactory>(factory_.get());
+        throw;
+    }
 }
 
 BiomeEditorModule::~BiomeEditorModule() {
     eve::cap::removeListener<editor::IEditorAutomationTargetFactory>(factory_.get());
-    if (auto* registry = eve::cap::query<editing::IEditingCommandRegistry>())
-        registry->unregisterOwner("biome_editing").ignore("biome editor adapter shutdown");
 }
 
 void BiomeEditorModule::expose(ssq::Table& table) {

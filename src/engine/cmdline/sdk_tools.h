@@ -100,8 +100,11 @@ bool isAndroidSdkInstalled(const std::string& root);
  * <eveSdkInstallRoot()>/<platform>。
  * @param p 要安装的目标平台。
  * @return 成功时为空结果；下载、校验、解压或安装失败时返回结构化诊断。
- * @ownership 安装过程只在内部拥有临时文件；失败不会发布半安装的 SDK。
- * @thread 调用线程；该操作同步执行，不可并发调用同一安装根目录。
+ * @ownership 候选目录保存在目标同卷的 <platform>.install-lock 中，校验后通过 rename 发布。
+ * 发布前失败保留原安装；发布失败尝试恢复，若恢复也失败，诊断给出保留的 previous 路径。
+ * @thread 同步执行；每平台安装锁拒绝并发安装者。调用方必须停止目标 SDK 的外部读写。
+ * @note 两次 rename 间目标会短暂缺席；不保证并发读取或断电原子性。中断后须检查保留的锁目录，
+ * 恢复 previous（若存在）后再移除锁重试，不能直接删除恢复数据。
  */
 [[nodiscard]] EVENGINE_API_FOUNDATION eve::Result<void> installEveSdk(Platform p);
 

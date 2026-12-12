@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <unordered_map>
+#include "common/Capability.h"
 #include "common/Subscription.h"
 #include "graphics/Graphics.h"
 #include "graphics/Material.h"
@@ -79,6 +80,9 @@ Result<eve::Subscription> Graphics::onResourcesRetiring(std::function<void()> ca
     return Result<eve::Subscription>::success(value->retiring.subscribe(std::move(callback)));
 }
 void Graphics::retireResourceLifetime() const {
+    // The registry compares this borrowed identity with the current provider.
+    // Withdraw it before callbacks can look up a host whose backend is retiring.
+    cap::revoke<IWindowSurfaceHost>(const_cast<Graphics*>(this));
     if (!registryAlive) return;
     auto it = lifetimes().find(this);
     if (it == lifetimes().end() || it->second->retired) return;

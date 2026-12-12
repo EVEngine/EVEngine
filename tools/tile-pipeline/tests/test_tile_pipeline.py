@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from PIL import Image
 
 
 MODULE_PATH = Path(__file__).parents[1] / "tile_pipeline.py"
@@ -15,6 +16,36 @@ SPEC.loader.exec_module(tile_pipeline)
 
 
 class TilePipelineTests(unittest.TestCase):
+    def test_png_transparency_and_decode_failures(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            rgb = Image.new("RGB", (2, 1), (10, 20, 30))
+            rgb.putpixel((1, 0), (40, 50, 60))
+            path = root / "keyed.png"
+            rgb.save(path, transparency=(10, 20, 30))
+            width, height, pixels = tile_pipeline.read_png(path)
+            self.assertEqual((width, height), (2, 1))
+            self.assertEqual(pixels, bytes((10, 20, 30, 0, 40, 50, 60, 255)))
+            self.assertEqual(tile_pipeline._alpha_bounds(width, height, pixels, 0), (1, 0, 2, 1))
+            gray = Image.new("L", (1, 1), 12)
+            gray.save(path, transparency=12)
+            self.assertEqual(tile_pipeline.read_png(path)[2], bytes((12, 12, 12, 0)))
+            gray.save(path, format="JPEG")
+            with self.assertRaises(OSError):
+                tile_pipeline.read_png(path)
+            path.write_bytes(b"\x89PNG\r\n\x1a\ntruncated")
+            with self.assertRaises(OSError):
+                tile_pipeline.read_png(path)
+
+    def test_png_write_rejects_mismatched_pixels_before_replacing_output(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "image.png"
+            path.write_bytes(b"previous")
+            for width, height, pixels in [(1, 1, b""), (1, 1, bytes(5)), (0, 1, b"")]:
+                with self.assertRaises(ValueError):
+                    tile_pipeline.write_png(path, width, height, pixels)
+                self.assertEqual(path.read_bytes(), b"previous")
+
     def test_pipeline_trims_packs_and_emits_runtime_contract(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

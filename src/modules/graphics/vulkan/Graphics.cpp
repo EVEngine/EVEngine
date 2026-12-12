@@ -350,6 +350,7 @@ Graphics::Graphics() {
 
 Graphics::~Graphics() {
     abort3DFrameToCanvas();
+    eve::cap::revoke<eve::service::IGpuTimer>(this);
     retireResourceLifetime();
     detachGraphicsArtifactProvider(this);
     if (!initialized) {
@@ -824,7 +825,6 @@ void Graphics::initHeadless(int width, int height) {
 }
 
 void Graphics::initWithWindow(void* nativeWindow) {
-    eve::cap::provide<eve::service::IGpuTimer>(this);
     StartupStage initStage("graphics: initWithWindow (total)");
     if (initialized) {
         // Window module may destroy/recreate the SDL window (tests, setWindowSettings).
@@ -832,14 +832,13 @@ void Graphics::initWithWindow(void* nativeWindow) {
         // same pointer for a freshly recreated window, so pointer identity alone
         // can't tell whether the surface is still valid: Window::close() drops it
         // via onNativeWindowDestroyed(), and a missing surface must be rebuilt too.
-        if (sdlWindow == nativeWindow && surface) return;
-        sdlWindow = nativeWindow;
-        recreateSurfaceForResume();
-        // Restore the initWithWindow contract (device + swapchain valid on
-        // return): rebuild the swapchain synchronously. On desktop this runs
-        // immediately; on Android/iOS isRenderSurfaceStable() defers it until
-        // the native surface settles, leaving swapchainDirty set (same as before).
-        rebuildSwapchainIfNeeded();
+        if (sdlWindow != nativeWindow || !surface) {
+            sdlWindow = nativeWindow;
+            recreateSurfaceForResume();
+            // Mobile may defer the swapchain until the native surface settles.
+            if (!rebuildSwapchainIfNeeded()) return;
+        }
+        eve::cap::provide<eve::service::IGpuTimer>(this);
         return;
     }
     sdlWindow    = nativeWindow;
@@ -902,6 +901,7 @@ void Graphics::initWithWindow(void* nativeWindow) {
         StartupStage stage("  vulkan: gpu-driven bindless set + pipeline");
         initGpuDrivenResources();
     }
+    eve::cap::provide<eve::service::IGpuTimer>(this);
     eve::recordLogEvent("info", "gfx: graphics initialized (window)");
 }
 

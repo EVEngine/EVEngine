@@ -116,7 +116,7 @@ def _section_layers(line: str) -> tuple[int, ...] | None:
 
 
 def _balanced_block(lines: list[str], start: int) -> tuple[str, int]:
-    """Read one CMake command without interpreting comments or quoted strings."""
+    """Read one declaration, ignoring line comments and quoted parentheses."""
 
     block: list[str] = []
     depth = 0
@@ -124,8 +124,7 @@ def _balanced_block(lines: list[str], start: int) -> tuple[str, int]:
     escaped = False
     for index in range(start, len(lines)):
         line = lines[index]
-        block.append(line)
-        for char in line:
+        for position, char in enumerate(line):
             if escaped:
                 escaped = False
                 continue
@@ -135,13 +134,17 @@ def _balanced_block(lines: list[str], start: int) -> tuple[str, int]:
             if char == '"':
                 quoted = not quoted
             elif not quoted:
+                if char == "#":
+                    line = line[:position] + "\n"
+                    break
                 if char == "(":
                     depth += 1
                 elif char == ")":
                     depth -= 1
+        block.append(line)
         if depth == 0:
             return "".join(block), index
-    return "".join(block), len(lines) - 1
+    raise ValueError(f"unterminated eve_declare_module at line {start + 1}")
 
 
 def manifest_files(path: Path = MANIFEST) -> list[Path]:
@@ -151,42 +154,41 @@ def manifest_files(path: Path = MANIFEST) -> list[Path]:
     return [path, *(path.parent / match for match in MANIFEST_INCLUDE_RE.findall(text))]
 
 
+def module_blocks(path: Path):
+    """Yield declaration text, source line and layer section in one manifest fragment."""
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+    section: tuple[int, ...] = ()
+    index = 0
+    while index < len(lines):
+        marker = _section_layers(lines[index])
+        if marker is not None:
+            section = marker
+        if DECLARATION_START.match(lines[index]):
+            block, end = _balanced_block(lines, index)
+            yield block, index + 1, section
+            index = end + 1
+        else:
+            index += 1
+
+
 def parse_manifest(path: Path = MANIFEST) -> list[Declaration]:
     """Parse declarations and the section marker active at each declaration."""
-
     declarations: list[Declaration] = []
     for manifest_file in manifest_files(path):
-        lines = manifest_file.read_text(encoding="utf-8").splitlines(keepends=True)
-        section: tuple[int, ...] = ()
-        index = 0
-        while index < len(lines):
-            marker = _section_layers(lines[index])
-            if marker is not None:
-                section = marker
-            if DECLARATION_START.match(lines[index]):
-                block, end = _balanced_block(lines, index)
-                name = NAME_RE.search(block)
-                layer = LAYER_RE.search(block)
-                declared_name = name.group(1) if name else ""
-                declared_dir = DIR_RE.search(block)
-                declarations.append(
-                    Declaration(
-                        name=declared_name,
-                        dir=(
-                            declared_dir.group(1)
-                            if declared_dir
-                            else default_module_dir(declared_name)
-                        ),
-                        layer=int(layer.group(1)) if layer else None,
-                        section_layers=section,
-                        line=index + 1,
-                        core=bool(re.search(r"\bCORE\b", block)),
-                        header_only=bool(re.search(r"\bHEADER_ONLY\b", block)),
-                    )
-                )
-                index = end + 1
-                continue
-            index += 1
+        for block, line, section in module_blocks(manifest_file):
+            name = NAME_RE.search(block)
+            layer = LAYER_RE.search(block)
+            declared_name = name.group(1) if name else ""
+            declared_dir = DIR_RE.search(block)
+            declarations.append(Declaration(
+                name=declared_name,
+                dir=declared_dir.group(1) if declared_dir else default_module_dir(declared_name),
+                layer=int(layer.group(1)) if layer else None,
+                section_layers=section,
+                line=line,
+                core=bool(re.search(r"\bCORE\b", block)),
+                header_only=bool(re.search(r"\bHEADER_ONLY\b", block)),
+            ))
     return declarations
 
 

@@ -15,6 +15,7 @@
 #include <map>
 #include <set>
 #include <sstream>
+#include <string_view>
 
 #if defined(_WIN32)
 #ifndef NOMINMAX
@@ -28,25 +29,42 @@ namespace {
 using Object = eve::Value::Object;
 using Array  = eve::Value::Array;
 
-bool validProperties(eve::json::Value value) {
-    if (!value) return true;
-    if (value.isObject()) {
-        for (const auto& key : value.keys()) {
-            auto item = value.get(key.c_str());
-            if (!item.isString() && !item.isBool() && !item.isNumber()) return false;
-        }
-        return true;
+constexpr std::int64_t kMaxWireCells = 16 * 1024 * 1024;
+constexpr std::int64_t kTiledIdLimit = std::numeric_limits<int>::max();
+
+bool validWireExtent(int width, int height) {
+    return width > 0 && height > 0 && static_cast<std::int64_t>(width) * height <= kMaxWireCells;
+}
+
+bool matchesOptionalExtent(const eve::Value& layer, const char* member, int expected) {
+    const auto* value = layer.find(member);
+    return !value || (value->isInt64() && value->asInt() == expected);
+}
+
+bool validProperties(const eve::Value* payload) {
+    if (!payload) return true;
+    if (const auto* fields = payload->getIf<Object>()) {
+        return std::all_of(fields->begin(), fields->end(), [](const auto& entry) {
+            const auto& value = entry.second;
+            return value.isString() || value.isBool() || value.isDouble() || value.isInt64();
+        });
     }
-    if (!value.isArray()) return false;
-    std::set<std::string> names;
-    for (size_t index = 0; index < value.size(); ++index) {
-        auto item = value.at(index);
-        if (!item.isObject() || !item.get("name").isString() || !item.get("value") ||
-            !names.insert(item.getString("name")).second)
-            return false;
+    const auto* records = payload->getIf<Array>();
+    if (!records) return false;
+    std::set<std::string_view> names;
+    for (const auto& record : *records) {
+        const auto* name = record.find("name");
+        if (!name || !name->isString() || !record.find("value") || !names.insert(name->asString()).second) return false;
     }
     return true;
 }
+
+const eve::Value* propertiesExtension(const Object& extensions) {
+    const auto found = extensions.find("properties");
+    return found == extensions.end() ? nullptr : &found->second;
+}
+
+bool validOpacity(float opacity) { return opacity >= 0.f && opacity <= 1.f; }
 
 bool validNumbers(eve::json::Value value, std::initializer_list<const char*> fields) {
     for (const auto* key : fields) {
@@ -59,7 +77,7 @@ bool validNumbers(eve::json::Value value, std::initializer_list<const char*> fie
 bool validId(const eve::Value& object, bool tiled) {
     const auto* id = object.find("id");
     if (!id) return true;
-    return tiled ? id->isInt64() && id->asInt() > 0 && id->asInt() < std::numeric_limits<int>::max()
+    return tiled ? id->isInt64() && id->asInt() > 0 && id->asInt() < kTiledIdLimit
                  : id->isString() && !id->asString().empty();
 }
 
@@ -76,26 +94,29 @@ eve::Value::Object extraFields(const eve::Value& value, std::initializer_list<co
 
 // String properties remain in the existing editable map; other typed properties
 // retain their complete Tiled records, without a second copy of editable values.
-void readProperties(eve::json::Value v, const eve::Value* owned, std::unordered_map<std::string, std::string>& out,
-                    Object& extras) {
+void readProperties(const eve::Value* payload, std::unordered_map<std::string, std::string>& out, Object& extras) {
     extras.erase("properties");
-    if (v.isObject()) {
+    if (!payload) return;
+    if (const auto* fields = payload->getIf<Object>()) {
         Object typed;
-        for (const auto& k : v.keys()) {
-            if (v.get(k.c_str()).isString())
-                out[k] = v.get(k.c_str()).asString();
-            else if (owned)
-                typed[k] = *owned->find(k);
+        for (const auto& [key, value] : *fields) {
+            if (value.isString())
+                out[key] = value.asString();
+            else
+                typed.emplace(key, value);
         }
         if (!typed.empty()) extras["properties"] = std::move(typed);
-    } else if (v.isArray()) {
+    } else if (const auto* records = payload->getIf<Array>()) {
         Array typed;
-        for (size_t i = 0; i < v.size(); ++i) {
-            auto p = v.at(i);
-            if (p.getString("type", "string") == "string" && p.get("value").isString() && p.keys().size() == 3)
-                out[p.getString("name")] = p.get("value").asString();
-            else if (owned)
-                typed.push_back(owned->at(i));
+        for (const auto& record : *records) {
+            const auto* name  = record.find("name");
+            const auto* type  = record.find("type");
+            const auto* value = record.find("value");
+            if (type && type->isString() && type->asString() == "string" && value->isString() &&
+                record.getIf<Object>()->size() == 3)
+                out[name->asString()] = value->asString();
+            else
+                typed.push_back(record);
         }
         if (!typed.empty()) extras["properties"] = std::move(typed);
     }
@@ -120,7 +141,8 @@ eve::Value propertyValue(const std::unordered_map<std::string, std::string>& pro
         for (const auto& [key, value] : *found->second.getIf<Object>()) {
             if (properties.contains(key)) continue;
             out.emplace_back(Object{{"name", key},
-                                    {"type", value.isBool()    ? "bool"
+                                    {"type", value.isString()  ? "string"
+                                             : value.isBool()  ? "bool"
                                              : value.isInt64() ? "int"
                                                                : "float"},
                                     {"value", value}});
@@ -135,11 +157,37 @@ eve::Value propertyValue(const std::unordered_map<std::string, std::string>& pro
 std::int64_t numericId(const std::string& id) {
     std::int64_t value  = 0;
     auto         parsed = std::from_chars(id.data(), id.data() + id.size(), value);
-    return parsed.ec == std::errc{} && parsed.ptr == id.data() + id.size() && value > 0 &&
-                   value < std::numeric_limits<int>::max()
-               ? value
-               : 0;
+    return parsed.ec == std::errc{} && parsed.ptr == id.data() + id.size() && value > 0 && value < kTiledIdLimit ? value
+                                                                                                                 : 0;
 }
+
+struct WireIds {
+    bool add(const std::string& source, bool tiled) {
+        if (source.empty()) return false;
+        const auto id = tiled ? numericId(source) : 0;
+        if (!values.emplace(source, id).second) return false;
+        if (!tiled) return true;
+        if (id == 0) {
+            ++generated;
+            return true;
+        }
+        next = std::max(next, id + 1);
+        return numeric.insert(id).second;
+    }
+
+    bool canGenerate() const { return generated <= static_cast<std::size_t>(kTiledIdLimit - next); }
+
+    eve::Value write(const std::string& source, bool tiled) {
+        if (!tiled) return eve::Value(source);
+        const auto id = values.at(source);
+        return eve::Value(id ? id : next++);
+    }
+
+    std::map<std::string_view, std::int64_t, std::less<>> values;
+    std::set<std::int64_t>                                numeric;
+    std::int64_t                                          next      = 1;
+    std::size_t                                           generated = 0;
+};
 }  // namespace
 
 // Sole codec for the owned document and its unmodeled format fields.
@@ -166,7 +214,7 @@ public:
         if (!json.valid())
             return eve::Result<std::unique_ptr<LevelDocument>>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::ParseError, error, {}, {}, "editor.level"));
-        auto owned = eve::Value::fromJson(s);
+        auto owned = eve::json::copyOwnedValue(json.root());
         if (!owned.ok()) return eve::Result<std::unique_ptr<LevelDocument>>::failure(owned.status());
         const auto fail = [](const std::string& message, eve::DiagnosticCode code = eve::DiagnosticCode::Unsupported) {
             return eve::Result<std::unique_ptr<LevelDocument>>::failure(
@@ -180,7 +228,7 @@ public:
             return fail("Unsupported eve.level schema version");
         if (tiled && r.getString("type") != "map") return fail("Expected a Tiled map");
         if (r.getBool("infinite", false)) return fail("Infinite maps are not yet editable by LevelDocument");
-        if (!validProperties(r.get("properties")) || !validNumbers(r, {"tilewidth", "tileheight"}))
+        if (!validProperties(owned.value().find("properties")) || !validNumbers(r, {"tilewidth", "tileheight"}))
             return fail("Invalid map properties or tile dimensions", eve::DiagnosticCode::ParseError);
         int   w = r.getInt("width"), h = r.getInt("height");
         const auto* widthValue  = owned.value().find("width");
@@ -188,8 +236,7 @@ public:
         if (!widthValue || !heightValue || !widthValue->isInt64() || !heightValue->isInt64())
             return fail("Map dimensions must be integers", eve::DiagnosticCode::ParseError);
         float tw = r.getFloat("tilewidth", 32), th = r.getFloat("tileheight", 32);
-        if (w < 1 || h < 1 || int64_t(w) * h > 16 * 1024 * 1024 || !std::isfinite(tw) || !std::isfinite(th) ||
-            tw <= 0 || th <= 0) {
+        if (!validWireExtent(w, h) || !std::isfinite(tw) || !std::isfinite(th) || tw <= 0 || th <= 0) {
             return eve::Result<std::unique_ptr<LevelDocument>>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::InvalidArgument,
                 "map dimensions must be positive, finite and within the 16M-cell budget", {}, {}, "editor.level"));
@@ -203,48 +250,46 @@ public:
         LevelFormatCodec::extensions(*out) = extraFields(
             owned.value(),
             {"format", "version", "type", "width", "height", "tilewidth", "tileheight", "orientation", "layers"});
-        readProperties(r.get("properties"), owned.value().find("properties"), out->properties(),
-                       LevelFormatCodec::extensions(*out));
+        readProperties(owned.value().find("properties"), out->properties(), LevelFormatCodec::extensions(*out));
         auto ls = r.get("layers");
         if (!ls.isArray()) return fail("Map layers must be an array", eve::DiagnosticCode::ParseError);
         std::set<std::string> layerIds, objectIds;
         for (size_t i = 0; i < ls.size(); ++i) {
             auto        v    = ls.at(i);
+            const auto& ownedLayer = owned.value().find("layers")->at(i);
             std::string kind = v.getString("type");
             bool        obj  = kind == "objectgroup" || kind == "objects";
             if (!v.isObject() || (!obj && kind != "tilelayer" && kind != "tiles"))
                 return fail("Unsupported layer type: " + kind);
-            if (!validId(owned.value().find("layers")->at(i), tiled) || !validProperties(v.get("properties")) ||
-                !validNumbers(v, {"opacity", "offsetx", "offsety"}) || v.getFloat("opacity", 1) < 0 ||
-                v.getFloat("opacity", 1) > 1)
+            if (!validId(ownedLayer, tiled) || !validProperties(ownedLayer.find("properties")) ||
+                !validNumbers(v, {"opacity", "offsetx", "offsety"}) || !validOpacity(v.getFloat("opacity", 1)))
                 return fail("Invalid layer identity, properties or presentation", eve::DiagnosticCode::ParseError);
             if (v.get("chunks") || v.get("encoding") || v.get("compression"))
                 return fail("Chunked or encoded tile layers require the runtime importer; editing is not supported");
-            if (!obj && (v.getInt("width", w) != w || v.getInt("height", h) != h))
+            if (!obj &&
+                (!matchesOptionalExtent(ownedLayer, "width", w) || !matchesOptionalExtent(ownedLayer, "height", h)))
                 return fail("Layer dimensions must match the editable map");
             int         li   = obj ? out->addObjectLayer(v.getString("name")) : out->addTileLayer(v.getString("name"));
             auto        layerRef = out->layer(li);
             auto*       l        = &layerRef->get();
             l->id                = tiled ? std::to_string(v.getInt("id", int(i + 1))) : v.getString("id", l->id);
             if (!layerIds.insert(l->id).second) return fail("Duplicate layer id", eve::DiagnosticCode::ParseError);
-            l->extensions        = extraFields(owned.value().find("layers")->at(i),
-                                               {"id", "name", "type", "visible", "locked", "opacity", "offsetx", "offsety",
-                                                "objects", "data", "width", "height"});
+            l->extensions = extraFields(ownedLayer, {"id", "name", "type", "visible", "locked", "opacity", "offsetx",
+                                                     "offsety", "objects", "data", "width", "height"});
             l->locked            = v.getBool("locked", false);
             l->visible           = v.getBool("visible", true);
             l->opacity           = v.getFloat("opacity", 1);
             l->offsetX           = v.getFloat("offsetx", 0);
             l->offsetY           = v.getFloat("offsety", 0);
-            readProperties(v.get("properties"), owned.value().find("layers")->at(i).find("properties"), l->properties,
-                           l->extensions);
+            readProperties(ownedLayer.find("properties"), l->properties, l->extensions);
             if (obj) {
                 auto os = v.get("objects");
                 if (!os.isArray()) return fail("Objects must be an array", eve::DiagnosticCode::ParseError);
                 for (size_t j = 0; j < os.size(); ++j) {
                     auto q = os.at(j);
                     if (!q.isObject()) return fail("Map object must be an object", eve::DiagnosticCode::ParseError);
-                    if (!validId(owned.value().find("layers")->at(i).find("objects")->at(j), tiled) ||
-                        !validProperties(q.get("properties")) ||
+                    const auto& ownedObject = ownedLayer.find("objects")->at(j);
+                    if (!validId(ownedObject, tiled) || !validProperties(ownedObject.find("properties")) ||
                         !validNumbers(q, {"x", "y", "width", "height", "rotation"}))
                         return fail("Invalid object identity, properties or transform",
                                     eve::DiagnosticCode::ParseError);
@@ -256,7 +301,6 @@ public:
                     ob->id = tiled ? std::to_string(q.getInt("id", int(j + 1))) : q.getString("id", ob->id);
                     if (!objectIds.insert(ob->id).second)
                         return fail("Duplicate object id", eve::DiagnosticCode::ParseError);
-                    const auto& ownedObject = owned.value().find("layers")->at(i).find("objects")->at(j);
                     ob->extensions  = extraFields(ownedObject, {"id", "name", "type", "class", "x", "y", "width",
                                                                 "height", "rotation", "visible"});
                     ob->name        = q.getString("name");
@@ -264,14 +308,14 @@ public:
                     ob->height      = q.getFloat("height");
                     ob->rotation    = q.getFloat("rotation");
                     ob->visible     = q.getBool("visible", true);
-                    readProperties(q.get("properties"), ownedObject.find("properties"), ob->properties, ob->extensions);
+                    readProperties(ownedObject.find("properties"), ob->properties, ob->extensions);
                 }
             } else {
                 auto data = v.get("data");
                 if (!data.isArray() || data.size() != size_t(w) * size_t(h))
                     return fail("Tile data must contain exactly width * height GIDs", eve::DiagnosticCode::ParseError);
                 for (size_t n = 0; n < data.size(); ++n) {
-                    const auto& raw = owned.value().find("layers")->at(i).find("data")->at(n);
+                    const auto& raw = ownedLayer.find("data")->at(n);
                     // Native v1 historically emitted signed int GIDs. Accept
                     // that representation only on native import; emit uint32.
                     const int64_t minimumGid = tiled ? 0 : std::numeric_limits<int32_t>::min();
@@ -285,6 +329,38 @@ public:
         return eve::Result<std::unique_ptr<LevelDocument>>::success(std::move(out));
     }
     static eve::Result<std::string> writeJson(const LevelDocument& d, bool tiled) {
+        const auto fail = [](const char* message) {
+            return eve::Result<std::string>::failure(
+                eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, message, {}, {}, "editor.level"));
+        };
+        if (!validWireExtent(d.getWidth(), d.getHeight()))
+            return fail("Map dimensions exceed the codec's 16M-cell budget");
+        WireIds layerIds;
+        WireIds objectIds;
+        for (const auto& layer : d.layers()) {
+            if (!layerIds.add(layer.id, tiled))
+                return fail("Layer ids must be nonempty and unique in the output format");
+            if (!validOpacity(layer.opacity) || !validProperties(propertiesExtension(layer.extensions)))
+                return fail("Invalid layer properties or opacity");
+            if (layer.extensions.contains("chunks") || layer.extensions.contains("encoding") ||
+                layer.extensions.contains("compression"))
+                return fail("Chunked or encoded layers are not supported by the level codec");
+            if (layer.kind == LevelLayer::Kind::Tiles) {
+                if (!layer.tiles || layer.tiles->getWidth() != d.getWidth() ||
+                    layer.tiles->getHeight() != d.getHeight())
+                    return fail("Layer dimensions must match the editable map");
+                if (!layer.objects.empty()) return fail("A tile layer cannot contain editable objects");
+            } else if (layer.kind != LevelLayer::Kind::Objects || layer.tiles) {
+                return fail("Unsupported object-layer kind or tile grid");
+            }
+            for (const auto& object : layer.objects) {
+                if (!objectIds.add(object.id, tiled))
+                    return fail("Object ids must be nonempty and unique in the output format");
+                if (!validProperties(propertiesExtension(object.extensions))) return fail("Invalid object properties");
+            }
+        }
+        if (!layerIds.canGenerate() || !objectIds.canGenerate()) return fail("Tiled id range is exhausted");
+
         Object root = LevelFormatCodec::extensions(d);
         if (!tiled)
             root["format"] = "eve.level";
@@ -297,16 +373,10 @@ public:
         root["tilewidth"]   = d.getTileWidth();
         root["tileheight"]  = d.getTileHeight();
         root["properties"]  = propertyValue(d.properties(), LevelFormatCodec::extensions(d), tiled);
-        int64_t nextLayer = 1, nextObject = 1;
-        for (const auto& layer : d.layers()) {
-            nextLayer = std::max(nextLayer, numericId(layer.id) + 1);
-            for (const auto& object : layer.objects) nextObject = std::max(nextObject, numericId(object.id) + 1);
-        }
         Array layers;
         for (const auto& layer : d.layers()) {
             Object value = layer.extensions;
-            value["id"] =
-                tiled ? eve::Value(numericId(layer.id) ? numericId(layer.id) : nextLayer++) : eve::Value(layer.id);
+            value["id"]         = layerIds.write(layer.id, tiled);
             value["name"]       = layer.name;
             value["type"]       = layer.kind == LevelLayer::Kind::Tiles ? "tilelayer" : "objectgroup";
             value["visible"]    = layer.visible;
@@ -316,6 +386,7 @@ public:
             value["offsety"]    = layer.offsetY;
             value["properties"] = propertyValue(layer.properties, layer.extensions, tiled);
             if (layer.tiles) {
+                value.erase("objects");
                 value["width"]  = d.getWidth();
                 value["height"] = d.getHeight();
                 Array data;
@@ -324,14 +395,18 @@ public:
                         data.emplace_back(int64_t(uint32_t(layer.tiles->getGid(x, y))));
                 value["data"] = std::move(data);
             } else {
+                value.erase("data");
+                value.erase("width");
+                value.erase("height");
                 Array objects;
                 for (const auto& object : layer.objects) {
                     Object item  = object.extensions;
-                    item["id"]   = tiled ? eve::Value(numericId(object.id) ? numericId(object.id) : nextObject++)
-                                         : eve::Value(object.id);
+                    item["id"]   = objectIds.write(object.id, tiled);
                     item["name"] = object.name;
                     item["type"] = object.type;
                     if (tiled) item["class"] = object.type;
+                    else
+                        item.erase("class");
                     item["x"]          = object.x;
                     item["y"]          = object.y;
                     item["width"]      = object.width;
@@ -346,8 +421,8 @@ public:
             layers.emplace_back(std::move(value));
         }
         if (tiled) {
-            root["nextlayerid"]  = nextLayer;
-            root["nextobjectid"] = nextObject;
+            root["nextlayerid"]  = layerIds.next;
+            root["nextobjectid"] = objectIds.next;
         }
         root["layers"] = std::move(layers);
         return eve::json::stringify(root);

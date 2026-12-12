@@ -5,40 +5,42 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import struct
+import os
+import tempfile
 from pathlib import Path
+
+from glb_io import encode_glb, read_glb
 
 
 def _read_glb(path: Path) -> tuple[dict, bytes]:
-    encoded = path.read_bytes()
-    if len(encoded) < 20 or encoded[:4] != b"glTF":
-        raise ValueError(f"{path.name}: not a GLB")
-    json_length, json_kind = struct.unpack_from("<II", encoded, 12)
-    if json_kind != 0x4E4F534A:
-        raise ValueError(f"{path.name}: first chunk is not JSON")
-    document = json.loads(encoded[20 : 20 + json_length].decode("utf-8").rstrip("\0 \t\r\n"))
-    return document, encoded[20 + json_length :]
+    return read_glb(path)
 
 
 def _write_glb(path: Path, document: dict, remaining_chunks: bytes) -> None:
-    payload = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    payload += b" " * (-len(payload) % 4)
-    total = 12 + 8 + len(payload) + len(remaining_chunks)
-    encoded = struct.pack("<III", 0x46546C67, 2, total)
-    encoded += struct.pack("<II", len(payload), 0x4E4F534A) + payload + remaining_chunks
-    path.write_bytes(encoded)
+    encoded = encode_glb(document, remaining_chunks)
+    output = tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + ".", delete=False)
+    temporary = Path(output.name)
+    try:
+        with output:
+            output.write(encoded)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def repair(report: dict, manifest: dict, asset_root: Path) -> int:
+    asset_root = asset_root.resolve()
     expected = {}
     for row in report["materials"]:
         expected[(row["outputFile"], row["exportedMaterial"])] = row
-    changed = 0
+    pending = []
     for artifact in manifest["artifacts"]:
         relative = artifact.get("path")
         if not relative or artifact.get("assetClass") != "StaticMesh":
             continue
-        path = asset_root / relative
+        path = (asset_root / relative).resolve()
+        if not path.is_relative_to(asset_root):
+            raise ValueError(f"artifact escapes asset directory: {relative}")
         document, chunks = _read_glb(path)
         dirty = False
         for material in document.get("materials", []):
@@ -65,11 +67,12 @@ def repair(report: dict, manifest: dict, asset_root: Path) -> int:
                     material.pop("doubleSided", None)
                 dirty = True
         if dirty:
-            _write_glb(path, document, chunks)
-            artifact["bytes"] = path.stat().st_size
-            artifact["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
-            changed += 1
-    return changed
+            pending.append((path, document, chunks, artifact))
+    for path, document, chunks, artifact in pending:
+        _write_glb(path, document, chunks)
+        artifact["bytes"] = path.stat().st_size
+        artifact["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return len(pending)
 
 
 def main() -> None:

@@ -1,6 +1,7 @@
 #include "dialogue/DialogueControl.h"
 
 #include "common/Capability.h"
+#include "common/CrashLog.h"
 #include "dialogue/DialogueFlow.h"
 
 #include <algorithm>
@@ -15,6 +16,19 @@ template <typename T>
 Result<T> failure(DiagnosticCode code, std::string message, std::string path) {
     return Result<T>::failure(Diagnostic::error(code, std::move(message), std::move(path)));
 }
+
+template <typename T>
+Result<T> callbackConflict() {
+    return failure<T>(DiagnosticCode::Conflict, "dialogue gameplay callback cannot re-enter this operation",
+                      "dialogue.gameplay");
+}
+
+struct GameplayCallbackScope {
+    explicit GameplayCallbackScope(bool& flag) : active(flag) { active = true; }
+    ~GameplayCallbackScope() { active = false; }
+
+    bool& active;
+};
 
 LogicalId id(std::string_view text) { return LogicalId::parse(text).value(); }
 
@@ -52,6 +66,7 @@ DialogueControl::~DialogueControl() {
 }
 
 Result<void> DialogueControl::publish(SubjectRef instance, SubjectRef owner) {
+    if (runningCallbackOperation_) return callbackConflict<void>();
     if (!instance.isValid() || !owner.isValid())
         return Result<void>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "dialogue publication needs valid instance and owner ids", "instance"));
@@ -67,6 +82,7 @@ Result<void> DialogueControl::publish(SubjectRef instance, SubjectRef owner) {
 }
 
 Result<void> DialogueControl::unpublish(SubjectRef instance) {
+    if (runningCallbackOperation_) return callbackConflict<void>();
     if (!entry_.has_value() || entry_->instance != instance)
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::NotFound, "that dialogue instance is not published", "instance"));
@@ -74,7 +90,13 @@ Result<void> DialogueControl::unpublish(SubjectRef instance) {
     return Result<void>::success();
 }
 
-void DialogueControl::clear() { entry_.reset(); }
+void DialogueControl::clear() {
+    if (runningCallbackOperation_) {
+        recordLogEvent("warn", "dialogue gameplay callback cannot clear its active publication");
+        return;
+    }
+    entry_.reset();
+}
 
 int DialogueControl::count() const { return entry_.has_value() ? 1 : 0; }
 
@@ -121,12 +143,14 @@ Value DialogueControl::conversationState() const {
 
 Result<GameplayObservation> DialogueControl::observeGameplay(const GameplaySession& session,
                                                              SubjectRef             instance) const {
+    if (runningCallbackOperation_) return callbackConflict<GameplayObservation>();
     if (!entry_.has_value() || entry_->instance != instance || flow_ == nullptr)
         return failure<GameplayObservation>(DiagnosticCode::NotFound, "dialogue gameplay instance was not found",
                                             "instance");
     if (!controls(session))
         return failure<GameplayObservation>(DiagnosticCode::PreconditionViolation,
                                             "session does not control the dialogue owner", "instance");
+    const GameplayCallbackScope scope(runningCallbackOperation_);
     GameplayObservation observation;
     observation.domain   = id("gameplay:dialogue");
     observation.instance = entry_->instance;
@@ -177,6 +201,7 @@ void DialogueControl::record(Entry& entry, const GameplayCommand& command, std::
 
 Result<GameplayCommandReceipt> DialogueControl::submitGameplay(const GameplaySession& session, SubjectRef instance,
                                                                const GameplayCommand& command) {
+    if (runningCallbackOperation_) return callbackConflict<GameplayCommandReceipt>();
     if (!entry_.has_value() || entry_->instance != instance || flow_ == nullptr)
         return failure<GameplayCommandReceipt>(DiagnosticCode::NotFound, "dialogue gameplay instance was not found",
                                                "instance");
@@ -193,6 +218,7 @@ Result<GameplayCommandReceipt> DialogueControl::submitGameplay(const GameplaySes
     if (!values) return Result<GameplayCommandReceipt>::failure(values.status());
     const Value::Object& parameters = *values.value();
 
+    const GameplayCallbackScope scope(runningCallbackOperation_);
     const std::string action = command.action.format();
     std::string       detail;
     std::string       eventType;
@@ -258,6 +284,7 @@ Result<GameplayCommandReceipt> DialogueControl::submitGameplay(const GameplaySes
 
 Result<GameplayObservation> DialogueControl::advanceGameplay(const GameplaySession& session, SubjectRef instance,
                                                              const SimulationStep& step) {
+    if (runningCallbackOperation_) return callbackConflict<GameplayObservation>();
     if (!entry_.has_value() || entry_->instance != instance || flow_ == nullptr)
         return failure<GameplayObservation>(DiagnosticCode::NotFound, "dialogue gameplay instance was not found",
                                             "instance");
@@ -266,8 +293,10 @@ Result<GameplayObservation> DialogueControl::advanceGameplay(const GameplaySessi
                                             "step.tick");
     auto observed = observeGameplay(session, instance);
     if (!observed) return Result<GameplayObservation>::failure(observed.status());
+    auto observation = std::move(observed).takeValue();
     entry_->tick = step.tick;
-    return observeGameplay(session, instance);
+    observation.tick = step.tick;
+    return Result<GameplayObservation>::success(std::move(observation));
 }
 
 Result<std::vector<GameplayEvent>> DialogueControl::gameplayEvents(const GameplaySession& session, SubjectRef instance,

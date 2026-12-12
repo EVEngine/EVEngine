@@ -147,6 +147,25 @@ class ThirdPartyPackageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tp.unpack(archive, self.root / "install", "win32", "Debug", "v1.0.0", "x86_64")
 
+    def test_cached_and_downloaded_manifests_share_schema_validation(self):
+        archive = self.archive()
+        with zipfile.ZipFile(archive) as bundle:
+            entries = {name: bundle.read(name) for name in bundle.namelist()}
+        for manifest in ([], None, {"version": 2}):
+            with self.subTest(manifest=manifest):
+                entries["eve-third-party-package.json"] = json.dumps(manifest).encode("utf-8")
+                with zipfile.ZipFile(archive, "w") as bundle:
+                    for name, content in entries.items():
+                        bundle.writestr(name, content)
+                destination = self.root / "install"
+                with self.assertRaises(ValueError) as downloaded:
+                    tp.unpack(archive, destination, "win32", "Debug", "v1.0.0", "x86_64")
+                self.assertFalse(destination.exists())
+                (self.prefix / "eve-third-party-package.json").write_text(json.dumps(manifest), encoding="utf-8")
+                with self.assertRaises(ValueError) as cached:
+                    tp.validate_install(self.prefix, "win32", "Debug", "v1.0.0", "x86_64")
+                self.assertEqual(str(downloaded.exception), str(cached.exception))
+
 
 class CMakeReleaseSelectionTests(unittest.TestCase):
     def test_installed_jolt_is_visible_to_parent_and_sibling_with_cross_root(self):

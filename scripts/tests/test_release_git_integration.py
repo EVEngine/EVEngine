@@ -40,7 +40,7 @@ TAG = "v0.1.0"
 
 
 def _run(argv: list[str], cwd: Path | None = None) -> str:
-    proc = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
+    proc = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, encoding="utf-8")
     if proc.returncode != 0:
         raise AssertionError(
             f"command failed ({proc.returncode}): {' '.join(argv)}\n"
@@ -143,6 +143,40 @@ class ReleaseGitIntegrationTest(unittest.TestCase):
         if not out:
             return None
         return out.split("\t")[0]
+
+    def test_cleanup_refuses_a_branch_advanced_after_merge_check(self):
+        ref = "refs/heads/v0.9.0"
+        _run(["git", "push", "-q", "origin", f"HEAD:{ref}"], cwd=self.seed)
+        work = self._fresh_clone()
+        seed = self.seed
+        advanced = []
+
+        class RacingRunner(FakeGhRunner):
+            def run(self, argv, *, check=True):
+                if argv[:4] == ["git", "push", "origin", "--delete"]:
+                    (seed / "unmerged.txt").write_text("concurrent work", encoding="utf-8")
+                    _run(["git", "add", "unmerged.txt"], cwd=seed)
+                    _run(["git", "commit", "-q", "-m", "concurrent work"], cwd=seed)
+                    advanced.append(_run(["git", "rev-parse", "HEAD"], cwd=seed))
+                    _run(["git", "push", "-q", "origin", f"HEAD:{ref}"], cwd=seed)
+                return super().run(argv, check=check)
+
+        with self.assertRaises(release.CommandError):
+            release.cmd_cleanup_branches(RacingRunner(cwd=work))
+        self.assertEqual(self._remote_ref(ref), advanced[0])
+
+    def test_sync_docs_preserves_unicode_paths_and_deletions(self):
+        _run(["git", "checkout", "-q", "main"], cwd=self.seed)
+        (self.seed / "Readme.md").unlink()
+        (self.seed / "docs/更新 指南.md").write_text("更新内容", encoding="utf-8")
+        _run(["git", "add", "-A"], cwd=self.seed)
+        _run(["git", "commit", "-q", "-m", "replace docs"], cwd=self.seed)
+        _run(["git", "push", "-q", "origin", "main"], cwd=self.seed)
+        work = self._fresh_clone()
+        release.cmd_sync_docs(FakeGhRunner(cwd=work))
+        self.assertFalse((work / "Readme.md").exists())
+        self.assertEqual((work / "docs/更新 指南.md").read_text(encoding="utf-8"), "更新内容")
+        self.assertEqual(self._remote_ref("refs/heads/dev"), self.pre_release)
 
     def _version_at(self, work: Path, refname: str) -> str:
         text = _run(["git", "show", f"{refname}:CMakeLists.txt"], cwd=work)

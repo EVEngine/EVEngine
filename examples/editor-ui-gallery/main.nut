@@ -116,7 +116,7 @@ function buildGallery() {
     ui.end();
 
     ui.end();
-    ui.mountBuildAs("framework-editor");
+    if (!ui.mountBuildAs("framework-editor")) throw "Editor gallery mount failed";
     ui.setHostMovable(true);
     ui.setHostResizable(true);
     ui.setHostSize(820.0, 690.0);
@@ -153,12 +153,12 @@ function buildGameHud() {
     ui.text("Tab / arrows share the retained focus graph", "hud-help");
     ui.end();
     ui.end();
-    ui.mountBuildAs("game-hud");
+    if (!ui.mountBuildAs("game-hud")) throw "Game HUD mount failed";
     ui.setHostOverlay(true);
     ui.setHostOverlayAlpha(0.94);
     ui.setHostSize(350.0, 290.0);
     ui.setHostPos(890.0, 48.0, 0.0, 0.0);
-    ui.requestFocus("inspect-target");
+    if (!ui.requestFocus("inspect-target")) throw "Game HUD initial focus failed";
 }
 
 eve_init = function() {
@@ -171,23 +171,24 @@ eve_init = function() {
 eve_update = function(dt) {
     local click = ui.consumeClick();
     while (click != "") {
+        local editorStatus = null;
         if (click == "framework-editor/theme") {
             darkTheme = !darkTheme;
             ui.setTheme(darkTheme ? "dark" : "light");
-            ui.select("framework-editor");
-            ui.setText("status-text", darkTheme ? "Dark theme active" : "Light theme active");
+            editorStatus = darkTheme ? "Dark theme active" : "Light theme active";
         } else if (click == "framework-editor/play") {
-            ui.select("framework-editor");
-            ui.setText("status-text", "Preview started");
+            editorStatus = "Preview started";
         } else if (click == "framework-editor/save" || click == "framework-editor/save-selection") {
-            ui.select("framework-editor");
-            ui.setText("status-text", "Scene saved");
+            editorStatus = "Scene saved";
         } else if (click == "game-hud/inspect-target") {
-            ui.select("framework-editor");
-            ui.setText("status-text", "Runtime target selected in shared inspector");
+            editorStatus = "Runtime target selected in shared inspector";
         } else if (click == "game-hud/interact") {
-            ui.select("game-hud");
+            if (!ui.select("game-hud")) throw "Game HUD selection failed";
             ui.setText("hud-help", "Interaction dispatched through the shared UI router");
+        }
+        if (editorStatus != null) {
+            if (!ui.select("framework-editor")) throw "Editor gallery selection failed";
+            ui.setText("status-text", editorStatus);
         }
         click = ui.consumeClick();
     }

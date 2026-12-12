@@ -91,7 +91,9 @@ std::string ConversationTextRenderer::render(const std::string& text, const eve:
             output += value;
         cursor = close + 1;
     }
-    for (const auto& rule : rules_) {
+    // The evaluator can edit the renderer while checking a rule.
+    const auto rules = evaluate ? rules_ : std::vector<ToneRule>{};
+    for (const auto& rule : evaluate ? rules : rules_) {
         if (!rule.expression.empty() && (!evaluate || !evaluate(rule.expression))) continue;
         replaceAll(output, rule.find, rule.replacement);
         output.insert(0, rule.prefix);

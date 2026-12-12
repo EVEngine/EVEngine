@@ -831,7 +831,7 @@ bool generateTreeMesh(const Params& params, MeshBuild& out, std::string& error) 
     } else if (leafMode == "clusters" && density > 0.f) {
         clusterCount =
             addFoliageClusters(out, foliageAnchors, rng, crownRadius, leafSize, density, params.getSeed(), clusters);
-    } else if (leafMode == "canopy" && density > 0.f) {
+    } else if (leafMode == "canopy" && density > 0.f && !foliageAnchors.empty()) {
         // A canopy lobe belongs to a branch: center it just behind the terminal
         // point so the branch visibly penetrates the foliage instead of ending in air.
         int wanted = std::max(1, int(std::round(float(foliageAnchors.size()) * (0.28f + density * 0.62f))));

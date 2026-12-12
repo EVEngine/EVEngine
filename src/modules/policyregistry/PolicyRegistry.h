@@ -86,19 +86,27 @@ public:
     /** @brief Returns whether a generation-qualified policy handle is stale. */
     [[nodiscard]] bool isStale(const PolicyHandle& handle) const noexcept;
 
-    /** @brief Selects the enabled highest-priority policy, breaking ties by lexical name. */
+    /** @brief Selects the enabled highest-priority policy, breaking ties by lexical name.
+     * @return Borrowed value until the next registry mutation, or null when absent.
+     */
     const PolicyDescriptor* select(const std::string& domain) const;
     /** @brief Returns total live descriptor count. */
     int size() const;
     /** @brief Returns live descriptor count in a domain. */
     int countDomain(const std::string& domain) const;
-    /** @brief Returns a live descriptor in globally sorted domain/name order. */
+    /** @brief Returns a live descriptor in globally sorted domain/name order.
+     * @return Borrowed value until the next registry mutation, or null when absent.
+     */
     const PolicyDescriptor* at(int index) const;
-    /** @brief Returns a live descriptor in lexical name order within a domain. */
+    /** @brief Returns a live descriptor in lexical name order within a domain.
+     * @return Borrowed value until the next registry mutation, or null when absent.
+     */
     const PolicyDescriptor* atDomain(const std::string& domain, int index) const;
     /** @brief Returns retained event count. */
     int eventCount() const;
-    /** @brief Returns a retained event by sequence order. */
+    /** @brief Returns a retained event by sequence order.
+     * @return Borrowed value until the next registry mutation, or null when absent.
+     */
     const PolicyEvent* eventAt(int index) const;
     /** @brief Clears events without resetting the sequence allocator. */
     void clearEvents();
@@ -137,10 +145,14 @@ private:
     static PolicyHandle    projectHandle(const Storage::Handle& handle);
     static Storage::Handle storageHandle(const PolicyHandle& handle);
     void                   clearEventProjection() const;
+    [[nodiscard]] eve::Revision     currentRevision() const noexcept;
+    [[nodiscard]] eve::Value        snapshotPayload() const;
+    [[nodiscard]] eve::Result<void> restorePayload(const eve::Value& value);
 
     Storage                          storage_;
     eve::PersistentId                instanceId_;
     eve::Revision                    revision_;
+    eve::EventSequence               revisionSequence_{1};
     eve::SimulationTick              tick_;
     mutable std::vector<PolicyEvent> eventProjection_;
 };
@@ -159,11 +171,11 @@ public:
     /** @brief Releases PolicyRegistryModule resources. */
     ~PolicyRegistryModule() override = default;
 
-    /** @brief Allocates a module-owned policy registry. */
-    PolicyRegistry* newRegistry();
-
-private:
-    std::vector<std::unique_ptr<PolicyRegistry>> registries_;
+    /**
+     * @brief Creates an independent policy registry on the calling thread.
+     * @return Caller-owned registry, disposed independently of the module.
+     */
+    [[nodiscard]] std::unique_ptr<PolicyRegistry> newRegistry();
 };
 
 }  // namespace eve::policyregistry

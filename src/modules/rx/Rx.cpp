@@ -2,13 +2,16 @@
 #include "common/ScriptBinding.h"
 
 #include "common/SquirrelBinding.h"
+#include "common/SquirrelOwnership.h"
 #include "platform_event/PlatformEvent.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <squirrel.h>
 
+#include <limits>
 #include <unordered_map>
+#include <utility>
 
 namespace eve::rx {
 
@@ -18,7 +21,11 @@ namespace eve::rx {
 int64_t Value::toInt() const {
     switch (type) {
         case Type::Int: return i;
-        case Type::Float: return static_cast<int64_t>(f);
+        case Type::Float: {
+            constexpr auto minimum = static_cast<double>(std::numeric_limits<std::int64_t>::min());
+            if (!(f >= minimum && f < -minimum)) return 0;
+            return static_cast<std::int64_t>(f);
+        }
         case Type::Bool: return b ? 1 : 0;
         case Type::String:
             try {
@@ -124,8 +131,9 @@ inline eve::rx::Value popValue(HSQUIRRELVM vm, SQInteger index) {
         }
         case OT_STRING: {
             const SQChar* s = nullptr;
-            sq_getstring(vm, index, &s);
-            return eve::rx::Value::makeString(s ? s : "");
+            SQInteger     size = 0;
+            sq_getstringandsize(vm, index, &s, &size);
+            return eve::rx::Value::makeString(s ? std::string(s, static_cast<std::size_t>(size)) : std::string{});
         }
         case OT_USERPOINTER: {
             SQUserPointer p = nullptr;
@@ -141,323 +149,296 @@ inline eve::rx::Value popValue(HSQUIRRELVM vm, SQInteger index) {
 
 namespace eve::rx {
 
-// ---------------------------------------------------------------------------
-// Script-facing aliases (Value-typed).
-// ---------------------------------------------------------------------------
-using SubjectV          = Subject<Value>;
-using BehaviorSubjectV  = BehaviorSubject<Value>;
-using ReplaySubjectV    = ReplaySubject<Value>;
-using ObservableV       = Observable<Value>;
-using ReactivePropertyV = ReactiveProperty<Value>;
+struct ScriptSubscription {
+    explicit ScriptSubscription(Subscription subscription) : subscription(std::move(subscription)) {}
+
+    // Existing scripts may discard the handle and keep listening. In script,
+    // disposal is explicit and the active registration belongs to the source.
+    ~ScriptSubscription() { subscription.detach(); }
+
+    Subscription subscription;
+};
 
 namespace {
 
-// Call a script function with the given Value args; returns its Value result.
-Value callScript(const ssq::Function& fn, const std::vector<Value>& args, bool wantResult) {
-    if (fn.isEmpty()) return Value::makeNil();
-    HSQUIRRELVM raw = fn.getHandle();
-    SQInteger   top = sq_gettop(raw);
-    sq_pushobject(raw, fn.getRaw());
-    sq_pushroottable(raw);
-    for (const auto& a : args) ssq::detail::pushValue(raw, a);
-    // The payload is a runtime vector, so the shared helper's typed-argument form does not
-    // fit; the count is derived from the pushes instead -- the same rule (R-FACE-7). A
-    // subscriber or operator callback that threw used to be dropped in silence: the failed
-    // call read the same as one that returned nothing, and the stream simply stopped
-    // producing.
-    const SQInteger params = sq_gettop(raw) - top - 1;  // receiver + arguments
-    Value result = Value::makeNil();
-    if (SQ_SUCCEEDED(sq_call(raw, params, wantResult ? SQTrue : SQFalse, SQTrue))) {
-        if (wantResult && sq_gettop(raw) > top) result = ssq::detail::popValue<Value>(raw, -1);
-    } else {
-        script::reportScriptCallFailure(raw, "rx.script-callback");
-    }
-    sq_settop(raw, top);
-    return result;
-}
+using ObservableV = Observable<Value>;
+using SubjectV    = Subject<Value>;
 
-std::function<void()> scriptCompleted(ssq::Function fn) {
-    return [fn]() { callScript(fn, {}, false); };
-}
-std::function<void(const Value&)> scriptNext(ssq::Function fn) {
-    return [fn](const Value& v) { callScript(fn, {v}, false); };
-}
-std::function<void(const std::string&)> scriptError(ssq::Function fn) {
-    return [fn](const std::string& e) { callScript(fn, {Value::makeString(e)}, false); };
-}
+template <class T>
+struct ScriptSource {
+    explicit ScriptSource(std::shared_ptr<T> source) : source(std::move(source)) {}
 
-bool isClosure(const ssq::Object& obj) {
-    if (obj.isEmpty()) return false;
-    auto t = obj.getType();
-    return t == ssq::Type::CLOSURE || t == ssq::Type::NATIVECLOSURE;
-}
+    std::shared_ptr<T> source;
+};
 
-// Return a copy of obj if it is a usable closure, else an empty Object.
-ssq::Object asClosure(const ssq::Object& obj) {
-    if (isClosure(obj)) return obj;
-    return ssq::Object();
-}
+using ScriptObservable = ScriptSource<ObservableV>;
+using ScriptSubject    = ScriptSource<SubjectV>;
+using ScriptBehavior   = ScriptSource<BehaviorSubject<Value>>;
+using ScriptReplay     = ScriptSource<ReplaySubject<Value>>;
+using ScriptProperty   = ScriptSource<ReactiveProperty<Value>>;
 
-Observer<Value> makeObserver(ssq::Object next, ssq::Object error, ssq::Object done) {
-    Observer<Value> o;
-    ssq::Object n = asClosure(next);
-    ssq::Object e = asClosure(error);
-    ssq::Object c = asClosure(done);
-    if (!n.isEmpty()) o.onNext = scriptNext(n.toFunction());
-    if (!e.isEmpty()) o.onError = scriptError(e.toFunction());
-    if (!c.isEmpty()) o.onCompleted = scriptCompleted(c.toFunction());
-    return o;
-}
-
-Subscription* doSubscribe(ObservableV* obs, ssq::Object next, ssq::Object error, ssq::Object done) {
-    if (!obs) throw eve::Exception("Rx.subscribe: null observable");
-    return new Subscription(obs->subscribe(makeObserver(next, error, done)));
-}
-
-// map(fn) : ObservableV -> ObservableV via script function returning Value.
-ObservableV* doMap(ObservableV* self, ssq::Function fn) {
-    if (!self) throw eve::Exception("Rx.map: null observable");
-    return new AnonymousObservable<Value>([self, fn](Observer<Value> out) {
-        Observer<Value> in;
-        in.onNext = [out, fn](const Value& v) { out.next(callScript(fn, {v}, true)); };
-        in.onError     = detail::ForwardError<Value>{out};
-        in.onCompleted = detail::ForwardCompleted<Value>{out};
-        return self->subscribe(std::move(in));
-    });
-}
-
-ObservableV* doFilter(ObservableV* self, ssq::Function pred) {
-    if (!self) throw eve::Exception("Rx.filter: null observable");
-    return new AnonymousObservable<Value>([self, pred](Observer<Value> out) {
-        Observer<Value> in;
-        in.onNext = [out, pred](const Value& v) {
-            if (callScript(pred, {v}, true).toBool()) out.next(v);
-        };
-        in.onError     = detail::ForwardError<Value>{out};
-        in.onCompleted = detail::ForwardCompleted<Value>{out};
-        return self->subscribe(std::move(in));
-    });
-}
-
-ObservableV* doTake(ObservableV* self, int n) {
-    if (!self) throw eve::Exception("Rx.take: null observable");
-    return new AnonymousObservable<Value>([self, n](Observer<Value> out) {
-        auto remaining = std::make_shared<int>(n);
-        Observer<Value> in;
-        in.onNext = [out, remaining](const Value& v) {
-            if (*remaining <= 0) return;
-            *remaining -= 1;
-            out.next(v);
-            if (*remaining == 0) out.completed();
-        };
-        in.onError     = detail::ForwardError<Value>{out};
-        in.onCompleted = detail::ForwardCompleted<Value>{out};
-        return self->subscribe(std::move(in));
-    });
-}
-
-ObservableV* doSkip(ObservableV* self, int n) {
-    if (!self) throw eve::Exception("Rx.skip: null observable");
-    return new AnonymousObservable<Value>([self, n](Observer<Value> out) {
-        auto remaining = std::make_shared<int>(n);
-        Observer<Value> in;
-        in.onNext = [out, remaining](const Value& v) {
-            if (*remaining > 0) {
-                *remaining -= 1;
-                return;
-            }
-            out.next(v);
-        };
-        in.onError     = detail::ForwardError<Value>{out};
-        in.onCompleted = detail::ForwardCompleted<Value>{out};
-        return self->subscribe(std::move(in));
-    });
-}
-
-ObservableV* doFirst(ObservableV* self) {
-    if (!self) throw eve::Exception("Rx.first: null observable");
-    return new AnonymousObservable<Value>([self](Observer<Value> out) {
-        auto done = std::make_shared<bool>(false);
-        Observer<Value> in;
-        in.onNext = [out, done](const Value& v) {
-            if (*done) return;
-            *done = true;
-            out.next(v);
-            out.completed();
-        };
-        in.onError     = detail::ForwardError<Value>{out};
-        in.onCompleted = detail::ForwardCompleted<Value>{out};
-        return self->subscribe(std::move(in));
-    });
-}
-
-ObservableV* doDistinctUntilChanged(ObservableV* self) {
-    if (!self) throw eve::Exception("Rx.distinctUntilChanged: null observable");
-    return new AnonymousObservable<Value>([self](Observer<Value> out) {
-        auto last = std::make_shared<Value>();
-        auto has  = std::make_shared<bool>(false);
-        Observer<Value> in;
-        in.onNext = [out, last, has](const Value& v) {
-            if (*has && last->equals(v)) return;
-            *has  = true;
-            *last = v;
-            out.next(v);
-        };
-        in.onError     = detail::ForwardError<Value>{out};
-        in.onCompleted = detail::ForwardCompleted<Value>{out};
-        return self->subscribe(std::move(in));
-    });
-}
-
-}  // namespace
-
-// ---------------------------------------------------------------------------
-// Rx module.
-// ---------------------------------------------------------------------------
-class Rx : public Module {
+class RxVmState {
 public:
-    Module_REG(Rx);
+    static RxVmState& get(HSQUIRRELVM vm) {
+        if (sq_getsharedreleasehook(vm) == &release) return *static_cast<RxVmState*>(sq_getsharedforeignptr(vm));
 
-    SubjectV*          newSubject() { return new SubjectV(); }
-    BehaviorSubjectV*  newBehaviorSubject(const Value& initial) { return new BehaviorSubjectV(initial); }
-    ReplaySubjectV*    newReplaySubject(int capacity = 0) { return new ReplaySubjectV(capacity); }
-    ReactivePropertyV* newProperty(const Value& initial) { return new ReactivePropertyV(initial); }
-
-    // Event bridge: fromEvent(name) returns an Observable that forwards matching
-    // messages pushed by pump() (fed from an eve::platform_event::PlatformEvent queue).
-    ObservableV* fromEvent(const std::string& eventName) {
-        auto subject = std::make_shared<SubjectV>();
-        {
-            std::lock_guard<std::mutex> lock(mu_);
-            bridges_[eventName] = subject;
-        }
-        // Return a fresh observable that subscribes to the shared subject. The
-        // returned AnonymousObservable is owned by the script; the shared subject
-        // stays alive in bridges_ so pump() can keep feeding it.
-        return new AnonymousObservable<Value>([subject](Observer<Value> out) {
-            return subject->subscribe(std::move(out));
-        });
+        auto candidate           = std::make_unique<RxVmState>();
+        candidate->previousHook_ = sq_getsharedreleasehook(vm);
+        candidate->previousData_ = sq_getsharedforeignptr(vm);
+        sq_setsharedforeignptr(vm, candidate.get());
+        sq_setsharedreleasehook(vm, &release);
+        return *candidate.release();
     }
 
-    void pump(platform_event::PlatformEvent* ev) {
-        if (!ev) return;
-        while (auto msg = ev->pollOwned()) {
-            std::string eventName = msg->name;
-            std::string data;
-            for (const auto& a : msg->args) {
-                if (a.type == platform_event::Variant::Type::String) {
-                    data = a.s;
-                    break;
-                }
-            }
-            std::shared_ptr<SubjectV> subject;
-            {
-                std::lock_guard<std::mutex> lock(mu_);
-                auto it = bridges_.find(eventName);
-                if (it != bridges_.end()) subject = it->second;
-            }
-            if (subject) subject->onNext(Value::makeString(data));
+    std::shared_ptr<ssq::Function> retain(HSQUIRRELVM vm, const ssq::Object& callback) {
+        // Root against the binding's owning VM instead of a coroutine that
+        // may be collected before the observable emits its next value.
+        ssq::Object rooted(vm);
+        rooted.getRaw() = callback.getRaw();
+        sq_addref(vm, &rooted.getRaw());
+        auto function = std::make_shared<ssq::Function>(rooted.toFunction());
+        std::erase_if(callbacks_, [](const auto& entry) { return entry.expired(); });
+        callbacks_.push_back(function);
+        return function;
+    }
+
+    std::shared_ptr<SubjectV> event(const std::string& name) {
+        auto& subject = events_[name];
+        if (!subject) subject = std::make_shared<SubjectV>();
+        return subject;
+    }
+
+    void pump(platform_event::PlatformEvent* events) {
+        if (!events) return;
+        while (auto message = events->pollOwned()) {
+            const auto found = events_.find(message->name);
+            if (found == events_.end()) continue;
+            const auto subject = found->second;
+            const auto data    = std::find_if(message->args.begin(), message->args.end(), [](const auto& argument) {
+                return argument.type == platform_event::Variant::Type::String;
+            });
+            subject->onNext(Value::makeString(data == message->args.end() ? std::string{} : data->s));
         }
     }
 
 private:
-    std::mutex                                                    mu_;
-    std::unordered_map<std::string, std::shared_ptr<SubjectV>>    bridges_;
+    static SQInteger release(SQUserPointer pointer, SQInteger size) noexcept {
+        auto context = std::unique_ptr<RxVmState>(static_cast<RxVmState*>(pointer));
+        // Squirrel calls its shared-state hook before destroying the ref
+        // table. Release every VM root while sq_release can still use it.
+        for (const auto& weak : context->callbacks_)
+            if (const auto callback = weak.lock()) callback->reset();
+        const auto previousHook = context->previousHook_;
+        const auto previousData = context->previousData_;
+        context.reset();
+        return previousHook ? previousHook(previousData, size) : 0;
+    }
+
+    std::unordered_map<std::string, std::shared_ptr<SubjectV>> events_;
+    std::vector<std::weak_ptr<ssq::Function>>                  callbacks_;
+    SQRELEASEHOOK                                              previousHook_ = nullptr;
+    SQUserPointer                                              previousData_ = nullptr;
 };
 
-Module_IMPL(Rx, new Rx());
+struct StackReset {
+    HSQUIRRELVM vm;
+    SQInteger   top;
+    ~StackReset() { sq_settop(vm, top); }
+};
 
-// ---------------------------------------------------------------------------
-// Squirrel binding.
-// ---------------------------------------------------------------------------
-namespace {
+template <bool WantResult, class... Args>
+Value callScript(const ssq::Function& function, const Args&... arguments) {
+    if (function.isEmpty()) return Value::makeNil();
+    const auto vm = function.getHandle();
+    if constexpr (WantResult) {
+        const StackReset restore{vm, sq_gettop(vm)};
+        if (SQ_SUCCEEDED(script::callFunctionResult(vm, function.getRaw(), script::rootTable, arguments...)))
+            return ssq::detail::popValue<Value>(vm, -1);
+    } else {
+        (void)script::callFunction(vm, function.getRaw(), script::rootTable, arguments...);
+    }
+    return Value::makeNil();
+}
 
-using ObsFn = std::function<ObservableV*(ObservableV*)>;
+bool isClosure(const ssq::Object& value) {
+    if (value.isEmpty()) return false;
+    const auto type = value.getType();
+    return type == ssq::Type::CLOSURE || type == ssq::Type::NATIVECLOSURE;
+}
 
-void bindCommon(ssq::Class& cls) {
-    cls.addFunc("subscribe",
-        std::function<Subscription*(ObservableV*, ssq::Object)>(
-            [](ObservableV* self, ssq::Object n) { return doSubscribe(self, n, {}, {}); }));
+Observer<Value> makeObserver(HSQUIRRELVM vm, const ssq::Object& next, const ssq::Object& error,
+                             const ssq::Object& completed) {
+    auto&           context = RxVmState::get(vm);
+    Observer<Value> observer;
+    if (isClosure(next))
+        observer.onNext = [fn = context.retain(vm, next)](const Value& value) { callScript<false>(*fn, value); };
+    if (isClosure(error))
+        observer.onError = [fn = context.retain(vm, error)](const std::string& value) {
+            callScript<false>(*fn, Value::makeString(value));
+        };
+    if (isClosure(completed)) observer.onCompleted = [fn = context.retain(vm, completed)] { callScript<false>(*fn); };
+    return observer;
+}
+
+template <class Wrapper, class... Args>
+ssq::Object own(HSQUIRRELVM vm, Args&&... args) {
+    auto result = script::makeOwnedSquirrelInstance(vm, std::make_unique<Wrapper>(std::forward<Args>(args)...));
+    if (!result.ok()) throw Exception("Could not create an owned Rx object");
+    return std::move(result).takeValue();
+}
+
+template <class Wrapper>
+std::function<Wrapper*()> useFactory() {
+    return []() -> Wrapper* { throw Exception("Use an Rx factory or an observable operator"); };
+}
+
+std::shared_ptr<ObservableV> keepSource(std::shared_ptr<ObservableV> source, ObservableV* operation) {
+    return std::shared_ptr<ObservableV>(operation, [source = std::move(source)](ObservableV* value) { delete value; });
+}
+
+ObservableV* distinct(ObservableV& source) {
+    return new AnonymousObservable<Value>([upstream = &source](Observer<Value> downstream) {
+        const auto      last = std::make_shared<std::optional<Value>>();
+        Observer<Value> observer;
+        observer.onNext = [downstream, last](const Value& value) {
+            if (*last && last->value().equals(value)) return;
+            *last = value;
+            downstream.next(value);
+        };
+        observer.onError     = detail::ForwardError<Value>{downstream};
+        observer.onCompleted = detail::ForwardCompleted<Value>{downstream};
+        return upstream->subscribe(std::move(observer));
+    });
+}
+
+template <class Wrapper>
+void bindSubscriberMethods(ssq::Class& cls) {
+    const auto vm = cls.getHandle();
+    cls.addFunc("subscribe", [vm](Wrapper* self, const ssq::Object& next) {
+        const auto source = self->source;
+        return own<ScriptSubscription>(vm, source->subscribe(makeObserver(vm, next, {}, {})));
+    });
     cls.addFunc("subscribe3",
-        std::function<Subscription*(ObservableV*, ssq::Object, ssq::Object, ssq::Object)>(
-            [](ObservableV* self, ssq::Object n, ssq::Object e, ssq::Object d) {
-                return doSubscribe(self, n, e, d);
-            }));
-    eve::script::bindPointerMethod(cls, "map", &doMap);
-    eve::script::bindPointerMethod(cls, "filter", &doFilter);
-    eve::script::bindPointerMethod(cls, "take", &doTake);
-    eve::script::bindPointerMethod(cls, "skip", &doSkip);
-    eve::script::bindPointerMethod(cls, "first", &doFirst);
-    eve::script::bindPointerMethod(cls, "distinctUntilChanged", &doDistinctUntilChanged);
+                [vm](Wrapper* self, const ssq::Object& next, const ssq::Object& error, const ssq::Object& completed) {
+                    const auto source = self->source;
+                    return own<ScriptSubscription>(vm, source->subscribe(makeObserver(vm, next, error, completed)));
+                });
+}
+
+template <class Wrapper>
+void bindCommon(ssq::Class& cls) {
+    bindSubscriberMethods<Wrapper>(cls);
+    const auto vm = cls.getHandle();
+    cls.addFunc("map", [vm](Wrapper* self, const ssq::Function& fn) {
+        const auto source   = self->source;
+        auto       callback = RxVmState::get(vm).retain(vm, fn);
+        return own<ScriptObservable>(
+            vm, keepSource(source, source->template map<Value>([callback = std::move(callback)](const Value& value) {
+                return callScript<true>(*callback, value);
+            })));
+    });
+    cls.addFunc("filter", [vm](Wrapper* self, const ssq::Function& fn) {
+        const auto source   = self->source;
+        auto       callback = RxVmState::get(vm).retain(vm, fn);
+        return own<ScriptObservable>(
+            vm, keepSource(source, source->filter([callback = std::move(callback)](const Value& value) {
+                return callScript<true>(*callback, value).toBool();
+            })));
+    });
+    cls.addFunc("take", [vm](Wrapper* self, int n) {
+        return own<ScriptObservable>(vm, keepSource(self->source, self->source->take(n)));
+    });
+    cls.addFunc("skip", [vm](Wrapper* self, int n) {
+        return own<ScriptObservable>(vm, keepSource(self->source, self->source->skip(n)));
+    });
+    cls.addFunc("first", [vm](Wrapper* self) {
+        return own<ScriptObservable>(vm, keepSource(self->source, self->source->first()));
+    });
+    cls.addFunc("distinctUntilChanged", [vm](Wrapper* self) {
+        return own<ScriptObservable>(vm, keepSource(self->source, distinct(*self->source)));
+    });
+}
+
+template <class Wrapper>
+void bindPushMethods(ssq::Class& cls) {
+    cls.addFunc("onNext", [](Wrapper* self, const Value& value) {
+        const auto source = self->source;
+        source->onNext(value);
+    });
+    cls.addFunc("onError", [](Wrapper* self, const std::string& error) {
+        const auto source = self->source;
+        source->onError(error);
+    });
+    cls.addFunc("onCompleted", [](Wrapper* self) {
+        const auto source = self->source;
+        source->onCompleted();
+    });
+    cls.addFunc("hasObservers", [](const Wrapper* self) { return self->source->hasObservers(); });
 }
 
 }  // namespace
+
+class Rx final : public Module {
+public:
+    Module_REG(Rx);
+};
+
+Module_IMPL(Rx, new Rx());
 
 void Rx::expose(ssq::Table& table) {
     auto cls = table.addClass(name, Rx::create, false);
     expose(cls);
 
-    auto obs = table.addClass<ObservableV>(
-        "Observable", std::function<ObservableV*()>([]() -> ObservableV* { return nullptr; }), true);
-    bindCommon(obs);
+    auto obs = table.addClass<ScriptObservable>("Observable", useFactory<ScriptObservable>(), true);
+    bindCommon<ScriptObservable>(obs);
 
-    auto subject = table.addClass<SubjectV>(
-        "Subject", std::function<SubjectV*()>([]() -> SubjectV* { return nullptr; }), true);
-    subject.addFunc("onNext", &SubjectV::onNext);
-    subject.addFunc("onError", &SubjectV::onError);
-    subject.addFunc("onCompleted", &SubjectV::onCompleted);
-    subject.addFunc("hasObservers", &SubjectV::hasObservers);
-    bindCommon(subject);
+    auto subject = table.addClass<ScriptSubject>("Subject", useFactory<ScriptSubject>(), true);
+    bindPushMethods<ScriptSubject>(subject);
+    bindCommon<ScriptSubject>(subject);
 
-    auto behavior = table.addClass<BehaviorSubjectV>(
-        "BehaviorSubject", std::function<BehaviorSubjectV*()>([]() -> BehaviorSubjectV* { return nullptr; }), true);
-    behavior.addFunc("onNext", &BehaviorSubjectV::onNext);
-    behavior.addFunc("onError", &BehaviorSubjectV::onError);
-    behavior.addFunc("onCompleted", &BehaviorSubjectV::onCompleted);
-    behavior.addFunc("hasObservers", &BehaviorSubjectV::hasObservers);
-    behavior.addFunc("getValue", &BehaviorSubjectV::getValue);
-    behavior.addFunc("setValue", &BehaviorSubjectV::setValue);
-    bindCommon(behavior);
+    auto behavior = table.addClass<ScriptBehavior>("BehaviorSubject", useFactory<ScriptBehavior>(), true);
+    bindPushMethods<ScriptBehavior>(behavior);
+    behavior.addFunc("getValue", [](const ScriptBehavior* self) { return self->source->getValue(); });
+    behavior.addFunc("setValue", [](ScriptBehavior* self, const Value& value) {
+        const auto source = self->source;
+        source->setValue(value);
+    });
+    bindCommon<ScriptBehavior>(behavior);
 
-    auto replay = table.addClass<ReplaySubjectV>(
-        "ReplaySubject", std::function<ReplaySubjectV*()>([]() -> ReplaySubjectV* { return nullptr; }), true);
-    replay.addFunc("onNext", &ReplaySubjectV::onNext);
-    replay.addFunc("onError", &ReplaySubjectV::onError);
-    replay.addFunc("onCompleted", &ReplaySubjectV::onCompleted);
-    replay.addFunc("hasObservers", &ReplaySubjectV::hasObservers);
-    bindCommon(replay);
+    auto replay = table.addClass<ScriptReplay>("ReplaySubject", useFactory<ScriptReplay>(), true);
+    bindPushMethods<ScriptReplay>(replay);
+    bindCommon<ScriptReplay>(replay);
 
-    auto prop = table.addClass<ReactivePropertyV>(
-        "ReactiveProperty", std::function<ReactivePropertyV*()>([]() -> ReactivePropertyV* { return nullptr; }), true);
-    prop.addFunc("get", &ReactivePropertyV::get);
-    prop.addFunc("set", &ReactivePropertyV::set);
-    prop.addFunc("subscribe",
-        std::function<Subscription*(ReactivePropertyV*, ssq::Object)>(
-            [](ReactivePropertyV* self, ssq::Object n) {
-                if (!self) throw eve::Exception("Rx.subscribe: null property");
-                return doSubscribe(self->asObservable(), n, {}, {});
-            }));
-    prop.addFunc("subscribe3",
-        std::function<Subscription*(ReactivePropertyV*, ssq::Object, ssq::Object, ssq::Object)>(
-            [](ReactivePropertyV* self, ssq::Object n, ssq::Object e, ssq::Object d) {
-                if (!self) throw eve::Exception("Rx.subscribe: null property");
-                return doSubscribe(self->asObservable(), n, e, d);
-            }));
+    auto property = table.addClass<ScriptProperty>("ReactiveProperty", useFactory<ScriptProperty>(), true);
+    property.addFunc("get", [](const ScriptProperty* self) { return self->source->get(); });
+    property.addFunc("set", [](ScriptProperty* self, const Value& value) {
+        const auto source = self->source;
+        source->set(value);
+    });
+    bindSubscriberMethods<ScriptProperty>(property);
 
-    auto sub = table.addClass<Subscription>(
-        "Subscription", std::function<Subscription*()>([]() -> Subscription* { return nullptr; }), true);
-    eve::script::bindPointerMethod(sub, "dispose", &Subscription::dispose);
-    eve::script::bindPointerMethod(sub, "isDisposed", &Subscription::isDisposed);
+    auto sub = table.addClass<ScriptSubscription>("Subscription", useFactory<ScriptSubscription>(), true);
+    sub.addFunc("dispose", [](ScriptSubscription* self) { self->subscription.dispose(); });
+    sub.addFunc("isDisposed", [](const ScriptSubscription* self) { return self->subscription.isDisposed(); });
 }
 
 void Rx::expose(ssq::Class& cls) {
+    const auto vm = cls.getHandle();
     cls.addFunc("getName", &Rx::getName);
-    cls.addFunc("newSubject", &Rx::newSubject);
-    cls.addFunc("newBehaviorSubject", &Rx::newBehaviorSubject);
-    cls.addFunc("newReplaySubject", &Rx::newReplaySubject);
-    cls.addFunc("newProperty", &Rx::newProperty);
-    cls.addFunc("fromEvent", &Rx::fromEvent);
-    cls.addFunc("pump", &Rx::pump);
+    cls.addFunc("newSubject", [vm](Rx*) { return own<ScriptSubject>(vm, std::make_shared<SubjectV>()); });
+    cls.addFunc("newBehaviorSubject", [vm](Rx*, const Value& initial) {
+        return own<ScriptBehavior>(vm, std::make_shared<BehaviorSubject<Value>>(initial));
+    });
+    cls.addFunc("newReplaySubject", [vm](Rx*, int capacity) {
+        return own<ScriptReplay>(vm, std::make_shared<ReplaySubject<Value>>(capacity));
+    });
+    cls.addFunc("newProperty", [vm](Rx*, const Value& initial) {
+        return own<ScriptProperty>(vm, std::make_shared<ReactiveProperty<Value>>(initial));
+    });
+    cls.addFunc("fromEvent", [vm](Rx*, const std::string& name) {
+        return own<ScriptObservable>(vm, RxVmState::get(vm).event(name));
+    });
+    cls.addFunc("pump", [vm](Rx*, platform_event::PlatformEvent* events) { RxVmState::get(vm).pump(events); });
 }
 
 }  // namespace eve::rx

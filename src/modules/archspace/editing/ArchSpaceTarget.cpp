@@ -7,6 +7,8 @@
 namespace eve::archspace_editing {
 namespace {
 
+constexpr std::size_t maxDocumentNodes = 100000;
+
 const EditorValue* field(const EditorValue& value, const char* key) {
     const auto* object = value.getIf<EditorValue::Object>();
     if (!object) return nullptr;
@@ -31,6 +33,12 @@ EditorValue vec2Value(const archspace::Vec2& v) { return EditorValue::Array{v.x,
 
 EditorValue vec3Value(const archspace::Vec3& v) { return EditorValue::Array{v.x, v.y, v.z}; }
 
+bool contentWithinLimits(const EditorValue& content) {
+    const auto* value = field(content, "nodes");
+    const auto* nodes = value ? value->getIf<EditorValue::Array>() : nullptr;
+    return nodes && nodes->size() <= maxDocumentNodes && content.isWithinLimits(12, 250000, 32 * 1024 * 1024);
+}
+
 bool parseVec2(const EditorValue& value, archspace::Vec2& out) {
     const auto* array = value.getIf<EditorValue::Array>();
     if (!array || array->size() != 2) return false;
@@ -45,7 +53,9 @@ bool parseVec3(const EditorValue& value, archspace::Vec3& out) {
 
 EditorValue nodeValue(const archspace::Node& node) {
     EditorValue::Array children;
-    for (const auto& child : node.children) children.push_back(child);
+    auto               orderedChildren = node.children;
+    std::sort(orderedChildren.begin(), orderedChildren.end());
+    for (const auto& child : orderedChildren) children.push_back(child);
     EditorValue::Array polygon;
     for (const auto& p : node.polygon) polygon.push_back(vec2Value(p));
     return EditorValue::Object{
@@ -107,18 +117,24 @@ Result<archspace::Node> parseNode(const EditorValue& value) {
             if (!text)
                 return eve::editing::failed<archspace::Node>(
                     EditorStatus::Rejected, RuleId("editor.archspace.children"), "ArchSpace child id must be a string");
-            node.children.push_back(*text);
         }
     }
-    readNumber(field(value, "elevation"), node.elevation);
-    readNumber(field(value, "height"), node.height);
+    using Node = archspace::Node;
+    for (const auto& [key, member] :
+         {std::pair{"elevation", &Node::elevation}, std::pair{"height", &Node::height},
+          std::pair{"thickness", &Node::thickness}, std::pair{"slabThickness", &Node::slabThickness},
+          std::pair{"yawDegrees", &Node::yawDegrees}, std::pair{"t", &Node::t}, std::pair{"width", &Node::width},
+          std::pair{"openingHeight", &Node::openingHeight}, std::pair{"sill", &Node::sill}}) {
+        if (const auto* number = field(value, key); number && !readNumber(number, node.*member))
+            return eve::editing::failed<Node>(EditorStatus::Rejected, RuleId("editor.archspace.node"),
+                                              std::string("ArchSpace numeric field is invalid: ") + key);
+    }
     if (const auto* start = field(value, "start"); start && !parseVec2(*start, node.start))
         return eve::editing::failed<archspace::Node>(EditorStatus::Rejected, RuleId("editor.archspace.wall"),
                                                      "ArchSpace wall start is invalid");
     if (const auto* end = field(value, "end"); end && !parseVec2(*end, node.end))
         return eve::editing::failed<archspace::Node>(EditorStatus::Rejected, RuleId("editor.archspace.wall"),
                                                      "ArchSpace wall end is invalid");
-    readNumber(field(value, "thickness"), node.thickness);
     if (const auto* polygon = field(value, "polygon")) {
         const auto* array = polygon->getIf<EditorValue::Array>();
         if (!array)
@@ -132,11 +148,9 @@ Result<archspace::Node> parseNode(const EditorValue& value) {
             node.polygon.push_back(v);
         }
     }
-    readNumber(field(value, "slabThickness"), node.slabThickness);
     if (const auto* position = field(value, "position"); position && !parseVec3(*position, node.position))
         return eve::editing::failed<archspace::Node>(EditorStatus::Rejected, RuleId("editor.archspace.item"),
                                                      "ArchSpace item position is invalid");
-    readNumber(field(value, "yawDegrees"), node.yawDegrees);
     if (const auto* catalog = field(value, "catalogId")) {
         const auto* text = catalog->getIf<std::string>();
         if (!text)
@@ -155,10 +169,6 @@ Result<archspace::Node> parseNode(const EditorValue& value) {
                                                          "ArchSpace opening kind is invalid");
         node.openingKind = kind.value();
     }
-    readNumber(field(value, "t"), node.t);
-    readNumber(field(value, "width"), node.width);
-    readNumber(field(value, "openingHeight"), node.openingHeight);
-    readNumber(field(value, "sill"), node.sill);
     if (const auto* regionA = field(value, "regionAId")) {
         const auto* text = regionA->getIf<std::string>();
         if (!text)
@@ -175,7 +185,7 @@ Result<archspace::Node> parseNode(const EditorValue& value) {
     }
     if (const auto* mask = field(value, "passageMask")) {
         double value = 0.0;
-        if (!readNumber(mask, value) || value < 0.0 || value > 255.0)
+        if (!readNumber(mask, value) || value < 0.0 || value > 255.0 || std::trunc(value) != value)
             return eve::editing::failed<archspace::Node>(EditorStatus::Rejected, RuleId("editor.archspace.portal"),
                                                          "ArchSpace passageMask is invalid");
         node.passageMask = static_cast<archspace::PassageMask>(value);
@@ -255,27 +265,28 @@ PropertySchema ArchSpaceDocumentTarget::schema(const SelectionSnapshot& selectio
     PropertySchema         schema;
     const archspace::Node* node = selectedNode(selection);
     if (!node) return schema;
+    const archspace::Node defaults;
     schema.typeId = std::string("archspace.") + archspace::nodeKindName(node->kind);
-    schema.properties.push_back(prop("name", PropertyType::String, node->name, "common"));
+    schema.properties.push_back(prop("name", PropertyType::String, defaults.name, "common"));
     switch (node->kind) {
         case archspace::NodeKind::Level:
-            schema.properties.push_back(prop("elevation", PropertyType::Float, node->elevation, "level"));
-            schema.properties.push_back(prop("height", PropertyType::Float, node->height, "level", 0.1, 1000));
+            schema.properties.push_back(prop("elevation", PropertyType::Float, defaults.elevation, "level"));
+            schema.properties.push_back(prop("height", PropertyType::Float, defaults.height, "level", 0.1, 1000));
             break;
         case archspace::NodeKind::Wall:
-            schema.properties.push_back(prop("thickness", PropertyType::Float, node->thickness, "wall", 0.01, 10));
-            schema.properties.push_back(prop("height", PropertyType::Float, node->height, "wall", 0.1, 1000));
+            schema.properties.push_back(prop("thickness", PropertyType::Float, defaults.thickness, "wall", 0.01, 10));
+            schema.properties.push_back(prop("height", PropertyType::Float, defaults.height, "wall", 0.1, 1000));
             break;
         case archspace::NodeKind::Item:
-            schema.properties.push_back(prop("catalogId", PropertyType::String, node->catalogId, "item"));
-            schema.properties.push_back(prop("yawDegrees", PropertyType::Float, node->yawDegrees, "item"));
+            schema.properties.push_back(prop("catalogId", PropertyType::String, defaults.catalogId, "item"));
+            schema.properties.push_back(prop("yawDegrees", PropertyType::Float, defaults.yawDegrees, "item"));
             break;
         case archspace::NodeKind::Opening:
-            schema.properties.push_back(prop("t", PropertyType::Float, node->t, "opening", 0, 1));
-            schema.properties.push_back(prop("width", PropertyType::Float, node->width, "opening", 0.01, 20));
+            schema.properties.push_back(prop("t", PropertyType::Float, defaults.t, "opening", 0, 1));
+            schema.properties.push_back(prop("width", PropertyType::Float, defaults.width, "opening", 0.01, 20));
             schema.properties.push_back(
-                prop("openingHeight", PropertyType::Float, node->openingHeight, "opening", 0.01, 20));
-            schema.properties.push_back(prop("sill", PropertyType::Float, node->sill, "opening", 0, 20));
+                prop("openingHeight", PropertyType::Float, defaults.openingHeight, "opening", 0.01, 20));
+            schema.properties.push_back(prop("sill", PropertyType::Float, defaults.sill, "opening", 0, 20));
             break;
         default: break;
     }
@@ -299,23 +310,32 @@ PropertyReadResult ArchSpaceDocumentTarget::read(const SelectionSnapshot& select
 }
 
 EditorValue ArchSpaceDocumentTarget::contentValue() const {
-    EditorValue::Array nodes;
+    std::vector<const archspace::Node*> ordered;
+    ordered.reserve(document_.nodes().size());
     for (const auto& [id, node] : document_.nodes()) {
         (void)id;
-        nodes.push_back(nodeValue(node));
+        ordered.push_back(&node);
     }
+    std::sort(ordered.begin(), ordered.end(), [](const auto* a, const auto* b) { return a->id < b->id; });
+    EditorValue::Array nodes;
+    nodes.reserve(ordered.size());
+    for (const auto* node : ordered) nodes.push_back(nodeValue(*node));
     return EditorValue::Object{{"rootId", document_.rootId()},
                                {"topology", std::string(archspace::topologyKindName(document_.topology()))},
                                {"nodes", std::move(nodes)}};
 }
 
 Result<DomainOperation> ArchSpaceDocumentTarget::replacement(EditorValue content, std::string property) const {
+    auto inverse = contentValue();
+    if (!contentWithinLimits(content) || !contentWithinLimits(inverse))
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.archspace.budget"),
+                                                     "ArchSpace edit or undo payload exceeds document limits");
     DomainOperation op;
     op.type        = "archspace.document.replace.v1";
     op.inverseType = op.type;
     op.target      = TargetId(id_);
     op.payload     = std::move(content);
-    op.inverse     = contentValue();
+    op.inverse     = std::move(inverse);
     op.hasInverse  = true;
     if (!property.empty()) op.affectedProperties.push_back(property);
     op.mergeKey = "archspace:" + id_ + ":" + (property.empty() ? "structure" : property);
@@ -327,12 +347,9 @@ Result<void> ArchSpaceDocumentTarget::installContent(const EditorValue& content)
     const auto* nodesValue  = field(content, "nodes");
     const auto* rootId      = rootIdValue ? rootIdValue->getIf<std::string>() : nullptr;
     const auto* nodes       = nodesValue ? nodesValue->getIf<EditorValue::Array>() : nullptr;
-    if (!rootId || !nodes || !content.isWithinLimits(12, 250000, 32 * 1024 * 1024))
+    if (!rootId || !contentWithinLimits(content))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.archspace.payload"),
                                           "ArchSpace document payload is invalid or exceeds limits");
-    if (nodes->size() > 100000)
-        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.archspace.budget"),
-                                          "ArchSpace document exceeds 100000 nodes");
 
     archspace::Document candidate;
     if (const auto* topologyValue = field(content, "topology")) {
@@ -362,10 +379,10 @@ Result<void> ArchSpaceDocumentTarget::installContent(const EditorValue& content)
         parsed.push_back(std::move(node.value()));
     }
     std::sort(parsed.begin(), parsed.end(), [](const archspace::Node& a, const archspace::Node& b) {
-        return static_cast<int>(a.kind) < static_cast<int>(b.kind);
+        if (a.kind != b.kind) return a.kind < b.kind;
+        return a.id < b.id;
     });
     for (auto& node : parsed) {
-        node.children.clear();  // re-linked by insert()
         auto inserted = candidate.insert(std::move(node));
         if (!inserted.ok())
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.archspace.insert"),
@@ -388,7 +405,7 @@ std::vector<EditorDiagnostic> ArchSpaceDocumentTarget::validate() const {
                                                    RuleId("editor.archspace.validate"), DiagnosticSeverity::Error,
                                                    line));
     }
-    if (document_.nodeCount() > 100000) {
+    if (document_.nodeCount() > maxDocumentNodes) {
         out.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::PreconditionViolation,
                                                    RuleId("editor.archspace.budget"), DiagnosticSeverity::Error,
                                                    "ArchSpace document exceeds 100000 nodes"));
@@ -569,13 +586,8 @@ Result<void> ArchSpaceDocumentTarget::applyDomainOperation(const DomainOperation
     if (operation.target != TargetId(id_) || operation.type != "archspace.document.replace.v1")
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.archspace.operation"),
                                           "ArchSpace operation mismatch");
-    ArchSpaceDocumentTarget candidate(id_);
-    auto                    installed = candidate.installContent(operation.payload);
+    auto installed = installContent(operation.payload);
     if (!installed.ok()) return installed;
-    if (hasErrors(candidate.validate()))
-        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.archspace.invalid"),
-                                          "ArchSpace document validation failed");
-    document_ = std::move(candidate.document_);
     bumpRevision();
     widenDirty(0, 0);
     return eve::editing::applied<void>();
@@ -590,7 +602,7 @@ Result<void> ArchSpaceDocumentTarget::commitDomainState(std::unique_ptr<IDomainO
     if (!typed || typed->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.archspace.candidate"),
                                           "ArchSpace candidate mismatch");
-    *this = *typed;
+    *this = std::move(*typed);
     return eve::editing::applied<void>();
 }
 
@@ -603,12 +615,11 @@ Result<void> ArchSpaceDocumentTarget::loadSnapshot(const EditorValue& snapshot) 
     if (!schemaId || *schemaId != "eve.archspace.document" || !version || *version != 1 || !content)
         return eve::editing::failed<void>(EditorStatus::Unsupported, RuleId("editor.archspace.snapshot"),
                                           "Unsupported ArchSpace snapshot");
-    DomainOperation op;
-    op.target   = TargetId(id_);
-    op.type     = "archspace.document.replace.v1";
-    op.payload  = *content;
-    auto result = applyDomainOperation(op);
-    if (result.ok()) clearDirtyRegion();
+    auto result = installContent(*content);
+    if (result.ok()) {
+        bumpRevision();
+        clearDirtyRegion();
+    }
     return result;
 }
 

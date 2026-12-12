@@ -13,9 +13,7 @@ social <- eve.Social();
 authority <- eve.Authority();
 orders <- eve.Orders();
 production <- eve.Production();
-sensing <- eve.Sensing();
 decision <- eve.Decision();
-math <- eve.Math();
 effects <- eve.Effects();
 events <- eve.GameEvent();
 
@@ -84,7 +82,6 @@ function resetGame() {
     local authorityStore = requireResult(authority.newStore(), "create authority store");
     local mindContext = requireResult(decision.newContext(), "create decision context");
     local statusContainer = requireResult(effects.newContainer(), "create effect container");
-    local sensor = requireResult(sensing.newWorld(), "create sensing world");
     local factory = requireResult(production.newWorkQueue(), "create production queue");
     local generalStats = attributes.newSet("general.arden");
     generalStats.setBase("administration", 76.0);
@@ -105,10 +102,10 @@ function resetGame() {
         general="general.arden" baseId="base.north" enemyBase="base.frontier"
         generalStats=generalStats baseStats=baseStats
         authority=authorityStore factory=factory
-        sensor=sensor mind=mindContext
+        mind=mindContext
         statuses=statusContainer stream=events.newLog()
         particles=[] selected=null money=520.0 enemyMoney=400.0 incomeTimer=0.0
-        salaryTimer=0.0 aiTimer=0.0 spawnCursor=0 governor=true rebelled=false outcome=""
+        aiTimer=0.0 productionEventCursor=0 spawnCursor=0 governor=true rebelled=false outcome=""
         message="北方军区已就绪。占领左下角医院可为步兵回血。" time=0.0 productionTick=0
         combatSys=CombatSystem() hospitalSys=HospitalRegenSystem()
         repairSys=RepairSystem() shellSys=ShellSystem()
@@ -121,8 +118,7 @@ function resetGame() {
     social.assign(game.general, "governor", game.baseId);
     social.assign(game.general, "commander", "army.north");
     social.setRelation("officers.north", game.general, "support", 0.68);
-    game.authority.grant(game.general, game.baseId, "govern_base", "rank.general", 10, 0.0);
-    game.authority.grant(game.general, "army.north", "issue_orders", "rank.general", 10, 0.0);
+    grantGovernorAuthority();
     requireResult(game.factory.setSlotCount(game.baseId, 2), "north production slots");
     requireResult(game.factory.setSlotCount(game.enemyBase, 2), "frontier production slots");
     requireResult(game.mind.setState("frontier.ai", "raid"), "seed frontier AI");
@@ -130,7 +126,6 @@ function resetGame() {
                   "frontier raid->assault");
     requireResult(game.mind.addTransition("frontier.ai", "assault", "hold_mines", "raid"),
                   "frontier assault->raid");
-    requireResult(game.mind.newGrid("threat", 10, 6, 100.0, 0.0, 80.0), "threat grid");
 
     // Crown holds north + a picket on the bridge mine; Frontier garrisons east.
     // The opening is an economic contest, not a map-wide deathball.
@@ -154,6 +149,13 @@ function refreshAdministration() {
     }
 }
 
+function grantGovernorAuthority() {
+    requireResult(game.authority.grant(game.general, game.baseId, "govern_base", "rank.general", 10, 0.0),
+                  "grant governor authority");
+    requireResult(game.authority.grant(game.general, "army.north", "issue_orders", "rank.general", 10, 0.0),
+                  "grant command authority");
+}
+
 function toggleGovernor() {
     if (game.outcome != "") return;
     if (game.governor) {
@@ -163,8 +165,7 @@ function toggleGovernor() {
         game.message = "将领被撤职：行政加成和军区授权已失效。";
     } else {
         social.assign(game.general, "governor", game.baseId);
-        game.authority.grant(game.general, game.baseId, "govern_base", "rank.general", 10, 0.0);
-        game.authority.grant(game.general, "army.north", "issue_orders", "rank.general", 10, 0.0);
+        grantGovernorAuthority();
         game.governor = true;
         game.message = "将领重新获任北方总督。";
     }
@@ -232,14 +233,15 @@ function queueUnit(kind) {
     game.message = kind == "tank" ? "坦克进入生产队列。" : "步兵进入训练队列。";
 }
 
-function spawnCompletedTask(task) {
-    local kind = task.getProduct();
-    local owner = task.getOwner();
-    local faction = owner == game.enemyBase ? game.frontier : game.crown;
-    local commander = faction == game.crown ? game.general : "general.boros";
+function spawnCompletedTask(event) {
+    local kind = event.getProduct();
+    local owner = event.getOwner();
+    local faction = social.ownerOf(owner);
+    local commander = owner == game.baseId ? game.general : "general.boros";
     local id = (faction == game.crown ? "crown." : "frontier.") + kind + ".built." + game.spawnCursor;
-    local x = faction == game.crown ? 145.0 + game.spawnCursor*18.0 : 880.0 - game.spawnCursor*18.0;
-    local y = faction == game.crown ? 430.0 : 260.0;
+    local offset = (game.spawnCursor % 6) * 18.0;
+    local x = owner == game.baseId ? 145.0 + offset : 880.0 - offset;
+    local y = owner == game.baseId ? 430.0 : 260.0;
     makeUnit(id, faction, kind, x, y, commander);
     game.spawnCursor += 1;
     local who = faction == game.crown ? "我军" : "敌军";
@@ -251,10 +253,10 @@ function updateProduction(dt) {
     game.productionTick += 1;
     local advanceResult = game.factory.advance(game.productionTick, dt * speed);
     if (!advanceResult.ok) { game.message = advanceResult.status.summary; return; }
-    while (game.spawnCursor < game.factory.taskCount()) {
-        local task = game.factory.taskAt(game.spawnCursor);
-        if (task.getState() != "completed") break;
-        spawnCompletedTask(task);
+    while (game.productionEventCursor < game.factory.eventCount()) {
+        local event = game.factory.eventAt(game.productionEventCursor);
+        if (event.getKind() == "completed") spawnCompletedTask(event);
+        game.productionEventCursor += 1;
     }
 }
 
@@ -334,7 +336,8 @@ function handleBattlefieldInput() {
         if(dx*dx+dy*dy>49.0)selectBox(selectionDrag.sx,selectionDrag.sy,selectionDrag.x,selectionDrag.y);
         else selectAt(selectionDrag.sx,selectionDrag.sy);selectionDrag.active=false;}
     previousMouse.left=left;
-    if(mx<960.0&&mousePressed(2)&&game.outcome=="")issueMove(mx,my);
+    local rightPressed=mousePressed(2);
+    if(mx<960.0&&rightPressed&&game.outcome=="")issueMove(mx,my);
 }
 
 function moveUnit(u, dt) {
@@ -347,7 +350,6 @@ function moveUnit(u, dt) {
         return;
     }
     requireResult(u.queue.update(dt), "advance order queue");
-    math.steeringArrive2(u.x,u.y,u.tx,u.ty,u.speed,70.0,2.0); // reusable math primitive
     local step = d < u.speed*dt ? d : u.speed*dt;
     u.x += (u.tx-u.x)/d*step;
     u.y += (u.ty-u.y)/d*step;
@@ -491,10 +493,6 @@ function queueEnemyUnit() {
 function updateEnemyAI(dt) {
     game.aiTimer += dt; if(game.aiTimer<1.0)return; game.aiTimer=0.0;
     if (game.outcome != "") return;
-    foreach (u in eve.view(Unit)) if(u.alive && game.sensor != null) {
-        local sensingUpdate = game.sensor.upsert(u.id,u.x,u.y,u.faction,"unit,"+u.kind,"all");
-        if (!sensingUpdate.ok) { game.message = sensingUpdate.status.summary; return; }
-    }
     local crownN = livingCount(game.crown);
     local frontierN = livingCount(game.frontier);
     local crownMines=0; foreach(p in game.points) if(!isHospital(p) && p.owner==game.crown) crownMines+=1;

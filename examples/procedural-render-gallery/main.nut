@@ -1,13 +1,11 @@
 // Original screenshot-only test recipes, now a continuously running gallery.
 persist galleryObject=null
 persist galleryCamera=null
-persist galleryTexture=null
-persist galleryImage=null
 persist galleryIndex=0
 persist galleryYaw=0.0
 persist galleryPaused=false
 persist galleryResources=[null,null,null,null,null]
-persist galleryStages=[]
+persist galleryStages=[null,null,null,null,null,null]
 persist galleryShowStages=false
 persist galleryStageIndex=0
 local GALLERY_STAGE_FILES=["step1_blue_noise_points","step2_leaves_on_plane","step3_only_leaves_flat",
@@ -101,14 +99,14 @@ function galleryBuild(index) {
                        [[90,96,104],[120,128,138],[240,236,220],[200,205,215]]];
         local colors=palettes[index];
         local width=index==4?2:colors.len(),height=index==4?2:1;
-        galleryImage=eve.Image().newEmptyImageData(width,height,"RGBA8");
-        foreach(i,c in colors) galleryImage.setPixel(i%width,i/width,c[0]/255.0,c[1]/255.0,c[2]/255.0,1.0);
-        galleryTexture=gfx.newTexture(galleryImage,false,false);
-        galleryResources[index]=[mesh,galleryTexture,galleryImage];
+        local image=eve.Image().newEmptyImageData(width,height,"RGBA8");
+        foreach(i,c in colors) image.setPixel(i%width,i/width,c[0]/255.0,c[1]/255.0,c[2]/255.0,1.0);
+        local texture=gfx.newTexture(image,false,false);
+        galleryResources[index]={mesh=mesh,texture=texture};
     }
-    galleryObject.setMesh(galleryResources[index][0]);
-    galleryTexture=galleryResources[index][1];
-    galleryObject.setTexture(galleryTexture);
+    galleryObject.setMesh(galleryResources[index].mesh);
+    galleryObject.setTexture(galleryResources[index].texture);
+    galleryIndex=index;
     galleryYaw=index==0?-18.0:0.0;
     local eyes=[[9.2,5.1,11.4],[5.2,3.2,5.6],[7.5,5.2,9.5],[2.65,1.55,3.05],[50.0,40.0,60.0]];
     local targets=[3.1,0.9,3.2,0.0,18.0];
@@ -118,6 +116,14 @@ function galleryBuild(index) {
     else gfx.setDirectionalLight(-0.55,-1.0,-0.35,1.45,1.32,1.08);
     print("procedural-render-gallery: "+GALLERY_RECIPES[index]+" (1-5 select, Space pause)\n");
 }
+function selectStage(index) {
+    if (galleryStages[index]==null) {
+        local path="stages/"+GALLERY_STAGE_FILES[index]+".png";
+        local image=eve.Image().newImageDataFromFile(path);
+        galleryStages[index]=gfx.newTexture(image,false,false);
+    }
+    galleryStageIndex=index;
+}
 eve_init=function() {
     gfx.setBackgroundColor(0.075,0.105,0.095,1.0);
     galleryCamera=eve.Camera3D();galleryCamera.setActive(true);
@@ -125,21 +131,19 @@ eve_init=function() {
     gfx.setDirectionalLight(-0.55,-1.0,-0.35,1.45,1.32,1.08);
     galleryObject=eve.Renderable3D();galleryObject.setRoughness(0.88);
     galleryObject.setCamera(galleryCamera);galleryObject.setCastShadow(false);
-    foreach(name in GALLERY_STAGE_FILES) {
-        local texture=gfx.newTextureFromFile("stages/"+name+".png");
-        if(texture==null) throw "Missing foliage stage: run foliage_stage_render";
-        galleryStages.append(texture);
-    }
     galleryBuild(galleryIndex);
 };
 eve_update=function(dt) {
-    if(key_just_pressed("f")) galleryShowStages=!galleryShowStages;
+    if(key_just_pressed("f")) {
+        if (!galleryShowStages) selectStage(galleryStageIndex);
+        galleryShowStages=!galleryShowStages;
+    }
     if(galleryShowStages) {
-        for(local i=0;i<6;++i) if(key_just_pressed((i+1).tostring())) galleryStageIndex=i;
+        for(local i=0;i<6;++i) if(key_just_pressed((i+1).tostring())) selectStage(i);
         return;
     }
     for(local i=0;i<5;++i) if(key_just_pressed((i+1).tostring()) && galleryIndex!=i) {
-        galleryIndex=i;galleryBuild(i);
+        galleryBuild(i);
     }
     if(key_just_pressed("space")) galleryPaused=!galleryPaused;
     if(!galleryPaused) galleryYaw+=dt*7.0;

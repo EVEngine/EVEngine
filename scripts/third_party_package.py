@@ -43,14 +43,22 @@ def release_tag() -> str:
     return match[1]
 
 
-def validate_install(destination: Path, target: str, configuration: str, tag: str, architecture: str) -> None:
-    manifest = json.loads((destination / "eve-third-party-package.json").read_text(encoding="utf-8"))
+def validate_manifest(manifest: object, target: str, configuration: str, tag: str, architecture: str) -> None:
+    """Apply the same schema contract to downloaded and cached packages."""
+    if not isinstance(manifest, dict):
+        raise ValueError("Package manifest must be an object")
     expected = {"schema": "evengine.third-party-package", "version": 1,
                 "platform": target, "configuration": configuration,
                 "aggregate": pin(), "release": tag, "architecture": architecture}
     for key, value in expected.items():
         if manifest.get(key) != value:
-            raise ValueError(f"Incompatible installed package {key}")
+            raise ValueError(f"Incompatible package {key}: {manifest.get(key)!r}, expected {value!r}")
+    # Unknown fields in schema v1 are ignored; unknown versions are rejected.
+
+
+def validate_install(destination: Path, target: str, configuration: str, tag: str, architecture: str) -> None:
+    manifest = json.loads((destination / "eve-third-party-package.json").read_text(encoding="utf-8"))
+    validate_manifest(manifest, target, configuration, tag, architecture)
     validate_stamp((destination / "third-party-version.txt").read_text(encoding="utf-8"), target, configuration)
     if not (destination / "include").is_dir() or not (destination / "lib").is_dir():
         raise ValueError("Incomplete installed dependency package")
@@ -79,13 +87,7 @@ def unpack(archive: Path, destination: Path, target: str, configuration: str, ta
         raise ValueError(f"Destination already exists: {destination}; choose a new directory")
     with zipfile.ZipFile(archive) as bundle:
         manifest = json.loads(bundle.read("eve-third-party-package.json"))
-        expected = {"schema": "evengine.third-party-package", "version": 1,
-                    "platform": target, "configuration": configuration,
-                    "aggregate": pin(), "release": tag, "architecture": architecture}
-        for key, value in expected.items():
-            if manifest.get(key) != value:
-                raise ValueError(f"Incompatible package {key}: {manifest.get(key)!r}, expected {value!r}")
-        # Unknown fields in schema v1 are ignored; unknown versions are rejected.
+        validate_manifest(manifest, target, configuration, tag, architecture)
         validate_stamp(bundle.read("third-party-version.txt").decode("utf-8"), target, configuration)
         for entry in bundle.infolist():
             parts = entry.filename.replace("\\", "/").split("/")

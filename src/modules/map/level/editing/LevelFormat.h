@@ -37,7 +37,8 @@ public:
  * `eve.level` (version 1) and `tiled.json` (finite array-backed Tiled JSON maps).
  * Unmodeled fields are owned by the document and preserved on export. Group,
  * image, infinite and encoded layers are rejected instead of flattened/lost.
- * All operations are synchronous on the document owner thread, without callbacks.
+ * Operations run on the document owner thread. Custom format hooks run synchronously
+ * and must not mutate the registry while a format call is active.
  */
 class EVENGINE_API_DOMAINS LevelFormatRegistry {
 public:

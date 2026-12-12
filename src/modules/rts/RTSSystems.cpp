@@ -31,6 +31,29 @@ using systems_internal::isSameHandle;
 using systems_internal::readCurrent;
 using systems_internal::visibleHostileThreatAt;
 
+using EntityHandleKey = std::tuple<ecs::Table*, std::type_index, std::uint32_t, std::uint32_t>;
+
+EntityHandleKey entityHandleKey(const ecs::EntityHandle& handle) {
+    return {handle.table, handle.type, handle.id, handle.generation};
+}
+
+Unit* carrierOf(Unit& unit) { return dynamic_cast<Unit*>(unit.containment()->container.resolve()); }
+
+bool canBoard(const Unit& passenger, Unit& transport) {
+    Unit* ancestor = &transport;
+    Unit* fast     = &transport;
+    while (ancestor != nullptr) {
+        if (ancestor == &passenger) return false;
+        ancestor = carrierOf(*ancestor);
+        if (fast == nullptr) continue;
+        fast = carrierOf(*fast);
+        if (fast != nullptr) fast = carrierOf(*fast);
+        // A pre-existing malformed chain also cannot accept a new passenger.
+        if (fast != nullptr && fast == ancestor) return false;
+    }
+    return true;
+}
+
 
 SubjectRef stableSubject(ecs::Entity* entity) {
     if (auto* unit = dynamic_cast<Unit*>(entity)) return unit->identity()->subject;
@@ -335,7 +358,7 @@ Result<std::size_t> TacticsSystem::step(const combat::DamageRuntime* damage, con
         WorldPosition travelDirection{};
         int screenSector = 0;
     };
-    std::map<std::string, std::vector<EscortAssignment>> escortGroups;
+    std::map<EntityHandleKey, std::vector<EscortAssignment>> escortGroups;
     for (auto it = tacticalUnits.begin(); it != tacticalUnits.end(); ++it) {
         auto [identity, motion, orders, faction, combat, tactics, weaponLink, durability, containment] = *it;
         if (!durability->alive || containment->container.isBound()) continue;
@@ -444,10 +467,9 @@ Result<std::size_t> TacticsSystem::step(const combat::DamageRuntime* damage, con
             combat->guardSet = true;
             const float protectionRange = tactics->protectionRange + convoyExtent;
             combat->leashRange = std::max(combat->leashRange, protectionRange);
-            escortGroups[std::to_string(order->targetEntity.id) + ":" +
-                         std::to_string(order->targetEntity.generation)]
-                .push_back({self, center, order->targetEntity, std::move(protectedMembers), protectionRange,
-                            travelDirection, screenSector});
+            escortGroups[entityHandleKey(order->targetEntity)].push_back({self, center, order->targetEntity,
+                                                                          std::move(protectedMembers), protectionRange,
+                                                                          travelDirection, screenSector});
         } else if (tactics->combatGroup != 0 && weaponLink->link.resolve() != nullptr &&
                    (!order || order->kind != OrderKind::Attack)) {
             tactics->escortScreenSector = 0;
@@ -1509,7 +1531,7 @@ Result<std::size_t> ContainmentSystem::step() {
         WorldPosition position{};
         if (record->kind == OrderKind::BoardTransport) {
             auto* transport = dynamic_cast<Unit*>(target);
-            if (transport != nullptr && transport != unit && transport->durability()->alive) {
+            if (transport != nullptr && transport->durability()->alive && canBoard(*unit, *transport)) {
                 occupants = &transport->containment()->occupants;
                 capacity = transport->containment()->capacity;
                 owner = &transport->faction()->link;
@@ -3460,16 +3482,12 @@ Result<std::size_t> CombatFireSystem::step(const SimulationStep& step, State& st
         if (!removed) removed.ignore("RTS sensing mirror was already absent");
         mirrored = state.mirroredSubjects.erase(mirrored);
     }
-    using HandleKey      = std::tuple<ecs::Table*, std::type_index, std::uint32_t, std::uint32_t>;
-    const auto handleKey = [](const ecs::EntityHandle& handle) {
-        return HandleKey{handle.table, handle.type, handle.id, handle.generation};
-    };
-    std::map<HandleKey, decltype(targets)::iterator> targetsByHandle;
+    std::map<EntityHandleKey, decltype(targets)::iterator> targetsByHandle;
     for (auto it = targets.begin(); it != targets.end(); ++it)
-        targetsByHandle.emplace(handleKey(it->second.handle), it);
+        targetsByHandle.emplace(entityHandleKey(it->second.handle), it);
     mirrorPhase.reset();
     const auto findTarget = [&](const ecs::EntityHandle& handle) {
-        const auto found = targetsByHandle.find(handleKey(handle));
+        const auto found = targetsByHandle.find(entityHandleKey(handle));
         return found == targetsByHandle.end() ? targets.end() : found->second;
     };
     std::size_t fired = 0;

@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include "physics/backend/SimulationBackend.h"
@@ -56,7 +57,7 @@ public:
     SoftBody3D(const SoftBody3D&)            = delete;
     SoftBody3D& operator=(const SoftBody3D&) = delete;
 
-    /** @brief Advances using a legacy variable timestep clamped to 50 ms. */
+    /** @brief Advances using a legacy variable timestep clamped to 50 ms. Ignores non-finite steps. */
     void update(float dt);
     /** @brief Advances through the checked fixed-step backend contract. */
     [[nodiscard("check the soft-body step outcome")]]
@@ -81,7 +82,7 @@ public:
     [[nodiscard]] float getGravityY() const { return gravityY_; }
     /** @brief Returns the gravity z. */
     [[nodiscard]] float getGravityZ() const { return gravityZ_; }
-    /** @brief Sets the deformation resistance. */
+    /** @brief Sets the deformation resistance from a finite value clamped to [0, 1]. */
     void                setDeformationResistance(float value);
     /** @brief Returns the deformation resistance. */
     [[nodiscard]] float getDeformationResistance() const;
@@ -89,7 +90,7 @@ public:
     void                setIterations(int value);
     /** @brief Returns the iterations. */
     [[nodiscard]] int   getIterations() const { return iterations_; }
-    /** @brief Sets the damping. */
+    /** @brief Sets the damping from a finite value clamped to [0, 1]. */
     void                setDamping(float value);
     /** @brief Returns the damping. */
     [[nodiscard]] float getDamping() const { return damping_; }
@@ -126,9 +127,9 @@ public:
     void               unpin(int index);
     /** @brief True when pinned. */
     [[nodiscard]] bool isPinned(int index) const;
-    /** @brief Grab at. */
+    /** @brief Grab the nearest unpinned particle around finite coordinates within a finite radius. */
     [[nodiscard]] int  grabAt(float x, float y, float z, float radius);
-    /** @brief Moves grab. */
+    /** @brief Moves the active grab to finite coordinates. Ignores non-finite input. */
     void               moveGrab(float x, float y, float z);
     /** @brief Release grab. */
     void               releaseGrab() { grabIndex_ = -1; }
@@ -136,7 +137,7 @@ public:
     [[nodiscard]] bool isGrabbing() const { return grabIndex_ >= 0; }
     /** @brief Returns the grab index. */
     [[nodiscard]] int  getGrabIndex() const { return grabIndex_; }
-    /** @brief Applies force. */
+    /** @brief Adds force per axis, retaining the previous value on axes whose sum is non-finite. */
     void               applyForce(float x, float y, float z);
     /** @brief Interact at. */
     void               interactAt(float x, float y, float z, float radius, float strength);
@@ -145,10 +146,10 @@ public:
      * @brief Borrows a rigid-body world used for particle contacts.
      * @param world Nullable observer; pass null to disable world collision.
      * @ownership The soft body never owns the world.
-     * @lifetime The world must outlive this object or be cleared before destruction.
+     * @lifetime The binding observes world destruction. Call on the owner thread.
      */
     void                   setCollideWorld(World3D* world);
-    /** @brief Returns the collide world. */
+    /** @brief Return a nullable live world for immediate owner-thread use. */
     [[nodiscard]] World3D* getCollideWorld() const;
 
     /**
@@ -157,7 +158,6 @@ public:
      */
     void setCollisionWorld(softbody::ISoftBodyCollisionWorld* world) {
         ownedCollisionWorld_.reset();
-        world_          = nullptr;
         collisionWorld_ = world;
     }
 
@@ -167,6 +167,9 @@ public:
     void destroy();
     /** @brief Whether destroy() has disabled this runtime instance. */
     [[nodiscard]] bool isDestroyed() const noexcept { return destroyed_; }
+
+    /** @brief Observe whether this body is active without extending its lifetime. Owner-thread only. */
+    [[nodiscard]] LifetimeWitness lifetimeWitness() const noexcept { return lifetime_.witness(); }
 
     [[nodiscard]] int   getCols() const { return cols_; }
     [[nodiscard]] int   getRows() const { return rows_; }
@@ -194,6 +197,7 @@ private:
     SoftBody3D(int cols, int rows, int layers, float spacing, float originX, float originY, float originZ);
     [[nodiscard]] bool validIndex(int index) const noexcept;
     [[nodiscard]] int  indexOf(int x, int y, int z) const noexcept;
+    void               applyGrabPosition(float x, float y, float z);
     void               updateSubsteps(float dt, int substeps);
     void               integrate(float dt);
     void               solveShapeMatching(float dt);
@@ -222,9 +226,9 @@ private:
     bool                  hasInteraction_ = false;
     float                 interactX_ = 0.f, interactY_ = 0.f, interactZ_ = 0.f;
     float                 interactRadius_ = 0.f, interactStrength_ = 0.f;
-    World3D*                                      world_          = nullptr;
-    softbody::ISoftBodyCollisionWorld*            collisionWorld_ = nullptr;
+    softbody::ISoftBodyCollisionWorld* collisionWorld_ = nullptr;
     std::unique_ptr<softbody::ISoftBodyCollisionWorld> ownedCollisionWorld_;
+    LifetimeOwner                                      lifetime_;
     bool                  destroyed_ = false;
     SimulationObservation observation_{};
 };

@@ -113,10 +113,15 @@ class EVENGINE_API_FOUNDATION EvpackRegistry {
 public:
     using Callback = std::function<Result<void>(const EvpackRegistryEvent&)>;
 
+    /** @brief Retires subscriptions outside the registry lock after the caller has stopped concurrent use. */
+    ~EvpackRegistry();
+
     /**
      * @brief Subscribe to committed lifecycle changes.
      * @remarks Callbacks run synchronously on the committing thread, outside the registry lock.
-     * A callback may cancel itself. Callback failures are returned in the operation receipt.
+     * The subscription set is captured at commit. Each callback is copied for that
+     * event outside the lock, and may cancel itself. Copy and call failures are
+     * returned in the operation receipt. Teardown rejects new subscriptions.
      */
     [[nodiscard]] Result<EvpackRegistrySubscription> subscribe(Callback callback);
 
@@ -163,7 +168,9 @@ public:
     /** @brief Copy verified chunk bytes so the result remains valid across hot replacement. */
     [[nodiscard]] Result<std::vector<std::uint8_t>> copyChunkBytes(const EvpackChunkHandle& handle) const;
 
-    /** @brief Unmount exactly the referenced current generation and dispatch a lock-free event. */
+    /** @brief Unmount exactly the referenced current generation and dispatch a lock-free event.
+     * @return Conflict if another mounted package needs any asset from this generation.
+     */
     [[nodiscard]] Result<EvpackUnmountReceipt> unmount(const EvpackHandle& handle);
 
 private:
@@ -174,8 +181,9 @@ private:
     mutable std::mutex             mutex_;
     std::map<PersistentId, Entry> packages_;
     std::map<PersistentId, std::uint64_t> nextGenerations_;
-    std::map<std::uint64_t, Callback> callbacks_;
+    std::map<std::uint64_t, std::shared_ptr<const Callback>> callbacks_;
     std::uint64_t nextSubscription_ = 0;
+    bool                                                     retiring_         = false;
 };
 
 }  // namespace eve::asset

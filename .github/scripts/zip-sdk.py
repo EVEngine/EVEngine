@@ -5,8 +5,36 @@ from __future__ import annotations
 import argparse
 import os
 import pathlib
-import stat
+import tempfile
 import zipfile
+
+
+def write_archive(root: pathlib.Path, dist_root: pathlib.Path, out: pathlib.Path, platform: str) -> None:
+    """Publish a complete archive; any read failure preserves the previous output."""
+    def fail_walk(error: OSError) -> None:
+        raise error
+
+    with tempfile.TemporaryDirectory(prefix="eve-sdk-", dir=out.parent) as staging:
+        candidate = pathlib.Path(staging) / out.name
+        with zipfile.ZipFile(candidate, "w", zipfile.ZIP_DEFLATED) as bundle:
+            for dirpath, dirnames, filenames in os.walk(root, onerror=fail_walk):
+                relative_dir = pathlib.Path(dirpath).relative_to(root).as_posix()
+                dirnames[:] = [
+                    name for name in dirnames
+                    # Validation build outputs are not part of the SDK.
+                    if name not in ("build", ".gradle")
+                    # Android consumers stage the canonical lib/ files themselves.
+                    if not (platform in ("android", "android-debug")
+                            and relative_dir == "platform/apk/app/src/main"
+                            and name == "jniLibs")
+                ]
+                for name in filenames:
+                    if name == ".DS_Store":
+                        continue
+                    path = pathlib.Path(dirpath) / name
+                    # ZipFile.write follows file symlinks and preserves executable bits.
+                    bundle.write(path, path.relative_to(dist_root).as_posix())
+        candidate.replace(out)
 
 
 def main() -> None:
@@ -33,45 +61,7 @@ def main() -> None:
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     out = args.out_dir / f"eve-sdk-{args.platform}-{args.tag}.zip"
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
-        # os.walk tolerates unreadable directories (e.g. Windows permission
-        # quirks inside vendored license trees) instead of raising like rglob;
-        # individual unreadable files/symlinks are skipped too.
-        for dirpath, dirnames, filenames in os.walk(root, onerror=lambda _e: None):
-            relative_dir = pathlib.Path(dirpath).relative_to(root).as_posix()
-            dirnames[:] = [
-                d for d in dirnames
-                # Never ship build outputs: the android SDK template is compiled
-                # by test-sdk.sh before packaging, leaving app/build outputs
-                # (e.g. a CI test APK) that consumers must not inherit.
-                if d not in ("build", ".gradle")
-                # SDK usability checks stage canonical lib/ files here.
-                # Consumers stage them again; do not ship a second copy.
-                if not (
-                    args.platform in ("android", "android-debug")
-                    and relative_dir == "platform/apk/app/src/main"
-                    and d == "jniLibs"
-                )
-                if os.access(os.path.join(dirpath, d), os.R_OK)
-            ]
-            for name in filenames:
-                if name == ".DS_Store":
-                    continue
-                path = pathlib.Path(dirpath) / name
-                try:
-                    arcname = path.relative_to(args.dist_root).as_posix()
-                    st = path.lstat()
-                    if stat.S_ISLNK(st.st_mode):
-                        # Follow the symlink and store the resolved content
-                        # under the link's name so the zip stays self-contained
-                        # (the macOS SDK's libvulkan.1.dylib is a symlink).
-                        target = path.parent / os.readlink(path)
-                        with open(target.resolve(), "rb") as fh:
-                            zf.writestr(arcname, fh.read())
-                    else:
-                        zf.write(path, arcname)
-                except OSError:
-                    print(f"WARN: skipping unreadable entry {path}")
+    write_archive(root, args.dist_root, out, args.platform)
     print(f"wrote {out} ({out.stat().st_size} bytes)")
 
 

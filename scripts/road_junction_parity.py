@@ -28,8 +28,7 @@ CASES = {
 
 def prepare(args: argparse.Namespace) -> None:
     # Reuse the existing material renderer preparation; this process owns its case catalogue.
-    preview.CASES = CASES
-    preview.prepare(args)
+    preview.prepare(args, cases=CASES)
     for case in CASES:
         directory = args.root / "source" / case
         author = directory / "recipe_network.json"

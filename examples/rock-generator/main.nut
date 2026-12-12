@@ -2,7 +2,7 @@
 // Every seed recreates the same mesh and procedural stone textures.
 
 persist rock = null
-persist camera = null
+persist rockCamera = null
 persist seed = 1847
 persist shapeIndex = 0
 persist shapeNames = ["mixed", "boulder", "slab", "block", "shard", "cliff"]
@@ -14,7 +14,7 @@ persist roughness = 0.86
 persist autoSpin = true
 persist yaw = 0.0
 persist uiReady = false
-persist rWasDown = false
+local stoneSurface = null;
 
 function coreId() {
     local s = seed.tostring();
@@ -23,9 +23,9 @@ function coreId() {
 }
 
 function buildRock() {
+    ui.select("lab");
     local paramsResult = procgen.newParams();
     if (!paramsResult.ok) {
-        ui.select("lab");
         ui.setText("status", "Parameter creation failed: " + paramsResult.status.summary);
         return;
     }
@@ -43,7 +43,6 @@ function buildRock() {
 
     local meshResult = procgen.generateMesh("mesh.rock", p, gfx);
     if (!meshResult.ok) {
-        ui.select("lab");
         ui.setText("status", "Generation failed: " + meshResult.status.summary);
         return;
     }
@@ -63,37 +62,43 @@ function buildRock() {
     }
     local lod2 = lod2Result.value;
 
-    local textureParamsResult = procgen.newParams();
-    if (!textureParamsResult.ok) {
-        ui.setText("status", "Texture parameter creation failed: " + textureParamsResult.status.summary);
-        return;
+    if (stoneSurface == null || stoneSurface.seed != seed) {
+        local textureParamsResult = procgen.newParams();
+        if (!textureParamsResult.ok) {
+            ui.setText("status", "Texture parameter creation failed: " + textureParamsResult.status.summary);
+            return;
+        }
+        local tp = textureParamsResult.value;
+        tp.setSeed(seed);
+        tp.setSize(256, 256);
+        tp.setFloat("scale", 4.2);
+        tp.setInt("octaves", 5);
+        tp.setInt("seamless", 1);
+        local albedoResult = procgen.generateTexture("tex.stone", tp, gfx);
+        if (!albedoResult.ok) {
+            ui.setText("status", "Albedo generation failed: " + albedoResult.status.summary);
+            return;
+        }
+        local normalImageResult = procgen.generateNormalImage("tex.stone", tp);
+        if (!normalImageResult.ok) {
+            ui.setText("status", "Normal generation failed: " + normalImageResult.status.summary);
+            return;
+        }
+        local normal = gfx.newTexture(normalImageResult.value, true, true);
+        if (normal == null) {
+            ui.setText("status", "Normal texture upload failed");
+            return;
+        }
+        stoneSurface = { seed = seed, albedo = albedoResult.value, normal = normal };
     }
-    local tp = textureParamsResult.value;
-    tp.setSeed(seed);
-    tp.setSize(256, 256);
-    tp.setFloat("scale", 4.2);
-    tp.setInt("octaves", 5);
-    tp.setInt("seamless", 1);
-    local albedoResult = procgen.generateTexture("tex.stone", tp, gfx);
-    if (!albedoResult.ok) {
-        ui.setText("status", "Albedo generation failed: " + albedoResult.status.summary);
-        return;
-    }
-    local albedo = albedoResult.value;
-    local normalImageResult = procgen.generateNormalImage("tex.stone", tp);
-    if (!normalImageResult.ok) {
-        ui.setText("status", "Normal generation failed: " + normalImageResult.status.summary);
-        return;
-    }
-    local normal = gfx.newTexture(normalImageResult.value, true, true);
 
     if (rock == null) rock = eve.Renderable3D();
     rock.clearMeshLod();
     rock.setMeshLod(0, mesh, 0.0);
-    if (lod1 != null) rock.setMeshLod(1, lod1, 8.0);
-    if (lod2 != null) rock.setMeshLod(2, lod2, 16.0);
-    rock.setTexture(albedo);
-    if (normal != null) rock.setNormalTexture(normal);
+    rock.setMeshLod(1, lod1, 8.0);
+    rock.setMeshLod(2, lod2, 16.0);
+    rock.setTexture(stoneSurface.albedo);
+    rock.setNormalTexture(stoneSurface.normal);
     rock.setScale(2.25, 2.25, 2.25);
     rock.setPosition(-0.42, -0.08, 0.0);
     rock.setTint(0.69, 0.64, 0.54, 1.0);
@@ -102,11 +107,8 @@ function buildRock() {
     rock.setCastShadow(true);
     rock.setReceiveShadow(true);
 
-    if (uiReady) {
-        ui.select("lab");
-        ui.setText("sample", coreId());
-        ui.setText("status", shapeNames[shapeIndex] + " base  /  1,280 triangles  /  3 LODs");
-    }
+    ui.setText("sample", coreId());
+    ui.setText("status", shapeNames[shapeIndex] + " base  /  1,280 triangles  /  3 LODs");
 }
 
 function buildPanel() {
@@ -144,20 +146,14 @@ function randomize() {
     buildRock();
 }
 
-function randomizeKeyPressed() {
-    local down = keyboard.isDown("r") || keyboard.isDown("R");
-    local pressed = down && !rWasDown;
-    rWasDown = down;
-    return pressed;
-}
-
 eve_init = function() {
     gfx.setBackgroundColor(0.045, 0.052, 0.050, 1.0);
-    camera = eve.Camera3D();
-    camera.setEye(3.25, 2.15, 5.1);
-    camera.setTarget(-0.4, -0.1, 0.0);
-    camera.setFov(37.0);
-    camera.setAmbient(0.24, 0.25, 0.23);
+    rockCamera = eve.Camera3D();
+    rockCamera.setEye(3.25, 2.15, 5.1);
+    rockCamera.setTarget(-0.4, -0.1, 0.0);
+    rockCamera.setFov(37.0);
+    rockCamera.setAmbient(0.24, 0.25, 0.23);
+    rockCamera.setActive(true);
     gfx.setDirectionalLight(-0.55, 0.85, 0.35, 2.0, 1.72, 1.35);
     if (!uiReady) buildPanel();
     buildRock();
@@ -168,7 +164,7 @@ eve_update = function(dt) {
         yaw += dt * 1.0;
         rock.setYaw(yaw);
     }
-    if (randomizeKeyPressed()) randomize();
+    if (key_just_pressed("r", "R")) randomize();
 
     local clicked = ui.consumeClick();
     while (clicked != "") {

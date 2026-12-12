@@ -197,14 +197,9 @@ def _check_touchpoint(root: Path, tp: VersionTouchpoint, version: Version) -> li
     return problems
 
 
-def sync_version_files(root: Path, version: Version, *, dry_run: bool = False) -> list[str]:
-    """Rewrite all required version touchpoints under `root` to `version`.
-
-    Returns the repo-relative paths that actually changed. Missing required
-    files are treated as a hard error: a release must not silently ship
-    without a version-bearing artifact.
-    """
-    changed: list[str] = []
+def _prepare_version_files(root: Path, version: Version) -> list[tuple[str, str]]:
+    """Validate every required source before changing any version-bearing file."""
+    updates: list[tuple[str, str]] = []
     for tp in VERSION_TOUCHPOINTS:
         if tp.kind != "required":
             continue
@@ -216,14 +211,31 @@ def sync_version_files(root: Path, version: Version, *, dry_run: bool = False) -
         new_text = text
         for pattern, kind in tp.patterns:
             value = _touchpoint_value(kind, version)
-            new_text = pattern.sub(rf"\g<1>{value}\g<3>", new_text)
+            new_text, count = pattern.subn(rf"\g<1>{value}\g<3>", new_text)
+            if count == 0:
+                print(f"error: required version pattern missing: {tp.path} ({kind})", file=sys.stderr)
+                raise SystemExit(1)
         if new_text != text:
-            if dry_run:
-                print(f"+ update {tp.path} -> {version.display()}")
-            else:
-                path.write_text(new_text, encoding="utf-8")
-            changed.append(tp.path)
-    return changed
+            updates.append((tp.path, new_text))
+    return updates
+
+
+def _publish_version_files(root: Path, updates: list[tuple[str, str]], *, dry_run: bool) -> list[str]:
+    for name, text in updates:
+        if dry_run:
+            print(f"+ update {name}")
+        else:
+            (root / name).write_text(text, encoding="utf-8")
+    return [name for name, _ in updates]
+
+
+def sync_version_files(root: Path, version: Version, *, dry_run: bool = False) -> list[str]:
+    """Preflight all required versions, then write and return changed relative paths.
+
+    Source validation is atomic; a filesystem failure during the multi-file write
+    remains observable and must be resolved before committing or publishing.
+    """
+    return _publish_version_files(root, _prepare_version_files(root, version), dry_run=dry_run)
 
 
 def cmd_check_versions(runner: Runner, *, root: Path) -> None:
@@ -300,8 +312,15 @@ class RealRunner(Runner):
     def run(self, argv: list[str], *, check: bool = True) -> str:
         if self.dry_run:
             print("+", " ".join(argv))
-            return ""
-        proc = subprocess.run(argv, capture_output=True, text=True, cwd=self.cwd)
+            # Decisions need real query results; mutations remain printed plans.
+            git_query = argv[:1] == ["git"] and argv[1:2] in (
+                ["status"], ["show"], ["diff"], ["rev-parse"], ["rev-list"],
+                ["merge-base"], ["for-each-ref"],
+            )
+            gh_query = argv[:2] in (["gh", "release"], ["gh", "pr"]) and argv[2:3] in (["view"], ["list"])
+            if not (git_query or gh_query):
+                return ""
+        proc = subprocess.run(argv, capture_output=True, text=True, encoding="utf-8", cwd=self.cwd)
         if check and proc.returncode != 0:
             raise CommandError(argv, proc.returncode, proc.stderr)
         return proc.stdout
@@ -343,8 +362,21 @@ def _is_ancestor(runner: Runner, commit: str, ref: str) -> bool:
     try:
         runner.run(["git", "merge-base", "--is-ancestor", commit, ref])
         return True
-    except CommandError:
+    except CommandError as error:
+        if error.returncode == 1:
+            return False
+        raise
+
+
+def _has_staged_changes(runner: Runner) -> bool:
+    """Git diff returns 1 for changes; operational failures must propagate."""
+    try:
+        runner.run(["git", "diff", "--cached", "--quiet"])
         return False
+    except CommandError as error:
+        if error.returncode == 1:
+            return True
+        raise
 
 
 def _existing_pr_url(runner: Runner, *, base: str, head: str) -> str:
@@ -500,13 +532,12 @@ def cmd_start(
         raise SystemExit(1)
 
     new_text = write_version(text, incoming.official())
+    updates = _prepare_version_files(repo_root, incoming.official())
     _store_cmake(runner, cmake_path, new_text, dry_run=dry_run)
     touched = ["CMakeLists.txt"]
-    touched += sync_version_files(repo_root, incoming.official(), dry_run=dry_run)
+    touched += _publish_version_files(repo_root, updates, dry_run=dry_run)
     runner.run(["git", "add", *touched])
-    try:
-        runner.run(["git", "diff", "--cached", "--quiet"])
-    except CommandError:
+    if _has_staged_changes(runner):
         runner.run(["git", "commit", "-m", f"release: {incoming.display()}"])
     runner.run(["git", "tag", "-f", tag])
     runner.run(["git", "push", "-u", "origin", f"refs/heads/{tag}"])
@@ -579,7 +610,6 @@ def cmd_finish(
     dry_run: bool = False,
 ) -> None:
     incoming = parse_tag(tag)
-    runner.run(["gh", "release", "edit", tag, "--prerelease=false"])
     runner.run(
         [
             "git",
@@ -592,6 +622,10 @@ def cmd_finish(
         ]
     )
     official = runner.run(["git", "rev-parse", f"refs/tags/{tag}"]).strip()
+    tagged_version = read_version(runner.run(["git", "show", f"{official}:CMakeLists.txt"]))
+    if tagged_version != incoming:
+        raise ValueError(f"release {tag} contains version {tagged_version.display()}, not {incoming.display()}")
+    runner.run(["gh", "release", "edit", tag, "--prerelease=false"])
     _open_promote_pr(runner, tag=tag, official=official)
 
     # Reset the local release branch to what CI pushed (refs/remotes/origin)
@@ -601,9 +635,7 @@ def cmd_finish(
     new_text = write_version(text, incoming.as_dev())
     _store_cmake(runner, cmake_path, new_text, dry_run=dry_run)
     runner.run(["git", "add", "CMakeLists.txt"])
-    try:
-        runner.run(["git", "diff", "--cached", "--quiet"])
-    except CommandError:
+    if _has_staged_changes(runner):
         runner.run(["git", "commit", "-m", f"release: {incoming.as_dev().display()}"])
     runner.run(["git", "push", "origin", f"refs/heads/{tag}"])
 
@@ -695,7 +727,8 @@ def cmd_cleanup_branches(runner: Runner, *, dry_run: bool = False) -> None:
         if dry_run:
             print(f"+ delete {name} (merged into {target})")
             continue
-        runner.run(["git", "push", "origin", "--delete", f"refs/heads/{name}"])
+        runner.run(["git", "push", "origin", "--delete", f"refs/heads/{name}",
+                    f"--force-with-lease=refs/heads/{name}:{sha}"])
         deleted.append(name)
         print(f"deleted {name} (merged into {target})")
     if not deleted and not dry_run:
@@ -719,8 +752,8 @@ def cmd_sync_docs(runner: Runner, *, dry_run: bool = False) -> None:
     base = runner.run(
         ["git", "merge-base", f"origin/{MAIN_BRANCH}", f"origin/{DEV_BRANCH}"]
     ).strip()
-    changed = runner.run(["git", "diff", "--name-only", base, f"origin/{MAIN_BRANCH}"])
-    files = [line.strip() for line in changed.splitlines() if line.strip()]
+    changed = runner.run(["git", "diff", "--name-only", "-z", base, f"origin/{MAIN_BRANCH}"])
+    files = [name for name in changed.split("\0") if name]
     bad = [f for f in files if not is_doc_path(f) and not is_release_path(f)]
     if bad:
         print(
@@ -740,10 +773,8 @@ def cmd_sync_docs(runner: Runner, *, dry_run: bool = False) -> None:
     if dry_run:
         return
     runner.run(["git", "checkout", "-B", "sync-docs/from-main", f"origin/{DEV_BRANCH}"])
-    runner.run(["git", "checkout", f"origin/{MAIN_BRANCH}", "--", *doc_paths])
-    try:
-        runner.run(["git", "diff", "--cached", "--quiet"])
-    except CommandError:
+    runner.run(["git", "restore", f"--source=origin/{MAIN_BRANCH}", "--staged", "--worktree", "--", *doc_paths])
+    if _has_staged_changes(runner):
         runner.run(["git", "commit", "-m", f"docs: sync documentation from {MAIN_BRANCH}"])
     else:
         print("nothing to sync (docs already in sync)")
@@ -782,7 +813,8 @@ def main(
     import argparse
 
     parser = argparse.ArgumentParser(description="EVEngine release / branch helper")
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="run read-only queries; print mutations using existing local refs and working files")
     sub = parser.add_subparsers(required=True)
     sub.dest = "cmd"
     p_start = sub.add_parser("start")

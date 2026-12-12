@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import tempfile
 
-from compile_graphics_water_shaders import spv_to_inc
+from spirv_embed import spv_to_inc
 import utf8_stdio
 
 

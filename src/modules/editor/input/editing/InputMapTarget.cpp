@@ -6,11 +6,21 @@
 namespace eve::input_editing {
 using namespace eve::editing;
 namespace {
+constexpr std::size_t maxActions            = 1024;
+constexpr std::size_t maxBindings           = 8192;
+constexpr std::size_t maxPayloadElements    = 2 + maxActions * 4 + maxBindings * 8;
+constexpr std::size_t maxPayloadStringBytes = 4 * 1024 * 1024;
+
 const EditorValue* field(const EditorValue& v, const char* k) {
     auto* o = v.getIf<EditorValue::Object>();
     if (!o) return nullptr;
     auto i = o->find(k);
     return i == o->end() ? nullptr : &i->second;
+}
+std::optional<double> number(const EditorValue& value) {
+    if (const auto* real = value.getIf<double>()) return *real;
+    if (const auto* integer = value.getIf<std::int64_t>()) return static_cast<double>(*integer);
+    return std::nullopt;
 }
 EditorValue action(const InputActionValue& v) {
     return EditorValue::Object{{"id", v.id.value()}, {"name", v.name}, {"kind", v.kind}};
@@ -124,12 +134,17 @@ EditorValue InputMapTarget::contentValue() const {
     return EditorValue::Object{{"actions", std::move(a)}, {"bindings", std::move(b)}};
 }
 Result<DomainOperation> InputMapTarget::replacement(EditorValue v, std::string p) const {
+    EditorValue inverse = contentValue();
+    if (!v.isWithinLimits(5, maxPayloadElements, maxPayloadStringBytes) ||
+        !inverse.isWithinLimits(5, maxPayloadElements, maxPayloadStringBytes))
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.input.payload"),
+                                                     "Input map payload exceeds limits");
     DomainOperation op;
     op.type        = "input-map.replace.v1";
     op.inverseType = op.type;
     op.target      = TargetId(id_);
     op.payload     = std::move(v);
-    op.inverse     = contentValue();
+    op.inverse     = std::move(inverse);
     op.hasInverse  = true;
     if (!p.empty()) op.affectedProperties.push_back(p);
     op.mergeKey = "input-map:" + id_ + ":" + (p.empty() ? "structure" : p);
@@ -161,9 +176,9 @@ Result<DomainOperation> InputMapTarget::makeSet(const SelectionSnapshot& s, cons
             else if (p == PropertyPath("binding.control"))
                 b.control = *v.getIf<std::string>();
             else if (p == PropertyPath("binding.scale"))
-                b.scale = *v.getIf<double>();
+                b.scale = *number(v);
             else if (p == PropertyPath("binding.deadzone"))
-                b.deadzone = *v.getIf<double>();
+                b.deadzone = *number(v);
             else
                 b.invert = *v.getIf<bool>();
         }
@@ -241,7 +256,7 @@ std::vector<EditorDiagnostic> InputMapTarget::validate() const {
                 eve::DiagnosticCode::Conflict, RuleId("editor.input.conflict"),
                 DiagnosticSeverity::Warning, "Control is bound more than once: " + key));
     }
-    if (actions_.size() > 1024 || bindings_.size() > 8192)
+    if (actions_.size() > maxActions || bindings_.size() > maxBindings)
         d.push_back(eve::editing::ruleDiagnostic(
             eve::DiagnosticCode::PreconditionViolation, RuleId("editor.input.budget"),
             DiagnosticSeverity::Error, "Input map exceeds action or binding budget"));
@@ -249,13 +264,13 @@ std::vector<EditorDiagnostic> InputMapTarget::validate() const {
 }
 Result<void> InputMapTarget::applyDomainOperation(const DomainOperation& op) {
     if (op.target != TargetId(id_) || op.type != "input-map.replace.v1" ||
-        !op.payload.isWithinLimits(5, 50000, 4 * 1024 * 1024))
+        !op.payload.isWithinLimits(5, maxPayloadElements, maxPayloadStringBytes))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.input.operation"),
                                           "Input map operation is invalid");
     auto *av = field(op.payload, "actions"), *bv = field(op.payload, "bindings");
     auto* aa = av ? av->getIf<EditorValue::Array>() : nullptr;
     auto* ba = bv ? bv->getIf<EditorValue::Array>() : nullptr;
-    if (!aa || !ba || aa->size() > 1024 || ba->size() > 8192)
+    if (!aa || !ba || aa->size() > maxActions || ba->size() > maxBindings)
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.input.payload"),
                                           "Input map payload exceeds limits");
     InputMapTarget c(id_);
@@ -276,8 +291,8 @@ Result<void> InputMapTarget::applyDomainOperation(const DomainOperation& op) {
         auto* as = a ? a->getIf<std::string>() : nullptr;
         auto* ds = dev ? dev->getIf<std::string>() : nullptr;
         auto* cs = ctl ? ctl->getIf<std::string>() : nullptr;
-        auto* sn = scale ? scale->getIf<double>() : nullptr;
-        auto* dn = dead ? dead->getIf<double>() : nullptr;
+        const auto sn = scale ? number(*scale) : std::nullopt;
+        const auto dn = dead ? number(*dead) : std::nullopt;
         auto* ib = inv ? inv->getIf<bool>() : nullptr;
         if (!is || !as || !ds || !cs || !sn || !dn || !ib)
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.input.binding"),
@@ -301,7 +316,7 @@ Result<void> InputMapTarget::commitDomainState(std::unique_ptr<IDomainOperationT
     if (!t || t->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.input.candidate"),
                                           "Input candidate mismatch");
-    *this = *t;
+    *this = std::move(*t);
     return eve::editing::applied<void>();
 }
 EditorValue InputMapTarget::snapshotValue() const {
@@ -332,6 +347,9 @@ Result<std::map<std::string, double>> InputMapEvaluator::evaluate(
         auto s = std::find_if(samples.begin(), samples.end(),
                               [&](const auto& x) { return x.device == b.device && x.control == b.control; });
         if (s == samples.end()) continue;
+        if (!std::isfinite(s->value))
+            return eve::editing::failed<std::map<std::string, double>>(
+                EditorStatus::Rejected, RuleId("editor.input.sample"), "Input control samples must be finite");
         double value = std::clamp(s->value, -1.0, 1.0);
         if (std::abs(value) <= b.deadzone)
             value = 0;

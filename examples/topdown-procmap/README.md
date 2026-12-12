@@ -39,4 +39,4 @@ make run/<platform>-debug GAME=examples/topdown-procmap
    (trees: cluster leaf cards on `tex.tree_atlas`; bushes: `tex.foliage` cards)  
 6. Flower accents on grassland / forest edges (no GrassField billboards)  
 
-After ~2 s writes `topdown-procmap.png` via `gfx.saveFramePng`.
+Capture a frame explicitly through the engine screenshot tool when needed; running the example does not overwrite the reference image.

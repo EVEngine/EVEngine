@@ -5,15 +5,13 @@ const CAT_PROP = 4;
 const CAT_TRIGGER = 8;
 
 persist game = null
-persist previousKeys = {}
+persist pendingInput = { jump = false, interact = false }
 
 function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 function keyDown(k) { return keyboard.isDown(k); }
-function keyPressed(k) {
-    local down = keyDown(k);
-    local was = k in previousKeys ? previousKeys[k] : false;
-    previousKeys[k] <- down;
-    return down && !was;
+function requireOk(result, operation) {
+    if (!result.ok) throw "trap-workshop: " + operation + ": " + result.status.summary;
+    return result.value;
 }
 
 function setFilter(fx, category, mask, tag, sensor = false) {
@@ -97,8 +95,8 @@ function createSession() {
     if (!engineCreated.ok) throw "trap-workshop: emergence engine failed";
     local rules = engineCreated.value;
     buildRules(rules);
-    rules.setState("spikes", "\"on\"");
-    rules.setState("gate", "\"closed\"");
+    requireOk(rules.setState("spikes", "\"on\""), "initial spikes");
+    requireOk(rules.setState("gate", "\"closed\""), "initial gate");
 
     // Floor segments with a spike pit gap (world x ≈ 260..380).
     // Each entry is [centerX, centerY, width, height].
@@ -151,7 +149,7 @@ function createSession() {
     setFilter(foot, CAT_PLAYER, CAT_TERRAIN | CAT_PROP, "player.foot", true);
 
     // Lever is a sensing fact only (no physics body) — press E when nearby.
-    sensing.upsert("lever.1", 200.0, 500.0, "world", "interactable,lever", "");
+    requireOk(sensing.upsert("lever.1", 200.0, 500.0, "world", "interactable,lever", ""), "lever registration");
 
     local fontData = eve.Font().newFontDataFromFile("assets/fonts/DejaVuSans-Bold.ttf", 22);
     local hudFont = gfx.newFont(fontData,
@@ -270,7 +268,7 @@ function nearestLever() {
     local px = game.player.getX();
     local py = game.player.getY();
     local found = game.sensing.circle(px, py, 70.0, "interactable", "", "", "", "", 4);
-    if (!found.ok) return null;
+    requireOk(found, "lever query");
     if (found.value <= 0) return null;
     return game.sensing.resultAt(0);
 }
@@ -284,22 +282,20 @@ function simulate(dt) {
     if (keyDown("d") || keyDown("right")) move += 1.0;
     local vx = move * 280.0;
     local vy = game.player.getLinearVelocityY();
-    if ((keyPressed("space") || keyPressed("w") || keyPressed("up")) && game.grounded)
+    if (pendingInput.jump && game.grounded)
         vy = -620.0;
+    pendingInput.jump = false;
     game.player.setLinearVelocity(vx, vy);
 
     local lever = nearestLever();
-    if (lever != null && keyPressed("e")) {
+    if (lever != null && pendingInput.interact) {
         local tagged = game.rules.setTag("lever.pulled", true);
         if (!tagged.ok) throw "setTag lever.pulled failed";
         game.message = "Sensing interactable → Emergence tag lever.pulled";
         game.messageTimer = 2.5;
     }
 
-    if (keyPressed("r")) {
-        game = createSession();
-        return;
-    }
+    pendingInput.interact = false;
 
     game.world.update(dt);
     pollGround();
@@ -365,8 +361,8 @@ function selfCheckComposition() {
     if (!emergence.ok) throw "trap-workshop self-check: emergence engine";
     local engine = emergence.value;
     buildRules(engine);
-    engine.setState("spikes", "\"on\"");
-    engine.setState("gate", "\"closed\"");
+    requireOk(engine.setState("spikes", "\"on\""), "self-check initial spikes");
+    requireOk(engine.setState("gate", "\"closed\""), "self-check initial gate");
     local tagged = engine.setTag("lever.pulled", true);
     if (!tagged.ok) throw "trap-workshop self-check: setTag lever.pulled";
     local drained = engine.drain(1);
@@ -390,11 +386,24 @@ eve_init <- function() {
 };
 
 eve_update <- function(dt) {
-    game.remainder += clamp(dt, 0.0, 0.05);
+    if (key_just_pressed("r")) {
+        game = createSession();
+        pendingInput.jump = false;
+        pendingInput.interact = false;
+    }
+    local jump = key_just_pressed("space");
+    local jumpW = key_just_pressed("w");
+    local jumpUp = key_just_pressed("up");
+    local interact = key_just_pressed("e");
+    pendingInput.jump = pendingInput.jump || jump || jumpW || jumpUp;
+    pendingInput.interact = pendingInput.interact || interact;
+    game.remainder += dt;
     local step = 1.0 / 60.0;
-    while (game.remainder >= step) {
+    local steps = 0;
+    while (game.remainder >= step && steps < 8) {
         game.remainder -= step;
         simulate(step);
+        ++steps;
     }
 };
 

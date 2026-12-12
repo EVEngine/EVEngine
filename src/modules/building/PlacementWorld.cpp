@@ -246,9 +246,10 @@ void PlacementWorld::clearTileLayer() {
 
 void PlacementWorld::setTerrainGidMapJson(const std::string &json) {
     auto *dm = eve::data::DataModule::create();
-    std::string err;
-    std::unique_ptr<data::JsonDocument> doc(dm->decodeJson(json, &err));
-    if (!doc || !doc->isObject()) return;
+    auto  decoded = dm->decodeJson(json);
+    if (!decoded.ok()) return;
+    auto doc = std::move(decoded).takeValue();
+    if (!doc->isObject()) return;
     auto obj = doc->object();
     if (!obj) return;
     std::vector<std::string> names;

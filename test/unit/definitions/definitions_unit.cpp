@@ -11,6 +11,7 @@
 // clang-format on
 
 #include "definitions/Definitions.h"
+#include "schema/SchemaRegistry.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
@@ -101,6 +102,11 @@ TEST_CASE("definitions.enumeration_orders_type_then_id_and_filters_by_type") {
     REQUIRE_EQ(registry.countType("unit"), 2);
     CHECK_EQ(registry.atType("unit", 0)->id, std::string("infantry"));
     CHECK_EQ(registry.atType("unit", 1)->id, std::string("tank"));
+    REQUIRE(registry.remove("unit", "infantry").ok());
+    CHECK_EQ(registry.countType("unit"), 1);
+    CHECK_EQ(registry.atType("unit", 0)->id, std::string("tank"));
+    CHECK(registry.atType("unit", 1) == nullptr);
+    CHECK_EQ(registry.countType("u"), 0);
 }
 
 TEST_CASE("definitions.events_describe_each_mutation_and_sequence_survives_clear") {
@@ -150,6 +156,36 @@ TEST_CASE("definitions.observer.subscriptionAndFailureContract") {
         CHECK_EQ(result.diagnostics().front().code(), eve::DiagnosticCode::CallbackFailure);
         CHECK(registry.resolve("unit", "scout").ok());
     };
+    SUB_CASE("reentrant observers snapshot the committed revision") {
+        DefinitionRegistry              registry;
+        const eve::SnapshotHashProvider hash = [](std::string_view) {
+            return eve::Result<eve::ContentId>::success(*eve::ContentId::parse("018f0f4e-6b3c-7abc-8def-0123456789ab"));
+        };
+        std::vector<std::uint64_t> revisions;
+        auto                       subscription = registry.subscribe([&](const DefinitionEvent& event) {
+            auto snapshot = registry.snapshot(hash);
+            if (!snapshot.ok()) throw std::runtime_error(snapshot.status().describe());
+            revisions.push_back(snapshot.value().revision.value());
+            if (event.sequence.value() == 1) {
+                registry.clearEvents();
+                auto nested = registry.replace("unit", "scout", 2, "{}");
+                if (!nested.ok()) throw std::runtime_error(nested.status().describe());
+            }
+        });
+        const auto                 result       = registry.insert("unit", "scout", 1, "{}");
+        REQUIRE(result.ok());
+        REQUIRE(result.diagnostics().empty());
+        REQUIRE_EQ(revisions, (std::vector<std::uint64_t>{1, 3}));
+        auto envelope = registry.snapshot(hash);
+        REQUIRE(envelope.ok());
+        REQUIRE_EQ(envelope.value().revision.value(), std::uint64_t{3});
+        DefinitionRegistry restored;
+        REQUIRE(restored.restoreSnapshot(envelope.value(), hash).ok());
+        REQUIRE(restored.remove("unit", "scout").ok());
+        auto next = restored.snapshot(hash);
+        REQUIRE(next.ok());
+        CHECK_EQ(next.value().revision.value(), std::uint64_t{4});
+    };
 }
 
 TEST_CASE("definitions.snapshot_preserves_tombstones_and_rejects_invalid_schema_atomically") {
@@ -174,4 +210,36 @@ TEST_CASE("definitions.snapshot_preserves_tombstones_and_rejects_invalid_schema_
     const auto unknownField = snapshot.substr(0, snapshot.size() - 1) + ",\"unexpected\":true}";
     CHECK(!restored.restoreJson(unknownField).ok());
     CHECK_EQ(restored.snapshotJson(), before);
+}
+
+TEST_CASE("definitions.snapshot_uses_the_live_identity_and_schema_contract") {
+    eve::schema::SchemaDefinition schema;
+    schema.id                   = "audited-unit";
+    schema.version              = 1;
+    schema.additionalProperties = false;
+    eve::schema::FieldDefinition rank;
+    rank.name     = "rank";
+    rank.type     = eve::schema::ValueType::Integer;
+    rank.required = true;
+    schema.fields.push_back(rank);
+    REQUIRE(eve::schema::SchemaRegistry::registerVersioned(schema).ok());
+
+    DefinitionRegistry registry;
+    REQUIRE(registry.insert("audited-unit", "one", 1, R"({"rank":2})").ok());
+    const auto valid       = registry.snapshotJson();
+    auto       replaceText = [&](std::string text, std::string_view oldValue, std::string_view newValue) {
+        auto offset = text.find(oldValue);
+        REQUIRE_NE(offset, std::string::npos);
+        do {
+            text.replace(offset, oldValue.size(), newValue);
+            offset = text.find(oldValue, offset + newValue.size());
+        } while (offset != std::string::npos);
+        return text;
+    };
+    REQUIRE(!registry.restoreJson(replaceText(valid, R"("rank":2)", R"("rank":"invalid")")).ok());
+    REQUIRE(!registry.restoreJson(replaceText(valid, R"("id":"one")", R"("id":"bad:id")")).ok());
+    REQUIRE(!registry.restoreJson(replaceText(valid, R"("definition_reloaded")", R"("definition_removed")")).ok());
+    REQUIRE(!registry.restoreJson(replaceText(valid, R"("version":1}])", R"("version":4294967297}])")).ok());
+    CHECK_EQ(registry.snapshotJson(), valid);
+    REQUIRE(registry.restoreJson(valid).ok());
 }

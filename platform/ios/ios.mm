@@ -89,22 +89,26 @@ std::string getAppdataDirectory() {
             return {};
         NSString *base = paths[0];
         NSString *app = [base stringByAppendingPathComponent:@"EVEngine"];
-        [[NSFileManager defaultManager] createDirectoryAtPath:app
+        if (![[NSFileManager defaultManager] createDirectoryAtPath:app
                                   withIntermediateDirectories:YES
                                                    attributes:nil
-                                                        error:nil];
+                                                        error:nil])
+            return {};
         return nsToStd(app);
     }
 }
 
 std::string getHotReloadDirectory() {
     @autoreleasepool {
-        NSString *base = [NSString stringWithUTF8String:getAppdataDirectory().c_str()];
+        const auto appdata = getAppdataDirectory();
+        if (appdata.empty()) return {};
+        NSString *base = [NSString stringWithUTF8String:appdata.c_str()];
         NSString *dir = [base stringByAppendingPathComponent:@"hotreload"];
-        [[NSFileManager defaultManager] createDirectoryAtPath:dir
+        if (![[NSFileManager defaultManager] createDirectoryAtPath:dir
                                   withIntermediateDirectories:YES
                                                    attributes:nil
-                                                        error:nil];
+                                                        error:nil])
+            return {};
         return nsToStd(dir);
     }
 }

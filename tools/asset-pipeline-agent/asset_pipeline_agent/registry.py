@@ -2,7 +2,7 @@
 
 - ingest: 处理成功 -> 调用 MCP 入库，自动生成资产标签与元数据，返回引擎资产 URI。
 - notify: 处理成功 / 失败 -> 异步回调通知场景生成 Agent 素材就绪 / 获取失败。
-支持 bridge（tools/eve-mcp/server.js stdio 桥）与 tcp 两种传输；不可用时降级 dry-run。
+支持 bridge（tools/eve-mcp/server.js stdio 桥）与 tcp 两种传输；不可用时明确失败；dry-run 必须由调用方显式选择。
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import socket
+import queue
 import subprocess
 import threading
 import time
@@ -35,21 +36,21 @@ class TcpTransport(_JsonRpcTransport):
         self.host, self.port = host, port
         self.timeout = timeout_ms / 1000.0
         self._sock: Optional[socket.socket] = None
-        self._buf = ""
+        self._buf = b""
 
     def connect(self) -> None:
         self._sock = socket.create_connection((self.host, self.port), timeout=self.timeout)
         self._sock.settimeout(self.timeout)
-        self._buf = ""
+        self._buf = b""
 
     def _read_line(self) -> str:
-        while "\n" not in self._buf:
+        while b"\n" not in self._buf:
             chunk = self._sock.recv(65536)
             if not chunk:
                 raise McpError("connection closed by engine")
-            self._buf += chunk.decode("utf-8", "replace")
-        line, self._buf = self._buf.split("\n", 1)
-        return line.strip()
+            self._buf += chunk
+        line, self._buf = self._buf.split(b"\n", 1)
+        return line.decode("utf-8").strip()
 
     def send_recv(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         rid = payload.get("id")
@@ -82,61 +83,79 @@ class BridgeTransport(_JsonRpcTransport):
         self.timeout_ms = timeout_ms
         self._proc: Optional[subprocess.Popen] = None
         self._lock = threading.Lock()
-        self._pending: Dict[int, Dict[str, Any]] = {}
-        self._next_id = 1
+        self._responses = queue.Queue()
 
     def _ensure(self) -> None:
         if self._proc and self._proc.poll() is None:
             return
+        self.close()
         env = dict(os.environ)
         env.update({"EVE_MCP_HOST": self.host, "EVE_MCP_PORT": str(self.port),
                     "EVE_MCP_CONNECT_TIMEOUT_MS": str(self.timeout_ms)})
         self._proc = subprocess.Popen(
             [self.node, self.bridge_js], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL, env=env, text=True, bufsize=1)
-        self._pending = {}
-        threading.Thread(target=self._reader, daemon=True).start()
+            stderr=subprocess.DEVNULL, env=env, text=True, encoding="utf-8", bufsize=1)
+        self._responses = queue.Queue()
+        threading.Thread(target=self._reader, args=(self._proc, self._responses), daemon=True).start()
 
-    def _reader(self) -> None:
-        for line in self._proc.stdout:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                resp = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            rid = resp.get("id")
-            if rid is not None:
-                self._pending.pop(rid, None)
-
-    def _alloc_id(self) -> int:
-        rid = self._next_id
-        self._next_id += 1
-        return rid
+    @staticmethod
+    def _reader(proc, responses) -> None:
+        try:
+            for line in proc.stdout:
+                if not line.strip():
+                    continue
+                try:
+                    response = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    responses.put(McpError(f"invalid bridge response: {exc}"))
+                    return
+                responses.put(response)
+        except (OSError, UnicodeError) as exc:
+            responses.put(McpError(f"bridge read failed: {exc}"))
+        finally:
+            responses.put(McpError("bridge closed before response"))
 
     def send_recv(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         with self._lock:
             self._ensure()
-            rid = self._alloc_id()
-            payload["id"] = rid
-            self._pending[rid] = {}
-            self._proc.stdin.write(json.dumps(payload) + "\n")
-            self._proc.stdin.flush()
-            deadline = time.time() + self.timeout_ms / 1000.0
-            while time.time() < deadline:
-                if rid not in self._pending:
+            rid = payload.get("id")
+            try:
+                self._proc.stdin.write(json.dumps(payload) + "\n")
+                self._proc.stdin.flush()
+                if rid is None:
                     return {}
-                time.sleep(0.01)
-            self._pending.pop(rid, None)
-            raise McpError(f"timeout waiting for id {rid}")
+                deadline = time.monotonic() + self.timeout_ms / 1000.0
+                while True:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise queue.Empty
+                    response = self._responses.get(timeout=remaining)
+                    if isinstance(response, Exception):
+                        raise response
+                    if not isinstance(response, dict):
+                        raise McpError("bridge response must be an object")
+                    if response.get("id") == rid:
+                        return response
+            except queue.Empty as exc:
+                self.close()
+                raise McpError(f"timeout waiting for id {rid}") from exc
+            except (OSError, McpError) as exc:
+                self.close()
+                raise McpError(f"bridge request failed: {exc}") from exc
 
     def close(self) -> None:
-        if self._proc:
+        proc, self._proc = self._proc, None
+        if proc is None:
+            return
+        if proc.poll() is None:
+            proc.terminate()
             try:
-                self._proc.terminate()
-            finally:
-                self._proc = None
+                proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+        proc.stdin.close()
+        proc.stdout.close()
 
 
 class McpClient:
@@ -189,7 +208,7 @@ class McpClient:
 
 
 class AssetRegistry:
-    """入库 + 状态回调门面；引擎 MCP 不可用时降级 dry-run 记录。"""
+    """入库 + 状态回调门面；真实引擎不可用时拒绝入库，保留显式 dry-run 模式。"""
 
     def __init__(self, cfg, dry_run: bool = False):
         self.cfg = cfg
@@ -199,9 +218,11 @@ class AssetRegistry:
             try:
                 self.client = McpClient(cfg)
                 self.client.initialize()
-            except McpError as e:
-                print(f"[warn] engine MCP unavailable ({e}); ingest/notify 降级 dry-run", file=__import__("sys").stderr)
-                self.dry_run = True
+            except (McpError, OSError) as e:
+                if self.client:
+                    self.client.close()
+                    self.client = None
+                raise McpError(f"engine MCP unavailable: {e}") from e
 
     # ---- 标签与元数据自动生成 ----
     @staticmethod
@@ -248,7 +269,7 @@ class AssetRegistry:
 
     def notify(self, outcome: AssetOutcome) -> None:
         """异步状态回调：素材就绪 / 获取失败 -> 通知场景生成 Agent。"""
-        callback = self.cfg.get("callback", outcome.reason) or ""
+        callback = self.cfg.get("callback", "") or ""
         status = "READY" if outcome.status == "ACCEPTED" else "FAILED"
         payload = {
             "asset_uri": outcome.asset_uri,

@@ -70,7 +70,8 @@ sculpt.setStrength(0.15); // 负值降低地形
 
 local session = editor.newSession();
 session.addFieldTool(sculpt);
-heightmapTargets.bind(session, target);
+local binding = heightmapTargets.bind(session, target);
+if (!binding.ok) throw binding.status.summary;
 session.activateTool("terrain-sculpt");
 
 // 视口把鼠标射线换算为高度图坐标；一次 Down..Up 自动合并成一条事务。
@@ -80,13 +81,17 @@ session.undo();
 session.redo();
 
 // HeightmapTarget 直接包装同一个 hm；revision 变化时原地刷新 GPU 网格。
-local mesh = heightmapTargets.newSmoothMesh(hm, 0.5, 3.2);
-if (target.getRevision() != lastRevision)
-    heightmapTargets.updateSmoothMesh(mesh, gfx, hm, 0.5, 3.2);
+local built = heightmapTargets.newSmoothMesh(hm, 0.5, 3.2);
+if (!built.ok) throw built.status.summary;
+local mesh = built.value;
+if (target.getRevision() != lastRevision) {
+    local refreshed = heightmapTargets.updateSmoothMesh(mesh, gfx, hm, 0.5, 3.2);
+    if (!refreshed.ok) throw refreshed.status.summary;
+}
 ```
 
-Target、kernel、falloff、operation 与 tool 之间是非拥有关系，项目需把它们保存在持久状态中。
-`heightmapTargets.applyBrush` 是简单脚本的兼容投影；定制编辑器应使用上面的组件和统一事务栈。
+脚本会话持有已绑定的 Target，Target 借用 `hm`。项目需保留高度场及工具使用的 kernel、falloff 和 operation。
+`heightmapTargets.applyBrush` 返回变更格数或诊断。上面的组件通过统一事务栈记录撤销步骤。
 
 ## 接口式工具会话（C++）
 
@@ -408,13 +413,14 @@ Emitter 混入预览。无论应用、步进或绘制失败，临时实体都会
 
 `DialogueGraphDomain` 提供 `dialogue.conversation` 图域。Line、Choice、Branch、Call、Command、
 Wait、End 是业务节点；Choice/Branch 的每个出口使用带稳定 ID 的 Route 节点保存选项文本或条件，
-避免把易丢失的业务数据塞进通用 Edge。编译阶段检查入口、Pin、路由结构、节点字段和参数，启用
-`dialogue` 时可由 `DialogueGraphRuntimeBuilder` 无损生成并再次验证 `ConversationDocument`。
+避免把易丢失的业务数据塞进通用 Edge。编译返回带图版本的定义或结构化诊断；每个节点有一个流输入，
+除 End 外还有一个流输出。启用 `dialogue` 后，`DialogueGraphRuntimeBuilder` 从同一份编译结果构建并再次
+验证对话文档，成功时将 `ConversationDocument` 的独占所有权交给调用方。
 
 `LocalizationDocument` 按稳定 key 保存 source/context 与各 locale 的翻译、voice asset、制作状态和
 实测时长。`analyze()` 汇总 translated/voiced/approved 覆盖率，并报告缺译、占位符不一致、缺语音、
 孤立时长等结构化诊断；snapshot/load 是确定且原子的。启用 `dialogue` 与 `audio` 时，
-`LocalizationVoiceAudition` 会先解析真实 Source，再交给 `DialogueVoice` 播放，解析失败不会改变文档。
+`LocalizationVoiceAudition` 会同步解析真实 Source，再交给 `DialogueVoice` 播放。若解析回调修改了原文档，本次试听返回冲突并保留先前播放。文档、语音服务和返回的音源仍由调用方拥有。
 
 ### Definition/Schema 资产
 
@@ -902,7 +908,7 @@ tint 及 2D 叠片表现参数。`SpriteStackBakeRuntime` 在 CPU 临时 generat
 `BiomeDocumentTarget` 把 Procgen 的 BiomeRules 变成稳定资产：Layer Inspector 编辑空间域引用、优先级
 和密度，子项 Inspector 编辑加权 prefab/model、缩放范围和随机朝向，exclusion 也使用空间 AssetRef。
 结构编辑、属性编辑和快照均可撤销且原子校验；`BiomeDocumentRuntime` 先解析所有空间资源并构建完整
-候选规则，成功后才发布。预览按文档 revision 拒绝过期请求，并以固定 seed 确定性生成 PointSet。
+候选规则，成功后才发布。解析回调改动文档或发布新一代规则时，本次发布或预览会拒绝使用过期数据。预览以固定 seed 确定性生成 PointSet；无图层文档生成空预览。已提交的编辑、撤销或重做保持成功，预览失败会附带警告并保留上一版点。
 启用 `biome_editor` 时，`eve.BiomeEditorModule().create(targetId)` 返回脚本拥有的
 `BiomeRulesEditor`：原生对象是规则文档、空间域、PointSet 预览和撤销事务的唯一事实源。
 `configureWorkspace` 安装 Layers / World Preview / Inspector / Assets（capability `biome.rules`）。

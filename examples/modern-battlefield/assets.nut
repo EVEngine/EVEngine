@@ -40,38 +40,42 @@ local function makeShape(x,y,z,sx,sy,sz,c,round=false,unlit=false) {
 export function shape(x,y,z,sx,sy,sz,c,round=false,unlit=false) {
     return makeShape(x,y,z,sx,sy,sz,c,round,unlit);
 }
+local builders = {
+    ["anti-tank-gun"] = buildAntiTankGun,
+    ["mortar"] = buildMortar,
+    ["howitzer"] = buildHowitzer,
+    ["heavy-howitzer"] = buildHeavyHowitzer,
+    ["self-propelled-artillery"] = buildSelfPropelledArtillery,
+    ["self-propelled-mortar"] = buildSelfPropelledMortar,
+    ["tank-destroyer"] = buildTankDestroyer,
+    ["armored-car"] = buildArmoredCar,
+    ["machine-gun"] = buildMachineGun,
+    ["helicopter"] = buildHelicopter,
+    ["attack-aircraft"] = buildAttackAircraft,
+    ["bomber"] = buildBomber,
+    ["medium-fighter"] = buildMediumFighter,
+    ["tank"] = buildTank,
+    ["wooden-crate"] = buildWoodenCrate,
+    ["hedgehog"] = buildHedgehog,
+    ["barbed-wire"] = buildBarbedWire,
+    ["concrete-post"] = buildConcretePost,
+    ["ammunition-box"] = buildAmmunitionBox,
+    ["medical-box"] = buildMedicalBox,
+    ["bunker"] = buildBunker,
+    ["machine-gun-position"] = buildMachineGunPosition,
+    ["artillery-position"] = buildArtilleryPosition,
+    ["sandbags"] = buildSandbags,
+};
 // Factory ids are documented in README.md. Unknown ids fail visibly.
 local function makeBattlefieldModel(kind,x,y,z) {
+    if (!(kind in builders)) throw "Unknown battlefield asset: "+kind;
     local a={kind=kind,x=x,y=y,z=z,yaw=0.0,turret=0.0,elevation=0.15,
         rotor=0.0,recoil=0.0,gunY=1.55,gunZ=0.0,barrel=2.6,
-        parts=[],armed=false,air=false};
-    if(kind=="anti-tank-gun") { local m=newWorkshop(a); buildAntiTankGun(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="mortar") { local m=newWorkshop(a); buildMortar(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="howitzer") { local m=newWorkshop(a); buildHowitzer(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="heavy-howitzer") { local m=newWorkshop(a); buildHeavyHowitzer(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="self-propelled-artillery") { local m=newWorkshop(a); buildSelfPropelledArtillery(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="self-propelled-mortar") { local m=newWorkshop(a); buildSelfPropelledMortar(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="tank-destroyer") { local m=newWorkshop(a); buildTankDestroyer(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="armored-car") { local m=newWorkshop(a); buildArmoredCar(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="machine-gun") { local m=newWorkshop(a); buildMachineGun(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="helicopter") { local m=newWorkshop(a); buildHelicopter(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="attack-aircraft") { local m=newWorkshop(a); buildAttackAircraft(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="bomber") { local m=newWorkshop(a); buildBomber(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="medium-fighter") { local m=newWorkshop(a); buildMediumFighter(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="tank") {
-        local m=newWorkshop(a); buildTank(m,a); a.rig <- m.finishModel(); return a;
-    }
-    if(kind=="wooden-crate") { local m=newWorkshop(a); buildWoodenCrate(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="hedgehog") { local m=newWorkshop(a); buildHedgehog(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="barbed-wire") { local m=newWorkshop(a); buildBarbedWire(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="concrete-post") { local m=newWorkshop(a); buildConcretePost(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="ammunition-box") { local m=newWorkshop(a); buildAmmunitionBox(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="medical-box") { local m=newWorkshop(a); buildMedicalBox(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="bunker") { local m=newWorkshop(a); buildBunker(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="machine-gun-position") { local m=newWorkshop(a); buildMachineGunPosition(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="artillery-position") { local m=newWorkshop(a); buildArtilleryPosition(m,a); a.rig <- m.finishModel(); return a; }
-    if(kind=="sandbags") { local m=newWorkshop(a); buildSandbags(m,a); a.rig <- m.finishModel(); return a; }
-    throw "Unknown battlefield asset: "+kind;
+        armed=false,air=false};
+    local workshop = newWorkshop(a);
+    builders[kind](workshop, a);
+    a.rig <- workshop.finishModel();
+    return a;
 }
 // Canonical factory name avoids collisions with engine binding names in static analysis.
 export function createBattlefieldModel(kind,x,y,z) { return makeBattlefieldModel(kind,x,y,z); }
@@ -79,22 +83,4 @@ export function createBattlefieldModel(kind,x,y,z) { return makeBattlefieldModel
 export function createAsset(kind,x,y,z) { return makeBattlefieldModel(kind,x,y,z); }
 // Body yaw -> independent turret yaw -> elevating/recoiling barrel.
 // No mesh regeneration, resource I/O or string-based engine lookup per frame.
-export function poseAsset(a) {
-    if("rig" in a) { poseDetailed(a); return; }
-    foreach(p in a.parts) {
-        local x=p.x,y=p.y,z=p.z, yaw=a.yaw, pitch=0.0, roll=p.roll;
-        if(p.joint=="turret"||p.joint=="barrel") {
-            yaw+=a.turret;
-            if(p.joint=="barrel") {
-                z-=a.recoil; y=a.gunY+z*sin(a.elevation);
-                z=z*cos(a.elevation)+a.gunZ; pitch=-a.elevation;
-            }
-            local xx=x*cos(a.turret)+z*sin(a.turret);
-            z=-x*sin(a.turret)+z*cos(a.turret); x=xx;
-        } else if(p.joint=="rotor") { y=1.3; z=-0.2; yaw+=a.rotor; }
-        else if(p.joint=="tail-rotor") { x=0.28; y=0.45; z=-1.9; pitch=a.rotor*1.7; }
-        p.e.setPosition((a.x+x*cos(a.yaw)+z*sin(a.yaw)).tofloat(),(a.y+y).tofloat(),
-            (a.z-x*sin(a.yaw)+z*cos(a.yaw)).tofloat());
-        p.e.setRotation(yaw.tofloat(),pitch.tofloat(),roll.tofloat());
-    }
-}
+export function poseAsset(a) { poseDetailed(a); }

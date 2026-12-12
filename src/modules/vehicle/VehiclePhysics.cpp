@@ -97,7 +97,7 @@ void shipMove2D(VehicleEntity& v, eve::physics::Body* b, float dt) {
     mo->x   = b->getX();
     mo->y   = b->getY();
 
-    const float speedFactor = std::clamp(std::fabs(mo->speed) / def->maxSpeed, 0.f, 1.f);
+    const float speedFactor = def->maxSpeed > 0.f ? std::clamp(std::fabs(mo->speed) / def->maxSpeed, 0.f, 1.f) : 0.f;
     mo->heading = normalizeDeg(mo->heading + in->steer * def->turnRate * (0.35f + 0.65f * speedFactor) * dt);
 
     float target = in->throttle * def->maxSpeed;
@@ -119,7 +119,7 @@ void shipMove3D(VehicleEntity& v, eve::physics::Body3D* b, float dt) {
     mo->x   = b->getX();
     mo->y   = b->getZ();
 
-    const float speedFactor = std::clamp(std::fabs(mo->speed) / def->maxSpeed, 0.f, 1.f);
+    const float speedFactor = def->maxSpeed > 0.f ? std::clamp(std::fabs(mo->speed) / def->maxSpeed, 0.f, 1.f) : 0.f;
     mo->heading = normalizeDeg(mo->heading + in->steer * def->turnRate * (0.35f + 0.65f * speedFactor) * dt);
 
     float target = in->throttle * def->maxSpeed;

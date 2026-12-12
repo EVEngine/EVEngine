@@ -9,7 +9,8 @@ if (!("litSpots" in getroottable())) litSpots <- [];
 if (!("litObjects" in getroottable())) litObjects <- [];
 if (!("litEmitters" in getroottable())) litEmitters <- [];
 if (!("litEmitterLights" in getroottable())) litEmitterLights <- [];
-if (!("litEmitterColors" in getroottable())) litEmitterColors <- [];
+local litBoxMesh = null;
+local litSphereMesh = null;
 if (!("litVolume" in getroottable())) litVolume <- null;
 if (!("litTime" in getroottable())) litTime <- 0.0;
 if (!("litUiBuilt" in getroottable())) litUiBuilt <- false;
@@ -22,12 +23,12 @@ if (!("litRayTracingOn" in getroottable())) litRayTracingOn <- false;
 if (!("litHwRtAvailable" in getroottable())) litHwRtAvailable <- false;
 if (!("litRtModeLabel" in getroottable())) litRtModeLabel <- "off";
 if (!("litFrame" in getroottable())) litFrame <- 0;
-if (!("litScreenshotSaved" in getroottable())) litScreenshotSaved <- false;
+local litCaptureAttempted = false;
 if (!("litVolRebuildAccum" in getroottable())) litVolRebuildAccum <- 0.0;
 
 function makeBox(x, y, z, sx, sy, sz, r, g, b, metallic, roughness, castShadow, receiveShadow) {
     local o = eve.Renderable3D();
-    o.setMesh(gfx.newMeshCube(1.0));
+    o.setMesh(litBoxMesh);
     o.setPosition(x, y, z);
     o.setScale(sx, sy, sz);
     o.setTint(r, g, b, 1.0);
@@ -41,7 +42,7 @@ function makeBox(x, y, z, sx, sy, sz, r, g, b, metallic, roughness, castShadow, 
 
 function makeSphere(x, y, z, scale, r, g, b, metallic, roughness, castShadow, receiveShadow) {
     local o = eve.Renderable3D();
-    o.setMesh(gfx.newMeshSphere(40, 24));
+    o.setMesh(litSphereMesh);
     o.setPosition(x, y, z);
     o.setScale(scale, scale, scale);
     o.setTint(r, g, b, 1.0);
@@ -58,7 +59,6 @@ function makeEmitter(x, y, z, r, g, b, intensity, radius) {
     // bloom provide the emissive look when on.
     local glow = makeSphere(x, y, z, 0.42, r, g, b, 0.12, 0.35, false, true);
     litEmitters.append(glow);
-    litEmitterColors.append([r, g, b]);
 
     local light = eve.Light3D();
     light.setType("point");
@@ -102,7 +102,6 @@ function applyAmbient() {
 }
 
 function applyDirectional() {
-    if (litSun == null) return;
     litSun.setEnabled(litDirectionalOn);
     // Soft fill when the sun is on; zeroed when the demo isolates other lights.
     if (litDirectionalOn)
@@ -114,24 +113,12 @@ function applyDirectional() {
 function applyEmitters() {
     foreach (light in litEmitterLights)
         light.setEnabled(litEmittersOn);
-    for (local i = 0; i < litEmitters.len(); ++i) {
-        local mesh = litEmitters[i];
-        local c = litEmitterColors[i];
-        // Always keep the authored albedo. Glow is the point light + bloom, not
-        // a near-black stub mesh when the toggle is off.
-        mesh.setTint(c[0], c[1], c[2], 1.0);
-        if (litEmittersOn) {
-            mesh.setMetallic(0.05);
-            mesh.setRoughness(0.18);
-            mesh.setReceiveShadow(true);
-            mesh.setCastShadow(false);
-        } else {
-            mesh.setMetallic(0.12);
-            mesh.setRoughness(0.45);
-            mesh.setReceiveShadow(true);
-            mesh.setCastShadow(true);
-        }
+    foreach (mesh in litEmitters) {
+        mesh.setMetallic(litEmittersOn ? 0.05 : 0.12);
+        mesh.setRoughness(litEmittersOn ? 0.18 : 0.45);
+        mesh.setCastShadow(!litEmittersOn);
     }
+    applyBloom();
 }
 
 function applySpots() {
@@ -140,22 +127,20 @@ function applySpots() {
 }
 
 function syncVolumeCamera() {
-    if (litVolume == null || litCamera == null) return;
     litVolume.setCamera(
         litCamera.getEyeX(), litCamera.getEyeY(), litCamera.getEyeZ(),
         litCamera.getTargetX(), litCamera.getTargetY(), litCamera.getTargetZ(),
         0.0, 1.0, 0.0,
-        litCamera.getFov(), 1280.0 / 720.0, 0.1, 80.0);
+        litCamera.getFov(), gfx.getWidth().tofloat() / gfx.getHeight(), 0.1, 80.0);
 }
 
 function rebuildVolumetricMedia() {
-    if (litVolume == null) return;
+    if (!litVolumetricOn) return;
     syncVolumeCamera();
-    litVolume.configureFroxelGrid(64, 36, 24, 0.1, 48.0);
     litVolume.clearFroxelGrid();
     // Dusty medium: dense enough for colored spot shafts without washing the stage.
     litVolume.injectFroxelHeightFog(
-        litVolumetricOn ? 0.012 : 0.0,
+        0.012,
         0.62, 0.70, 0.82,
         -0.5, 0.10,
         -1.0, 7.0);
@@ -164,9 +149,13 @@ function rebuildVolumetricMedia() {
         -10.0, -1.0, -8.0,
         10.0, 8.0, 10.0,
         8);
-    if (!integ.ok)
-        print("lighting-showcase: integrateFroxelFromSceneLights failed: " + integ.error + "\n");
+    if (!integ.ok) throw "lighting-showcase: " + integ.status.summary;
     litVolume.uploadFroxel(gfx);
+}
+
+function applyBloom() {
+    local intensity = litRayTracingOn ? 0.08 : (litVolumetricOn ? 0.22 : 0.28);
+    litCamera.setBloom(litEmittersOn ? intensity : 0.0, litRayTracingOn ? 1.25 : 1.05);
 }
 
 function updateRotatingSpots() {
@@ -213,15 +202,14 @@ function configureRenderFeatures() {
             litRtModeLabel = "reflectionChain (portable)";
         }
         litCamera.setExposure(litVolumetricOn ? -1.6 : -1.2);
-        litCamera.setBloom(0.08, 1.25);
     } else {
         rc.disable("rtx");
         rc.disable("reflectionChain");
         litRtModeLabel = "off";
         // Volumetric shafts add in-scatter; keep exposure lower so cones stay readable.
         litCamera.setExposure(litVolumetricOn ? -1.0 : -0.6);
-        litCamera.setBloom(litVolumetricOn ? 0.22 : 0.28, 1.05);
     }
+    applyBloom();
     rc.compile();
     refreshHud();
 }
@@ -253,7 +241,8 @@ function buildScene() {
     litObjects.clear();
     litEmitters.clear();
     litEmitterLights.clear();
-    litEmitterColors.clear();
+    litBoxMesh = gfx.newMeshCube(1.0);
+    litSphereMesh = gfx.newMeshSphere(40, 24);
 
     // Slightly darker stage so warm/cool spot cones and froxel shafts read clearly.
     makeBox(0.0, -0.12, -0.4, 16.0, 0.16, 12.0, 0.12, 0.13, 0.15, 0.06, 0.92, false, true);
@@ -280,12 +269,12 @@ function buildScene() {
 eve_init = function() {
     gfx.setBackgroundColor(0.04, 0.05, 0.08, 1.0);
 
-    local rtProbe = eve.RayTracing();
-    litHwRtAvailable = rtProbe != null && rtProbe.isAvailable();
+    litHwRtAvailable = has_module("rayTracing") && rayTracing.isAvailable();
 
     litCamera = eve.Camera3D();
     litCamera.setUp(0.0, 1.0, 0.0);
     litCamera.setFov(46.0);
+    litCamera.setClipPlanes(0.1, 80.0);
     litCamera.setExposure(-1.0);
     litCamera.setBloom(0.28, 1.05);
     litCamera.setActive(true);
@@ -324,6 +313,7 @@ eve_init = function() {
     litVolume = gfx.newVolumetric();
     litVolume.setMode("froxel");
     litVolume.setQuality("medium");
+    litVolume.configureFroxelGrid(64, 36, 24, 0.1, 48.0);
 
     buildScene();
     applyEmitters();
@@ -340,7 +330,7 @@ eve_init = function() {
         ui.text("", "rt");
         ui.text("", "hint");
         ui.end();
-        ui.mountBuildAs("lighting-hud");
+        if (!ui.mountBuildAs("lighting-hud")) throw "Could not mount lighting controls";
         ui.select("lighting-hud");
         ui.setHostOverlay(true);
         ui.setHostPos(16.0, 14.0, 0.0, 0.0);
@@ -422,8 +412,11 @@ eve_render = function() {
 
     ui.beginFrameAndRender();
     litFrame += 1;
-    if (!litScreenshotSaved && litFrame > 48 && gfx.saveFramePng("lighting-showcase.png")) {
-        litScreenshotSaved = true;
-        print("lighting-showcase: saved lighting-showcase.png\n");
+    if (!litCaptureAttempted && litFrame > 48) {
+        litCaptureAttempted = true;
+        if (gfx.saveFramePng("lighting-showcase.png"))
+            print("lighting-showcase: saved lighting-showcase.png\n");
+        else
+            print("lighting-showcase: could not save screenshot\n");
     }
 };

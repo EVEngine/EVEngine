@@ -1,6 +1,6 @@
 # Map Fog（大地图迷雾）
 
-演示 `gfx.newMapFog()`：双层反向滚动云贴图 + RGBA mask 桥接（R 解锁 / G 选中闪烁 / B 溶解），并带投影 pass。
+演示 `gfx.newMapFog()`：双层反向滚动云贴图与 RGBA 掩码（R 逐步揭示 / G 选中闪烁 / B 溶解）。示例关闭雾的投影。
 
 ```bash
 make run/linux-debug GAME=examples/map-fog
@@ -11,7 +11,7 @@ eve run examples/map-fog
 操作：
 
 - 左键：选中迷雾格
-- Space：解锁（数据立刻写入 R，B 通道播溶解）
+- Space：立即解锁格子数据，R 和 B 通道同步播放揭示与溶解
 - R：重置迷雾
 - `[` / `]`：调整雾透明度
 

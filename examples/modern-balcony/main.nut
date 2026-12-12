@@ -1,9 +1,9 @@
 // Fixed architecture is compiled from scad/balcony.scad. All owners live in scene.
 persist scene = { objects=[], models=[], plants=[], cats=[], lights=[], sky=null,
-    camera=null, time=0.0, paused=false, orbit=0.0, rt=null, hwRT=false, reflection=true, natureMaterials=[], treeVariants=[], groundY=-3.0, clouds=null };
+    camera=null, time=0.0, paused=false, orbit=0.0, rt=null, rtAvailable=false, reflection=true, natureMaterials=[], treeVariants=[], groundY=-3.0, clouds=null };
 
 function checked(result, context) {
-    if (!result.ok) throw context + ": " + ("error" in result ? result.error : result.diagnostics[0].message);
+    if (!result.ok) throw context + ": " + result.status.summary;
     return "value" in result ? result.value : null;
 }
 function keepMesh(mesh,x,y,z,sx,sy,sz,color,roughness=0.75,metallic=0.0) {
@@ -17,20 +17,18 @@ function keepMesh(mesh,x,y,z,sx,sy,sz,color,roughness=0.75,metallic=0.0) {
 function architecture(name,color,roughness,metallic=0.0) {
     local model=model3d.newModelDataFromFile("assets/architecture/"+name+".obj");
     scene.models.push(model);
+    local glass=name=="glass";
+    local surface=gfx.newMaterial(); surface.setShadingModel("pbr");
+    surface.setTint(color[0],color[1],color[2],glass ? 0.16 : 1.0);
+    surface.setRoughness(roughness); surface.setMetallic(metallic);
+    surface.setCastShadow(!glass); surface.setReceiveShadow(true);
+    if(glass) {
+        surface.setSurfaceMode("transparent"); surface.setBlendMode("alpha");
+        surface.setDepthWrite(false);
+    }
     for(local i=0;i<model.getMeshCount();++i) {
         local o=model3d.createRenderable(gfx,model,i);
-        o.setTint(color[0],color[1],color[2],name=="glass" ? 0.16 : 1.0);
-        o.setRoughness(roughness); o.setMetallic(metallic);
-        o.setCastShadow(name!="glass"); o.setReceiveShadow(true);
-        local surface=gfx.newMaterial(); surface.setShadingModel("pbr");
-        surface.setTint(color[0],color[1],color[2],1.0);
-        surface.setRoughness(roughness); surface.setMetallic(metallic);
-        surface.setCastShadow(name!="glass"); surface.setReceiveShadow(true); o.setMaterial(surface);
-        if(name=="glass") {
-            local m=gfx.newMaterial(); m.setShadingModel("pbr");
-            m.setTint(color[0],color[1],color[2],0.16); m.setSurfaceMode("transparent"); m.setBlendMode("alpha");
-            m.setDepthWrite(false); m.setRoughness(0.08); m.setMetallic(0.15); o.setMaterial(m);
-        }
+        o.setMaterial(surface); o.setCastShadow(!glass); o.setReceiveShadow(true);
         scene.objects.push(o);
     }
 }
@@ -106,8 +104,7 @@ function gardenEnvironment() {
         }
     }
 }
-function leafPlant(x,y,z,scale,seed,purple=false) {
-    local leafMesh=gfx.newMeshSphere(7,4);
+function leafPlant(leafMesh,x,y,z,scale,seed,purple=false) {
     for(local i=0;i<14;++i) {
         local a=i*2.39996+seed;
         local r=scale*(0.15+0.035*i);
@@ -171,7 +168,7 @@ function cameraView() {
 function reflections() {
     local rc=gfx.getRenderControl();
     rc.disable("rtx"); rc.disable("reflectionChain");
-    if(scene.reflection) rc.enable(scene.hwRT ? "rtx" : "reflectionChain");
+    if(scene.reflection) rc.enable(scene.rtAvailable ? "rtx" : "reflectionChain");
     rc.compile();
 }
 eve_init <- function() {
@@ -193,7 +190,7 @@ eve_init <- function() {
     gfx.setShadowSchemeDirectionalEnabled(true);
     local rc=gfx.getRenderControl(); rc.enable("shadow"); rc.enable("gbuffer");
     rc.setPostProcessQuality("high");
-    scene.rt=eve.RayTracing(); scene.hwRT=scene.rt.isAvailable(); reflections();
+    scene.rt=eve.RayTracing(); scene.rtAvailable=scene.rt.isAvailable(); reflections();
     architecture("stone",[0.72,0.70,0.64],0.86);
     architecture("wood",[0.38,0.24,0.13],0.66);
     architecture("metal",[0.16,0.19,0.20],0.25,0.85);
@@ -203,9 +200,10 @@ eve_init <- function() {
     architecture("soil",[0.08,0.055,0.035],1.0);
     treeAt(-3.05,0.77,-2.15,1.9,0.65,42);
     treeAt(3.05,0.62,-2.15,1.7,0.7,73);
-    for(local i=0;i<9;++i) leafPlant(-3.3+i*0.8,0.49,-2.68,0.65,31+i,i%3==0);
-    leafPlant(3.0,0.54,1.6,0.9,14); leafPlant(-3.2,0.43,1.7,0.65,15);
-    leafPlant(0.75,0.9,-0.3,0.22,16);
+    local leafMesh=gfx.newMeshSphere(7,4);
+    for(local i=0;i<9;++i) leafPlant(leafMesh,-3.3+i*0.8,0.49,-2.68,0.65,31+i,i%3==0);
+    leafPlant(leafMesh,3.0,0.54,1.6,0.9,14); leafPlant(leafMesh,-3.2,0.43,1.7,0.65,15);
+    leafPlant(leafMesh,0.75,0.9,-0.3,0.22,16);
     gardenEnvironment();
     local cube=gfx.newMeshCube(1.0); local cylinder=gfx.newMeshCylinder(24,1,true);
     // Woven rug, books, glazed cups, cushions, watering can and cat bowls.
@@ -218,9 +216,10 @@ eve_init <- function() {
     keepMesh(cylinder,0.48,0.83,0.0,0.07,0.07,0.07,[0.33,0.51,0.47]);
     keepMesh(cylinder,3.12,0.22,0.65,0.17,0.22,0.17,[0.23,0.35,0.31]);
     for(local i=0;i<2;++i) keepMesh(cylinder,-3.2+i*0.42,0.065,0.2,0.16,0.06,0.16,[0.50,0.57,0.57],0.2,0.65);
+    local bulbMesh=gfx.newMeshSphere(10,6);
     for(local i=0;i<9;++i) {
         local x=-3.2+i*0.8; local y=2.9-0.35*sin(i*0.3927);
-        keepMesh(gfx.newMeshSphere(10,6),x,y,-2.6,0.055,0.075,0.055,[1.0,0.75,0.35]);
+        keepMesh(bulbMesh,x,y,-2.6,0.055,0.075,0.055,[1.0,0.75,0.35]);
         if(i%3==0) { local l=eve.Light3D(); l.setType("point"); l.setPosition(x,y,-2.6);
             l.setColor(1.0,0.69,0.35,0.5); l.setRadius(2.0); scene.lights.push(l); }
     }
@@ -228,11 +227,11 @@ eve_init <- function() {
     addCat("assets/cats/tuxedo.gltf","IdleSit",0.55,1.7,0.64,-1.1,false);
     ui.beginBuild(); ui.beginWindow("TERRACE / Afternoon garden","root");
     ui.text("A quiet afternoon. Two curious companions.","subtitle");
-    ui.text(scene.hwRT ? "Ray tracing / Vulkan KHR" : "Portable reflections / RT unavailable","rt");
+    ui.text(scene.rtAvailable ? "Ray tracing / Vulkan KHR" : "Portable reflections / RT unavailable","rt");
     ui.text("Left / Right: orbit    R: reset    Space: pause life    F: reflections","keys");
     ui.end(); ui.mountBuildAs("balcony-hud"); ui.select("balcony-hud");
     ui.setHostOverlay(true); ui.setHostPos(24.0,22.0,0.0,0.0);
-    print("modern-balcony: ready; RT hardware="+scene.hwRT+"\n");
+    print("modern-balcony: ready; Vulkan KHR ray tracing available="+scene.rtAvailable+"\n");
 };
 eve_update <- function(dt) {
     if(key_just_pressed("space")) scene.paused=!scene.paused;
@@ -240,12 +239,12 @@ eve_update <- function(dt) {
     if(key_just_pressed("left")) { scene.orbit-=0.15; cameraView(); }
     if(key_just_pressed("right")) { scene.orbit+=0.15; cameraView(); }
     if(key_just_pressed("r")) { scene.orbit=0.0; cameraView(); }
+    scene.clouds.setCamera(scene.camera.getEyeX(),scene.camera.getEyeY(),scene.camera.getEyeZ(),
+        scene.camera.getTargetX(),scene.camera.getTargetY(),scene.camera.getTargetZ(),
+        0.0,1.0,0.0,scene.camera.getFov(),gfx.getWidth().tofloat()/gfx.getHeight(),0.1,500.0);
     if(scene.paused) return;
     scene.time+=dt;
     checked(scene.sky.advanceSeconds(dt),"sky advance");
-    scene.clouds.setCamera(scene.camera.getEyeX(),scene.camera.getEyeY(),scene.camera.getEyeZ(),
-        scene.camera.getTargetX(),scene.camera.getTargetY(),scene.camera.getTargetZ(),
-        0.0,1.0,0.0,scene.camera.getFov(),1.6,0.1,500.0);
     scene.clouds.setLightDirection(-0.5,0.8,0.4); scene.clouds.setCloudLightColor(1.0,0.96,0.88);
     scene.clouds.setTime(scene.time*0.1);
     foreach(p in scene.plants) p.object.setPosition(p.x+sin(scene.time*0.8+p.phase)*0.012,p.y,p.z);

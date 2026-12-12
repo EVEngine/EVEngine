@@ -23,7 +23,6 @@ from .protocol import (
     BatchResponse,
     SceneInput,
     SceneResult,
-    as_dict,
 )
 from .rules import evaluate
 
@@ -55,27 +54,21 @@ def protocol() -> JSONResponse:
     return JSONResponse(
         content={
             "version": DEFAULT_PROTOCOL_VERSION,
-            "request_schema": as_dict(BatchRequest.model_json_schema()),
-            "result_schema": as_dict(SceneResult.model_json_schema()),
+            "request_schema": BatchRequest.model_json_schema(),
+            "result_schema": SceneResult.model_json_schema(),
         }
     )
 
 
 def _screen_scene(scene: SceneInput) -> SceneResult:
     """Screen one scene: run the VLM, then apply deterministic business rules."""
-    from .protocol import ModelResult, ProblemRegion, error_result, ok_result
+    from .protocol import ModelResult, error_result, ok_result
 
     try:
         perceived = _backend.generate(scene)
+        model_result = ModelResult.model_validate(perceived)
     except Exception as exc:  # noqa: BLE001
         return error_result(scene.id, f"inference failed: {exc}")
-
-    model_result = ModelResult(
-        risk_score=perceived["risk_score"],
-        has_problem=perceived["has_problem"],
-        problem_regions=[ProblemRegion(**r) for r in perceived["problem_regions"]],
-        need_high_precision_review=perceived["need_high_precision_review"],
-    )
 
     # Deterministic business rules on top of model perception.
     outcome = evaluate(

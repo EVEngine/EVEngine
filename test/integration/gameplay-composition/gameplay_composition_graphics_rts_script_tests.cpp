@@ -36,6 +36,7 @@
   ],
   "cases": {
     "module-composition": [
+      "rts.gameplaySubmissionRejectsMissingCoordinateWithoutPublishing",
       "rts.scriptAIReplenishesWorkersBuildsArmyAndRestoresDeterministicIdentitySequence",
       "rts.scriptAbilityLoadsCanonicalDefinitionDebitsAndSettlesChannelDamage",
       "rts.scriptBuildingSaleRefundsQueuesEvacuatesGarrisonAndRestoresThroughCheckpoint",
@@ -43,6 +44,7 @@
       "rts.scriptCheckpointRestoresRootsEconomyAndTimelineTogether",
       "rts.scriptCommandLogReplaysConstructionCancellationAndBuildingSale",
       "rts.scriptCommandLogSchedulesStableCommandsAtExactFixedTicks",
+      "rts.scriptConfigurationFailurePreservesGridAndReplay",
       "rts.scriptConstructionAtomicallyPaysBuildsAndCompletesCanonicalOrder",
       "rts.scriptConstructionCancellationRefundsProgressAndRestoresThroughCheckpoint",
       "rts.scriptFogUsesCanonicalFovAndProjectsStableLastKnownContacts",
@@ -172,6 +174,7 @@
 #include "zeroerr/assert.h"
 
 #include <array>
+#include <limits>
 #include "PathBesideSource.h"
 #include "RtsCompositionFixtures.h"
 #include "rts/RTS.h"
@@ -203,6 +206,35 @@ TEST_CASE("rts.sandboxScriptCompilesThroughEveScriptFrontend") {
     REQUIRE(compiled);
 }
 
+TEST_CASE("rts.scriptMatchResolutionPreservesDiagnosticsAndOwnership") {
+    ecs::Table       world;
+    ecs::ScopedTable guard(world);
+    ssq::VM          vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+
+    vm.run(vm.compileSource(R"(
+        result <- "fail";
+        local sim = eve.RTS();
+        local other = eve.RTS();
+        local id = "00000000-0000-7000-8000-00000000fc03";
+        local malformed = sim.inspectMatch("invalid");
+        local missing = sim.configureMatch(id, "annihilation", "", 0.0);
+        local created = sim.newMatch(id);
+        local foreign = other.inspectMatch(id);
+        local configured = sim.configureMatch(id, "annihilation", "", 0.0);
+        local inspected = sim.inspectMatch(id);
+        if (!malformed.ok && malformed.diagnostics[0].code == "invalid_argument" &&
+            malformed.diagnostics[0].path == "match" &&
+            !missing.ok && missing.diagnostics[0].code == "not_found" &&
+            missing.diagnostics[0].path == "match" &&
+            !foreign.ok && foreign.diagnostics[0].code == "not_found" &&
+            created.ok && configured.ok && inspected.ok && sim.matchCount() == 1)
+            result = "ok";
+    )"));
+
+    REQUIRE(vm.find("result").toString() == std::string("ok"));
+}
+
 TEST_CASE("rts.scriptFogQueriesResolveCreatedFactionIdentity") {
     ecs::Table       world;
     ecs::ScopedTable guard(world);
@@ -222,6 +254,66 @@ TEST_CASE("rts.scriptFogQueriesResolveCreatedFactionIdentity") {
     )"));
 
     CHECK_EQ(vm.find("result").toString(), std::string("ok"));
+}
+
+TEST_CASE("rts.scriptCommandBindingsRejectMalformedArgumentsWithoutQueuing") {
+    ecs::Table       world;
+    ecs::ScopedTable guard(world);
+    ssq::VM          vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+
+    vm.run(vm.compileSource(R"(
+        result <- "fail";
+        local sim = eve.RTS();
+        local subject = "00000000-0000-7000-8000-00000000fc04";
+        local configured = sim.configureScriptWorld(4, 4, 1.0, 0.0, 0.0);
+        local before = sim.exportScriptCommandLog();
+        local malformed = sim.queueScriptConstructionCommand(1, "invalid", "invalid", subject, "building:depot", 0.0, 0.0);
+        local badResult = sim.queueScriptProductionCommand(1, subject, "invalid", "unit:worker", 1);
+        local after = sim.exportScriptCommandLog();
+        local valid = sim.queueScriptProductionCommand(1, subject, subject, "unit:worker", 1);
+        if (configured.ok && before.ok && after.ok && before.value == after.value &&
+            !malformed.ok && malformed.diagnostics[0].path == "faction" &&
+            !badResult.ok && badResult.diagnostics[0].path == "unitSubject" && valid.ok)
+            result = "ok";
+    )"));
+
+    REQUIRE_EQ(vm.find("result").toString(), std::string("ok"));
+}
+
+TEST_CASE("rts.gameplaySubmissionRejectsMissingCoordinateWithoutPublishing") {
+    ecs::Table       world;
+    ecs::ScopedTable guard(world);
+    eve::rts::RTS    rts;
+    const auto       playerId = subject("00000000-0000-7000-8000-00000000fc05");
+    const auto       unitId   = subject("00000000-0000-7000-8000-00000000fc06");
+    auto             player   = rts.newPlayer(playerId);
+    auto             unit     = rts.newUnit(unitId);
+    REQUIRE(player.ok());
+    REQUIRE(unit.ok());
+    player.value()->selection()->units.push_back(ecs::handle_of(unit.value()));
+
+    eve::GameplaySession session;
+    session.controlledSubjects = {playerId};
+    auto before                = rts.observeGameplay(session, playerId);
+    REQUIRE(before.ok());
+    eve::GameplayCommand command;
+    command.id               = "move";
+    command.action           = eve::LogicalId::parse("rts:move").value();
+    command.subject          = unitId;
+    command.observedTick     = before.value().tick;
+    command.expectedRevision = before.value().revision;
+    command.parameters       = eve::Value(eve::Value::Object{{"y", 1}});
+    auto rejected            = rts.submitGameplay(session, playerId, command);
+    REQUIRE(!rejected.ok());
+    REQUIRE(unit.value()->orders()->values.empty());
+    auto events = rts.gameplayEvents(session, playerId, 0);
+    REQUIRE(events.ok());
+    REQUIRE(events.value().empty());
+
+    command.parameters = eve::Value(eve::Value::Object{{"x", 2}, {"y", 1}});
+    REQUIRE(rts.submitGameplay(session, playerId, command).ok());
+    REQUIRE(!unit.value()->orders()->values.empty());
 }
 
 TEST_CASE("rts.scriptFacadeKeepsFactionIdentityAcrossFrameCallbacks") {
@@ -863,6 +955,39 @@ TEST_CASE("rts.scriptCommandLogSchedulesStableCommandsAtExactFixedTicks") {
     past.tick                       = eve::SimulationTick{2};
     CHECK(!rts.queueScriptCommand(std::move(past)).ok());
     CHECK(!rts.importScriptCommandLog(exported.value(), true).ok());
+}
+
+TEST_CASE("rts.scriptConfigurationFailurePreservesGridAndReplay") {
+    ecs::Table       world;
+    ecs::ScopedTable guard(world);
+    eve::rts::RTS    rts;
+    REQUIRE(rts.configureScriptWorld(4, 4, 1.0f).ok());
+    REQUIRE(rts.setScriptTerrainElevation(3, 3, 2.0f).ok());
+    auto unit = rts.newUnit(subject("00000000-0000-7000-8000-00000000fc07"));
+    REQUIRE(unit.ok());
+    REQUIRE(rts.stepScript(0.1).ok());
+
+    eve::rts::RTSReplayCommand replay;
+    replay.tick           = eve::SimulationTick{2};
+    replay.units          = {unit.value()->identity()->subject};
+    replay.command.kind   = OrderKind::Move;
+    replay.command.target = {2.0f, 0.0f};
+    REQUIRE(rts.queueScriptCommand(replay).ok());
+    auto before = rts.exportScriptCommandLog();
+    REQUIRE(before.ok());
+
+    REQUIRE(!rts.configureScriptWorld(1, 1, (std::numeric_limits<float>::max)()).ok());
+    REQUIRE(!rts.configureScriptWorld(50000, 50000, 1.0f).ok());
+    const auto terrain = rts.scriptTerrainElevation(3, 3);
+    REQUIRE(terrain.ok());
+    REQUIRE_EQ(terrain.value(), 2.0f);
+    REQUIRE_EQ(rts.scriptTick(), std::uint64_t{1});
+    auto after = rts.exportScriptCommandLog();
+    REQUIRE(after.ok());
+    REQUIRE_EQ(after.value(), before.value());
+    REQUIRE(rts.stepScript(0.1).ok());
+    REQUIRE_EQ(rts.scriptTick(), std::uint64_t{2});
+    REQUIRE(!unit.value()->orders()->values.empty());
 }
 
 TEST_CASE("rts.scriptCommandLogReplaysConstructionCancellationAndBuildingSale") {
@@ -1560,20 +1685,54 @@ using namespace eve::scene_editing;
 
 struct Commands final : IEditingCommandRegistry {
     std::map<std::string, EditingCommandPlanner> planners;
-    Result<void> registerPlannedCommand(EditingCommandDescriptor descriptor, EditingCommandPlanner planner) override {
-        planners.emplace(descriptor.id.value(), std::move(planner));
-        return applied<void>();
+    Result<void> registerPlannedCommand(EditingCommandDescriptor descriptor, EditingCommandPlanner planner,
+                                        std::uint64_t* issuedGeneration = nullptr) override {
+        const auto id = descriptor.id.value();
+        if (planners.contains(id))
+            return eve::editing::failed<void>(eve::editing::Status::Conflict, RuleId("test.registration.duplicate"),
+                                              "Duplicate command");
+        planners.emplace(id, std::move(planner));
+        identities.emplace(id, std::pair{std::move(descriptor.ownerModule), nextGeneration});
+        if (issuedGeneration) *issuedGeneration = nextGeneration;
+        ++nextGeneration;
+        return eve::editing::Result<void>::success();
     }
-    Result<std::size_t> unregisterOwner(const std::string&) override {
-        const auto count = planners.size();
-        planners.clear();
-        return applied<std::size_t>(count);
+
+    std::weak_ptr<void>        lifetime() const override { return lifetime_; }
+    eve::editing::Result<void> unregisterPlannedCommand(
+        const eve::editing::CommandId& id, const std::string& owner,
+        std::optional<std::uint64_t> expectedGeneration = std::nullopt) override {
+        const auto found = identities.find(id.value());
+        if (found != identities.end() && found->second.first == owner &&
+            (!expectedGeneration || found->second.second == *expectedGeneration)) {
+            planners.erase(found->first);
+            identities.erase(found);
+        }
+        return eve::editing::Result<void>::success();
+    }
+
+    Result<std::size_t> unregisterOwner(const std::string& owner) override {
+        std::size_t removed = 0;
+        for (auto it = identities.begin(); it != identities.end();) {
+            if (it->second.first != owner) {
+                ++it;
+                continue;
+            }
+            planners.erase(it->first);
+            it = identities.erase(it);
+            ++removed;
+        }
+        return eve::editing::Result<std::size_t>::success(removed);
     }
     Result<CommandPlan> plan(IEditableTarget& target, const std::string& command, Value payload) {
         CommandRequest request;
         request.payload = std::move(payload);
         return planners.at(command)(target, request);
     }
+
+    std::shared_ptr<void>                                        lifetime_ = std::make_shared<int>(0);
+    std::map<std::string, std::pair<std::string, std::uint64_t>> identities;
+    std::uint64_t                                                nextGeneration = 1;
 };
 
 TEST_CASE("scene.editing.commands_hierarchy_plans_are_reversible_and_backend_neutral") {
@@ -1635,6 +1794,25 @@ TEST_CASE("scene.editing.snapshot_restore_is_validated_atomic_and_reversible") {
     (*objects.front().getIf<Value::Object>())["parent"] = "root";
     REQUIRE(!target.makeRestore(invalid).ok());
     REQUIRE_EQ(editorValueToJson(before), editorValueToJson(target.snapshotValue()));
+
+    auto operation = target.makeSetTransform(ObjectId("root"), {});
+    REQUIRE(operation.ok());
+    auto  direct        = operation.value();
+    auto& transform     = *direct.payload.getIf<Value::Object>()->at("transform").getIf<Value::Object>();
+    transform["x"]      = std::int64_t{3};
+    transform["scaleX"] = std::int64_t{2};
+    REQUIRE(target.applyDomainOperation(direct).ok());
+    auto applied = target.readTransform(ObjectId("root"));
+    REQUIRE(applied.ok());
+    CHECK_EQ(applied.value().x, 3.0);
+    CHECK_EQ(applied.value().scaleX, 2.0);
+
+    auto  badCreate = create.value();
+    auto& object    = *badCreate.payload.getIf<Value::Object>();
+    object["id"]    = "unnamed";
+    object["name"]  = "";
+    CHECK(!target.applyDomainOperation(badCreate).ok());
+    CHECK(!target.sceneObject(ObjectId("unnamed")).ok());
 }
 }  // namespace
 }  // namespace test_scene_editing_commands
@@ -4309,6 +4487,7 @@ TEST_CASE("softbody.volume.pinsAndWorldCollision") {
     REQUIRE(ground != nullptr);
     ground->newBoxShape(6.f, 1.f, 6.f);
     body->setCollideWorld(&world);
+    REQUIRE_EQ(body->getCollideWorld(), &world);
     body->setParticleRadius(0.12f);
     body->setDeformationResistance(0.8f);
     body->pin(24);
@@ -4325,6 +4504,10 @@ TEST_CASE("softbody.volume.pinsAndWorldCollision") {
         REQUIRE(std::isfinite(body->getParticleZ(i)));
         REQUIRE_GE(body->getParticleY(i), -0.2f);
     }
+    world.destroy();
+    REQUIRE(body->getCollideWorld() == nullptr);
+    body->update(1.f / 60.f);
+    REQUIRE(std::isfinite(body->getParticleY(24)));
 }
 
 TEST_CASE("softbody.volume.coreAcceptsBackendNeutralCollisionProvider") {
@@ -4415,6 +4598,11 @@ TEST_CASE("softbody.volume.renderPreview") {
     REQUIRE(graphics->saveFramePng(output));
     REQUIRE(std::filesystem::exists(output));
     REQUIRE(std::filesystem::file_size(output) > std::uintmax_t(1024));
+    body.reset();
+    REQUIRE(renderer.getBody() == nullptr);
+    graphics->begin3DFrame();
+    renderer.draw(graphics);
+    graphics->present();
     window->close();
 }
 }  // namespace test_softbody_volume

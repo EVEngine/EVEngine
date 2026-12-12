@@ -44,8 +44,9 @@ bool meshInstanceRangeVisible(const MeshInstanceRange& range, const glm::mat4& m
     }
     if (range.maximumHorizontalDistance > 0) {
         const glm::vec3 extent = glm::abs(axes[0]) + glm::abs(axes[1]) + glm::abs(axes[2]);
-        const double    limit  = double(range.maximumHorizontalDistance) + std::max(extent.x, extent.z);
-        const double    dx = double(center.x) - eye.x, dz = double(center.z) - eye.z;
+        const double    limit  = range.maximumHorizontalDistance;
+        const double    dx     = std::max(0.0, std::abs(double(center.x) - eye.x) - extent.x);
+        const double    dz     = std::max(0.0, std::abs(double(center.z) - eye.z) - extent.z);
         if (dx * dx + dz * dz > limit * limit) return false;
     }
     return true;

@@ -52,6 +52,9 @@ public:
     /**
      * @brief Sleep, then post an Event on the main queue (thread-safe).
      * Scripts poll via event.poll / event.pollData, or async helpers.
+     * @return Caller-owned Task. The task fails if its captured queue generation retires.
+     * @ownership Scripts own the returned Task through VM collection.
+     * @throws eve::Exception If no queue is initialized when the task is submitted.
      */
     Task *submitPost(std::string name, std::string data = "", int delayMs = 0);
 

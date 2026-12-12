@@ -11,14 +11,9 @@ from __future__ import annotations
 
 import json
 import os
-import random
 from typing import Any, Callable, Dict
 
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
-
-# A deterministic RNG shared by fallbacks so a given seed reproduces a plan.
-_fallback_rng = random.Random(1)
-
 
 def llm_enabled() -> bool:
     return bool(os.environ.get("OPENAI_API_KEY"))

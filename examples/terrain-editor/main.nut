@@ -55,13 +55,21 @@ function loadTerrainDocument() {
         editStatus = "no saved terrain document";
         return false;
     }
-    local decoded = heightmapTargets.decodeDocument(json, hm);
+    local candidate = procgen.newHeightmap(2, 2);
+    if (!candidate.ok) { editStatus = candidate.status.summary; return false; }
+    local decoded = heightmapTargets.decodeDocument(json, candidate.value);
     if (!decoded.ok) {
         editStatus = "load rejected: " + decoded.status.summary;
         return false;
     }
+    if (candidate.value.getWidth() != W || candidate.value.getHeight() != H ||
+        decoded.value.spacingX != CELL || decoded.value.spacingZ != CELL) {
+        editStatus = "load rejected: terrain document does not match this editor's fixed grid";
+        return false;
+    }
+    if (!rebuildMesh(candidate.value)) return false;
+    hm = candidate.value;
     analyzeTerrainLayers();
-    rebuildMesh();
     editStatus = "restored versioned terrain document";
     return true;
 }
@@ -104,11 +112,13 @@ function analyzeTerrainLayers() {
     }
 }
 
-function rebuildMesh() {
-    if (hm == null) return;
+function rebuildMesh(source = null) {
+    if (source == null) source = hm;
+    if (source == null) return false;
     if (terrainMesh == null) {
-        terrainMesh = heightmapTargets.newSmoothMesh(hm, CELL, HSCALE);
-        if (terrainMesh == null) return;
+        local built = heightmapTargets.newSmoothMesh(source, CELL, HSCALE);
+        if (!built.ok) { editStatus = built.status.summary; return false; }
+        terrainMesh = built.value;
         terrainEnt = eve.Renderable3D();
         terrainEnt.setMesh(terrainMesh);
         terrainEnt.setTint(0.28, 0.40, 0.22, 1.0);
@@ -117,8 +127,10 @@ function rebuildMesh() {
         terrainEnt.setPosition(0.0, 0.0, 0.0);
         terrainEnt.setVisible(true);
     } else {
-        heightmapTargets.updateSmoothMesh(terrainMesh, gfx, hm, CELL, HSCALE);
+        local updated = heightmapTargets.updateSmoothMesh(terrainMesh, gfx, source, CELL, HSCALE);
+        if (!updated.ok) { editStatus = updated.status.summary; return false; }
     }
+    return true;
 }
 
 function setupCamera() {
@@ -239,12 +251,14 @@ eve_update = function(dt) {
                 local centerX = cellX.tointeger();
                 local centerZ = cellZ.tointeger();
                 local before = hm.height(centerX, centerZ);
-                local changed = heightmapTargets.applyBrush(
+                local brush = heightmapTargets.applyBrush(
                     hm, cellX, cellZ, brushR, dir * strength * clampf(dt * 60.0, 0.0, 2.0));
-                if (changed > 0) {
+                if (!brush.ok) {
+                    editStatus = brush.status.summary;
+                } else if (brush.value > 0) {
                     meshDirty = true;
                     editStatus = tool + " (" + centerX + "," + centerZ + ") " + before +
-                                 " -> " + hm.height(centerX, centerZ) + "  cells=" + changed;
+                                 " -> " + hm.height(centerX, centerZ) + "  cells=" + brush.value;
                 }
             }
         }
@@ -254,8 +268,7 @@ eve_update = function(dt) {
     // capped at 30 Hz. The latest accumulated heightmap is uploaded each flush.
     meshCooldown -= dt;
     if (meshDirty && meshCooldown <= 0.0) {
-        rebuildMesh();
-        meshDirty = false;
+        meshDirty = !rebuildMesh();
         meshCooldown = 1.0 / 30.0;
     }
 

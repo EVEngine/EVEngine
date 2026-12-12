@@ -1,5 +1,5 @@
 #include "agent/BalanceCodec.h"
-#include "common/SquirrelBinding.h"
+#include "agent/ScriptResult.h"
 
 #include <cmath>
 
@@ -93,13 +93,7 @@ void BalanceSearch::expose(ssq::Class& cls) {
             if (!report) return Result<Value>::failure(report.status());
             return Result<Value>::success(encodeBalanceReport(report.value()));
         }();
-        if (result) {
-            StackScope stack(vm);
-            auto       checked = script::pushValue(vm, result.value());
-            if (!checked)
-                return script::projectResult(vm, Result<Value>::failure(checked.status()), [](Value v) { return v; });
-        }
-        return script::projectResult(vm, std::move(result), [](Value v) { return v; });
+        return detail::projectScriptValue(vm, result);
     });
 }
 }  // namespace eve::agent::balance

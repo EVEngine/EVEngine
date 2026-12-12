@@ -59,20 +59,23 @@ class FlyingController {
 
     function spawn(x, y, z) {
         if (!ready) throw "FlyingController: call setup() before spawn()";
-        spawnX = x; spawnY = y; spawnZ = z;
-        if (body != null) {
-            // Leave the old body in place; create a fresh craft for a clean velocity state.
-            body = null;
+        local candidate = world.newBody("dynamic", x, y, z);
+        try {
+            candidate.newBoxShape(3.6, 0.55, 4.8, 1.0, 0.2, 0.05);
+            candidate.setLinearDamping(0.35);
+            candidate.setAngularDamping(0.55);
+            candidate.setGravityScale(1.0);
+            // Nose along +X, level flight.
+            candidate.setRotation(0.0, 0.0, 0.0, 1.0);
+            candidate.setLinearVelocity(28.0, 0.0, 0.0);
+            candidate.setAngularVelocity(0.0, 0.0, 0.0);
+        } catch (error) {
+            world.destroyBody(candidate);
+            throw error;
         }
-        body = world.newBody("dynamic", x, y, z);
-        body.newBoxShape(3.6, 0.55, 4.8, 1.0, 0.2, 0.05);
-        body.setLinearDamping(0.35);
-        body.setAngularDamping(0.55);
-        body.setGravityScale(1.0);
-        // Nose along +X, level flight.
-        body.setRotation(0.0, 0.0, 0.0, 1.0);
-        body.setLinearVelocity(28.0, 0.0, 0.0);
-        body.setAngularVelocity(0.0, 0.0, 0.0);
+        if (body != null) world.destroyBody(body);
+        body = candidate;
+        spawnX = x; spawnY = y; spawnZ = z;
         setControls(0.55, 0.0, 0.0, 0.0);
         return this;
     }
@@ -143,12 +146,9 @@ class FlyingController {
         air.x = body.getLinearVelocityX() - wind.x;
         air.y = body.getLinearVelocityY() - wind.y;
         air.z = body.getLinearVelocityZ() - wind.z;
-        local sample = eve.sampleWingForce(wing, air);
-        if (sample.ok) {
-            local f = sample.value.force;
-            checked(eve.applyForceSI3D(body, f.x, f.y, f.z, body.getX(), body.getY(), body.getZ()),
-                "FlyingController wing force");
-        }
+        local f = checked(eve.sampleWingForce(wing, air), "FlyingController wing sample").force;
+        checked(eve.applyForceSI3D(body, f.x, f.y, f.z, body.getX(), body.getY(), body.getZ()),
+            "FlyingController wing force");
     }
 
     /** @brief Apply controls/aero then step the 3D world once. */
@@ -206,7 +206,9 @@ class FlyingController {
     }
 
     function close() {
+        if (body != null) world.destroyBody(body);
         body = null;
+        world = null;
         ready = false;
     }
 }

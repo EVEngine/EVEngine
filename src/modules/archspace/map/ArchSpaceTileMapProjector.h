@@ -25,10 +25,10 @@ struct ArchSpaceTilePalette {
  * @brief Projects an ArchSpace level onto a map::TileLayer (orthogonal or isometric).
  *
  * Builds GridProjection via bakeGridProjection, then writes GIDs and navigation
- * metadata. Orientation is applied through TileLayer::applyConfig.
+ * metadata. The TileLayer configuration owns the applied orientation.
  *
- * @ownership Optionally owns a TileLayer created on first sync (released via
- *            Entity::release); borrowed layers set via setLayer are never released.
+ * @ownership Destroys the ECS TileLayer created on first sync; borrowed layers passed
+ *            to setLayer remain owned by the caller.
  * @thread Owner thread only.
  */
 class EVENGINE_API_DOMAINS TileMapProjector final : public archspace::IArchSpaceProjector {
@@ -47,7 +47,7 @@ public:
 
     /** @brief Level id to rasterize on sync (required, non-empty). */
     void setLevelId(std::string levelId);
-    /** @brief Metres per cell / tile edge (must be finite and > 0). */
+    /** @brief Metres per cell / tile edge. Sync rejects sizes outside the grid and TileLayer ranges. */
     void setCellSize(float cellSize);
     /** @brief "orthogonal" or "isometric". */
     [[nodiscard]] eve::Result<void> setOrientation(std::string orientation);
@@ -56,6 +56,7 @@ public:
 
     /**
      * @brief Borrow an existing layer; projector will not delete it.
+     * @remarks Passing the current layer preserves its ownership.
      * @ownership Non-owning; caller retains ownership and must outlive sync.
      * @lifetime Until setLayer/clear or projector destruction.
      */
@@ -81,8 +82,6 @@ public:
     [[nodiscard]] const std::string& orientation() const noexcept { return orientation_; }
 
 private:
-    [[nodiscard]] eve::Result<void> ensureLayer(int width, int height, float tileSize);
-
     std::string               levelId_;
     float                     cellSize_    = 1.f;
     std::string               orientation_ = "orthogonal";

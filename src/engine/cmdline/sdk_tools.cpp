@@ -1,8 +1,10 @@
 #include "cmdline/sdk_tools.h"
+#include "cmdline/SdkPublication.h"
 #include "cmdline/Sha256.h"
 
 #include "common/config.h"
 
+#include <algorithm>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -37,14 +39,6 @@ std::string lower(std::string s) {
     return s;
 }
 
-int processId() {
-#if defined(_WIN32)
-    return _getpid();
-#else
-    return static_cast<int>(getpid());
-#endif
-}
-
 [[nodiscard]] 
 bool nonEmptyRegularFile(const std::filesystem::path& path, std::error_code& ec) {
     ec.clear();
@@ -57,6 +51,7 @@ bool nonEmptyRegularFile(const std::filesystem::path& path, std::error_code& ec)
 bool zipEntryPathSafe(const std::string& name) {
     if (name.empty()) return false;
     if (name[0] == '/' || name[0] == '\\') return false;
+    if (name.find(':') != std::string::npos || name.find('\0') != std::string::npos) return false;
     std::string comp;
     for (const char c : name) {
         if (c == '/' || c == '\\') {
@@ -86,7 +81,7 @@ bool extractZip(const std::string& zipPath, const std::string& destDir) {
         return static_cast<uint32_t>(static_cast<unsigned char>(data[off]) |
                                      (static_cast<unsigned char>(data[off + 1]) << 8) |
                                      (static_cast<unsigned char>(data[off + 2]) << 16) |
-                                     (static_cast<unsigned char>(data[off + 3]) << 24));
+                                     (static_cast<uint32_t>(static_cast<unsigned char>(data[off + 3])) << 24));
     };
 
     // EOCD 在文件末尾 64KB+22 字节内。
@@ -133,6 +128,7 @@ bool extractZip(const std::string& zipPath, const std::string& destDir) {
         std::error_code ec;
         if (isDir) {
             std::filesystem::create_directories(dest, ec);
+            if (ec) return false;
             continue;
         }
         if (localOff > data.size() || data.size() - localOff < 30 || data[localOff] != 'P' ||
@@ -151,6 +147,10 @@ bool extractZip(const std::string& zipPath, const std::string& destDir) {
         } else if (method == 8) {
             z_stream zs = {};
             if (inflateInit2(&zs, -15) != Z_OK) return false;
+            struct InflateScope {
+                z_stream& stream;
+                ~InflateScope() { inflateEnd(&stream); }
+            } inflateScope{zs};
             zs.next_in = reinterpret_cast<Bytef*>(const_cast<char*>(data.data() + lData));
             zs.avail_in = static_cast<uInt>(compSz);
             std::vector<char> buf(65536);
@@ -159,13 +159,12 @@ bool extractZip(const std::string& zipPath, const std::string& destDir) {
                 zs.next_out = reinterpret_cast<Bytef*>(buf.data());
                 zs.avail_out = static_cast<uInt>(buf.size());
                 ret = inflate(&zs, Z_NO_FLUSH);
-                if (ret != Z_OK && ret != Z_STREAM_END) {
-                    inflateEnd(&zs);
-                    return false;
-                }
+                if (ret != Z_OK && ret != Z_STREAM_END) return false;
+                const auto produced = buf.size() - zs.avail_out;
+                if (out.size() > uncompSz || produced > uncompSz - out.size()) return false;
                 out.insert(out.end(), buf.begin(), buf.end() - zs.avail_out);
             } while (ret != Z_STREAM_END);
-            inflateEnd(&zs);
+            if (zs.avail_in != 0) return false;
         } else {
             return false;  // 不支持的方法（zip 里极罕见）。
         }
@@ -179,6 +178,7 @@ bool extractZip(const std::string& zipPath, const std::string& destDir) {
         std::ofstream ofs(dest, std::ios::binary | std::ios::trunc);
         if (!ofs) return false;
         ofs.write(out.data(), static_cast<std::streamsize>(out.size()));
+        ofs.close();
         if (!ofs) return false;
 #if !defined(_WIN32)
         // Preserve the unix mode recorded in the zip's external attributes
@@ -412,7 +412,21 @@ eve::Result<void> installEveSdk(Platform p) {
     const std::string destRoot = (fs::path(installRoot) / plat).string();
     std::error_code  ec;
 
-    // 已安装同版本则直接复用，避免重复下载。
+    fs::create_directories(installRoot, ec);
+    if (ec)
+        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::Failed,
+                                                                 "cannot create SDK install directory: " + ec.message(),
+                                                                 installRoot, {}, "cmdline.sdk"));
+    // Acquire before reading the installed version. Never remove another installer's lock or recovery data.
+    const fs::path work = fs::path(installRoot) / (plat + ".install-lock");
+    if (!fs::create_directory(work, ec))
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            ec ? eve::DiagnosticCode::Failed : eve::DiagnosticCode::Conflict,
+            ec ? "cannot create SDK install workspace: " + ec.message()
+               : "SDK installation is locked; inspect retained recovery data before removing the lock",
+            work.string(), {}, "cmdline.sdk"));
+    detail::SdkInstallWorkspace cleanup(work);
+
     const std::string currentVer = sdkVersion(destRoot);
     if (!currentVer.empty() && currentVer == expectedVer) {
         std::cout << "eve get: EVEngine " << plat << " SDK already installed at "
@@ -423,40 +437,24 @@ eve::Result<void> installEveSdk(Platform p) {
     const std::string base = eveSdkBaseUrl();
     const std::string zipName = "eve-sdk-" + plat + "-" + tag + ".zip";
     const std::string zipUrl = base + "/" + zipName;
-    const std::string sumsUrl = base + "/SHA256SUMS";
-    const auto work =
-        fs::temp_directory_path(ec) / ("eve-get-" + plat + "-" + std::to_string(processId()));
-    if (ec) {
-        return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::Failed, "no temporary directory available", {}, {}, "cmdline.sdk"));
-    }
-    fs::remove_all(work, ec);
-    fs::create_directories(work, ec);
-    if (ec) {
-        return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::Failed, "cannot create SDK download workspace: " + ec.message(), work.string(), {}, "cmdline.sdk"));
-    }
+    const std::string sumsUrl  = base + "/SHA256SUMS";
     const std::string zipPath = (work / zipName).string();
     const std::string sumsPath = (work / "SHA256SUMS").string();
 
     std::cout << "eve get: downloading " << zipName << " (" << zipUrl << ")...\n";
     if (runShell("curl -fL --retry 3 -o \"" + zipPath + "\" \"" + zipUrl + "\"") != 0) {
-        fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "SDK archive download failed", zipUrl, {}, "cmdline.sdk"));
     }
     if (!nonEmptyRegularFile(zipPath, ec)) {
-        fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "SDK archive download returned an empty or unreadable response", zipUrl, {}, "cmdline.sdk"));
     }
     if (runShell("curl -fL --retry 3 -o \"" + sumsPath + "\" \"" + sumsUrl + "\"") != 0) {
-        fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "SDK checksum file download failed", sumsUrl, {}, "cmdline.sdk"));
     }
     if (!nonEmptyRegularFile(sumsPath, ec)) {
-        fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "SDK checksum download returned an empty or unreadable response", sumsUrl, {}, "cmdline.sdk"));
     }
@@ -467,27 +465,24 @@ eve::Result<void> installEveSdk(Platform p) {
         const std::string expected = sha256ForName(sums, zipName);
         const std::string actual = fileSha256(zipPath);
         if (expected.empty() || actual.empty() || lower(expected) != lower(actual)) {
-            fs::remove_all(work, ec);
-            return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::HashMismatch, "SDK SHA-256 verification failed for " + zipName, zipPath, {}, "cmdline.sdk"));
+            return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::HashMismatch,
+                                                                     "SDK SHA-256 verification failed for " + zipName,
+                                                                     zipPath, {}, "cmdline.sdk"));
         }
     }
 
     const std::string extractDir = (work / "extract").string();
     fs::create_directories(extractDir, ec);
     if (ec) {
-        fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "cannot create SDK extraction directory: " + ec.message(), extractDir, {}, "cmdline.sdk"));
     }
     if (!extractZip(zipPath, extractDir)) {
-        fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::ParseError, "SDK archive is empty, truncated, or not a supported ZIP archive", zipPath, {}, "cmdline.sdk"));
     }
     const auto srcRoot = fs::path(extractDir) / "eve-sdk" / plat;
     if (!fs::is_directory(srcRoot, ec)) {
-        fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::ParseError, "unexpected SDK archive layout; expected eve-sdk/" + plat + "/", zipPath, {}, "cmdline.sdk"));
     }
@@ -495,29 +490,22 @@ eve::Result<void> installEveSdk(Platform p) {
         const std::string platMarker = sdkTargetPlatform(srcRoot.string());
         const std::string verMarker = sdkVersion(srcRoot.string());
         if (platMarker != plat) {
-            fs::remove_all(work, ec);
-            return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "SDK archive targets '" + platMarker + "', not '" + plat + "'", (srcRoot / "share" / "eve" / "TARGET_PLATFORM").string(), {}, "cmdline.sdk"));
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvalidArgument, "SDK archive targets '" + platMarker + "', not '" + plat + "'",
+                (srcRoot / "share" / "eve" / "TARGET_PLATFORM").string(), {}, "cmdline.sdk"));
         }
         if (verMarker != expectedVer) {
-            fs::remove_all(work, ec);
-            return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "SDK archive contains version '" + verMarker + "', expected '" + expectedVer + "'", (srcRoot / "share" / "eve" / "VERSION").string(), {}, "cmdline.sdk"));
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvalidArgument,
+                "SDK archive contains version '" + verMarker + "', expected '" + expectedVer + "'",
+                (srcRoot / "share" / "eve" / "VERSION").string(), {}, "cmdline.sdk"));
         }
     }
 
-    fs::create_directories(installRoot, ec);
-    if (ec) {
-        fs::remove_all(work, ec);
-        return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::Failed, "cannot create SDK install directory: " + ec.message(), installRoot, {}, "cmdline.sdk"));
-    }
-    if (!moveOrCopy(srcRoot, fs::path(destRoot))) {
-        fs::remove_all(work, ec);
-        return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::Failed, "failed to install the SDK", destRoot, {}, "cmdline.sdk"));
-    }
-    fs::remove_all(work, ec);
+    auto published =
+        detail::publishSdkDirectory(srcRoot, fs::path(destRoot), work / "previous", detail::renameSdkDirectory);
+    if (!published) return published;
+    cleanup.markPublished();
     std::cout << "eve get: EVEngine " << plat << " SDK " << tag << " installed at "
               << destRoot << std::endl;
     return eve::Result<void>::success();
@@ -897,42 +885,38 @@ eve::Result<void> installAndroidSdk() {
 
 namespace {
 
-void copyOne(const std::filesystem::path& from, const std::filesystem::path& to,
-             const std::vector<std::string>& skipDirs, bool contentsOnly) {
-    std::error_code ec;
-    if (!contentsOnly) std::filesystem::create_directories(to, ec);
-    std::filesystem::recursive_directory_iterator it(
-        from, std::filesystem::directory_options::skip_permission_denied, ec);
-    std::filesystem::recursive_directory_iterator end;
-    for (; it != end; it.increment(ec)) {
-        if (ec) {
-            ec.clear();
-            continue;
-        }
-        const auto rel = std::filesystem::relative(it->path(), from, ec).lexically_normal();
-        if (ec) continue;
-        const std::string relStr = rel.generic_string();
-        bool              skip   = false;
-        for (const auto& d : skipDirs) {
-            if (relStr == d || relStr.rfind(d + "/", 0) == 0) {
-                skip = true;
-                break;
+eve::Result<void> copyOne(const std::filesystem::path& from, const std::filesystem::path& to,
+                          const std::vector<std::string>& skipDirs) {
+    namespace fs = std::filesystem;
+    try {
+        if (!fs::is_directory(from))
+            return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                     "copy source is not a directory", from.string(),
+                                                                     {}, "cmdline.sdk"));
+        fs::create_directories(to);
+        fs::recursive_directory_iterator it(from), end;
+        for (; it != end; ++it) {
+            const auto        rel    = it->path().lexically_relative(from);
+            const std::string relStr = rel.generic_string();
+            const bool        skip   = std::any_of(skipDirs.begin(), skipDirs.end(), [&](const auto& directory) {
+                return relStr == directory || relStr.starts_with(directory + "/");
+            });
+            if (skip) {
+                it.disable_recursion_pending();
+                continue;
+            }
+            const auto dst = to / rel;
+            if (it->is_directory()) {
+                fs::create_directories(dst);
+            } else if (it->is_regular_file()) {
+                fs::create_directories(dst.parent_path());
+                fs::copy_file(it->path(), dst, fs::copy_options::overwrite_existing);
             }
         }
-        if (skip) {
-            it.disable_recursion_pending();
-            continue;
-        }
-        // 无论是否 contentsOnly，目标都按相对路径落位（contentsOnly 时 to 就是
-        // 目标根目录，rel 相对源根目录）。
-        const auto dst = to / rel;
-        if (it->is_directory()) {
-            std::filesystem::create_directories(dst, ec);
-        } else if (it->is_regular_file()) {
-            std::filesystem::create_directories(dst.parent_path(), ec);
-            std::filesystem::copy_file(it->path(), dst,
-                                       std::filesystem::copy_options::overwrite_existing, ec);
-        }
+        return eve::Result<void>::success();
+    } catch (const fs::filesystem_error& error) {
+        return eve::Result<void>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::Failed, error.what(), to.string(), {}, "cmdline.sdk"));
     }
 }
 
@@ -940,18 +924,11 @@ void copyOne(const std::filesystem::path& from, const std::filesystem::path& to,
 
 bool copyTree(const std::string& from, const std::string& to,
               const std::vector<std::string>& skipDirs) {
-    std::error_code ec;
-    if (!std::filesystem::is_directory(from, ec)) return false;
-    copyOne(from, to, skipDirs, /*contentsOnly=*/false);
-    return true;
+    auto copied = copyOne(from, to, skipDirs);
+    if (!copied) std::cerr << "eve build: " << copied.error()->message() << '\n';
+    return copied.ok();
 }
 
-bool copyTreeContents(const std::string& from, const std::string& to) {
-    std::error_code ec;
-    if (!std::filesystem::is_directory(from, ec)) return false;
-    std::filesystem::create_directories(to, ec);
-    copyOne(from, to, {}, /*contentsOnly=*/true);
-    return true;
-}
+bool copyTreeContents(const std::string& from, const std::string& to) { return copyTree(from, to); }
 
 }  // namespace eve::cmd::sdk

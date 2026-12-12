@@ -1,4 +1,4 @@
-import { cliffNeed, cliffDefaults, cliffValidate, cliffPlan, cliffPalette, cliffBacking } from "./generator.nut";
+import { cliffNeed, cliffDefaults, cliffPlan, cliffPalette, cliffBacking } from "./generator.nut";
 
 persist cliffDoc = null
 persist cliffParts = []
@@ -8,24 +8,37 @@ persist cliffCamera = null
 persist cliffPolyline = null
 persist cliffDrag = -1
 persist cliffMouseDown = false
-persist cliffDirty = false
+persist cliffDraft = null
 persist cliffCooldown = 0.0
 persist cliffAngle = 0.65
 persist cliffDistance = 32.0
-persist cliffFrame = 0
 persist cliffStatus = "Ready"
 persist cliffUndo = []
 persist cliffRedo = []
 persist cliffSelected = 0
 persist cliffGround = null
 
-function cliffCopy(d) { return cliffNeed(eve.json.decode(cliffNeed(eve.json.encode(d)))); }
-function cliffRemember() {
-    cliffUndo.append(cliffCopy(cliffDoc));
-    if (cliffUndo.len()>32) cliffUndo.remove(0);
-    cliffRedo=[];
+function cliffCopy(d) {
+    local copy=clone d;
+    copy.points=d.points.map(@(point) clone point);
+    return copy;
 }
-function cliffChanged() { cliffDirty=true; cliffCooldown=0.12; }
+function cliffRemember(previous) {
+    cliffUndo.append(previous);
+    if (cliffUndo.len()>32) cliffUndo.remove(0);
+    cliffRedo.clear();
+}
+function cliffEdit() {
+    if (cliffDraft==null) cliffDraft=cliffCopy(cliffDoc);
+    cliffCooldown=0.12;
+    return cliffDraft;
+}
+function cliffCommit(candidate) {
+    local previous=cliffDoc;
+    cliffRebuild(candidate);
+    cliffDraft=null;
+    cliffRemember(previous);
+}
 
 function cliffRebuild(candidate) {
     // Prepare CPU placement and GPU backing before publishing; failure keeps the previous preview.
@@ -59,7 +72,6 @@ function cliffRebuild(candidate) {
     cliffDoc=candidate;
     if (cliffSelected>=cliffDoc.points.len()) cliffSelected=cliffDoc.points.len()-1;
     cliffStatus=format("%d rocks / %.1f m / seed %d",plan.placements.len(),plan.length,candidate.seed);
-    cliffDirty=false;
 }
 
 function cliffPanel() {
@@ -96,8 +108,7 @@ function cliffPanel() {
     ui.text("32 x 20 m / up to 16 points", "limits");
     ui.text(cliffStatus,"status");
     ui.end();
-    ui.mountBuildAs("cliff");
-    ui.select("cliff");
+    if (!ui.mountBuildAs("cliff") || !ui.select("cliff")) throw "Cliff controls mount failed";
     ui.setHostOverlay(true);
     ui.setHostPos(930.0,24.0,0.0,0.0);
     ui.setHostSize(326.0,740.0);
@@ -113,7 +124,7 @@ function cliffPanel() {
     ui.end();
     ui.text("Move 0.5 m / or drag on the plan", "hint");
     ui.end();
-    ui.mountBuildAs("curve"); ui.select("curve");
+    if (!ui.mountBuildAs("curve") || !ui.select("curve")) throw "Curve controls mount failed";
     ui.setHostOverlay(true); ui.setHostPos(24.0,24.0,0.0,0.0); ui.setHostSize(370.0,205.0);
 }
 
@@ -124,59 +135,62 @@ function cliffFiles() {
 }
 
 function cliffAction(id) {
+    if (id.find("cliff/")!=0 && id.find("curve/")!=0) return;
+    if (cliffDraft!=null) cliffCommit(cliffDraft);
     if (id=="curve/next") {
-        cliffSelected=(cliffSelected+1)%cliffDoc.points.len(); cliffPanel();
-    } else if (id=="curve/insert") {
-        if (cliffDoc.points.len()>=16) throw "maximum 16 points";
-        cliffRemember();
-        local a=cliffDoc.points[cliffSelected];
-        local next=(cliffSelected+1)%cliffDoc.points.len();
-        if (!cliffDoc.closed && next==0) { next=cliffSelected; cliffSelected-=1; a=cliffDoc.points[cliffSelected]; }
-        local b=cliffDoc.points[next];
-        cliffDoc.points.insert(cliffSelected+1,[(a[0]+b[0])*0.5,(a[1]+b[1])*0.5]);
-        cliffSelected+=1; cliffChanged(); cliffPanel();
-    } else if (id=="curve/left" || id=="curve/right" || id=="curve/back" || id=="curve/front") {
-        cliffRemember();
-        local p=cliffDoc.points[cliffSelected];
-        local axis=(id=="curve/left" || id=="curve/right") ? 0 : 1;
-        local delta=(id=="curve/left" || id=="curve/back") ? -0.5 : 0.5;
-        local limit=axis==0 ? 16.0 : 10.0;
-        local v=p[axis]+delta; p[axis]=v < -limit ? -limit : (v>limit ? limit : v);
-        cliffChanged();
-    } else if (id=="cliff/save") {
-        cliffValidate(cliffDoc);
-        if (!cliffFiles().writeTextAtomic("curve-cliff-v1.json",cliffNeed(eve.json.encode(cliffDoc))))
+        cliffSelected=(cliffSelected+1)%cliffDoc.points.len();
+        return;
+    }
+    if (id=="cliff/save") {
+        if (cliffFiles().writeTextAtomic("curve-cliff-v1.json",cliffNeed(eve.json.encode(cliffDoc)))!=1)
             throw "could not save document";
         cliffStatus="Saved curve-cliff-v1.json";
-    } else if (id=="cliff/load") {
-        local candidate=cliffNeed(eve.json.decode(cliffFiles().readText("curve-cliff-v1.json")));
-        cliffValidate(candidate);
-        local previous=cliffCopy(cliffDoc);
-        cliffRebuild(candidate);
-        cliffUndo.append(previous); cliffRedo=[];
+        return;
+    }
+    if (id=="cliff/load") {
+        cliffCommit(cliffNeed(eve.json.decode(cliffFiles().readText("curve-cliff-v1.json"))));
         cliffPanel();
-    } else if (id=="cliff/rotate") {
-        cliffAngle+=0.4;
-    } else if (id=="cliff/undo" || id=="cliff/redo") {
+        return;
+    }
+    if (id=="cliff/undo" || id=="cliff/redo") {
         local source=id=="cliff/undo" ? cliffUndo : cliffRedo;
         local target=id=="cliff/undo" ? cliffRedo : cliffUndo;
         if (source.len()>0) {
-            local previous=cliffCopy(cliffDoc);
-            cliffRebuild(cliffCopy(source.top()));
+            local previous=cliffDoc;
+            cliffRebuild(source.top());
             source.pop(); target.append(previous);
             cliffPanel();
         }
-    } else {
-        cliffRemember();
-        if (id=="cliff/seed") cliffDoc.seed=(cliffDoc.seed*251+13849)%1000000+1;
-        else if (id=="cliff/closed") cliffDoc.closed=!cliffDoc.closed;
-        else if (id=="cliff/remove" && cliffDoc.points.len()>3) {
-            cliffDoc.points.remove(cliffSelected); cliffSelected=0;
-        }
-        else if (id=="cliff/reset") cliffDoc=cliffDefaults();
-        cliffChanged();
-        cliffPanel();
+        return;
     }
+
+    local candidate=cliffCopy(cliffDoc);
+    local selection=cliffSelected;
+    if (id=="curve/insert") {
+        if (candidate.points.len()>=16) throw "maximum 16 points";
+        local next=(selection+1)%candidate.points.len();
+        if (!candidate.closed && next==0) { next=selection; selection-=1; }
+        local a=candidate.points[selection], b=candidate.points[next];
+        candidate.points.insert(selection+1,[(a[0]+b[0])*0.5,(a[1]+b[1])*0.5]);
+        selection+=1;
+    } else if (id=="curve/left" || id=="curve/right" || id=="curve/back" || id=="curve/front") {
+        local p=candidate.points[selection];
+        local axis=(id=="curve/left" || id=="curve/right") ? 0 : 1;
+        local delta=(id=="curve/left" || id=="curve/back") ? -0.5 : 0.5;
+        local limit=axis==0 ? 16.0 : 10.0;
+        local v=p[axis]+delta;
+        p[axis]=v < -limit ? -limit : (v>limit ? limit : v);
+        if (p[axis]==cliffDoc.points[selection][axis]) return;
+    } else if (id=="cliff/seed") candidate.seed=(candidate.seed*251+13849)%1000000+1;
+    else if (id=="cliff/closed") candidate.closed=!candidate.closed;
+    else if (id=="cliff/remove") {
+        if (candidate.points.len()<=3) return;
+        candidate.points.remove(selection); selection=0;
+    } else if (id=="cliff/reset") { candidate=cliffDefaults(); selection=0; }
+    else return;
+    cliffCommit(candidate);
+    cliffSelected=selection;
+    cliffPanel();
 }
 
 function eve_init() {
@@ -208,7 +222,6 @@ function eve_init() {
 function eve_update(dt) {
     local down=mouse.isDown(1), mx=mouse.getX(), my=mouse.getY();
     if (down && !cliffMouseDown && mx>=30 && mx<=414 && my>=480 && my<=720) {
-        cliffRemember();
         local x=(mx-222)/12.0, z=(my-600)/12.0;
         cliffDrag=-1;
         foreach (i,p in cliffDoc.points) {
@@ -216,16 +229,18 @@ function eve_update(dt) {
             if (dx*dx+dz*dz<0.7) { cliffDrag=i; cliffSelected=i; break; }
         }
         if (cliffDrag<0 && cliffDoc.points.len()<16) {
-            cliffDoc.points.append([x,z]); cliffDrag=cliffDoc.points.len()-1;
+            local draft=cliffEdit();
+            draft.points.append([x,z]); cliffDrag=draft.points.len()-1;
+            cliffSelected=cliffDrag;
         }
     }
     if (down && cliffDrag>=0) {
         local x=(mx-222)/12.0,z=(my-600)/12.0;
         x=x < -16 ? -16 : (x>16 ? 16 : x);
         z=z < -10 ? -10 : (z>10 ? 10 : z);
-        if (cliffDoc.points[cliffDrag][0]!=x || cliffDoc.points[cliffDrag][1]!=z) {
-            cliffDoc.points[cliffDrag]=[x,z]; cliffChanged();
-        }
+        local points=cliffDraft==null ? cliffDoc.points : cliffDraft.points;
+        if (points[cliffDrag][0]!=x || points[cliffDrag][1]!=z)
+            cliffEdit().points[cliffDrag]=[x,z];
     }
     if (!down) cliffDrag=-1;
     cliffMouseDown=down;
@@ -241,22 +256,27 @@ function eve_update(dt) {
         if (changed=="cliff/zoom") cliffDistance=ui.getValue("zoom");
         foreach (key in ["height","spacing","depth","variation"]) {
             if (changed=="cliff/"+key) {
-                if (!cliffDirty) cliffRemember();
-                cliffDoc[key]=ui.getValue(key); cliffChanged();
+                local value=ui.getValue(key);
+                if (value!=(cliffDraft==null ? cliffDoc[key] : cliffDraft[key]))
+                    cliffEdit()[key]=value;
             }
         }
         changed=ui.consumeChange();
     }
     cliffCooldown-=dt;
-    if (cliffDirty && cliffCooldown<=0 && cliffDrag<0) {
-        try { cliffRebuild(cliffCopy(cliffDoc)); }
-        catch (error) { cliffStatus="Preview unchanged: "+error; cliffDirty=false; }
+    if (cliffDraft!=null && cliffCooldown<=0 && cliffDrag<0) {
+        try { cliffCommit(cliffDraft); }
+        catch (error) {
+            cliffDraft=null;
+            if (cliffSelected>=cliffDoc.points.len()) cliffSelected=cliffDoc.points.len()-1;
+            cliffStatus="Preview unchanged: "+error;
+            cliffPanel();
+        }
     }
     cliffCamera.setEye(sin(cliffAngle)*cliffDistance,cliffDistance*0.4375,cos(cliffAngle)*cliffDistance);
     cliffCamera.setTarget(4.5,2.0,0.0);
     ui.select("cliff"); ui.setText("status",cliffStatus);
     ui.select("curve"); ui.setText("selected","Selected point "+(cliffSelected+1)+" / "+cliffDoc.points.len());
-    cliffFrame+=1;
 }
 
 function eve_render() {
@@ -270,7 +290,8 @@ function eve_render() {
             gfx.drawSolidRect(220+p.getX()*12,598+p.getZ()*12,4.0,4.0,0.43,0.73,0.80,1.0);
         }
     }
-    foreach (i,p in cliffDoc.points)
+    local points=cliffDraft==null ? cliffDoc.points : cliffDraft.points;
+    foreach (i,p in points)
         gfx.drawSolidRect(217+p[0]*12,595+p[1]*12,10.0,10.0,0.94,i==cliffSelected ? 0.95 : 0.46,0.30,1.0);
     ui.beginFrameAndRender();
 }

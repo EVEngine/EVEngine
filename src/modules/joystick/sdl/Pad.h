@@ -5,6 +5,8 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_haptic.h>
 
+#include <chrono>
+#include <span>
 #include <string>
 
 namespace eve::joystick::sdl {
@@ -18,6 +20,8 @@ public:
     Pad(int id, int joyindex);
     /** @brief Closes SDL handles and stops rumble. */
     ~Pad() override;
+    Pad(const Pad&)            = delete;
+    Pad& operator=(const Pad&) = delete;
 
     /** @brief @copydoc eve::joystick::Pad::open */
     bool open(int deviceindex) override;
@@ -85,6 +89,9 @@ public:
     void getVibration(float& left, float& right) override;
 
 private:
+    bool anyButtonDown(std::span<const int> buttons) const;
+    bool anyGamepadButtonDown(std::span<const std::string> buttons) const;
+    void closeHaptic() noexcept;
     bool checkCreateHaptic();
     bool runVibrationEffect();
 
@@ -103,7 +110,7 @@ private:
         SDL_HapticEffect effect{};
         Uint16 data[4]{};
         int id = -1;
-        Uint32 endtime = SDL_HAPTIC_INFINITY;
+        std::chrono::steady_clock::time_point endtime = std::chrono::steady_clock::time_point::max();
     } vibration_;
 };
 

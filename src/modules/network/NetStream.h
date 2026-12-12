@@ -1,8 +1,10 @@
 #pragma once
 #include "common/Export.h"
+#include "common/Result.h"
 
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -77,11 +79,12 @@ public:
     /** @brief Net reader. */
     explicit NetReader(const std::vector<char>& d);
 
-    /** Returns false when the buffer is null/empty-invalid; ok() tracks state. */
-    /** @brief Initializes . */
+    /** @brief Borrow a buffer that must outlive all reads and reader copies. */
     bool init(const void* d, size_t n);
-    /** @brief Sets the bytes. */
-    bool setBytes(const std::string& s) { return init(s.data(), s.size()); }
+    /** @brief Reset the cursor and own the supplied bytes, including embedded NULs.
+     * @return Applied, or a storage failure that preserves the prior reader state.
+     */
+    [[nodiscard]] Result<void> setBytes(std::string bytes);
 
     /** @brief U 8. */
     uint8_t  u8();
@@ -121,6 +124,7 @@ private:
     bool take(void* out, size_t n);
 
     const char* data_ = nullptr;
+    std::shared_ptr<const std::string> owned_;
     size_t size_ = 0;
     size_t pos_ = 0;
     bool ok_ = false;

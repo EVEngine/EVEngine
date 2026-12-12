@@ -757,8 +757,15 @@ void Volumetric::renderCloudsTo(Graphics *gfx, Texture *linearDepth, Canvas *des
 
 void Volumetric::configureFroxelGrid(int width, int height, int depth, float nearDistance,
                                      float farDistance) {
+    const auto oldWidth = atmosphereVolume_->getWidth(), oldHeight = atmosphereVolume_->getHeight(),
+               oldDepth = atmosphereVolume_->getDepth();
+    const auto oldNear = atmosphereVolume_->getNearDistance(), oldFar = atmosphereVolume_->getFarDistance();
     atmosphereVolume_->resize(width, height, depth);
     atmosphereVolume_->setDepthRange(nearDistance, farDistance);
+    if (oldWidth != atmosphereVolume_->getWidth() || oldHeight != atmosphereVolume_->getHeight() ||
+        oldDepth != atmosphereVolume_->getDepth() || oldNear != atmosphereVolume_->getNearDistance() ||
+        oldFar != atmosphereVolume_->getFarDistance())
+        froxelAtlasLayoutCurrent_ = false;
     froxelAtlasCols_ = std::max(1, int(std::ceil(std::sqrt(float(atmosphereVolume_->getDepth())))));
     froxelAtlasRows_ = std::max(1, (atmosphereVolume_->getDepth() + froxelAtlasCols_ - 1) /
         froxelAtlasCols_);
@@ -810,6 +817,49 @@ void Volumetric::integrateFroxel(float lightR, float lightG, float lightB, float
     atmosphereVolume_->integrate(glm::vec3(lightR, lightG, lightB), phaseScale);
 }
 
+Volumetric::FroxelAtlasStamp Volumetric::froxelAtlasStamp() const noexcept {
+    return {froxelAtlasOwner_.witness(), froxelAtlasLayoutCurrent_ ? froxelAtlasRevision_ : 0};
+}
+
+Result<Volumetric::FroxelAtlasStamp> Volumetric::publishFroxelAtlas(Graphics &gfx, int width, int height,
+                                                                    std::span<const std::uint8_t> rgba) {
+    const auto fail = [](DiagnosticCode code, const char *message) {
+        return Result<FroxelAtlasStamp>::failure(Diagnostic::error(code, message, "froxelAtlas"));
+    };
+    if (&gfx != gfx_) return fail(DiagnosticCode::InvalidArgument, "froxel atlas uses a different Graphics owner");
+    const auto atlasWidth  = std::int64_t(atmosphereVolume_->getWidth()) * froxelAtlasCols_;
+    const auto atlasHeight = std::int64_t(atmosphereVolume_->getHeight()) * froxelAtlasRows_;
+    if (width <= 0 || height <= 0 || width != atlasWidth || height != atlasHeight)
+        return fail(DiagnosticCode::InvalidArgument, "prepare matching fog atlas before update");
+    const auto pixels = std::uint64_t(width) * std::uint64_t(height);
+    if (pixels > std::numeric_limits<std::size_t>::max() / 4u || rgba.size() != pixels * 4u)
+        return fail(DiagnosticCode::InvalidArgument, "froxel atlas RGBA byte count does not match its dimensions");
+    if (froxelAtlasRevision_ == std::numeric_limits<std::uint64_t>::max())
+        return fail(DiagnosticCode::PreconditionViolation, "froxel atlas publication revision exhausted");
+
+    try {
+        if (!froxelAtlas_ || froxelAtlas_->getWidth() != width || froxelAtlas_->getHeight() != height) {
+            auto *atlas = gfx.newTexture(width, height, rgba.data());
+            if (!atlas) return fail(DiagnosticCode::Failed, "fog texture upload failed");
+            froxelAtlas_ = atlas;
+        } else if (!gfx.updateTexture(froxelAtlas_, width, height, rgba.data())) {
+            return fail(DiagnosticCode::Failed, "fog texture upload failed");
+        }
+    } catch (const eve::Exception &error) {
+        return fail(DiagnosticCode::Failed, error.what());
+    }
+    if (!froxelAtlasLayoutCurrent_) {
+        froxelShader_->sendFloat("atlasCols", float(froxelAtlasCols_));
+        froxelShader_->sendFloat("atlasRows", float(froxelAtlasRows_));
+        froxelShader_->sendFloat("sliceCount", float(atmosphereVolume_->getDepth()));
+        froxelShader_->sendFloat("nearDistance", atmosphereVolume_->getNearDistance());
+        froxelShader_->sendFloat("farDistance", atmosphereVolume_->getFarDistance());
+    }
+    ++froxelAtlasRevision_;
+    froxelAtlasLayoutCurrent_ = true;
+    return Result<FroxelAtlasStamp>::success(froxelAtlasStamp());
+}
+
 void Volumetric::uploadFroxel(Graphics *gfx) {
     if (!gfx) throw eve::Exception("Volumetric.uploadFroxel: null graphics");
     const int w = atmosphereVolume_->getWidth();
@@ -836,15 +886,8 @@ void Volumetric::uploadFroxel(Graphics *gfx) {
             }
         }
     }
-    if (!froxelAtlas_ || froxelAtlas_->getWidth() != atlasW || froxelAtlas_->getHeight() != atlasH)
-        froxelAtlas_ = gfx->newTexture(atlasW, atlasH, rgba.data());
-    else
-        gfx->updateTexture(froxelAtlas_, atlasW, atlasH, rgba.data());
-    froxelShader_->sendFloat("atlasCols", float(froxelAtlasCols_));
-    froxelShader_->sendFloat("atlasRows", float(froxelAtlasRows_));
-    froxelShader_->sendFloat("sliceCount", float(d));
-    froxelShader_->sendFloat("nearDistance", atmosphereVolume_->getNearDistance());
-    froxelShader_->sendFloat("farDistance", atmosphereVolume_->getFarDistance());
+    auto published = publishFroxelAtlas(*gfx, atlasW, atlasH, rgba);
+    if (!published.ok()) throw eve::Exception("%s", published.status().describe().c_str());
 }
 
 void Volumetric::applyFroxel(Graphics *gfx, Texture *linearDepth) {

@@ -22,6 +22,7 @@ persist seed = 7;
 persist prevMouse = {left=false,right=false};
 persist notice = "选择地表后拖动铺设；B 切换建筑放置。";
 persist gridVisible = false;
+persist buildingArtDirty = true;
 
 const MAP_W = 14;
 const MAP_H = 12;
@@ -48,7 +49,8 @@ function loadArt() {
 }
 function newIsoLayer() {
     local result=mapMod.newLayer(MAP_W,MAP_H,TILE_W,TILE_H);
-    result.applyConfig(@"{""orientation"":""isometric"",""tilewidth"":64,""tileheight"":46}");
+    if (!result.applyConfig(@"{""orientation"":""isometric"",""tilewidth"":64,""tileheight"":46}"))
+        throw "Cannot configure the isometric tile layer";
     result.setOrigin(ORIGIN_X,ORIGIN_Y);
     return result;
 }
@@ -83,6 +85,7 @@ function syncBuildingArt() {
         buildingLayer.setTile(world.getBuildingCellX(id),world.getBuildingCellY(id),
             buildingGid(world.getBuildingId(id),world.getBuildingRotation(id)));
     }
+    buildingArtDirty = false;
 }
 function configureTerrainArt() {
     configureBuildingLayer(buildingLayer);buildingLayer.setLayer(1);
@@ -107,7 +110,7 @@ function variant(kind,x,y) {
 }
 function registerBuildings() {
     // Generated cottage and tower sprites are projected by the presentation layers.
-    bld.registerBuildingsFromJson(@"[
+    local count = bld.registerBuildingsFromJson(@"[
       {""id"":""house"",""displayName"":""石基木屋"",""footprintW"":2,""footprintH"":2,
        ""requireTerrain"":[1],""rotationMode"":""none"",
        ""visual2d"":{""colorR"":""0.72"",""colorG"":""0.48"",""colorB"":""0.28""}},
@@ -118,6 +121,7 @@ function registerBuildings() {
        ""requireTerrain"":[1],""rotationMode"":""none"",
        ""visual2d"":{""colorR"":""0.64"",""colorG"":""0.55"",""colorB"":""0.42""}}
     ]");
+    if (count != palette.len()) throw "Cannot register the isometric building palette";
 }
 function resetMap() {
     // Detach the old world before destroying it, then bind the new one.
@@ -141,31 +145,35 @@ function resetMap() {
     foreach(file,gids in c14Variants) foreach(gid in gids)
         world.setTerrainGid(gid,(file==14 || file==108 || file==114 || file==116)?2:1);
     session=bld.newSession();
-    session.startPlacement(world,palette[paletteIndex]);
     foreach(entry in [["house",2,2],["house",6,1],["house",9,2],["house",1,7],["house",5,7],["house",7,9],["tower",7,4],["tower",2,10],["dock",10,6]]) {
-        session.startPlacement(world,entry[0]);
-        session.updateFromWorld(world,ORIGIN_X+(entry[1]-entry[2])*TILE_W*0.5,
-            ORIGIN_Y+(entry[1]+entry[2]+1)*TILE_H*0.5);
-        if(!session.isValid() || session.execute()<=0) throw "Building scene seed failed";
+        if (!session.startPlacement(world, entry[0]) ||
+            !session.updateFromWorld(world,ORIGIN_X+(entry[1]-entry[2])*TILE_W*0.5,
+                                     ORIGIN_Y+(entry[1]+entry[2]+1)*TILE_H*0.5) ||
+            !session.isValid() || session.execute() <= 0)
+            throw "Building scene seed failed: " + entry[0];
     }
-    session.startPlacement(world,palette[paletteIndex]);
-    fx.attach(world);
+    if (!session.startPlacement(world,palette[paletteIndex]) || !fx.attach(world))
+        throw "Cannot start the isometric building preview";
     fx.setGridVisible(world,gridVisible);
     bld.clearChangeEvents();
     cursorLayer.fill(0);
-    buildingLayer.fill(0);buildingPreview.fill(0);
+    buildingPreview.fill(0);
+    syncBuildingArt();
 }
 function setBrush(index) { brushIndex=index; materialVariant=0; paintMode=true; notice="地表 / "+brushNames[index]+"：左键拖动铺设"; }
 function selectBuilding(index) {
+    if (!session.startPlacement(world,palette[index])) throw "Cannot select the isometric palette entry";
     paletteIndex=index; paintMode=false;
-    session.startPlacement(world,palette[index]);
     notice="建筑 / "+bld.getBuildingDisplayName(palette[index]);
 }
 function inside(x,y) { return x>=0 && y>=0 && x<MAP_W && y<MAP_H; }
 function paintCell(x,y) {
     if (!inside(x,y)) return;
     if (world.getOccupant(x,y)>0) { notice="先拆除建筑，再修改它下面的地形。"; return; }
-    layer.setTile(x,y,variant(brushIndex,x,y));
+    local gid = variant(brushIndex,x,y);
+    if (layer.getTile(x,y) == gid) return;
+    layer.setTile(x,y,gid);
+    buildingArtDirty = true;
 }
 function refreshHud() {
     ui.select("hud");
@@ -234,19 +242,22 @@ eve_update = function(dt) {
     local x=layer.worldToTileX(mx,my),y=layer.worldToTileY(mx,my);
     local active=inside(x,y) && mx<900;
     local left=mouse.isDown(1),right=mouse.isDown(2);
-    session.updateFromWorld(world,mx,my);
+    if (active) active = session.updateFromWorld(world,mx,my);
     if(active && left) {
         if(paintMode) paintCell(x,y);
         else if(!prevMouse.left) {
             local id=session.execute();notice=id>0?"建造完成 #"+id:"无法建造："+session.getReason();
+            if (id > 0) buildingArtDirty = true;
         }
     }
     if(active && right && !prevMouse.right) {
         session.setMode("remove");local id=session.execute();session.setMode("place");
         notice=id>0?"已拆除 #"+id:"此格没有建筑";
+        if (id > 0) buildingArtDirty = true;
     }
     prevMouse.left=left;prevMouse.right=right;
-    syncBuildingArt();buildingPreview.fill(0);cursorLayer.fill(0);
+    if (buildingArtDirty) syncBuildingArt();
+    buildingPreview.fill(0);cursorLayer.fill(0);
     if(active) {
         local w=paintMode?1:bld.getBuildingFootprintW(palette[paletteIndex]);
         local h=paintMode?1:bld.getBuildingFootprintH(palette[paletteIndex]);

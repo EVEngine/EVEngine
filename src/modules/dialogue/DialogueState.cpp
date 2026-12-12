@@ -144,7 +144,8 @@ eve::Result<eve::condition::Condition> compileCondition(const eve::Value& specif
         const eve::Value* expected = specification.find("equals");
         if (!expected) expected = specification.find("value");
         if (!expected)
-            return eve::Result<eve::condition::Condition>::success(eve::condition::attributeExists(state->asString()));
+            return eve::Result<eve::condition::Condition>::success(eve::condition::Condition::compare(
+                eve::condition::stateKey(state->asString()), eve::condition::CompareOperator::Exists, {}));
         return eve::Result<eve::condition::Condition>::success(
             eve::condition::stateEquals(state->asString(), *expected));
     }
@@ -200,27 +201,7 @@ eve::Result<eve::MutationReceipt> mutationUnavailable() {
 
 }  // namespace
 
-eve::Value toCanonicalValue(const eve::StateValue& value) {
-    switch (value.kind()) {
-        case eve::StateValue::Kind::Null: return eve::Value::null();
-        case eve::StateValue::Kind::Int: return eve::Value::integer(value.asInt());
-        case eve::StateValue::Kind::Float: return eve::Value::number(value.asDouble());
-        case eve::StateValue::Kind::Bool: return eve::Value::boolean(value.asBool());
-        case eve::StateValue::Kind::String: return eve::Value::string(value.asString());
-        case eve::StateValue::Kind::Array: {
-            eve::Value::Array result;
-            result.reserve(value.arraySize());
-            for (std::size_t i = 0; i < value.arraySize(); ++i) result.push_back(toCanonicalValue(value.at(i)));
-            return eve::Value::array(std::move(result));
-        }
-        case eve::StateValue::Kind::Object: {
-            eve::Value::Object result;
-            for (const auto& key : value.keys()) result.emplace(key, toCanonicalValue(*value.find(key)));
-            return eve::Value::object(std::move(result));
-        }
-    }
-    return eve::Value::null();
-}
+eve::Value toCanonicalValue(const eve::StateValue& value) { return eve::toCanonicalStateValue(value); }
 
 eve::StateValue toDialogueStateValue(const eve::Value& value) { return eve::toLegacyStateValue(value); }
 

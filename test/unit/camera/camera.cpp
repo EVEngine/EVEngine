@@ -22,6 +22,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <string>
 
 using namespace eve::camera;
@@ -651,6 +652,21 @@ TEST_CASE("camera.spec.rigsTimelineAndPlayback") {
         REQUIRE(rig.controller.isPlaying());
         rig.controller.stopSequence();
         REQUIRE(!rig.controller.isPlaying());
+    };
+    SUB_CASE("float-only playback survives a rejected late asset entry") {
+        CameraRig rig;
+        REQUIRE(rig.controller.addTimelineFloat(0.f, "fov", 40.f));
+        REQUIRE(rig.controller.addTimelineFloat(1.f, "fov", 80.f));
+        REQUIRE(!rig.controller.addTimelineFloat(std::numeric_limits<float>::quiet_NaN(), "fov", 50.f));
+        rig.controller.playTimeline(false);
+        REQUIRE(rig.controller.isTimelinePlaying());
+        rig.controller.update(.5f);
+        const auto before = rig.controller.serializeAsset();
+        REQUIRE(!rig.controller.deserializeAsset(R"({"version":1,"events":[{"time":0,"name":"new"}],"floats":[{}]})"));
+        CHECK_EQ(rig.controller.serializeAsset(), before);
+        CHECK(rig.controller.isTimelinePlaying());
+        CHECK(near(rig.controller.getTimelineTime(), .5f));
+        CHECK(near(rig.controller.getFov(), 60.f));
     };
     SUB_CASE("registered combat cue produces a transient position and FOV impulse") {
         CameraRig rig;

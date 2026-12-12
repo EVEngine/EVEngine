@@ -73,8 +73,10 @@ build/tensor-onnx/onnx_probe.exe model.int8.onnx
 ```
 
 Initialize `external/zeroerr`, or set `ZEROERR_SOURCE` to an initialized checkout.
-`EVE_ONNX_TESTS=OFF` removes test linkage. The CPU path needs no Vulkan, SDL or VM.
-Tests and their library deliberately use the same assertion policy.
+The default standalone CTest executes a bundled 78-byte Identity model and checks
+invalid token lists. `EVE_ONNX_TESTS=OFF` disables the smoke test.
+The CPU path needs no Vulkan, SDL or VM. The engine suite runs the
+operator-level contracts with the `tensor.onnx.*` test filter.
 
 Optional `-DEVE_ONNX_VULKAN_PROBE=ON` enables a standalone hardware parity provider
 using Vulkan SDK and shaderc. It executes the same tensor-generated kernels on a

@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <optional>
 
 using std::string;
 using std::cerr;
@@ -55,6 +56,23 @@ std::string gradleCommand(const std::string& apkDir, const std::string& gradleHo
 #endif
 }
 
+// Query containment by existing directory identity, including Windows case aliases.
+// The returned suffix also works for a not-yet-created output directory.
+std::optional<std::filesystem::path> relativeWithin(const std::filesystem::path& target,
+                                                    const std::filesystem::path& ancestor) {
+    namespace fs = std::filesystem;
+    if (!fs::exists(ancestor)) return std::nullopt;
+    fs::path suffix;
+    for (auto current = target; !current.empty();) {
+        if (fs::exists(current) && fs::equivalent(current, ancestor)) return suffix;
+        const auto parent = current.parent_path();
+        if (parent == current) break;
+        suffix  = suffix.empty() ? current.filename() : current.filename() / suffix;
+        current = parent;
+    }
+    return std::nullopt;
+}
+
 }  // namespace
 
 struct BuildArgs : Handler {
@@ -95,8 +113,7 @@ struct BuildArgs : Handler {
 
 CMD_REG(BuildArgs);
 
-int Cmdline::Build(std::string path, std::string output, std::string platform,
-                   std::string sdkRoot, bool debug) {
+int Cmdline::Build(std::string path, std::string output, std::string platform, std::string sdkRoot, bool debug) try {
     using namespace sdk;
     namespace fs = std::filesystem;
 
@@ -160,63 +177,91 @@ int Cmdline::Build(std::string path, std::string output, std::string platform,
     setEnv("ANDROID_SDK_ROOT", asdk);
 
     // 4. 游戏目录：默认当前目录；位于 SDK 根时用自带的 demo 壳。
-    std::string game = path;
-    if (game.empty() || game == ".") game = fs::absolute(".").string();
-    else game = fs::absolute(game, ec).string();
-    if (ec || !fs::is_directory(game, ec)) {
+    std::string game = fs::weakly_canonical(fs::absolute(path.empty() ? "." : path)).string();
+    if (!fs::is_directory(game)) {
         cerr << rang::fg::red << "eve build: bad game path '" << path << "'"
              << rang::fg::reset << endl;
         return 2;
     }
-    if (fs::equivalent(game, root, ec) || fs::path(game) == fs::path(root)) {
+    if (fs::equivalent(game, root)) {
         const auto demo = fs::path(root) / "platform" / "game-shell";
-        if (fs::is_directory(demo, ec)) game = demo.string();
+        if (fs::is_directory(demo)) game = fs::weakly_canonical(demo).string();
     }
 
     // 5. 组装 APK 工程到输出目录（模板 + 游戏资源 + 预编译 .so，不动 SDK）。
-    const std::string outDir = output.empty()
-                                   ? (fs::current_path() / "build" / "eve-android").string()
-                                   : fs::absolute(output, ec).string();
-    fs::remove_all(outDir, ec);
-    fs::create_directories(outDir, ec);
-    const std::string apkDir = (fs::path(outDir) / "apk").string();
+    const auto outPath =
+        fs::weakly_canonical(output.empty() ? fs::current_path() / "build" / "eve-android" : fs::absolute(output));
+    if (relativeWithin(fs::path(game), outPath) || (fs::exists(outPath) && !fs::is_directory(outPath))) {
+        cerr << "eve build: output must be a directory distinct from, and not containing, the game source." << endl;
+        return 2;
+    }
+    for (const auto& inputRoot : {root, asdk, javaHome, gradleHome}) {
+        const auto inputPath = fs::weakly_canonical(fs::absolute(inputRoot));
+        if (relativeWithin(inputPath, outPath) || relativeWithin(outPath, inputPath)) {
+            cerr << "eve build: output must not overlap SDK or toolchain directories: " << inputPath << endl;
+            return 2;
+        }
+    }
+    const auto templatePath = fs::path(root) / "platform" / "apk";
+    if (!fs::is_directory(templatePath)) {
+        cerr << "eve build: SDK is missing the android APK template (platform/apk)." << endl;
+        return 3;
+    }
+    std::vector<fs::path> libraries;
+    for (const auto& entry : fs::directory_iterator(fs::path(root) / "lib"))
+        if (entry.is_regular_file() && entry.path().extension() == ".so") libraries.push_back(entry.path());
+    if (libraries.empty()) {
+        cerr << "eve build: SDK has no prebuilt native libraries." << endl;
+        return 3;
+    }
+    const fs::path lockPath = outPath.string() + ".build-lock";
+    fs::create_directories(outPath.parent_path());
+    if (!fs::create_directory(lockPath)) {
+        cerr << "eve build: output is locked: " << lockPath << endl;
+        return 3;
+    }
+    struct Cleanup {
+        fs::path directory;
+        ~Cleanup() {
+            if (directory.empty()) return;
+            std::error_code ignored;
+            fs::remove_all(directory, ignored);
+        }
+    } cleanup{lockPath};
+    const fs::path candidatePath = lockPath / "candidate";
+    fs::create_directory(candidatePath);
+    std::vector<std::string> excludedGamePaths;
+    for (const auto& generated : {outPath, lockPath})
+        if (const auto relative = relativeWithin(generated, fs::path(game)))
+            excludedGamePaths.push_back(relative->generic_string());
+    const std::string apkDir = (candidatePath / "apk").string();
     // 跳过模板自带的构建产物：官方 SDK 的 platform/apk 在发布流水线里被
     // test-sdk.sh 编译过一次，app/build 下会残留一个 CI 测试 APK（不是用户的
     // 游戏）。copyTree 只按相对路径跳过顶层目录，所以 app/build 要显式列出。
-    if (!copyTree((fs::path(root) / "platform" / "apk").string(), apkDir,
-                  {"build", ".gradle", "local.properties", "app/build"})) {
+    if (!copyTree(templatePath.string(), apkDir, {"build", ".gradle", "local.properties", "app/build"})) {
         cerr << rang::fg::red << "SDK is missing the android APK template (platform/apk)."
              << rang::fg::reset << endl;
         return 3;
     }
     const std::string assetsGame = (fs::path(apkDir) / "app" / "src" / "main" / "assets" / "game").string();
-    if (!copyTreeContents(game, assetsGame)) {
+    if (!copyTree(game, assetsGame, excludedGamePaths)) {
         cerr << rang::fg::red << "Failed to copy game assets." << rang::fg::reset << endl;
         return 3;
     }
     const std::string jniDir = (fs::path(apkDir) / "app" / "src" / "main" / "jniLibs" / "arm64-v8a").string();
-    fs::create_directories(jniDir, ec);
-    int libs = 0;
-    for (const auto& entry : fs::directory_iterator(fs::path(root) / "lib", ec)) {
-        if (entry.is_regular_file() && entry.path().extension() == ".so") {
-            fs::copy_file(entry.path(), fs::path(jniDir) / entry.path().filename(),
-                          fs::copy_options::overwrite_existing, ec);
-            ++libs;
-        }
-    }
-    if (libs == 0) {
-        cerr << rang::fg::yellow
-             << "note: no prebuilt .so found in the SDK lib/ dir; the APK will be "
-                "missing native code."
-             << rang::fg::reset << endl;
-    }
+    fs::create_directories(jniDir);
+    for (const auto& library : libraries)
+        fs::copy_file(library, fs::path(jniDir) / library.filename(), fs::copy_options::overwrite_existing);
     {
         // 用正斜杠避免 Java properties 的转义问题。
         std::string sdkProp = asdk;
         for (char& c : sdkProp)
             if (c == '\\') c = '/';
-        std::ofstream f(fs::path(apkDir) / "local.properties", std::ios::binary | std::ios::trunc);
+        std::ofstream f;
+        f.exceptions(std::ios::failbit | std::ios::badbit);
+        f.open(fs::path(apkDir) / "local.properties", std::ios::binary | std::ios::trunc);
         f << "sdk.dir=" << sdkProp << "\n";
+        f.close();
     }
 
     // 6. Gradle 组装 APK。
@@ -238,24 +283,45 @@ int Cmdline::Build(std::string path, std::string output, std::string platform,
         for (const auto& n : names) {
             const fs::path candidate = fs::path(apkDir) / "app" / "build" / "outputs" / "apk" /
                                        variant / n;
-            if (fs::is_regular_file(candidate, ec)) {
+            if (fs::is_regular_file(candidate) && fs::file_size(candidate) != 0) {
                 apk = candidate;
                 break;
             }
         }
     }
     if (apk.empty()) {
-        cerr << rang::fg::yellow
-             << "note: gradle finished but no APK found under "
-             << (fs::path(apkDir) / "app" / "build" / "outputs" / "apk").string()
-             << rang::fg::reset << endl;
-        return 0;
+        cerr << rang::fg::red << "eve build: gradle finished but no non-empty APK found under "
+             << (fs::path(apkDir) / "app" / "build" / "outputs" / "apk").string() << rang::fg::reset << endl;
+        return 4;
     }
+    const fs::path publishedApk = outPath / apk.lexically_relative(candidatePath);
+    const fs::path previous     = lockPath / "previous";
+    const bool     hadPrevious  = fs::exists(outPath);
+    if (hadPrevious) fs::rename(outPath, previous);
+    fs::rename(candidatePath, outPath, ec);
+    if (ec) {
+        if (hadPrevious) {
+            std::error_code restoreError;
+            fs::rename(previous, outPath, restoreError);
+            if (restoreError) {
+                cleanup.directory.clear();
+                cerr << "eve build: previous output retained for recovery at " << previous << endl;
+            }
+        }
+        throw fs::filesystem_error("publish Android build", outPath, ec);
+    }
+    apk = publishedApk;
     cout << rang::fg::green << "Built APK -> " << rang::fg::reset << apk.string();
     if (apk.filename() == "app-release-unsigned.apk")
         cout << " (unsigned; add a signing config to release properly)";
     cout << endl;
     return 0;
+} catch (const std::filesystem::filesystem_error& error) {
+    cerr << "eve build: filesystem operation failed: " << error.what() << endl;
+    return 3;
+} catch (const std::ios_base::failure& error) {
+    cerr << "eve build: cannot write Android project configuration: " << error.what() << endl;
+    return 3;
 }
 
 }  // namespace eve::cmd

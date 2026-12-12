@@ -55,10 +55,10 @@ class Job:
                     job.temp_dir = value
                 elif key == "params":
                     if value:
-                        try:
-                            job.params = json.loads(value)
-                        except json.JSONDecodeError:
-                            job.params = {}
+                        params = json.loads(value)
+                        if not isinstance(params, dict):
+                            raise ValueError("converter params must be a JSON object")
+                        job.params = params
         return job
 
 

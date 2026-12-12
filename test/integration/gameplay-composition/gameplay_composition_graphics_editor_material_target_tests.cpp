@@ -46,6 +46,8 @@
 #include "zeroerr/assert.h"
 
 #include <cmath>
+#include <functional>
+#include <limits>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <tuple>
 #include "PrivateTestScope.h"
@@ -91,6 +93,8 @@ public:
             return eve::editing::failed<eve::graphics::Texture*>(EditorStatus::NotFound,
                                                                  RuleId("editor.material.test-missing-detail"),
                                                                  "Requested test texture is unavailable");
+        if (emptyDetail && asset == "asset://tve/detail-albedo")
+            return eve::editing::applied<eve::graphics::Texture*>(nullptr);
         return eve::editing::applied<eve::graphics::Texture*>(&texture);
     }
     Result<eve::graphics::Shader*> resolveShader(const std::string&) const override {
@@ -99,6 +103,7 @@ public:
 
     mutable eve::graphics::Texture texture;
     bool                           rejectDetail = true;
+    bool                           emptyDetail  = false;
     bool                           rejectColors = false;
     bool                           rejectVertex = false;
     bool                           rejectMotion = false;
@@ -494,6 +499,10 @@ TEST_CASE("editor.material.vegetation_stages_snapshot_reaches_bound_runtime_mate
     MaterialDocumentTarget  source("runtime-leaf");
     const SelectionSnapshot selection = materialSelection(source);
     configureVegetationStages(source, selection);
+    auto roughness = source.makeSet(selection, PropertyPath("shading.roughness"), EditorValue(std::int64_t{1}),
+                                    PropertySetMode::Absolute);
+    REQUIRE(roughness.ok());
+    REQUIRE(source.applyDomainOperation(roughness.value()).ok());
 
     auto* renderable = eve::graphics::Renderable3D::create();
     REQUIRE(renderable != nullptr);
@@ -506,6 +515,7 @@ TEST_CASE("editor.material.vegetation_stages_snapshot_reaches_bound_runtime_mate
     REQUIRE(runtime.hasPbrSurface());
     const auto publishedSurface = std::make_unique<eve::graphics::PbrSurface>(runtime.pbrSurface());
     checkPublishedVegetationStages(runtime, *publishedSurface, &assets.texture);
+    CHECK_EQ(runtime.getRoughness(), 1.f);
 
     MaterialDocumentTarget disabled("runtime-leaf");
     REQUIRE(target.reloadSnapshot(disabled.snapshotValue()).ok());
@@ -582,6 +592,49 @@ TEST_CASE("editor.material.vegetation_detail_snapshot_reaches_bound_runtime_mate
     const auto cleared = std::make_unique<eve::graphics::PbrSurface>(runtime.pbrSurface());
     CHECK_EQ(cleared->vegetationDetail.value, 0.f);
     CHECK_EQ(cleared->vegetationDetail.textures[0].texture, nullptr);
+}
+
+TEST_CASE("editor.material.invalid_runtime_candidate_preserves_published_material") {
+    MaterialDocumentTarget  source("runtime-rejected-candidate");
+    const SelectionSnapshot selection = materialSelection(source);
+    configureVegetationDetail(source, selection);
+    const auto set = [&](const char* field, EditorValue value) {
+        auto operation = source.makeSet(selection, PropertyPath(field), value, PropertySetMode::Absolute);
+        REQUIRE(operation.ok());
+        REQUIRE(source.applyDomainOperation(operation.value()).ok());
+    };
+    set("shading.metallic", 0.25);
+
+    auto* renderable = eve::graphics::Renderable3D::create();
+    REQUIRE(renderable != nullptr);
+    eve::graphics::Material runtime;
+    renderable->setMaterial(&runtime);
+    SelectiveMaterialAssets assets;
+    assets.rejectDetail = false;
+    Renderable3DMaterialRuntimeSink sink(renderable, &assets);
+    MaterialPublishingTarget        target("runtime-rejected-candidate", &sink);
+    REQUIRE(target.reloadSnapshot(source.snapshotValue()).ok());
+    const auto revision        = target.revision();
+    const auto originalUvScale = runtime.pbrSurface().vegetationDetail.uvScale;
+    const auto unchanged       = [&] {
+        REQUIRE_EQ(target.revision(), revision);
+        REQUIRE_EQ(runtime.getMetallic(), 0.25f);
+        REQUIRE(runtime.pbrSurface().vegetationDetail.uvScale == originalUvScale);
+        REQUIRE(runtime.pbrSurface().vegetationDetail.textures[0].texture == &assets.texture);
+    };
+    set("shading.metallic", 0.75);
+    assets.emptyDetail = true;
+    auto missing       = target.reloadSnapshot(source.snapshotValue());
+    REQUIRE(!missing.ok());
+    REQUIRE(missing.code() == EditorStatus::NotFound);
+    unchanged();
+
+    assets.emptyDetail = false;
+    set("vegetation.detail.uv-scale", EditorValue::Array{0.0, 1.0});
+    auto invalid = target.reloadSnapshot(source.snapshotValue());
+    REQUIRE(!invalid.ok());
+    REQUIRE(invalid.code() == EditorStatus::Rejected);
+    unchanged();
 }
 
 TEST_CASE("editor.material.vegetation_field_sampling_snapshot_reaches_bound_runtime_material") {
@@ -1331,13 +1384,24 @@ TEST_CASE("editor.network.telemetry_handles_reset_and_reports_health") {
     a.sentBytes   = 1000;
     a.completions = 100;
     a.errors      = 1;
-    NetworkTelemetrySample reset;
+    a.sendBytesPerSecond         = 999;
+    a.receiveBytesPerSecond      = 888;
+    a.errorRate                  = 1;
+    NetworkTelemetrySample reset = a;
+    reset.sentBytes              = 0;
+    reset.completions            = 0;
+    reset.errors                 = 0;
     reset.revision       = 5;
     reset.timeSeconds    = 2;
     reset.queuedTcpBytes = 600 * 1024;
     reset.watchedTcp     = 4097;
     REQUIRE(model.ingest(a).ok());
+    REQUIRE_EQ(model.samples().back().sendBytesPerSecond, 0.0);
+    REQUIRE_EQ(model.samples().back().receiveBytesPerSecond, 0.0);
+    REQUIRE_EQ(model.samples().back().errorRate, 0.0);
     REQUIRE(model.ingest(reset).ok());
+    REQUIRE_EQ(model.samples().back().receiveBytesPerSecond, 0.0);
+    REQUIRE_EQ(model.samples().back().errorRate, 0.0);
     CHECK_EQ(model.samples().back().sendBytesPerSecond, 0.0);
     const auto diagnostics = model.diagnostics();
     CHECK_EQ(diagnostics.size(), std::size_t{2});
@@ -1464,6 +1528,15 @@ public:
                                                               "missing model");
     }
 };
+class EmptyModelResolver final : public ISpriteStackModelResolver {
+public:
+    std::function<void()> duringResolve;
+
+    Result<eve::model3d::ModelData*> resolveModel(const std::string&) const override {
+        if (duringResolve) duringResolve();
+        return eve::editing::applied<eve::model3d::ModelData*>(nullptr);
+    }
+};
 }  // namespace
 
 TEST_CASE("editor.spritestack.preset_is_reversible_and_atomic") {
@@ -1477,13 +1550,25 @@ TEST_CASE("editor.spritestack.preset_is_reversible_and_atomic") {
     undo.payload         = layers.value().inverse;
     REQUIRE(target.applyDomainOperation(undo).ok());
     CHECK_EQ(target.value().bake.layerCount, 16);
+    apply(target, target.makeSet(selection, PropertyPath("bake.thickness"), int64_t{2}, PropertySetMode::Absolute));
+    apply(target, target.makeSet(selection, PropertyPath("display.size"), EditorValue::Array{int64_t{64}, 32.0},
+                                 PropertySetMode::Absolute));
+    apply(target,
+          target.makeSet(selection, PropertyPath("bake.tint"),
+                         EditorValue::Array{int64_t{1}, int64_t{0}, 0.5, int64_t{1}}, PropertySetMode::Absolute));
+    REQUIRE_EQ(target.value().bake.thickness, 2.f);
+    REQUIRE_EQ(target.value().displayHeight, 32.f);
+    REQUIRE_EQ(target.value().bake.tintG, 0.f);
     const auto  before  = target.snapshotValue();
     EditorValue invalid = before;
     auto*       root    = invalid.getIf<EditorValue::Object>();
     auto*       content = (*root)["content"].getIf<EditorValue::Object>();
-    (*content)["width"] = int64_t{100000};
-    CHECK_EQ(static_cast<int>(target.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
-    CHECK_EQ(target.snapshotValue(), before);
+    (*content)["width"] = int64_t{4294967296LL + 128};  // Out of range; the low bits spell a legal width.
+    REQUIRE_EQ(static_cast<int>(target.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
+    (*content)["width"] = int64_t{128};
+    (*content)["tint"]  = EditorValue::Array{std::numeric_limits<double>::max(), 0.0, 0.5, 1.0};
+    REQUIRE_EQ(static_cast<int>(target.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
+    REQUIRE_EQ(target.snapshotValue(), before);
 }
 
 TEST_CASE("editor.spritestack.bake_is_deterministic_and_reports_layer_artifacts") {
@@ -1520,7 +1605,13 @@ TEST_CASE("editor.spritestack.failed_rebake_preserves_generation_and_stale_publi
     apply(target, target.makeSet(selection, PropertyPath("source.value"), "missing.glb", PropertySetMode::Absolute));
     MissingModelResolver resolver;
     CHECK_EQ(static_cast<int>(runtime.bake(target, &resolver).code()), static_cast<int>(EditorStatus::NotFound));
-    CHECK_EQ(runtime.revision(), revision);
+    EmptyModelResolver empty;
+    REQUIRE_EQ(static_cast<int>(runtime.bake(target, &empty).code()), static_cast<int>(EditorStatus::NotFound));
+    empty.duringResolve = [&] {
+        apply(target, target.makeSet(selection, PropertyPath("bake.layers"), int64_t{8}, PropertySetMode::Absolute));
+    };
+    REQUIRE_EQ(static_cast<int>(runtime.bake(target, &empty).code()), static_cast<int>(EditorStatus::Conflict));
+    REQUIRE_EQ(runtime.revision(), revision);
     CHECK_EQ(runtime.layers().front()->getWidth(), 128);
     CHECK(checksum != 0);
     CHECK_EQ(static_cast<int>(runtime.publish(nullptr, target.revision()).code()),
@@ -1545,7 +1636,11 @@ void apply(VirtualGeometryDocumentTarget& target, Result<DomainOperation> operat
 }
 class GridResolver final : public IVirtualGeometryMeshResolver {
 public:
+    std::function<void()> beforeResolve;
+    bool                  invalidNormals = false;
+
     Result<VirtualGeometryMeshData> resolve(const std::string& id) const override {
+        if (beforeResolve) beforeResolve();
         if (id != "grid")
             return eve::editing::failed<VirtualGeometryMeshData>(EditorStatus::NotFound, RuleId("test.mesh"),
                                                                  "missing mesh");
@@ -1559,6 +1654,7 @@ public:
                 const std::uint32_t a = y * (size + 1) + x, b = a + 1, c = a + size + 1, d = c + 1;
                 mesh.indices.insert(mesh.indices.end(), {a, c, b, b, c, d});
             }
+        if (invalidNormals) mesh.normals.resize(mesh.positions.size(), std::numeric_limits<float>::quiet_NaN());
         return eve::editing::applied<VirtualGeometryMeshData>(std::move(mesh));
     }
 };
@@ -1618,6 +1714,34 @@ TEST_CASE("editor.virtualgeometry.failed_rebuild_preserves_previous_generation")
     CHECK_EQ(static_cast<int>(runtime.build(target, resolver).code()), static_cast<int>(EditorStatus::NotFound));
     CHECK(runtime.asset() == asset);
     CHECK_EQ(runtime.revision(), revision);
+}
+
+TEST_CASE("editor.virtualgeometry.rejects_invalid_or_stale_resolved_meshes") {
+    VirtualGeometryDocumentTarget target("vg");
+    const auto                    selection = select(target);
+    apply(target, target.makeSet(selection, PropertyPath("source.asset"), "grid", PropertySetMode::Absolute));
+    apply(target, target.makeSet(selection, PropertyPath("preview.fov"), int64_t{72}, PropertySetMode::Absolute));
+    REQUIRE_EQ(target.value().previewFov, 72.f);
+    VirtualGeometryBuildRuntime runtime;
+    GridResolver                resolver;
+    REQUIRE(runtime.build(target, resolver).ok());
+    const auto* asset    = runtime.asset();
+    const auto  revision = runtime.revision();
+
+    resolver.invalidNormals = true;
+    const auto invalid      = runtime.build(target, resolver);
+    REQUIRE_EQ(static_cast<int>(invalid.code()), static_cast<int>(EditorStatus::Rejected));
+    REQUIRE(runtime.asset() == asset);
+    REQUIRE_EQ(runtime.revision(), revision);
+
+    resolver.invalidNormals = false;
+    resolver.beforeResolve  = [&] {
+        apply(target, target.makeSet(selection, PropertyPath("preview.fov"), 75.0, PropertySetMode::Absolute));
+    };
+    const auto stale = runtime.build(target, resolver);
+    REQUIRE_EQ(static_cast<int>(stale.code()), static_cast<int>(EditorStatus::Conflict));
+    REQUIRE(runtime.asset() == asset);
+    REQUIRE_EQ(runtime.revision(), revision);
 }
 }  // namespace test_editor_offscreen_preview
 
@@ -1714,6 +1838,53 @@ TEST_CASE("editor.particles.preview_is_revision_tagged_and_budget_bounded") {
     CHECK_EQ(static_cast<int>(invalid.status), static_cast<int>(EditorStatus::Rejected));
     CHECK_EQ(static_cast<int>(domain.preview(graph, 601.0).status), static_cast<int>(EditorStatus::Rejected));
     CHECK_EQ(static_cast<int>(domain.preview(graph, 1.0, 1.0e-9).status), static_cast<int>(EditorStatus::Rejected));
+}
+
+TEST_CASE("editor.particles.graph_preserves_order_and_optional_module_cardinality") {
+    ParticleGraphDomain domain;
+    auto                graph = particleGraph(domain);
+    graph.edges               = {{StableId("e0"), GraphPinId("emission.out"), GraphPinId("collision.in")},
+                                 {StableId("e1"), GraphPinId("collision.out"), GraphPinId("motion.in")},
+                                 {StableId("e2"), GraphPinId("motion.out"), GraphPinId("renderer.in")},
+                                 {StableId("e3"), GraphPinId("renderer.out"), GraphPinId("output.in")}};
+    REQUIRE_EQ(static_cast<int>(domain.compile(graph).status), static_cast<int>(EditorStatus::Failed));
+
+    graph      = particleGraph(domain);
+    auto extra = domain.makeNode(GraphNodeId("second-motion"), "motion");
+    REQUIRE(extra.ok());
+    graph.nodes.push_back(extra.value());
+    graph.edges = {{StableId("e0"), GraphPinId("emission.out"), GraphPinId("motion.in")},
+                   {StableId("e1"), GraphPinId("motion.out"), GraphPinId("second-motion.in")},
+                   {StableId("e2"), GraphPinId("second-motion.out"), GraphPinId("collision.in")},
+                   {StableId("e3"), GraphPinId("collision.out"), GraphPinId("renderer.in")},
+                   {StableId("e4"), GraphPinId("renderer.out"), GraphPinId("output.in")}};
+    REQUIRE_EQ(static_cast<int>(domain.compile(graph).status), static_cast<int>(EditorStatus::Failed));
+
+    graph = particleGraph(domain);
+    std::erase_if(graph.nodes, [](const auto& node) { return node.type == "motion" || node.type == "collision"; });
+    graph.edges = {{StableId("e0"), GraphPinId("emission.out"), GraphPinId("renderer.in")},
+                   {StableId("e1"), GraphPinId("renderer.out"), GraphPinId("output.in")}};
+    REQUIRE_EQ(static_cast<int>(domain.compile(graph).status), static_cast<int>(EditorStatus::Applied));
+}
+
+TEST_CASE("editor.particles.preview_large_estimates_saturate_after_admission") {
+    ParticleGraphDomain domain;
+    auto                graph    = particleGraph(domain, 150);
+    auto*               emission = findNode(graph, "emission");
+    auto*               output   = findNode(graph, "output");
+    REQUIRE(emission);
+    REQUIRE(output);
+    auto& emissionProperties             = *emission->properties.getIf<EditorValue::Object>();
+    auto& outputProperties               = *output->properties.getIf<EditorValue::Object>();
+    emissionProperties["rate"]           = 10000000.0;
+    emissionProperties["lifetime"]       = EditorValue::Array{1.0, 1.0e25};
+    outputProperties["maxSpawnPerFrame"] = 10000000;
+
+    const auto preview = domain.preview(graph, 600.0, 0.001, 500);
+    REQUIRE_EQ(static_cast<int>(preview.status), static_cast<int>(EditorStatus::Applied));
+    REQUIRE_EQ(preview.spawnedParticles, 500);
+    REQUIRE_EQ(preview.peakLiveParticles, 150);
+    REQUIRE_EQ(preview.droppedParticles, std::numeric_limits<int>::max());
 }
 
 TEST_CASE("editor.particles.graph_rejects_cycles_missing_modules_and_bad_properties") {
@@ -1992,7 +2163,7 @@ AssetRecord collider(const char* id, const char* uri, EditorValue metadata) {
 
 TEST_CASE("editor.physics.asset_resolver_validates_triangle_geometry_and_uri_lookup") {
     MemoryAssetDatabase database;
-    EditorValue::Array  vertices{0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0};
+    EditorValue::Array  vertices{0, 0, 0, 1, 0, 0, 0, 1.0, 0};
     EditorValue::Array  indices{int64_t{0}, int64_t{1}, int64_t{2}};
     CHECK(database
               .publish(collider(
@@ -2022,9 +2193,9 @@ TEST_CASE("editor.physics.asset_resolver_rejects_out_of_range_indices_and_builds
                                 EditorValue::Object{{"kind", "height-field"},
                                                     {"countX", int64_t{2}},
                                                     {"countZ", int64_t{2}},
-                                                    {"cellSizeX", 1.0},
+                                                    {"cellSizeX", 1},
                                                     {"cellSizeZ", 2.0},
-                                                    {"heights", EditorValue::Array{0.0, 1.0, 2.0, 3.0}}}))
+                                                    {"heights", EditorValue::Array{0, 1, 2, 3}}}))
               .ok());
     AssetDatabasePhysicsColliderResolver resolver(&database);
     CHECK_EQ(static_cast<int>(resolver.resolve("bad", "triangle-mesh").code()),
@@ -2033,8 +2204,35 @@ TEST_CASE("editor.physics.asset_resolver_rejects_out_of_range_indices_and_builds
     REQUIRE(height.ok());
     CHECK_EQ(height.value().countX, 2);
     CHECK_EQ(height.value().countZ, 2);
+    REQUIRE_EQ(height.value().cellSizeX, 1.f);
     CHECK_EQ(height.value().minimumHeight, 0.0F);
     CHECK_EQ(height.value().maximumHeight, 3.0F);
+}
+
+TEST_CASE("editor.physics.asset_resolver_checks_height_field_float_boundaries") {
+    MemoryAssetDatabase                  database;
+    AssetDatabasePhysicsColliderResolver resolver(&database);
+    auto                                 publish = [&](int countX, double spacing, EditorValue::Array heights) {
+        return database.publish(collider("terrain-range", "physics/terrain-range",
+                                                                         EditorValue::Object{{"kind", "height-field"},
+                                                                                             {"countX", countX},
+                                                                                             {"countZ", 2},
+                                                                                             {"cellSizeX", spacing},
+                                                                                             {"cellSizeZ", 1},
+                                                                                             {"heights", std::move(heights)}}));
+    };
+    REQUIRE(publish(2, std::numeric_limits<double>::min(), {0, 1, 2, 3}).ok());
+    REQUIRE(!resolver.resolve("terrain-range", "height-field").ok());
+    REQUIRE(publish(2, std::numeric_limits<double>::max(), {0, 1, 2, 3}).ok());
+    REQUIRE(!resolver.resolve("terrain-range", "height-field").ok());
+    constexpr float limit = std::numeric_limits<float>::max();
+    REQUIRE(publish(3, limit, {0, 1, 2, 3, 4, 5}).ok());
+    REQUIRE(!resolver.resolve("terrain-range", "height-field").ok());
+    REQUIRE(publish(2, 1., {limit, limit, limit, limit}).ok());
+    auto flat = resolver.resolve("terrain-range", "height-field");
+    REQUIRE(flat.ok());
+    REQUIRE_EQ(flat.value().maximumHeight, limit);
+    REQUIRE(flat.value().minimumHeight < flat.value().maximumHeight);
 }
 
 TEST_CASE("editor.physics.asset_resolver_validates_2d_polygon_and_chain_metadata") {
@@ -2069,6 +2267,32 @@ TEST_CASE("editor.physics.asset_resolver_validates_2d_polygon_and_chain_metadata
              static_cast<int>(EditorStatus::Rejected));
 }
 
+TEST_CASE("editor.physics.asset_resolver_rejects_crossing_polygons_and_bad_loops") {
+    MemoryAssetDatabase                  database;
+    AssetDatabasePhysicsColliderResolver resolver(&database);
+    REQUIRE(
+        database
+            .publish(collider("crossing", "physics/crossing",
+                              EditorValue::Object{{"kind", "polygon"},
+                                                  {"vertices", EditorValue::Array{0, 3, 2, -3, -3, 1, 3, 1, -2, -3}}}))
+            .ok());
+    REQUIRE(!resolver.resolve("crossing", "polygon").ok());
+    REQUIRE(database
+                .publish(collider(
+                    "closing-edge", "physics/closing-edge",
+                    EditorValue::Object{
+                        {"kind", "chain"}, {"loop", true}, {"vertices", EditorValue::Array{0, 0, 1, 0, 1, 1, 0, 0}}}))
+                .ok());
+    REQUIRE(!resolver.resolve("closing-edge", "chain").ok());
+    REQUIRE(
+        database
+            .publish(collider("bad-loop", "physics/bad-loop",
+                              EditorValue::Object{
+                                  {"kind", "chain"}, {"loop", 1}, {"vertices", EditorValue::Array{0, 0, 1, 0, 1, 1}}}))
+            .ok());
+    REQUIRE(!resolver.resolve("bad-loop", "chain").ok());
+}
+
 // editor_physics_publication.cpp
 using namespace eve::editor;
 
@@ -2078,12 +2302,13 @@ class PolygonResolver final : public IPhysicsColliderAssetResolver {
 public:
     Result<PhysicsColliderAssetGeometry> resolve(const std::string& reference,
                                                  const std::string& expectedKind) const override {
-        if (reference != "asset://polygon" || expectedKind != "polygon")
+        if ((reference != "asset://polygon" && reference != "asset://invalid-polygon") || expectedKind != "polygon")
             return eve::editing::failed<PhysicsColliderAssetGeometry>(
                 EditorStatus::Conflict, RuleId("test.physics.asset"), "Unexpected 2D collider asset request");
         PhysicsColliderAssetGeometry geometry;
         geometry.kind     = "polygon";
-        geometry.vertices = {0.f, 0.f, 80.f, 0.f, 80.f, 40.f, 0.f, 40.f};
+        geometry.vertices = {0.f, 0.f, 80.f, 0.f};
+        if (reference == "asset://polygon") geometry.vertices.insert(geometry.vertices.end(), {80.f, 40.f, 0.f, 40.f});
         return eve::editing::applied<PhysicsColliderAssetGeometry>(std::move(geometry));
     }
 };
@@ -2207,6 +2432,54 @@ TEST_CASE("editor.physics.live_2d_polygon_publication_swaps_after_build_and_undo
     CHECK(sink.fixture()->raw());
     CHECK(!livePolygon->raw());
     CHECK_EQ(target.authoringTarget().read(selection(target), PropertyPath("shape.kind")).value, EditorValue("box"));
+}
+
+TEST_CASE("editor.physics.live_2d_rejected_asset_preserves_body_motion") {
+    eve::physics::World world(0.f, 0.f, true, 100.f);
+    auto*               body = world.newBody("dynamic", 0.f, 0.f);
+    REQUIRE(body);
+    auto* initial = body->newRectangleFixture(50.f, 50.f);
+    REQUIRE(initial);
+    body->setLinearVelocity(60.f, -25.f);
+    body->setAngularVelocity(2.f);
+
+    PolygonResolver              resolver;
+    PhysicsCollider2DRuntimeSink sink(body, initial, &resolver);
+    PhysicsColliderTarget        candidate("fixture", 2);
+    const auto                   snapshot = [](const char* asset, const char* bodyType) {
+        EditorValue::Object properties{
+                              {"body.type", bodyType},
+                              {"shape.kind", "polygon"},
+                              {"shape.asset", asset},
+                              {"material.density", 2.0},
+        };
+        return EditorValue::Object{{"schemaVersion", 1}, {"dimensions", 2}, {"properties", std::move(properties)}};
+    };
+
+    const auto checkVelocity = [&] {
+        CHECK(std::abs(body->getLinearVelocityX() - 60.f) < 0.001f);
+        CHECK(std::abs(body->getLinearVelocityY() + 25.f) < 0.001f);
+        CHECK_EQ(body->getAngularVelocity(), 2.f);
+    };
+    for (const auto& [asset, expected] : {std::pair{"asset://missing", EditorStatus::Conflict},
+                                          std::pair{"asset://invalid-polygon", EditorStatus::Rejected}}) {
+        REQUIRE(candidate.loadSnapshot(snapshot(asset, "static")).ok());
+        const auto status = sink.publish(candidate);
+        CHECK_EQ(static_cast<int>(status.code()), static_cast<int>(expected));
+        CHECK_EQ(sink.fixture(), initial);
+        CHECK(initial->raw());
+        CHECK_EQ(body->getType(), std::string("dynamic"));
+        checkVelocity();
+    }
+
+    REQUIRE(candidate.loadSnapshot(snapshot("asset://polygon", "kinematic")).ok());
+    REQUIRE(sink.publish(candidate).ok());
+    REQUIRE(sink.fixture());
+    CHECK(sink.fixture() != initial);
+    CHECK(!initial->raw());
+    CHECK_EQ(sink.fixture()->getDensity(), 2.f);
+    CHECK_EQ(body->getType(), std::string("kinematic"));
+    checkVelocity();
 }
 }  // namespace test_editor_physics_asset
 
@@ -3099,7 +3372,7 @@ TEST_CASE("editor.v2.script_discovers_plans_and_executes_registered_command") {
     auto&   commands = editor->commandService();
 
     const CommandId commandId("test.script.place-attraction");
-    commands.unregisterCommand(commandId);
+    commands.unregisterCommand(commandId).ignore("reset optional registration from another test");
     CommandDescriptor descriptor;
     descriptor.id          = commandId;
     descriptor.ownerModule = "test.script";
@@ -3174,12 +3447,14 @@ TEST_CASE("editor.v2.script_discovers_plans_and_executes_registered_command") {
     CHECK(plannerSawScriptSource);
     CHECK_EQ(executedAmount, 7);
 
-    CHECK(commands.unregisterCommand(commandId, "test.script"));
+    CHECK_EQ(commands.unregisterCommand(commandId, "test.script").code(), EditorStatus::Applied);
 }
 
 TEST_CASE("editor.v2.script_game_injects_command_into_the_same_session_protocol") {
     Editor* editor = Editor::create();
-    editor->commandService().unregisterCommand(CommandId("test.script.spawn-tree"));
+    editor->commandService()
+        .unregisterCommand(CommandId("test.script.spawn-tree"))
+        .ignore("reset optional registration from another test");
 
     ssq::VM vm(1024, ssq::Libs::ALL);
     eve::ModuleManager::expose(vm);
@@ -3204,8 +3479,10 @@ TEST_CASE("editor.v2.script_game_injects_command_into_the_same_session_protocol"
     CHECK(executed.get<bool>("accepted"));
     CHECK_EQ(executed.get<std::string>("authorityReceipt"), std::string("script:local"));
 
-    CHECK(editor->commandService().unregisterCommand(CommandId("test.script.spawn-tree"),
-                                                     "script:test.script.spawn-tree"));
+    CHECK_EQ(editor->commandService()
+                 .unregisterCommand(CommandId("test.script.spawn-tree"), "script:test.script.spawn-tree")
+                 .code(),
+             EditorStatus::Applied);
 }
 
 TEST_CASE("editor.v2.runtime_builder_quick_add_click_executes_command") {
@@ -3461,7 +3738,7 @@ TEST_CASE("editor.v2.script_command_failure_is_not_silent") {
     eve::script::resetReportedScriptCallFailures();
     Editor*         editor = Editor::create();
     const CommandId commandId("test.script.exploding");
-    editor->commandService().unregisterCommand(commandId);
+    editor->commandService().unregisterCommand(commandId).ignore("reset optional registration from another test");
 
     ssq::VM vm(1024, ssq::Libs::ALL);
     eve::ModuleManager::expose(vm);
@@ -3485,7 +3762,8 @@ TEST_CASE("editor.v2.script_command_failure_is_not_silent") {
     // goes through the shared reporter as well.
     REQUIRE(eve::script::reportedScriptCallFailures() >= 1);
 
-    CHECK(editor->commandService().unregisterCommand(commandId, "script:test.script.exploding"));
+    CHECK_EQ(editor->commandService().unregisterCommand(commandId, "script:test.script.exploding").code(),
+             EditorStatus::Applied);
 }
 TEST_CASE("editor.v2.script_tool_failure_is_not_silent") {
     eve::script::resetReportedScriptCallFailures();

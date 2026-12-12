@@ -10,7 +10,6 @@
 #include "asset/EvaArchive.h"
 #include "asset/Evpack.h"
 
-#include <atomic>
 #include <filesystem>
 #include <functional>
 #include <optional>
@@ -34,7 +33,8 @@ struct PackagePublishReceipt {
 /**
  * @brief Filesystem publisher whose failed prepare/verify leaves the destination unchanged.
  * @remarks The optional gate is invoked after reopening the temporary file and before
- * replacement, without a store lock. It must not retain references to its path arguments.
+ * replacement, without a store lock. It must not retain references to its path arguments
+ * or modify the destination. Changes to the verified temporary bytes prevent publication.
  */
 class EVENGINE_API_FOUNDATION AtomicAssetPackageStore {
 public:
@@ -43,6 +43,8 @@ public:
 
     /** @brief Construct a publisher, optionally with a failure-injection/policy gate. */
     explicit AtomicAssetPackageStore(BeforeReplace beforeReplace = {});
+    AtomicAssetPackageStore(const AtomicAssetPackageStore&)            = delete;
+    AtomicAssetPackageStore& operator=(const AtomicAssetPackageStore&) = delete;
 
     /**
      * @brief Build, reopen-verify and atomically publish one `.eva` source archive.
@@ -65,8 +67,7 @@ public:
         const EvpackLimits& limits = {}, const EvpackTrust& trust = {});
 
 private:
-    BeforeReplace              beforeReplace_;
-    std::atomic<std::uint64_t> sequence_{0};
+    BeforeReplace beforeReplace_;
 };
 
 }  // namespace eve::asset

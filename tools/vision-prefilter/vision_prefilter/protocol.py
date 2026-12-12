@@ -9,9 +9,9 @@ error result instead, so the schema below is the ONLY contract consumers see.
 from __future__ import annotations
 
 from enum import Enum
-from typing import Any, List, Optional
+from typing import Any, List, Literal, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
 # risk_score semantics
 #   0 = no problem (layout balanced / safe)
@@ -32,7 +32,8 @@ class ProblemType(str, Enum):
 
 
 class ProblemRegion(BaseModel):
-    bbox: List[int] = Field(
+    model_config = ConfigDict(extra="forbid")
+    bbox: List[StrictInt] = Field(
         description="Normalised? No -- pixel bbox [x1, y1, x2, y2] on the source image.",
         min_length=4,
         max_length=4,
@@ -43,7 +44,7 @@ class ProblemRegion(BaseModel):
     @field_validator("bbox")
     @classmethod
     def _bbox_sane(cls, v: List[int]) -> List[int]:
-        if not (v[0] <= v[2] and v[1] <= v[3]):
+        if not (0 <= v[0] <= v[2] and 0 <= v[1] <= v[3]):
             raise ValueError(f"bbox not ordered: {v}")
         return v
 
@@ -73,10 +74,12 @@ class SceneInput(BaseModel):
 class ModelResult(BaseModel):
     """The strict JSON the model is asked to emit (output contract)."""
 
-    risk_score: int = Field(ge=0, le=3, description="0..3 risk rating.")
-    has_problem: bool
-    problem_regions: List[ProblemRegion] = Field(default_factory=list)
+    model_config = ConfigDict(extra="forbid")
+    risk_score: int = Field(ge=0, le=3, strict=True, description="0..3 risk rating.")
+    has_problem: bool = Field(strict=True)
+    problem_regions: List[ProblemRegion]
     need_high_precision_review: bool = Field(
+        strict=True,
         description="True when this scene must be re-checked by the expensive VLM."
     )
 
@@ -89,7 +92,7 @@ class SceneResult(BaseModel):
 
 
 class BatchRequest(BaseModel):
-    protocol_version: str = Field(default="1.0")
+    protocol_version: Literal["1.0"] = "1.0"
     scenes: List[SceneInput] = Field(min_length=1)
 
 

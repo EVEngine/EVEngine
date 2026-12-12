@@ -162,7 +162,7 @@ function updateEquipment(actor, pose) {
     }
 }
 
-function boneJson(actor,pose,bone) {
+function boneSnapshot(actor,pose,bone) {
     local qx=pose.getWorldRotationX(bone), qy=pose.getWorldRotationY(bone);
     local qz=pose.getWorldRotationZ(bone), qw=pose.getWorldRotationW(bone);
     local r02=2.0*(qx*qz+qw*qy), r22=1.0-2.0*(qx*qx+qy*qy);
@@ -170,17 +170,20 @@ function boneJson(actor,pose,bone) {
     local r12=2.0*(qy*qz-qw*qx);
     local clamped=(-r12 < -1.0) ? -1.0 : ((-r12 > 1.0) ? 1.0 : -r12);
     local radToDeg=57.2957795;
-    return "{\"index\":"+bone+",\"name\":\""+actor.skeleton.getBoneName(bone)+
-           "\",\"parent\":"+actor.skeleton.getParent(bone)+
-           ",\"bindLocal\":{\"position\":["+actor.skeleton.getBindPositionX(bone)+","+
-           actor.skeleton.getBindPositionY(bone)+","+actor.skeleton.getBindPositionZ(bone)+
-           "],\"rotationQuaternion\":["+actor.skeleton.getBindRotationX(bone)+","+
-           actor.skeleton.getBindRotationY(bone)+","+actor.skeleton.getBindRotationZ(bone)+","+
-           actor.skeleton.getBindRotationW(bone)+"]},\"currentWorld\":{\"position\":["+
-           pose.getWorldPositionX(bone)+","+pose.getWorldPositionY(bone)+","+pose.getWorldPositionZ(bone)+
-           "],\"rotationQuaternion\":["+qx+","+qy+","+qz+","+qw+
-           "],\"rotationEulerDegrees\":["+(atan2(r02,r22)*radToDeg)+","+
-           (asin(clamped)*radToDeg)+","+(atan2(r10,r11)*radToDeg)+"]}}";
+    return {
+        index = bone, name = actor.skeleton.getBoneName(bone), parent = actor.skeleton.getParent(bone),
+        bindLocal = {
+            position = [actor.skeleton.getBindPositionX(bone), actor.skeleton.getBindPositionY(bone),
+                        actor.skeleton.getBindPositionZ(bone)],
+            rotationQuaternion = [actor.skeleton.getBindRotationX(bone), actor.skeleton.getBindRotationY(bone),
+                                  actor.skeleton.getBindRotationZ(bone), actor.skeleton.getBindRotationW(bone)]
+        },
+        currentWorld = {
+            position = [pose.getWorldPositionX(bone), pose.getWorldPositionY(bone), pose.getWorldPositionZ(bone)],
+            rotationQuaternion = [qx, qy, qz, qw],
+            rotationEulerDegrees = [atan2(r02,r22)*radToDeg, asin(clamped)*radToDeg, atan2(r10,r11)*radToDeg]
+        }
+    };
 }
 
 // MCP inspection surface. It returns an owning JSON snapshot and never retains
@@ -190,13 +193,14 @@ eve_mcp_skeleton_inspect <- function(actorName,boneName) {
     foreach (actor in eve.view(Combatant)) if (actor.name == actorName) { found=actor; break; }
     if (found == null) return "{\"error\":\"actor not found\"}";
     local pose=found.player.getPose(); pose.computeWorld(found.skeleton);
-    local out="{\"actor\":\""+found.name+"\",\"boneCount\":"+found.skeleton.getBoneCount()+",\"bones\":[";
-    local first=true;
+    local snapshot = { actor = found.name, boneCount = found.skeleton.getBoneCount(), bones = [] };
     for (local i=0;i<found.skeleton.getBoneCount();i+=1) {
         if (boneName != "" && found.skeleton.getBoneName(i) != boneName) continue;
-        if (!first) out+=","; first=false; out+=boneJson(found,pose,i);
+        snapshot.bones.push(boneSnapshot(found,pose,i));
     }
-    return out+"]}";
+    local encoded = eve.json.encode(snapshot);
+    if (!encoded.ok) throw encoded.status.summary;
+    return encoded.value;
 };
 
 function loadClip(source, skeleton, index, looped) {

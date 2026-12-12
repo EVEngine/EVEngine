@@ -1,6 +1,6 @@
 #include "agent/AgentModule.h"
 #include "agent/Codec.h"
-#include "common/SquirrelBinding.h"
+#include "agent/ScriptResult.h"
 
 #include <algorithm>
 #include <exception>
@@ -60,17 +60,6 @@ private:
     ssq::Table environment_;
 };
 
-ssq::Table project(HSQUIRRELVM vm, Result<Value> result) {
-    // The common projector has a bounded payload. Check first so oversized
-    // reports return a failure instead of an ok result with a null payload.
-    if (result) {
-        StackScope stack(vm);
-        auto       checked = script::pushValue(vm, result.value());
-        if (!checked)
-            return script::projectResult(vm, Result<Value>::failure(checked.status()), [](Value v) { return v; });
-    }
-    return script::projectResult(vm, std::move(result), [](Value v) { return v; });
-}
 Result<Value> inferScript(const ssq::Object& policy, const ssq::Object& observation, Backend backend, bool actionOnly) {
     auto pv = script::valueFromSquirrel(policy);
     if (!pv) return Result<Value>::failure(pv.status());
@@ -99,35 +88,36 @@ void Agent::expose(ssq::Class& cls) {
     cls.addFunc("getName", &Agent::getName);
     cls.addFunc("run", [vm](Agent* self, ssq::Table config, ssq::Table environment) {
         if (self->active_)
-            return project(vm, Result<Value>::failure(Diagnostic::error(
-                                   DiagnosticCode::Conflict, "Agent run/replay reentry", {}, {}, "agent.script")));
+            return detail::projectScriptValue(
+                vm, Result<Value>::failure(Diagnostic::error(DiagnosticCode::Conflict, "Agent run/replay reentry", {},
+                                                             {}, "agent.script")));
         ActiveScope active(self->active_);
         auto        value = script::valueFromSquirrel(config);
-        if (!value) return project(vm, Result<Value>::failure(value.status()));
+        if (!value) return detail::projectScriptValue(vm, Result<Value>::failure(value.status()));
         auto parsed = decodeConfig(value.value());
-        if (!parsed) return project(vm, Result<Value>::failure(parsed.status()));
+        if (!parsed) return detail::projectScriptValue(vm, Result<Value>::failure(parsed.status()));
         ScriptEnvironment adapter(environment);
         auto              result = run(parsed.value(), adapter);
-        if (!result) return project(vm, Result<Value>::failure(result.status()));
-        return project(vm, Result<Value>::success(encodeReport(result.value())));
+        if (!result) return detail::projectScriptValue(vm, Result<Value>::failure(result.status()));
+        return detail::projectScriptValue(vm, Result<Value>::success(encodeReport(result.value())));
     });
     cls.addFunc("infer", [vm](Agent*, ssq::Table policy, ssq::Table observation) {
-        return project(vm, inferScript(policy, observation, Backend::Cpu, false));
+        return detail::projectScriptValue(vm, inferScript(policy, observation, Backend::Cpu, false));
     });
     cls.addFunc("inferTensor", [vm](Agent*, ssq::Table policy, ssq::Table observation) {
-        return project(vm, inferScript(policy, observation, Backend::Tensor, false));
+        return detail::projectScriptValue(vm, inferScript(policy, observation, Backend::Tensor, false));
     });
     cls.addFunc("inferGpu", [vm](Agent*, ssq::Table policy, ssq::Table observation) {
-        return project(vm, inferScript(policy, observation, Backend::Gpu, false));
+        return detail::projectScriptValue(vm, inferScript(policy, observation, Backend::Gpu, false));
     });
     cls.addFunc("act", [vm](Agent*, ssq::Table policy, ssq::Table observation) {
-        return project(vm, inferScript(policy, observation, Backend::Cpu, true));
+        return detail::projectScriptValue(vm, inferScript(policy, observation, Backend::Cpu, true));
     });
     cls.addFunc("actTensor", [vm](Agent*, ssq::Table policy, ssq::Table observation) {
-        return project(vm, inferScript(policy, observation, Backend::Tensor, true));
+        return detail::projectScriptValue(vm, inferScript(policy, observation, Backend::Tensor, true));
     });
     cls.addFunc("actGpu", [vm](Agent*, ssq::Table policy, ssq::Table observation) {
-        return project(vm, inferScript(policy, observation, Backend::Gpu, true));
+        return detail::projectScriptValue(vm, inferScript(policy, observation, Backend::Gpu, true));
     });
     cls.addFunc("replay", [vm](Agent* self, ssq::Table trace, ssq::Table environment, float tolerance) {
         if (self->active_)
@@ -148,7 +138,7 @@ void Agent::expose(ssq::Class& cls) {
         if (tensor) names.emplace_back(tensor.value());
         auto gpu = backendName(Backend::Gpu);
         if (gpu) names.emplace_back(gpu.value());
-        return project(vm, Result<Value>::success(Value(std::move(names))));
+        return detail::projectScriptValue(vm, Result<Value>::success(Value(std::move(names))));
     });
 }
 }  // namespace eve::agent

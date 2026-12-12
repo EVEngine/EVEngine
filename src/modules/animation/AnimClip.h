@@ -367,6 +367,18 @@ public:
      *        drained and is destroyed by the caller.
      */
     void adopt(AnimClip& other);
+    /**
+     * @brief Publish prebuilt rotation tracks without changing any other clip channel or metadata.
+     * @param candidate Owns rotation tracks with key times within this clip's duration.
+     * @return Applied after all rotation tracks publish, or failure leaving the destination unchanged.
+     * @ownership Consumes the candidate's rotation tracks on success; existing destination tracks
+     *             beyond the candidate's bone count are preserved.
+     * @lifetime Both clips must be alive for this call.
+     * @thread Owner thread only.
+     * @reentrancy No callbacks.
+     * @cost Linear in the number of candidate tracks; moves key storage without copying it.
+     */
+    [[nodiscard]] Result<void> replaceRotationTracks(AnimClip&& candidate);
     /** @brief Collect notifies crossed by forward playback, including loop wrap. */
     void collectEvents(float previousTime, float currentTime, bool loop, std::vector<std::string>& out) const;
     /** @brief Append the notifications crossed in (previousTime, currentTime] in playback order. */

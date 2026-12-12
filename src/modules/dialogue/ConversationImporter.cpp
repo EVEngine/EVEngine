@@ -158,7 +158,7 @@ bool buildAsset(const std::vector<Passage>& passages, const std::string& path,
                             addDiagnostic(diagnostics, ConversationDiagnostic::Severity::Error, path,
                                           passage.body[bodyIndex].first,
                                           "Yarn shortcut option requires a following <<jump Target>>");
-                            break;
+                            return false;
                         }
                         ++bodyIndex;
                     }

@@ -1,29 +1,19 @@
 // Pass B — software rasterizer that fills the visibility buffer.
 //
-// Each invocation handles one triangle of one visible cluster:
-//   slot  = globalId / VG_MAX_TRI_PER_CLUSTER   (index into the visible list)
-//   tri   = globalId % VG_MAX_TRI_PER_CLUSTER   (triangle within the cluster)
+// Each workgroup handles one visible cluster. Its lanes stride through all
+// triangles in that cluster's uploaded range.
 //
 // The triangle is transformed, backface-culled, and rasterized with edge
 // functions. Per pixel we atomically write a packed (depth, cluster) value
 // (see vg_pack) so the closest visible cluster wins at every pixel.
 #version 450
+#extension GL_GOOGLE_include_directive : require
 
 #include "vg_common.glsl"
 
 layout(local_size_x = 128) in;
 
-void main() {
-    uint slot = gl_GlobalInvocationID.x / VG_MAX_TRI_PER_CLUSTER;
-    uint t = gl_GlobalInvocationID.x % VG_MAX_TRI_PER_CLUSTER;
-    uint nVisible = vgCounter;
-    if (slot >= nVisible) return;
-
-    uint cid = vgVis[slot];
-    uint triStart = vg_clusterTriStart(cid);
-    uint triCount = vg_clusterTriCount(cid);
-    if (t >= triCount) return;
-
+void rasterTriangle(uint cid, uint triStart, uint t) {
     // Fetch triangle corners (global vertex indices).
     uint i0 = vgTri[triStart * 3u + t * 3u + 0u];
     uint i1 = vgTri[triStart * 3u + t * 3u + 1u];
@@ -73,4 +63,17 @@ void main() {
         }
     }
     atomicAdd(vgStat[1].x, 1u);  // rasterized triangle count
+}
+
+void main() {
+    uint slot = gl_WorkGroupID.x;
+    uint nVisible = min(vgCounter, uint(vgVis.length()));
+    if (slot >= nVisible) return;
+
+    uint cid = vgVis[slot];
+    uint triStart = vg_clusterTriStart(cid);
+    uint triCount = vg_clusterTriCount(cid);
+    for (uint t = gl_LocalInvocationID.x; t < triCount; t += gl_WorkGroupSize.x) {
+        rasterTriangle(cid, triStart, t);
+    }
 }

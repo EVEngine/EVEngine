@@ -80,7 +80,7 @@ class ComponentDef:
         raise SchemaError(f"组件 {self.type_id} 无字段 {field_id}")
 
     def defaults(self) -> Dict[str, Any]:
-        return {fd.field_id: fd.default for fd in self.fields}
+        return {fd.field_id: copy.deepcopy(fd.default) for fd in self.fields}
 
 
 class SchemaError(Exception):
@@ -406,9 +406,15 @@ class SpatialIndex:
         lo = self._bucket(cx - radius, cy - radius)
         hi = self._bucket(cx + radius, cy + radius)
         out: List[PersistentId] = []
-        for bx in range(lo[0], hi[0] + 1):
-            for by in range(lo[1], hi[1] + 1):
-                out.extend(self._grid.get((bx, by), ()))
+        area = (hi[0] - lo[0] + 1) * (hi[1] - lo[1] + 1)
+        if area > len(self._grid):
+            buckets = sorted(key for key in self._grid
+                             if lo[0] <= key[0] <= hi[0] and lo[1] <= key[1] <= hi[1])
+        else:
+            buckets = ((bx, by) for bx in range(lo[0], hi[0] + 1)
+                       for by in range(lo[1], hi[1] + 1))
+        for key in buckets:
+            out.extend(self._grid.get(key, ()))
         return out
 
 
@@ -570,15 +576,16 @@ class QueryPlanner:
         reasons: List[str] = []
 
         # 起点：属性索引优先（确定性筛选）
-        candidates: List[PersistentId] = []
+        candidates: Optional[List[PersistentId]] = None
         for key, value in spec.where.items():
             hits = self.indexes.attr.lookup(key, value)
             budget -= 1
-            if not candidates:
+            if candidates is None:
                 candidates = hits
                 reasons.append(f"起点：属性 {key}={value} ({len(hits)} 候选)")
             else:
-                candidates = [pid for pid in candidates if pid in set(hits)]
+                keep = set(hits)
+                candidates = [pid for pid in candidates if pid in keep]
                 reasons.append(f"交集：属性 {key}={value}")
 
         # 语义投影候选（弱一致起点；向量缺席时由水位检查先行拒绝）
@@ -591,7 +598,7 @@ class QueryPlanner:
                     else PersistentId(*_parse_pid(c))
                     for c in raw
                 ]
-                if not candidates:
+                if candidates is None:
                     candidates = vec_cands
                     reasons.append(f"起点：向量相似 top-k ({len(vec_cands)})")
                 else:
@@ -601,8 +608,8 @@ class QueryPlanner:
             except IndexUnavailable:
                 pass
 
-        # 空间起点（若属性起点为空或未给出）
-        if spec.within and not candidates:
+        # 空间起点仅用于尚未选择候选集的查询；空交集仍是空集。
+        if spec.within and candidates is None:
             cx, cy, radius = spec.within
             spatial = self.indexes.spatial.range_query(cx, cy, radius)
             budget -= len(spatial)
@@ -611,18 +618,15 @@ class QueryPlanner:
 
         # 无任何谓词起点（如 type-only 查询）→ 全量权威扫描起点。
         # 注意：带谓词但 0 命中的查询不回退全量（保持空集语义，不做无用扫描）。
-        if (not candidates and not spec.where and not spec.within
+        if (candidates is None and not spec.where and not spec.within
                 and not spec.similarTo):
             candidates = [pid for pid, _t, _d in snap.iter_entities()]
             budget -= len(candidates)
             reasons.append(f"起点：全量权威扫描 ({len(candidates)})")
 
-        # 类型过滤（在权威快照上做精确过滤）
+        if candidates is None:
+            candidates = []
         if spec.type:
-            candidates = [
-                pid for pid in candidates
-                if snap.get(pid) is not None and snap.get(pid)[0] == spec.type
-            ]
             reasons.append(f"类型过滤：{spec.type}")
 
         # 权威快照后过滤（防止索引与真值漂移；空间候选需精确距离）
@@ -632,6 +636,8 @@ class QueryPlanner:
             if row is None:
                 continue  # 索引滞后于快照：跳过（降级可见性）
             _type_id, data = row
+            if spec.type and _type_id != spec.type:
+                continue
             budget -= 1
             if spec.within:
                 cx, cy, radius = spec.within

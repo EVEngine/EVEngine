@@ -249,23 +249,28 @@ eve::Result<MeshVfxSubmissionReport> MeshEffectRenderer::submitQueue(
         return eve::Result<MeshVfxSubmissionReport>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::PreconditionViolation, "mesh VFX queue submission is reentrant",
                                    {}, {}, "stylize.mesh-effect-renderer"));
+    struct SubmissionScope {
+        decltype(activeCommands_)& commands;
+        bool&                      batchActive;
+
+        ~SubmissionScope() {
+            commands.clear();
+            batchActive = false;
+        }
+    } submission{activeCommands_, batchActive_};
+
     for (const auto& command : commands) {
         if (!command.effect)
             return eve::Result<MeshVfxSubmissionReport>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "mesh VFX renderer command has no effect",
                                        {}, {}, "stylize.mesh-effect-renderer"));
-        if (!activeCommands_.emplace(command.stableInstanceId, &command).second) {
-            activeCommands_.clear();
+        if (!activeCommands_.emplace(command.stableInstanceId, &command).second)
             return eve::Result<MeshVfxSubmissionReport>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::InvalidArgument, "mesh VFX renderer commands contain a duplicate stable ID", {},
                 {}, "stylize.mesh-effect-renderer"));
-        }
     }
 
-    MeshVfxSubmissionReport report = MeshVfxBatchExecutor{}.submit(queue, *this);
-    activeCommands_.clear();
-    batchActive_ = false;
-    return eve::Result<MeshVfxSubmissionReport>::success(std::move(report));
+    return eve::Result<MeshVfxSubmissionReport>::success(MeshVfxBatchExecutor{}.submit(queue, *this));
 }
 
 MeshVfxSubmitStatus MeshEffectRenderer::beginBatch(const MeshVfxBatchKey& key) {

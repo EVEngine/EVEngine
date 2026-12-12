@@ -16,7 +16,6 @@ local modelData = null;
 local cubeMesh = null;
 local fontOwner = null;
 local hudFont = null;
-local previousKeys = {};
 local accumulator = 0.0;
 local nextCheckpoint = 1;
 local lapStart = 0.0;
@@ -29,7 +28,6 @@ local agentSteer = 0.0;
 local agentBrake = 0.0;
 local countdown = 3.0;
 local gateParts = [];
-local checkpointMaterial = null;
 race <- { tick=0, x=0.0, z=-48.0, heading=0.0, speed=0.0, lap=0,
           checkpoint=1, time=0.0, lastLap=0.0, bestLap=0.0, offTrack=false, ready=false };
 
@@ -38,10 +36,6 @@ function required(result, context) {
     return "value" in result ? result.value : null;
 }
 function clampf(v,lo,hi) { return v<lo?lo:(v>hi?hi:v); }
-function pressed(key) {
-    local down=keyboard.isDown(key), old=key in previousKeys?previousKeys[key]:false;
-    previousKeys[key] <- down; return down&&!old;
-}
 function material(r,g,b,metal=0.0,unlit=false) {
     local m=gfx.newMaterial();m.setTint(r,g,b,1.0);m.setMetallic(metal);m.setRoughness(0.65);
     if(unlit) {m.setShadingModel("unlit");m.setReceiveLight(false);}
@@ -104,7 +98,6 @@ function buildScenery() {
     box(0.0,3.0,-59.5,0.8,6.0,0.8,dark);box(0.0,3.0,-36.5,0.8,6.0,0.8,dark);
     box(0.0,6.0,-48.0,0.8,0.8,24.0,dark);box(-0.45,6.0,-48.0,0.12,0.28,22.0,cyan);
     for(local i=0;i<5;++i)box(-0.5,5.4,-52.0+i*2.0,0.18,0.35,0.8,orange);
-    checkpointMaterial=cyan;
     gateParts.append(box(0.0,0.0,0.0,0.35,3.0,0.35,cyan));
     gateParts.append(box(0.0,0.0,0.0,0.35,3.0,0.35,cyan));moveCheckpoint();
     // Infield monument and distant low-poly skyline.
@@ -124,12 +117,18 @@ function relocateCar(x,z,heading) {
     vehicles.detachPhysics(car);
     vehicles.setPosition(car,x,z);vehicles.setHeading(car,heading);
     if(!vehicles.attachPhysics2D(car,world))throw "Vehicle recovery attachment failed";
+    syncCarState();
+}
+function syncCarState() {
+    race.x=vehicles.getX(car);race.z=vehicles.getY(car);
+    race.heading=vehicles.getHeading(car);race.speed=vehicles.getSpeed(car);
+    local radius=sqrt(race.x*race.x+race.z*race.z);
+    race.offTrack=radius<39.0||radius>57.0;
 }
 function resetRace() {
     relocateCar(0.0,-48.0,0.0);setDrive(0.0,0.0,0.0);
     vehicles.setInput(car,0.0,0.0,1.0,false);
     race.lap=0;race.checkpoint=1;race.time=0.0;race.lastLap=0.0;
-    race.x=0.0;race.z=-48.0;race.speed=0.0;race.heading=0.0;
     nextCheckpoint=1;lapStart=0.0;countdown=3.0;accumulator=0.0;
     cameraX=-14.0;cameraZ=-58.0;moveCheckpoint();
 }
@@ -157,14 +156,15 @@ function simulationStep() {
         steer=clampf(error*3.5,-1.0,1.0);throttle=0.47;brake=0.0;
     }
     countdown-=STEP;if(countdown>0.0){throttle=0.0;steer=0.0;brake=1.0;}
-    local radius=sqrt(race.x*race.x+race.z*race.z);race.offTrack=radius<39.0||radius>57.0;
     if(race.offTrack&&abs(race.speed)>12.0)brake=1.0;
+    local previousX=race.x,previousZ=race.z;
     vehicles.setInput(car,throttle,steer,brake,false);
     vehicles.update(STEP);world.update(STEP);vehicles.clearEvents();
-    race.x=vehicles.getX(car);race.z=vehicles.getY(car);race.heading=vehicles.getHeading(car);race.speed=vehicles.getSpeed(car);
+    syncCarState();
     race.tick+=1;if(countdown<=0.0)race.time+=STEP;
     local p=checkpointPosition(nextCheckpoint%12),dx=race.x-p.x,dz=race.z-p.z;
-    if(countdown<=0.0&&dx*dx+dz*dz<36.0) {
+    local forwardStep=(race.z-previousZ)*cos(p.a)-(race.x-previousX)*sin(p.a);
+    if(countdown<=0.0&&dx*dx+dz*dz<36.0&&forwardStep>0.0) {
         nextCheckpoint+=1;
         if(nextCheckpoint%12==1) {
             race.lap+=1;race.lastLap=race.time-lapStart;lapStart=race.time;
@@ -194,7 +194,8 @@ eve_init=function() {
     resetRace();race.ready=true;print("NEON_RACING_READY meshes="+carParts.len()+" physics="+vehicles.getPhysicsSpace(car)+"\n");
 };
 eve_update=function(dt) {
-    if(pressed("r"))resetRace();if(pressed("c"))toggleCamera();if(pressed("p"))toggleAssist();if(pressed("e"))respawn();
+    if(key_just_pressed("r"))resetRace();if(key_just_pressed("c"))toggleCamera();
+    if(key_just_pressed("p"))toggleAssist();if(key_just_pressed("e"))respawn();
     accumulator+=clampf(dt,0.0,0.25);while(accumulator>=STEP){simulationStep();accumulator-=STEP;}
     local h=race.heading*PI/180.0;
     foreach(e in carParts){e.setPosition(race.x,0.08,race.z);e.setRotation(-h,0.0,0.0);}

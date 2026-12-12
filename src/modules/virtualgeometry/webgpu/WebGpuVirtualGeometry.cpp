@@ -47,7 +47,7 @@ fn main(@builtin(global_invocation_id) gid:vec3u) {
  if(parent!=0xffffffffu){let pw=u.model*vec4f(center(parent),1);ep=err(parent)/max(length(pw.xyz-u.cameraPos.xyz),1e-4);}
  let leaf=cl[id*4u+2u].z==0u;
  if(!((ec<=u.params.w||leaf)&&ep>u.params.w)){return;}
- let slot=atomicAdd(&vis.counter,1u);vis.ids[slot]=id;atomicAdd(&stats[0],1u);
+ let slot=atomicAdd(&vis.counter,1u);if(slot>=arrayLength(&vis.ids)){return;}vis.ids[slot]=id;atomicAdd(&stats[0],1u);
 })wgsl";
 
 constexpr const char* kRasterWgsl = R"wgsl(
@@ -62,11 +62,8 @@ struct Visible { counter: atomic<u32>, ids: array<u32> };
 @group(0) @binding(5) var<storage,read_write> u:U;
 @group(0) @binding(6) var<storage,read_write> stats:array<atomic<u32>>;
 fn p(i:u32)->vec3f{let b=i*3u;return vec3f(bitcast<f32>(pos[b]),bitcast<f32>(pos[b+1u]),bitcast<f32>(pos[b+2u]));}
-@compute @workgroup_size(128)
-fn main(@builtin(global_invocation_id) gid:vec3u){
- let slot=gid.x/124u;let t=gid.x%124u;if(slot>=atomicLoad(&vis.counter)){return;}
- let id=vis.ids[slot];let range=cl[id*4u+1u];if(t>=range.y){return;}
- let b=(range.x+t)*3u;let c0=u.viewProj*(u.model*vec4f(p(tri[b]),1));
+fn rasterTriangle(id:u32,triStart:u32,t:u32){
+ let b=(triStart+t)*3u;let c0=u.viewProj*(u.model*vec4f(p(tri[b]),1));
  let c1=u.viewProj*(u.model*vec4f(p(tri[b+1u]),1));let c2=u.viewProj*(u.model*vec4f(p(tri[b+2u]),1));
  if(c0.w<=1e-6||c1.w<=1e-6||c2.w<=1e-6){return;}
  let s0=(c0.xy/c0.w*.5+vec2f(.5))*u.params.xy;let s1=(c1.xy/c1.w*.5+vec2f(.5))*u.params.xy;
@@ -80,6 +77,14 @@ fn main(@builtin(global_invocation_id) gid:vec3u){
   let z=(e1*c0.z/c0.w+e2*c1.z/c1.w+e0*c2.z/c2.w)*ia;let d=u32(clamp(z,0,1)*65535);
   atomicMin(&pix[u32(y*view.x+x)],(min(d,0xffffu)<<16u)|(id&0xffffu));}}
  atomicAdd(&stats[4],1u);
+}
+const rasterGroupSize = 128u;
+@compute @workgroup_size(rasterGroupSize)
+fn main(@builtin(workgroup_id) group:vec3u,@builtin(local_invocation_index) lane:u32){
+ let slot=group.x;
+ if(slot>=min(atomicLoad(&vis.counter),arrayLength(&vis.ids))){return;}
+ let id=vis.ids[slot];let range=cl[id*4u+1u];
+ for(var t=lane;t<range.y;t+=rasterGroupSize){rasterTriangle(id,range.x,t);}
 })wgsl";
 
 void bind(gpgpu::WebGpuComputeShader* s, VgState* v) {
@@ -199,7 +204,7 @@ int vgUpdate(VgBackend& b, int clusters, int capacity, int w, int h) {
     std::vector<uint32_t> clear(size_t(w) * h, 0xffffffffu);
     s->pixels->uploadBytes(clear.data(), clear.size() * 4);
     gpgpu::webgpuDispatch(s->cull, (clusters + 63) / 64, 1, 1);
-    gpgpu::webgpuDispatch(s->raster, (capacity * 124 + 127) / 128, 1, 1);
+    gpgpu::webgpuDispatch(s->raster, capacity, 1, 1);
     uint32_t count = 0;
     s->visible->downloadBytes(&count, 4);
     s->lastVisible = int(std::min(count, uint32_t(capacity)));

@@ -4,11 +4,11 @@
 from __future__ import annotations
 
 import shutil
-import struct
 import subprocess
 import sys
 from pathlib import Path
 import utf8_stdio
+from spirv_embed import spv_to_inc
 
 ROOT = Path(__file__).resolve().parents[1]
 SHADER_DIR = ROOT / "src" / "modules" / "graphics" / "shaders"
@@ -21,25 +21,6 @@ SHADERS = [
 ]
 
 
-def spv_to_inc(spv_path: Path, array_name: str, out_path: Path) -> None:
-    data = spv_path.read_bytes()
-    if len(data) % 4 != 0:
-        raise SystemExit(f"SPIR-V size not multiple of 4: {spv_path}")
-    words = struct.unpack(f"<{len(data) // 4}I", data)
-    if not words or words[0] != 0x07230203:
-        raise SystemExit(f"bad SPIR-V magic in {spv_path}")
-    lines = [f"static const uint32_t {array_name}[] = {{"]
-    for offset in range(0, len(words), 8):
-        row = ", ".join(f"0x{word:08x}" for word in words[offset : offset + 8])
-        lines.append(f"    {row},")
-    lines.append("};")
-    lines.append(
-        f"static const size_t {array_name}_count = "
-        f"sizeof({array_name}) / sizeof({array_name}[0]);"
-    )
-    lines.append("")
-    out_path.write_text("\n".join(lines), encoding="utf-8")
-    print(f"wrote {out_path.name} ({len(words)} words)")
 
 
 def main() -> int:

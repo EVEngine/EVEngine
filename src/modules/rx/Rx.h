@@ -2,9 +2,11 @@
 #include "common/Export.h"
 
 
+#include <algorithm>
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -76,7 +78,7 @@ public:
     bool isString() const { return type == Type::String; }
     bool isPtr() const { return type == Type::Ptr; }
 
-    /** @brief Converters (throw eve::Exception on type mismatch). */
+    /** @brief Compatibility conversions; unsupported kinds use empty or zero values. */
     int64_t  toInt() const;
     double   toFloat() const;
     bool     toBool() const;
@@ -120,18 +122,19 @@ public:
 
     /** @brief Runs the dispose callback once; idempotent. */
     void dispose() {
-        if (dispose_ && !disposed_) {
-            disposed_ = true;
-            auto fn = std::move(dispose_);
-            dispose_ = nullptr;
-            /** @brief Fn. */
-            fn();
-        }
+        if (disposed_) return;
+        disposed_ = true;
+        if (auto fn = std::move(dispose_)) fn();
     }
     /** @brief True once dispose() has run (or the handle was moved from). */
     bool isDisposed() const { return disposed_; }
 
 private:
+    friend struct ScriptSubscription;
+    void detach() noexcept {
+        disposed_ = true;
+        dispose_  = nullptr;
+    }
     std::function<void()> dispose_;
     bool                  disposed_ = false;
 };
@@ -303,19 +306,21 @@ template <typename T>
 Observable<T>* Observable<T>::take(int n) {
     auto* self = this;
     return new AnonymousObservable<T>([self, n](Observer<T> out) {
+        if (n <= 0) {
+            out.completed();
+            return Subscription{};
+        }
+        const auto  downstream = std::make_shared<Observer<T>>(std::move(out));
         auto remaining = std::make_shared<int>(n);
         Observer<T> in;
-        in.onNext = [out, remaining](const T& v) {
+        in.onNext = [downstream, remaining](const T& v) {
             if (*remaining <= 0) return;
             *remaining -= 1;
-            out.next(v);
-            if (*remaining == 0) {
-                out.completed();
-                // note: upstream keeps running; completed() already stopped `out`
-            }
+            downstream->next(v);
+            if (*remaining == 0) downstream->completed();
         };
-        in.onError     = detail::ForwardError<T>{out};
-        in.onCompleted = detail::ForwardCompleted<T>{out};
+        in.onError     = [downstream](const std::string& error) { downstream->error(error); };
+        in.onCompleted = [downstream] { downstream->completed(); };
         return self->subscribe(std::move(in));
     });
 }
@@ -343,20 +348,7 @@ Observable<T>* Observable<T>::skip(int n) {
 template <typename T>
 /** @brief First. */
 Observable<T>* Observable<T>::first() {
-    auto* self = this;
-    return new AnonymousObservable<T>([self](Observer<T> out) {
-        auto done = std::make_shared<bool>(false);
-        Observer<T> in;
-        in.onNext = [out, done](const T& v) {
-            if (*done) return;
-            *done = true;
-            out.next(v);
-            out.completed();
-        };
-        in.onError     = detail::ForwardError<T>{out};
-        in.onCompleted = detail::ForwardCompleted<T>{out};
-        return self->subscribe(std::move(in));
-    });
+    return take(1);
 }
 
 template <typename T>
@@ -364,19 +356,20 @@ template <typename T>
 Observable<T>* Observable<T>::takeUntil(Observable<T>* other) {
     auto* self = this;
     return new AnonymousObservable<T>([self, other](Observer<T> out) {
+        const auto  downstream = std::make_shared<Observer<T>>(std::move(out));
         Observer<T> in;
-        in.onNext = [out](const T& v) { out.next(v); };
-        in.onError     = detail::ForwardError<T>{out};
-        in.onCompleted = detail::ForwardCompleted<T>{out};
+        in.onNext      = [downstream](const T& v) { downstream->next(v); };
+        in.onError     = [downstream](const std::string& error) { downstream->error(error); };
+        in.onCompleted = [downstream] { downstream->completed(); };
         auto src = std::make_shared<Subscription>(self->subscribe(std::move(in)));
 
         Observer<T> stopper;
-        stopper.onNext = [out, src](const T&) mutable {
-            out.completed();
+        stopper.onNext = [downstream, src](const T&) {
+            downstream->completed();
             src->dispose();
         };
-        stopper.onCompleted = [out, src]() mutable {
-            out.completed();
+        stopper.onCompleted = [downstream, src] {
+            downstream->completed();
             src->dispose();
         };
         auto stop = std::make_shared<Subscription>(other->subscribe(std::move(stopper)));
@@ -411,13 +404,18 @@ Observable<T>* Observable<T>::distinctUntilChanged() {
 
 /**
  * @brief Multicast push-based stream: both an Observable and a push source.
- * Thread-safe: onNext/onError/onCompleted/subscribe are mutex-protected.
+ * Subscription and terminal state are synchronized. Callers serialize notifications
+ * when observers require ordered delivery; callbacks run outside the state lock.
  */
 template <typename T>
 /** @brief Subject public API. */
 class Subject : public Observable<T> {
 public:
     using Observable<T>::subscribe;
+    /** @brief Construct an empty active subject with independent subscription state. */
+    Subject()                          = default;
+    Subject(const Subject&)            = delete;
+    Subject& operator=(const Subject&) = delete;
     /** @brief Releases Subject resources. */
     ~Subject() override = default;
 
@@ -426,56 +424,51 @@ public:
         auto slot = std::make_shared<Slot>();
         slot->observer = std::move(obs);
         {
-            /** @brief Locks . */
-            std::lock_guard<std::mutex> lock(mu_);
-            if (stopped_) {
-                // Terminal state: deliver the terminal notification immediately
-                // to a fresh copy of the observer and never register the slot.
-                Observer<T> snapshot = slot->observer;
-                snapshot.completed();
-                return Subscription{};
+            std::unique_lock lock(state_->mutex);
+            if (state_->stopped) {
+                const auto error = state_->error;
+                lock.unlock();
+                if (error)
+                    slot->observer.error(*error);
+                else
+                    slot->observer.completed();
+                return {};
             }
-            slots_.push_back(slot);
+            state_->slots.push_back(slot);
         }
-        /** @brief Subscription. */
-        return Subscription([this, slot]() { removeSlot(slot); });
+        return Subscription([state = std::weak_ptr<State>(state_), weakSlot = std::weak_ptr<Slot>(slot)] {
+            const auto activeState = state.lock();
+            const auto activeSlot  = weakSlot.lock();
+            if (!activeState || !activeSlot) return;
+            std::lock_guard lock(activeState->mutex);
+            std::erase(activeState->slots, activeSlot);
+        });
     }
 
     /** @brief Pushes a value to every registered observer. */
     void onNext(const T& v) { emit(Notification::Next, std::addressof(v)); }
     /** @brief Pushes a terminal error and stops the subject. */
-    void onError(const std::string& e) {
-        emit(Notification::Error, nullptr, &e);
-        markStopped();
-    }
+    void onError(const std::string& e) { emit(Notification::Error, nullptr, &e); }
     /** @brief Pushes a terminal completion and stops the subject. */
-    void onCompleted() {
-        emit(Notification::Completed);
-        markStopped();
-    }
+    void onCompleted() { emit(Notification::Completed); }
 
     /** @brief True while at least one live observer is registered. */
-    bool hasObservers() const {
-        /** @brief Locks . */
-        std::lock_guard<std::mutex> lock(mu_);
-        for (const auto& s : slots_)
-            if (!s->removed) return true;
-        return false;
-    }
+    bool hasObservers() const { return observerCount() != 0; }
     /** @brief Number of live (non-disposed) observers. */
     int observerCount() const {
-        /** @brief Locks . */
-        std::lock_guard<std::mutex> lock(mu_);
-        int n = 0;
-        for (const auto& s : slots_)
-            if (!s->removed) n++;
-        return n;
+        std::lock_guard lock(state_->mutex);
+        return static_cast<int>(state_->slots.size());
     }
 
 private:
     struct Slot {
         Observer<T> observer;
-        bool        removed = false;
+    };
+    struct State {
+        std::mutex                         mutex;
+        std::vector<std::shared_ptr<Slot>> slots;
+        bool                               stopped = false;
+        std::optional<std::string>         error;
     };
 
     // The set of notifications is fixed: avoid three std::function closure
@@ -485,9 +478,15 @@ private:
     void emit(Notification notification, const T* value = nullptr, const std::string* error = nullptr) {
         std::vector<std::shared_ptr<Slot>> copy;
         {
-            std::lock_guard<std::mutex> lock(mu_);
-            for (auto& s : slots_)
-                if (!s->removed) copy.push_back(s);
+            std::lock_guard lock(state_->mutex);
+            if (state_->stopped) return;
+            if (notification == Notification::Next) {
+                copy = state_->slots;
+            } else {
+                if (error) state_->error = *error;
+                state_->stopped = true;
+                copy.swap(state_->slots);
+            }
         }
         for (auto& s : copy) {
             Observer<T> snapshot = s->observer;
@@ -499,20 +498,7 @@ private:
         }
     }
 
-    void removeSlot(const std::shared_ptr<Slot>& slot) {
-        std::lock_guard<std::mutex> lock(mu_);
-        slot->removed = true;
-    }
-
-    void markStopped() {
-        std::lock_guard<std::mutex> lock(mu_);
-        stopped_ = true;
-        slots_.clear();
-    }
-
-    mutable std::mutex                   mu_;
-    std::vector<std::shared_ptr<Slot>>   slots_;
-    bool                                 stopped_ = false;
+    std::shared_ptr<State> state_ = std::make_shared<State>();
 };
 
 /**

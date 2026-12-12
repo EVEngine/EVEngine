@@ -1,3 +1,5 @@
+#include "network/NetStream.h"
+#include "network/UdpLink.h"
 #include "network/multiplayer/PeerRoom.h"
 #include "zeroerr/unittest.h"
 
@@ -43,6 +45,35 @@ struct RoomFixture {
     }
 };
 }  // namespace
+
+TEST_CASE("network.reader.ownsInputAndRejectsShortString") {
+    eve::network::NetWriter writer;
+    writer.writeString(std::string("a\0b", 3));
+    eve::network::NetReader reader;
+    REQUIRE(reader.setBytes(writer.toString()).ok());
+    auto copy = reader;
+    REQUIRE(reader.setBytes("").ok());
+    CHECK_EQ(copy.str(), std::string("a\0b", 3));
+    REQUIRE(copy.ok());
+
+    const std::array<char, 5> shortString{4, 0, 0, 0, 'a'};
+    REQUIRE(reader.init(shortString.data(), shortString.size()));
+    CHECK(reader.str().empty());
+    CHECK(!reader.ok());
+}
+
+TEST_CASE("network.Udp.truncatedFragmentDoesNotStartAssembly") {
+    eve::network::UdpLink receiver(nullptr, nullptr);
+    REQUIRE(receiver.setRemote("127.0.0.1", 3000));
+    bool delivered = false;
+    receiver.setMessageHandler([&](eve::network::UdpLink::MsgType, uint8_t, const char*, size_t) { delivered = true; });
+    const std::vector<char> fragment{'E', 'V', 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,  0,
+                                     0,   0,   0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 'a'};
+    receiver.onDatagram(fragment, "127.0.0.1:3000");
+    REQUIRE(!delivered);
+    REQUIRE(!receiver.isAlive());
+    REQUIRE_EQ(receiver.pendingFragments(), 0u);
+}
 
 TEST_CASE("network.Multiplayer.hostAndTwoPlayers") {
     RoomFixture f;

@@ -93,16 +93,43 @@ TEST_CASE("sensing.dimensions.projectedCandidatesUseRealHeightBeforeLosLimits") 
 }
 TEST_CASE("sensing.dimensions.snapshotMigratesAndFailedRestorePreservesIndex") {
     SensingWorld world;
-    REQUIRE(world.upsertPosition("up", 1, 2, 17, "red", "enemy", "").ok());
+    const std::string marked = "up\nnorth";
+    REQUIRE(world.upsertPosition(marked, 1, 2, 17, "red", "enemy", "").ok());
+    REQUIRE(world.setMetrics(marked, 7.25f, 20.5f).ok());
+    REQUIRE(world.upsertPosition("near", 1, 2, 1, "red", "enemy", "").ok());
     REQUIRE(world.rebuildIndex(SpatialIndexKind::XYZ, 4).ok());
-    auto snapshot = world.snapshotJson();
-    REQUIRE(world.restoreJson(snapshot).ok());
-    CHECK_EQ(world.subjects().at("up").z, 17.f);
+    const auto snapshot = world.snapshotJson();
+    auto       expanded = snapshot;
+    expanded.insert(1, "\"futureExtension\":true,");
+    REQUIRE(world.restoreJson(expanded).ok());
+    REQUIRE_EQ(world.snapshotJson(), snapshot);
+    CHECK_EQ(world.subjects().at(marked).z, 17.f);
+    CHECK_EQ(world.subjects().at(marked).strength, 20.5f);
+    QuerySpec metrics;
+    metrics.axes     = QueryAxes::XYZ;
+    metrics.maxRange = 30;
+    metrics.sortKey  = SortKey::PathProgressDescending;
+    auto ranked      = world.query({0, 0, std::nullopt, 0, CoordinateSpace::World3D}, metrics);
+    REQUIRE(ranked.ok());
+    REQUIRE_EQ(ranked.value().size(), 2u);
+    REQUIRE_EQ(ranked.value().ranked().front().id, marked);
     CHECK(world.indexKind() == SpatialIndexKind::XYZ);
-    CHECK(!world.restoreJson(R"({"schema":"eve.sensing.world","version":3,"subjects":[]})").ok());
+    CHECK(!world.restoreJson(R"({"schema":"eve.sensing.world","version":4,"subjects":[]})").ok());
+    REQUIRE(!world
+                 .restoreJson(R"({"schema":"eve.sensing.world","version":3,"subjects":[
+        {"id":"first","x":1,"y":0,"z":0,"pathProgress":0,"strength":1},
+        {"id":"last","x":1,"y":0,"z":0,"pathProgress":0,"strength":"bad"}]})")
+                 .ok());
     CHECK_EQ(world.snapshotJson(), snapshot);
     CHECK(!world.rebuildIndex(SpatialIndexKind::XYZ, std::numeric_limits<float>::min()).ok());
     CHECK_EQ(world.snapshotJson(), snapshot);
+    REQUIRE(world
+                .restoreJson(R"({"schema":"eve.sensing.world","version":2,"subjects":[
+        {"id":"legacy3d","x":2,"y":3,"z":4}]})")
+                .ok());
+    CHECK_EQ(world.subjects().at("legacy3d").z, 4.f);
+    CHECK_EQ(world.subjects().at("legacy3d").strength, 0.f);
+    CHECK_EQ(world.subjects().at("legacy3d").pathProgress, 0.f);
     REQUIRE(
         world.restoreJson(R"({"schema":"eve.sensing.world","version":1,"subjects":[{"id":"old","x":2,"y":3}]})").ok());
     CHECK_EQ(world.subjects().at("old").z, 0.f);
@@ -152,8 +179,10 @@ TEST_CASE("sensing.dimensions.scriptQueriesAndTaskProvidersCompose") {
         local world=eve.Sensing().newWorld().value;
         if (!world.upsertPosition("up",0.0,10.0,0.0,"red","enemy","").ok) throw "upsert";
         if (!world.rebuildIndex("xz",4.0).ok) throw "index";
-        local query=world.query(@"{""schema"":""eve.sensing.query"",""version"":1,""origin"":{""space"":""world3d"",""x"":0,""y"":0,""z"":0},""axes"":""xz"",""maxRange"":2}");
+        local querySpec=@"{""schema"":""eve.sensing.query"",""version"":1,""origin"":{""space"":""world3d"",""x"":0,""y"":0,""z"":0},""axes"":""xz"",""maxRange"":2}";
+        local query=world.query(querySpec);
         if (!query.ok || query.value.ranked.len()!=1 || query.value.ranked[0].location.y!=10) throw "query";
+        local candidate=world.resultAt(0);
         local plan=eve.compileEnvironmentQuery(@"{""schema"":""eve.sensing.environmentDefinition"",""version"":1,""id"":""height"",""space"":""world3d"",""contexts"":[""self""],""options"":[{""id"":""input"",""tests"":[{""id"":""distance"",""context"":""self"",""purpose"":""score""}]}]}");
         if(!plan.ok) throw "compile";
         local env=plan.value.run(@"{""schema"":""eve.sensing.environmentRequest"",""version"":1,""contexts"":[{""name"":""self"",""locations"":[{""space"":""world3d"",""x"":0,""y"":0,""z"":0}]}],""input"":[{""id"":1,""subjectKey"":""up"",""location"":{""space"":""world3d"",""x"":0,""y"":10,""z"":0}}]}");
@@ -179,7 +208,12 @@ TEST_CASE("sensing.dimensions.scriptQueriesAndTaskProvidersCompose") {
         if(!eve.provider.unload("test.sensing.task").ok) throw "unload";
         if(ai.tick(2,0.01,8,8).ok) throw "stale provider accepted";
         eve.result.ignore(ai.destroyAgent(second),"cleanup");
-        if(!world.release().ok || world.query("{}").ok) throw "stale world";
+        local snapshot=world.snapshotJson();
+        if(!snapshot.ok || !world.remove("up").ok || !world.query(querySpec).ok || world.resultAt(0)!=null)
+            throw "candidate invalidation";
+        if(!world.restoreJson(snapshot.value).ok || !world.release().ok || world.query("{}").ok) throw "stale world";
+        if(world.resultAt(0)!=null || candidate.getId()!="up" || candidate.getY()!=10)
+            throw "retained candidate snapshot changed";
         result="ok";
     )"));
     REQUIRE_EQ(vm.find("result").toString(), std::string("ok"));
@@ -232,4 +266,87 @@ TEST_CASE("sensing.dimensions.targetingProviderAcceptsWorld3D") {
     REQUIRE(result.ok());
     REQUIRE_EQ(result.value().size(), 1u);
     CHECK_EQ(std::get<WorldPoint>(result.value()[0].location).z(), 8.f);
+    REQUIRE(world.resultAt(0).has_value());
+    REQUIRE(!world.remove("absent").ok());
+    REQUIRE(world.resultAt(0).has_value());
+    CHECK_EQ(world.resultAt(0)->get().id, id);
+    REQUIRE(world.remove(id).ok());
+    REQUIRE(!world.resultAt(0).has_value());
+}
+
+TEST_CASE("sensing.dimensions.targetingProviderSnapshotsBeforeFactionCallbacks") {
+    const std::string origin = "00000000-0000-7000-8000-000000000030";
+    const std::string first  = "00000000-0000-7000-8000-000000000031";
+    const std::string second = "00000000-0000-7000-8000-000000000032";
+    SensingWorld      world;
+    REQUIRE(world.upsert(origin, 0, 0, "origin-faction", "", "").ok());
+    REQUIRE(world.upsert(first, 1, 0, "first-owned-faction", "archer", "").ok());
+    REQUIRE(world.upsert(second, 2, 0, "second-owned-faction", "guard", "").ok());
+    REQUIRE(world.setZones(first, "arena:left").ok());
+    REQUIRE(world.setZones(second, "arena:right").ok());
+
+    SensingWorldCandidateProvider provider(world);
+    std::vector<std::string>      seen;
+    provider.setFactionRelation([&, calls = 0](std::string_view from, std::string_view to) mutable {
+        if (calls++ == 0) {
+            world.remove(first).expect("remove current subject during candidate callback");
+            world.remove(second).expect("remove next subject during candidate callback");
+            provider.setFactionRelation(
+                [](std::string_view, std::string_view) { return Result<TargetDomain>::success(TargetDomain::Ally); });
+        }
+        seen.push_back(std::string(from) + "/" + std::string(to));
+        return Result<TargetDomain>::success(TargetDomain::Enemy);
+    });
+    const TargetingQuery query{SubjectRef::fromPersistentId(*PersistentId::parse(origin)),
+                               WorldPoint::world2D(0, 0).expect("valid target origin"),
+                               {}};
+    const auto           captured = provider.query(query);
+    REQUIRE(captured.ok());
+    REQUIRE_EQ(captured.value().size(), std::size_t{2});
+    REQUIRE_EQ(seen.size(), std::size_t{2});
+    REQUIRE_EQ(seen[0], std::string("origin-faction/first-owned-faction"));
+    REQUIRE_EQ(seen[1], std::string("origin-faction/second-owned-faction"));
+    for (const auto& candidate : captured.value()) REQUIRE_EQ(candidate.domain, TargetDomain::Enemy);
+    REQUIRE_EQ(captured.value()[0].tags, std::vector<std::string>{"archer"});
+    REQUIRE_EQ(captured.value()[1].tags, std::vector<std::string>{"guard"});
+    REQUIRE_EQ(captured.value()[0].zones.size(), std::size_t{1});
+    REQUIRE_EQ(captured.value()[1].zones.size(), std::size_t{1});
+    CHECK_EQ(world.subjects().size(), std::size_t{1});
+
+    REQUIRE(world.upsert(second, 2, 0, "new-faction", "updated", "").ok());
+    const auto next = provider.query(query);
+    REQUIRE(next.ok());
+    REQUIRE_EQ(next.value().size(), std::size_t{1});
+    REQUIRE_EQ(next.value().front().domain, TargetDomain::Ally);
+    REQUIRE_EQ(next.value().front().tags, std::vector<std::string>{"updated"});
+}
+
+TEST_CASE("sensing.dimensions.targetingProviderKeepsMutableRelationAndReportsExceptions") {
+    const std::string origin = "00000000-0000-7000-8000-000000000030";
+    const std::string target = "00000000-0000-7000-8000-000000000031";
+    SensingWorld      world;
+    REQUIRE(world.upsert(target, 1, 0, "faction", "", "").ok());
+    SensingWorldCandidateProvider provider(world);
+    provider.setFactionRelation([calls = 0](std::string_view, std::string_view) mutable -> Result<TargetDomain> {
+        if (++calls == 2) throw std::runtime_error("faction callback failed");
+        return Result<TargetDomain>::success(calls == 1 ? TargetDomain::Enemy : TargetDomain::Ally);
+    });
+    const TargetingQuery query{SubjectRef::fromPersistentId(*PersistentId::parse(origin)),
+                               WorldPoint::world2D(0, 0).expect("valid target origin"),
+                               {}};
+    const auto           first = provider.query(query);
+    REQUIRE(first.ok());
+    REQUIRE_EQ(first.value().size(), std::size_t{1});
+    REQUIRE_EQ(first.value().front().domain, TargetDomain::Enemy);
+    auto       copied = provider;
+    const auto failed = provider.query(query);
+    REQUIRE(!failed.ok());
+    REQUIRE(failed.error() != nullptr);
+    REQUIRE_EQ(failed.error()->path(), std::string("query.factionRelation"));
+    REQUIRE_EQ(failed.error()->message(), std::string("faction callback failed"));
+    const auto retried = provider.query(query);
+    REQUIRE(retried.ok());
+    REQUIRE_EQ(retried.value().size(), std::size_t{1});
+    REQUIRE_EQ(retried.value().front().domain, TargetDomain::Ally);
+    REQUIRE(!copied.query(query).ok());
 }

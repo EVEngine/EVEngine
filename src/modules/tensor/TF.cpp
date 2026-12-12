@@ -4,6 +4,7 @@
 #include "tensor/Graph.h"
 #include "tensor/Quant.h"
 #include "tensor/Tensor.h"
+#include "tensor/TensorOpShapeInternal.h"
 
 #include "common/Exception.h"
 
@@ -12,6 +13,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <memory>
 
 namespace eve::tensor {
 namespace {
@@ -433,21 +435,13 @@ Tensor *TF::flatten(Tensor *a) {
 }
 
 Tensor *TF::where(Tensor *cond, Tensor *a, Tensor *b) {
-    if (!cond || !a || !b) throw Exception("TF.where: null");
     if (Func *f = tracing()) return f->emitTernary(OpType::Where, cond, a, b);
-    if (cond->getRank() != a->getRank() || a->getRank() != b->getRank() ||
-        cond->getSize() != a->getSize() || a->getSize() != b->getSize())
-        throw Exception("TF.where: shape mismatch");
-    for (int i = 0; i < cond->getRank(); ++i) {
-        if (cond->getDim(i) != a->getDim(i) || a->getDim(i) != b->getDim(i))
-            throw Exception("TF.where: shape mismatch");
-    }
-    int dims[Tensor::kMaxRank] = {};
-    for (int i = 0; i < a->getRank(); ++i) dims[i] = a->getDim(i);
-    auto *out = new Tensor(dims, a->getRank());
+    shape_internal::requireWhereShape(cond, a, b);
+    const auto dimensions = shape_internal::dimensionsOf(*a);
+    auto       out        = std::make_unique<Tensor>(dimensions.data(), a->getRank());
     for (int i = 0; i < a->getSize(); ++i)
         out->set(i, cond->get(i) > 0.5f ? a->get(i) : b->get(i));
-    return out;
+    return out.release();
 }
 
 // --- neural / speech / terrain ops ---------------------------------------
@@ -595,13 +589,9 @@ Tensor *TF::avgpool2d(Tensor *x, int ksize, int stride, int pad) {
 }
 
 Tensor *TF::embedding(Tensor *table, Tensor *indices) {
-    if (!table || !indices) throw Exception("TF.embedding: null");
     if (Func *f = tracing()) return f->emitEmbedding(table, indices);
-    if (table->getRank() != 2) throw Exception("TF.embedding: table rank 2 required");
-    int dims[Tensor::kMaxRank] = {};
-    for (int k = 0; k < indices->getRank(); ++k) dims[k] = indices->getDim(k);
-    dims[indices->getRank()] = table->getDim(1);
-    auto *out = new Tensor(dims, indices->getRank() + 1);
+    const auto dimensions = shape_internal::embeddingShape(table, indices);
+    auto       out        = std::make_unique<Tensor>(dimensions.data(), indices->getRank() + 1);
     if (table->isQuantized()) {
         const std::vector<float> tf32 = table->dequantized();
         kernels::embedding(tf32.data(), table->getDim(0), table->getDim(1), indices->data(),
@@ -610,7 +600,7 @@ Tensor *TF::embedding(Tensor *table, Tensor *indices) {
         kernels::embedding(table->data(), table->getDim(0), table->getDim(1), indices->data(),
                            indices->getSize(), out->data());
     }
-    return out;
+    return out.release();
 }
 
 Tensor *TF::quantizeWeight(Tensor *a, const std::string &dtype, int group) {
@@ -648,41 +638,26 @@ Tensor *TF::concat4(Tensor *a, Tensor *b, Tensor *c, Tensor *d, int axis) {
 namespace {
 
 Tensor *concatEager(Tensor *const *ins, int n, int axis) {
-    for (int k = 0; k < n; ++k)
-        if (!ins[k]) throw Exception("TF.concat: null");
-    const int rank = ins[0]->getRank();
-    axis = normalizeAxis(axis, rank);
-    int dims[Tensor::kMaxRank] = {};
-    for (int k = 0; k < rank; ++k) {
-        if (k == axis) {
-            int total = 0;
-            for (int t = 0; t < n; ++t) total += ins[t]->getDim(k);
-            dims[k] = total;
-        } else {
-            dims[k] = ins[0]->getDim(k);
-            for (int t = 1; t < n; ++t)
-                if (ins[t]->getDim(k) != dims[k]) throw Exception("TF.concat: dims mismatch");
-        }
-    }
-    auto *out = new Tensor(dims, rank);
+    const auto                 shape   = shape_internal::concatShape(ins, n, axis);
     const float *ptrs[4] = {};
-    int inDims[4][Tensor::kMaxRank] = {};
+    shape_internal::Dimensions inDims[4];
     const int *dimsPtr[4] = {};
     int inRanks[4] = {};
     for (int k = 0; k < n; ++k) {
         ptrs[k] = ins[k]->data();
-        for (int d = 0; d < rank; ++d) inDims[k][d] = ins[k]->getDim(d);
-        dimsPtr[k] = inDims[k];
-        inRanks[k] = rank;
+        inDims[k]  = shape_internal::dimensionsOf(*ins[k]);
+        dimsPtr[k] = inDims[k].data();
+        inRanks[k] = shape.rank;
     }
-    kernels::concat(ptrs, dimsPtr, inRanks, n, axis, out->data(), dims, rank);
-    return out;
+    auto out = std::make_unique<Tensor>(shape.dimensions.data(), shape.rank);
+    kernels::concat(ptrs, dimsPtr, inRanks, n, shape.axis, out->data(), shape.dimensions.data(), shape.rank);
+    return out.release();
 }
 
 }  // namespace
 
 Tensor *TF::concatN(Tensor *const *ins, int n, int axis) {
-    if (Func *f = tracing()) return f->emitConcat(const_cast<const Tensor *const *>(ins), n, axis);
+    if (Func *f = tracing()) return f->emitConcat(ins, n, axis);
     return concatEager(ins, n, axis);
 }
 
@@ -763,22 +738,12 @@ Tensor *TF::sdpa(Tensor *q, Tensor *k, Tensor *v, float scale) {
 }
 
 Tensor *TF::sdpaMasked(Tensor *q, Tensor *k, Tensor *v, Tensor *mask, float scale) {
-    if (!q || !k || !v) throw Exception("TF.sdpa: null");
     if (Func *f = tracing()) return f->emitSdpa(q, k, v, mask, scale);
-    if (q->getRank() != 4 || k->getRank() != 4 || v->getRank() != 4)
-        throw Exception("TF.sdpa: rank 4 required");
-    if (q->getDim(0) != k->getDim(0) || q->getDim(1) != k->getDim(1) ||
-        q->getDim(3) != k->getDim(3) || k->getDim(2) != v->getDim(2) ||
-        q->getDim(3) != v->getDim(3))
-        throw Exception("TF.sdpa: q/k/v shape mismatch");
-    if (mask && (mask->getRank() != 4 || mask->getDim(0) != q->getDim(0) ||
-                 mask->getDim(1) != q->getDim(1) || mask->getDim(2) != q->getDim(2) ||
-                 mask->getDim(3) != k->getDim(2)))
-        throw Exception("TF.sdpa: mask shape mismatch");
-    auto *out = new Tensor(q->getDim(0), q->getDim(1), q->getDim(2), q->getDim(3));
+    shape_internal::requireSdpaShape(q, k, v, mask);
+    auto out = std::make_unique<Tensor>(q->getDim(0), q->getDim(1), q->getDim(2), q->getDim(3));
     kernels::sdpa(q->data(), k->data(), v->data(), mask ? mask->data() : nullptr, q->getDim(0),
                   q->getDim(1), q->getDim(2), k->getDim(2), q->getDim(3), scale, out->data());
-    return out;
+    return out.release();
 }
 
 Tensor *TF::resize2d(Tensor *a, int outW, int outH, int mode) {

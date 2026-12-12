@@ -54,8 +54,7 @@ function createState() {
         showOcean = true,
         minHeight = 1.0,
         maxHeight = 1.0,
-        frames = 0,
-        screenshotSaved = false
+        frames = 0
     };
 }
 
@@ -79,27 +78,20 @@ function ensureShaders() {
     local terrain = gfx.loadMeshShaderSpv("", "shaders/solar_planet_terrain.frag.spv");
     if (!terrain.ok) {
         st.status = "terrain shader: " + terrain.status.summary;
-        print("pcg-solar-planet: " + st.status + "\n");
-        return false;
+        throw "pcg-solar-planet: " + st.status;
     }
     local ocean = gfx.loadMeshShaderSpv("", "shaders/solar_planet_ocean.frag.spv");
     if (!ocean.ok) {
         st.status = "ocean shader: " + ocean.status.summary;
-        print("pcg-solar-planet: " + st.status + "\n");
-        return false;
+        throw "pcg-solar-planet: " + st.status;
     }
     st.terrainShader = terrain.value;
     st.oceanShader = ocean.value;
     return true;
 }
 
-function oceanRadius(cfg) {
-    // Map normalized ocean level back into absolute radial height.
-    return lerp(st.minHeight, st.maxHeight, cfg.oceanLevel01);
-}
-
 function rebuildPlanet() {
-    if (!ensureShaders()) return;
+    ensureShaders();
 
     local topology = st.topologyNames[st.topologyIndex];
     local preset = st.presetNames[st.presetIndex];
@@ -114,36 +106,33 @@ function rebuildPlanet() {
     st.vertexCount = mesh.dirs.len();
     st.triangleCount = mesh.idx.len() / 3;
 
-    st.terrainMesh = gfx.newMeshFromArrays(mesh.pos, mesh.nrm, mesh.uv,
-                                           mesh.dirs.len(), mesh.idx, mesh.idx.len());
-    if (st.terrain == null) st.terrain = eve.Renderable3D();
-    st.terrain.setMesh(st.terrainMesh);
-    st.terrain.setShader(st.terrainShader);
+    if (st.terrain == null) {
+        st.terrainMesh = gfx.newMeshFromArrays(mesh.pos, mesh.nrm, mesh.uv,
+                                               mesh.dirs.len(), mesh.idx, mesh.idx.len());
+        st.terrain = eve.Renderable3D();
+        st.terrain.setMesh(st.terrainMesh);
+        st.terrain.setShader(st.terrainShader);
+        st.terrain.setCastShadow(false);
+        st.terrain.setReceiveShadow(false);
+    } else if (!gfx.updateMeshVertices(st.terrainMesh, mesh.pos, mesh.nrm, mesh.uv,
+                                       mesh.dirs.len(), mesh.idx, mesh.idx.len())) {
+        throw "pcg-solar-planet: terrain mesh update failed";
+    }
     st.terrain.setTint(st.oceanLevel01, 1.0, 1.0, 1.0);
-    st.terrain.setCastShadow(false);
-    st.terrain.setReceiveShadow(false);
-    st.terrain.setPosition(0.0, 0.0, 0.0);
 
     if (st.showOcean) {
-        local oceanTopo = buildUvSphere(48, 24);
-        local radius = oceanRadius(cfg);
-        for (local i = 0; i < oceanTopo.dirs.len(); ++i) {
-            local d = oceanTopo.dirs[i];
-            oceanTopo.pos[i * 3] = d[0] * radius;
-            oceanTopo.pos[i * 3 + 1] = d[1] * radius;
-            oceanTopo.pos[i * 3 + 2] = d[2] * radius;
-            oceanTopo.nrm[i * 3] = d[0];
-            oceanTopo.nrm[i * 3 + 1] = d[1];
-            oceanTopo.nrm[i * 3 + 2] = d[2];
+        if (st.ocean == null) {
+            local oceanTopo = buildUvSphere(48, 24);
+            st.oceanMesh = gfx.newMeshFromArrays(oceanTopo.pos, oceanTopo.nrm, oceanTopo.uv,
+                                                oceanTopo.dirs.len(), oceanTopo.idx, oceanTopo.idx.len());
+            st.ocean = eve.Renderable3D();
+            st.ocean.setMesh(st.oceanMesh);
+            st.ocean.setShader(st.oceanShader);
+            st.ocean.setCastShadow(false);
+            st.ocean.setReceiveShadow(false);
         }
-        st.oceanMesh = gfx.newMeshFromArrays(oceanTopo.pos, oceanTopo.nrm, oceanTopo.uv,
-                                             oceanTopo.dirs.len(), oceanTopo.idx, oceanTopo.idx.len());
-        if (st.ocean == null) st.ocean = eve.Renderable3D();
-        st.ocean.setMesh(st.oceanMesh);
-        st.ocean.setShader(st.oceanShader);
-        st.ocean.setTint(1.0, 1.0, 1.0, 1.0);
-        st.ocean.setCastShadow(false);
-        st.ocean.setReceiveShadow(false);
+        local radius = lerp(st.minHeight, st.maxHeight, cfg.oceanLevel01);
+        st.ocean.setScale(radius, radius, radius);
         st.ocean.setVisible(true);
     } else if (st.ocean != null) {
         st.ocean.setVisible(false);
@@ -229,7 +218,7 @@ eve_update = function(dt) {
     local y = mouse.getY();
     local down = mouse.isDown(1);
     // Ignore drags that start over the side panel.
-    local overUi = x > 900.0;
+    local overUi = ui.wantCaptureMouse();
     if (down && !overUi) {
         if (st.dragging) {
             st.yaw -= (x - st.lastMouseX) * ORBIT_SPEED;
@@ -263,15 +252,14 @@ eve_update = function(dt) {
     if (key_just_pressed("[") ) { st.resolution = fmax(1, st.resolution - 1); rebuildPlanet(); }
     if (key_just_pressed("]") ) { st.resolution = fmin(5, st.resolution + 1); rebuildPlanet(); }
     if (key_just_pressed("F5")) {
-        if (gfx.saveFramePng("pcg-solar-planet.png")) {
-            st.status = "saved pcg-solar-planet.png";
+        if (gfx.saveFramePng("pcg-solar-planet-capture.png")) {
+            st.status = "saved pcg-solar-planet-capture.png";
             if (st.uiReady) { ui.select("lab"); ui.setText("status", st.status); }
         }
     }
-    if (!st.screenshotSaved && st.frames > 90 && gfx.saveFramePng("pcg-solar-planet.png")) {
-        st.screenshotSaved = true;
-        print("SOLAR_PLANET_SCREENSHOT saved pcg-solar-planet.png\n");
-    }
+    if (st.frames == 1) gfx.saveFramePng("pcg-solar-planet-capture.png");
+    if (st.frames == 91 && gfx.saveFramePng("pcg-solar-planet-capture.png"))
+        print("SOLAR_PLANET_SCREENSHOT saved pcg-solar-planet-capture.png\n");
 
     local clicked = ui.consumeClick();
     while (clicked != "") {
@@ -291,8 +279,8 @@ eve_update = function(dt) {
     while (changed != "") {
         if (changed == "lab/resolution") {
             ui.select("lab");
-            st.resolution = fmax(1, fmin(5, ui.getValue("resolution").tointeger()));
-            rebuildPlanet();
+            local resolution = fmax(1, fmin(5, ui.getValue("resolution").tointeger()));
+            if (resolution != st.resolution) { st.resolution = resolution; rebuildPlanet(); }
         }
         changed = ui.consumeChange();
     }

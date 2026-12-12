@@ -56,6 +56,7 @@ Windows：`build\win32-debug\src\engine\eve.exe run examples\sangokushi10`
 | 文件 | 作用 |
 |------|------|
 | `concepts.nut` | Nation/Region/City/Officer/Army/Task 的 Schema 类 |
-| `world.nut` | 世界装配、任命、内政、攻城、AI、Database 目录同步 |
+| `world.nut` | 世界装配、任命、内政、攻城、AI |
+| `catalog.nut` | 派生 SQLite 目录同步、事务与查询 |
 | `main.nut` | 地图绘制、UI、输入 |
 | `config.nut` | 窗口与模块列表 |
