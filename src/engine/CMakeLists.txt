@@ -54,6 +54,10 @@ add_custom_command(
     VERBATIM)
 target_sources(EVCommon PRIVATE "${_eve_binding_contract_cpp}")
 
+# Standalone Windows profile consumers also install the crash handler, even
+# when the interactive host is disabled. Define its canonical dependency first.
+include(${CMAKE_SOURCE_DIR}/cmake/host_backtrace.cmake)
+
 # Core/headless/server profiles intentionally stop after EVCommon. They do not
 # create cmdline, a window or a renderer, so a profile build cannot accidentally
 # acquire the interactive host through an unconditional executable.
@@ -107,11 +111,6 @@ else()
     add_executable(eve main.cpp CrashReporter.cpp)
     set(EVENGINE_NATIVE_TARGET eve CACHE INTERNAL "Host target for SDK install")
 endif()
-
-# Crash-backtrace support (backward-cpp from EVEngine/third-party, MIT). The
-# host binary installs an unhandled-exception handler (main.cpp) that prints a
-# symbolized stack trace on crash; it is a host-only tool, not a game module.
-include(${CMAKE_SOURCE_DIR}/cmake/host_backtrace.cmake)
 
 # Engine entry-point sources include common/config.h / cmdline/*.h directly;
 # link the shared include set explicitly (also propagates the third-party

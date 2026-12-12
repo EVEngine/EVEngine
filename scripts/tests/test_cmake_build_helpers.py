@@ -14,6 +14,47 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class BuildHelperTests(unittest.TestCase):
+    def test_hostless_windows_profiles_define_backtrace_target(self):
+        for linkage in ("OBJECT", "SHARED"):
+            with self.subTest(linkage=linkage), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "source"
+                build = Path(directory) / "build"
+                (source / "cmake").mkdir(parents=True)
+                shutil.copyfile(ROOT / "cmake/host_backtrace.cmake", source / "cmake/host_backtrace.cmake")
+                (source / "dummy.cpp").write_text("int fixture;\n", encoding="utf-8")
+                (source / "CMakeLists.txt").write_text(f"""
+cmake_minimum_required(VERSION 3.21)
+project(HostlessBacktrace LANGUAGES CXX)
+set(WIN32 TRUE)
+set(EVENGINE_BUILD_HOST OFF)
+set(EVENGINE_MODULE_LINKAGE {linkage})
+set(EVENGINE_THIRD_PARTY_BINARY_DIR "${{CMAKE_SOURCE_DIR}}/deps with spaces")
+add_library(eve_engine_includes INTERFACE)
+function(create_module target directory)
+  add_library(${{target}} STATIC "${{CMAKE_SOURCE_DIR}}/dummy.cpp")
+endfunction()
+function(eve_configure_file_if_changed)
+endfunction()
+include("{(ROOT / "src/engine/CMakeLists.txt").as_posix()}")
+if(NOT TARGET EVBacktrace)
+  message(FATAL_ERROR "Hostless Windows consumer lacks EVBacktrace target")
+endif()
+get_target_property(kind EVBacktrace TYPE)
+if(NOT kind STREQUAL "INTERFACE_LIBRARY")
+  message(FATAL_ERROR "Backtrace must remain a canonical dependency interface")
+endif()
+if(TARGET eve)
+  message(FATAL_ERROR "Hostless diagnostic dependency must not create the engine host")
+endif()
+add_executable(consumer "${{CMAKE_SOURCE_DIR}}/dummy.cpp")
+target_link_libraries(consumer PRIVATE EVBacktrace)
+""", encoding="utf-8")
+                result = self.run_cmake("-G", "Ninja", "-DCMAKE_BUILD_TYPE=Debug", "-S", source, "-B", build)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                ninja = (build / "build.ninja").read_text(encoding="utf-8")
+                self.assertIn("backwardmdd.lib", ninja)
+                self.assertNotIn("EVBacktrace.lib", ninja)
+
     def run_cmake(self, *args):
         command = ["cmake", *map(str, args)]
         if os.name == "nt":

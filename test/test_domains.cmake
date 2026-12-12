@@ -77,6 +77,7 @@ set(EVE_TEST_MODULE_DOMAIN
     "transaction;core"
     "spatial;core"
     "ik;core"
+    "spawn;core"
     "timer;core"
     "os;core"
     "thread;core"
