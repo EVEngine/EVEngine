@@ -1872,7 +1872,10 @@ TEST_CASE("cmdline.getIosInstallsAndReusesSdkFromRelease") {
     CaptureStreams capture;
     REQUIRE(runCli({"eve", "get", "ios"}) == 0);
     REQUIRE(std::filesystem::is_regular_file(root / "ios/bin/eve.app/eve"));
-    REQUIRE(eve::cmd::sdk::sdkTargetPlatform((root / "ios").string()) == "ios");
+    std::ifstream platformMarker(root / "ios/share/eve/TARGET_PLATFORM");
+    std::string   targetPlatform;
+    REQUIRE(static_cast<bool>(std::getline(platformMarker, targetPlatform)));
+    REQUIRE(targetPlatform == "ios");
     REQUIRE(!std::filesystem::exists(root / "android"));
     std::error_code error;
     std::filesystem::remove_all(release, error);
