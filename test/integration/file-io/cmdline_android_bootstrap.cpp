@@ -77,12 +77,14 @@ void installFixture(bool macBundle, bool malformed, bool freshTools) {
     write(tools / "cmdline-tools/latest/bin/sdkmanager.bat", "@echo off\r\nexit /b 0\r\n");
     write(tools / "gradle-8.5/bin/gradle.bat", "@echo off\r\nexit /b 0\r\n");
     const char* java = "java.exe";
+    const char* sdkmanager = "sdkmanager.bat";
 #else
     const auto manager = tools / "cmdline-tools/latest/bin/sdkmanager";
     write(manager, "#!/bin/sh\nexit 0\n");
     fs::permissions(manager, fs::perms::owner_exec, fs::perm_options::add);
     write(tools / "gradle-8.5/bin/gradle", "#!/bin/sh\nexit 0\n");
     const char* java = "java";
+    const char* sdkmanager = "sdkmanager";
 #endif
     const auto toolsArchive = fixture.root / "cmdline-tools.zip";
     if (freshTools) {
@@ -129,13 +131,7 @@ void installFixture(bool macBundle, bool malformed, bool freshTools) {
         return;
     }
     REQUIRE(result == 0);
-    REQUIRE(fs::is_regular_file(tools / "cmdline-tools/latest/bin" /
-#ifdef _WIN32
-                                "sdkmanager.bat"
-#else
-                                "sdkmanager"
-#endif
-                                ));
+    REQUIRE(fs::is_regular_file(tools / "cmdline-tools/latest/bin" / sdkmanager));
     REQUIRE(fs::is_regular_file(tools / "jdk17/bin" / java));
     std::ifstream environment(tools / "eve-android.env");
     REQUIRE(environment.good());

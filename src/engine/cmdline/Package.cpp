@@ -621,11 +621,19 @@ int Cmdline::Package(std::string gamePath, std::string output, std::string sdk) 
             if (log.size() < 8 * 1024 * 1024) log.append(buffer, static_cast<size_t>(input.gcount()));
         }
     });
-    int        exit = -1;
-    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(60);
+    int exit            = -1;
+#if defined(EVENGINE_MACOSX) && defined(__x86_64__)
+    // Cold MoltenVK pipeline compilation with validation can exceed one minute
+    // on native Intel CI. The same candidate must still complete all 30 frames.
+    constexpr auto acceptanceBudget = std::chrono::seconds(180);
+#else
+    constexpr auto acceptanceBudget = std::chrono::seconds(60);
+#endif
+    const auto deadline = std::chrono::steady_clock::now() + acceptanceBudget;
     while ((exit = process.tryWait()) == -1 && std::chrono::steady_clock::now() < deadline)
         std::this_thread::sleep_for(std::chrono::milliseconds(20));
     if (exit == -1) {
+        cerr << "Package runtime acceptance timed out after " << acceptanceBudget.count() << " seconds\n";
         Poco::Process::kill(process.id());
         exit = process.wait();
     }
