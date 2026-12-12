@@ -201,7 +201,8 @@ jobs:
         run: bash .github/scripts/resolve-vulkan-macos.sh "${{ runner.temp }}/VulkanSDK"
 
       - name: Build macOS x86_64
-        timeout-minutes: 140
+        # Cold Release builds can still be compiling test objects at 140 minutes.
+        timeout-minutes: ${{ matrix.configuration == 'release' && 200 || 140 }}
         env:
           CONFIGURATION: ${{ matrix.configuration }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
