@@ -141,7 +141,7 @@ jobs:
         if: needs.change-scope.outputs.source_mode == 'full' || needs.change-scope.outputs.source_mode == 'scripts'
         run: python3 -m pip install --user --quiet numpy pillow ruff
 
-      - name: Checkout headers for nodiscard probes
+      - name: Prepare headers for nodiscard probes
         if: needs.change-scope.outputs.source_mode == 'full'
         shell: bash
         run: |
