@@ -1,9 +1,10 @@
 #include "settlement/SettlementRules.h"
 
 #include <algorithm>
+#include <cerrno>
 #include <cctype>
-#include <charconv>
 #include <cmath>
+#include <cstdlib>
 #include <limits>
 #include <memory>
 #include <optional>
@@ -125,20 +126,19 @@ eve::Result<std::vector<Token>> tokenize(const std::string& source, const std::s
         if (std::isdigit(static_cast<unsigned char>(value)) ||
             (value == '.' && offset + 1 < source.size() &&
              std::isdigit(static_cast<unsigned char>(source[offset + 1])))) {
-            token.kind         = TokenKind::Number;
-            const char* begin  = source.data() + offset;
-            const char* end    = source.data() + source.size();
-            const bool  hex    = end - begin >= 2 && begin[0] == '0' && (begin[1] == 'x' || begin[1] == 'X');
-            auto        parsed = hex ? std::from_chars(begin + 2, end, token.number, std::chars_format::hex)
-                                     : std::from_chars(begin, end, token.number, std::chars_format::general);
-            // A bare hex prefix still starts with the decimal token zero.
-            if (hex && parsed.ec == std::errc::invalid_argument)
-                parsed = std::from_chars(begin, end, token.number, std::chars_format::general);
-            if (parsed.ec != std::errc{} || !std::isfinite(token.number))
+            token.kind = TokenKind::Number;
+            // Older Android and Apple libraries lack floating-point from_chars.
+            // Keep strtod's input bounded by the condition's source limit.
+            const std::string remaining(source.substr(offset));
+            char*             end = nullptr;
+            errno                 = 0;
+            token.number          = std::strtod(remaining.c_str(), &end);
+            if (end == remaining.c_str() || !std::isfinite(token.number) ||
+                (errno == ERANGE && token.number == 0.0))
                 return eve::Result<std::vector<Token>>::failure(
                     expressionDiagnostic(eve::DiagnosticCode::ParseError, "condition contains an invalid number", path,
                                          token, "finite Number"));
-            const auto length = static_cast<std::size_t>(parsed.ptr - begin);
+            const auto length = static_cast<std::size_t>(end - remaining.c_str());
             offset += length;
             column += length;
             tokens.push_back(std::move(token));

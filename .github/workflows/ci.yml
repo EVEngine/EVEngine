@@ -222,7 +222,10 @@ jobs:
 
       - name: Test vision-prefilter
         timeout-minutes: 5
-        run: cd tools/vision-prefilter && python3 -m pytest -q test
+        run: |
+          cd tools/vision-prefilter
+          python3 -m pip install -r requirements.txt
+          python3 -m pytest -q test
 
   # Native architecture lanes compile and link the engine and test binaries.
   # Runtime GPU/ICD coverage remains in the existing host lanes.

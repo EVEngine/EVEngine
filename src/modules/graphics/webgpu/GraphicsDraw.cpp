@@ -647,26 +647,6 @@ void Graphics::end3DFrameToCanvas() {
             ++(*state)->failed;
     };
     wgpuQueueOnSubmittedWorkDone(queue.Get(), completed);
-    if (timestampSlot) {
-        timestampSlot->pending = true;
-        WGPUBufferMapCallbackInfo callback{};
-        callback.mode     = WGPUCallbackMode_AllowProcessEvents;
-        callback.callback = [](WGPUMapAsyncStatus status, WGPUStringView, void* userdata1, void*) {
-            auto* slot = static_cast<OffscreenTimestampReadback*>(userdata1);
-            if (status == WGPUMapAsyncStatus_Success && slot && slot->owner) {
-                const auto* ticks =
-                    static_cast<const uint64_t*>(slot->buffer.GetConstMappedRange(0, sizeof(uint64_t) * 2));
-                if (ticks && ticks[1] >= ticks[0]) {
-                    const float milliseconds = float(ticks[1] - ticks[0]) * 1.0e-6f;
-                    slot->owner->completedOffscreenTimestampMs.fetch_add(milliseconds);
-                }
-                slot->buffer.Unmap();
-            }
-            if (slot) slot->pending = false;
-        };
-        callback.userdata1 = timestampSlot;
-        wgpuBufferMapAsync(timestampSlot->buffer.Get(), WGPUMapMode_Read, 0, sizeof(uint64_t) * 2, callback);
-    }
     canvas->clearRequested = false;
     active3DCanvas         = nullptr;
     frame3DStarted         = false;
