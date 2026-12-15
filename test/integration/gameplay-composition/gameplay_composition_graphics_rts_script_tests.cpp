@@ -366,10 +366,10 @@ TEST_CASE("rts.sandboxInitializesStepsAndRebuildsAcrossReload") {
     ssq::VM          vm(8192, ssq::Libs::ALL);
     eve::ModuleManager::expose(vm);
     vm.run(vm.compileSource("eve_init <- null; eve_update <- null; eve_render <- null;"));
-    vm.run(vm.compileSource(source.c_str()));
     vm.set("sandboxContent", content);
+    vm.run(vm.compileSource("readTextFile <- function(path) { return sandboxContent; };"));
+    vm.run(vm.compileSource(source.c_str()));
     vm.run(vm.compileSource(R"(
-        readTextFile = function(path) { return sandboxContent; };
         result <- "fail";
         stepSandbox <- function() {
             local stepped = sim.stepScript(1.0 / 30.0);

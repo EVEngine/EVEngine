@@ -4423,7 +4423,8 @@ TEST_CASE("statepatch.script.observations_survive_clear_restore_and_release") {
             if (!r.ok) throw r.status.summary;
             return ("value" in r) ? r.value : null;
         }
-        local store = value(eve.StatePatch().newStore());
+        local transaction = eve.Transaction();
+        local store = value(transaction.newStateStore());
         local batch = value(store.newBatch());
         value(batch.set("actor", "health", "5"));
         value(store.commit(batch));
@@ -4459,9 +4460,9 @@ TEST_CASE("statepatch.script.store_lifecycle_unregisters_both_state_access_faces
         ssq::VM vm(1024, ssq::Libs::ALL);
         eve::ModuleManager::expose(vm);
         vm.run(vm.compileSource(R"(
-            local module = eve.StatePatch();
-            local firstResult = module.newStore();
-            local secondResult = module.newStore();
+            local module = eve.Transaction();
+            local firstResult = module.newStateStore();
+            local secondResult = module.newStateStore();
             if (!firstResult.ok || !secondResult.ok) throw "could not create both stores";
             first <- firstResult.value;
             second <- secondResult.value;
