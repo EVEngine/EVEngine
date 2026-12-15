@@ -17,7 +17,7 @@ eve_declare_module(NAME physics_softbody_cook DIR physics/softbody/cook LAYER 4
 # Shape/Joint/query/fixed-step) without those dependencies for core profiles.
 eve_declare_module(NAME physics LAYER 4 SCRIPT Physics SLOT physics
                    DEPS physics_backend physics_softbody physics_softbody_graphics platform_event graphics gpgpu sensing
-                   OPTIONAL_DEPS scene
+                   OPTIONAL_DEPS scene model3d
                    THIRDPARTY box2d box3d jolt
                    GROUP 2d 3d web)
 
