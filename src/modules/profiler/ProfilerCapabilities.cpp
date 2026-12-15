@@ -7,11 +7,11 @@
 #include "common/Json.h"
 #include "common/Profile.h"
 
-#include <charconv>
 #include <cmath>
 #include <cstdio>
-#include <iterator>
-#include <limits>
+#include <iomanip>
+#include <locale>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -21,11 +21,10 @@ namespace {
 /** JSON number with a fixed, locale-independent representation. */
 void appendNumber(std::string& out, double value) {
     if (!std::isfinite(value)) throw eve::Exception("Profiler JSON values must be finite.");
-    // Fixed notation needs at most max_exponent10 + 1 integer digits,
-    // a sign, decimal point and four fractional digits.
-    char       buffer[std::numeric_limits<double>::max_exponent10 + 16];
-    const auto converted = std::to_chars(std::begin(buffer), std::end(buffer), value, std::chars_format::fixed, 4);
-    out.append(buffer, converted.ptr);
+    std::ostringstream stream;
+    stream.imbue(std::locale::classic());
+    stream << std::fixed << std::setprecision(4) << value;
+    out += stream.str();
 }
 
 void appendString(std::string& out, const std::string& value) {

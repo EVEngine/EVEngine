@@ -1,9 +1,9 @@
 #include "dialogue/DialogueUX.h"
 #include <algorithm>
 #include <cctype>
-#include <charconv>
 #include <cmath>
 #include <limits>
+#include <locale>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <sstream>
 #include <string_view>
@@ -170,10 +170,10 @@ bool DialogueVoice::registerClip(const std::string& lineId, const std::string& l
             if (token.starts_with('-')) return false;
         }
         if (token.empty()) return false;
-        float      value  = 0.f;
-        const auto end    = token.data() + token.size();
-        const auto parsed = std::from_chars(token.data(), end, value);
-        if (parsed.ec != std::errc{} || parsed.ptr != end || !std::isfinite(value)) return false;
+        std::istringstream number{std::string(token)};
+        number.imbue(std::locale::classic());
+        float value = 0.f;
+        if (!(number >> value) || !number.eof() || !std::isfinite(value)) return false;
         samples.push_back(std::clamp(value, 0.f, 1.f));
     }
     Clip& clip    = clips_[key(lineId, locale)];

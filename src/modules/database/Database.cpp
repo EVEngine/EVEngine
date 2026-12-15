@@ -21,6 +21,7 @@
 #include <cmath>
 #include <iterator>
 #include <limits>
+#include <locale>
 #include <sstream>
 #include <stdexcept>
 
@@ -118,11 +119,11 @@ std::string literal(const Value& value) {
     if (auto p = std::get_if<std::int64_t>(&value)) return std::to_string(*p);
     if (auto p = std::get_if<double>(&value)) {
         if (!std::isfinite(*p)) throw std::invalid_argument("database numeric value must be finite");
-        std::array<char, 64> buffer{};
-        const auto encoded = std::to_chars(buffer.data(), buffer.data() + buffer.size(), *p, std::chars_format::general,
-                                           std::numeric_limits<double>::max_digits10);
-        if (encoded.ec != std::errc{}) throw std::runtime_error("cannot encode database numeric value");
-        return std::string(buffer.data(), encoded.ptr);
+        std::ostringstream stream;
+        stream.imbue(std::locale::classic());
+        stream.precision(std::numeric_limits<double>::max_digits10);
+        if (!(stream << *p)) throw std::runtime_error("cannot encode database numeric value");
+        return stream.str();
     }
     if (auto p = std::get_if<bool>(&value)) return *p ? "1" : "0";
     std::string escaped;
