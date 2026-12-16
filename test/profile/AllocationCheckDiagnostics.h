@@ -10,6 +10,26 @@
 #endif
 
 namespace test_allocation {
+#if defined(_WIN32)
+/** @brief Report termination before the Windows runtime exits via fast fail. */
+[[noreturn]] inline void reportTermination() noexcept {
+    std::fputs("[allocation-check] std::terminate\n", stderr);
+    std::fflush(stderr);
+    try {
+        SymInitialize(GetCurrentProcess(), nullptr, TRUE);
+        backward::StackTrace stack;
+        stack.load_here(48);
+        backward::Printer printer;
+        printer.snippet = false;
+        printer.color_mode = backward::ColorMode::never;
+        printer.print(stack, stderr);
+    } catch (...) {
+        std::fputs("[allocation-check] terminate backtrace unavailable\n", stderr);
+    }
+    std::fflush(stderr);
+    std::_Exit(EXIT_FAILURE);
+}
+#endif
 #if defined(_MSC_VER)
 /** @brief Fail the probe immediately on a CRT error or assertion, without a dialog. */
 inline int __cdecl reportFailure(int kind, char* message, int*) {
@@ -24,6 +44,7 @@ template <typename Run>
 int run(const char* name, Run body) {
 #if defined(_WIN32)
     eve::installCrashHandler();
+    std::set_terminate(reportTermination);
 #endif
 #if defined(_MSC_VER)
     _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_FILE);
