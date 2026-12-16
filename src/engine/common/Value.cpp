@@ -120,9 +120,22 @@ Value::Value(Array value) : storage_(std::move(value)) {}
 Value::Value(Object value) : storage_(std::move(value)) {}
 Value::~Value()                                 = default;
 Value::Value(const Value& other)                = default;
-Value::Value(Value&& other) noexcept            = default;
+Value::Value(Value&& other) noexcept(std::is_nothrow_move_constructible_v<Storage>) = default;
 Value& Value::operator=(const Value& other)     = default;
-Value& Value::operator=(Value&& other) noexcept = default;
+Value& Value::operator=(Value&& other) noexcept(std::is_nothrow_move_assignable_v<Storage>) {
+    if constexpr (std::is_nothrow_move_assignable_v<Storage>) {
+        storage_ = std::move(other.storage_);
+    } else {
+        try {
+            storage_ = std::move(other.storage_);
+        } catch (...) {
+            // Failed construction of a different alternative can leave the variant empty.
+            if (storage_.valueless_by_exception()) storage_.emplace<std::monostate>();
+            throw;
+        }
+    }
+    return *this;
+}
 bool   Value::operator==(const Value& other) const { return storage_ == other.storage_; }
 
 Value Value::array(Array value) { return Value(std::move(value)); }

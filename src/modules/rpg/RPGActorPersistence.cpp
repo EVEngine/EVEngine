@@ -352,7 +352,7 @@ eve::Result<RPGActor::CheckpointCandidate> RPGActor::prepareCheckpointState(
     return eve::Result<CheckpointCandidate>::success(std::move(candidate));
 }
 
-void RPGActor::commitCheckpoint(CheckpointCandidate candidate) noexcept {
+void RPGActor::commitCheckpoint(CheckpointCandidate &&candidate) noexcept {
     attributes()->values.commitPrepared(std::move(candidate.attributes));
     *statuses()       = std::move(candidate.statuses);
     *skills() = std::move(candidate.skills);
@@ -365,7 +365,7 @@ void RPGActor::commitCheckpoint(CheckpointCandidate candidate) noexcept {
 eve::Result<void> RPGActor::restoreCheckpointJson(std::string_view json, std::optional<CastTargetBinding> target) {
     auto prepared = prepareCheckpointJson(json, target);
     if (!prepared.ok()) return eve::Result<void>::failure(prepared.status());
-    commitCheckpoint(std::move(prepared).takeValue());
+    commitCheckpoint(std::move(prepared).value());
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 

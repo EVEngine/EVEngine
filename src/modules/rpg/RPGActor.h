@@ -361,7 +361,7 @@ private:
     [[nodiscard]] static eve::Result<CheckpointCandidate> prepareCheckpointState(
         std::string_view json, const ::eve::attributes::AttributeSet &baseAttributes, const Statuses &baseStatuses,
         const Traits &traits, const ClassInfo &baseClass, const SkillContent *skills);
-    void commitCheckpoint(CheckpointCandidate candidate) noexcept;
+    void commitCheckpoint(CheckpointCandidate &&candidate) noexcept;
     friend class PreparedMemberActor;
     friend class RPGSaveSession;
     friend class Party;

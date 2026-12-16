@@ -1646,8 +1646,9 @@ TEST_CASE("common.value.spec.jsonKindsAndCanonicalWire") {
 namespace {
 namespace value_lifecycle {
 static_assert(std::is_nothrow_default_constructible_v<eve::Value>);
-static_assert(std::is_nothrow_move_constructible_v<eve::Value>);
-static_assert(std::is_nothrow_move_assignable_v<eve::Value>);
+static_assert(std::is_nothrow_move_constructible_v<eve::Value> ==
+              std::is_nothrow_move_constructible_v<eve::Value::Storage>);
+static_assert(std::is_nothrow_move_assignable_v<eve::Value> == std::is_nothrow_move_assignable_v<eve::Value::Storage>);
 static_assert(std::is_nothrow_default_constructible_v<eve::Diagnostic>);
 static_assert(std::is_nothrow_move_constructible_v<eve::Diagnostic>);
 static_assert(std::is_nothrow_move_assignable_v<eve::Diagnostic>);
