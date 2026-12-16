@@ -48,7 +48,8 @@ std::string gradleCommand(const std::string& apkDir, const std::string& gradleHo
     const std::string launcher = gradleLauncher(gradleHome);
 #if defined(_WIN32)
     // `call` 前缀避免 cmd /c 剥掉以引号开头的命令的首尾引号。
-    return "cd /d \"" + apkDir + "\" && call \"" + launcher + "\" assemble" +
+    // A persistent daemon can hold the candidate directory open during publication.
+    return "cd /d \"" + apkDir + "\" && call \"" + launcher + "\" --no-daemon assemble" +
            std::string(debug ? "Debug" : "Release");
 #else
     return "cd '" + apkDir + "' && '" + launcher + "' assemble" +
