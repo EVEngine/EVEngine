@@ -20,7 +20,7 @@ Windows 下可执行文件路径为 `build/win32-debug/src/engine/eve.exe`。
 ## 演示内容
 
 - 相机屏幕射线：`camera.screenToRay(mouse.getX(), mouse.getY(), gfx.getWidth().tofloat(), gfx.getHeight().tofloat())`，再用 `getScreenRayOriginX/Y/Z` 与 `getScreenRayDirX/Y/Z` 取出射线，向方向延长 100.0 作为终点。
-- 物理三角形拾取：`physics.newWorld3D(0.0, 0.0, 0.0, false)` 建世界，`world.newBody("static", ...)` 加静态刚体，`body.newTriangleMeshShape(vertices, indices)` 的顶点与索引直接由 `model.getVertexPosition(0, vertex, component)` 和 `model.getFaceVertexIndex(0, triangle, corner)` 展开；`world.rayCast(...)` 后用 `world.hasRayHit()`、`world.getRayHitTriangleIndex()`、`world.getRayHitX/Y/Z` 读取命中结果。
+- 物理三角形拾取：`physics.newWorld3D(0.0, 0.0, 0.0, false)` 建世界，`world.newBody("static", ...)` 加静态刚体，`physics.createModelCollider(body, model, {mode = "staticMesh"})` 从已加载模型的第一个子网格创建静态网格碰撞体；`world.rayCast(...)` 后用 `world.hasRayHit()`、`world.getRayHitTriangleIndex()`、`world.getRayHitX/Y/Z` 读取命中结果。
 - UV 回映射：`model.mapSurfacePointToUv(0, world.getRayHitTriangleIndex(), hitX, hitY, hitZ, 0)` 返回 `SurfaceUv`，由 `uv.getTriangleIndex()`、`uv.getU()`、`uv.getV()` 给出三角形与 UV 坐标。
 - 贴图绘制与上传：`eve.Image().newEmptyImageData(512, 256, "RGBA8")` 建图，逐像素 `pixels.setPixel(...)` 写入水平渐变（r 从 0.12 递增到约 0.30，g 0.28，b 0.55），`gfx.newTexture(pixels, false, false)` 建纹理并由 `renderable.setTexture(texture)` 绑定；命中后 `pixels.paintCircleUv(u, v, 14.0, 1.0, 0.12, 0.04, 1.0, false, false)` 画笔刷，再 `gfx.updateTextureFromImageData(texture, pixels)` 把改动刷到显存。
 - 模型来源：`model3d.newModelDataFromFile("paintable.obj")` + `model3d.createRenderable(gfx, model, 0)`；`eve_render` 中 `gfx.clear()` 后 `gfx.render3D()`，背景色为 `gfx.setBackgroundColor(0.04, 0.06, 0.09, 1.0)`。

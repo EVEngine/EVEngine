@@ -284,7 +284,11 @@ foreach(_mod IN LISTS EVE_ENABLED_MODULES)
   create_module(${EVE_MODULE_${_mod}_LIB} ${_mod})
 endforeach()
 
+eve_module_enabled(model3d _has_physics_model3d)
 if(TARGET EVPhysics)
+  if(_has_physics_model3d)
+    target_compile_definitions(EVPhysics PRIVATE EVE_PHYSICS_HAS_MODEL3D=1)
+  endif()
   target_compile_definitions(EVPhysics PRIVATE EVENGINE_HAS_JOLT=$<BOOL:${EVENGINE_BUILD_JOLT}>)
   if(TARGET Jolt::Jolt)
     target_link_libraries(EVPhysics PRIVATE Jolt::Jolt)
@@ -387,6 +391,7 @@ endif()
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/filesystem/BuildSettings.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/graphics/BuildSettings.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/stylize/BuildSettings.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/network/BuildSettings.cmake")
 
 eve_module_enabled(ik _has_ik)
@@ -399,11 +404,11 @@ if(_has_animation)
   target_include_directories(EVAnimation PRIVATE ${CMAKE_SOURCE_DIR}/external/ik.hpp)
 endif()
 eve_module_enabled(model3d _has_model3d_for_animation_includes)
-if(_has_animation AND _has_model3d_for_animation_includes)
+if(_has_animation AND _has_model3d_for_animation_includes AND NOT EVENGINE_THIRD_PARTY_BINARY_DIR)
   # Assimp import bridge TUs only; runtime animation sources do not include Assimp.
+  # The selected install prefix is already propagated by eve_engine_includes.
+  # Guessed build-tree prefixes can shadow it after switching to a prebuilt SDK.
   target_include_directories(EVAnimation PRIVATE
-    ${CMAKE_SOURCE_DIR}/build/third-party-binary/${BUILD_PLATFORM}-debug/include
-    ${CMAKE_SOURCE_DIR}/build/third-party-binary/${BUILD_PLATFORM}/include
     ${CMAKE_SOURCE_DIR}/third-party/medialoader/include
     ${CMAKE_SOURCE_DIR}/third-party/medialoader/assimp/include
   )
