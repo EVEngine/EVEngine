@@ -1234,18 +1234,38 @@ jobs:
           name: sdk-macosx-arm64
           path: host-sdk-archive
 
-      - name: Boot simulator and run a game assembled from the installed SDK
+      - name: Prepare host SDK and boot iOS simulator
         timeout-minutes: 20
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ios-diagnostics"
+          exec > >(tee "$RUNNER_TEMP/ios-diagnostics/boot.log") 2>&1
+          set -x
+          xcodebuild -version
+          xcrun simctl list devices available
           unzip -q host-sdk-archive/*.zip -d "$RUNNER_TEMP/host-sdk"
           chmod +x "$RUNNER_TEMP/host-sdk/eve-sdk/macosx-arm64/bin/eve"
           SIM="$(xcrun simctl list devices available | sed -n 's/.*(\([0-9A-Fa-f-]\{36\}\)).*/\1/p' | head -1)"
           [ -n "$SIM" ] || { echo "ERROR: no simulator available"; exit 1; }
           if ! xcrun simctl list devices booted | grep -q "$SIM"; then xcrun simctl boot "$SIM"; fi
           xcrun simctl bootstatus "$SIM" -b
-          python3 scripts/test_apple_sdk.py "$RUNNER_TEMP/host-sdk/eve-sdk/macosx-arm64" \
-            "$RUNNER_TEMP/simulator-sdk" --platform ios --simulator "$SIM"
+          echo "SIM=$SIM" >> "$GITHUB_ENV"
+
+      - name: Package, install and launch the iOS consumer
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          EVE_APPLE_RUNTIME_LOG="$RUNNER_TEMP/ios-diagnostics/runtime.log" python3 -u scripts/test_apple_sdk.py "$RUNNER_TEMP/host-sdk/eve-sdk/macosx-arm64" \
+            "$RUNNER_TEMP/simulator-sdk" --platform ios --simulator "$SIM" 2>&1 | tee "$RUNNER_TEMP/ios-diagnostics/consumer.log"
+
+      - name: Upload iOS simulator failure logs
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ios-simulator-failure
+          path: ${{ runner.temp }}/ios-diagnostics
+          retention-days: 7
+          if-no-files-found: ignore
 
   consumer-webgpu:
     name: Downloaded WebGPU SDK browser consumer

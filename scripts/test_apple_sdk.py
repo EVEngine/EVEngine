@@ -45,6 +45,7 @@ def main() -> None:
                         "--profile", os.environ["IOS_PROFILE_PATH"]]
             if args.device:
                 command += ["--device", args.device]
+        print("Packaging consumer app", flush=True)
         subprocess.run(command, check=True)
         app = root / "output/Consumer.app"
         if args.unsigned:
@@ -63,12 +64,15 @@ def main() -> None:
             launch = ["xcrun", "devicectl", "device", "process", "launch", "--console",
                       "--terminate-existing", "--device", args.device, os.environ["IOS_BUNDLE_ID"]]
         elif args.simulator:
+            print("Installing consumer app on simulator", flush=True)
             subprocess.run(["xcrun", "simctl", "install", args.simulator, str(app)], check=True)
             launch = ["xcrun", "simctl", "launch", "--console", "--terminate-running-process",
                       args.simulator, "com.evengine.consumer"]
         else:
             launch = [str(app / "Contents/MacOS/eve")]
-        with (root / "runtime.log").open("w", encoding="utf-8") as log:
+        print("Launching consumer app", flush=True)
+        runtime_log = Path(os.environ.get("EVE_APPLE_RUNTIME_LOG", root / "runtime.log"))
+        with runtime_log.open("w", encoding="utf-8") as log:
             environment = os.environ.copy()
             if args.simulator and "ALSOFT_DRIVERS" in environment:
                 # simctl forwards only SIMCTL_CHILD_* variables to the app.
@@ -78,7 +82,7 @@ def main() -> None:
             try:
                 deadline = time.monotonic() + 60
                 while time.monotonic() < deadline:
-                    text = (root / "runtime.log").read_text(encoding="utf-8", errors="replace")
+                    text = runtime_log.read_text(encoding="utf-8", errors="replace")
                     if "EVE_CI_GAME_OK" in text and "first present" in text:
                         time.sleep(2)
                         if process.poll() is not None:
