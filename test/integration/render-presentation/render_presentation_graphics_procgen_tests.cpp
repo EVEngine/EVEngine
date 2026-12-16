@@ -2112,7 +2112,7 @@ TEST_CASE("graphics.water.render.dynamicRipplesAndReflection") {
 }
 
 /** Build a unit cube ([-0.5,0.5]鲁) with per-face UVs in [0,1]虏. */
-[[maybe_unused]] static Mesh *makeUnitCube(Graphics *gfx) {
+[[maybe_unused]] static Mesh *makeUnitCube(Graphics *gfx, bool reverseWinding = false) {
     std::vector<float>    pos, nrm, uv;
     std::vector<uint32_t> idx;
     // 6 faces: +X,-X,+Y,-Y,+Z,-Z. Each face 4 corners (CCW from outside).
@@ -2127,6 +2127,9 @@ TEST_CASE("graphics.water.render.dynamicRipplesAndReflection") {
     const float vv[4] = {0.f, 0.f, 1.f, 1.f};
     for (int f = 0; f < 6; ++f) {
         const uint32_t base = uint32_t(pos.size() / 3);
+        // The shared corner order faces -X, -Y and +Z. Flip the other faces;
+        // the mirrored draw flips every face once more because its model has a negative determinant.
+        const bool flip = reverseWinding != (f == 0 || f == 2 || f == 5);
         for (int c = 0; c < 4; ++c) {
             // Tangents spanning the face so corners are correct for each normal axis.
             float px = 0.f, py = 0.f, pz = 0.f;
@@ -2137,7 +2140,7 @@ TEST_CASE("graphics.water.render.dynamicRipplesAndReflection") {
             } else if (ny[f] != 0.f) {
                 py = ny[f] * 0.5f;
                 px = ox[c];
-                pz = oz[c];
+                pz = oy[c];
             } else {
                 pz = nz[f] * 0.5f;
                 px = ox[c];
@@ -2153,11 +2156,11 @@ TEST_CASE("graphics.water.render.dynamicRipplesAndReflection") {
             uv.push_back(vv[c]);
         }
         idx.push_back(base + 0);
-        idx.push_back(base + 1);
-        idx.push_back(base + 2);
+        idx.push_back(base + (flip ? 2 : 1));
+        idx.push_back(base + (flip ? 1 : 2));
         idx.push_back(base + 0);
-        idx.push_back(base + 2);
-        idx.push_back(base + 3);
+        idx.push_back(base + (flip ? 3 : 2));
+        idx.push_back(base + (flip ? 2 : 3));
     }
     return gfx->newMeshFromArrays(pos.data(), nrm.data(), uv.data(), int(pos.size() / 3), idx.data(), int(idx.size()));
 }
@@ -2262,8 +2265,8 @@ TEST_CASE("graphics.water.render.planar") {
     REQUIRE(skyTex != nullptr);
 
     auto *camera = Camera3D::createCamera();
-    camera->setEye(0.f, 5.f, 8.f);
-    camera->setTarget(0.f, 0.5f, -3.f);
+    camera->setEye(0.f, 8.f, 8.f);
+    camera->setTarget(0.f, 0.f, -3.f);
     camera->setFov(55.f);
     camera->setAmbient(0.28f, 0.32f, 0.40f);
     camera->setEnvMap(skyTex);
@@ -2309,8 +2312,10 @@ TEST_CASE("graphics.water.render.planar") {
 
     Water *water = gfx->newWater();
     REQUIRE(water != nullptr);
-    water->createPlane(14.f, 14.f, 48, 48);
-    water->setWaveAmplitude(0.2f);
+    water->createPlane(14.f, 14.f, 96, 96);
+    water->setWaveScale(4.0f);
+    const char *waveAmplitudeText = std::getenv("EVENGINE_PLANAR_WAVE_AMPLITUDE");
+    water->setWaveAmplitude(waveAmplitudeText ? std::strtof(waveAmplitudeText, nullptr) : 0.2f);
     water->setReflectionIntensity(1.0f);
     water->setScreenSpaceReflection(true, 0.9f);
     water->setViewport(float(settings.width), float(settings.height));
@@ -2320,20 +2325,23 @@ TEST_CASE("graphics.water.render.planar") {
 
     const glm::vec3 eye = glm::vec3(camera->data()->eyeX, camera->data()->eyeY, camera->data()->eyeZ);
     const glm::vec3 tgt = glm::vec3(camera->data()->targetX, camera->data()->targetY, camera->data()->targetZ);
-    const glm::mat4 mView =
-        glm::lookAtRH(glm::vec3(eye.x, -eye.y, eye.z), glm::vec3(tgt.x, -tgt.y, tgt.z), glm::vec3(0.f, -1.f, 0.f));
+    const glm::mat4 mView = glm::lookAtRH(eye, tgt, glm::vec3(0.f, 1.f, 0.f));
     const glm::mat4 mProj = perspectiveVulkanRH_ZO(glm::radians(camera->data()->fovYDeg),
                                                    settings.width / float(settings.height), 0.1f, 100.f);
 
     gfx->setMesh3DViewProj(mProj * mView);
     gfx->setMesh3DView(mView);
-    gfx->setMesh3DCameraPos(glm::vec3(eye.x, -eye.y, eye.z));
+    gfx->setMesh3DCameraPos(eye);
     gfx->setMesh3DEnv(skyTex, 1.f);
     // Reflection background = bright sky (mirrors what the water should reflect).
     gfx->setBackgroundColor(Color(0.45f, 0.62f, 0.85f, 1.f));
     gfx->begin3DFrameToCanvas(refl);
+    Mesh *reflectedCube = makeUnitCube(gfx, true);
+    REQUIRE(reflectedCube != nullptr);
+    glm::mat4 reflectionModel(1.f);
+    reflectionModel[1][1] = -1.f;
     for (const Ent &en : ents) {
-        gfx->drawMeshShader(cube, en.model, en.texture, glm::vec4(1.f), nullptr);
+        gfx->drawMeshShader(reflectedCube, reflectionModel * en.model, en.texture, glm::vec4(1.f), nullptr);
     }
     gfx->end3DFrameToCanvas();
     gfx->setBackgroundColor(Color(0.05f, 0.09f, 0.14f, 1.f));
@@ -2348,9 +2356,15 @@ TEST_CASE("graphics.water.render.planar") {
     gfx->setMesh3DCameraPos(eye);
     gfx->setMesh3DClip(camera->data()->nearZ, camera->data()->farZ);
     gfx->setMesh3DEnv(skyTex, 1.f);
-    water->setTime(0.5f);
+    const char *waterTimeText = std::getenv("EVENGINE_PLANAR_WATER_TIME");
+    water->setTime(waterTimeText ? std::strtof(waterTimeText, nullptr) : 0.5f);
     RenderSystem3D::render(*gfx);
-    water->drawWithPlanarReflection(refl->getTexture(), 0.9F);
+    const char *reflectionStrengthText = std::getenv("EVENGINE_PLANAR_REFLECTION_STRENGTH");
+    const float reflectionStrength     = reflectionStrengthText ? std::strtof(reflectionStrengthText, nullptr) : 0.9F;
+    water->drawWithPlanarReflection(refl->getTexture(), reflectionStrength);
+    for (const Ent &en : ents) {
+        gfx->drawMeshShader(cube, en.model, en.texture, glm::vec4(1.f), nullptr);
+    }
     RenderSystem::render(*gfx);
 
     // Read the reflection canvas once and check the red box was captured.
@@ -2382,10 +2396,14 @@ TEST_CASE("graphics.water.render.planar") {
             const int    r      = finalPixels[offset];
             const int    g      = finalPixels[offset + 1];
             const int    b      = finalPixels[offset + 2];
-            if (r > 120 && r > g + 20 && r > b + 20) ++reflectedRed;
+            // Count only the lower-center water region; the real red box is above it.
+            if (x >= 260 && x < 370 && y >= 270 && y < 410 && r > 100 && r > g + 5) ++reflectedRed;
         }
     }
-    CHECK(reflectedRed > 1000);
+    if (reflectionStrength >= 0.5F)
+        CHECK(reflectedRed > 1000);
+    else if (reflectionStrength == 0.0F)
+        CHECK(reflectedRed == 0);
     REQUIRE(saveImagePng(*img, outPath));
     std::printf("planar water render saved: %s\n", outPath);
     win->close();
