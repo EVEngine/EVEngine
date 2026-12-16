@@ -2395,7 +2395,6 @@ TEST_CASE("graphics.water.render.planar") {
             const size_t offset = (size_t(y) * size_t(img->getWidth()) + size_t(x)) * 4;
             const int    r      = finalPixels[offset];
             const int    g      = finalPixels[offset + 1];
-            const int    b      = finalPixels[offset + 2];
             // Count only the lower-center water region; the real red box is above it.
             if (x >= 260 && x < 370 && y >= 270 && y < 410 && r > 100 && r > g + 5) ++reflectedRed;
         }
