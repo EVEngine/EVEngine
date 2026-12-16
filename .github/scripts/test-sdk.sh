@@ -83,9 +83,15 @@ if [ "$PLAT" = "android" ]; then
   # EVTestActivity is the unit-test host and is started explicitly (am start);
   # if it leaks back into the launcher slot the game never starts.
   MANIFEST="$TEMPLATE/app/src/main/AndroidManifest.xml"
-  if ! sed -n '/android:name="\.EVEngineActivity"/,/<\/activity>/p' "$MANIFEST" \
+  if ! sed -En '/android:name="(\.EVEngineActivity|\$\{evengineActivity\})"/,/<\/activity>/p' "$MANIFEST" \
        | grep -q 'android.intent.action.MAIN'; then
     fail "android template launcher must be EVEngineActivity (MAIN intent missing)"
+  fi
+  if grep -Fq 'android:name="${evengineActivity}"' "$MANIFEST"; then
+    if ! sed -n '/^[[:space:]]*defaultConfig {/,/^[[:space:]]*ndk {/p' "$TEMPLATE/app/build.gradle.kts" \
+         | grep -Fq 'manifestPlaceholders["evengineActivity"] = "com.evengine.example.EVEngineActivity"'; then
+      fail "android template default launcher must resolve to EVEngineActivity"
+    fi
   fi
   if sed -n '/android:name="\.EVTestActivity"/,/<\/activity>/p' "$MANIFEST" \
        | grep -q 'android.intent.action.MAIN'; then

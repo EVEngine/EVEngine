@@ -259,18 +259,25 @@ namespace eve::editor {
 
 EditorSession::EditorSession() : context_(this) {}
 
-IEditableTarget* EditorContext::target() const { return session_ ? session_->target() : nullptr; }
+IEditableTarget* EditorContext::target() const {
+    return session_ && !detachedTransactions_ ? session_->target() : nullptr;
+}
 
-EditorTransactions& EditorContext::transactions() const { return session_->transactions(); }
+EditorTransactions& EditorContext::transactions() const {
+    return detachedTransactions_ ? *detachedTransactions_ : session_->transactions();
+}
 
 bool EditorContext::execute(std::unique_ptr<IEditCommand> command) const {
-    return session_ && session_->execute(std::move(command));
+    return session_ && !detachedTransactions_ && session_->execute(std::move(command));
 }
 
 Result<void> EditorContext::executeChecked(std::unique_ptr<IEditCommand> command) const {
     if (!session_)
         return eve::editing::failed<void>(EditorStatus::Failed, RuleId("editor.context.missing-session"),
                                           "Editor context has no dispatching session");
+    if (detachedTransactions_)
+        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.context.detached-gesture"),
+                                          "The cancelled gesture no longer has an editing target");
     return session_->executeChecked(std::move(command));
 }
 
@@ -361,6 +368,12 @@ Result<void> EditorSession::bindTrackedTarget(IEditableTarget& target, std::weak
     return eve::editing::applied<void>();
 }
 
+void EditorSession::releaseTargetGesture() noexcept {
+    ++targetBindingSequence_;
+    if (capturedPointerId_ >= 0) pendingToolCancel_ = true;
+    capturedPointerId_ = -1;
+}
+
 Result<void> EditorSession::releaseTargetBinding() {
     const auto epoch = reserveTargetBindingEpoch();
     if (!epoch)
@@ -370,6 +383,7 @@ Result<void> EditorSession::releaseTargetBinding() {
         auto discarded = transactions_.rollbackTransaction();
         if (!discarded.ok()) return discarded;
     }
+    releaseTargetGesture();
     transactions_.clear();
     clearRetainedPlans();
     if (targetCoordinator_) targetCoordinator_->detach(*this);
@@ -398,6 +412,7 @@ Result<void> EditorSession::invalidateTrackedTarget(EditorTargetCoordinator& coo
 
 void EditorSession::coordinatorDestroyed(EditorTargetCoordinator& coordinator) noexcept {
     if (targetCoordinator_ != &coordinator) return;
+    releaseTargetGesture();
     try {
         transactions_.clear();
     } catch (...) {
@@ -745,14 +760,20 @@ bool EditorSession::activateTool(const std::string& id) {
 std::string EditorSession::activeToolId() const { return activeTool_ ? activeTool_->descriptor().id : std::string{}; }
 
 ToolResponse EditorSession::dispatchPointer(const EditorPointerEvent& event) {
+    cancelPendingToolGesture();
     if (!activeTool_) return ToolResponse::ignored();
     if (capturedPointerId_ >= 0 && event.pointerId != capturedPointerId_) {
         return ToolResponse::ignored();
     }
     IEditorTool* const  dispatchedTool = activeTool_;
     const std::uint64_t generation     = toolGeneration_;
+    const std::uint64_t binding        = targetBindingSequence_;
     ToolResponse        response       = dispatchedTool->pointerEvent(context_, event);
     if (activeTool_ != dispatchedTool || toolGeneration_ != generation) return {response.handled, false, false};
+    if (targetBindingSequence_ != binding) {
+        if (response.capturePointer && capturedPointerId_ < 0) pendingToolCancel_ = true;
+        return {response.handled, false, false};
+    }
     if (response.capturePointer && capturedPointerId_ < 0) capturedPointerId_ = event.pointerId;
     if (response.releasePointer && capturedPointerId_ == event.pointerId) capturedPointerId_ = -1;
     if (event.phase == EditorPointerEvent::Phase::Cancel && capturedPointerId_ == event.pointerId) {
@@ -762,10 +783,12 @@ ToolResponse EditorSession::dispatchPointer(const EditorPointerEvent& event) {
 }
 
 ToolResponse EditorSession::dispatchKey(const EditorKeyEvent& event) {
+    cancelPendingToolGesture();
     return activeTool_ ? activeTool_->keyEvent(context_, event) : ToolResponse::ignored();
 }
 
 void EditorSession::update(float dt) {
+    cancelPendingToolGesture();
     if (activeTool_) activeTool_->update(context_, dt);
     if (!documentService_ || activeDocument_.empty() || dt <= 0.f) return;
 
@@ -786,16 +809,34 @@ void EditorSession::update(float dt) {
 }
 
 void EditorSession::drawOverlay(IEditorOverlay& overlay) {
+    cancelPendingToolGesture();
     if (activeTool_) activeTool_->drawOverlay(context_, overlay);
 }
 
 void EditorSession::inspect(IEditorInspector& inspector) {
+    cancelPendingToolGesture();
     if (activeTool_) activeTool_->inspect(context_, inspector);
 }
 
 void EditorSession::cancelActiveTool() {
     capturedPointerId_ = -1;
-    if (activeTool_) activeTool_->cancel(context_);
+    ++toolGeneration_;
+    if (activeTool_) cancelToolGesture(*activeTool_);
+}
+
+void EditorSession::cancelPendingToolGesture() {
+    if (pendingToolCancel_) cancelActiveTool();
+}
+
+void EditorSession::cancelToolGesture(IEditorTool& tool) {
+    if (!std::exchange(pendingToolCancel_, false)) {
+        tool.cancel(context_);
+        return;
+    }
+    EditorTransactions detachedTransactions;
+    EditorContext      detachedContext(this);
+    detachedContext.detachedTransactions_ = &detachedTransactions;
+    tool.cancel(detachedContext);
 }
 
 void EditorSession::deactivateCurrent() {
@@ -807,7 +848,7 @@ void EditorSession::deactivateCurrent() {
 
     std::exception_ptr failure;
     try {
-        current->cancel(context_);
+        cancelToolGesture(*current);
     } catch (...) {
         failure = std::current_exception();
     }

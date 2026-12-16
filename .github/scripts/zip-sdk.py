@@ -32,6 +32,12 @@ def write_archive(root: pathlib.Path, dist_root: pathlib.Path, out: pathlib.Path
                     if name == ".DS_Store":
                         continue
                     path = pathlib.Path(dirpath) / name
+                    # CMake can stage directory links alongside license files.
+                    # They are not attribution and may point outside the SDK.
+                    if (relative_dir.startswith("share/eve/licenses/")
+                            and not name.startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE"))
+                            and path.is_symlink()):
+                        continue
                     # ZipFile.write follows file symlinks and preserves executable bits.
                     bundle.write(path, path.relative_to(dist_root).as_posix())
         candidate.replace(out)

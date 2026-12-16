@@ -47,14 +47,12 @@ eve_init = function() {
     local paintWorld = physics.newWorld3D(0.0, 0.0, 0.0, false);
     uvp.world = paintWorld;
     local body = paintWorld.newBody("static", 0.0, 0.0, 0.0);
-    local vertices = [], indices = [];
-    for (local vertex = 0; vertex < paintModel.getVertexCount(0); ++vertex)
-        for (local component = 0; component < 3; ++component)
-            vertices.push(paintModel.getVertexPosition(0, vertex, component));
-    for (local triangle = 0; triangle < paintModel.getFaceCount(0); ++triangle)
-        for (local corner = 0; corner < 3; ++corner)
-            indices.push(paintModel.getFaceVertexIndex(0, triangle, corner));
-    body.newTriangleMeshShape(vertices, indices);
+    local collider = physics.createModelCollider(body, paintModel, {mode = "staticMesh", scale = [1, 1, 1]});
+    if (!collider.ok) throw "create paint collider: " + collider.status.summary;
+    if (collider.value.getTriangleMeshTriangleCount() != 2)
+        throw "unexpected paint collider triangle count";
+    paintWorld.rayCast(-0.5, -0.5, 1.0, -0.5, -0.5, -1.0);
+    if (!paintWorld.hasRayHit()) throw "paint collider missed a front-face ray";
 
     uvp.paintHit = function(screenX, screenY) {
         paintCamera.screenToRay(screenX, screenY, gfx.getWidth().tofloat(), gfx.getHeight().tofloat());

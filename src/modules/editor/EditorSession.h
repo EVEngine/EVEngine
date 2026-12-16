@@ -86,6 +86,8 @@ public:
      *               When switching from owned to borrowed, the caller must independently retain its owner.
      * @throws std::runtime_error If identity lookup or pending preview rollback fails; the previous binding is
      * retained.
+     * A captured gesture is rolled back and released. Its tool receives cancellation
+     * before the next callback, with no target in its cancellation context.
      * @thread Owner-thread only. Tool callbacks are never invoked by this function.
      */
     void bindTarget(IEditableTarget& target);
@@ -232,6 +234,9 @@ private:
                                                        std::uint64_t generation);
     void coordinatorDestroyed(EditorTargetCoordinator& coordinator) noexcept;
     [[nodiscard]] Result<void> releaseTargetBinding();
+    void releaseTargetGesture() noexcept;
+    void cancelPendingToolGesture();
+    void cancelToolGesture(IEditorTool& tool);
     void deactivateCurrent();
 
     std::vector<IEditorTool*> tools_;
@@ -255,6 +260,8 @@ private:
     SessionId                 sessionId_;
     std::uint64_t             receiptSequence_ = 0;
     std::uint64_t             toolGeneration_  = 0;
+    std::uint64_t             targetBindingSequence_ = 0;
+    bool                      pendingToolCancel_     = false;
     struct RetainedPlan {
         CommandPlan plan;
         EditorValue payload;

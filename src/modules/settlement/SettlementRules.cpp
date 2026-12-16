@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cerrno>
 #include <cctype>
+#include <charconv>
 #include <cmath>
 #include <cstdlib>
 #include <limits>
@@ -127,18 +128,30 @@ eve::Result<std::vector<Token>> tokenize(const std::string& source, const std::s
             (value == '.' && offset + 1 < source.size() &&
              std::isdigit(static_cast<unsigned char>(source[offset + 1])))) {
             token.kind = TokenKind::Number;
+#if defined(_MSC_VER)
+            const char* begin  = source.data() + offset;
+            const char* end    = source.data() + source.size();
+            const bool  hex    = end - begin >= 2 && begin[0] == '0' && (begin[1] == 'x' || begin[1] == 'X');
+            auto        parsed = hex ? std::from_chars(begin + 2, end, token.number, std::chars_format::hex)
+                                     : std::from_chars(begin, end, token.number, std::chars_format::general);
+            if (hex && parsed.ec == std::errc::invalid_argument)
+                parsed = std::from_chars(begin, end, token.number, std::chars_format::general);
+            const auto length  = static_cast<std::size_t>(parsed.ptr - begin);
+            const bool invalid = parsed.ec != std::errc{};
+#else
             // Older Android and Apple libraries lack floating-point from_chars.
             // Keep strtod's input bounded by the condition's source limit.
             const std::string remaining(source.substr(offset));
             char*             end = nullptr;
             errno                 = 0;
             token.number          = std::strtod(remaining.c_str(), &end);
-            if (end == remaining.c_str() || !std::isfinite(token.number) ||
-                (errno == ERANGE && token.number == 0.0))
+            const auto length     = static_cast<std::size_t>(end - remaining.c_str());
+            const bool invalid    = length == 0 || (errno == ERANGE && token.number == 0.0);
+#endif
+            if (invalid || !std::isfinite(token.number))
                 return eve::Result<std::vector<Token>>::failure(
                     expressionDiagnostic(eve::DiagnosticCode::ParseError, "condition contains an invalid number", path,
                                          token, "finite Number"));
-            const auto length = static_cast<std::size_t>(end - remaining.c_str());
             offset += length;
             column += length;
             tokens.push_back(std::move(token));
