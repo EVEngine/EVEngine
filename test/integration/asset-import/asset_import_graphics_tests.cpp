@@ -842,11 +842,13 @@ TEST_CASE("editor.v2.disk_document_atomic_conflict_and_autosave") {
     const DocumentKey key{DocumentKind::Scene, AssetGuid("park-disk")};
     auto              opened = documents.open(key, "Park", "content://World/Park.evscene", versionValue(0));
     REQUIRE(opened.ok());
+    CHECK(opened.value().dirty());
     const DocumentId id = opened.value().id;
     REQUIRE(documents.edit(id, versionValue(1)).ok());
     const auto firstTicket = documents.requestSave(id);
     REQUIRE(firstTicket.ok());
     REQUIRE(documents.executeSave(firstTicket.value()).ok());
+    CHECK(!documents.snapshot(id).value().dirty());
 
     const std::filesystem::path path = store.resolve("content://World/Park.evscene");
     CHECK(std::filesystem::is_regular_file(path));
@@ -910,6 +912,81 @@ TEST_CASE("editor.v2.disk_document_atomic_conflict_and_autosave") {
 
     REQUIRE(documents.close(id).ok());
     std::filesystem::remove_all(root, ec);
+}
+
+TEST_CASE("editor.v2.save_ticket_preserves_document_and_captured_revision") {
+    MemoryAtomicDocumentStore store;
+    DocumentService           documents(&store);
+    const auto first  = documents.open({DocumentKind::Scene, AssetGuid("first")}, "First", "first", versionValue(1));
+    const auto second = documents.open({DocumentKind::Scene, AssetGuid("second")}, "Second", "second", versionValue(2));
+    REQUIRE(first.ok());
+    REQUIRE(second.ok());
+    const auto ticket = documents.requestSave(first.value().id);
+    REQUIRE(ticket.ok());
+
+    auto mismatched     = ticket.value();
+    mismatched.document = second.value().id;
+    CHECK(documents.executeSave(mismatched).code() == EditorStatus::Rejected);
+    CHECK(store.read("second").code() == EditorStatus::NotFound);
+    mismatched = ticket.value();
+    ++mismatched.capturedEditRevision;
+    CHECK(documents.executeSave(mismatched).code() == EditorStatus::Rejected);
+    CHECK(store.read("first").code() == EditorStatus::NotFound);
+
+    REQUIRE(documents.edit(first.value().id, versionValue(3)).ok());
+    const auto saved = documents.executeSave(ticket.value());
+    REQUIRE(saved.ok());
+    CHECK(saved.value().dirty());
+    CHECK(store.read("first").value().content == versionValue(1));
+}
+
+TEST_CASE("editor.v2.disk_document_overlapping_saves_conflict_and_retry") {
+    const auto              root = testRoot();
+    DiskAtomicDocumentStore first(root);
+    DiskAtomicDocumentStore second(root);
+    const std::string       uri             = "content://park.evscene";
+    EditorStatus            competingStatus = EditorStatus::Failed;
+    first.setBeforeReplaceHook([&](const std::filesystem::path &) {
+        competingStatus = second.compareAndSwap(uri, 0, "", versionValue(2)).code();
+        return true;
+    });
+
+    const auto saved = first.compareAndSwap(uri, 0, "", versionValue(1));
+    REQUIRE(saved.ok());
+    CHECK(competingStatus == EditorStatus::Conflict);
+    CHECK(second.compareAndSwap(uri, 0, "", versionValue(2)).code() == EditorStatus::Conflict);
+    REQUIRE(second.compareAndSwap(uri, saved.value().revision, saved.value().contentHash, versionValue(2)).ok());
+    CHECK(first.read(uri).value().content == versionValue(2));
+
+    std::error_code ec;
+    std::filesystem::remove_all(root, ec);
+}
+
+TEST_CASE("editor.v2.autosave_isolates_drafts_and_recovers_legacy_paths") {
+    MemoryAtomicDocumentStore store;
+    AutosaveService           autosave(&store, "park-project");
+    DocumentService           documents(&store);
+    const auto first  = documents.open({DocumentKind::Scene, AssetGuid("a.b")}, "First", "first", versionValue(1));
+    const auto second = documents.open({DocumentKind::Scene, AssetGuid("a_b")}, "Second", "second", versionValue(2));
+    REQUIRE(first.ok());
+    REQUIRE(second.ok());
+
+    EditorValue::Object legacy{{"schemaVersion", EditorValue(1)},
+                               {"document", EditorValue(first.value().id.value())},
+                               {"baseDiskHash", EditorValue("")},
+                               {"editRevision", EditorValue(1)},
+                               {"content", versionValue(9)}};
+    REQUIRE(store.compareAndSwap("autosave://park-project/document_a_b.draft", 0, "", EditorValue(legacy)).ok());
+    const auto recovered = autosave.readDraft(first.value().id);
+    REQUIRE(recovered.ok());
+    CHECK(recovered.value().content == versionValue(9));
+    CHECK(autosave.shouldOfferRecovery(recovered.value(), first.value()));
+    CHECK(!autosave.readDraft(second.value().id).ok());
+
+    REQUIRE(autosave.writeDraft(first.value(), versionValue(1)).ok());
+    REQUIRE(autosave.writeDraft(second.value(), versionValue(2)).ok());
+    CHECK(autosave.readDraft(first.value().id).value().content == versionValue(1));
+    CHECK(autosave.readDraft(second.value().id).value().content == versionValue(2));
 }
 }  // namespace test_editor_disk_asset_catalog_v2
 

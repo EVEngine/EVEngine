@@ -1993,18 +1993,20 @@ TEST_CASE("editor.actionTimeline.scriptPersistsDocumentAndReportsDirtyState") {
                                    root.generic_string() + R"(", "test.asset.reopened", "Reopened Action",
                 "content://Actions/Persistent.action", timelineAsset);
             reopenedLabel <- reopened.value.getTrackLabel(0);
+            reopenedDirty <- reopened.value.isDirty();
         )";
         vm.run(vm.compileSource(source.c_str()));
 
         CHECK(vm.find("opened").toTable().get<bool>("ok"));
         CHECK(vm.find("backed").toBool());
-        CHECK(!vm.find("initiallyDirty").toBool());
+        CHECK(vm.find("initiallyDirty").toBool());
         CHECK(vm.find("renameResult").toTable().get<bool>("ok"));
         CHECK(vm.find("dirtyAfterEdit").toBool());
         CHECK(vm.find("saveResult").toTable().get<bool>("ok"));
         CHECK(!vm.find("dirtyAfterSave").toBool());
         CHECK(vm.find("reopened").toTable().get<bool>("ok"));
         CHECK_EQ(vm.find("reopenedLabel").toString(), std::string("Gameplay Saved"));
+        CHECK(!vm.find("reopenedDirty").toBool());
 
         const std::string catalogSource = std::string(R"(
             catalogCreated <- module.createAssetCatalog(")") +

@@ -1692,6 +1692,10 @@ TEST_CASE("actionTimelineDocuments.openSaveReconcileAndProtectDirtyTabs") {
 
     REQUIRE(workspace.close(second.value(), eve::editor::ActionTimelineCloseMode::Discard).ok());
     CHECK_EQ(workspace.activeDocument(), first.value());
+    const auto unsavedClose = workspace.close(first.value(), eve::editor::ActionTimelineCloseMode::ProtectDirty);
+    CHECK_EQ(unsavedClose.code(), eve::editor::EditorStatus::Conflict);
+    CHECK_EQ(workspace.activeDocument(), first.value());
+    REQUIRE(workspace.save(first.value()).ok());
     REQUIRE(workspace.close(first.value(), eve::editor::ActionTimelineCloseMode::ProtectDirty).ok());
     CHECK(workspace.activeDocument().empty());
 }
