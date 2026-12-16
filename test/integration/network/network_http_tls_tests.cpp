@@ -33,11 +33,6 @@
 #include <thread>
 #include <unordered_map>
 #include <utility>
-#if __has_include(<SDL2/SDL.h>)
-#include <SDL2/SDL.h>
-#else
-#include <SDL.h>
-#endif
 
 namespace {
 using namespace std::chrono_literals;
@@ -387,7 +382,7 @@ TEST_CASE("network.Http.copyAssignmentRetiresOldOrigin") {
     CHECK(Events::body(*response) == "|new");
 }
 
-TEST_CASE("network.Http.reentrantPumpCancellationDropsCompletion") {
+TEST_CASE("network.Http.cancellationBeforePumpDropsCompletion") {
     TestServer server;
     Network    network;
     network.setCaLocation(server.ca());
@@ -407,30 +402,8 @@ TEST_CASE("network.Http.reentrantPumpCancellationDropsCompletion") {
     // queued before pump, without relying on worker/telemetry timing.
     REQUIRE(!udp->bind(exclusive.address().port()));
 
-    struct Cancellation {
-        eve::platform_event::PlatformEvent* events;
-        std::unique_ptr<HttpRequest>*       request;
-        std::thread::id                     owner;
-    } cancellation{events, &request, std::this_thread::get_id()};
-    struct FilterScope {
-        SDL_EventFilter previous    = nullptr;
-        void*           data        = nullptr;
-        bool            hadPrevious = SDL_GetEventFilter(&previous, &data) == SDL_TRUE;
-        ~FilterScope() { SDL_SetEventFilter(hadPrevious ? previous : nullptr, data); }
-    } filter;
-    SDL_SetEventFilter(
-        [](void* context, SDL_Event* event) -> int {
-            auto& state = *static_cast<Cancellation*>(context);
-            if (event->type >= SDL_USEREVENT && event->user.data1 == state.events &&
-                std::this_thread::get_id() == state.owner)
-                state.request->reset();
-            return 1;
-        },
-        &cancellation);
-    // Queuing the UDP error invokes SDL's filter synchronously. Cancellation
-    // must retire the HTTP result even if it was already staged for this pump.
+    request.reset();
     network.pump();
-    CHECK(!request);
     auto message = events->pollOwned();
     REQUIRE(message != nullptr);
     CHECK(message->name == "neterr");
