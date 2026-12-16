@@ -21,6 +21,11 @@ Examples::
 The ``web`` profile uses ``BUILD_PLATFORM=webgpu``. Native Dawn or an
 Emscripten toolchain must be supplied by the caller; the script does not hide
 that platform requirement behind a soft skip.
+
+``--build-type`` defaults to Debug. Use Release with
+``-DEVENGINE_ENABLE_ASSERTS=ON`` for MSVC ordinary-allocation contracts: Debug
+STL allocates iterator proxies inside noexcept default constructors. The whole
+profile and its dependency package must use the same configuration/ABI.
 """
 
 from __future__ import annotations
@@ -401,7 +406,7 @@ def cmake_configure_command(args: argparse.Namespace, profile: str) -> list[str]
         str(build_directory(Path(args.build_root), profile)),
         "-G",
         args.generator,
-        "-DCMAKE_BUILD_TYPE=Debug",
+        f"-DCMAKE_BUILD_TYPE={args.build_type}",
         f"-DBUILD_PLATFORM={platform}",
         "-DBUILD_TESTING=OFF",
         "-DEVENGINE_BUILD_DEMO=OFF",
@@ -524,6 +529,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="print commands without executing them")
     parser.add_argument("--build-root", default=str(ROOT / "build" / "profile-matrix"))
     parser.add_argument("--generator", default="Ninja")
+    parser.add_argument("--build-type", choices=("Debug", "Release"), default="Debug")
     parser.add_argument("--platform", help="override BUILD_PLATFORM (default: linux, webgpu for web)")
     parser.add_argument(
         "--cmake-command",

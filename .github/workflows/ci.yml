@@ -379,20 +379,21 @@ jobs:
           EVE="$PWD/build/win32-debug/src/engine/eve.exe" MIN_RUN_SECONDS=2 RUN_SECONDS=8 \
             cmake/with-msvc.cmd bash.exe scripts/smoke_examples.sh spawn-rpg-camp spawn-rpg-waves spawn-rts-reinforcements
 
-      - name: Build Windows OBJECT Debug Spawn profile
+      - name: Build Windows OBJECT Release Spawn profile with assertions
         timeout-minutes: 35
         env:
           PROFILE: spawn-rpg-only
           PROFILE_PLATFORM: win32
+          PROFILE_BUILD_TYPE: Release
           PROFILE_BUILD_ROOT: ${{ runner.temp }}/spawn-windows-object
           PROFILE_JOBS: 4
         run: |
-          # AUTO can use a published package on a cache miss. Reuse the actual
-          # host install, not the cache action's default source-install path.
-          prefix="$(sed -n 's/^EVENGINE_TP_INSTALL_PREFIX:INTERNAL=//p' build/win32-debug/CMakeCache.txt | tr -d '\r')"
-          test -n "$prefix"
-          prefix="$(cygpath -am "$prefix")"
-          bash .github/scripts/verify-third-party-cache.sh "$prefix" win32 Debug
+          # Debug STL allocates iterator proxies inside noexcept constructors.
+          # Ordinary-new fault injection therefore uses Release STL, with engine
+          # assertions kept on. Use matching canonical dependencies for the ABI.
+          prefix="$(cygpath -am "$RUNNER_TEMP/spawn-third-party-release")"
+          python3 scripts/third_party_package.py win32 --configuration Release --architecture x86_64 --prefix "$prefix"
+          bash .github/scripts/verify-third-party-cache.sh "$prefix" win32 Release
           # Match the host's compiler from the first configure. Changing it
           # after project() resets discovery and can select Git's link.exe.
           compiler="$(cygpath -am "$PWD/cmake/msvc-cl.cmd")"
@@ -400,26 +401,29 @@ jobs:
           test -f "$compiler"
           test -f "$linker"
           linker="$(cygpath -am "$linker")"
-          export PROFILE_CMAKE_COMMAND="cmake.exe -DEVENGINE_MODULE_LINKAGE=OBJECT -DEVENGINE_ENABLE_STRICT_WARNINGS=ON -DEVENGINE_COMPILER_CACHE=SCCACHE \
+          export PROFILE_CMAKE_COMMAND="cmake.exe -DEVENGINE_MODULE_LINKAGE=OBJECT -DEVENGINE_ENABLE_ASSERTS=ON -DEVENGINE_ENABLE_STRICT_WARNINGS=ON -DEVENGINE_COMPILER_CACHE=SCCACHE \
             '-DCMAKE_C_COMPILER=$compiler' '-DCMAKE_CXX_COMPILER=$compiler' '-DCMAKE_LINKER=$linker' \
             '-DEVENGINE_THIRD_PARTY_BINARY_DIR=$prefix' -DEVENGINE_DOWNLOAD_CLASSIC_SCENES=OFF -DEVENGINE_DOWNLOAD_SPINE_MODELS=OFF -DEVENGINE_DOWNLOAD_SKINNED_CHARACTER=OFF"
           cmake/with-msvc.cmd make.exe profile/configure
           grep -q '^EVENGINE_MODULE_LINKAGE:STRING=OBJECT' "$PROFILE_BUILD_ROOT/$PROFILE/CMakeCache.txt"
+          grep -q '^CMAKE_BUILD_TYPE:STRING=Release' "$PROFILE_BUILD_ROOT/$PROFILE/CMakeCache.txt"
+          grep -q '^EVENGINE_ENABLE_ASSERTS:BOOL=ON' "$PROFILE_BUILD_ROOT/$PROFILE/CMakeCache.txt"
           cmake/with-msvc.cmd make.exe profile/build
 
-      - name: Run Windows OBJECT Debug Spawn profile
+      - name: Run Windows OBJECT Release Spawn profile with assertions
         timeout-minutes: 10
         env:
           PROFILE: spawn-rpg-only
           PROFILE_PLATFORM: win32
+          PROFILE_BUILD_TYPE: Release
           PROFILE_BUILD_ROOT: ${{ runner.temp }}/spawn-windows-object
         run: cmake/with-msvc.cmd make.exe profile/smoke
 
-      - name: Upload Windows OBJECT Debug Spawn profile evidence
+      - name: Upload Windows OBJECT Release Spawn profile evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: spawn-contracts-windows-object-debug
+          name: spawn-contracts-windows-object-release-asserts
           path: |
             ${{ runner.temp }}/spawn-windows-object/spawn-rpg-only/CMakeCache.txt
             ${{ runner.temp }}/spawn-windows-object/spawn-rpg-only/profile/spawn/Testing/Temporary/*.log

@@ -52,13 +52,12 @@ class ThirdPartyCacheTests(unittest.TestCase):
         subprocess.run(["python3", "-c", textwrap.dedent(script)], env=env, check=True)
         return dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
 
-    def test_windows_object_profile_reuses_verified_host_prefix(self):
+    def test_windows_object_profile_uses_verified_release_abi_with_assertions(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-        step = workflow.split("      - name: Build Windows OBJECT Debug Spawn profile\n", 1)[1]
+        step = workflow.split("      - name: Build Windows OBJECT Release Spawn profile with assertions\n", 1)[1]
+        self.assertIn("PROFILE_BUILD_TYPE: Release", step.split("        run:", 1)[0])
         script = textwrap.dedent(step.split("        run: |\n", 1)[1].split("      - name:", 1)[0])
         selection = script.split("cmake/with-msvc.cmd make.exe profile/configure", 1)[0]
-        selection = selection.replace("${{ steps.third-party-cache.outputs.prefix }}",
-                                      "build/third-party-binary/win32-debug")
         scripts = self.root / ".github/scripts"
         scripts.mkdir(parents=True)
         shutil.copyfile(VERIFY, scripts / VERIFY.name)
@@ -72,20 +71,24 @@ class ThirdPartyCacheTests(unittest.TestCase):
         cache = self.root / "build/win32-debug/CMakeCache.txt"
         cache.parent.mkdir(parents=True)
         pin = (ROOT / "cmake/third_party_pin.cmake").read_text(encoding="utf-8").split('"')[1]
-        for route in ("source install with spaces", "published package with spaces"):
+        for route in ("runner-temp", "runner temp with spaces"):
             with self.subTest(route=route):
-                prefix = self.root / route
+                runner_temp = self.root / route
+                prefix = runner_temp / "spawn-third-party-release"
                 (prefix / "include").mkdir(parents=True)
                 (prefix / "lib").mkdir()
                 stamp = prefix / "third-party-version.txt"
-                stamp.write_text(f"platform=win32\nbuild_type=Debug\naggregate={pin}\ndirty=0\n", encoding="utf-8")
+                stamp.write_text(f"platform=win32\nbuild_type=Release\naggregate={pin}\ndirty=0\n", encoding="utf-8")
                 cache.write_text(
                     f"EVENGINE_TP_INSTALL_PREFIX:INTERNAL={prefix.as_posix()}\r\n"
                     f"CMAKE_LINKER:FILEPATH={linker.as_posix()}\r\n", encoding="utf-8")
-                # Only path spelling is mocked; the real verifier checks the selected install.
-                probe = ('cygpath() { printf "%s\\n" "$2"; }\n' + selection
+                # Stub acquisition only; the real verifier checks the matching ABI and pin.
+                probe = ('cygpath() { printf "%s\\n" "$2"; }\n'
+                         'python3() { test "$*" = "scripts/third_party_package.py win32 --configuration Release --architecture x86_64 --prefix $RUNNER_TEMP/spawn-third-party-release"; }\n'
+                         + selection
                          + '\nprintf "SELECTED=%s\\nCOMMAND=%s\\n" "$prefix" "$PROFILE_CMAKE_COMMAND"\n')
                 result = subprocess.run([self.bash, "-euc", probe], cwd=self.root,
+                                        env={**os.environ, "RUNNER_TEMP": str(runner_temp)},
                                         capture_output=True, text=True, encoding="utf-8", check=False)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn(f"SELECTED={prefix.as_posix()}", result.stdout)
@@ -94,7 +97,7 @@ class ThirdPartyCacheTests(unittest.TestCase):
                 # command parser: MSVC paths contain spaces on hosted runners.
                 recipe = subprocess.run(
                     ["make", "--no-print-directory", "-n", "profile/configure"], cwd=ROOT,
-                    env={**os.environ, "PROFILE_CMAKE_COMMAND": configured_command},
+                    env={**os.environ, "PROFILE_CMAKE_COMMAND": configured_command, "PROFILE_BUILD_TYPE": "Release"},
                     capture_output=True, text=True, encoding="utf-8", check=False)
                 self.assertEqual(recipe.returncode, 0, recipe.stderr)
                 captured = subprocess.run(
@@ -102,18 +105,23 @@ class ThirdPartyCacheTests(unittest.TestCase):
                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False)
                 self.assertEqual(captured.returncode, 0, captured.stderr)
                 arguments = captured.stdout.split("\0")
+                self.assertEqual(arguments[arguments.index("--build-type") + 1], "Release")
                 command = shlex.split(arguments[arguments.index("--cmake-command") + 1])
                 self.assertIn(f"-DCMAKE_C_COMPILER={compiler.resolve().as_posix()}", command)
                 self.assertIn(f"-DCMAKE_CXX_COMPILER={compiler.resolve().as_posix()}", command)
                 self.assertIn(f"-DCMAKE_LINKER={linker.as_posix()}", command)
                 self.assertIn(f"-DEVENGINE_THIRD_PARTY_BINARY_DIR={prefix.as_posix()}", command)
-                stamp.write_text(f"platform=win32\nbuild_type=Release\naggregate={pin}\ndirty=0\n", encoding="utf-8")
-                rejected = subprocess.run([self.bash, "-euc", probe], cwd=self.root,
-                                          capture_output=True, text=True, encoding="utf-8", check=False)
-                self.assertNotEqual(rejected.returncode, 0, "Release ABI must not satisfy Debug profile")
+                self.assertIn("-DEVENGINE_ENABLE_ASSERTS=ON", command)
+                self.assertIn("-DEVENGINE_ENABLE_STRICT_WARNINGS=ON", command)
                 stamp.write_text(f"platform=win32\nbuild_type=Debug\naggregate={pin}\ndirty=0\n", encoding="utf-8")
+                rejected = subprocess.run([self.bash, "-euc", probe], cwd=self.root,
+                                          env={**os.environ, "RUNNER_TEMP": str(runner_temp)},
+                                          capture_output=True, text=True, encoding="utf-8", check=False)
+                self.assertNotEqual(rejected.returncode, 0, "Debug ABI must not satisfy Release profile")
+                stamp.write_text(f"platform=win32\nbuild_type=Release\naggregate={pin}\ndirty=0\n", encoding="utf-8")
                 linker.unlink()
                 missing_linker = subprocess.run([self.bash, "-euc", probe], cwd=self.root,
+                                               env={**os.environ, "RUNNER_TEMP": str(runner_temp)},
                                                capture_output=True, text=True, encoding="utf-8", check=False)
                 self.assertNotEqual(missing_linker.returncode, 0, "Missing MSVC linker must fail closed")
                 linker.write_text("linker fixture", encoding="utf-8")

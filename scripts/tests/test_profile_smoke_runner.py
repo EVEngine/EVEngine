@@ -15,6 +15,12 @@ import profile_matrix  # noqa: E402
 
 
 class ProfileSmokeRunnerTests(unittest.TestCase):
+    def test_build_type_defaults_to_debug_and_accepts_release(self):
+        for option, expected in (([], "Debug"), (["--build-type", "Release"], "Release")):
+            with self.subTest(expected=expected), mock.patch.object(profile_matrix, "run_command") as run:
+                self.assertEqual(profile_matrix.main(["--profile", "spawn-rpg-only", "--configure", *option]), 0)
+                self.assertIn(f"-DCMAKE_BUILD_TYPE={expected}", run.call_args.args[0])
+
     def make_binary(self, directory, name):
         path = directory / name
         path.write_text("fixture", encoding="utf-8")
