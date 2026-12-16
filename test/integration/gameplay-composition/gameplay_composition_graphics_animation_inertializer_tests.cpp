@@ -4913,6 +4913,7 @@ TEST_CASE("demo.generatedPcmCanBeCollectedDuringSourceLifetime") {
     eve::ModuleManager::expose(vm);
     vm.addFunc("retainSource", [&](eve::sound::SoundData* pcm) { retained.reset(audio->newSource(pcm)); });
     vm.run(vm.compileSource(R"(
+        soundModule <- eve.Sound();
         demoPcm <- eve.Demo().newSound("music");
         pcmWeak <- demoPcm.weakref();
         retainSource(demoPcm);
