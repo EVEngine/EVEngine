@@ -1260,7 +1260,6 @@ jobs:
 
       - name: Collect simulator termination evidence
         if: failure() && env.SIM != ''
-        continue-on-error: true
         timeout-minutes: 2
         run: |
           dest="$RUNNER_TEMP/ios-diagnostics"
