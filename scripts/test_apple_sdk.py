@@ -80,7 +80,8 @@ def main() -> None:
             process = subprocess.Popen(launch, cwd=root, stdout=log, stderr=log, env=environment)
             startup_verified = False
             try:
-                deadline = time.monotonic() + 60
+                # simctl --console includes simulator service latency before the app starts.
+                deadline = time.monotonic() + (300 if args.simulator else 60)
                 while time.monotonic() < deadline:
                     text = runtime_log.read_text(encoding="utf-8", errors="replace")
                     if "EVE_CI_GAME_OK" in text and "first present" in text:
