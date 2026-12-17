@@ -4,13 +4,13 @@ torchvision
 diffusers==0.43.0
 accelerate==1.16.0
 xformers>=0.0.36
-transformers==5.26.0
+transformers==5.27.1
 safetensors
 einops
 numpy==2.5.5
 opencv-python
 pillow
-huggingface-hub>=2.6.0
+huggingface-hub>=2.7.0
 fastapi
 uvicorn[standard]
 python-multipart
