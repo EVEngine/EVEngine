@@ -1258,6 +1258,21 @@ jobs:
           EVE_APPLE_RUNTIME_LOG="$RUNNER_TEMP/ios-diagnostics/runtime.log" python3 -u scripts/test_apple_sdk.py "$RUNNER_TEMP/host-sdk/eve-sdk/macosx-arm64" \
             "$RUNNER_TEMP/simulator-sdk" --platform ios --simulator "$SIM" 2>&1 | tee "$RUNNER_TEMP/ios-diagnostics/consumer.log"
 
+      - name: Collect simulator termination evidence
+        if: failure() && env.SIM != ''
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          dest="$RUNNER_TEMP/ios-diagnostics"
+          for reports in "$HOME/Library/Logs/DiagnosticReports" "$HOME/Library/Developer/CoreSimulator/Devices/$SIM/data/Library/Logs/CrashReporter"; do
+            if [ -d "$reports" ]; then
+              find "$reports" -type f -name 'eve*.ips' -mmin -20 -exec cp {} "$dest/" \;
+            fi
+          done
+          xcrun simctl spawn "$SIM" log show --last 10m --info --style compact \
+            --predicate 'eventMessage CONTAINS[c] "com.evengine.consumer" OR process == "eve"' \
+            > "$dest/termination.log"
+
       - name: Upload iOS simulator failure logs
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
