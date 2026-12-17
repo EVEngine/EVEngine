@@ -1245,7 +1245,14 @@ jobs:
           xcrun simctl list devices available
           unzip -q host-sdk-archive/*.zip -d "$RUNNER_TEMP/host-sdk"
           chmod +x "$RUNNER_TEMP/host-sdk/eve-sdk/macosx-arm64/bin/eve"
-          SIM="$(xcrun simctl list devices available | sed -n 's/.*(\([0-9A-Fa-f-]\{36\}\)).*/\1/p' | head -1)"
+          SIM="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          prefix = "com.apple.CoreSimulator.SimRuntime.iOS-"
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = sorted((r for r in devices if r.startswith(prefix)),
+                            key=lambda r: tuple(map(int, r[len(prefix):].split("-"))), reverse=True)
+          print(next((d["udid"] for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")), ""))
+          ')"
           [ -n "$SIM" ] || { echo "ERROR: no simulator available"; exit 1; }
           if ! xcrun simctl list devices booted | grep -q "$SIM"; then xcrun simctl boot "$SIM"; fi
           xcrun simctl bootstatus "$SIM" -b
