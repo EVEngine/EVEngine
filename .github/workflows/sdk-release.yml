@@ -1270,14 +1270,17 @@ jobs:
         timeout-minutes: 2
         run: |
           dest="$RUNNER_TEMP/ios-diagnostics"
-          for reports in "$HOME/Library/Logs/DiagnosticReports" "$HOME/Library/Developer/CoreSimulator/Devices/$SIM/data/Library/Logs/CrashReporter"; do
+          for reports in "/Library/Logs/DiagnosticReports" "$HOME/Library/Logs/DiagnosticReports" "$HOME/Library/Developer/CoreSimulator/Devices/$SIM/data/Library/Logs/CrashReporter"; do
             if [ -d "$reports" ]; then
-              find "$reports" -type f -name 'eve*.ips' -mmin -20 -exec cp {} "$dest/" \;
+              find "$reports" -type f \( -name 'eve*.ips' -o -iname '*SimMetalHost*.ips' \) -mmin -20 -exec cp {} "$dest/" \;
             fi
           done
           xcrun simctl spawn "$SIM" log show --last 10m --info --style compact \
             --predicate 'eventMessage CONTAINS[c] "com.evengine.consumer" OR process == "eve"' \
             > "$dest/termination.log"
+          /usr/bin/log show --last 10m --info --style compact \
+            --predicate 'process CONTAINS[c] "SimMetalHost" OR eventMessage CONTAINS[c] "SimMetalHost"' \
+            > "$dest/metal-host.log"
 
       - name: Upload iOS simulator failure logs
         if: failure()
