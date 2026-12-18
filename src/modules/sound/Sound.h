@@ -46,6 +46,20 @@ public:
      * @throws eve::Exception when the file cannot be read or decoded.
      */
     SoundData *newSoundDataFromFile(std::string path);
+    /**
+     * @brief Schedule VFS read and decoding into the shared SoundData cache.
+     * @param path Plain audio file path, without resource parameters.
+     * @return True for accepted, pending or cached requests. False when no worker is
+     * available, on web, for unsupported paths or if submission fails. Never decodes inline.
+     * @thread Game thread. Repeating a pending request does not start a second decode.
+     */
+    [[nodiscard]] bool requestSoundData(std::string path);
+    /**
+     * @brief Poll without reading a file or waiting for a worker.
+     * @return "pending", "ready" or "unavailable" (not requested, failed or evicted).
+     * @thread Game thread. Use newSoundDataFromFile on ready to borrow the cached PCM.
+     */
+    [[nodiscard]] std::string soundDataStatus(std::string path);
     /** @brief Creates an empty PCM buffer (e.g. for synthesis). */
     SoundData *newSoundDataEmpty(int samples, int rate, int bitDepth, int channels);
 };
