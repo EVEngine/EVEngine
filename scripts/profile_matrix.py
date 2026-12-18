@@ -174,6 +174,14 @@ def contracts() -> list[ModuleContract]:
 def resolve(profile: str, declared: list[ModuleContract] | None = None) -> tuple[list[str], list[str]]:
     modules = contracts() if declared is None else declared
     by_name = {module.name: module for module in modules}
+    default_disabled = {
+        name.lower()
+        for path in manifest.manifest_files()
+        for name in re.findall(
+            r"(?im)^\s*set\(\s*EVENGINE_MODULE_(\w+)\s+OFF\s+CACHE\s+BOOL\b",
+            path.read_text(encoding="utf-8"),
+        )
+    }
     if profile in CORE_SEEDS:
         wanted = list(CORE_SEEDS[profile])
     else:
@@ -187,7 +195,7 @@ def resolve(profile: str, declared: list[ModuleContract] | None = None) -> tuple
                 enabled = True
             if profile in RUNTIME_ONLY and is_editor_module(module.name):
                 enabled = False
-            if enabled:
+            if enabled and module.name not in default_disabled:
                 wanted.append(module.name)
 
     pending = list(wanted)
@@ -198,6 +206,8 @@ def resolve(profile: str, declared: list[ModuleContract] | None = None) -> tuple
         for dependency in by_name[name].deps:
             if dependency not in by_name:
                 raise ValueError(f"module {name} depends on undeclared {dependency}")
+            if dependency in default_disabled:
+                raise ValueError(f"module {name} requires disabled module {dependency}")
             if dependency not in wanted:
                 wanted.append(dependency)
                 pending.append(dependency)
