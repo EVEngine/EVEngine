@@ -768,11 +768,12 @@ ToolResponse EditorSession::dispatchPointer(const EditorPointerEvent& event) {
     IEditorTool* const  dispatchedTool = activeTool_;
     const std::uint64_t generation     = toolGeneration_;
     const std::uint64_t binding        = targetBindingSequence_;
+    const bool          wasCaptured    = capturedPointerId_ == event.pointerId && capturedPointerId_ >= 0;
     ToolResponse        response       = dispatchedTool->pointerEvent(context_, event);
     if (activeTool_ != dispatchedTool || toolGeneration_ != generation) return {response.handled, false, false};
     if (targetBindingSequence_ != binding) {
         if (response.capturePointer && capturedPointerId_ < 0) pendingToolCancel_ = true;
-        return {response.handled, false, false};
+        return {response.handled, false, wasCaptured && capturedPointerId_ < 0};
     }
     if (response.capturePointer && capturedPointerId_ < 0) capturedPointerId_ = event.pointerId;
     if (response.releasePointer && capturedPointerId_ == event.pointerId) capturedPointerId_ = -1;
