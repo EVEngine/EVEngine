@@ -184,6 +184,13 @@ if(_has_spritestack_model_bridge AND NOT _has_model3d_for_spritestack)
   list(APPEND EVENGINE_EXCLUDED_MODULE_FILES SpriteStackModel.cpp SpriteStackRuntime.cpp)
 endif()
 
+# House layout generation stays portable when its model-instantiation bridge is trimmed.
+eve_module_enabled(procgen _has_procgen_model_bridge)
+eve_module_enabled(model3d _has_model3d_for_procgen)
+if(_has_procgen_model_bridge AND NOT _has_model3d_for_procgen)
+  list(APPEND EVENGINE_EXCLUDED_MODULE_FILES HouseLayoutModelImport.cpp)
+endif()
+
 # Assimp/ModelData import for skeletons, clips, skins and lattices. Fixture text
 # import and all pose/skin runtime stay compiled without model3d.
 eve_module_enabled(model3d _has_model3d_for_animation)
@@ -303,6 +310,10 @@ endif()
 
 if(TARGET EVSpriteStack AND _has_spritestack_model_bridge AND _has_model3d_for_spritestack)
   target_compile_definitions(EVSpriteStack PRIVATE EVE_SPRITESTACK_MODEL3D=1)
+endif()
+
+if(TARGET EVProcgen AND _has_procgen_model_bridge AND _has_model3d_for_procgen)
+  target_compile_definitions(EVProcgen PRIVATE EVE_PROCGEN_HAS_MODEL3D=1)
 endif()
 
 if(TARGET EVAnimation AND _has_animation_model_bridge AND _has_model3d_for_animation)

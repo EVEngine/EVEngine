@@ -67,7 +67,8 @@ public:
     [[nodiscard]] eve::Result<void> writeComponentPoints(procgen::PointSet &out) const;
     /**
      * @brief 把布局实例化为场景中的 Renderable3D ECS 实体。
-     * @return Generation-checked ECS handles; the graphics ECS world owns the entities.
+     * @return Generation-checked handles to entities owned by the graphics ECS world,
+     *         or Unsupported when model3d is trimmed.
      * @remarks Callers must resolve handles before use and must not retain resolved pointers
      *          across world mutation. Failure leaves no partially-created entities.
      */

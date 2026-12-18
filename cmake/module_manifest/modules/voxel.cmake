@@ -3,12 +3,11 @@
 # ---------------------------------------------------------------------------
 
 # L5 -- voxel
-# WebGPU face instances live in graphics/webgpu/GraphicsVoxel.cpp, but the
-# public VoxelWorld API embeds procgen::TerrainStreamingCache / TerrainSampler.
-# Soft-dep + web membership wait on that API split (procgen still pulls map).
+# WebGPU face instances live in graphics/webgpu/GraphicsVoxel.cpp.
+# Terrain streaming and sampling use the required procgen module.
 eve_declare_module(NAME voxel LAYER 5 SCRIPT Voxel
                    DEPS graphics procgen thread
-                   GROUP 3d)
+                   GROUP 3d web)
 
 # L6 -- voxel
 eve_declare_module(NAME voxel_editing LAYER 6
