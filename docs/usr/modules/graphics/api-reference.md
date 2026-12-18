@@ -251,6 +251,10 @@
 - `sendVec3(name: string, x: float, y: float, z: float)` → `void`；[绑定实现 L400](../../../../src/modules/graphics/Graphics.cpp#L400)。
 - `sendVec4(name: string, x: float, y: float, z: float, w: float)` → `void`；[绑定实现 L401](../../../../src/modules/graphics/Graphics.cpp#L401)。
 
+## VegetationRuntime
+
+- `restoreField(document: dynamic)` → `dynamic`；[绑定实现 L85](../../../../src/modules/graphics/VegetationRuntimeBindings.cpp#L85)。
+
 ## Volumetric
 
 - `applyFogTo(gfx: Graphics, linearDepth: Texture, dest: Canvas)` → `void`；[绑定实现 L914](../../../../src/modules/graphics/Graphics.cpp#L914)。
