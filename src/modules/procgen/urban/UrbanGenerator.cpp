@@ -48,7 +48,9 @@ struct EdgeKey {
 };
 
 struct EdgeKeyHash {
-    size_t operator()(const EdgeKey& k) const { return (size_t(uint32_t(k.a)) << 32) ^ size_t(uint32_t(k.b)); }
+    size_t operator()(const EdgeKey& k) const {
+        return std::hash<std::uint64_t>{}((std::uint64_t(std::uint32_t(k.a)) << 32) | std::uint32_t(k.b));
+    }
 };
 
 EdgeKey makeKey(int a, int b) {
