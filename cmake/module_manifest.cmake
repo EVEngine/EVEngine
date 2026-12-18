@@ -40,6 +40,7 @@ set(EVE_TP_ORDER
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/core_foundation.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/platform_resources.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/input_playback.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/modules/video.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/module_manifest/rendering_hub.cmake)
 # Host-owned declaration fragments (ordered by first appearance in the former
 # rendering_simulation.cmake + orchestration.cmake). Do not GLOB.
