@@ -101,8 +101,13 @@ float FootIKSolver::pelvisOffset(const Leg& leg,const AnimPose& pose) const {
 }
 void FootIKSolver::solve(const Leg& leg,AnimPose& pose,float rotationWeight) const {
     if(!leg.configured||leg.smooth.weight<=1e-4f)return;
-    pose.solveTwoBoneIK(skeleton_,leg.hip,leg.knee,leg.foot,leg.smooth.x,
-                        leg.smooth.y+leg.soleOffset,leg.smooth.z,leg.smooth.weight);
+    AnimIKGoal goal;
+    goal.x              = leg.smooth.x;
+    goal.y              = leg.smooth.y + leg.soleOffset;
+    goal.z              = leg.smooth.z;
+    goal.positionWeight = leg.smooth.weight;
+    const auto status   = pose.solveTwoBoneIKGoal(*skeleton_, leg.hip, leg.knee, leg.foot, goal, {});
+    if (status == AnimIKStatus::InvalidInput) throw Exception("FootIKSolver.solve: invalid leg or ground goal");
     pose.computeWorld(skeleton_);
     const auto& foot=pose.world(leg.foot);
     pose.aimBone(skeleton_,leg.foot,foot.px+leg.smooth.nx,foot.py+leg.smooth.ny,

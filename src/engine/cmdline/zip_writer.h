@@ -6,6 +6,7 @@
  * using zlib's raw deflate. The output is a standard ZIP readable by PhysFS.
  */
 
+#include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -243,6 +244,14 @@ private:
     std::filesystem::recursive_directory_iterator end;
     for (; it != end; it.increment(ec)) {
         if (ec) { ec.clear(); continue; }
+        const auto relative = it->path().lexically_relative(gameDir);
+        // Project plugin state is local tooling data, never game content. The
+        // engine's generated .eve/script-modules.manifest is added separately.
+        if (!relative.empty() && *relative.begin() == ".eve") {
+            if (it->is_directory()) it.disable_recursion_pending();
+            continue;
+        }
+        if (relative == "eve-project.json" || relative == "eve-plugins.lock" || relative == "steam_appid.txt") continue;
         if (!it->is_regular_file()) continue;
         if (!outAbs.empty()) {
             std::error_code aec;
@@ -252,26 +261,30 @@ private:
         files.push_back(it->path());
     }
 
-        for (const auto& file : files) {
-            std::string rel = std::filesystem::relative(file, gameDir, ec).generic_string();
-            if (rel.empty()) continue;
-            // Always use '/' inside the archive.
-            for (char& c : rel) if (c == '\\') c = '/';
+    std::sort(files.begin(), files.end(), [&](const auto& left, const auto& right) {
+        return left.lexically_relative(gameDir).generic_string() < right.lexically_relative(gameDir).generic_string();
+    });
+    for (const auto& file : files) {
+        std::string rel = std::filesystem::relative(file, gameDir, ec).generic_string();
+        if (rel.empty()) continue;
+        // Always use '/' inside the archive.
+        for (char& c : rel)
+            if (c == '\\') c = '/';
 
-            /** @brief In. */
-            std::ifstream in(file, std::ios::binary);
-            if (!in) continue;
-            in.seekg(0, std::ios::end);
-            const auto size = static_cast<size_t>(in.tellg());
-            in.seekg(0, std::ios::beg);
+        /** @brief In. */
+        std::ifstream in(file, std::ios::binary);
+        if (!in) continue;
+        in.seekg(0, std::ios::end);
+        const auto size = static_cast<size_t>(in.tellg());
+        in.seekg(0, std::ios::beg);
 
-            /** @brief Buf. */
-            std::vector<char> buf(size);
-            if (size > 0) in.read(buf.data(), static_cast<std::streamsize>(size));
-            if (!in && size > 0) continue;
+        // One owning buffer per file, released before the next archive entry.
+        auto buf = std::vector<char>(size);
+        if (size > 0) in.read(buf.data(), static_cast<std::streamsize>(size));
+        if (!in && size > 0) continue;
 
-            if (!writer.addFile(rel, buf.data(), buf.size())) return false;
-        }
+        if (!writer.addFile(rel, buf.data(), buf.size())) return false;
+    }
 
         for (const auto& [name, contents] : generatedEntries) {
             if (name.empty() || name.front() == '/' || name.find("..") != std::string::npos) return false;

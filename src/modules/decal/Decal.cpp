@@ -1,8 +1,10 @@
 #include "decal/Decal.h"
 
 #include "common/Exception.h"
+#include "common/SquirrelBinding.h"
 #include "decal/ProceduralDecal.h"
 #include "graphics/Graphics.h"
+#include "graphics/Mesh.h"
 #include "graphics/RenderControl.h"
 #include "graphics/RenderSystem3D.h"
 #include "graphics/Texture.h"
@@ -37,10 +39,10 @@ Module_IMPL(Decal, new Decal());
 
 Decal::Decal() : proceduralBakeCache_(std::make_unique<ProceduralBakeCache>()) {
     registerDecalCapabilities();
-    graphics::RenderSystem3D::addDecalExtraDrawer(
+    graphics::RenderSystem3D::addTargetedDecalDrawer(
         [](graphics::Graphics &gfx, const graphics::Camera3D::Data &cam,
-           const glm::mat4 &viewProj, float aspect) {
-            DecalManager::inst().drawAll(gfx, cam.eyeX, cam.eyeY, cam.eyeZ, viewProj, aspect);
+           const glm::mat4 &viewProj, float aspect, const graphics::RenderSystem3D::DecalReceiverLookup& receiverFor) {
+            DecalManager::inst().drawAll(gfx, cam.eyeX, cam.eyeY, cam.eyeZ, viewProj, aspect, receiverFor);
         });
 }
 
@@ -167,6 +169,21 @@ void Decal::expose(ssq::Table &table) {
 void Decal::expose(ssq::Class &cls) {
     cls.addFunc("getName", &Decal::getName);
     cls.addFunc("project", &Decal::project);
+    cls.addFunc("attachToModel", [vm = cls.getHandle()](Decal*, int id, graphics::Renderable3D* target) {
+        return script::projectResult(vm, DecalManager::inst().attachToModel(id, ecs::handle_of(target)));
+    });
+    cls.addFunc("setReceiverMask", [vm = cls.getHandle()](Decal*, int id, int mask) {
+        return script::projectResult(vm, DecalManager::inst().setReceiverMask(id, mask));
+    });
+    cls.addFunc("setMeshDecalLod", [vm = cls.getHandle()](Decal*, int id, int lod, graphics::Mesh* patch) {
+        return script::projectResult(vm, DecalManager::inst().setMeshDecalLod(id, lod, patch));
+    });
+    cls.addFunc("setMeshDecal", [vm = cls.getHandle()](Decal*, int id, graphics::Mesh* patch) {
+        return script::projectResult(vm, DecalManager::inst().setMeshDecal(id, patch));
+    });
+    cls.addFunc("setSortOrder", [vm = cls.getHandle()](Decal*, int id, int order) {
+        return script::projectResult(vm, DecalManager::inst().setSortOrder(id, order));
+    });
     cls.addFunc("setStrength", &Decal::setStrength);
     cls.addFunc("setUvRect", &Decal::setUvRect);
     cls.addFunc("setTextures", &Decal::setTextures);

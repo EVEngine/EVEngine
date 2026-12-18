@@ -1,4 +1,7 @@
 #include "cmdline.h"
+#include "cmdline/PlatformPluginRuntime.h"
+#include "cmdline/PluginProject.h"
+#include "cmdline/sdk_tools.h"
 #include "common/BootWarmup.h"
 #include "common/Capability.h"
 #include "common/CrashLog.h"
@@ -21,15 +24,16 @@
 #include "devtools/McpServer.hpp"
 #endif
 
-#include <simplesquirrel/simplesquirrel.hpp>
 #include <CLI11.hpp>
 #include <cstdint>
-#include <cstdlib>
 #include <cstdio>
+#include <cstdlib>
 #include <ctime>
+#include <filesystem>
+#include <optional>
+#include <simplesquirrel/simplesquirrel.hpp>
 #include <string>
 #include <vector>
-#include <filesystem>
 
 #if defined(__EMSCRIPTEN__)
 #include <emscripten.h>
@@ -368,9 +372,6 @@ int Cmdline::Run(std::string path, std::string root, bool debug, int dapPort, in
         return 4;
     }
 #endif
-    // Overlap VkInstance creation with VM/script boot: the loader+ICD init is
-    // typically 100ms+ and does not need a window.
-    eve::boot::startVulkanInstanceWarmup();
     try {
         // Resolve the game directory. A packaged game ships a game.eve archive next to
         // the executable; we mount it into memory and run without extracting to disk.
@@ -398,6 +399,20 @@ int Cmdline::Run(std::string path, std::string root, bool debug, int dapPort, in
             }
         }
 
+        auto pluginPlan = plugin::prepareRuntimePlugins(gameDir, sdk::findSdkRoot(""));
+        if (!pluginPlan.ok()) {
+            std::cerr << "eve run: " << pluginPlan.status().describe() << '\n';
+            return 5;
+        }
+        if (!pluginPlan.value().participants().empty()) {
+            auto       executable = sdk::executablePath();
+            const auto expected   = sdk::fileSha256(pluginPlan.value().hostRuntime().string());
+            if (!executable.ok() || expected.empty() || sdk::fileSha256(executable.value()) != expected) {
+                std::cerr << "eve run: selected plugin SDK does not match the running executable\n";
+                return 5;
+            }
+        }
+
         // Switch to the game directory so relative plugin/asset paths resolve next to
         // the executable (the packaged game's scripts live in the memory-mounted archive).
         if (!gameDir.empty() && gameDir != ".") {
@@ -409,6 +424,18 @@ int Cmdline::Run(std::string path, std::string root, bool debug, int dapPort, in
                 return 2;
             }
         }
+
+        auto startedPlugins = plugin::startProjectPlugins(pluginPlan.value(), std::getenv("EVE_PACKAGE_CHECK")
+                                                                                  ? PlatformPluginLaunch::Acceptance
+                                                                                  : PlatformPluginLaunch::Game);
+        if (!startedPlugins.ok()) {
+            std::cerr << "eve run: " << startedPlugins.status().describe() << '\n';
+            return 5;
+        }
+        auto platformPlugins = std::move(startedPlugins).takeValue();
+        if (platformPlugins->isRestartRequested()) return 0;
+        // Platform sessions have started before the Vulkan loader or any device.
+        eve::boot::startVulkanInstanceWarmup();
 
         // Mount game source for PhysFS so relative watch/read resolve (hot reload).
         {
@@ -442,6 +469,54 @@ int Cmdline::Run(std::string path, std::string root, bool debug, int dapPort, in
         {
             StartupStage stage("runtime: ModuleManager::expose");
             runtime.initialize();
+        }
+        struct PlatformAttachment {
+            plugin::PlatformPluginRuntime&  host;  // Scoped borrow; host outlives this guard and the Runtime.
+            std::optional<PlatformPluginVm> epoch;
+            Result<void>                    close() {
+                if (!epoch) return Result<void>::success();
+                auto stopped  = host.beginStop();
+                auto detached = host.detach(*epoch);
+                epoch.reset();
+                if (!stopped.ok()) {
+                    if (!detached.ok()) std::cerr << detached.status().describe() << '\n';
+                    return stopped;
+                }
+                return detached;
+            }
+            ~PlatformAttachment() {
+                auto closed = close();
+                if (!closed.ok()) std::cerr << "platform detach: " << closed.status().describe() << '\n';
+            }
+        } attachment{*platformPlugins, {}};
+        if (!pluginPlan.value().participants().empty()) {
+            auto epoch = platformPlugins->attach(runtime);
+            if (!epoch.ok()) {
+                std::cerr << "eve run: " << epoch.status().describe() << '\n';
+                return 5;
+            }
+            attachment.epoch = epoch.value();
+        }
+        {
+            auto eve = runtime.table("eve");
+            if (attachment.epoch) {
+                // Scoped host borrow: Runtime/closures are destroyed before platformPlugins.
+                eve.addFunc("_platformPump", [&host = *platformPlugins]() {
+                    auto result = host.pump();
+                    if (!result.ok()) throw std::runtime_error(result.status().describe());
+                });
+                eve.addFunc("_platformStop", [&host = *platformPlugins]() {
+                    auto result = host.beginStop();
+                    if (!result.ok()) throw std::runtime_error(result.status().describe());
+                });
+                eve.addFunc("platformPluginStatus", [vm = runtime.handle(), &host = *platformPlugins]() {
+                    return script::projectResult(vm, Result<Value>::success(host.snapshot()),
+                                                 [](Value value) { return value; });
+                });
+            } else {
+                eve.addFunc("_platformPump", []() {});
+                eve.addFunc("_platformStop", []() {});
+            }
         }
 #if EVENGINE_CMDLINE_DEVTOOLS && !defined(EVENGINE_ANDROID) && !defined(EVENGINE_IOS) && !defined(__EMSCRIPTEN__)
         if (debug) {
@@ -559,7 +634,13 @@ int Cmdline::Run(std::string path, std::string root, bool debug, int dapPort, in
                              "(eve_init should call eve.host.applyEditor)\n";
                 return 3;
             }
-            while (!host->exitRequested() && host->isWindowOpen()) host->frame();
+            while (!host->exitRequested() && host->isWindowOpen()) {
+                auto pumped = platformPlugins->pump();
+                if (!pumped.ok()) throw std::runtime_error(pumped.status().describe());
+                host->frame();
+            }
+            auto stopping = platformPlugins->beginStop();
+            if (!stopping.ok()) throw std::runtime_error(stopping.status().describe());
             host->stop();
         }
 #endif
@@ -579,6 +660,18 @@ int Cmdline::Run(std::string path, std::string root, bool debug, int dapPort, in
 #if EVENGINE_CMDLINE_DEVTOOLS && !defined(EVENGINE_ANDROID) && !defined(EVENGINE_IOS) && !defined(__EMSCRIPTEN__)
         if (debug) eve::dev::DevTool::instance().detach();
 #endif
+        auto detachedPlugins = attachment.close();
+        runtime.shutdown();
+        auto stoppedPlugins = platformPlugins->shutdown();
+        if (!detachedPlugins.ok()) {
+            std::cerr << "platform detach: " << detachedPlugins.status().describe() << '\n';
+            if (!stoppedPlugins.ok()) std::cerr << stoppedPlugins.status().describe() << '\n';
+            return 5;
+        }
+        if (!stoppedPlugins.ok()) {
+            std::cerr << "platform shutdown: " << stoppedPlugins.status().describe() << '\n';
+            return 5;
+        }
         return 0;
     } catch (const std::exception& e) {
         std::string what = e.what() ? e.what() : "unknown exception";

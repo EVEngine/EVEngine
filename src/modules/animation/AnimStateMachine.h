@@ -2,6 +2,7 @@
 #include "common/Export.h"
 
 
+#include "animation/AnimClip.h"
 #include "animation/AnimPose.h"
 #include "animation/AnimPoseSource.h"
 #include "common/StateValue.h"
@@ -88,6 +89,9 @@ public:
      * @lifetime Valid while the owning animation object remains alive; do not retain across destruction.
      */
     AnimPose *getPose() override;
+    int         getEventCount() const override { return static_cast<int>(events_.size()); }
+    std::string getEventName(int index) const override;
+    std::string getEventPayload(int index) const override;
     /** @brief Returns the state time. */
     float getStateTime() const { return stateTime_; }
     /** @brief True when blending. */
@@ -151,6 +155,7 @@ private:
     void           updateUnchecked(float dt);
 
     AnimSkeleton *skeleton_ = nullptr;
+    std::vector<AnimNotify> events_;
     AnimPose      pose_;
     AnimPose      fromPose_;
     AnimPose      toPose_;

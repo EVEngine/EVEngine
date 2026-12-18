@@ -1,0 +1,174 @@
+{
+  "schema": "eve.sky-profile",
+  "version": 7,
+  "mode": "atmosphere",
+  "clock": {
+    "initialHour": 3.5,
+    "hoursPerSecond": 0.12
+  },
+  "weather": {
+    "cloudCoverage": 0,
+    "fog": 0,
+    "rain": 0,
+    "snow": 0,
+    "windXZ": [
+      0,
+      0
+    ]
+  },
+  "sun": {
+    "pitchDegrees": 30,
+    "yawDegrees": -90,
+    "irradiance": [
+      6,
+      2.8,
+      1.6
+    ]
+  },
+  "atmosphere": {
+    "rayleigh": [
+      0.0067450796,
+      0.0163137194,
+      0.04
+    ],
+    "rayleighHeightKm": 8,
+    "mieScattering": [
+      0.0112259542,
+      0.0123162284,
+      0.013996
+    ],
+    "mieHeightKm": 1.2,
+    "mieAbsorption": [
+      0.000444,
+      0.000444,
+      0.000444
+    ],
+    "mieAnisotropy": 0.75,
+    "ozoneAbsorption": [
+      0.001794476,
+      0.002,
+      0.000190614
+    ],
+    "ozoneCenterKm": 25,
+    "ozoneHalfWidthKm": 15,
+    "groundRadiusKm": 6360,
+    "atmosphereHeightKm": 60,
+    "groundAlbedo": [
+      0.40197778,
+      0.40197778,
+      0.40197778
+    ],
+    "multiScatteringFactor": 1
+  },
+  "heightFog": {
+    "densityPerMetre": 0,
+    "heightFalloffPerMetre": 0.005999999865889549,
+    "baseHeightMetres": -1.5,
+    "startDistanceMetres": 73.4803369140625,
+    "inscattering": [
+      0,
+      0,
+      0
+    ],
+    "maximumOpacity": 1,
+    "directionalInscattering": [
+      0.788097620010376,
+      0.6424473524093628,
+      0.5554451942443848
+    ],
+    "directionalExponent": 5,
+    "directionalStartDistanceMetres": 100,
+    "atmosphereContribution": 2.3,
+    "skyDistanceMetres": 100000,
+    "directionalElevationRange": [
+      0,
+      0.2
+    ]
+  },
+  "wispsAsset": null,
+  "cloudMotion": {
+    "phase": 0,
+    "speed": 0.15,
+    "timeScale": 1,
+    "windMultiplier": 1
+  },
+  "proceduralSeed": 2026,
+  "celestial": {
+    "sunDisk": {
+      "color": [
+        40,
+        6.5,
+        2.5
+      ],
+      "radiusDegrees": 2.1
+    },
+    "starfield": {
+      "color": [
+        1.2,
+        1.15,
+        1.7
+      ],
+      "density": 0.025,
+      "rotationDegrees": 0,
+      "map": {
+        "path": "otherworld-stars.rgba",
+        "width": 128,
+        "height": 64
+      },
+      "twilightElevationDegrees": [
+        -13,
+        -3
+      ]
+    },
+    "bodies": [
+      {
+        "color": [
+          0.55,
+          0.76,
+          1.1
+        ],
+        "radiusDegrees": 7.6,
+        "inclinationDegrees": 20,
+        "yawDegrees": 9,
+        "phaseDegrees": 20,
+        "periodHours": 105,
+        "ambient": 0.39,
+        "ringOuterRadius": 1.8,
+        "ringTiltDegrees": 58,
+        "surface": "gasGiant"
+      },
+      {
+        "color": [
+          1.2,
+          0.74,
+          0.55
+        ],
+        "radiusDegrees": 2.6,
+        "inclinationDegrees": -10,
+        "yawDegrees": -22,
+        "phaseDegrees": 10,
+        "periodHours": 35,
+        "ambient": 0.27,
+        "ringOuterRadius": 0,
+        "ringTiltDegrees": 55,
+        "surface": "rocky"
+      },
+      {
+        "color": [
+          0.65,
+          0.82,
+          1.45
+        ],
+        "radiusDegrees": 1.55,
+        "inclinationDegrees": 32,
+        "yawDegrees": 23,
+        "phaseDegrees": 10,
+        "periodHours": 53,
+        "ambient": 0.3,
+        "ringOuterRadius": 0,
+        "ringTiltDegrees": 55,
+        "surface": "rocky"
+      }
+    ]
+  }
+}

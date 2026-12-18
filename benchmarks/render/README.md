@@ -294,3 +294,21 @@ All new native tests are process-isolated and discovered from their paths/source
 module evidence comes from `scripts/test_module_coverage.py`. Resource ownership/lifetime, costs,
 resize and teardown are documented; no module boundary, persistent format or ECS lifecycle changes
 or architecture-rule exceptions are introduced.
+
+### Same-model Godot comparison
+
+Use a static `.glb` asset so both importers accept the same source file. Run both
+on the same GPU, resolution, display server and driver, with VSync off:
+
+```sh
+python benchmarks/render/run_highpoly.py <render_benchmark> --model scene.glb --output artifacts/eve-model
+python benchmarks/render/run_godot_model.py scene.glb --output artifacts/godot-model
+```
+
+The Godot runner imports the asset before timing, flattens the imported mesh
+hierarchy into one shared static mesh, normalizes it to unit extent, then runs
+the same 1, 4, 16 and 16-with-shadows instance matrix with matched camera,
+material and lighting parameters. It writes
+per-case logs and `results.json`. Compare frame mean and p95, and inspect both rendered scenes before treating
+numbers as equivalent. The Godot project uses Forward+ Vulkan rendering. Its pass structure and
+postprocessing may still differ from EVE. These numbers describe the workloads, not an engine-wide ranking.

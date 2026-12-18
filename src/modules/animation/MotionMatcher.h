@@ -1,4 +1,6 @@
 #pragma once
+
+#include "animation/AnimPoseSource.h"
 #include "common/Export.h"
 
 
@@ -63,18 +65,21 @@ struct MotionLocomotionSample {
  * desired trajectory, searches MotionDatabase, inertializes into the moving best match.
  * Script type: `MotionMatcher`.
  */
-class EVENGINE_API_WORLD MotionMatcher {
+class EVENGINE_API_WORLD MotionMatcher : public IAnimPoseSource {
 public:
     /** @brief Motion matcher. */
     MotionMatcher(AnimSkeleton* skeleton, MotionDatabase* database);
     /** @brief Motion matcher. */
-    ~MotionMatcher();
+    ~MotionMatcher() override;
 
     MotionMatcher(const MotionMatcher&)            = delete;
     MotionMatcher& operator=(const MotionMatcher&) = delete;
 
-    /** @brief Returns the skeleton. */
-    AnimSkeleton*   getSkeleton() const { return skeleton_; }
+    /** @brief Returns the skeleton.
+     * @ownership Borrowed
+     * @lifetime The caller-owned skeleton must outlive this matcher.
+     */
+    AnimSkeleton* getSkeleton() const override { return skeleton_; }
     /** @brief Returns the database. */
     MotionDatabase* getDatabase() const { return database_; }
 
@@ -150,8 +155,11 @@ public:
     /** @brief Returns the last search cost. */
     float getLastSearchCost() const { return lastCost_; }
 
-    /** @brief Returns the pose. */
-    AnimPose* getPose();
+    /** @brief Returns the current local pose.
+     * @ownership Borrowed
+     * @lifetime The matcher owns the pose and updates it on evaluation.
+     */
+    AnimPose* getPose() override;
 
     /** @brief Atomically replace searchable intervals, retaining original database frame IDs.
      * @param ranges
@@ -246,7 +254,9 @@ public:
     void search();
 
     /** @brief Advance matching and pose blending by one scheduler step. */
-    [[nodiscard]] eve::Result<void> advance(const eve::SimulationStep& step);
+    [[nodiscard]] eve::Result<void>   advance(const eve::SimulationStep& step) override;
+    [[nodiscard]] bool                hasCurrentTick() const noexcept override { return hasLastTick_; }
+    [[nodiscard]] eve::SimulationTick currentTick() const noexcept override { return lastTick_; }
     /** @brief Legacy seconds facade; explicitly forwards to advance(). */
     void update(float dt);
 

@@ -1,4 +1,7 @@
 #pragma once
+
+#include <memory>
+#include <optional>
 #include "common/Export.h"
 
 
@@ -21,6 +24,8 @@ class EVENGINE_API_WORLD AnimBoneMask {
 public:
     /** @brief Create a zero-weight mask for a skeleton; the skeleton is not owned. */
     explicit AnimBoneMask(AnimSkeleton* skeleton);
+    AnimBoneMask(const AnimBoneMask&)            = delete;
+    AnimBoneMask& operator=(const AnimBoneMask&) = delete;
 
     /** @brief Set every bone to the same clamped weight. */
     void setAll(float weight);
@@ -33,11 +38,13 @@ public:
     /** @brief Return one bone's weight, or zero for an invalid index. */
     float getBoneWeight(int boneIndex) const;
     /** @brief Return the number of bones represented by this mask. */
-    int getBoneCount() const { return static_cast<int>(weights_.size()); }
+    int getBoneCount() const;
     /** @brief Return the non-owned skeleton used by this mask. */
     AnimSkeleton* getSkeleton() const { return skeleton_; }
 
 private:
+    friend class AnimLayerMixer;
+    std::shared_ptr<const bool> lifetime_ = std::make_shared<const bool>(true);
     AnimSkeleton*      skeleton_ = nullptr;
     std::vector<float> weights_;
 };
@@ -48,12 +55,16 @@ private:
  * Pose sources such as AnimPlayer, AnimGraph, AnimStateMachine, or a nested mixer,
  * plus masks/clips/skeleton, are referenced but not owned. The mixer owns the
  * evaluation boundary: call advance once per tick and do not advance attached
- * sources separately.
+ * sources separately. Sources detach on destruction and may have only one mixer owner.
+ * The skeleton must outlive the mixer. Use the owner thread for attachment and evaluation.
+ * On source failure the mixer retains its last published pose and outputs. Retry the same
+ * step to finish remaining sources, or detach a failing source before retrying.
  */
 class EVENGINE_API_WORLD AnimLayerMixer : public IAnimPoseSource {
 public:
     /** @brief Create an empty mixer for a skeleton; the skeleton is not owned. */
     explicit AnimLayerMixer(AnimSkeleton* skeleton);
+    ~AnimLayerMixer() override;
 
     /**
      * @brief Set the borrowed base pose source evaluated before layers.
@@ -149,6 +160,9 @@ public:
 
     /** @brief Source layer name; "base" identifies the base source. */
     std::string getEventLayer(int index) const;
+    /** @brief Root motion from the base source. Overlay layers affect only pose and notifications. */
+    [[nodiscard]] TransformTRS getRootMotionDelta() const override { return rootMotion_; }
+
     /** @brief Clear events collected by the most recent update. */
     void clearEvents() { events_.clear(); }
 
@@ -157,6 +171,7 @@ private:
         std::string           name;
         IAnimPoseSource*      source            = nullptr;
         AnimBoneMask*         mask              = nullptr;
+        std::weak_ptr<const bool> maskLifetime;
         float                 weight            = 1.f;
         bool                  additive          = false;
         bool                  enabled           = true;
@@ -176,7 +191,11 @@ private:
     void                            applyOverride(const Layer& layer);
     void                            applyAdditive(const Layer& layer);
     [[nodiscard]] eve::Result<void> attachSource(IAnimPoseSource* source, const char* role);
-    bool                            sourceAlreadyAttached(const IAnimPoseSource* source) const;
+    friend class IAnimPoseSource;
+    void                               detachDestroyedSource(const IAnimPoseSource* source) noexcept;
+    TransformTRS                       rootMotion_ = TransformTRS::identity();
+    std::optional<eve::SimulationStep> pendingStep_;
+    bool                               advancing_ = false;
 
     AnimSkeleton*      skeleton_   = nullptr;
     IAnimPoseSource*    baseSource_ = nullptr;

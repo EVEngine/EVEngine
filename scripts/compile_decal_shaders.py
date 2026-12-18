@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Compile decal_box GLSL to SPIR-V C++ include arrays.
+"""Compile projected and mesh decal GLSL to SPIR-V C++ include arrays.
 
 Uses glslangValidator (or glslc if present). Writes both:
-  - decal_box.vert.spv / decal_box.frag.spv (tracked binary artifacts)
-  - decal_box_vert_spv.inc / decal_box_frag_spv.inc (embedded in the engine)
+  - decal_box.*.spv and decal_mesh.*.spv (tracked binary artifacts)
+  - Matching C++ include arrays embedded in the engine
 """
 
 from __future__ import annotations
@@ -49,15 +49,19 @@ def spv_to_inc(spv_path: Path, array_name: str, out_path: Path) -> None:
     print(f"wrote {out_path.relative_to(ROOT)} ({len(words)} words)")
 
 
-def compile_one(src: Path, stage: str) -> Path:
+def compile_one(
+    src: Path, stage: str, *, output: Path | None = None, defines: tuple[str, ...] = ()
+) -> Path:
     # Repo convention: decal_box.frag.spv alongside the GLSL source.
-    out = Path(str(src) + ".spv")
+    out = output if output is not None else Path(str(src) + ".spv")
+    flags = [f"-D{define}" for define in defines]
     glslc = shutil.which("glslc")
     if glslc:
         cmd = [
             glslc,
             f"-fshader-stage={stage}",
             f"-I{SHADER_DIR}",
+            *flags,
             str(src),
             "-o",
             str(out),
@@ -72,6 +76,7 @@ def compile_one(src: Path, stage: str) -> Path:
             "-S",
             stage,
             f"-I{SHADER_DIR}",
+            *flags,
             str(src),
             "-o",
             str(out),
@@ -96,6 +101,11 @@ def main() -> int:
         array = f"{stem}_{stage}_spv"
         inc = SHADER_DIR / f"{stem}_{stage}_spv.inc"
         spv_to_inc(spv, array, inc)
+    mesh_vert = compile_one(SHADER_DIR / "decal_mesh.vert", "vert")
+    spv_to_inc(mesh_vert, "decal_mesh_vert_spv", SHADER_DIR / "decal_mesh_vert_spv.inc")
+    mesh_frag = compile_one(SHADER_DIR / "decal_box.frag", "frag",
+                            output=SHADER_DIR / "decal_mesh.frag.spv", defines=("EVE_MESH_DECAL=1",))
+    spv_to_inc(mesh_frag, "decal_mesh_frag_spv", SHADER_DIR / "decal_mesh_frag_spv.inc")
     return 0
 
 

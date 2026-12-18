@@ -53,7 +53,11 @@ void main() {
     vec3 energy = vec3(frame.data[24],frame.data[25],frame.data[26]);
     vec3 uePosition = vec3(position.x,position.z,position.y);
     vec3 ueSunForward = vec3(-light.x,-light.z,-light.y);
+#ifdef SKY_CELESTIAL
+    vec3 ueMoonForward = vec3(frame.data[19],atmosphere.celestialInfo.zw);
+#else
     vec3 ueMoonForward = vec3(frame.data[19],frame.data[23],frame.data[27]);
+#endif
     vec3 cloudBase=atmosphere.wispsBaseColor.rgb;
     vec4 gradient=atmosphere.wispsGradient;
     cycleContrast=atmosphere.materialContrast.xyz;

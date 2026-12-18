@@ -47,6 +47,12 @@ endif()
 list(REMOVE_ITEM all_test_cpp
   "${CMAKE_CURRENT_SOURCE_DIR}/integration/crowd-runtime/CrowdThread.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/integration/rts-crowd/CrowdMotion.cpp")
+include("${CMAKE_SOURCE_DIR}/src/modules/stylize/pixelfx/NumericContract.cmake")
+file(GLOB _eve_pixelfx_test_sources "${CMAKE_CURRENT_SOURCE_DIR}/unit/stylize/pixelfx_*.cpp")
+list(APPEND _eve_pixelfx_test_sources "${CMAKE_CURRENT_SOURCE_DIR}/unit/stylize/stylize_tests.cpp")
+# These TUs instantiate the same inline arithmetic as EVStylize. Mixed FP
+# contraction modes change geometry and can interpose fused inline definitions.
+eve_pixelfx_preserve_binary64_order(${_eve_pixelfx_test_sources})
 # Canonical sources are deduplicated by eve_resolve_test_sources below. Former
 # basename exclusions would silently omit the newly separated workflows.
 eve_test_source_properties(physics_jolt.cpp physics_jolt_cooking.cpp physics_jolt_contacts.cpp PROPERTIES COMPILE_DEFINITIONS "EVENGINE_TEST_HAS_JOLT=$<BOOL:${EVENGINE_BUILD_JOLT}>")
@@ -122,7 +128,6 @@ endif()
 # Tests that include a sibling module's headers are compiled only when that
 # module is in the profile. Presence is a CMake source list, not EVENGINE_HAS_*.
 eve_module_enabled(agent _eve_test_has_agent)
-eve_module_enabled(grid _eve_agent_test_has_grid)
 eve_module_enabled(ui _eve_agent_test_has_ui)
 if(NOT _eve_test_has_agent)
   list(FILTER all_test_cpp EXCLUDE REGEX "/agent.cpp$")
@@ -133,7 +138,7 @@ if(NOT _eve_test_has_agent_tensor)
   list(FILTER all_test_cpp EXCLUDE REGEX "/agent_tensor.cpp$")
   list(FILTER all_test_cpp EXCLUDE REGEX "/agent_tensor_script.cpp$")
 endif()
-if(NOT _eve_test_has_agent OR NOT _eve_agent_test_has_grid OR NOT _eve_agent_test_has_ui)
+if(NOT _eve_test_has_agent OR NOT _eve_agent_test_has_ui)
   list(FILTER all_test_cpp EXCLUDE REGEX "/agent_composition.cpp$")
 endif()
 eve_module_enabled(map _eve_test_has_map)

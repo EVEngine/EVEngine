@@ -5,7 +5,7 @@
 #include "building/BuildingAssemblyInternal.h"
 #include "building/BuildingDef.h"
 #include "building/PlacementSystem.h"
-#include "grid/GridConfig.h"
+#include "common/grid/GridConfig.h"
 
 namespace eve::building::assembly_detail {
 uint64_t nextEpoch() {

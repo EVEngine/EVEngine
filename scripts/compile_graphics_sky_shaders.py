@@ -13,7 +13,7 @@ import utf8_stdio
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def compile_header(programs: list[tuple[Path, str]], target: Path) -> None:
+def compile_header(programs: list[tuple[Path, str]], target: Path, defines: tuple[str, ...] = ()) -> None:
     lines = [
         "#pragma once",
         "#include <cstdint>",
@@ -24,7 +24,7 @@ def compile_header(programs: list[tuple[Path, str]], target: Path) -> None:
         for source, name in programs:
             output = Path(temporary) / (name + ".spv")
             subprocess.run(
-                ["glslc", "--target-env=vulkan1.2", str(source), "-o", str(output)],
+                ["glslc", "--target-env=vulkan1.2", *defines, str(source), "-o", str(output)],
                 check=True,
             )
             data = output.read_bytes()
@@ -58,6 +58,16 @@ def main() -> None:
         [(ROOT / f"src/modules/graphics/shaders/sky_wisps.{stage}", f"sky_wisps_{stage}")
          for stage in ("vert", "frag")],
         ROOT / "src/modules/graphics/sky/SkyWispsSpv.h",
+    )
+
+    compile_header(
+        [(ROOT / f"src/modules/graphics/shaders/{program}", name) for program, name in (
+            ("sky_atmosphere.frag", "sky_celestial_frag"),
+            ("sky_wisps.vert", "sky_celestial_wisps_vert"),
+            ("sky_wisps.frag", "sky_celestial_wisps_frag"),
+        )],
+        ROOT / "src/modules/graphics/sky/SkyCelestialSpv.h",
+        ("-DSKY_CELESTIAL=1",),
     )
 
 

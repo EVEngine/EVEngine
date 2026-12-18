@@ -31,6 +31,9 @@ layout(set=1,binding=3) uniform sampler2D starsTexture;
 layout(set=1,binding=4) uniform sampler2D starsNoiseTexture;
 layout(set=1,binding=5) uniform sampler2D moonColorTexture;
 layout(set=1,binding=6) uniform sampler2D moonNormalTexture;
+#ifdef SKY_CELESTIAL
+#include "sky_celestial.glsl"
+#endif
 void main() {
     float alpha = skyWispsOpacityAtPhase(wispsTexture,wispsUV,vertexRed,atmosphere.wispsMotion.xy,
         abs(frame.data[31]),atmosphere.wispsBaseColor.w,atmosphere.wispsLighting.w);
@@ -39,6 +42,12 @@ void main() {
     float skyScale = mix(1.0,skyWispsLitScale(celestialGradients,atmosphere.wispsLighting.x),
                          atmosphere.materialContrast.w);
     vec3 light = vec3(frame.data[20],frame.data[21],frame.data[22]);
+#ifdef SKY_CELESTIAL
+    bool reflection = (floatBitsToUint(frame.data[31]) & 0x80000000u) != 0u;
+    vec3 glow = glowNight.rgb*mix(1.3,.6,vertexRed)*(reflection ? atmosphere.cycleTwinkle.z : 1.0);
+    vec3 distant = celestialRadiance(direction,light);
+    vec3 composed = mix(skyViewRadiance(direction)*skyScale+distant,radiance,alpha)+glow;
+#else
     float disk = skySunDiskMask(dot(direction,light),atmosphere.sunDiskColorRadius.w,atmosphere.sunDiskShape.x);
     bool reflection = (floatBitsToUint(frame.data[31]) & 0x80000000u) != 0u;
     vec3 solar = sunDiskColor*disk*(reflection ? atmosphere.sunDiskShape.y : 1.0);
@@ -56,6 +65,7 @@ void main() {
         lunar.rgb*=atmosphere.moonDiskColor.rgb*lunarScaleIntensity.y;
     }
     vec3 composed = mix(skyViewRadiance(direction)*skyScale+(solar+stars)*(1-lunar.a)+lunar.rgb,radiance,alpha)+glow;
+#endif
     composed = skyMaterialContrast(composed,cycleContrast);
     color = vec4(applyHeightFogColor(composed,direction,cycleFogBase),1);
 }

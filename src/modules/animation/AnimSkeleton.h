@@ -1,9 +1,12 @@
 #pragma once
+
+#include <cstdint>
 #include "common/Export.h"
 
 
 #include "animation/AnimMath.h"
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -29,8 +32,15 @@ public:
      */
     int addBone(const std::string &name, int parentIndex = -1);
 
+    /** @brief Copy the complete hierarchy, bind pose and animation LOD metadata.
+     * @cost Linear in bones and name lengths.
+     */
+    [[nodiscard]] std::unique_ptr<AnimSkeleton> clone() const;
+
     /** @brief Returns the bone count. */
     int         getBoneCount() const { return static_cast<int>(bones_.size()); }
+    /** @brief Fingerprint of the ordered bone names and parent indices. */
+    [[nodiscard]] std::uint64_t topologyFingerprint() const noexcept { return topologyFingerprint_; }
     /** @brief Returns the bone name. */
     std::string getBoneName(int boneIndex) const;
     /** @brief Finds bone. */
@@ -90,6 +100,7 @@ private:
 
     void               requireBone(int boneIndex) const;
     std::vector<Bone>  bones_;
+    std::uint64_t      topologyFingerprint_ = 14695981039346656037ull;
 };
 
 }  // namespace eve::animation

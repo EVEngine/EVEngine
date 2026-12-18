@@ -17,6 +17,10 @@
 #include <string_view>
 #include <vector>
 
+namespace eve::statepatch {
+class StateStoreRegistry;
+}  // namespace eve::statepatch
+
 namespace eve::transaction {
 
 /**
@@ -428,9 +432,9 @@ class EVENGINE_API_FOUNDATION Transaction : public Module {
 public:
     Module_REG(Transaction);
     /** @brief Transaction. */
-    Transaction()           = default;
+    Transaction();
     /** @brief Transaction. */
-    ~Transaction() override = default;
+    ~Transaction() override;
 
     // std::vector<std::unique_ptr<Ledger>> makes the implicit copy operations
     // ill-formed (C2280) as soon as a class-level dllexport instantiates them;
@@ -439,9 +443,9 @@ public:
     Transaction(const Transaction&)            = delete;
     Transaction& operator=(const Transaction&) = delete;
     /** @brief Transaction. */
-    Transaction(Transaction&&)                 = default;
+    Transaction(Transaction&&);
     /** @brief Operator =. */
-    Transaction& operator=(Transaction&&)      = default;
+    Transaction& operator=(Transaction&&);
 
     /**
      * @brief Allocates a module-owned transaction ledger.
@@ -455,7 +459,9 @@ public:
     [[nodiscard("transaction ledger ownership must be retained or explicitly handled")]] static Ledger* newLedger();
 
 private:
+    friend class eve::statepatch::StateStoreRegistry;
     std::vector<std::unique_ptr<Ledger>> ledgers_;
+    std::shared_ptr<eve::statepatch::StateStoreRegistry> stateStores_;
 };
 
 }  // namespace eve::transaction

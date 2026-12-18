@@ -1,0 +1,8 @@
+{
+  "schema": "eve.steam.config",
+  "version": 1,
+  "appId": 480,
+  "availability": "optional",
+  "mode": "development",
+  "restart": "never"
+}

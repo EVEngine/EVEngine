@@ -8,6 +8,8 @@ namespace eve::graphics {
 class Graphics;
 struct SkyAtmosphereParameters;
 struct SkyWispsLayer;
+struct SkyCelestialLayer;
+struct ShaderImageInput;
 }  // namespace eve::graphics
 namespace eve::daynight {
 /** @brief Source cloud-time controls; phase is additive, speed is source time per injected second.
@@ -51,7 +53,8 @@ public:
      * @cost CPU LUT baking and GPU pipeline/upload work; amortize over configuration lifetime. */
     [[nodiscard]] static Result<std::unique_ptr<SkyRuntime>> prepare(
         graphics::Graphics& graphics, const SkyRuntimeSettings& settings,
-        const graphics::SkyAtmosphereParameters& atmosphere, const graphics::SkyWispsLayer* wisps = nullptr);
+        const graphics::SkyAtmosphereParameters& atmosphere, const graphics::SkyWispsLayer* wisps = nullptr,
+        const graphics::SkyCelestialLayer* celestial = nullptr, const graphics::ShaderImageInput* starMap = nullptr);
     ~SkyRuntime();
     SkyRuntime(const SkyRuntime&)            = delete;
     SkyRuntime& operator=(const SkyRuntime&) = delete;

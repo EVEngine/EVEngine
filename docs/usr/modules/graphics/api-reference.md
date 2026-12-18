@@ -200,12 +200,13 @@
 
 ## Renderable3D
 
-- `clearMeshLod()` → `void`；[绑定实现 L97](../../../../src/modules/graphics/Renderable3DBindings.cpp#L97)。
+- `clearMeshLod()` → `void`；[绑定实现 L103](../../../../src/modules/graphics/Renderable3DBindings.cpp#L103)。
 - `clearParts()` → `void`；[绑定实现 L61](../../../../src/modules/graphics/Renderable3DBindings.cpp#L61)。
+- `getDecalLayer()` → `int`；[绑定实现 L93](../../../../src/modules/graphics/Renderable3DBindings.cpp#L93)。
 - `getHair()` → `bool`；[绑定实现 L67](../../../../src/modules/graphics/Renderable3DBindings.cpp#L67)。
 - `getMaterial()` → `Material`；[绑定实现 L52](../../../../src/modules/graphics/Renderable3DBindings.cpp#L52)。
-- `getMeshLodCount()` → `int`；[绑定实现 L98](../../../../src/modules/graphics/Renderable3DBindings.cpp#L98)。
-- `getMeshLodLevelAtDistance(distance: float)` → `int`；[绑定实现 L99](../../../../src/modules/graphics/Renderable3DBindings.cpp#L99)。
+- `getMeshLodCount()` → `int`；[绑定实现 L104](../../../../src/modules/graphics/Renderable3DBindings.cpp#L104)。
+- `getMeshLodLevelAtDistance(distance: float)` → `int`；[绑定实现 L105](../../../../src/modules/graphics/Renderable3DBindings.cpp#L105)。
 - `getMetallic()` → `float`；[绑定实现 L73](../../../../src/modules/graphics/Renderable3DBindings.cpp#L73)。
 - `getParallaxMaxLayers()` → `float`；[绑定实现 L83](../../../../src/modules/graphics/Renderable3DBindings.cpp#L83)。
 - `getParallaxMinLayers()` → `float`；[绑定实现 L82](../../../../src/modules/graphics/Renderable3DBindings.cpp#L82)。
@@ -214,14 +215,17 @@
 - `getPartMaterial(index: int)` → `Material`；[绑定实现 L65](../../../../src/modules/graphics/Renderable3DBindings.cpp#L65)。
 - `getPartMesh(index: int)` → `Mesh`；[绑定实现 L64](../../../../src/modules/graphics/Renderable3DBindings.cpp#L64)。
 - `getPartName(index: int)` → `string`；[绑定实现 L63](../../../../src/modules/graphics/Renderable3DBindings.cpp#L63)。
+- `getReceivesDecals()` → `bool`；[绑定实现 L89](../../../../src/modules/graphics/Renderable3DBindings.cpp#L89)。
 - `getTexCellBombRotation()` → `float`；[绑定实现 L79](../../../../src/modules/graphics/Renderable3DBindings.cpp#L79)。
 - `getTexCellBombScale()` → `float`；[绑定实现 L77](../../../../src/modules/graphics/Renderable3DBindings.cpp#L77)。
 - `getTexCellBombStrength()` → `float`；[绑定实现 L78](../../../../src/modules/graphics/Renderable3DBindings.cpp#L78)。
 - `getXRayHighlight()` → `bool`；[绑定实现 L56](../../../../src/modules/graphics/Renderable3DBindings.cpp#L56)。
 - `getXRayShader()` → `Shader`；[绑定实现 L54](../../../../src/modules/graphics/Renderable3DBindings.cpp#L54)。
 - `getYaw()` → `float`；[绑定实现 L20](../../../../src/modules/graphics/Renderable3DBindings.cpp#L20)。
+- `setDecalLayer(layer: int)` → `dynamic`；[绑定实现 L90](../../../../src/modules/graphics/Renderable3DBindings.cpp#L90)。
 - `setPackedNormalMask(enabled: bool)` → `void`；[绑定实现 L48](../../../../src/modules/graphics/Renderable3DBindings.cpp#L48)。
-- `setReceiveShadow(receive: bool)` → `void`；[绑定实现 L92](../../../../src/modules/graphics/Renderable3DBindings.cpp#L92)。
+- `setReceiveShadow(receive: bool)` → `void`；[绑定实现 L98](../../../../src/modules/graphics/Renderable3DBindings.cpp#L98)。
+- `setReceivesDecals(receive: bool)` → `void`；[绑定实现 L88](../../../../src/modules/graphics/Renderable3DBindings.cpp#L88)。
 - `setTint(r: float, g: float, b: float, a: float)` → `void`；[绑定实现 L68](../../../../src/modules/graphics/Renderable3DBindings.cpp#L68)。
 - `setYaw(yaw: float)` → `void`；[绑定实现 L19](../../../../src/modules/graphics/Renderable3DBindings.cpp#L19)。
 

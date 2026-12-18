@@ -3608,7 +3608,7 @@ TEST_CASE("settlement.replay.tacticsCommitFailureRollsBackDomainState") {
 #include "common/Snapshot.h"
 #include "game_event/GameEvent.h"
 #include "production/Production.h"
-#include "statepatch/StatePatch.h"
+#include "transaction/StatePatch.h"
 #include "transaction/Transaction.h"
 // snapshot_consumers.cpp
 namespace test_snapshot_consumers {
@@ -3768,7 +3768,7 @@ TEST_CASE("snapshot.consumers.statePatchEnvelopeRejectsHashAndRevisionMismatch")
     eve::statepatch::Store store(id);
     auto                   batch = eve::test_support::openStatePatchBatch(store);
     REQUIRE(batch.view.isBound());
-    REQUIRE(batch.view->set("actor", "value", "1"));
+    REQUIRE(batch.view->set("actor", "value", "1") == eve::statepatch::PatchAppendStatus::Appended);
     REQUIRE(store.commit(batch.view.get()).ok());
 
     auto captured = store.snapshot(hash);

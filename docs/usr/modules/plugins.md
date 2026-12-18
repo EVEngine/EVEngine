@@ -95,3 +95,44 @@ if (result.ok) {
 ## SSUI 素材生成插件
 
 项目内插件见 [plugins/ssui-generation](../../../plugins/ssui-generation/README.md)。通过检查 `plugins.loadPlugin()` 的 Result 注册 `eve.SSUIGeneration()`，提供异步生成、进度、取消、PNG 下载校验及材质应用/撤销；附带原生材质面板。运行时不依赖 Python 或 LLM，采用 SSUI 开放生成协议。构建、安装、打包与生命周期限制见插件 README。
+
+## 项目级插件包管理（实验阶段）
+
+桌面端提供本地包安装、精确 SDK 兼容校验、配置和完整性检查：
+
+```sh
+eve plugin add --project /path/to/game --sdk /path/to/sdk --from /path/to/unpacked-package
+eve plugin configure plugin-id --project /path/to/game --sdk /path/to/sdk --config /path/to/config.json
+eve plugin doctor --project /path/to/game --sdk /path/to/sdk
+```
+
+`--from` 是用户显式信任的解包目录，不是任意插件名或自动联网下载入口。
+`configure` 读取完整配置对象，通过插件包自己的版本化配置契约验证后提交。
+SDK 必须由新增安装规则生成 `share/eve/PLUGIN_SDK.json`；不会用版本号猜测 ABI。
+项目声明 `eve-project.json` 和解析锁 `eve-plugins.lock` 可提交；项目的 `.eve/`
+保存本机包副本和事务状态，应忽略。配置和锁文件不包含本机包来源绝对路径。
+
+`doctor` 只报告包完整性，`runtime: not-initialized` 明确表示未启动外部服务。
+声明的原生插件会在 `eve run` 创建脚本 VM 前启动；标准脚本循环在暂停时仍泵送服务，
+退出时先停止请求、解除 VM 绑定，再销毁 VM 和关闭服务。脚本软重载保留进程服务。
+`eve package` 自动复制已验证的包，生成绑定目标 runtime 摘要的 `runtime-plan.json`，
+以候选产物执行 30 帧验收后再次验证完整性，再发布目录。玩家无需 SDK 或项目缓存。
+原生映像驻留至进程结束，发布包不生成热重载影子文件，支持只读插件目录。
+
+插件作者通过 `eve_package_plugin(... SESSION ...)` 声明 `session-v1` 生命周期，
+导出 `eve_platform_plugin_v1` 工厂并实现 SDK 的 `IPlatformPluginSession`。
+不带 SESSION 的包只注册原生模块。接口明确配置所有权、主线程、VM 代际句柄、
+停止及反向回滚；SDK 回调不得直接调用脚本或保留临时 VM 指针。
+可选服务返回 Unavailable 时有可查询诊断；包损坏、ABI 不匹配及生命周期错误始终失败。
+脚本可通过 `eve.platformPluginStatus()` 查看服务状态。
+
+Steam 运行插件现提供身份、成就/统计操作和 Overlay；安装、配置和验证见
+[Steam 插件说明](../../../plugins/steam/README.md)。当前已完成 macOS arm64 离线验证，真实平台验收仍未完成。
+远程插件源、ZIP 安装、多目标锁定、SteamPipe 发布链及 Toy Web 静态导出尚未交付。
+
+插件作者可用 SDK 的 `eve_package_plugin()` 生成当前协议的单动态库包；具体配置
+与构建示例见 [native-plugin README](../../../examples/native-plugin/README.md)。
+包的 `configContract` 使用 `eve.plugin.config-contract` v1，支持必需/可选字段、
+string/integer/boolean 类型、枚举 choices 和整数范围；不宣称支持完整 JSON Schema。
+原生包可用 `RUNTIME_FILES` 显式声明相邻运行库，全部纳入同一文件清单和摘要；
+不支持通过系统目录里的开发库绕过包完整性检查。Web 静态产物尚未接入。

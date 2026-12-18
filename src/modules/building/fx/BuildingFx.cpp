@@ -2,11 +2,11 @@
 
 #include "building/BuildingDef.h"
 #include "building/Ghost.h"
-#include "building/PlacementSystem.h"
 #include "building/PlacementSession.h"
+#include "building/PlacementSystem.h"
 #include "building/PlacementWorld.h"
-#include "grid/GridConfig.h"
 #include "common/ECS.h"
+#include "common/grid/GridConfig.h"
 #include "graphics/Graphics.h"
 #include "graphics/Mesh.h"
 #include "graphics/RenderSystem.h"

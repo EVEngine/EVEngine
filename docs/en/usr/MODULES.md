@@ -69,7 +69,7 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Weapons — Chinese](../../usr/modules/weapon.md): ammunition, mounts, aiming, firing and reloading.
 - [Vehicles — Chinese](../../usr/modules/vehicle.md): movement, seats, turrets, damage and physics integration.
 - [Effects — Chinese](../../usr/modules/effects.md): stackable and expiring effects.
-- [State patches — Chinese](../../usr/modules/statepatch.md): atomic JSON updates with conflict checks.
+- [Transaction state stores — Chinese](../../usr/modules/transaction/state-store.md): atomic JSON updates with conflict checks.
 - [Orders — Chinese](../../usr/modules/orders.md): priority queues, preemption, timeouts and snapshots.
 - [Social graph — Chinese](../../usr/modules/social.md): ownership, control, roles and directed relations.
 - [Roster — Chinese](../../usr/modules/roster.md) / [English](modules/roster.md): squad membership, post seats, vacancies and delayed spawn requests.
@@ -106,7 +106,6 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Threads — Chinese](../../usr/modules/thread.md): safe worker tasks and main-thread delivery.
 - [Stylized rendering — Chinese](../../usr/modules/stylize.md): cartoon, watercolor, ink and pixel effects.
 - [Virtual geometry — Chinese](../../usr/modules/virtualgeometry.md): GPU cluster culling and LOD.
-- [Grid — Chinese](../../usr/modules/grid.md): native coordinate/topology services used by map and building.
 - [Native plugins — Chinese](../../usr/modules/plugins.md): SDK-built dynamic modules.
 - [Built-in demo — Chinese](../../usr/modules/demo.md): runtime installation checks.
 

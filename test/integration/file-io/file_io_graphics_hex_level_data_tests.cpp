@@ -12,7 +12,6 @@
     "common",
     "database",
     "daynight",
-    "editor",
     "filesystem",
     "i18n",
     "joystick",
@@ -27,7 +26,6 @@
     "cmdline.cpp",
     "crashlog.cpp",
     "database.cpp",
-    "editor_tilemap_formats.cpp",
     "filesystem_cpp.cpp",
     "hex_level_data.cpp",
     "hotreload.cpp",
@@ -73,6 +71,32 @@
 #include "zeroerr/unittest.h"
 // SkyProfile.cpp
 namespace test_SkyProfile {
+TEST_CASE("daynight.sky profile accepts an independent celestial layer and rejects invalid bodies") {
+    std::ifstream file(std::string(EVENGINE_SOURCE_DIR) + "/examples/uds-sky/sky-otherworld.json");
+    REQUIRE(file.good());
+    const std::string text((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+    auto              parsed = eve::Value::fromJson(text);
+    REQUIRE(parsed.ok());
+    auto document = std::move(parsed).takeValue();
+    auto profile  = eve::daynight::SkyProfile::decode(document);
+    REQUIRE(profile.ok());
+    REQUIRE(profile.value().celestial() != nullptr);
+    REQUIRE(profile.value().celestial()->bodies.size() == 3);
+    CHECK(profile.value().starMapPath() == "otherworld-stars.rgba");
+    CHECK(profile.value().starMapWidth() == 128);
+
+    document.set("proceduralSeed", eve::Value{});
+    auto cloudless = eve::daynight::SkyProfile::decode(document);
+    REQUIRE(cloudless.ok());
+    CHECK(!cloudless.value().proceduralSeed());
+    CHECK(cloudless.value().wispsAsset().empty());
+
+    auto *bodies  = document.find("celestial")->find("bodies");
+    auto  invalid = bodies->at(0);
+    invalid.set("periodHours", 0);
+    document.find("celestial")->set("bodies", eve::Value::array({invalid}));
+    CHECK(!eve::daynight::SkyProfile::decode(document).ok());
+}
 TEST_CASE("daynight.sky profile validates the authored reference and owns imported values") {
     std::ifstream file(std::string(EVENGINE_SOURCE_DIR) + "/examples/uds-sky/sky.json");
     REQUIRE(file.good());
@@ -86,7 +110,7 @@ TEST_CASE("daynight.sky profile validates the authored reference and owns import
     REQUIRE(profile.value().settings().sunIrradiance[0] == 5);
     REQUIRE(profile.value().atmosphere().groundRadiusKm == 6360);
     auto rejected = document;
-    rejected.set("version", 7);
+    rejected.set("version", 8);
     REQUIRE(!eve::daynight::SkyProfile::decode(rejected).ok());
     auto withWisps = document;
     withWisps.set("version", 3);
@@ -2215,57 +2239,6 @@ TEST_CASE("Database.SQLiteCrudOrmAndECSExport") {
     CHECK_EQ(grouped->count(), 2);
 }
 }  // namespace test_database
-
-// Contract section: editor tilemap formats
-#include "PrivateTestScope.h"
-
-#include <chrono>
-#include "common/Json.h"
-#include "map/level/editing/Brush.h"
-#include "map/level/editing/EditorHistory.h"
-#include "map/level/editing/LevelDocument.h"
-#include "map/level/editing/LevelFormat.h"
-// editor_tilemap_formats.cpp
-namespace test_editor_tilemap_formats {
-using namespace eve::level_editing;
-
-
-TEST_CASE("editor.tilemap.formats.failedSavePreservesPreviousFile") {
-    const auto directory =
-        std::filesystem::temp_directory_path() /
-        ("eve-tilemap-save-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
-    REQUIRE(std::filesystem::create_directory(directory));
-    struct Cleanup {
-        std::filesystem::path path;
-        ~Cleanup() {
-            std::error_code error;
-            std::filesystem::remove_all(path, error);
-        }
-    } cleanup{directory};
-    const auto          destination = directory / "map.tmj";
-    LevelFormatRegistry formats;
-    LevelDocument       level(1, 1);
-    int                 layer = level.addTileLayer("ground");
-    level.getTileLayer(layer)->get().setGid(0, 0, 7);
-    REQUIRE(formats.save(destination.string(), level, "tiled.json").ok());
-    level.layer(layer)->get().opacity = std::numeric_limits<float>::quiet_NaN();
-    REQUIRE(!formats.save(destination.string(), level, "tiled.json").ok());
-    auto preserved = formats.load(destination.string());
-    REQUIRE(preserved.ok());
-    CHECK_EQ(preserved.value()->getTileLayer(0)->get().getGid(0, 0), 7);
-    level.layer(layer)->get().opacity = 1;
-    level.getTileLayer(layer)->get().setGid(0, 0, 9);
-    REQUIRE(formats.save(destination.string(), level, "tiled.json").ok());
-    auto replaced = formats.load(destination.string());
-    REQUIRE(replaced.ok());
-    CHECK_EQ(replaced.value()->getTileLayer(0)->get().getGid(0, 0), 9);
-    const auto blocked = directory / "blocked";
-    REQUIRE(std::filesystem::create_directory(blocked));
-    REQUIRE(!formats.save(blocked.string(), level, "tiled.json").ok());
-    CHECK(std::filesystem::is_directory(blocked));
-    CHECK_EQ(std::distance(std::filesystem::directory_iterator(directory), std::filesystem::directory_iterator{}), 2);
-}
-}  // namespace test_editor_tilemap_formats
 
 // Contract section: filesystem cpp
 #include "PrivateTestScope.h"

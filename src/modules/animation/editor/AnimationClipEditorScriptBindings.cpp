@@ -6,7 +6,9 @@
 #include "animation/editor/AnimationEditorModule.h"
 #if defined(EVE_ANIMATION_EDITOR_RUNTIME)
 #include "animation/AnimClip.h"
+#include "animation/AnimPose.h"
 #include "animation/AnimSkeleton.h"
+#include "animation/editor/AnimationRetargetEditor.h"
 #endif
 #include "editor/EditorWorkspace.h"
 
@@ -44,6 +46,44 @@ void exposeAnimationClipEditorScriptBindings(ssq::Table& table, ssq::Class& modu
     editor::registerEditorWorkspace<ScriptAnimationClipEditor>(
         clipEditor, bind, "animation clip editor and workspace must not be null");
 #if defined(EVE_ANIMATION_EDITOR_RUNTIME)
+    auto retargetEditor = editor::addScriptClass<AnimationRetargetEditor>(table, "AnimationRetargetEditor");
+    moduleClass.addFunc("createRetargetEditor", [bind](AnimationEditorModule*) {
+        return bind.ownedInstance(std::make_unique<AnimationRetargetEditor>());
+    });
+    retargetEditor.addFunc("prepare", [bind](AnimationRetargetEditor* self, const animation::AnimSkeleton* source,
+                                             const animation::AnimSkeleton* target, const animation::AnimClip* clip,
+                                             const animation::AnimRetargetProfile* profile) {
+        return bind.checked(self && source && target && clip && profile,
+                            "retarget editor, both skeletons, clip and profile required",
+                            [&] { return self->prepare(*source, *target, *clip, *profile); });
+    });
+    retargetEditor.addFunc("setProfile",
+                           [bind](AnimationRetargetEditor* self, const animation::AnimRetargetProfile* profile) {
+                               return bind.checked(self && profile, "retarget editor and profile required",
+                                                   [&] { return self->setProfile(*profile); });
+                           });
+    retargetEditor.addFunc("sampleComparison", [bind](AnimationRetargetEditor* self, float seconds,
+                                                      animation::AnimPose* source, animation::AnimPose* target) {
+        return bind.checked(self && source && target, "retarget editor and both output poses required",
+                            [&] { return self->sampleComparison(seconds, *source, *target); });
+    });
+    retargetEditor.addFunc("bakeInto", [bind](AnimationRetargetEditor* self, animation::AnimClip* clip) {
+        return bind.checked(self && clip, "retarget editor and output clip required",
+                            [&] { return self->bakeInto(*clip); });
+    });
+    retargetEditor.addFunc("getComparisonReports", [bind](AnimationRetargetEditor* self) {
+        if (!self) return bind.fail(DiagnosticCode::InvalidArgument, "retarget editor required");
+        return script::projectResult(bind.vm(), self->reports(),
+                                     [](std::vector<animation::AnimRetargetChainReport> values) {
+                                         auto reports = Value::array({});
+                                         for (const auto& report : values)
+                                             reports.pushBack(Value::object({{"targetTip", report.targetTip},
+                                                                             {"rmsBefore", report.rmsBefore},
+                                                                             {"rmsAfter", report.rmsAfter},
+                                                                             {"plantedFrames", report.plantedFrames}}));
+                                         return reports;
+                                     });
+    });
     clipEditor.addFunc("loadRuntimeClip", [bind](ScriptAnimationClipEditor* self, animation::AnimSkeleton* skeleton,
                                                  animation::AnimClip* clip) {
         return bind.checked(self && skeleton && clip, "animation clip editor, skeleton and clip must not be null",

@@ -1,6 +1,7 @@
 #include <CLI11.hpp>
 #include <iostream>
 #include "cmdline.h"
+#include "cmdline/PluginProject.h"
 
 #if !defined(__EMSCRIPTEN__)
 #include <Poco/PipeStream.h>
@@ -391,6 +392,11 @@ int Cmdline::Package(std::string gamePath, std::string output, std::string sdk) 
     }
 
     gamePath = canonical(gamePath).string();
+    auto pluginPlan = plugin::prepareRuntimePlugins(gamePath, sdkRoot);
+    if (!pluginPlan.ok()) {
+        cerr << "eve package: " << pluginPlan.status().describe() << '\n';
+        return 5;
+    }
     if (!is_regular_file(path(gamePath) / "main.nut")) {
         cerr << "Package requires main.nut\n";
         return 5;
@@ -551,6 +557,23 @@ int Cmdline::Package(std::string gamePath, std::string output, std::string sdk) 
     };
     const string archiveHash = hashFile(archive);
     const string runtimeHash = hashFile(runtimeDst);
+    auto         stagedPlugins = plugin::stageRuntimePlugins(pluginPlan.value(), outDir, runtimeDst);
+    if (!stagedPlugins.ok()) {
+        cerr << "eve package: " << stagedPlugins.status().describe() << '\n';
+        return 5;
+    }
+    const auto   runtimePlanPath = outDir / "runtime-plan.json";
+    const string runtimePlanHash = pluginPlan.value().participants().empty() ? string{} : hashFile(runtimePlanPath);
+    const auto   verifyCandidate = [&]() {
+        if (hashFile(archive) != archiveHash || hashFile(runtimeDst) != runtimeHash)
+            throw runtime_error("Candidate changed during runtime acceptance");
+        if (!runtimePlanHash.empty()) {
+            if (hashFile(runtimePlanPath) != runtimePlanHash)
+                throw runtime_error("Plugin runtime plan changed during acceptance");
+            auto verified = plugin::prepareRuntimePlugins(outDir, sdkRoot);
+            if (!verified.ok()) throw runtime_error(verified.status().describe());
+        }
+    };
     // Run the exact archive and runtime that will be published, with a bounded
     // acceptance mode. Cross-target runtimes must be executable on this host.
     Poco::Process::Env childEnvironment;
@@ -616,8 +639,7 @@ int Cmdline::Package(std::string gamePath, std::string output, std::string sdk) 
         cerr << "Package runtime acceptance failed (exit " << exit << ")\n" << log;
         return 7;
     }
-    if (hashFile(archive) != archiveHash || hashFile(runtimeDst) != runtimeHash)
-        throw runtime_error("Candidate changed during runtime acceptance");
+    verifyCandidate();
     sdk::detail::Sha256 buildIdentity;
     const string        identityInput = "eve.package-build/1\n" + archiveHash + "\n" + runtimeHash;
     buildIdentity.update(identityInput.data(), identityInput.size());
@@ -654,8 +676,7 @@ int Cmdline::Package(std::string gamePath, std::string output, std::string sdk) 
                 waitForExternalPackageLocks(outDir, process.id(), std::move(owners)) == PackageLockRelease::Released) {
                 // External monitoring can borrow the accepted executable without
                 // delete-sharing. Revalidate acceptance inputs after that borrow ends.
-                if (hashFile(archive) != archiveHash || hashFile(runtimeDst) != runtimeHash)
-                    throw runtime_error("Candidate changed while waiting for external package locks");
+                verifyCandidate();
                 cerr << "No package lockers reported; retrying verified candidate\n";
                 rename(outDir, destination, ec);
             }

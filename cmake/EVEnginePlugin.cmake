@@ -47,9 +47,45 @@ function(add_eve_plugin _eve_plugin_name)
     set_target_properties(${_eve_plugin_name} PROPERTIES
         PREFIX ""
         OUTPUT_NAME "${_eve_plugin_name}"
-        # Only eve_plugin_init is public. Isolate C++ symbols and template statics
+        # Only explicit EVE_PLUGIN_EXPORT entry points are public. Isolate C++ symbols and template statics
         # between resident generations; host API declarations keep their exports.
         CXX_VISIBILITY_PRESET hidden
         VISIBILITY_INLINES_HIDDEN YES
     )
+endfunction()
+
+# Produce an unpacked, integrity-described package for `eve plugin add --from`.
+# This is an explicit build target; it never installs into a game or runs code.
+# RUNTIME_FILES declares flat, absolute runtime dependency files beside the entry.
+function(eve_package_plugin _eve_target)
+    cmake_parse_arguments(_EVE_PACKAGE "SESSION" "ID;VERSION;CONFIG_CONTRACT;DEFAULT_CONFIG" "RUNTIME_FILES" ${ARGN})
+    foreach(_eve_required ID VERSION CONFIG_CONTRACT DEFAULT_CONFIG)
+        if(NOT _EVE_PACKAGE_${_eve_required})
+            message(FATAL_ERROR "eve_package_plugin: ${_eve_required} is required")
+        endif()
+    endforeach()
+    if(NOT TARGET ${_eve_target})
+        message(FATAL_ERROR "eve_package_plugin: unknown target ${_eve_target}")
+    endif()
+    set(_eve_sdk_identity "${EVENGINE_ROOT}/share/eve/PLUGIN_SDK.json")
+    if(NOT EXISTS "${_eve_sdk_identity}")
+        message(FATAL_ERROR "eve_package_plugin requires an SDK containing PLUGIN_SDK.json")
+    endif()
+    get_filename_component(_eve_contract "${_EVE_PACKAGE_CONFIG_CONTRACT}" ABSOLUTE)
+    get_filename_component(_eve_defaults "${_EVE_PACKAGE_DEFAULT_CONFIG}" ABSOLUTE)
+    add_custom_target(${_eve_target}_package
+        COMMAND "${CMAKE_COMMAND}"
+            "-DEVE_PLUGIN_BINARY=$<TARGET_FILE:${_eve_target}>"
+            "-DEVE_PLUGIN_OUTPUT=${CMAKE_CURRENT_BINARY_DIR}/${_eve_target}-package/$<CONFIG>"
+            "-DEVE_PLUGIN_ID=${_EVE_PACKAGE_ID}"
+            "-DEVE_PLUGIN_VERSION=${_EVE_PACKAGE_VERSION}"
+            "-DEVE_PLUGIN_SDK=${_eve_sdk_identity}"
+            "-DEVE_PLUGIN_CONFIGURATION=$<CONFIG>"
+            "-DEVE_PLUGIN_SESSION=${_EVE_PACKAGE_SESSION}"
+            "-DEVE_PLUGIN_RUNTIME_FILES=${_EVE_PACKAGE_RUNTIME_FILES}"
+            "-DEVE_PLUGIN_CONTRACT=${_eve_contract}"
+            "-DEVE_PLUGIN_DEFAULTS=${_eve_defaults}"
+            -P "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/EVEnginePluginPackage.cmake"
+        DEPENDS ${_eve_target} ${_EVE_PACKAGE_RUNTIME_FILES} "${_eve_contract}" "${_eve_defaults}" "${_eve_sdk_identity}"
+        VERBATIM)
 endfunction()

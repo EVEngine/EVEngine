@@ -7,7 +7,7 @@
 # (AnimImporterAssimp, *FromModel, AnimationModelImport) is an OPTIONAL_DEPS
 # model3d bridge excluded when model3d is trimmed — mirrors spritestack.
 eve_declare_module(NAME animation LAYER 4 SCRIPT Animation SLOT anim
-                   DEPS action data filesystem graphics image
+                   DEPS action asset data filesystem graphics image
                    OPTIONAL_DEPS model3d
                    THIRDPARTY poco
                    GROUP 2d 3d)

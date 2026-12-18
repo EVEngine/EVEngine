@@ -345,13 +345,17 @@ void main() {
     vec2 decalUV = gl_FragCoord.xy / vec2(textureSize(decalAlbedoSampler, 0));
     vec4 decalA = texture(decalAlbedoSampler, decalUV);
     float decalCov = clamp(decalA.a, 0.0, 1.0);
-    if (decalCov > 0.001) {
-        albedo = mix(albedo, decalA.rgb, decalCov);
+    if (decalCov > 0.001 && !(ubo.texBomb.w > 1.5 && ubo.texBomb.w < 2.5)) {
+        // DecalLayer alpha-over blending already weights RGB by coverage.
+        albedo = albedo * (1.0 - decalCov) + decalA.rgb;
         vec4 decalN = texture(decalNormalSampler, decalUV);
         float nWeight = clamp(decalN.a, 0.0, 1.0);
         if (nWeight > 0.001) {
-            vec3 decalNormal = normalize(decalN.rgb * 2.0 - 1.0);
-            N = normalize(mix(N, decalNormal, nWeight));
+            // Decode the accumulated, coverage-weighted world normal.
+            vec3 decalNormal = 2.0 * decalN.rgb - vec3(nWeight);
+            vec3 combinedNormal = N * (1.0 - nWeight) + decalNormal;
+            if (dot(combinedNormal, combinedNormal) > 1e-6)
+                N = normalize(combinedNormal);
         }
         vec4 decalP = texture(decalParamsSampler, decalUV);
         float pWeight = clamp(decalP.a, 0.0, 1.0);

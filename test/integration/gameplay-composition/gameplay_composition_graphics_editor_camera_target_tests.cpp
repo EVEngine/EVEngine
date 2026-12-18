@@ -1468,6 +1468,7 @@ TEST_CASE("editor.building.curve_tool_cancel_and_miss_do_not_mutate") {
 
 #include <memory>
 #include <string>
+#include "camera/CameraController.h"
 #include "camera/editing/CameraTarget.h"
 #include "daynight/DayNight.h"
 #include "decal/DecalManager.h"
@@ -1478,12 +1479,15 @@ TEST_CASE("editor.building.curve_tool_cancel_and_miss_do_not_mutate") {
 #include "graphics/ICanvasTarget.h"
 #include "graphics/ISolidRectRenderer.h"
 #include "graphics/Light.h"
+#include "graphics/RenderSystem3D.h"
 #include "graphics/lighting/editing/LightingTarget.h"
 #include "graphics/material/editing/MaterialGraph.h"
 #include "graphics/material/editor/EditorMaterialOffscreen.h"
 #include "hd2d/editing/Hd2dTarget.h"
 #include "image/ImageData.h"
 #include "particles/graphics_editing/ParticleOffscreen.h"
+#include "scene/Scene.h"
+#include "scene/SceneNodeRef.h"
 #include "ui/editor/EditorUiOffscreen.h"
 #include "weather/Weather.h"
 // editor_camera_target.cpp
@@ -1566,6 +1570,133 @@ TEST_CASE("editor.camera.timeline_has_stable_keys_reference_safety_and_scrub") {
     CHECK_EQ(overlay.value().primitives.size(), static_cast<std::size_t>(3));
 }
 
+TEST_CASE("editor.camera.preview_matches_runtime_first_person") {
+    CameraDocumentTarget target("first-person");
+    auto                 shot = rig("hero", "firstperson");
+    shot.target               = {1.f, 2.f, 3.f};
+    shot.yaw                  = 0.f;
+    shot.pitch                = 0.f;
+    apply(target, target.makeCreateRig(shot));
+
+    CameraPreview preview;
+    auto          pose = preview.evaluate(target, 0.f);
+    REQUIRE(pose.ok());
+    CHECK_EQ(pose.value().eye.z, 3.f);
+    CHECK_EQ(pose.value().target.z, 103.f);
+}
+
+TEST_CASE("editor.camera.scrub_and_refresh_share_the_authored_transition") {
+    CameraDocumentTarget document("transition");
+    apply(document, document.makeCreateRig(rig("a")));
+    auto b     = rig("b");
+    b.target.x = 10.f;
+    b.fov      = 80.f;
+    b.priority = -1;
+    apply(document, document.makeCreateRig(b));
+    CameraTimelineKeyValue cut;
+    cut.id    = ObjectId("cut");
+    cut.kind  = "cut";
+    cut.time  = 1.f;
+    cut.rig   = b.id;
+    cut.blend = 1.f;
+    cut.curve = "easeIn";
+    apply(document, document.makeCreateKey(cut));
+
+    CameraPreview preview;
+    auto          pose = preview.evaluate(document, 1.5f);
+    REQUIRE(pose.ok());
+    CHECK_EQ(pose.value().eye.x, 2.5f);
+    CHECK_EQ(pose.value().fov, 65.f);
+    CHECK_EQ(pose.value().blendWeight, .25f);
+
+    CameraDocumentRuntime runtime;
+    REQUIRE(runtime.publish(document, nullptr).ok());
+    runtime.controller()->seekTimeline(1.5f);
+    REQUIRE(runtime.refresh(document).ok());
+    CHECK_EQ(runtime.controller()->captureDebugState().eye.x, 2.5f);
+    runtime.controller()->seekTimeline(0.f);
+    runtime.controller()->snap();
+    CHECK_EQ(runtime.controller()->getActiveRig(), std::string("a"));
+}
+
+TEST_CASE("editor.camera.refresh_resamples_edited_curve_at_current_playhead") {
+    CameraDocumentTarget target("rail");
+    auto                 shot = rig("rail", "cinematic");
+    apply(target, target.makeCreateRig(shot));
+    CameraTimelineKeyValue key;
+    key.id       = ObjectId("eye");
+    key.kind     = "float";
+    key.time     = 3.f;
+    key.property = "eyeX";
+    key.value    = 2.f;
+    apply(target, target.makeCreateKey(key));
+
+    CameraDocumentRuntime runtime;
+    REQUIRE(runtime.publish(target, nullptr).ok());
+    REQUIRE(runtime.controller()->activateRig("rail", 0.f));
+    runtime.controller()->seekTimeline(2.f);
+    key.value = 12.f;
+    apply(target, target.makeUpdateKey(key));
+    REQUIRE(runtime.refresh(target).ok());
+    CHECK_EQ(runtime.controller()->getTimelineTime(), 2.f);
+    CHECK_EQ(runtime.controller()->captureDebugState().eye.x, 12.f);
+    auto overlay = runtime.debugGizmo();
+    REQUIRE(overlay.ok());
+    CHECK_EQ(overlay.value().targetRevision, target.revision());
+    CHECK_EQ(overlay.value().primitives.size(), static_cast<std::size_t>(3));
+}
+
+TEST_CASE("editor.camera.refresh_retains_live_binding_collision_and_playback") {
+    CameraDocumentTarget target("bound");
+    apply(target, target.makeCreateRig(rig("hero", "follow")));
+    CameraTimelineKeyValue marker;
+    marker.id   = ObjectId("cue");
+    marker.kind = "event";
+    marker.name = "cue";
+    marker.time = .25f;
+    apply(target, target.makeCreateKey(marker));
+    marker.id   = ObjectId("end");
+    marker.time = 3.f;
+    apply(target, target.makeCreateKey(marker));
+
+    auto* scene = eve::scene::Scene::create();
+    scene->beginBuild();
+    scene->beginNode("root");
+    scene->addNode("actor");
+    scene->end();
+    REQUIRE(scene->mountBuildAs("camera-refresh-binding"));
+    eve::scene::SceneNodeRef anchor("camera-refresh-binding", "actor");
+    auto*                    camera = eve::graphics::Camera3D::createCamera();
+    CameraDocumentRuntime    runtime;
+    REQUIRE(runtime.publish(target, camera).ok());
+    auto* controller = runtime.controller();
+    REQUIRE(controller->activateRig("hero", 0.f));
+    controller->setTargetNode(&anchor);
+    controller->setCollisionEnabled(true);
+    controller->addCollisionBox(-30.f, -5.f, 2.f, 30.f, 5.f, 3.f);
+    controller->playTimeline(true);
+    controller->update(1.f);
+
+    auto property =
+        target.makeSet(select(target, "hero"), PropertyPath("rig.fov"), EditorValue(72.f), PropertySetMode::Absolute);
+    apply(target, std::move(property));
+    REQUIRE(runtime.refresh(target).ok());
+    REQUIRE(runtime.controller() == controller);
+    REQUIRE(controller->getCamera() == camera);
+    CHECK_EQ(controller->getTimelineTime(), 1.f);
+    REQUIRE(controller->isTimelinePlaying());
+    REQUIRE(controller->getTimelineLoop());
+    CHECK_EQ(controller->getPendingTimelineEventCount(), 1);
+    REQUIRE(controller->isObstructed());
+    CHECK_EQ(camera->getFov(), 72.f);
+
+    anchor.setPosition(5.f, 0.f, 0.f);
+    scene->updateTransformsAll();
+    controller->resetMotion();
+    CHECK_EQ(controller->getTargetX(), 5.f);
+    REQUIRE(controller->isObstructed());
+}
+
 TEST_CASE("editor.camera.invalid_snapshot_and_runtime_generation_are_atomic") {
     CameraDocumentTarget target("shot");
     apply(target, target.makeCreateRig(rig("hero")));
@@ -1629,6 +1760,8 @@ TEST_CASE("editor.decal.properties_are_reversible_persistent_and_gizmo_ready") {
     REQUIRE(target.applyDomainOperation(undo).ok());
     CHECK_EQ(*target.value("projection.size")->getIf<double>(), 0.5);
     REQUIRE(set(target, "texture.albedo", "textures/scorch.png").ok());
+    REQUIRE(set(target, "receiver.mask", int64_t{4}).ok());
+    REQUIRE(set(target, "decal.sortOrder", int64_t{-25}).ok());
     auto gizmo = DecalGizmoPreviewService().build(target);
     CHECK_EQ(static_cast<int>(gizmo.status), static_cast<int>(EditorStatus::Applied));
     REQUIRE_EQ(gizmo.primitives.size(), static_cast<std::size_t>(2));
@@ -1636,6 +1769,8 @@ TEST_CASE("editor.decal.properties_are_reversible_persistent_and_gizmo_ready") {
     DecalDocumentTarget restored("copy");
     REQUIRE(restored.loadSnapshot(target.snapshotValue()).ok());
     CHECK_EQ(*restored.value("texture.albedo")->getIf<std::string>(), std::string("textures/scorch.png"));
+    CHECK_EQ(*restored.value("receiver.mask")->getIf<int64_t>(), int64_t{4});
+    CHECK_EQ(*restored.value("decal.sortOrder")->getIf<int64_t>(), int64_t{-25});
 }
 
 TEST_CASE("editor.decal.snapshot_is_atomic_and_rejects_projection_rules") {
@@ -1663,12 +1798,16 @@ TEST_CASE("editor.decal.v1_snapshot_migrates_with_pom_disabled") {
     values->erase("projection.parallaxScale");
     values->erase("projection.parallaxMinLayers");
     values->erase("projection.parallaxMaxLayers");
+    values->erase("receiver.mask");
+    values->erase("decal.sortOrder");
     DecalDocumentTarget restored("restored");
     REQUIRE(restored.loadSnapshot(legacy).ok());
     CHECK_EQ(*restored.value("projection.parallaxScale")->getIf<double>(), 0.0);
     CHECK_EQ(*restored.value("projection.parallaxMinLayers")->getIf<double>(), 8.0);
     CHECK_EQ(*restored.value("projection.parallaxMaxLayers")->getIf<double>(), 24.0);
     CHECK_EQ(*restored.value("projection.edgeFadeWidth")->getIf<double>(), 0.06);
+    CHECK_EQ(*restored.value("receiver.mask")->getIf<int64_t>(), int64_t{255});
+    CHECK_EQ(*restored.value("decal.sortOrder")->getIf<int64_t>(), int64_t{0});
 }
 
 TEST_CASE("editor.decal.v2_snapshot_accepts_world_projection_upgrade") {
@@ -1702,6 +1841,40 @@ TEST_CASE("editor.decal.v2_and_v3_snapshots_fill_missing_pom_fields") {
     }
 }
 
+TEST_CASE("editor.decal.mesh_references_roundtrip_and_v5_defaults_to_projection") {
+    DecalDocumentTarget document("mesh-decal");
+    auto legacy = document.snapshotValue();
+    auto* root = legacy.getIf<EditorValue::Object>();
+    (*root)["schemaVersion"] = int64_t{5};
+    auto* values = (*root)["values"].getIf<EditorValue::Object>();
+    values->erase("mesh.target");
+    for (const char* path : kMeshLodProperties) values->erase(path);
+
+    REQUIRE(document.loadSnapshot(legacy).ok());
+    CHECK(document.value("mesh.target")->getIf<std::string>()->empty());
+    CHECK(!set(document, "mesh.lod1", "meshes/scorch-low").ok());
+    REQUIRE(set(document, "mesh.target", "scene/car").ok());
+    REQUIRE(set(document, "mesh.lod1", "meshes/scorch-low").ok());
+    CHECK(!set(document, "mesh.target", "").ok());
+
+    DecalDocumentTarget restored("restored-mesh-decal");
+    REQUIRE(restored.loadSnapshot(document.snapshotValue()).ok());
+    CHECK_EQ(*restored.value("mesh.target")->getIf<std::string>(), std::string("scene/car"));
+    CHECK_EQ(*restored.value("mesh.lod1")->getIf<std::string>(), std::string("meshes/scorch-low"));
+    CHECK(restored.value("mesh.lod0")->getIf<std::string>()->empty());
+    CHECK(DecalGizmoPreviewService().build(restored).primitives.empty());
+
+    auto& manager = eve::decal::DecalManager::inst();
+    DecalRuntimeBinding binding(&manager, nullptr);
+    DecalPublishingTarget publishing("published-mesh", &binding);
+    REQUIRE(publishing.loadSnapshot(legacy).ok());
+    const int previousId = binding.runtimeId();
+    CHECK(!publishing.loadSnapshot(document.snapshotValue()).ok());
+    CHECK_EQ(binding.runtimeId(), previousId);
+    CHECK(publishing.authoringTarget().value("mesh.target")->getIf<std::string>()->empty());
+    REQUIRE(binding.clear().ok());
+}
+
 TEST_CASE("editor.decal.runtime_replacement_resolves_assets_before_atomic_generation_swap") {
     auto& manager = eve::decal::DecalManager::inst();
     manager.clearAll();
@@ -1727,6 +1900,8 @@ TEST_CASE("editor.decal.runtime_replacement_resolves_assets_before_atomic_genera
     REQUIRE(set(target, "projection.mode", "world").ok());
     REQUIRE(set(target, "projection.parallaxScale", 0.05).ok());
     REQUIRE(set(target, "projection.edgeFadeWidth", 0.12).ok());
+    REQUIRE(set(target, "receiver.mask", int64_t{12}).ok());
+    REQUIRE(set(target, "decal.sortOrder", int64_t{99}).ok());
     REQUIRE(binding.publish(target).ok());
     CHECK(binding.runtimeId() != first);
     CHECK_EQ(manager.count(), 1);
@@ -1734,6 +1909,8 @@ TEST_CASE("editor.decal.runtime_replacement_resolves_assets_before_atomic_genera
     CHECK_EQ(manager.instances()[0].projectionMode, 3);
     CHECK_EQ(manager.instances()[0].parallaxScale, 0.05f);
     CHECK_EQ(manager.instances()[0].edgeFadeWidth, 0.12f);
+    CHECK_EQ(manager.instances()[0].receiverMask, uint8_t{12});
+    CHECK_EQ(manager.instances()[0].sortOrder, 99);
     REQUIRE(binding.clear().ok());
     CHECK_EQ(manager.count(), 0);
 }

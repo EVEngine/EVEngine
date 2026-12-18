@@ -39,10 +39,15 @@ AnimBoneMask::AnimBoneMask(AnimSkeleton* skeleton) : skeleton_(skeleton) {
     weights_.assign(static_cast<size_t>(skeleton_->getBoneCount()), 0.f);
 }
 
-void AnimBoneMask::setAll(float weight) { std::fill(weights_.begin(), weights_.end(), clampf(weight, 0.f, 1.f)); }
+int AnimBoneMask::getBoneCount() const { return skeleton_->getBoneCount(); }
+
+void AnimBoneMask::setAll(float weight) {
+    weights_.assign(static_cast<size_t>(getBoneCount()), clampf(weight, 0.f, 1.f));
+}
 
 bool AnimBoneMask::setBoneWeight(int boneIndex, float weight) {
     if (boneIndex < 0 || boneIndex >= getBoneCount()) return false;
+    weights_.resize(static_cast<size_t>(getBoneCount()), 0.f);
     weights_[static_cast<size_t>(boneIndex)] = clampf(weight, 0.f, 1.f);
     return true;
 }
@@ -55,6 +60,7 @@ bool AnimBoneMask::setBoneAndChildren(const std::string& boneName, float weight)
     if (!skeleton_) return false;
     const int root = skeleton_->findBone(boneName);
     if (root < 0) return false;
+    weights_.resize(static_cast<size_t>(getBoneCount()), 0.f);
     const float clamped = clampf(weight, 0.f, 1.f);
     for (int bone = 0; bone < skeleton_->getBoneCount(); ++bone) {
         int current = bone;
@@ -65,7 +71,7 @@ bool AnimBoneMask::setBoneAndChildren(const std::string& boneName, float weight)
 }
 
 float AnimBoneMask::getBoneWeight(int boneIndex) const {
-    if (boneIndex < 0 || boneIndex >= getBoneCount()) return 0.f;
+    if (boneIndex < 0 || static_cast<size_t>(boneIndex) >= weights_.size()) return 0.f;
     return weights_[static_cast<size_t>(boneIndex)];
 }
 
@@ -75,48 +81,49 @@ AnimLayerMixer::AnimLayerMixer(AnimSkeleton* skeleton) : skeleton_(skeleton) {
     skeleton_->applyBindPose(&pose_);
 }
 
-bool AnimLayerMixer::sourceAlreadyAttached(const IAnimPoseSource* source) const {
-    if (!source) return false;
-    if (baseSource_ == source) return true;
-    for (const Layer& layer : layers_)
-        if (layer.source == source) return true;
-    return false;
+IAnimPoseSource::~IAnimPoseSource() {
+    if (evaluationOwner_) evaluationOwner_->detachDestroyedSource(this);
+}
+
+AnimLayerMixer::~AnimLayerMixer() {
+    if (baseSource_) baseSource_->evaluationOwner_ = nullptr;
+    for (Layer& layer : layers_)
+        if (layer.source) layer.source->evaluationOwner_ = nullptr;
+}
+
+void AnimLayerMixer::detachDestroyedSource(const IAnimPoseSource* source) noexcept {
+    if (baseSource_ == source) baseSource_ = nullptr;
+    for (Layer& layer : layers_)
+        if (layer.source == source) layer.source = nullptr;
 }
 
 eve::Result<void> AnimLayerMixer::attachSource(IAnimPoseSource* source, const char* role) {
-    if (!source)
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                                                 std::string("animation mixer ") + role + " is null"));
-    if (source == this)
+    if (!source || source->getSkeleton() != skeleton_)
+        return eve::Result<void>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                   std::string("animation mixer ") + role + " has incompatible skeleton"));
+    if (advancing_ || pendingStep_ || source->evaluationOwner_)
         return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, "animation mixer cannot attach itself as a pose source"));
-    if (source->getSkeleton() != skeleton_)
-        return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, std::string("animation mixer ") + role + " skeleton mismatch"));
-    if (sourceAlreadyAttached(source))
-        return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Conflict, std::string("animation mixer ") + role + " is already attached"));
+            eve::DiagnosticCode::Conflict, "animation mixer source already owned or evaluation in progress"));
+    for (const IAnimPoseSource* ancestor = this; ancestor; ancestor = ancestor->evaluationOwner_)
+        if (ancestor == source)
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::Conflict, "animation mixer source would create an evaluation cycle"));
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
 eve::Result<void> AnimLayerMixer::setBaseSource(IAnimPoseSource* source) {
-    if (!source) {
-        baseSource_ = nullptr;
-        return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
-    }
-    // Allow replacing the current base with itself without conflict.
     if (source == baseSource_) return eve::Result<void>::success(eve::Status::success(eve::StatusCode::NoOp));
-    if (source == this)
-        return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, "animation mixer cannot attach itself as a pose source"));
-    if (source->getSkeleton() != skeleton_)
+    if (advancing_)
         return eve::Result<void>::failure(
-            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "animation mixer base skeleton mismatch"));
-    for (const Layer& layer : layers_)
-        if (layer.source == source)
-            return eve::Result<void>::failure(
-                eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "animation mixer base is already a layer"));
+            eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "animation mixer evaluation in progress"));
+    if (source) {
+        auto attached = attachSource(source, "base");
+        if (!attached) return eve::Result<void>::failure(attached.status());
+    }
+    if (baseSource_) baseSource_->evaluationOwner_ = nullptr;
     baseSource_ = source;
+    if (source) source->evaluationOwner_ = this;
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
@@ -166,7 +173,9 @@ eve::Result<int> AnimLayerMixer::addPoseLayer(const std::string& name, IAnimPose
     auto attached = attachSource(source, "layer");
     if (!attached) return eve::Result<int>::failure(attached.status());
 
-    layers_.push_back({name, source, mask, 1.f, mode == "additive", true, AnimAdditiveReference::BindPose});
+    layers_.push_back({name, source, mask, mask ? mask->lifetime_ : std::weak_ptr<const bool>{}, 1.f,
+                       mode == "additive", true, AnimAdditiveReference::BindPose});
+    source->evaluationOwner_ = this;
     return eve::Result<int>::success(static_cast<int>(layers_.size()) - 1);
 }
 
@@ -212,9 +221,11 @@ const AnimLayerMixer::Layer* AnimLayerMixer::findLayer(const std::string& name) 
 }
 
 bool AnimLayerMixer::removeLayer(const std::string& name) {
+    if (advancing_) return false;
     const auto it =
         std::find_if(layers_.begin(), layers_.end(), [&](const Layer& layer) { return layer.name == name; });
     if (it == layers_.end()) return false;
+    if (it->source) it->source->evaluationOwner_ = nullptr;
     layers_.erase(it);
     return true;
 }
@@ -290,7 +301,7 @@ void AnimLayerMixer::collectEvents(const std::string& layerName, IAnimPoseSource
 }
 
 void AnimLayerMixer::applyOverride(const Layer& layer) {
-    AnimPose* layerPose = layer.source->getPose();
+    const AnimPose* layerPose = layer.source->readPose();
     for (int bone = 0; bone < pose_.getBoneCount(); ++bone) {
         const float weight = layerBoneWeight(layer.mask, layer.weight, bone);
         if (weight <= 0.f) continue;
@@ -299,7 +310,7 @@ void AnimLayerMixer::applyOverride(const Layer& layer) {
 }
 
 void AnimLayerMixer::applyAdditive(const Layer& layer) {
-    AnimPose* layerPose = layer.source->getPose();
+    const AnimPose* layerPose = layer.source->readPose();
     for (int bone = 0; bone < pose_.getBoneCount(); ++bone) {
         const float weight = layerBoneWeight(layer.mask, layer.weight, bone);
         if (weight <= 0.f) continue;
@@ -312,14 +323,15 @@ void AnimLayerMixer::applyAdditive(const Layer& layer) {
 
 void AnimLayerMixer::compose() {
     events_.clear();
+    rootMotion_ = baseSource_ ? baseSource_->getRootMotionDelta() : TransformTRS::identity();
     if (baseSource_) {
-        pose_.copyFrom(baseSource_->getPose());
+        pose_.copyFrom(baseSource_->readPose());
         collectEvents("base", baseSource_);
     } else {
         skeleton_->applyBindPose(&pose_);
     }
     for (const Layer& layer : layers_) {
-        if (!layer.enabled || !layer.source) continue;
+        if (!layer.enabled || !layer.source || (layer.mask && layer.maskLifetime.expired())) continue;
         if (layer.weight <= 0.f) continue;
         collectEvents(layer.name, layer.source);
         if (layer.additive)
@@ -335,26 +347,45 @@ eve::Result<void> AnimLayerMixer::advance(const eve::SimulationStep& step) {
     if (!seconds) return eve::Result<void>::failure(seconds.status());
     (void)std::move(seconds).takeValue();
 
-    // The mixer owns the evaluation boundary: every attached source consumes the
-    // same injected step (including disabled layers, so their clocks stay in sync).
-    if (baseSource_ && baseSource_->hasCurrentTick() && step.tick <= baseSource_->currentTick())
+    const bool retry = pendingStep_.has_value();
+    if (advancing_ || (retry && (step.tick != pendingStep_->tick || step.delta != pendingStep_->delta)))
         return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Conflict, "animation mixer base source already consumed this tick"));
-    for (const Layer& layer : layers_) {
-        if (layer.source && layer.source->hasCurrentTick() && step.tick <= layer.source->currentTick())
+            eve::DiagnosticCode::Conflict, "animation mixer must finish the pending simulation step"));
+    auto conflicts = [&](const IAnimPoseSource* source) {
+        return source && source->hasCurrentTick() &&
+               (source->currentTick() > step.tick || (!retry && source->currentTick() == step.tick));
+    };
+    if (conflicts(baseSource_) ||
+        std::any_of(layers_.begin(), layers_.end(), [&](const Layer& layer) { return conflicts(layer.source); }))
+        return eve::Result<void>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "animation mixer source already consumed this tick"));
+
+    struct EvaluationScope {
+        bool& advancing;
+        ~EvaluationScope() { advancing = false; }
+    } scope{advancing_};
+    advancing_    = true;
+    pendingStep_  = step;
+    auto evaluate = [&](IAnimPoseSource* source) -> eve::Result<void> {
+        if (!source) return eve::Result<void>::success();
+        if (!source->hasCurrentTick() || source->currentTick() != step.tick) {
+            auto result = source->advance(step);
+            if (!result) return eve::Result<void>::failure(result.status());
+        }
+        const auto* pose = source->readPose();
+        if (source->getSkeleton() != skeleton_ || !pose || !pose->matchesSkeleton(*skeleton_))
             return eve::Result<void>::failure(eve::Diagnostic::error(
-                eve::DiagnosticCode::Conflict, "animation mixer layer source already consumed this tick"));
-    }
-    if (baseSource_) {
-        auto result = baseSource_->advance(step);
-        if (!result) return eve::Result<void>::failure(result.status());
-    }
+                eve::DiagnosticCode::InvalidArgument, "animation mixer source produced an incompatible pose"));
+        return eve::Result<void>::success();
+    };
+    auto baseResult = evaluate(baseSource_);
+    if (!baseResult) return eve::Result<void>::failure(baseResult.status());
     for (const Layer& layer : layers_) {
-        if (!layer.source) continue;
-        auto result = layer.source->advance(step);
+        auto result = evaluate(layer.source);
         if (!result) return eve::Result<void>::failure(result.status());
     }
     compose();
+    pendingStep_.reset();
     lastTick_    = step.tick;
     hasLastTick_ = true;
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));

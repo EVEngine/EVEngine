@@ -72,8 +72,8 @@
 #include "dialogue/DialogueSequence.h"
 #include "dialogue/DialogueState.h"
 #include "dnut_interpreter/SequenceRuntime.h"
-#include "statepatch/StateAccessAdapter.h"
-#include "statepatch/StatePatch.h"
+#include "transaction/StatePatch.h"
+#include "transaction/StatePatchStateAccessAdapter.h"
 #include "transaction/Transaction.h"
 #include "zeroerr/unittest.h"
 // dialogue_state_integration.cpp
@@ -270,7 +270,7 @@ TEST_CASE("dialogueState.statePatchTransactionFailureDoesNotPartiallyModify") {
     eve::statepatch::Store store;
     auto                   seed = eve::test_support::openStatePatchBatch(store);
     REQUIRE(seed.view.isBound());
-    CHECK(seed.view->set("actor", "value", "1"));
+    CHECK(seed.view->set("actor", "value", "1") == eve::statepatch::PatchAppendStatus::Appended);
     REQUIRE(store.commit(seed.view.get()).ok());
     const std::string before         = store.snapshotJson();
     const auto        beforeRevision = store.revision();
@@ -290,8 +290,8 @@ TEST_CASE("dialogueState.statePatchTransactionFailureDoesNotPartiallyModify") {
 
     auto batch = eve::test_support::openStatePatchBatch(store);
     REQUIRE(batch.view.isBound());
-    CHECK(batch.view->set("actor", "value", "2"));
-    CHECK(!batch.view->set("actor", "broken", "{"));
+    CHECK(batch.view->set("actor", "value", "2") == eve::statepatch::PatchAppendStatus::Appended);
+    CHECK(batch.view->set("actor", "broken", "{") == eve::statepatch::PatchAppendStatus::InvalidJson);
     eve::statepatch::StoreTransactionParticipant              participant(store, *batch.view);
     std::array<eve::transaction::ITransactionParticipant*, 1> participants{&participant};
     eve::transaction::Coordinator                             coordinator;
@@ -1993,18 +1993,20 @@ TEST_CASE("editor.actionTimeline.scriptPersistsDocumentAndReportsDirtyState") {
                                    root.generic_string() + R"(", "test.asset.reopened", "Reopened Action",
                 "content://Actions/Persistent.action", timelineAsset);
             reopenedLabel <- reopened.value.getTrackLabel(0);
+            reopenedDirty <- reopened.value.isDirty();
         )";
         vm.run(vm.compileSource(source.c_str()));
 
         CHECK(vm.find("opened").toTable().get<bool>("ok"));
         CHECK(vm.find("backed").toBool());
-        CHECK(!vm.find("initiallyDirty").toBool());
+        CHECK(vm.find("initiallyDirty").toBool());
         CHECK(vm.find("renameResult").toTable().get<bool>("ok"));
         CHECK(vm.find("dirtyAfterEdit").toBool());
         CHECK(vm.find("saveResult").toTable().get<bool>("ok"));
         CHECK(!vm.find("dirtyAfterSave").toBool());
         CHECK(vm.find("reopened").toTable().get<bool>("ok"));
         CHECK_EQ(vm.find("reopenedLabel").toString(), std::string("Gameplay Saved"));
+        CHECK(!vm.find("reopenedDirty").toBool());
 
         const std::string catalogSource = std::string(R"(
             catalogCreated <- module.createAssetCatalog(")") +

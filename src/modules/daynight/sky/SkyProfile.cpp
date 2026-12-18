@@ -62,6 +62,9 @@ struct SkyProfile::Impl {
     graphics::SkyAtmosphereParameters atmosphere;
     std::string                       wispsAsset;
     std::optional<uint32_t>           seed;
+    std::optional<graphics::SkyCelestialLayer> celestial;
+    std::string                                starMap;
+    uint32_t                                   starMapWidth = 0, starMapHeight = 0;
 };
 SkyProfile::SkyProfile(std::shared_ptr<const Impl> data) : data_(std::move(data)) {}
 const SkyRuntimeSettings&                SkyProfile::settings() const noexcept { return data_->settings; }
@@ -69,10 +72,17 @@ const graphics::SkyAtmosphereParameters& SkyProfile::atmosphere() const noexcept
 const std::string&                       SkyProfile::wispsAsset() const noexcept { return data_->wispsAsset; }
 
 std::optional<uint32_t> SkyProfile::proceduralSeed() const noexcept { return data_->seed; }
-Result<SkyProfile>      SkyProfile::decode(const Value& document) {
+const graphics::SkyCelestialLayer* SkyProfile::celestial() const noexcept {
+    return data_->celestial ? &*data_->celestial : nullptr;
+}
+const std::string& SkyProfile::starMapPath() const noexcept { return data_->starMap; }
+uint32_t           SkyProfile::starMapWidth() const noexcept { return data_->starMapWidth; }
+uint32_t           SkyProfile::starMapHeight() const noexcept { return data_->starMapHeight; }
+
+Result<SkyProfile> SkyProfile::decode(const Value& document) {
     try {
         const auto& version = field(document, "version");
-        if (!version.isInt64() || version.asInt() < 1 || version.asInt() > 6)
+        if (!version.isInt64() || version.asInt() < 1 || version.asInt() > 7)
             throw std::runtime_error("Unsupported sky profile version");
         if (version.asInt() == 1)
             fields(document, {"schema", "version", "mode", "clock", "weather", "sun", "atmosphere"});
@@ -81,6 +91,9 @@ Result<SkyProfile>      SkyProfile::decode(const Value& document) {
         else if (version.asInt() == 3)
             fields(document,
                         {"schema", "version", "mode", "clock", "weather", "sun", "atmosphere", "heightFog", "wispsAsset"});
+        else if (version.asInt() == 7)
+            fields(document, {"schema", "version", "mode", "clock", "weather", "sun", "atmosphere", "heightFog",
+                              "wispsAsset", "cloudMotion", "proceduralSeed", "celestial"});
         else if (version.asInt() == 6)
             fields(document, {"schema", "version", "mode", "clock", "weather", "sun", "atmosphere", "heightFog",
                                    "wispsAsset", "cloudMotion", "proceduralSeed"});
@@ -92,15 +105,18 @@ Result<SkyProfile>      SkyProfile::decode(const Value& document) {
         auto result = std::make_shared<Impl>();
         if (version.asInt() >= 3) {
             const auto& path = field(document, "wispsAsset");
-            if (version.asInt() == 6) {
+            if (version.asInt() >= 6) {
                 const auto& seed = field(document, "proceduralSeed");
-                if (!seed.isInt64() || seed.asInt() < 0 || seed.asInt() > 4294967295LL)
+                if (!(version.asInt() == 7 && seed.isNull()) &&
+                    (!seed.isInt64() || seed.asInt() < 0 || seed.asInt() > 4294967295LL))
                     throw std::runtime_error("Invalid procedural sky seed");
-                if (path.isNull()) result->seed = static_cast<uint32_t>(seed.asInt());
+                if (path.isNull() && !seed.isNull()) result->seed = static_cast<uint32_t>(seed.asInt());
             }
-            if (!result->seed && (!path.isString() || path.asString().empty() || path.asString().size() > 4096))
+            const bool noWisps = version.asInt() == 7 && path.isNull();
+            if (!result->seed && !noWisps &&
+                (!path.isString() || path.asString().empty() || path.asString().size() > 4096))
                 throw std::runtime_error("Invalid wisps manifest path");
-            if (!result->seed) result->wispsAsset = path.asString();
+            if (!result->seed && !noWisps) result->wispsAsset = path.asString();
         }
         if (version.asInt() >= 4) {
             const auto& source = field(document, "cloudMotion");
@@ -165,6 +181,56 @@ Result<SkyProfile>      SkyProfile::decode(const Value& document) {
             fog.directionalStartDistanceMetres = scalar(source, "directionalStartDistanceMetres");
             fog.atmosphereContribution         = scalar(source, "atmosphereContribution");
             fog.skyDistanceMetres              = scalar(source, "skyDistanceMetres");
+        }
+        if (version.asInt() == 7) {
+            const auto& source = field(document, "celestial");
+            fields(source, {"sunDisk", "starfield", "bodies"});
+            auto&       layer = result->celestial.emplace();
+            const auto& disk  = field(source, "sunDisk");
+            fields(disk, {"color", "radiusDegrees"});
+            layer.sunColor         = vector<float, 3>(disk, "color");
+            layer.sunRadiusDegrees = scalar(disk, "radiusDegrees");
+            const auto& stars      = field(source, "starfield");
+            fields(stars, {"color", "density", "rotationDegrees", "twilightElevationDegrees", "map"});
+            layer.starColor           = vector<float, 3>(stars, "color");
+            layer.starDensity         = scalar(stars, "density");
+            layer.starRotationDegrees = scalar(stars, "rotationDegrees");
+            layer.starTwilightDegrees = vector<float, 2>(stars, "twilightElevationDegrees");
+            const auto& map           = field(stars, "map");
+            if (!map.isNull()) {
+                fields(map, {"path", "width", "height"});
+                const auto& path = field(map, "path");
+                if (!path.isString() || path.asString().empty() || path.asString().size() > 4096)
+                    throw std::runtime_error("Invalid star map VFS path");
+                result->starMap   = path.asString();
+                const auto extent = [&](const char* name) {
+                    const auto& value = field(map, name);
+                    if (!value.isInt64() || value.asInt() < 1 || value.asInt() > 4096)
+                        throw std::runtime_error("Invalid star map extent");
+                    return static_cast<uint32_t>(value.asInt());
+                };
+                result->starMapWidth  = extent("width");
+                result->starMapHeight = extent("height");
+            }
+            const auto& bodies = field(source, "bodies");
+            if (!bodies.isArray() || bodies.arraySize() > graphics::SkyCelestialLayer::MaxBodies)
+                throw std::runtime_error("Expected at most four sky bodies");
+            for (size_t index = 0; index < bodies.arraySize(); ++index) {
+                const auto& body = bodies.at(index);
+                fields(body, {"color", "radiusDegrees", "inclinationDegrees", "yawDegrees", "phaseDegrees",
+                              "periodHours", "ambient", "ringOuterRadius", "ringTiltDegrees", "surface"});
+                const auto& surface = field(body, "surface");
+                if (!surface.isString() || (surface.asString() != "rocky" && surface.asString() != "gasGiant"))
+                    throw std::runtime_error("Unsupported sky body surface");
+                const auto model = surface.asString() == "rocky" ? graphics::SkyBodySurface::Rocky
+                                                                 : graphics::SkyBodySurface::GasGiant;
+                layer.bodies.push_back(
+                    {vector<float, 3>(body, "color"), scalar(body, "radiusDegrees"), scalar(body, "inclinationDegrees"),
+                     scalar(body, "yawDegrees"), scalar(body, "phaseDegrees"), scalar(body, "periodHours"),
+                     scalar(body, "ambient"), scalar(body, "ringOuterRadius"), scalar(body, "ringTiltDegrees"), model});
+            }
+            auto valid = layer.validate();
+            if (!valid) return Result<SkyProfile>::failure(valid.status());
         }
         auto timeline = SkyTimeline::create(result->settings.clock, result->settings.weather);
         if (!timeline) return Result<SkyProfile>::failure(timeline.status());

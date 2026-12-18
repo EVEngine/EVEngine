@@ -54,6 +54,9 @@ layout(set = 0, binding = 10, std140) uniform ShadowFrame {
 } shadow;
 
 layout(set = 0, binding = 11) uniform sampler2DArrayShadow shadowMap;
+layout(set = 0, binding = 14) uniform sampler2D decalParamsSampler;
+layout(set = 0, binding = 13) uniform sampler2D decalNormalSampler;
+layout(set = 0, binding = 12) uniform sampler2D decalAlbedoSampler;
 
 layout(location = 0) in vec2 vUV;
 layout(location = 0) out vec4 outColor;
@@ -132,6 +135,29 @@ void main() {
 
     vec3 V = normalize(ubo.cameraPos.xyz - worldPos);
     if (dot(N, V) < 0.0) N = -N;
+
+    vec4 decalA = textureLod(decalAlbedoSampler, uv, 0.0);
+    float decalCov = clamp(decalA.a, 0.0, 1.0);
+    if (decalCov > 0.001) {
+        // DecalLayer alpha-over blending already weights RGB by coverage.
+        albedo = albedo * (1.0 - decalCov) + decalA.rgb;
+        vec4 decalN = textureLod(decalNormalSampler, uv, 0.0);
+        float nWeight = clamp(decalN.a, 0.0, 1.0);
+        if (nWeight > 0.001) {
+            // Decode the accumulated, coverage-weighted world normal.
+            vec3 decalNormal = 2.0 * decalN.rgb - vec3(nWeight);
+            vec3 combinedNormal = N * (1.0 - nWeight) + decalNormal;
+            if (dot(combinedNormal, combinedNormal) > 1e-6)
+                N = normalize(combinedNormal);
+        }
+        vec4 decalP = textureLod(decalParamsSampler, uv, 0.0);
+        float pWeight = clamp(decalP.a, 0.0, 1.0);
+        if (pWeight > 0.001) {
+            roughness = mix(roughness, decalP.r, pWeight);
+            metallic = mix(metallic, decalP.g, pWeight);
+            emissive += decalA.rgb * decalP.b;
+        }
+    }
 
     vec3 viewPos = (ubo.view * vec4(worldPos, 1.0)).xyz;
     float viewDepth = max(-viewPos.z, 0.0);

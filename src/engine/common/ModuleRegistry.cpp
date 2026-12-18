@@ -135,8 +135,12 @@ eve::Result<void> ModuleManager::finishPluginRegistration(bool commit) {
         // Reserve retirement slots before publishing script bindings.
         manager.state_->retired_modules_.reserve(manager.state_->retired_modules_.size() +
                                                  manager.state_->registered_modules.size());
-        auto published = publishPluginBindings();
-        if (!published.ok()) error = published.status().describe();
+        // Before Runtime::initialize(), registration is complete but script
+        // publication belongs to exposeVM's normal lazy-binding phase.
+        if (vm()) {
+            auto published = publishPluginBindings();
+            if (!published.ok()) error = published.status().describe();
+        }
     }
     if (!commit || !error.empty()) {
         for (const auto& name : manager.state_->plugin_registration_added_) {

@@ -19,6 +19,8 @@ void exposeOrientationWarpingBindings(ssq::Table& table);
 
 /** @brief Register playback, sampling and event inspection for AnimPlayer. */
 void exposeAnimPlayerBindings(ssq::Table& table);
+/** @brief Register checked pose composition and compatibility methods for the mixer. */
+void exposeAnimLayerMixerBindings(ssq::Table& table);
 /** @brief Register the impulse/balance pose overlay Squirrel surface. */
 void exposePhysicalBalancePoseBindings(ssq::Table& table);
 

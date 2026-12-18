@@ -6,7 +6,7 @@
 #include "building/PlacementWorld.h"
 #include "building/StaticMeshSurface.h"
 #include "common/Diagnostic.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 
 #include <algorithm>
 #include <cmath>

@@ -20,6 +20,8 @@
 #   3. `eve zip` compresses a sample game into a .eve archive.
 #   4. `eve package --sdk` assembles a runnable game folder containing the runtime
 #      + game.eve (and, on Windows, the runtime DLLs).
+#   5. Native project plugins complete lifecycle assertions, packaged 30-frame
+#      acceptance, read-only player startup and isolated failure cleanup.
 #
 # Best-effort (WARN only, never blocks the release): try to run the desktop packaged game
 # from memory and check for the game's startup marker. Window/Vulkan init depends
@@ -332,6 +334,20 @@ echo "OK: native C++ plugin compiled: $(basename "$PLUGIN_OUT")"
 if [ "${SDK_TEST_ARCH:-}" = arm64 ]; then
   python3 "$SCRIPTS/verify-arm64-sdk.py" "$PLUGIN_OUT"
 fi
+
+# --- 6. Declarative platform plugin lifecycle and player-package acceptance ----
+# Native DLL loading, early registration, paused pumping, soft reload and failure
+# cleanup must work in the same SDK consumers receive; no external platform account.
+PLATFORM_PLUGIN_ARGS=(--sdk "$SDK" --work "$WORK/platform-plugin-runtime")
+if [ "$PLAT" = win32 ]; then
+  if [ "${SDK_TEST_ARCH:-}" = arm64 ]; then
+    PLATFORM_PLUGIN_ARGS+=(--cmake-architecture ARM64)
+  else
+    PLATFORM_PLUGIN_ARGS+=(--cmake-architecture x64)
+  fi
+fi
+python3 "$SCRIPTS/../../scripts/verify_project_plugins.py" "${PLATFORM_PLUGIN_ARGS[@]}"
+echo "OK: declarative platform plugin lifecycle and packaged player validated"
 
 if [ "${SDK_TEST_REQUIRE_RUN:-0}" = 1 ]; then
   python3 "$SCRIPTS/run-sdk-game.py" "$PKG/$RUNTIME"

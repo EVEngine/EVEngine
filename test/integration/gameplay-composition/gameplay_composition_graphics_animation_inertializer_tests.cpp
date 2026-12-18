@@ -1692,6 +1692,10 @@ TEST_CASE("actionTimelineDocuments.openSaveReconcileAndProtectDirtyTabs") {
 
     REQUIRE(workspace.close(second.value(), eve::editor::ActionTimelineCloseMode::Discard).ok());
     CHECK_EQ(workspace.activeDocument(), first.value());
+    const auto unsavedClose = workspace.close(first.value(), eve::editor::ActionTimelineCloseMode::ProtectDirty);
+    CHECK_EQ(unsavedClose.code(), eve::editor::EditorStatus::Conflict);
+    CHECK_EQ(workspace.activeDocument(), first.value());
+    REQUIRE(workspace.save(first.value()).ok());
     REQUIRE(workspace.close(first.value(), eve::editor::ActionTimelineCloseMode::ProtectDirty).ok());
     CHECK(workspace.activeDocument().empty());
 }
@@ -2304,7 +2308,7 @@ TEST_CASE("actionTimelineWidget.insertsRegisteredNotifyShapesAtCursor") {
 
 #include "../examples/agent/Environments.h"
 #include "agent/Agent.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 #include "ui/Layout.h"
 // agent_composition.cpp
 namespace test_agent_composition {

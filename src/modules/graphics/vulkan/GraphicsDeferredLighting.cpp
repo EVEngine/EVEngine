@@ -56,6 +56,9 @@ void Graphics::createDeferredLightingPipeline() {
             .buffer(9, vk::DescriptorType::eStorageBuffer, vk::ShaderStageFlagBits::eFragment, 1)
             .buffer(10, vk::DescriptorType::eUniformBuffer, vk::ShaderStageFlagBits::eFragment, 1)
             .image(11, vk::DescriptorType::eCombinedImageSampler, vk::ShaderStageFlagBits::eFragment, 1)
+            .image(12, vk::DescriptorType::eCombinedImageSampler, vk::ShaderStageFlagBits::eFragment, 1)
+            .image(13, vk::DescriptorType::eCombinedImageSampler, vk::ShaderStageFlagBits::eFragment, 1)
+            .image(14, vk::DescriptorType::eCombinedImageSampler, vk::ShaderStageFlagBits::eFragment, 1)
             .createUnique(device.instance);
     deferredLightingSetLayout      = *deferredLightingSetLayoutUnique;
     deferredLightingPipelineLayout = createPipelineLayout(device, deferredLightingSetLayout);
@@ -215,6 +218,13 @@ void Graphics::drawDeferredLighting() {
         device->updateDescriptorSets(w, {});
     }
     writeImage(11, shadowView, vk::Sampler(shadowSampler), currentShadowMap().image.currentLayout());
+
+    ensureDecalPlaceholders();
+    const auto* decal = decalLayerFresh ? currentDecalSlot() : nullptr;
+    const auto fallback = static_cast<GpuTexture*>(decalFlatAlbedo->gpuHandle)->imageView();
+    writeImage(12, decal ? decal->albedo.imageView() : fallback, deferredLightingSampler);
+    writeImage(13, decal ? decal->normal.imageView() : fallback, deferredLightingSampler);
+    writeImage(14, decal ? decal->params.imageView() : fallback, deferredLightingSampler);
 
     auto& cb = currentPresentCb();
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, deferredLightingPipeline);

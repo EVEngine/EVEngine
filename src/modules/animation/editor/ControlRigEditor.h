@@ -50,6 +50,10 @@ public:
     [[nodiscard]] Result<Value> snapshot() const;
     /** @brief Load schema-validated document through same reversible replacement path. */
     [[nodiscard]] Result<void> restore(const Value& value);
+    /** @brief Measure the committed rig at the current playhead, returning owned diagnostic values.
+     * @cost One instrumented evaluation plus serialization of goal snapshots.
+     */
+    [[nodiscard]] Result<Value> solveDiagnostics() const;
     /** @brief Seek an explicit time; updates preview atomically. */
     [[nodiscard]] Result<void> seek(double seconds);
     /** @brief Edit a control's local TRS, optionally creating/replacing a key at playhead. */

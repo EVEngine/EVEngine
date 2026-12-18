@@ -31,6 +31,30 @@ GPU 资源，应在初始化阶段调用。检查结果的 `ok` 后，通过 `va
 当前实现大气、背景高度雾与导入薄云的时间形变，完整云雾、天气及
 UDS 像素一致性仍在开发中；不要把此示例视为完整 UDS 替代品。
 
+## 异世界天空
+
+`eve.sky-profile` 版本 7 为 `daynight.prepareSky()` 增加独立的 `celestial` 配置。
+运行 `eve run examples/uds-sky` 可查看红日、双月、带环行星与自定义星图。
+
+- `sunDisk` 的 `color` 使用线性 HDR RGB，`radiusDegrees` 为角半径。
+  太阳盘沿现有主星轨道运动，主星的散射照明仍由 `sun.irradiance` 控制。
+- `starfield` 的 `density` 控制程序化星点密度（0–1），`color` 控制星空色调与强度，
+  `rotationDegrees` 绕世界 Y 轴旋转星空，`twilightElevationDegrees` 指定星空由全亮到隐藏的太阳高度角。
+  可把 `map` 设为 `null`，或者填写
+  `{path, width, height}` 叠加自定义星图。路径使用 VFS，图像为无文件头的 sRGB
+  RGBA8 等距柱状纹理，从北极到南极逐行存放，每边最多 4096 像素。样例提供了可替换的星图。
+- `bodies` 最多四项，按远到近排列。每项用 `radiusDegrees` 指定角半径，
+  用 `inclinationDegrees`、`yawDegrees`、`phaseDegrees` 与 `periodHours`
+  定义轨道，周期单位是模拟小时。初始相位为 0 时天体位于该轨道的地平线。
+  `surface` 可选带陨石坑的 `rocky` 或带条纹云带的 `gasGiant`。天体根据主星方向呈现明暗面，
+  `ambient` 控制背光面的最低亮度。
+  `ringOuterRadius` 为 0 时关闭环带，否则使用天体半径的倍数，
+  再通过 `ringTiltDegrees` 调整环带倾斜。
+
+主视图和反射共用相同的时钟与天体状态。天体受大气透射、地平线和云层遮挡影响。
+当前天体采用固定角尺寸的程序化球面和环带，适合天空背景。
+版本 7 可将 `wispsAsset` 和 `proceduralSeed` 同时设为 `null` 以使用无薄云的天空。
+
 ## 基本用法
 
 ```squirrel

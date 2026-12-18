@@ -190,7 +190,7 @@
 45. 决策 / 感知 / 动作 / 战斗 — `decision` `sensing` `action` `combat`
     条件求值、空间感知、中立动作生命周期、战斗结算（领域适配器挂上来）
 
-46. 事务 / 状态补丁 / 权限 / 策略 — `transaction` `statepatch` `authority` `policyregistry`
+46. 事务 / 权限 / 策略 — `transaction` `authority` `policyregistry`
     可回滚事务、带冲突检查的 JSON 补丁、actor/scope 权限、具名策略注册
 
 47. 玩法事件 / 结算 — `game_event` `settlement`

@@ -57,6 +57,13 @@ std::string eveSdkBaseUrl();
  */
 EVENGINE_API_FOUNDATION std::string fileSha256(const std::string& path);
 
+/** @brief Resolve the actual executable path without using cwd or a user-provided SDK hint.
+ * @return Owning canonical executable path, or Unsupported/Failed on unsupported hosts or OS query errors.
+ * @thread Calling tool/composition thread; invokes no callbacks and retains no borrowed paths.
+ * @cost One OS metadata query per host/SDK selection.
+ */
+[[nodiscard]] EVENGINE_API_FOUNDATION Result<std::string> executablePath();
+
 /**
  * @brief 定位 EVEngine SDK 根目录：--sdk 参数 > $EVENGINE_SDK > 可执行文件
  * 所在位置的 ../（<sdk>/bin/eve）> 当前目录 > `eve get` 安装的 SDK。

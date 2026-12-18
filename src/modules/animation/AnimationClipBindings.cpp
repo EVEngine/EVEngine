@@ -57,8 +57,31 @@ void exposeAnimClipBindings(ssq::Table& table) {
                 return bind.failInvalid(error.what());
             }
         });
+    auto chain = table.addClass("AnimRetargetChain", ssq::Class::Ctor<AnimRetargetChain()>());
+    chain.addVar("sourceRoot", &AnimRetargetChain::sourceRoot);
+    chain.addVar("sourceTip", &AnimRetargetChain::sourceTip);
+    chain.addVar("targetRoot", &AnimRetargetChain::targetRoot);
+    chain.addVar("targetTip", &AnimRetargetChain::targetTip);
+    chain.addVar("fkWeight", &AnimRetargetChain::fkWeight);
+    chain.addVar("ikWeight", &AnimRetargetChain::ikWeight);
+    chain.addVar("speedPlantThreshold", &AnimRetargetChain::speedPlantThreshold);
+    chain.addVar("strideScale", &AnimRetargetChain::strideScale);
     auto retarget = table.addClass<AnimRetargetProfile>(
         "AnimRetargetProfile", std::function<AnimRetargetProfile*()>([]() { return new AnimRetargetProfile(); }), true);
+    retarget.addFunc("addRetargetChain", [bind](AnimRetargetProfile* profile, const AnimRetargetChain& settings) {
+        return script::projectResult(bind.vm(), profile->addRetargetChain(settings));
+    });
+    retarget.addFunc("clearRetargetChains", &AnimRetargetProfile::clearRetargetChains);
+    retarget.addFunc("getRetargetChainReports", [bind](AnimRetargetProfile* profile) {
+        auto reports = Value::array({});
+        for (const auto& report : profile->getRetargetChainReports())
+            reports.pushBack(Value::object({{"targetTip", report.targetTip},
+                                            {"rmsBefore", report.rmsBefore},
+                                            {"rmsAfter", report.rmsAfter},
+                                            {"plantedFrames", report.plantedFrames}}));
+        return script::projectResult(bind.vm(), Result<Value>::success(std::move(reports)),
+                                     [](Value value) { return value; });
+    });
     retarget.addFunc("addBoneMapping", &AnimRetargetProfile::addBoneMapping);
     retarget.addFunc("clearBoneMappings", &AnimRetargetProfile::clearBoneMappings);
     retarget.addFunc("setNormalizedNameMatching", &AnimRetargetProfile::setNormalizedNameMatching);

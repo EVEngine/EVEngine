@@ -1,12 +1,13 @@
+import { Resources, Skills, Quest, Notifications } from "./hud.nut"
+
 // Presentation reads hp/cooldown; the UI never owns gameplay values.
 persist hudState = { hp = 0.78, cooldown = 0.0 }
-local displayedHp = hudState.hp
+persist panels = {}
 persist iconTexture = null
 persist iconId = 0
 persist dashTexture = null
 persist dashIconId = 0
-local scale = 1.0
-local safeMargin = 24.0
+local canvas = { width = 1280.0, height = 720.0, scale = 1.0, margin = 24.0 }
 local resolution = 0
 local hudWindow = eve.Window()
 local previousKeys = {}
@@ -21,59 +22,17 @@ function pressed(key) {
 
 local notice = "Click the scene to damage; Q or skill button to cast; R to heal"
 
-function configureHost(name, ax, ay, x, y, width, height, displayOnly) {
-    ui.select(name)
-    ui.setHostOverlay(true)
-    ui.setHostOverlayAlpha(0.0)
-    ui.setHostInputTransparent(displayOnly)
-    ui.setHostHudCanvas(1280.0, 720.0, scale)
-    ui.setHostSafeArea(safeMargin, safeMargin, safeMargin, safeMargin)
-    ui.setHostAnchor(ax, ay)
-    ui.setHostPos(x, y, ax, ay)
-    ui.setHostSize(width, height)
+function unmountHud() {
+    foreach (panel in panels) panel.unmount()
+    panels.clear()
 }
 
 function buildHud() {
-    ui.beginBuild()
-    ui.beginWindow("Resources", "root")
-    ui.text("VANGUARD / LEVEL 12", "title")
-    ui.resourceBar("hp", 360.0, 28.0, hudState.hp)
-    ui.text("Click the scene to take damage", "help")
-    ui.end()
-    if (!ui.mountBuildAs("resources")) throw "Could not mount resources"
-    configureHost("resources", 0.0, 0.0, 16.0, 16.0, 390.0, 120.0, true)
-    // Resource bars use their solid fill; the pulse glyph belongs only to skills.
-    ui.setImageTint("hp/value", 0.28, 0.92, 0.68, 1.0)
-    ui.setImageTint("hp/trail", 1.0, 0.58, 0.20, 1.0)
-
-    ui.beginBuild()
-    ui.beginWindow("Skills", "root")
-    ui.beginRow("slots", 12.0)
-    ui.skillSlot("pulse", 88.0, iconId, hudState.cooldown / 4.0, "")
-    ui.skillSlot("dash", 88.0, dashIconId, 0.0, "")
-    ui.end()
-    ui.text("", "cooldown-label")
-    ui.end()
-    if (!ui.mountBuildAs("skills")) throw "Could not mount skills"
-    ui.setText("pulse/key", "Q")
-    ui.setText("dash/key", "E")
-    configureHost("skills", 0.5, 1.0, 0.0, -16.0, 188.0, 130.0, false)
-
-    ui.beginBuild()
-    ui.beginWindow("Quest", "root")
-    ui.text("OBJECTIVE", "title")
-    ui.text("Secure the relay station", "objective")
-    ui.text("F1: scale | F2: safe area | V: resolution", "controls")
-    ui.end()
-    if (!ui.mountBuildAs("quest")) throw "Could not mount quest"
-    configureHost("quest", 1.0, 0.0, -16.0, 16.0, 370.0, 120.0, true)
-
-    ui.beginBuild()
-    ui.beginWindow("Notifications", "root")
-    ui.text(notice, "notice")
-    ui.end()
-    if (!ui.mountBuildAs("notifications")) throw "Could not mount notification"
-    configureHost("notifications", 0.5, 0.0, 0.0, 150.0, 650.0, 60.0, true)
+    panels.resources <- Resources(ui, canvas, hudState.hp).mountAs("resources")
+    panels.skills <- Skills(ui, canvas, iconId, dashIconId, hudState.cooldown / 4.0,
+                           cast, activateDash).mountAs("skills")
+    panels.quest <- Quest(ui, canvas).mountAs("quest")
+    panels.notifications <- Notifications(ui, canvas, notice).mountAs("notifications")
 }
 
 function cast() {
@@ -86,15 +45,15 @@ function takeDamage() {
     hudState.hp = hudState.hp > 0.15 ? hudState.hp - 0.15 : 0.0
     notice = "HIT / decorative HUD allows scene input"
 }
-function configureAll() {
-    foreach (name in ["resources", "skills", "quest", "notifications"]) {
-        ui.select(name)
-        ui.setHostHudCanvas(1280.0, 720.0, scale)
-        ui.setHostSafeArea(safeMargin, safeMargin, safeMargin, safeMargin)
-    }
+function activateDash() { notice = "DASH / input received" }
+
+function updateCanvas(scale, margin) {
+    canvas = { width = canvas.width, height = canvas.height, scale = scale, margin = margin }
+    foreach (panel in panels) panel.setProps({ canvas = canvas })
 }
 
 eve_init <- function() {
+    unmountHud()
     local image = eve.Image()
     local pixels = image.newEmptyImageData(32, 32, "RGBA8")
     for (local y = 0; y < 32; ++y)
@@ -125,23 +84,26 @@ eve_init <- function() {
 }
 
 eve_update <- function(dt) {
-    local click = ui.consumeClick()
-    while (click != "") {
-        if (click == "skills/pulse/activate") cast()
-        if (click == "skills/dash/activate") notice = "DASH / input received"
-        click = ui.consumeClick()
-    }
+    // dispatchEvents also queues click copies for legacy polling.
+    while (ui.consumeClick() != "") {}
     if (!ui.wantCaptureKeyboard()) {
         if (pressed("Q")) cast()
         if (pressed("R")) hudState.hp = 1.0
-        if (pressed("F1")) { scale = scale > 1.0 ? 1.0 : 1.25; configureAll() }
-        if (pressed("F2")) { safeMargin = safeMargin > 24.0 ? 24.0 : 90.0; configureAll() }
+        if (pressed("F1")) {
+            updateCanvas(canvas.scale > 1.0 ? 1.0 : 1.25, canvas.margin)
+        }
+        if (pressed("F2")) {
+            updateCanvas(canvas.scale, canvas.margin > 24.0 ? 24.0 : 90.0)
+        }
         if (pressed("V")) {
+            unmountHud()
             resolution = (resolution + 1) % 3
             if (resolution == 0) hudWindow.setSize(1280, 720)
             else if (resolution == 1) hudWindow.setSize(1280, 800)
             else hudWindow.setSize(1680, 720)
             // Window recreation shuts down the UI backend; registrations belong to that backend lifetime.
+            iconId = 0
+            dashIconId = 0
             eve_init()
         }
     }
@@ -151,20 +113,13 @@ eve_update <- function(dt) {
     }
     previousMouse = mouseDown
     hudState.cooldown = hudState.cooldown > dt ? hudState.cooldown - dt : 0.0
-    ui.select("resources")
-    ui.setValue("hp/value", hudState.hp)
-    if (displayedHp != hudState.hp) {
-        ui.animateItemValue("hp/trail", hudState.hp, hudState.hp < displayedHp ? 450.0 : 0.0,
-                            "outQuad", hudState.hp < displayedHp ? 350.0 : 0.0)
-        displayedHp = hudState.hp
-    }
-    ui.setText("hp/label", "HP " + (hudState.hp * 100.0).tointeger() + " / 100")
-    ui.select("skills")
-    ui.setValue("pulse/cooldown", hudState.cooldown / 4.0)
-    ui.setEnabled("pulse/activate", hudState.cooldown <= 0.0)
-    ui.setText("cooldown-label", hudState.cooldown > 0.0 ? "PULSE / recharging" : "PULSE / ready")
-    ui.select("notifications")
-    ui.setText("notice", notice)
+    if (panels.resources.props.hp != hudState.hp)
+        panels.resources.setProps({ hp = hudState.hp })
+    local cooldown = hudState.cooldown / 4.0
+    if (panels.skills.props.cooldown != cooldown)
+        panels.skills.setProps({ cooldown = cooldown })
+    if (panels.notifications.props.message != notice)
+        panels.notifications.setProps({ message = notice })
 }
 
 eve_render <- function() {
@@ -191,10 +146,11 @@ eve_render <- function() {
 
 eve_reload <- function() { eve_init() }
 eve_quit = function() {
+    unmountHud()
     if (iconId != 0) ui.unregisterTexture(iconId)
-    if(dashIconId!=0)ui.unregisterTexture(dashIconId)
-    dashIconId=0
-    dashTexture=null
+    if (dashIconId != 0) ui.unregisterTexture(dashIconId)
     iconId = 0
+    dashIconId = 0
     iconTexture = null
+    dashTexture = null
 }

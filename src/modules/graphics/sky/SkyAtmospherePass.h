@@ -3,12 +3,33 @@
 #include <glm/mat4x4.hpp>
 #include <glm/vec3.hpp>
 #include <memory>
+#include <vector>
 #include "common/Export.h"
 #include "common/Result.h"
 
 namespace eve::graphics {
 class Graphics;
 struct SkyWispsLayer;
+struct ShaderImageInput;
+
+enum class SkyBodySurface { Rocky, GasGiant };
+
+struct SkyBody {
+    std::array<float, 3> color{};
+    float                radiusDegrees      = 1;
+    float                inclinationDegrees = 0, yawDegrees = 0, phaseDegrees = 0, periodHours = 24;
+    float                ambient = .1f, ringOuterRadius = 0, ringTiltDegrees = 25;
+    SkyBodySurface       surface = SkyBodySurface::Rocky;
+};
+
+struct SkyCelestialLayer {
+    static constexpr size_t             MaxBodies = 4;
+    std::array<float, 3>                sunColor{}, starColor{};
+    float                               sunRadiusDegrees = .5f, starDensity = 0, starRotationDegrees = 0;
+    std::array<float, 2>                starTwilightDegrees{-13, -3};
+    std::vector<SkyBody>                bodies;  // Draw order, farthest first.
+    [[nodiscard]] EVENGINE_API_BACKENDS Result<void> validate() const;
+};
 
 /** @brief Analytic background height fog in metre units, independent of legacy scene fog.
  * @details Density zero disables the layer. Ambient lighting is derived from the same atmosphere and sun.
@@ -67,6 +88,7 @@ struct SkyAtmosphereFrame {
     float             wispsMorphPhase = 0;  // Normalized periodic phase in [0,1).
     /** @brief Injected solar-day fraction in [0,1); zero is midnight, independent of render count. */
     float dayPhase = 0;
+    double celestialHours = 0;  // Elapsed simulated hours, independent of the wrapping solar day.
 };
 
 /**
@@ -91,9 +113,9 @@ public:
      * @cost GPU pipeline creation and upload, plus 81 CPU optical bakes for the optical cycle;
      * amortize over the lifetime of a sky configuration (about 22 MiB of shared optical volume data,
      * plus about 21.3 MiB for the two optional 1024-square RGBA16F lunar mip chains). */
-    [[nodiscard]] static Result<std::unique_ptr<SkyAtmospherePass>> prepare(Graphics&                      graphics,
-                                                                            const SkyAtmosphereParameters& parameters,
-                                                                            const SkyWispsLayer* wisps = nullptr);
+    [[nodiscard]] static Result<std::unique_ptr<SkyAtmospherePass>> prepare(
+        Graphics& graphics, const SkyAtmosphereParameters& parameters, const SkyWispsLayer* wisps = nullptr,
+        const SkyCelestialLayer* celestial = nullptr, const ShaderImageInput* starMap = nullptr);
     ~SkyAtmospherePass();
     SkyAtmospherePass(const SkyAtmospherePass&)            = delete;
     SkyAtmospherePass& operator=(const SkyAtmospherePass&) = delete;

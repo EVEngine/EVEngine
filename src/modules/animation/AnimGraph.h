@@ -2,10 +2,12 @@
 #include "common/Export.h"
 
 
-#include "animation/AnimPose.h"
+#include "animation/AnimFullBodyIK.h"
 #include "animation/AnimPoseSource.h"
 #include "common/Time.h"
 
+#include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -43,6 +45,14 @@ public:
     int addLayer(int base, int overlay, float weight = 1.f);
     /** @brief Adds one shot. */
     int addOneShot(int base, int shot, float fadeIn = 0.1f, float fadeOut = 0.1f);
+    /** @brief Append an inactive Full Body IK node over an existing child. Copies options; owner-thread only. */
+    [[nodiscard]] Result<int> addFullBodyIK(int child, int rootBone, const AnimFullBodyOptions& options);
+    /** @brief Insert or replace one goal by effector bone. Invalid updates leave existing goals intact. */
+    [[nodiscard]] Result<void> setFullBodyIKGoal(int node, int bone, const AnimIKGoal& target, float influence);
+    /** @brief Remove all goals from the node. Its child pose then passes through on evaluation. */
+    [[nodiscard]] Result<void> clearFullBodyIKGoals(int node);
+    /** @brief Copy the last evaluated solve report or failure. Inactive nodes report zero iterations. */
+    [[nodiscard]] Result<AnimFullBodyReport> getFullBodyIKReport(int node) const;
     /** @brief Adds blend space 1 d. */
     int addBlendSpace1D();
     /** @brief Adds blend space 2 d. */
@@ -107,10 +117,17 @@ public:
     [[nodiscard]] eve::SimulationTick currentTick() const noexcept override { return lastTick_; }
 
 private:
-    enum class Kind { Clip, Blend, Additive, Layer, OneShot, BlendSpace1D, BlendSpace2D };
+    enum class Kind { Clip, Blend, Additive, Layer, OneShot, BlendSpace1D, BlendSpace2D, FullBodyIK };
     struct Point {
         float x = 0.f, y = 0.f;
         int   child = -1;
+    };
+    struct FullBodyState {
+        int                               root = -1;
+        AnimFullBodyOptions               options;
+        std::vector<AnimFullBodyGoal>     goals;
+        std::optional<AnimFullBodyReport> report;
+        std::optional<Status>             error;
     };
     struct Node {
         Kind                  kind = Kind::Clip;
@@ -128,6 +145,7 @@ private:
         AnimPose              cache;
         AnimPose              scratch;
         unsigned              cacheGeneration = 0;
+        std::unique_ptr<FullBodyState> fullBody;
     };
 
     int             addNode(Kind kind);

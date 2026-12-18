@@ -66,6 +66,7 @@ bool isEngineName(const std::string& name) {
         "ARGV",
         "eve_init",
         "eve_update",
+        "eve_camera_update",
         "eve_render",
         "eve_quit",
         "eve_reload",

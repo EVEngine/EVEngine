@@ -6,7 +6,7 @@
 #include "building/PlacementWorld.h"
 #include "building/StaticMeshSurface.h"
 #include "common/Diagnostic.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 
 #include <algorithm>
 #include <cmath>
@@ -256,9 +256,7 @@ bool PlacementSystem::canPlaceFree(PlacementWorld *world, const std::string &bui
         if (reason) *reason = "free_invalid_anchor";
         return false;
     }
-    int cellX = 0;
-    int cellY = 0;
-    grid::worldToCell(*world->grid_, worldX, worldY, cellX, cellY, world->width_, world->height_);
+    const auto [cellX, cellY] = grid::worldToCell(*world->grid_, worldX, worldY, world->width_, world->height_);
     if (cellX < 0 || cellX >= world->width_ || cellY < 0 || cellY >= world->height_) {
         if (reason) *reason = "free_out_of_bounds";
         return false;
@@ -317,8 +315,10 @@ eve::Result<PlacedBuilding> PlacementSystem::placeFreeResult(PlacementWorld *wor
     placed.elevation     = elevation;
     placed.rotationDeg   = normalizeRotation(buildingId, rotationDeg);
     applyDefinitionFreeFootprint(placed, *def, *world);
-    grid::worldToCell(*world->grid_, worldX, worldY, placed.originCellX, placed.originCellY, world->width_,
-                      world->height_);
+    const auto [projectedX, projectedY] =
+        grid::worldToCell(*world->grid_, worldX, worldY, world->width_, world->height_);
+    placed.originCellX                   = projectedX;
+    placed.originCellY                   = projectedY;
     placed.channel                       = def->channel;
     placed.tags                          = def->tags;
     world->buildings_[placed.instanceId] = placed;
@@ -378,8 +378,10 @@ eve::Result<PlacedBuilding> PlacementSystem::placeFreeSurfaceResult(PlacementWor
     placed.elevation     = elevation;
     placed.rotationDeg   = normalizeRotation(buildingId, rotationDeg);
     applyDefinitionFreeFootprint(placed, *def, *world);
-    grid::worldToCell(*world->grid_, planeX, planeY, placed.originCellX, placed.originCellY, world->width_,
-                      world->height_);
+    const auto [projectedX, projectedY] =
+        grid::worldToCell(*world->grid_, planeX, planeY, world->width_, world->height_);
+    placed.originCellX                   = projectedX;
+    placed.originCellY                   = projectedY;
     placed.channel                       = def->channel;
     placed.tags                          = def->tags;
     placed.surfaceId                     = patch.anchor.surfaceId;

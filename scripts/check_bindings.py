@@ -79,7 +79,6 @@ DOC_ALIASES = {
     "card": "cardgame",
     "data": "data",          # class DataModule
     "tensor": "tensor",      # class TF
-    "grid": "grid",
     "rpg_balance": "rpg-balance",
 }
 

@@ -67,3 +67,6 @@ __pycache__/
 /eve_snapshot.json
 /scenario_repro_test.json
 /scenario_roundtrip_test.json
+
+# Project-local plugin cache, process locks and interrupted-install journals.
+.eve/

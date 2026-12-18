@@ -3,10 +3,15 @@
 Run with `make run/win32-debug GAME=examples/uds-sky` (or the corresponding host
 platform). Requires the Vulkan graphics provider and daynight module.
 
-`sky-procedural.json` is the default version-6 configuration. It needs no imported
-assets and starts at 05:00, advancing 0.1 sky hours per second. Change the seed or
-clock in this file and restart. The camera uses 1280x720, 75-degree horizontal FOV
-and a 15-degree upward view from two metres. External pack usage is described below.
+`sky-otherworld.json` is the default profile. It starts at 03:30 with two moons,
+a ringed planet, a blue-violet star map and procedural stars. The red sun rises
+into view as the clock advances. Edit the profile and restart to try different
+orbits, colors and angular sizes. The camera uses a 75-degree horizontal FOV
+and looks 15 degrees above the horizon from two metres.
+
+Select `sky-procedural.json` in `main.nut` for the version-6 procedural reference.
+It starts at 05:00 at 0.1 sky hours per real second and requires no imported assets.
+External pack usage is described below.
 The example explicitly selects the graphics-owned `filmic` display mode. This
 does not change the default presentation mode of other examples or legacy skies.
 It also enables photographic cosine-fourth vignette at the reference intensity

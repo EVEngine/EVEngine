@@ -3,6 +3,10 @@
 #include "animation/AnimPose.h"
 #include "animation/AnimSkeleton.h"
 #include "animation/AnimSmr.h"
+#include "animation/AnimTransformInternal.h"
+
+#include <ik/vec.hpp>
+#include <optional>
 
 #include "common/Exception.h"
 
@@ -362,6 +366,34 @@ void AnimClip::collectEvents(float previousTime, float currentTime, bool loop, s
     }
 }
 
+void AnimClip::collectNotifies(float previousTime, float currentTime, bool loop, std::vector<AnimNotify>& out) const {
+    if (events_.empty() || !std::isfinite(previousTime) || !std::isfinite(currentTime) || currentTime <= previousTime)
+        return;
+    auto appendRange = [&](double from, double to, bool includeFrom) {
+        for (const auto& event : events_)
+            if ((includeFrom ? event.t >= from : event.t > from) && event.t <= to)
+                out.push_back({event.name, event.payload});
+    };
+    if (!loop || duration_ <= 1e-8f) {
+        appendRange(previousTime, duration_ > 0.f ? std::min(currentTime, duration_) : currentTime, false);
+        return;
+    }
+    const double duration = duration_;
+    double       from     = std::fmod(static_cast<double>(previousTime), duration);
+    if (from < 0.) from += duration;
+    double remaining   = static_cast<double>(currentTime) - previousTime;
+    bool   includeFrom = false;
+    while (remaining >= duration - from) {
+        appendRange(from, duration, includeFrom);
+        const double next = remaining - (duration - from);
+        if (next == remaining && from == 0.) return;
+        remaining   = next;
+        from        = 0.;
+        includeFrom = true;
+    }
+    appendRange(from, from + remaining, includeFrom);
+}
+
 int AnimClip::getPositionKeyCount(int boneIndex) const {
     if (boneIndex < 0 || boneIndex >= static_cast<int>(tracks_.size())) return 0;
     return static_cast<int>(tracks_[static_cast<size_t>(boneIndex)].positions.size());
@@ -581,6 +613,7 @@ void AnimClip::sampleLod(float time, AnimPose* out, const AnimSkeleton* skeleton
     if (lodLevel < 0) throw Exception("AnimClip.sampleLod: lodLevel must be >= 0");
     const int boneCount = skeleton->getBoneCount();
     out->resize(boneCount);
+    out->localTopologyFingerprint_ = skeleton->topologyFingerprint();
     time = clampf(wrapTime(time), 0.f, duration_);
     for (int i = 0; i < boneCount; ++i) {
         const TransformTRS& bind = skeleton->bindLocal(i);
@@ -588,10 +621,15 @@ void AnimClip::sampleLod(float time, AnimPose* out, const AnimSkeleton* skeleton
     }
 }
 
+void AnimClip::sampleTimeline(float seconds, AnimPose& pose, const AnimSkeleton& skeleton) const {
+    sampleClamped(seconds, &pose, &skeleton);
+}
+
 void AnimClip::sampleClamped(float time, AnimPose* out, const AnimSkeleton* skeleton) const {
     if (!out) throw Exception("AnimClip.sample: pose is null");
     const int boneCount = skeleton ? skeleton->getBoneCount() : static_cast<int>(tracks_.size());
     out->resize(boneCount);
+    out->localTopologyFingerprint_ = skeleton ? std::optional(skeleton->topologyFingerprint()) : std::nullopt;
     time = clampf(time, 0.f, duration_);
     for (int i = 0; i < boneCount; ++i) {
         const TransformTRS& fb = skeleton ? skeleton->bindLocal(i) : TransformTRS::identity();
@@ -723,6 +761,35 @@ void AnimRetargetProfile::setInteractionCorrectionWeight(float weight) {
     interactionCorrectionWeight_ = weight;
 }
 
+Result<void> AnimRetargetProfile::addRetargetChain(const AnimRetargetChain& chain) {
+    if (chain.sourceRoot.empty() || chain.sourceTip.empty() || chain.targetRoot.empty() || chain.targetTip.empty() ||
+        chain.sourceRoot == chain.sourceTip || chain.targetRoot == chain.targetTip || !std::isfinite(chain.fkWeight) ||
+        chain.fkWeight < 0.f || chain.fkWeight > 1.f || !std::isfinite(chain.ikWeight) || chain.ikWeight < 0.f ||
+        chain.ikWeight > 1.f || !std::isfinite(chain.speedPlantThreshold) || chain.speedPlantThreshold < 0.f ||
+        !std::isfinite(chain.strideScale) || chain.strideScale < 0.f)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "invalid retarget chain configuration"));
+    auto existing = std::find_if(chains_.begin(), chains_.end(),
+                                 [&](const auto& item) { return item.targetTip == chain.targetTip; });
+    if (existing != chains_.end()) {
+        *existing = chain;
+    } else {
+        if (chains_.size() >= 32)
+            return Result<void>::failure(
+                Diagnostic::error(DiagnosticCode::InvalidArgument, "too many retarget chains"));
+        chains_.push_back(chain);
+    }
+    chainReports_.clear();
+    return Result<void>::success();
+}
+
+void AnimRetargetProfile::clearRetargetChains() {
+    chains_.clear();
+    chainReports_.clear();
+}
+
+std::vector<AnimRetargetChainReport> AnimRetargetProfile::getRetargetChainReports() const { return chainReports_; }
+
 void AnimRetargetProfile::addInteractionIkChain(const std::string& rootBone, const std::string& midBone,
                                                 const std::string& tipBone) {
     if (rootBone.empty() || midBone.empty() || tipBone.empty())
@@ -808,6 +875,95 @@ AnimClip* AnimClip::retarget(const AnimSkeleton* sourceSkeleton, const AnimSkele
     return retargetWithProfile(sourceSkeleton, targetSkeleton, &profile);
 }
 
+namespace {
+using ChainPoint = ::ik::vec<double, 3>;
+
+ChainPoint chainPoint(const TransformTRS& t) { return {t.px, t.py, t.pz}; }
+
+std::vector<int> namedChain(const AnimSkeleton& skeleton, const std::string& first, const std::string& last) {
+    const int        root = skeleton.findBone(first);
+    std::vector<int> path;
+    for (int bone = skeleton.findBone(last); bone >= 0; bone = skeleton.getParent(bone)) {
+        path.push_back(bone);
+        if (bone == root) break;
+    }
+    if (path.size() < 2 || path.back() != root)
+        throw Exception("AnimClip.retargetWithProfile: invalid retarget chain %s -> %s", first.c_str(), last.c_str());
+    std::reverse(path.begin(), path.end());
+    return path;
+}
+
+double chainLength(const AnimPose& pose, const std::vector<int>& chain) {
+    double length = 0.;
+    for (size_t i = 1; i < chain.size(); ++i)
+        length += ::ik::length(chainPoint(pose.world(chain[i])) - chainPoint(pose.world(chain[i - 1])));
+    return length;
+}
+
+ChainPoint chainVector(const AnimPose& pose, int root, int tip) {
+    const auto& frame  = pose.world(root);
+    auto        offset = pose.world(tip);
+    offset.px -= frame.px;
+    offset.py -= frame.py;
+    offset.pz -= frame.pz;
+    TransformTRS inverse;
+    inverse.qx = -frame.qx;
+    inverse.qy = -frame.qy;
+    inverse.qz = -frame.qz;
+    inverse.qw = frame.qw;
+    return chainPoint(detail::mulTRS(inverse, offset));
+}
+
+TransformTRS blendChainFK(const TransformTRS& bind, const TransformTRS& solved, float weight) {
+    if (weight >= 1.f) return solved;
+    auto out = bind;
+    out.px += (solved.px - bind.px) * weight;
+    out.py += (solved.py - bind.py) * weight;
+    out.pz += (solved.pz - bind.pz) * weight;
+    out.sx += (solved.sx - bind.sx) * weight;
+    out.sy += (solved.sy - bind.sy) * weight;
+    out.sz += (solved.sz - bind.sz) * weight;
+    slerpQuat(bind.qx, bind.qy, bind.qz, bind.qw, solved.qx, solved.qy, solved.qz, solved.qw, weight, out.qx, out.qy,
+              out.qz, out.qw);
+    return out;
+}
+
+struct RetargetChainState {
+    const AnimRetargetChain*  settings = nullptr;
+    std::vector<int>          source, target;
+    ChainPoint                sourceBind{0., 0., 0.}, targetBind{0., 0., 0.};
+    double                    scale = 1.;
+    std::optional<ChainPoint> previousSource, previousTarget, planted;
+    AnimRetargetChainReport   report;
+};
+
+ChainPoint retargetContact(RetargetChainState& chain, const AnimPose& source, const AnimPose& target, float dt) {
+    const int   sourceRoot = chain.source.front(), sourceTip = chain.source.back();
+    const auto& config = *chain.settings;
+    auto        offset = (chainVector(source, sourceRoot, sourceTip) - chain.sourceBind) * chain.scale;
+    offset[0] *= config.strideScale;
+    offset[2] *= config.strideScale;
+    offset     = offset + chain.targetBind;
+    auto frame = target.world(chain.target.front());
+    frame.sx = frame.sy = frame.sz = 1.f;
+    TransformTRS sample;
+    sample.px                    = float(offset[0]);
+    sample.py                    = float(offset[1]);
+    sample.pz                    = float(offset[2]);
+    const auto desired           = chainPoint(detail::mulTRS(frame, sample));
+    const auto sourceTipPosition = chainPoint(source.world(sourceTip));
+    if (config.speedPlantThreshold > 0.f && chain.previousSource && dt > 0.f) {
+        const double speed = ::ik::length(sourceTipPosition - *chain.previousSource) / dt;
+        if (chain.planted && speed > 1.5 * config.speedPlantThreshold) chain.planted.reset();
+        if (!chain.planted && speed <= config.speedPlantThreshold) chain.planted = chain.previousTarget;
+    }
+    chain.previousSource = sourceTipPosition;
+    chain.previousTarget = desired;
+    if (chain.planted) ++chain.report.plantedFrames;
+    return chain.planted.value_or(desired);
+}
+}  // namespace
+
 AnimClip* AnimClip::retargetWithProfile(const AnimSkeleton* sourceSkeleton, const AnimSkeleton* targetSkeleton,
                                         AnimRetargetProfile* profile) const {
     if (!sourceSkeleton || !targetSkeleton) throw Exception("AnimClip.retargetWithProfile: skeleton is null");
@@ -822,6 +978,27 @@ AnimClip* AnimClip::retargetWithProfile(const AnimSkeleton* sourceSkeleton, cons
     out->tracks_.resize(static_cast<size_t>(targetSkeleton->getBoneCount()));
 
     std::vector<int> sourceForTarget(static_cast<size_t>(targetSkeleton->getBoneCount()), -1);
+    std::vector<RetargetChainState> chains;
+    std::vector<int>                chainSource(sourceForTarget.size(), -1);
+    for (const auto& settings : profile->chains_) {
+        RetargetChainState chain;
+        chain.settings         = &settings;
+        chain.source           = namedChain(*sourceSkeleton, settings.sourceRoot, settings.sourceTip);
+        chain.target           = namedChain(*targetSkeleton, settings.targetRoot, settings.targetTip);
+        chain.report.targetTip = settings.targetTip;
+        for (size_t i = 0; i < chain.target.size(); ++i) {
+            const int bone = chain.target[i];
+            if (chainSource[bone] >= 0)
+                throw Exception("AnimClip.retargetWithProfile: retarget chains overlap at %s",
+                                targetSkeleton->getBoneName(bone).c_str());
+            const size_t sourceIndex =
+                (i * (chain.source.size() - 1) + (chain.target.size() - 1) / 2) / (chain.target.size() - 1);
+            chainSource[bone] = chain.source[sourceIndex];
+        }
+        chains.push_back(std::move(chain));
+    }
+    std::stable_sort(chains.begin(), chains.end(),
+                     [](const auto& a, const auto& b) { return a.target.front() < b.target.front(); });
     profile->matchedBoneCount_ = 0;
     profile->unmatchedTargetBones_.clear();
     for (int targetBone = 0; targetBone < targetSkeleton->getBoneCount(); ++targetBone) {
@@ -835,7 +1012,10 @@ AnimClip* AnimClip::retargetWithProfile(const AnimSkeleton* sourceSkeleton, cons
                 break;
             }
         }
-        if (!explicitlyMapped) sourceBone = sourceSkeleton->findBone(targetName);
+        if (!explicitlyMapped) {
+            sourceBone = chainSource[targetBone];
+            if (sourceBone < 0) sourceBone = sourceSkeleton->findBone(targetName);
+        }
         if (!explicitlyMapped && sourceBone < 0 && profile->normalizedNameMatching_)
             sourceBone = findNormalizedBone(sourceSkeleton, targetName);
         if (sourceBone < 0) {
@@ -889,7 +1069,10 @@ AnimClip* AnimClip::retargetWithProfile(const AnimSkeleton* sourceSkeleton, cons
     for (int frame = 0; frame <= frameCount; ++frame) {
         if (duration_ <= 0.f && frame > 0) break;
         const float time = duration_ <= 0.f ? 0.f : duration_ * static_cast<float>(frame) / frameCount;
-        sample(time, &sourcePose, sourceSkeleton);
+        if (chains.empty())
+            sample(time, &sourcePose, sourceSkeleton);
+        else
+            sampleClamped(time, &sourcePose, sourceSkeleton);
         sourcePose.computeWorld(sourceSkeleton);
 
         for (int targetBone = 0; targetBone < targetSkeleton->getBoneCount(); ++targetBone) {
@@ -897,7 +1080,7 @@ AnimClip* AnimClip::retargetWithProfile(const AnimSkeleton* sourceSkeleton, cons
             TransformTRS local      = targetSkeleton->bindLocal(targetBone);
             if (sourceBone >= 0 && sourceBone < static_cast<int>(tracks_.size())) {
                 const BoneTrack&    sourceTrack = tracks_[static_cast<size_t>(sourceBone)];
-                const TransformTRS& sourceLocal = sourcePose.local(sourceBone);
+                const TransformTRS& sourceLocal  = std::as_const(sourcePose).local(sourceBone);
                 const TransformTRS& sourceBind  = sourceSkeleton->bindLocal(sourceBone);
                 const TransformTRS& targetBind  = targetSkeleton->bindLocal(targetBone);
                 const float sourceLength = std::sqrt(sourceBind.px * sourceBind.px + sourceBind.py * sourceBind.py +
@@ -975,6 +1158,74 @@ AnimClip* AnimClip::retargetWithProfile(const AnimSkeleton* sourceSkeleton, cons
     } else {
         profile->interactionCorrectionCount_ = 0;
     }
+    std::vector<AnimRetargetChainReport> reports;
+    if (!chains.empty()) {
+        for (auto& chain : chains) {
+            const double sourceLength = chainLength(sourceBindPose, chain.source);
+            const double targetLength = chainLength(targetBindPose, chain.target);
+            if (!std::isfinite(sourceLength) || !std::isfinite(targetLength) || sourceLength < 1e-6 ||
+                targetLength < 1e-6)
+                throw Exception("AnimClip.retargetWithProfile: degenerate chain length");
+            chain.scale      = targetLength / sourceLength;
+            chain.sourceBind = chainVector(sourceBindPose, chain.source.front(), chain.source.back());
+            chain.targetBind = chainVector(targetBindPose, chain.target.front(), chain.target.back());
+        }
+        std::vector<BoneTrack> corrected(out->tracks_.size());
+        AnimPose               targetPose;
+        int                    measuredFrames = 0;
+        const float            dt             = duration_ / frameCount;
+        for (int frame = 0; frame <= frameCount; ++frame) {
+            if (duration_ <= 0.f && frame > 0) break;
+            ++measuredFrames;
+            const float time = duration_ * static_cast<float>(frame) / frameCount;
+            sampleClamped(time, &sourcePose, sourceSkeleton);
+            sourcePose.computeWorld(sourceSkeleton);
+            out->sampleClamped(time, &targetPose, targetSkeleton);
+            for (const auto& chain : chains)
+                for (int bone : chain.target)
+                    targetPose.local(bone) =
+                        blendChainFK(targetBindPose.local(bone), targetPose.local(bone), chain.settings->fkWeight);
+            targetPose.computeWorld(targetSkeleton);
+            for (auto& chain : chains) {
+                const int   tip          = chain.target.back();
+                const auto  target       = retargetContact(chain, sourcePose, targetPose, dt);
+                const auto& before       = targetPose.world(tip);
+                const auto  initialError = target - chainPoint(before);
+                chain.report.rmsBefore += ::ik::dot(initialError, initialError);
+                if (chain.settings->ikWeight > 0.f) {
+                    AnimIKGoal goal;
+                    goal.x              = float(target[0]);
+                    goal.y              = float(target[1]);
+                    goal.z              = float(target[2]);
+                    goal.qx             = before.qx;
+                    goal.qy             = before.qy;
+                    goal.qz             = before.qz;
+                    goal.qw             = before.qw;
+                    goal.positionWeight = goal.rotationWeight = chain.settings->ikWeight;
+                    auto status = targetPose.solveFabrikGoal(*targetSkeleton, chain.target.front(), tip, goal, {});
+                    if (status != AnimIKStatus::Applied)
+                        throw Exception("AnimClip.retargetWithProfile: could not solve target chain %s",
+                                        chain.settings->targetTip.c_str());
+                }
+                const auto finalError = target - chainPoint(targetPose.world(tip));
+                chain.report.rmsAfter += ::ik::dot(finalError, finalError);
+                for (int bone : chain.target) {
+                    const auto& local = targetPose.local(bone);
+                    auto&       track = corrected[bone];
+                    track.positions.push_back({time, local.px, local.py, local.pz});
+                    track.rotations.push_back({time, local.qx, local.qy, local.qz, local.qw});
+                    track.scales.push_back({time, local.sx, local.sy, local.sz});
+                }
+            }
+        }
+        for (auto& chain : chains) {
+            chain.report.rmsBefore = std::sqrt(chain.report.rmsBefore / measuredFrames);
+            chain.report.rmsAfter  = std::sqrt(chain.report.rmsAfter / measuredFrames);
+            reports.push_back(std::move(chain.report));
+            for (int bone : chain.target) out->tracks_[bone] = std::move(corrected[bone]);
+        }
+    }
+    profile->chainReports_ = std::move(reports);
     return out.release();
 }
 

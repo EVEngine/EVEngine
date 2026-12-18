@@ -55,6 +55,9 @@ void Graphics::createDeferredLightingPipeline() {
     b.texture(11, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Depth, wgpu::TextureViewDimension::e2DArray);
     b.sampler(12, wgpu::ShaderStage::Fragment, wgpu::SamplerBindingType::Filtering);
     b.sampler(13, wgpu::ShaderStage::Fragment, wgpu::SamplerBindingType::Comparison);
+    for (uint32_t binding = 14; binding <= 16; ++binding)
+        b.texture(binding, wgpu::ShaderStage::Fragment, wgpu::TextureSampleType::Float,
+                  wgpu::TextureViewDimension::e2D);
     deferredLightingSetLayout = b.build(device, "eve_deferred_lighting");
 
     WGPUBindGroupLayout          layouts[1] = {deferredLightingSetLayout.Get()};
@@ -183,15 +186,16 @@ void Graphics::flushDeferredLighting(wgpu::RenderPassEncoder pass) {
     ubo.clipInfo.w = float(std::max(1, sceneColorHeight > 0 ? sceneColorHeight : gbufferHeight));
 
     auto& uboArena = currentUboArena();
-    ensureUboArena(uboArena, uboArena.used + 512);
-    const uint32_t frameOffset  = uboArena.alloc(sizeof(DeferredLightingUBO), 256);
-    const uint32_t shadowOffset = uboArena.alloc(sizeof(ShadowUBO), 256);
+    constexpr uint32_t alignment = 256;
+    ensureUboArena(uboArena, uboArena.used + sizeof(DeferredLightingUBO) + sizeof(ShadowUBO) + 2 * (alignment - 1));
+    const uint32_t frameOffset  = uboArena.alloc(sizeof(DeferredLightingUBO), alignment);
+    const uint32_t shadowOffset = uboArena.alloc(sizeof(ShadowUBO), alignment);
     queue.WriteBuffer(uboArena.buffer, frameOffset, &ubo, sizeof(ubo));
     ShadowUBO shadowUbo = mesh3dShadows.ubo;
     if (!mesh3dShadows.active) shadowUbo.bias.y = 0.f;
     queue.WriteBuffer(uboArena.buffer, shadowOffset, &shadowUbo, sizeof(shadowUbo));
 
-    WGPUBindGroupEntry entries[14]{};
+    WGPUBindGroupEntry entries[17]{};
     entries[0].binding = 0;
     entries[0].buffer  = uboArena.buffer.Get();
     entries[0].offset  = 0;  // The dynamic offset is applied by SetBindGroup.
@@ -232,10 +236,19 @@ void Graphics::flushDeferredLighting(wgpu::RenderPassEncoder pass) {
     entries[13].binding     = 13;
     entries[13].sampler     = shadowDepthArray->sampler.Get();
 
+    const auto* decal = decalReady && lastDecalSlot < decalSlots.size() ? &decalSlots[lastDecalSlot] : nullptr;
+    const auto fallback = gpuForTextureOrWhite(decalFlatAlbedo)->view.Get();
+    entries[14].binding     = 14;
+    entries[14].textureView = decal ? decal->albedoView.Get() : fallback;
+    entries[15].binding     = 15;
+    entries[15].textureView = decal ? decal->normalView.Get() : fallback;
+    entries[16].binding     = 16;
+    entries[16].textureView = decal ? decal->paramsView.Get() : fallback;
+
     WGPUBindGroupDescriptor bgd{};
     bgd.label          = sv("eve_deferred_lighting_bg");
     bgd.layout         = deferredLightingSetLayout.Get();
-    bgd.entryCount     = 14;
+    bgd.entryCount     = 17;
     bgd.entries        = entries;
     wgpu::BindGroup bg = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor*>(&bgd));
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "agent/Agent.h"
-#include "grid/GridProjection.h"
+#include "common/grid/GridProjection.h"
 #include "ui/Layout.h"
 
 #include <algorithm>
@@ -35,10 +35,9 @@ private:
         o.legalActions = {0, 1, 2, 3};
         o.coverage     = {"cell:" + std::to_string(x_) + ":" + std::to_string(y_)};
         o.reward       = reward;
-        float wx = 0, wy = 0;
-        eve::grid::cellToWorld(config_, x_, y_, wx, wy);
-        int actualX = -1, actualY = -1;
-        eve::grid::worldToCell(config_, wx + config_.cellW / 2, wy + config_.cellH / 2, actualX, actualY, 6, 6);
+        const auto [wx, wy] = eve::grid::cellToWorld(config_, x_, y_);
+        const auto [actualX, actualY] =
+            eve::grid::worldToCell(config_, wx + config_.cellW / 2, wy + config_.cellH / 2, 6, 6);
         if (actualX != x_ || actualY != y_) {
             o.outcome = Outcome::Failure;
             o.finding = "grid.rectangle.roundtrip";

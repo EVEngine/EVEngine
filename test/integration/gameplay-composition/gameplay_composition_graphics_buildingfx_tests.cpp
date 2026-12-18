@@ -3600,8 +3600,8 @@ TEST_CASE("dialogueLocalization.validatesExactRuntimeLocaleCoverage") {
 #include "dialogue/DialoguePayment.h"
 #include "dialogue/DialogueSequence.h"
 #include "economy/EconomyLedgerResourceAccount.h"
-#include "statepatch/StateAccessAdapter.h"
-#include "statepatch/StatePatch.h"
+#include "transaction/StatePatch.h"
+#include "transaction/StatePatchStateAccessAdapter.h"
 // dialogue_payment.cpp
 namespace test_dialogue_payment {
 namespace {

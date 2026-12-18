@@ -67,3 +67,7 @@ Invalid ranges reject atomically; valid out-of-range keys are projected.
 Run `python agent_limits_demo.py --output ../../build/control-rig-limits` against
 this example's MCP port to verify limits, UI/Agent shared history and baking.
 See `docs/usr/modules/animation-control-rig.md` for the full coordinate contract.
+
+Set `EVE_CONTROL_RIG_IK_PROOF=1` to author four hand and foot goals on the Knight,
+exercise undo and reload, bake the Full Body IK pose, and capture the skinned
+result with the engine renderer.

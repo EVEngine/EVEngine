@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <glm/gtc/matrix_inverse.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <numbers>
 #include "graphics/Canvas.h"
 #include "graphics/Graphics.h"
 #include "graphics/Mesh.h"
@@ -14,6 +15,7 @@
 #include "graphics/ViewPreparation.h"
 #include "graphics/sky/SkyAtmosphereLuts.h"
 #include "graphics/sky/SkyAtmosphereSpv.h"
+#include "graphics/sky/SkyCelestialSpv.h"
 #include "graphics/sky/SkyOpticalCycle.h"
 #include "graphics/sky/SkyViewLutSpv.h"
 #include "graphics/sky/SkyWispsLayer.h"
@@ -23,6 +25,24 @@ namespace eve::graphics {
 namespace {
 Diagnostic invalid(const char* message) {
     return Diagnostic::error(DiagnosticCode::InvalidArgument, message, "sky.atmosphere");
+}
+void appendCelestial(std::vector<float>& constants, const SkyCelestialLayer& setup, bool hasMap, float moonY,
+                     float moonZ) {
+    constexpr float rad = std::numbers::pi_v<float> / 180.f;
+    constants.insert(constants.end(), {static_cast<float>(setup.bodies.size()), hasMap ? 1.f : 0.f, moonY, moonZ});
+    constants.insert(constants.end(),
+                     {setup.sunColor[0], setup.sunColor[1], setup.sunColor[2], setup.sunRadiusDegrees * rad});
+    constants.insert(constants.end(), {setup.starColor[0], setup.starColor[1], setup.starColor[2], setup.starDensity});
+    constants.insert(constants.end(), {setup.starRotationDegrees * rad, std::sin(setup.starTwilightDegrees[0] * rad),
+                                       std::sin(setup.starTwilightDegrees[1] * rad), 0});
+    for (size_t index = 0; index < SkyCelestialLayer::MaxBodies; ++index) {
+        const auto body = index < setup.bodies.size() ? setup.bodies[index] : SkyBody{};
+        constants.insert(
+            constants.end(),
+            {body.color[0], body.color[1], body.color[2], body.radiusDegrees * rad, body.inclinationDegrees * rad,
+             body.yawDegrees * rad, body.phaseDegrees * rad, 0, body.ambient, body.ringOuterRadius,
+             body.ringTiltDegrees * rad, body.surface == SkyBodySurface::GasGiant ? 1.f : 0.f});
+    }
 }
 Result<std::array<float, Shader::kMaxFloats>> viewFrame(const glm::mat4& viewProjection, const glm::vec3& eyeMetres,
                                                         const SkyCelestialLight& light) {
@@ -51,6 +71,30 @@ Result<std::array<float, Shader::kMaxFloats>> viewFrame(const glm::mat4& viewPro
 }
 }  // namespace
 
+Result<void> SkyCelestialLayer::validate() const {
+    const auto bounded = [](float value, float minimum, float maximum) {
+        return std::isfinite(value) && value >= minimum && value <= maximum;
+    };
+    const auto validColor = [&](const std::array<float, 3>& color) {
+        return std::all_of(color.begin(), color.end(), [&](float value) { return bounded(value, 0, 1024); });
+    };
+    if (bodies.size() > MaxBodies || !validColor(sunColor) || !validColor(starColor) ||
+        !bounded(sunRadiusDegrees, .05f, 30) || !bounded(starDensity, 0, 1) ||
+        !bounded(starRotationDegrees, -360, 360) || !bounded(starTwilightDegrees[0], -90, 90) ||
+        !bounded(starTwilightDegrees[1], -90, 90) || starTwilightDegrees[1] - starTwilightDegrees[0] < .1f)
+        return Result<void>::failure(invalid("Invalid celestial layer settings"));
+    for (const auto& body : bodies) {
+        if (!validColor(body.color) || !bounded(body.radiusDegrees, .05f, 35) ||
+            !bounded(body.inclinationDegrees, -90, 90) || !bounded(body.yawDegrees, -360, 360) ||
+            !bounded(body.phaseDegrees, -360, 360) || !bounded(body.periodHours, .01f, 100000) ||
+            !bounded(body.ambient, 0, 1) || !(body.ringOuterRadius == 0 || bounded(body.ringOuterRadius, 1.25f, 3)) ||
+            !bounded(body.ringTiltDegrees, 5, 85) ||
+            (body.surface != SkyBodySurface::Rocky && body.surface != SkyBodySurface::GasGiant))
+            return Result<void>::failure(invalid("Invalid sky body settings"));
+    }
+    return Result<void>::success();
+}
+
 struct SkyAtmospherePass::Impl {
     Graphics*                             graphics = nullptr;
     std::weak_ptr<const void>             lifetime;
@@ -61,6 +105,10 @@ struct SkyAtmospherePass::Impl {
     std::array<float, 3>                  moonForward{};
     float                                 wispsMorphPhase = 0;
     float                                 dayPhase        = 0;
+    double                                           celestialHours  = 0;
+    std::array<double, SkyCelestialLayer::MaxBodies> bodyPeriods{};
+    std::array<uint32_t, 2>                          orbitPhases{};
+    bool                                             celestialEnabled = false;
     bool                                  daylightEnabled = false;
     SkyCelestialLight                     light;
     uint64_t                              forward = 0, capture = 0, preparation = 0;
@@ -109,10 +157,16 @@ SkyAtmospherePass::~SkyAtmospherePass() {
 
 Result<std::unique_ptr<SkyAtmospherePass>> SkyAtmospherePass::prepare(Graphics&                      graphics,
                                                                       const SkyAtmosphereParameters& p,
-                                                                      const SkyWispsLayer*           wisps) {
+                                                                      const SkyWispsLayer*           wisps,
+                                                                      const SkyCelestialLayer*       celestial,
+                                                                      const ShaderImageInput*        starMap) {
     using Prepared = Result<std::unique_ptr<SkyAtmospherePass>>;
     auto valid     = p.validate();
     if (!valid) return Prepared::failure(valid.status());
+    if (celestial) {
+        auto checked = celestial->validate();
+        if (!checked) return Prepared::failure(checked.status());
+    }
     if (wisps) {
         const auto&      w = *wisps;
         const std::array scalars{w.domeScale, w.morphRate,    w.morphPeriod, w.morphAmount,
@@ -170,6 +224,10 @@ Result<std::unique_ptr<SkyAtmospherePass>> SkyAtmospherePass::prepare(Graphics& 
 #else
     auto  pass     = std::unique_ptr<SkyAtmospherePass>(new SkyAtmospherePass());
     auto& state    = *pass->impl_;
+    state.celestialEnabled = celestial != nullptr;
+    if (celestial) {
+        for (size_t i = 0; i < celestial->bodies.size(); ++i) state.bodyPeriods[i] = celestial->bodies[i].periodHours;
+    }
     state.graphics = &graphics;
     state.lifetime = graphics.resourceLifetime();
     if (state.lifetime.expired()) return Prepared::failure(invalid("Graphics provider has retired"));
@@ -260,8 +318,25 @@ Result<std::unique_ptr<SkyAtmospherePass>> SkyAtmospherePass::prepare(Graphics& 
         images[1].height       = tables.MultiHeight;
         images[1].bytes        = std::as_bytes(std::span(*multiBytes));
         images[1].contentOwner = multiBytes;
-        auto uploaded = graphics.replaceMeshShaderResources(*state.shader, sky_atmosphere_vert, sky_atmosphere_frag,
-                                                            {images, std::as_bytes(std::span(constants)), {}});
+        const std::array<std::byte, 4> inactivePixel{};
+        ShaderImageInput               starImage;
+        if (starMap) {
+            starImage = *starMap;
+        } else {
+            starImage.width = starImage.height = 1;
+            starImage.format                   = ShaderImageFormat::RGBA8;
+            starImage.bytes                    = inactivePixel;
+        }
+        starImage.binding = 7;
+        std::vector<ShaderImageInput> skyImages(images.begin(), images.end());
+        auto                          skyConstants = constants;
+        if (celestial) {
+            skyImages.push_back(starImage);
+            appendCelestial(skyConstants, *celestial, starMap != nullptr, 0, 0);
+        }
+        const auto& skyFragment = celestial ? sky_celestial_frag : sky_atmosphere_frag;
+        auto        uploaded    = graphics.replaceMeshShaderResources(*state.shader, sky_atmosphere_vert, skyFragment,
+                                                                      {skyImages, std::as_bytes(std::span(skyConstants)), {}});
         if (!uploaded) return Prepared::failure(uploaded.status());
         auto surface = graphics.configureMeshShaderSurface(*state.shader, BlendMode::Opaque, false, true);
         if (!surface) return Prepared::failure(surface.status());
@@ -316,7 +391,10 @@ Result<std::unique_ptr<SkyAtmospherePass>> SkyAtmospherePass::prepare(Graphics& 
                                                          w.sunDiskCurveEnabled ? 1.f : 0.f,
                                                          w.daylightEnabled ? 1.f : 0.f});
             for (const auto& key : w.sunDiskCurve) cloudConstants.insert(cloudConstants.end(), key.begin(), key.end());
-            for (const auto* v : {&w.daylight.sun, &w.daylight.moon, &w.daylight.moonOrbit, &w.daylight.dayTint,
+            auto cycleMoon = w.daylight.moon;
+            if (celestial) cycleMoon[3] = 0;  // Configured bodies are distant surfaces in this layer.
+            const std::array<float, 4>* moonLighting = &cycleMoon;
+            for (const auto* v : {&w.daylight.sun, moonLighting, &w.daylight.moonOrbit, &w.daylight.dayTint,
                                   &w.daylight.duskTint, &w.daylight.nightTint, &w.daylight.glow, &w.daylight.controls,
                                   &w.daylight.stars, &w.daylight.starUv, &w.daylight.twinkle})
                 cloudConstants.insert(cloudConstants.end(), v->begin(), v->end());
@@ -331,13 +409,14 @@ Result<std::unique_ptr<SkyAtmospherePass>> SkyAtmospherePass::prepare(Graphics& 
                                                         {images, std::as_bytes(std::span(cloudConstants)), {}});
                 if (!updatedView) return Prepared::failure(updatedView.status());
             }
+            if (celestial)
+                appendCelestial(cloudConstants, *celestial, starMap != nullptr, w.moonForward[1], w.moonForward[2]);
             // Legacy programs never sample these bindings, but Vulkan requires valid descriptors.
-            const std::array<std::byte, 4> inactivePixel{};
             ShaderImageInput               inactive;
             inactive.width = inactive.height = 1;
             inactive.format                  = ShaderImageFormat::RGBA8;
             inactive.bytes                   = inactivePixel;
-            std::array<ShaderImageInput, 7> cloudImages{
+            std::vector<ShaderImageInput> cloudImages{
                 images[0],
                 images[1],
                 *w.densityTexture,
@@ -345,6 +424,7 @@ Result<std::unique_ptr<SkyAtmospherePass>> SkyAtmospherePass::prepare(Graphics& 
                 w.daylightEnabled ? *w.starsNoiseTexture : inactive,
                 w.daylight.moonDiskColor[3] > 0 ? *w.moonColorTexture : inactive,
                 w.daylight.moonDiskColor[3] > 0 ? *w.moonNormalTexture : inactive};
+            if (celestial) cloudImages.push_back(starImage);
             cloudImages[3].binding = 3;
             cloudImages[4].binding = 4;
             cloudImages[5].binding = 5;
@@ -355,8 +435,10 @@ Result<std::unique_ptr<SkyAtmospherePass>> SkyAtmospherePass::prepare(Graphics& 
                 return Prepared::failure(invalid("Wisps density texture must be two dimensional"));
             state.wispsShader = graphics.newMeshShaderFromSpv({}, {});
             if (!state.wispsShader) return Prepared::failure(invalid("Could not create wisps shader"));
-            auto upload =
-                graphics.replaceMeshShaderResources(*state.wispsShader, sky_wisps_vert, sky_wisps_frag,
+            const auto& cloudVertex   = celestial ? sky_celestial_wisps_vert : sky_wisps_vert;
+            const auto& cloudFragment = celestial ? sky_celestial_wisps_frag : sky_wisps_frag;
+            auto        upload =
+                graphics.replaceMeshShaderResources(*state.wispsShader, cloudVertex, cloudFragment,
                                                     {cloudImages, std::as_bytes(std::span(cloudConstants)), {}});
             if (!upload) return Prepared::failure(upload.status());
             auto cloudSurface = graphics.configureMeshShaderSurface(*state.wispsShader, BlendMode::Opaque, false, true);
@@ -393,7 +475,7 @@ Result<std::unique_ptr<SkyAtmospherePass>> SkyAtmospherePass::prepare(Graphics& 
 }
 
 Result<void> SkyAtmospherePass::setLight(const SkyCelestialLight& light) {
-    return setFrame({light, impl_->wispsMorphPhase, impl_->dayPhase});
+    return setFrame({light, impl_->wispsMorphPhase, impl_->dayPhase, impl_->celestialHours});
 }
 Result<void> SkyAtmospherePass::setFrame(const SkyAtmosphereFrame& frame) {
     if (impl_->lifetime.expired()) return Result<void>::failure(invalid("Sky graphics provider retired"));
@@ -401,6 +483,8 @@ Result<void> SkyAtmospherePass::setFrame(const SkyAtmosphereFrame& frame) {
         return Result<void>::failure(invalid("Wisps phase must be finite and normalized"));
     if (!std::isfinite(frame.dayPhase) || frame.dayPhase < 0 || frame.dayPhase >= 1)
         return Result<void>::failure(invalid("Day phase must be finite and normalized"));
+    if (!std::isfinite(frame.celestialHours) || frame.celestialHours < 0)
+        return Result<void>::failure(invalid("Celestial time must be finite and nonnegative"));
     const auto& light = frame.sun;
     for (int axis = 0; axis < 3; ++axis)
         if (!std::isfinite(light.direction[axis]) || !std::isfinite(light.irradiance[axis]) ||
@@ -413,6 +497,16 @@ Result<void> SkyAtmospherePass::setFrame(const SkyAtmosphereFrame& frame) {
     impl_->light.direction /= length;
     impl_->wispsMorphPhase = frame.wispsMorphPhase;
     impl_->dayPhase        = frame.dayPhase;
+    impl_->celestialHours  = frame.celestialHours;
+    // Pack two 14-bit turns per slot. A fixed exponent bit keeps every payload a normal, finite float.
+    // Reduce in double precision first so short orbits still move in long-running scenes.
+    constexpr uint32_t phaseSteps = 1u << 14;
+    impl_->orbitPhases.fill(0x20000000u);
+    for (size_t i = 0; i < impl_->bodyPeriods.size() && impl_->bodyPeriods[i] > 0; ++i) {
+        const double period = impl_->bodyPeriods[i];
+        const auto   phase  = static_cast<uint32_t>(std::fmod(frame.celestialHours, period) / period * phaseSteps);
+        impl_->orbitPhases[i / 2] |= (phase & (phaseSteps - 1)) << (14 * (i % 2));
+    }
     return Result<void>::success();
 }
 
@@ -452,6 +546,10 @@ Result<void> SkyAtmospherePass::drawView(const glm::mat4& viewProjection, const 
     data[19]  = impl_->dayPhase;
     if (!impl_->viewReady || impl_->preparedFrame != data)
         return Result<void>::failure(invalid("Sky view must be prepared before its destination pass opens"));
+    if (impl_->celestialEnabled) {
+        data[23] = std::bit_cast<float>(impl_->orbitPhases[0]);
+        data[27] = std::bit_cast<float>(impl_->orbitPhases[1]);
+    }
     impl_->shader->setPushConstantBlock(data);
     try {
         impl_->graphics->drawMeshShader(impl_->mesh, glm::mat4(1), impl_->viewCanvas->getTexture(), Color(1, 1, 1, 1),
@@ -459,8 +557,10 @@ Result<void> SkyAtmospherePass::drawView(const glm::mat4& viewProjection, const 
         if (impl_->wispsMesh) {
             std::copy_n(glm::value_ptr(viewProjection), 16, data.begin());
             data[19] = impl_->daylightEnabled ? impl_->dayPhase : impl_->moonForward[0];
-            data[23] = impl_->moonForward[1];
-            data[27] = impl_->moonForward[2];
+            if (!impl_->celestialEnabled) {
+                data[23] = impl_->moonForward[1];
+                data[27] = impl_->moonForward[2];
+            }
             // Phase is nonnegative: reserve its sign bit for capture without losing mantissa precision.
             data[31] =
                 std::bit_cast<float>(std::bit_cast<uint32_t>(impl_->wispsMorphPhase) | (reflection ? 0x80000000u : 0u));

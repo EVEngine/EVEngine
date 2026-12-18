@@ -6,6 +6,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -50,19 +51,63 @@ struct RigControl {
     RigControlLimits    limits;
 };
 /** @brief Ordered rig operation; controls and bones use persistent names. */
-enum class RigOperation { FK, Aim, TwoBoneIK };
+enum class RigOperation { FK, Aim, TwoBoneIK, Fabrik, BodyMover, FullBodyIK };
+/** @brief A descendant contact and the named control supplying its desired position. */
+struct RigContact {
+    std::string bone, control;
+    float       weight = 1.f;
+};
+enum class AnimIKRootMode { Fixed, RotationOnly, Free };
+
+/** @brief Named joint control for a Full Body IK step. Angles are bind-relative degrees. */
+struct RigFullBodyJoint {
+    std::string                 bone;
+    float                       stiffness = 0.f;
+    std::array<RigAxisLimit, 3> limits{};
+    std::array<float, 3>        preferredAngles{};
+    float                       preferenceWeight = 0.f;
+};
+
+/** @brief Persisted solve settings resolved to bone indices at compile time. */
+struct RigFullBodySettings {
+    AnimIKRootMode                rootMode      = AnimIKRootMode::Fixed;
+    int                           iterations    = 48;
+    float                         maxRootOffset = .5f;
+    std::vector<RigFullBodyJoint> joints;
+};
+
 /** @brief A solve node; after names prerequisite nodes. Stable declaration order breaks ties. */
 struct RigNode {
     std::string              id, control, bone, middle, tip;
     RigOperation             operation = RigOperation::FK;
     float                    weight    = 1.f;
     std::vector<std::string> after;
+    // For IK nodes, the named control supplies a shared position and orientation goal.
+    float                              tipRotationWeight = 0.f;
+    std::vector<RigContact>            contacts;
+    std::optional<RigFullBodySettings> fullBody{};
 };
 /** @brief Owning, versioned rig authoring data; no runtime pointers or indices. */
 struct RigDefinition {
     std::vector<RigControl> controls;
     std::vector<RigNode>    nodes;
     double                  duration = 2.0;
+};
+
+/** @brief Owning goal measurement in skeleton model space, sampled after one IK step. */
+struct RigGoalMeasurement {
+    std::string  control, bone;
+    TransformTRS target, actual;
+    double       positionError = 0., rotationErrorRadians = 0.;
+};
+
+/** @brief Owning diagnostics for an IK step, in evaluation order. */
+struct RigSolveMeasurement {
+    std::string                     node;
+    RigOperation                    operation    = RigOperation::TwoBoneIK;
+    int                             iterations   = 0;
+    double                          microseconds = 0.;
+    std::vector<RigGoalMeasurement> goals;
 };
 
 /**
@@ -90,6 +135,13 @@ public:
      */
     [[nodiscard]] Result<void> evaluate(double seconds, const AnimPose& input, AnimPose& output,
                                         const std::vector<TransformTRS>& overrides = {}) const;
+    /** @brief Evaluate and collect per-step diagnostics for active IK and Body Mover nodes.
+     * @ownership Owns the returned measurements. Inputs and overrides are borrowed only during the call.
+     * @return Measurements on success. Failure leaves output unchanged.
+     * @cost Adds timing, per-pass FABRIK bookkeeping and per-goal snapshots to evaluation.
+     */
+    [[nodiscard]] Result<std::vector<RigSolveMeasurement>> evaluateWithDiagnostics(
+        double seconds, const AnimPose& input, AnimPose& output, const std::vector<TransformTRS>& overrides = {}) const;
     /** @brief Sample parent-local control transforms in declaration order; returns owning values. */
     [[nodiscard]] Result<std::vector<TransformTRS>> sampleControls(double seconds) const;
     /** @brief Convert validated local controls to model space in declaration order. */
@@ -104,6 +156,9 @@ public:
     [[nodiscard]] Result<std::unique_ptr<AnimClip>> bake(double sampleRate, const AnimPose& input) const;
 
 private:
+    [[nodiscard]] Result<void> evaluateImpl(double seconds, const AnimPose& input, AnimPose& output,
+                                            const std::vector<TransformTRS>&  overrides,
+                                            std::vector<RigSolveMeasurement>* measurements) const;
     struct Impl;
     explicit ControlRig(std::unique_ptr<Impl> implementation);
     std::unique_ptr<Impl> impl_;
@@ -117,7 +172,7 @@ private:
  */
 [[nodiscard]] EVENGINE_API_WORLD Result<TransformTRS> constrainRigControl(const RigControlLimits& limits,
                                                                           const TransformTRS&     transform);
-/** @brief Encode a validated rig as eve.control-rig v2. Pure, no callbacks, owns result. */
+/** @brief Encode a validated rig in the matching eve.control-rig schema version. Pure, no callbacks, owns result. */
 [[nodiscard]] EVENGINE_API_WORLD Result<Value> encodeControlRig(const RigDefinition& definition);
 /** @brief Decode atomically; rejects unknown versions/fields. Pure, no retained input references. */
 [[nodiscard]] EVENGINE_API_WORLD Result<RigDefinition> decodeControlRig(const Value& value);
