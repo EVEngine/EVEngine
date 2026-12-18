@@ -87,6 +87,7 @@ set(EVE_TEST_MODULE_DOMAIN
     "database;core"
     "i18n;core"
     "image;core"
+    "video;core"
     "font;core"
     "rx;core"
 

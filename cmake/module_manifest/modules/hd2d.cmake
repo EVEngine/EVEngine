@@ -8,7 +8,7 @@
 # (Sprite3D) via the ECS Renderable3D forward path.
 eve_declare_module(NAME hd2d LIB EVHd2D LAYER 5 SCRIPT Hd2D SLOT hd2d
                    DEPS graphics map
-                   GROUP 3d)
+                   GROUP 3d web)
 
 # L6 -- hd2d
 eve_declare_module(NAME hd2d_editing LAYER 6

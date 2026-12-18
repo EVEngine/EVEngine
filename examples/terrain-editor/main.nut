@@ -42,11 +42,14 @@ function saveTerrainDocument() {
         editStatus = "save rejected: " + encoded.status.summary;
         return;
     }
-    if (saveFs.writeTextAtomic(DOCUMENT_PATH, encoded.value) == 0) {
+    local browser = os.getPlatform() == "Emscripten";
+    local saved = browser ? saveFs.writeText(DOCUMENT_PATH, encoded.value)
+                          : saveFs.writeTextAtomic(DOCUMENT_PATH, encoded.value) != 0;
+    if (!saved) {
         editStatus = "save failed: app-data directory is not writable";
         return;
     }
-    editStatus = "saved versioned terrain document";
+    editStatus = browser ? "saved for this browser session" : "saved versioned terrain document";
 }
 
 function loadTerrainDocument() {

@@ -204,7 +204,7 @@ evaluate_rebellion <- function() {
     local committed = demoState.authoritativeState.commit(ownership);
     if (!committed.ok) {
         requireRebellionResult(plan.fail("ownership_conflict"));
-        throw committed.status.summary;
+        return false;
     }
 
     requireRebellionResult(plan.commit());

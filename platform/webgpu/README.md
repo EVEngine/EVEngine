@@ -52,16 +52,18 @@ module delete list.
   `-sUSE_FREETYPE=1`). Kept from the vendored aggregate: squirrel/simplesquirrel,
   physfs, lz4, Box2D/box3d, xxHash, imgui, and `medialoader_image` (stb/lodepng/dds/
   tinyexr for `image`).
-- **In `web` (among others)**: `virtualgeometry`, `hexmap`, `archspace`,
+- **In `web` (among others)**: `map`, `rpg`, `rts`, `hd2d`,
+  `combat_navigation`, `archspace_map`, `animation`, `particles`, `climbing`, `procgen`, `voxel`,
+  `virtualgeometry`, `hexmap`, `archspace`,
   `spritestack` (primitive/atlas path; no Assimp), `inventory` / `dnut_interpreter`
   / `card` / `weapon` / `vehicle`, `stylize` / `decal` / precipitation `weather`,
   `font` (FreeType port). Interactive `Snow` drops when `procgen` is absent;
   `spritestack.sliceModel` drops when `model3d` is absent.
-- **Still outside `web`**: `model3d` / `animation` / `sceneloader` / `avatar`
+- **Still outside `web`**: `model3d` / `sceneloader` / `avatar`
   (Assimp), `network` / `database` / `plugins` / `devtools`,
-  `particles` (Poco JSON + animation), `procgen` / `map` / `voxel` / `hd2d`
-  (map→Poco; voxel embeds procgen types in its public header), and shells that
-  need those (`rpg`, `dialogue`, `building`, …).
+  and gameplay modules such as `dialogue` and `building`. Procgen includes terrain
+  and house layout generation. The Assimp-backed `HouseGen.instantiate` binding
+  requires `model3d`.
 - **File blacklists**: Emscripten still drops Poco-heavy data sources
   (`DataModule.cpp` / `JsonDocument.cpp` / `XmlDocument.cpp`). Optional bridges
   (`Snow.cpp`, `SpriteStackModel.cpp`) follow `OPTIONAL_DEPS` like every other

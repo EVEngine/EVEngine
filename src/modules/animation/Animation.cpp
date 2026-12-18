@@ -36,14 +36,11 @@
 #include "animation/SpriteClip.h"
 #include "animation/SpriteSheet.h"
 
-#include <Poco/JSON/Array.h>
-#include <Poco/JSON/Object.h>
 #include "common/Exception.h"
+#include "common/Json.h"
 #include "common/Profile.h"
 #include "common/SquirrelBindContext.h"
 #include "common/Value.h"
-#include "data/DataModule.h"
-#include "data/JsonDocument.h"
 #include "filesystem/FileData.h"
 #include "filesystem/Filesystem.h"
 #include "graphics/Graphics.h"
@@ -54,6 +51,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <memory>
 #include <simplesquirrel/simplesquirrel.hpp>
 
@@ -238,28 +236,35 @@ SpriteSheet *Animation::newSpriteSheetFromAtlasJson(graphics::Graphics *gfx,
     if (!fs) fs = filesystem::Filesystem::create();
     std::unique_ptr<filesystem::FileData> file(fs->read(jsonPath));
     std::string text(static_cast<const char *>(file->getData()), size_t(file->getSize()));
-    auto *dm = data::DataModule::create();
-    auto                                  decoded = dm->decodeJson(text);
-    if (!decoded.ok()) throw Exception("Atlas JSON: %s", decoded.status().primaryDiagnostic()->message().c_str());
-    auto doc = std::move(decoded).takeValue();
-    if (!doc->isObject()) throw Exception("Atlas JSON: root must be an object");
-    auto root = doc->object();
-    if (!root->has("frames")) throw Exception("Atlas JSON: missing frames");
-    auto frames = root->getObject("frames");
-    if (!frames) throw Exception("Atlas JSON: frames must be an object");
+    std::string error;
+    const auto                            document = json::Document::parse(text, &error);
+    const auto                            root     = document.root();
+    if (!root.isObject()) throw Exception("Atlas JSON: %s", error.empty() ? "expected an object" : error.c_str());
+    if (!root.has("frames")) throw Exception("Atlas JSON: missing frames");
+    const auto frames = root.get("frames");
+    if (!frames.isObject()) throw Exception("Atlas JSON: frames must be an object");
+
+    auto readInt = [&](json::Value object, const char* field, const std::string& name) {
+        const double value = object.getDouble(field, std::numeric_limits<double>::quiet_NaN());
+        if (!std::isfinite(value) || value < std::numeric_limits<int>::min() || value > std::numeric_limits<int>::max())
+            throw Exception("Atlas JSON '%s', frame '%s': invalid '%s'", jsonPath.c_str(), name.c_str(), field);
+        return static_cast<int>(value);
+    };
     // TexturePacker JSON Hash stores logical (unrotated) frame.w/h even for
     // clockwise-packed frames. Normalize pixels once at import, keeping the
     // ordinary Quad/Sprite2D UV and trimmed-layout contract unchanged.
     bool       normalize = false;
     int        cellW = 0, cellH = 0;
-    const auto names = frames->getNames();
+    auto       names = frames.keys();
+    // Keep numeric frame indices stable for existing JSON Hash atlases.
+    std::sort(names.begin(), names.end());
     for (const auto &name : names) {
-        auto      item = frames->getObject(name);
-        auto      rect = item->getObject("frame");
-        const int w = rect->getValue<int>("w"), h = rect->getValue<int>("h");
+        auto      item = frames.get(name.c_str());
+        auto      rect = item.get("frame");
+        const int w = readInt(rect, "w", name), h = readInt(rect, "h", name);
         if (w <= 0 || h <= 0)
             throw Exception("Atlas JSON '%s', frame '%s': invalid frame dimensions", jsonPath.c_str(), name.c_str());
-        normalize |= item->optValue<bool>("rotated", false);
+        normalize |= item.getBool("rotated");
         cellW = std::max(cellW, w);
         cellH = std::max(cellH, h);
     }
@@ -286,22 +291,23 @@ SpriteSheet *Animation::newSpriteSheetFromAtlasJson(graphics::Graphics *gfx,
     try {
         int index = 0;
         for (const auto &name : names) {
-            auto      item = frames->getObject(name);
-            auto rect = item->getObject("frame");
-            auto src = item->getObject("spriteSourceSize");
-            auto size = item->getObject("sourceSize");
-            const int w = rect->getValue<int>("w"), h = rect->getValue<int>("h");
-            int       x = rect->getValue<int>("x"), y = rect->getValue<int>("y");
-            const int sourceW = size ? size->getValue<int>("w") : w;
-            const int sourceH = size ? size->getValue<int>("h") : h;
-            const int offsetX = src ? src->getValue<int>("x") : 0;
-            const int offsetY = src ? src->getValue<int>("y") : 0;
+            auto      item = frames.get(name.c_str());
+            auto      rect = item.get("frame");
+            auto      src  = item.get("spriteSourceSize");
+            auto      size = item.get("sourceSize");
+            const int w = readInt(rect, "w", name), h = readInt(rect, "h", name);
+            int       x = readInt(rect, "x", name), y = readInt(rect, "y", name);
+            const int sourceW = size.isObject() ? readInt(size, "w", name) : w;
+            const int sourceH = size.isObject() ? readInt(size, "h", name) : h;
+            const int offsetX = src.isObject() ? readInt(src, "x", name) : 0;
+            const int offsetY = src.isObject() ? readInt(src, "y", name) : 0;
             if (sourceW < w || sourceH < h || offsetX < 0 || offsetY < 0 || offsetX > sourceW - w ||
-                offsetY > sourceH - h || (src && (src->getValue<int>("w") != w || src->getValue<int>("h") != h)))
+                offsetY > sourceH - h ||
+                (src.isObject() && (readInt(src, "w", name) != w || readInt(src, "h", name) != h)))
                 throw Exception("Atlas JSON '%s', frame '%s': inconsistent trimmed layout", jsonPath.c_str(),
                                 name.c_str());
             if (normalize) {
-                const bool rotated = item->optValue<bool>("rotated", false);
+                const bool rotated = item.getBool("rotated");
                 const int  packedW = rotated ? h : w, packedH = rotated ? w : h;
                 if (x < 0 || y < 0 || packedW > source->getWidth() || packedH > source->getHeight() ||
                     x > source->getWidth() - packedW || y > source->getHeight() - packedH)

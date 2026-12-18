@@ -18,6 +18,7 @@
       "sound.musicBox.expiredVoiceLeavesSynth"
     ],
     "platform-file": [
+      "sound.async.cache",
       "sound.modplug.midi.decode"
     ],
     "render-window": [
@@ -123,8 +124,12 @@ TEST_CASE("demo.newPlanetTexture") {
 #include <string>
 #include <vector>
 #include "PathBesideSource.h"
+#include "common/AsyncWork.h"
+#include "common/Capability.h"
+#include "common/Resource.h"
 #include "data/ByteData.h"
 #include "filesystem/FileData.h"
+#include "filesystem/Filesystem.h"
 #if !defined(__EMSCRIPTEN__)
 #include <medialoader/sound/Decoder.h>
 #endif
@@ -191,6 +196,70 @@ TEST_CASE("sound.newSoundData.wav") {
     CHECK(sd->getSize() == 4410 * 2);
     delete sd;
 }
+
+#if !defined(__EMSCRIPTEN__)
+TEST_CASE("sound.async.cache") {
+    // Hold the worker job until explicitly released so pending and deduplication
+    // checks cannot race a fast machine decoding a small WAV.
+    struct Deferred final : eve::caps::IAsyncWorkExecutor {
+        std::function<void()> work;
+        int                   submissions = 0;
+        eve::Result<void>     submit(std::function<void()> job) override {
+            ++submissions;
+            work = std::move(job);
+            return eve::Result<void>::success();
+        }
+    } worker;
+    using Executor = eve::caps::IAsyncWorkExecutor;
+    auto *fs       = eve::filesystem::Filesystem::create();
+    REQUIRE(fs->setIdentity("eve_sound_async_contract", true));
+    REQUIRE(fs->setupWriteDirectory());
+    auto             *sound = eve::sound::Sound::create();
+    auto             &cache = eve::ResourceManager::getInstance();
+    const std::string path  = "async-cache.wav";
+    auto              wav   = makeSilentWav();
+    fs->write(path, wav.data(), wav.size());
+    cache.unloadPath(path);
+    struct Restore {
+        Deferred &worker;
+        Executor *original;
+        ~Restore() {
+            if (worker.work) worker.work();
+            eve::cap::revoke<Executor>(&worker);
+            if (original) eve::cap::provide<Executor>(original);
+        }
+    } restore{worker, eve::cap::query<Executor>()};
+    if (restore.original) eve::cap::revoke<Executor>(restore.original);
+    CHECK(!sound->requestSoundData(path).ok());
+    eve::cap::provide<Executor>(&worker);
+    CHECK(!sound->requestSoundData("not-a-sound.png").ok());
+    CHECK(!sound->requestSoundData(path + "?filedata=1").ok());
+    REQUIRE(sound->requestSoundData(path).ok());
+    REQUIRE(sound->requestSoundData("./" + path).ok());
+    CHECK(worker.submissions == 1);
+    CHECK(sound->soundDataStatus(path) == "pending");
+    REQUIRE(worker.work != nullptr);
+    std::exchange(worker.work, {})();
+    REQUIRE(sound->soundDataStatus(path) == "ready");
+    auto *pcm = sound->newSoundDataFromFile(path);
+    REQUIRE(pcm != nullptr);
+    CHECK(pcm->getUri() == path);
+    CHECK(pcm->getSampleRate() == 44100);
+    CHECK(sound->requestSoundData(path).ok());
+    CHECK(worker.submissions == 1);
+    CHECK(sound->newSoundDataFromFile(path) == pcm);
+    cache.unloadPath(path);
+    CHECK(sound->soundDataStatus(path) == "unavailable");
+
+    fs->write(path, "broken", 6);
+    for (const auto &bad : {path, std::string("missing-async.wav")}) {
+        REQUIRE(sound->requestSoundData(bad).ok());
+        REQUIRE(worker.work != nullptr);
+        std::exchange(worker.work, {})();
+        CHECK(sound->soundDataStatus(bad) == "unavailable");
+    }
+}
+#endif
 
 TEST_CASE("sound.newSoundDataEmpty") {
     auto *sound = eve::sound::Sound::create();

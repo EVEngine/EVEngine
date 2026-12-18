@@ -123,16 +123,11 @@ jobs:
 
       - name: Configure webgpu (Emscripten/WASM)
         timeout-minutes: 15
-        env:
-          RELEASE_TAG: ${{ inputs.tag }}
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           source "$HOME/emsdk/emsdk_env.sh"
-          # Daily smoke keeps the faster link; release SDKs use normal Release optimization.
-          link_flags=()
-          if [ -z "$RELEASE_TAG" ]; then link_flags=(-DCMAKE_EXE_LINKER_FLAGS_RELEASE=-O1); fi
           emcmake cmake -B build/webgpu-web -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_TESTING=OFF -DEVENGINE_MODULE_LINKAGE=OBJECT -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "${link_flags[@]}"
+            -DBUILD_TESTING=OFF -DEVENGINE_MODULE_LINKAGE=OBJECT -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
       - name: Probe engine exception-catching contract
         timeout-minutes: 5
@@ -202,7 +197,6 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           source "$HOME/emsdk/emsdk_env.sh"
           emcmake cmake -B build/webgpu-web -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_EXE_LINKER_FLAGS_RELEASE=-O1 \
             -DEVENGINE_WEBGPU_GAME_DIR="$GITHUB_WORKSPACE/build/webgpu-audio-game-shell"
           cmake --build build/webgpu-web --parallel "$(nproc)"
           python3 -m pip install --quiet websocket-client

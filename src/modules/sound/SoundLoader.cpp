@@ -4,6 +4,7 @@
 // file share a single buffer; a file change refreshes it in place.
 
 #include "common/AssetReloader.h"
+#include "common/AsyncWork.h"
 #include "common/Capability.h"
 #include "common/Exception.h"
 #include "common/Module.h"
@@ -34,6 +35,12 @@ bool isSoundPath(const std::string &path) {
            ext == ".xm" || ext == ".s3m" || ext == ".it";
 }
 
+SoundData *decodeFile(filesystem::Filesystem *fs, Sound *sound, const std::string &path) {
+    std::unique_ptr<filesystem::FileData> fd(fs->read(path));
+    if (!fd || !fd->getData() || !fd->getSize()) throw eve::Exception("Could not read sound file: %s", path.c_str());
+    return sound->newSoundData(fd.get());
+}
+
 class SoundLoader : public eve::caps::IAssetReloader {
 public:
     const char *reloadKind() const override { return "sound"; }
@@ -55,13 +62,9 @@ public:
 
         auto *fs = filesystem::Filesystem::create();
         if (!fs) return nullptr;
-        std::unique_ptr<filesystem::FileData> fd(fs->read(path));
-        if (!fd || fd->getData() == nullptr || fd->getSize() == 0)
-            throw eve::Exception("Could not read sound file: %s", path.c_str());
-
         auto *mod = Sound::create();
         if (!mod) throw eve::Exception("eve::sound module is not loaded");
-        return mod->newSoundData(fd.get());
+        return decodeFile(fs, mod, path);
     }
 };
 
@@ -73,4 +76,35 @@ struct Register {
 } g_register;
 
 }  // namespace
+
+Result<void> Sound::requestSoundData(std::string path) {
+#if defined(__EMSCRIPTEN__)
+    // The browser decoder calls JS on the main thread.
+    (void)path;
+    return Result<void>::failure(
+        Diagnostic::error(DiagnosticCode::Unsupported, "Browser audio requires the main thread"));
+#else
+    if (!isSoundPath(path) || path.find('?') != std::string::npos)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "Invalid sound path", path));
+    if (!cap::query<caps::IAsyncWorkExecutor>())
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::Unsupported, "No audio worker executor"));
+    // Resolve both singletons on the owner thread, never in the decoder job.
+    auto *fs    = filesystem::Filesystem::create();
+    auto *sound = Sound::create();
+    if (!fs || !sound)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, "Sound or filesystem unavailable"));
+    return ResourceManager::getInstance().requestWithLoader(
+        std::move(path), [fs, sound](const std::string &key) { return decodeFile(fs, sound, key); });
+#endif
+}
+
+std::string Sound::soundDataStatus(std::string path) {
+    if (!isSoundPath(path) || path.find('?') != std::string::npos) return "unavailable";
+    auto &cache = ResourceManager::getInstance();
+    // Check pending first: a completion between the two lookups is then harmless.
+    if (cache.isPending(path)) return "pending";
+    auto cached = cache.peek(path);
+    return cached && dynamic_cast<SoundData *>(&cached->get()) ? "ready" : "unavailable";
+}
+
 }  // namespace eve::sound

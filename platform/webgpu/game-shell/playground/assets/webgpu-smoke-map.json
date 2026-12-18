@@ -1,0 +1,11 @@
+{
+  "type": "map",
+  "orientation": "orthogonal",
+  "width": 2,
+  "height": 1,
+  "tilewidth": 32,
+  "tileheight": 32,
+  "layers": [
+    {"type": "tilelayer", "name": "Ground", "width": 2, "height": 1, "encoding": "base64", "compression": "zlib", "data": "eJxjZGBgYGJgYAAAABgABA=="}
+  ]
+}
