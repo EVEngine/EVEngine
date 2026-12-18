@@ -1260,6 +1260,10 @@ jobs:
 
       - name: Package, install and launch the iOS consumer
         timeout-minutes: 20
+        env:
+          # The hosted simulator's AppleParavirtArgumentEncoder aborts in setTexture:atIndex:.
+          # Use MoltenVK discrete bindings in the simulator game, as on paravirtual macOS.
+          SIMCTL_CHILD_MVK_CONFIG_USE_METAL_ARGUMENT_BUFFERS: '0'
         run: |
           set -euo pipefail
           EVE_APPLE_RUNTIME_LOG="$RUNNER_TEMP/ios-diagnostics/runtime.log" python3 -u scripts/test_apple_sdk.py "$RUNNER_TEMP/host-sdk/eve-sdk/macosx-arm64" \
