@@ -31,7 +31,7 @@ namespace {
 //   9 foamStrength, 10..12 deepColor, 13..15 shallowColor,
 //   16 depthDistance, 17..19 foamColor, 20 reflectionIntensity,
 //   21..23 reflectionTint, 24 sunIntensity, 25 fresnelPower,
-//   26 causticsStrength, 27 signedSsrStrength, 28 refractionStrength,
+//   26 causticsStrength, 27 externalReflectionStrength (positive SSR, <=-2 planar), 28 refractionStrength,
 //   29 signedOpacityAndDepthAvailability, 30 causticsScale, 31 waveSharpness.
 
 const char* kUniformNames[] = {
@@ -432,7 +432,8 @@ Result<std::string> Water::configJson() const { return config_.toJson(); }
 void Water::draw() { drawWithReflection(nullptr, 0.0F); }
 
 void Water::drawWithPlanarReflection(Texture* planarReflection, float strength) {
-    drawWithReflection(planarReflection, std::clamp(strength, 0.0F, 4.0F));
+    // The signed push constant distinguishes projected planar captures from SSR.
+    drawWithReflection(planarReflection, -2.0F - std::clamp(strength, 0.0F, 4.0F));
 }
 
 void Water::drawWithReflection(Texture* requestedReflection, float requestedStrength) {
