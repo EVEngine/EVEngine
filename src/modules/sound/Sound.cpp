@@ -315,8 +315,7 @@ SoundData *Sound::newSoundDataFromFile(std::string path) {
         throw eve::Exception("Sound::newSoundDataFromFile: empty path");
 
     eve::Resource *resource = eve::ResourceManager::getInstance().get(path);
-    if (!resource)
-        throw eve::Exception("Could not load sound file: %s", path.c_str());
+    if (!dynamic_cast<SoundData *>(resource)) throw eve::Exception("Could not load sound file: %s", path.c_str());
     return static_cast<SoundData *>(resource);
 }
 
@@ -360,6 +359,9 @@ void Sound::expose(ssq::Class& cls) {
     cls.addFunc("newDecoder", &Sound::newDecoder);
     cls.addFunc("newSoundData", &Sound::newSoundData);
     cls.addFunc("newSoundDataFromDecoder", &Sound::newSoundDataFromDecoder);
+    cls.addFunc("requestSoundData",
+                [](Sound *self, const std::string &path) { return self->requestSoundData(path).ok(); });
+    cls.addFunc("soundDataStatus", &Sound::soundDataStatus);
     cls.addFunc("newSoundDataFromFile", &Sound::newSoundDataFromFile);
     cls.addFunc("newSoundDataEmpty", &Sound::newSoundDataEmpty);
 }
