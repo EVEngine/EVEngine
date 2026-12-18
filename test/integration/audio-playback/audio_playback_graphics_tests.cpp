@@ -223,12 +223,12 @@ TEST_CASE("sound.async.cache") {
         }
     } restore{worker, eve::cap::query<Executor>()};
     if (restore.original) eve::cap::revoke<Executor>(restore.original);
-    CHECK(!sound->requestSoundData(path));
+    CHECK(!sound->requestSoundData(path).ok());
     eve::cap::provide<Executor>(&worker);
-    CHECK(!sound->requestSoundData("not-a-sound.png"));
-    CHECK(!sound->requestSoundData(path + "?filedata=1"));
-    REQUIRE(sound->requestSoundData(path));
-    REQUIRE(sound->requestSoundData("./" + path));
+    CHECK(!sound->requestSoundData("not-a-sound.png").ok());
+    CHECK(!sound->requestSoundData(path + "?filedata=1").ok());
+    REQUIRE(sound->requestSoundData(path).ok());
+    REQUIRE(sound->requestSoundData("./" + path).ok());
     CHECK(worker.submissions == 1);
     CHECK(sound->soundDataStatus(path) == "pending");
     REQUIRE(worker.work != nullptr);
@@ -238,7 +238,7 @@ TEST_CASE("sound.async.cache") {
     REQUIRE(pcm != nullptr);
     CHECK(pcm->getUri() == path);
     CHECK(pcm->getSampleRate() == 44100);
-    CHECK(sound->requestSoundData(path));
+    CHECK(sound->requestSoundData(path).ok());
     CHECK(worker.submissions == 1);
     CHECK(sound->newSoundDataFromFile(path) == pcm);
     cache.unloadPath(path);
@@ -246,7 +246,7 @@ TEST_CASE("sound.async.cache") {
 
     fs->write(path, "broken", 6);
     for (const auto &bad : {path, std::string("missing-async.wav")}) {
-        REQUIRE(sound->requestSoundData(bad));
+        REQUIRE(sound->requestSoundData(bad).ok());
         REQUIRE(worker.work != nullptr);
         std::exchange(worker.work, {})();
         CHECK(sound->soundDataStatus(bad) == "unavailable");

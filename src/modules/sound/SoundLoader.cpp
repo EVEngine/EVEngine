@@ -77,21 +77,24 @@ struct Register {
 
 }  // namespace
 
-bool Sound::requestSoundData(std::string path) {
+Result<void> Sound::requestSoundData(std::string path) {
 #if defined(__EMSCRIPTEN__)
     // The browser decoder calls JS on the main thread.
     (void)path;
-    return false;
+    return Result<void>::failure(
+        Diagnostic::error(DiagnosticCode::Unsupported, "Browser audio requires the main thread"));
 #else
-    if (!isSoundPath(path) || path.find('?') != std::string::npos || !cap::query<caps::IAsyncWorkExecutor>())
-        return false;
+    if (!isSoundPath(path) || path.find('?') != std::string::npos)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "Invalid sound path", path));
+    if (!cap::query<caps::IAsyncWorkExecutor>())
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::Unsupported, "No audio worker executor"));
     // Resolve both singletons on the owner thread, never in the decoder job.
     auto *fs    = filesystem::Filesystem::create();
     auto *sound = Sound::create();
-    if (!fs || !sound) return false;
-    return ResourceManager::getInstance()
-        .requestWithLoader(std::move(path), [fs, sound](const std::string &key) { return decodeFile(fs, sound, key); })
-        .ok();
+    if (!fs || !sound)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, "Sound or filesystem unavailable"));
+    return ResourceManager::getInstance().requestWithLoader(
+        std::move(path), [fs, sound](const std::string &key) { return decodeFile(fs, sound, key); });
 #endif
 }
 

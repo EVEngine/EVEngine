@@ -359,7 +359,8 @@ void Sound::expose(ssq::Class& cls) {
     cls.addFunc("newDecoder", &Sound::newDecoder);
     cls.addFunc("newSoundData", &Sound::newSoundData);
     cls.addFunc("newSoundDataFromDecoder", &Sound::newSoundDataFromDecoder);
-    cls.addFunc("requestSoundData", &Sound::requestSoundData);
+    cls.addFunc("requestSoundData",
+                [](Sound *self, const std::string &path) { return self->requestSoundData(path).ok(); });
     cls.addFunc("soundDataStatus", &Sound::soundDataStatus);
     cls.addFunc("newSoundDataFromFile", &Sound::newSoundDataFromFile);
     cls.addFunc("newSoundDataEmpty", &Sound::newSoundDataEmpty);

@@ -2,8 +2,9 @@
 #include "common/Export.h"
 
 
-#include "common/Module.h"
 #include "common/Data.h"
+#include "common/Module.h"
+#include "common/Result.h"
 
 namespace eve {
 namespace sound {
@@ -49,11 +50,11 @@ public:
     /**
      * @brief Schedule VFS read and decoding into the shared SoundData cache.
      * @param path Plain audio file path, without resource parameters.
-     * @return True for accepted, pending or cached requests. False when no worker is
-     * available, on web, for unsupported paths or if submission fails. Never decodes inline.
+     * @return Cache submission result. The script binding exposes its success flag.
+     * Unsupported environments and invalid paths fail without synchronous decoding.
      * @thread Game thread. Repeating a pending request does not start a second decode.
      */
-    [[nodiscard]] bool requestSoundData(std::string path);
+    [[nodiscard]] Result<void> requestSoundData(std::string path);
     /**
      * @brief Poll without reading a file or waiting for a worker.
      * @return "pending", "ready" or "unavailable" (not requested, failed or evicted).
