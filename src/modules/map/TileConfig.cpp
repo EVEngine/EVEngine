@@ -5,7 +5,7 @@
 #include "common/Json.h"
 #include "common/Module.h"
 #include "common/Xml.h"
-#include "data/DataCodec.h"
+#include "data/DataCodecs.h"
 #include "filesystem/FileData.h"
 #include "filesystem/Filesystem.h"
 #include "filesystem/HotReload.h"

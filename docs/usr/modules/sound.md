@@ -23,6 +23,29 @@ local src = eve.Audio().newSource(pcm);
 
 文件内容先以 Data 读入，再传给 `newDecoder(data)`；短音效用 `newSoundDataFromDecoder(decoder)` 完整解码，随后交给 Audio。可用采样率、声道数和 bit depth 做资源诊断。
 
+### 异步预加载音乐
+
+原生游戏启用 `thread`、`sound` 和 `audio` 模块后，可在主菜单首次显示后提交请求。在后续帧查询状态，等到 `ready` 再取出 PCM。相同路径的并发请求共享一个任务，解码结果由资源缓存持有。
+
+```squirrel
+local sound = eve.Sound()
+local path = "assets/music/theme.mp3"
+local waiting = sound.requestSoundData(path)
+local music = null
+function updateMusic() {
+    if (!waiting) return
+    local state = sound.soundDataStatus(path)
+    if (state == "pending") return
+    waiting = false
+    if (state == "ready") {
+        music = eve.Audio().newSource(sound.newSoundDataFromFile(path))
+        music.play()
+    }
+}
+```
+
+请求返回 `false` 表示未提交，例如浏览器平台、未启用线程池、路径不支持或提交失败。状态 `unavailable` 表示未请求、加载失败或缓存已清除。解码未完成时调用 `newSoundDataFromFile` 会等待，切歌时可先保持原音乐播放。整首解码会占用 PCM 内存，播放期间请保留缓存。
+
 ### 从文件直接加载声音
 
 `newSoundDataFromFile(path)` 经统一资源缓存解码音频文件（同一路径重复加载共享一份 PCM，文件变化时原地刷新，见 `ResourceManager`），返回的 SoundData 由缓存持有，不要自行释放。

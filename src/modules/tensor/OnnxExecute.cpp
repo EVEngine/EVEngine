@@ -93,6 +93,7 @@ bool isSupported(const Node& n) {
         {"Unsqueeze", {}},
         {"Squeeze", {}},
         {"MatMul", {}},
+        {"Gemm", {"alpha", "beta", "transA", "transB"}},
         {"Add", {}},
         {"Sub", {}},
         {"Mul", {}},
@@ -151,7 +152,7 @@ bool isSupported(const Node& n) {
         minimum = maximum = 2;
     if (n.op == "Constant") minimum = maximum = 0;
     if (n.op == "DynamicQuantizeLinear") outputs = 3;
-    if (n.op == "QuantizeLinear" || n.op == "DequantizeLinear") {
+    if (n.op == "Gemm" || n.op == "QuantizeLinear" || n.op == "DequantizeLinear") {
         minimum = 2;
         maximum = 3;
     }
@@ -166,8 +167,8 @@ bool isSupported(const Node& n) {
     if (n.inputs.size() < minimum || n.inputs.size() > maximum || n.outputs.size() != outputs) return false;
     for (const auto& [key, a] : n.attrs) {
         if (!op->second.contains(key)) return false;
-        const int expected = (key == "alpha" || key == "epsilon" || key == "cubic_coeff_a" || key == "seed" ||
-                              key == "low" || key == "high" || key == "mean" || key == "scale")
+        const int expected = (key == "alpha" || key == "beta" || key == "epsilon" || key == "cubic_coeff_a" ||
+                              key == "seed" || key == "low" || key == "high" || key == "mean" || key == "scale")
                                  ? 1
                              : key == "value" ? 4
                              : (key == "auto_pad" || key == "reduction" || key == "coordinate_transformation_mode" ||

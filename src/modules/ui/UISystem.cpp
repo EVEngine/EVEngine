@@ -562,7 +562,7 @@ void queueNinePatch(uint64_t textureId, const ImVec2 &pos, const ImVec2 &size,
 }
 
 void walkFlex(UIHost *host, UIHost::Tree *tree, UINode &flex) {
-    const bool row = flex.flexDirection == FlexDirection::Row;
+    const bool        row   = flex.type != NodeType::AppFrame && flex.flexDirection == FlexDirection::Row;
     const ImGuiStyle &style = ImGui::GetStyle();
     const float legacyGap =
         flex.gap >= 0.f ? flex.gap : (row ? style.ItemSpacing.x : style.ItemSpacing.y);
@@ -573,12 +573,13 @@ void walkFlex(UIHost *host, UIHost::Tree *tree, UINode &flex) {
 
     // Own content box: an explicit size (set by the parent's arrange) wins;
     // otherwise use the available region (root flex inside a window/child).
+    // Bars are already inside their own padded child window. Use its inner box.
     const ImVec2 avail = ImGui::GetContentRegionAvail();
-    const bool   fillsContainer = flex.type == NodeType::Toolbar || flex.type == NodeType::StatusBar ||
-                                flex.type == NodeType::TabBar || flex.type == NodeType::AppFrame;
-    const float flexW = flex.sizeX > 0.f ? flex.sizeX : avail.x;
-    const float flexH =
-        flex.sizeY > 0.f ? flex.sizeY : (fillsContainer ? avail.y : flex.measuredH);
+    const bool   inBar =
+        flex.type == NodeType::Toolbar || flex.type == NodeType::StatusBar || flex.type == NodeType::TabBar;
+    const float flexW      = inBar || flex.sizeX <= 0.f ? avail.x : flex.sizeX;
+    const float autoHeight = flex.type == NodeType::AppFrame ? avail.y : flex.measuredH;
+    const float flexH      = inBar ? avail.y : (flex.sizeY > 0.f ? flex.sizeY : autoHeight);
     const float padMain = row ? flex.paddingL + flex.paddingR : flex.paddingT + flex.paddingB;
     const float padCross = row ? flex.paddingT + flex.paddingB : flex.paddingL + flex.paddingR;
     const float availMain = (row ? flexW : flexH) - padMain;
@@ -1865,10 +1866,6 @@ void walkNode(UIHost *host, UIHost::Tree *tree, int index) {
         break;
     }
     case NodeType::AppFrame: {
-        const ImVec2 avail = ImGui::GetContentRegionAvail();
-        n.sizeX            = n.sizeX > 0.f ? n.sizeX : avail.x;
-        n.sizeY            = n.sizeY > 0.f ? n.sizeY : avail.y;
-        n.flexDirection    = FlexDirection::Column;
         walkFlex(host, tree, n);
         break;
     }

@@ -18,10 +18,10 @@ eve_declare_module(NAME asset_physics DIR asset/physics LAYER 5
 
 eve_declare_module(NAME asset_stylize DIR asset/stylize LAYER 5
                    DEPS asset asset_graphics asset_import stylize graphics data
-                   GROUP 3d)
+                   GROUP 3d web)
 
 # L6 -- asset
 # Runtime bridge from capability-selected packages into executable PointGraphs.
 eve_declare_module(NAME asset_procgen LAYER 6
                    DEPS asset asset_graphics asset_import data graphics procgen
-                   GROUP 3d)
+                   GROUP 3d web)

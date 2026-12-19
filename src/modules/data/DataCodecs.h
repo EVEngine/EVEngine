@@ -1,15 +1,14 @@
 #pragma once
-/** @file DataCodec.h
- * @brief data module-interface: canonical binary codec API, independent of JSON/XML and scripting providers.
- * @remarks DataModule.h re-exports these same declarations for existing consumers.
- */
-#include <cstddef>
-#include <cstdint>
-#include <string>
+
 #include "common/Export.h"
-#include "data/CompressedData.h"
-#include "data/HashFunction.h"
+
+#include <cstddef>
+#include <string>
+
 namespace eve::data {
+
+class CompressedData;
+
 /**
  * @brief Compresses a block of memory using the given compression format.
  *
@@ -23,7 +22,7 @@ namespace eve::data {
  * @ownership Caller owns the returned CompressedData and releases it through its documented destroy path.
  * @lifetime The returned data is independent of rawbytes and remains valid until released.
  **/
-EVENGINE_API_FOUNDATION CompressedData *compress(std::string format, const char *rawbytes, size_t rawsize,
+EVENGINE_API_FOUNDATION CompressedData* compress(std::string format, const char* rawbytes, size_t rawsize,
                                                  int level = -1);
 
 /**
@@ -35,7 +34,7 @@ EVENGINE_API_FOUNDATION CompressedData *compress(std::string format, const char 
  * @ownership Caller owns the returned buffer and releases it with delete[].
  * @lifetime The returned buffer is independent of the compressed input and remains valid until freed.
  **/
-EVENGINE_API_FOUNDATION char *decompress(CompressedData *data, size_t &decompressedsize);
+EVENGINE_API_FOUNDATION char* decompress(CompressedData* data, size_t& decompressedsize);
 
 /**
  * @brief Decompresses existing compressed data into raw bytes.
@@ -47,11 +46,9 @@ EVENGINE_API_FOUNDATION char *decompress(CompressedData *data, size_t &decompres
  *               uncompressed data, or 0 if unknown. On return, the size in
  *               bytes of the newly decompressed data.
  * @return The newly decompressed data (allocated with new[]).
- * @ownership Caller owns the returned buffer and releases it with delete[].
- * @lifetime Input bytes are borrowed during the call; the returned buffer owns independent bytes.
  **/
-EVENGINE_API_FOUNDATION char *decompress(std::string format, const char *cbytes, size_t compressedsize,
-                                         size_t &rawsize);
+EVENGINE_API_FOUNDATION char* decompress(std::string format, const char* cbytes, size_t compressedsize,
+                                         size_t& rawsize);
 
 /**
  * @brief Encodes raw bytes (e.g. hex / base64) into a text buffer.
@@ -65,7 +62,7 @@ EVENGINE_API_FOUNDATION char *decompress(std::string format, const char *cbytes,
  * @lifetime The returned buffer is independent of src and remains valid until freed.
  * @throws eve::Exception on an unsupported format.
  **/
-EVENGINE_API_FOUNDATION char *encode(std::string format, const char *src, size_t srclen, size_t &dstlen,
+EVENGINE_API_FOUNDATION char* encode(std::string format, const char* src, size_t srclen, size_t& dstlen,
                                      size_t linelen = 0);
 
 /**
@@ -79,23 +76,6 @@ EVENGINE_API_FOUNDATION char *encode(std::string format, const char *src, size_t
  * @lifetime The returned buffer is independent of src and remains valid until freed.
  * @throws eve::Exception on an unsupported format or malformed input.
  **/
-EVENGINE_API_FOUNDATION char *decode(std::string format, const char *src, size_t srclen, size_t &dstlen);
-
-/**
- * @brief Hash the input, producing an set of bytes as output.
- *
- * @param[in] function The selected hash function.
- * @param[in] input The input data to hash.
- * @return An std::string of bytes, representing the result of the hash
- *         function.
- **/
-EVENGINE_API_FOUNDATION std::string hash(std::string function, Data *input);
-/** @brief Hash. */
-EVENGINE_API_FOUNDATION std::string hash(std::string function, const char *input, uint64_t size);
-/** @brief Hash. */
-EVENGINE_API_FOUNDATION void hash(std::string function, Data *input, HashFunction::Value &output);
-/** @brief Hash. */
-EVENGINE_API_FOUNDATION void hash(std::string function, const char *input, uint64_t size, HashFunction::Value &output);
-
+EVENGINE_API_FOUNDATION char* decode(std::string format, const char* src, size_t srclen, size_t& dstlen);
 
 }  // namespace eve::data

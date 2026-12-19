@@ -32,6 +32,10 @@ struct OnnxNamedTensor {
     std::string name;
     OnnxTensor  tensor;
 };
+/** @brief Inclusive serialized model size limit for one import. Zero rejects all models. */
+struct OnnxLoadOptions {
+    size_t maxModelBytes = 512u * 1024u * 1024u;
+};
 /** @brief Per-call deterministic RNG and optional strict finite-output diagnostic.
  * @note requireFinite rejects even intentional intermediate infinities/NaNs, so keep it false for Kokoro. */
 struct OnnxRunOptions {
@@ -66,11 +70,21 @@ public:
     ~OnnxModel();
     /**
      * @brief Import bounded in-memory ONNX ModelProto; copies all retained data.
-     * @param bytes Borrowed input, not retained. Maximum 512 MiB, 100000 recursive nodes, graph depth 16, rank 6.
+     * @param bytes Borrowed input, not retained. Default maximum 512 MiB, 100000 recursive nodes, graph depth 16,
+     * rank 6.
      * @return Owning model or ParseError/Unsupported/UnknownVersion; no partial publication.
      * @note Supports ONNX IR 3..10 and default-domain opset 13..17. External data is rejected.
      */
     [[nodiscard]] static Result<std::unique_ptr<OnnxModel>> load(std::span<const uint8_t> bytes);
+    /**
+     * @brief Import with a caller-selected size limit. Execution budgets are unchanged.
+     * @param bytes Borrowed for this synchronous call on the calling thread.
+     * @param options Per-call import limits.
+     * @return Owning model or a diagnostic, including ParseError for oversized input.
+     * @cost Linear parsing and initializer storage per load. Reuse the model across runs.
+     */
+    [[nodiscard]] static Result<std::unique_ptr<OnnxModel>> load(std::span<const uint8_t> bytes,
+                                                                 OnnxLoadOptions          options);
     /** @brief Return owning graph diagnostics; importing does not imply full operator support. */
     [[nodiscard]] OnnxModelInfo info() const;
     /**

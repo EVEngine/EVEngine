@@ -5,7 +5,7 @@
 #include "ByteData.h"
 #include "CompressedData.h"
 #include "Compressor.h"
-#include "DataCodec.h"
+#include "DataCodecs.h"
 #include "DataView.h"
 #include "HashFunction.h"
 #include "JsonDocument.h"
@@ -27,6 +27,23 @@ enum ContainerType
 	CONTAINER_STRING,
 	CONTAINER_MAX_ENUM
 };
+
+/**
+ * @brief Hash the input, producing an set of bytes as output.
+ *
+ * @param[in] function The selected hash function.
+ * @param[in] input The input data to hash.
+ * @return An std::string of bytes, representing the result of the hash
+ *         function.
+ **/
+EVENGINE_API_FOUNDATION std::string hash(std::string function, Data *input);
+/** @brief Hash. */
+EVENGINE_API_FOUNDATION std::string hash(std::string function, const char *input, uint64_t size);
+/** @brief Hash. */
+EVENGINE_API_FOUNDATION void        hash(std::string function, Data *input, HashFunction::Value &output);
+/** @brief Hash. */
+EVENGINE_API_FOUNDATION void hash(std::string function, const char *input, uint64_t size, HashFunction::Value &output);
+
 
 /** @brief EVENGINE_API_FOUNDATION public API. */
 class EVENGINE_API_FOUNDATION DataModule : public Module {

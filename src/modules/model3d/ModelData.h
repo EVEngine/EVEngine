@@ -42,9 +42,11 @@ public:
      * @param scene Transferred owning Assimp scene.
      * @param uri Resource identity, copied into the resource owner.
      * @param uvFlipped Whether aiProcess_FlipUVs was applied after format decoding.
+     * @param autoSmooth Recompute vertex normals for each surface mesh after decode.
      * @thread Creation/adoption follow the owning resource thread; no callbacks.
      */
-    explicit ModelData(medialoader::ModelScene scene, std::string uri = "", bool uvFlipped = false);
+    explicit ModelData(medialoader::ModelScene scene, std::string uri = "", bool uvFlipped = false,
+                       bool autoSmooth = false);
     /** @brief Whether the loader applied the UV-flip postprocess to this owned scene. */
     bool hasFlippedUvs() const noexcept { return uvFlipped_; }
     /** @brief Model data. */
@@ -89,7 +91,7 @@ public:
      * @param meshIndex Mesh slot in this ModelData.
      * @param kind `"radial"`: each normal is the unit vector from the mesh AABB
      *        center to that vertex (outward). Vertices coinciding with the center
-     *        receive (0,0,1).
+     *        receive (0,0,1). `"smooth"` weights incident face normals by corner angle.
      * @return Applied on success. Does not mutate on failure.
      * @ownership Borrowed `this`.
      * @thread Affine to this mutable ModelData; same cache caveat as setVertexNormal.
@@ -99,7 +101,7 @@ public:
     /**
      * @brief Like applyVertexNormals, but `"radial"` uses an explicit origin.
      * @param meshIndex Mesh slot in this ModelData.
-     * @param kind Currently only `"radial"`.
+     * @param kind `"radial"` or `"smooth"` (ignores origin).
      * @param originX Radial origin X in the mesh local space.
      * @param originY Radial origin Y in the mesh local space.
      * @param originZ Radial origin Z in the mesh local space.

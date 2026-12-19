@@ -796,6 +796,7 @@ WidgetDesc appFrame(WidgetDesc body, WidgetDesc toolbarWidget, WidgetDesc status
     d.id            = std::move(id);
     d.key           = d.id;
     d.flexDirection = FlexDirection::Column;
+    d.alignItems    = FlexAlign::Stretch;
     d.flexGrow      = 1.f;
     d.percentW      = 1.f;
     d.percentH      = 1.f;

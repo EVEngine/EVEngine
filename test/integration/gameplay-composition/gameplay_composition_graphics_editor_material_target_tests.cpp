@@ -3339,10 +3339,17 @@ TEST_CASE("editor.session.autosavesActiveDocument") {
     REQUIRE(session.bindDocument(opened.value().id).ok());
     session.setAutosaveInterval(0.1f);
     session.setExternalPollInterval(0.f);
-    REQUIRE(session.editDocument(versionValue(1)).ok());
+    session.update(0.11f);
+    const auto initialDraft = autosave.readDraft(opened.value().id);
+    REQUIRE(initialDraft.ok());
+    CHECK(initialDraft.value().content == versionValue(0));
+    CHECK_EQ(initialDraft.value().editRevision, opened.value().revision.edit);
+
+    const auto edited = session.editDocument(versionValue(1));
+    REQUIRE(edited.ok());
     session.update(0.11f);
 
-    CHECK_EQ(session.lastAutosavedRevision(), Revision(1));
+    CHECK_EQ(session.lastAutosavedRevision(), edited.value().revision.edit);
     auto draft = autosave.readDraft(opened.value().id);
     REQUIRE(draft.ok());
     CHECK(draft.value().content == versionValue(1));

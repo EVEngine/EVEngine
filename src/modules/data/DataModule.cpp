@@ -71,6 +71,32 @@ namespace eve
 namespace data
 {
 
+std::string hash(std::string function, Data *input)
+{
+	return hash(function, (const char*) input->getData(), input->getSize());
+}
+
+std::string hash(std::string function, const char *input, uint64_t size)
+{
+	HashFunction::Value output;
+	hash(function, input, size, output);
+	return std::string(output.data, output.size);
+}
+
+void hash(std::string function, Data *input, HashFunction::Value &output)
+{
+	hash(function, (const char*) input->getData(), input->getSize(), output);
+}
+
+void hash(std::string function, const char *input, uint64_t size, HashFunction::Value &output)
+{
+	HashFunction *hashfunction = HashFunction::getHashFunction(function);
+	if (hashfunction == nullptr)
+		throw eve::Exception("Invalid hash function.");
+
+	hashfunction->hash(function, input, size, output);
+}
+
 DataModule::DataModule()
 {
 }

@@ -2,8 +2,9 @@
 #include "common/Export.h"
 
 
-#include "common/Module.h"
 #include "common/Data.h"
+#include "common/Module.h"
+#include "common/Result.h"
 
 namespace eve {
 namespace sound {
@@ -46,6 +47,20 @@ public:
      * @throws eve::Exception when the file cannot be read or decoded.
      */
     SoundData *newSoundDataFromFile(std::string path);
+    /**
+     * @brief Schedule VFS read and decoding into the shared SoundData cache.
+     * @param path Plain audio file path, without resource parameters.
+     * @return Cache submission result. The script binding exposes its success flag.
+     * Unsupported environments and invalid paths fail without synchronous decoding.
+     * @thread Game thread. Repeating a pending request does not start a second decode.
+     */
+    [[nodiscard]] Result<void> requestSoundData(std::string path);
+    /**
+     * @brief Poll without reading a file or waiting for a worker.
+     * @return "pending", "ready" or "unavailable" (not requested, failed or evicted).
+     * @thread Game thread. Use newSoundDataFromFile on ready to borrow the cached PCM.
+     */
+    [[nodiscard]] std::string soundDataStatus(std::string path);
     /** @brief Creates an empty PCM buffer (e.g. for synthesis). */
     SoundData *newSoundDataEmpty(int samples, int rate, int bitDepth, int channels);
 };

@@ -5,7 +5,7 @@
 # L4 -- map
 eve_declare_module(NAME map LAYER 4 SCRIPT Map SLOT map
                    DEPS data filesystem graphics
-                   GROUP 2d 3d)
+                   GROUP 2d 3d web)
 
 eve_declare_module(NAME map_editing LAYER 4
                    DEPS editing

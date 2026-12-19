@@ -1,5 +1,8 @@
+#include <charconv>
 #include <chrono>
 #include <cstdlib>
+#include <limits>
+#include <string_view>
 #include "tensor/OnnxModel.h"
 #ifdef EVE_ONNX_ENGINE_PROVIDER
 #include "common/CrashHandler.h"
@@ -19,17 +22,38 @@ int main(int argc, char** argv) {
     eve::installCrashHandler();
 #endif
     std::cout.setf(std::ios::unitbuf);
+    eve::tensor::OnnxLoadOptions loadOptions;
+    if (argc > 1 && std::string_view(argv[1]) == "--max-model-mib") {
+        const std::string_view value  = argc > 2 ? argv[2] : "";
+        size_t                 mib    = 0;
+        const auto             end    = value.data() + value.size();
+        const auto             parsed = std::from_chars(value.data(), end, mib);
+        constexpr size_t       unit   = 1024u * 1024u;
+        if (parsed.ec != std::errc{} || parsed.ptr != end || !mib || mib > std::numeric_limits<size_t>::max() / unit) {
+            std::cerr << "Expected a positive MiB count for --max-model-mib\n";
+            return 2;
+        }
+        loadOptions.maxModelBytes = mib * unit;
+        argv += 2;
+        argc -= 2;
+    }
     if (argc < 2) {
-        std::cerr << "Usage: onnx_probe MODEL [OUTPUT_NAME RAW_OUTPUT_FILE [COMMA_SEPARATED_TOKEN_IDS]]\n";
+        std::cerr << "Usage: onnx_probe [--max-model-mib N] MODEL [OUTPUT_NAME RAW_OUTPUT_FILE "
+                     "[COMMA_SEPARATED_TOKEN_IDS]]\n";
         return 2;
     }
     std::ifstream file(argv[1], std::ios::binary | std::ios::ate);
-    if (!file || file.tellg() <= 0 || file.tellg() > 512 * 1024 * 1024) return 2;
-    std::vector<uint8_t> bytes(static_cast<size_t>(file.tellg()));
+    const std::streamoff length = file.tellg();
+    if (!file || length <= 0) return 2;
+    if (static_cast<uintmax_t>(length) > loadOptions.maxModelBytes) {
+        std::cerr << "Model exceeds import limit of " << loadOptions.maxModelBytes << " bytes\n";
+        return 2;
+    }
+    std::vector<uint8_t> bytes(static_cast<size_t>(length));
     file.seekg(0);
     if (!file.read(reinterpret_cast<char*>(bytes.data()), bytes.size())) return 2;
     const auto importStart = std::chrono::steady_clock::now();
-    auto       imported    = eve::tensor::OnnxModel::load(bytes);
+    auto       imported    = eve::tensor::OnnxModel::load(bytes, loadOptions);
     std::cout << "ONNX_IMPORT_TIME ms="
               << std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - importStart).count()
               << '\n';
@@ -37,6 +61,7 @@ int main(int argc, char** argv) {
         std::cerr << imported.error()->message() << '\n';
         return 1;
     }
+    std::vector<uint8_t>().swap(bytes);  // The imported model now owns its weights.
     auto       model = std::move(imported.value());
     const auto info  = model->info();
     std::cout << "ONNX_IMPORT nodes=" << info.nodeCount << " packed_bytes=" << info.initializerBytes

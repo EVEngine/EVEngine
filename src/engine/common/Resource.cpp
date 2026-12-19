@@ -72,13 +72,15 @@ Resource *ResourceManager::loadUncached(const std::string &norm) {
     return loaded;
 }
 
-void ResourceManager::runLoadJob(std::string norm, uint64_t epoch) {
+void ResourceManager::runLoadJob(std::string norm, uint64_t epoch,
+                                 const std::function<Resource *(const std::string &)> &loader) {
     // The candidate is owned from the moment the provider hands it over, so every
     // early return below releases it exactly once without an explicit delete.
     script::Owned<Resource> loaded;
     std::string error;
     try {
-        loaded.reset(loadUncached(norm));
+        loaded.reset(loader ? loader(norm) : loadUncached(norm));
+        if (loader && loaded) loaded->setUri(norm);
     } catch (const std::exception &ex) {
         error = ex.what();
     } catch (...) {
@@ -146,7 +148,16 @@ Resource *ResourceManager::get(std::string key) {
     throw eve::Exception("%s", detail.c_str());
 }
 
-eve::Result<void> ResourceManager::request(std::string key) {
+bool ResourceManager::isPending(const std::string &key) const {
+    const auto                  norm = makeKey(key);
+    std::lock_guard<std::mutex> lock(mu_);
+    return pending_.contains(norm);
+}
+
+eve::Result<void> ResourceManager::request(std::string key) { return requestWithLoader(std::move(key), {}); }
+
+eve::Result<void> ResourceManager::requestWithLoader(std::string                                    key,
+                                                     std::function<Resource *(const std::string &)> loader) {
     const std::string norm = makeKey(std::move(key));
     if (norm.empty()) {
         return eve::Result<void>::failure(
@@ -186,7 +197,7 @@ eve::Result<void> ResourceManager::request(std::string key) {
 
     auto *executor = eve::cap::query<eve::caps::IAsyncWorkExecutor>();
     if (!executor) {
-        runLoadJob(norm, epoch);
+        runLoadJob(norm, epoch, loader);
         std::lock_guard<std::mutex> lock(mu_);
         if (resources.find(norm) != resources.end())
             return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
@@ -194,7 +205,8 @@ eve::Result<void> ResourceManager::request(std::string key) {
             eve::Diagnostic::error(eve::DiagnosticCode::Failed, "inline resource load failed", norm));
     }
 
-    auto submitted = executor->submit([this, norm, epoch]() { runLoadJob(norm, epoch); });
+    auto submitted =
+        executor->submit([this, norm, epoch, loader = std::move(loader)] { runLoadJob(norm, epoch, loader); });
     if (!submitted.ok()) {
         std::lock_guard<std::mutex> lock(mu_);
         pending_.erase(norm);
