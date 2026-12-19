@@ -75,11 +75,18 @@ function(eve_thirdparty_libs out_var)
                     list(APPEND _libs SDL2 SDL2main)
                 endif()
             else()
-                if(BUILD_PLATFORM STREQUAL "webgpu" AND _win_debug)
-                    # Native WebGPU builds SDL_STATIC without SDL_SHARED;
-                    # SDL2 names the static-only archive SDL2d.lib.
+                if(BUILD_PLATFORM STREQUAL "webgpu" AND _win_debug
+                   AND EVENGINE_THIRD_PARTY_BINARY_DIR
+                   AND EXISTS "${EVENGINE_THIRD_PARTY_BINARY_DIR}/lib/SDL2d.lib"
+                   AND NOT EXISTS "${EVENGINE_THIRD_PARTY_BINARY_DIR}/lib/SDL2-staticd.lib")
+                    # Older native WebGPU prefixes built static SDL only.
+                    # Keep that archive usable for OBJECT; new dual-form
+                    # prefixes and source builds use SDL2-staticd below.
                     list(APPEND _libs SDL2d SDL2maind)
-                elseif(BUILD_PLATFORM STREQUAL "webgpu" AND WIN32)
+                elseif(BUILD_PLATFORM STREQUAL "webgpu" AND WIN32 AND NOT _win_debug
+                       AND EVENGINE_THIRD_PARTY_BINARY_DIR
+                       AND EXISTS "${EVENGINE_THIRD_PARTY_BINARY_DIR}/lib/SDL2md.lib"
+                       AND NOT EXISTS "${EVENGINE_THIRD_PARTY_BINARY_DIR}/lib/SDL2-staticmd.lib")
                     list(APPEND _libs SDL2md SDL2mainmd)
                 elseif(_win_debug)
                     list(APPEND _libs SDL2-staticd SDL2maind)

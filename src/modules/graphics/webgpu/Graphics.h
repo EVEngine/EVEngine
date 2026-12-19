@@ -333,6 +333,11 @@ public:
     [[nodiscard]] Result<Texture *> newTextureMipChain(uint32_t width, uint32_t height,
                                                        uint32_t levels,
                                                        std::span<const uint8_t> rgba) override;
+#if !defined(__EMSCRIPTEN__)
+    /** @copydoc IResourceFactory::updateTextureArrayRgba16f */
+    [[nodiscard]] Result<void> updateTextureArrayRgba16f(Texture &texture, uint32_t x, uint32_t y, uint32_t width,
+                                                         uint32_t height, std::span<const uint16_t> rgbaHalf) override;
+#endif
     /** @copydoc IResourceFactory::newTextureArrayRgba16f */
     /** @brief Creates a texture array rgba 16 f. @ownership Caller deletes unless documented otherwise. */
     [[nodiscard]] Result<Texture *> newTextureArrayRgba16f(
