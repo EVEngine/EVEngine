@@ -79,7 +79,9 @@ EVENGINE_SDK），`eve build` 会自动读取它来定位 android SDK。
 `eve package <game> --sdk <sdk> -o <output>` snapshots the project, compiles every
 `.nut` file (including scripts not imported by `main.nut`), and validates imports.
 It builds into a private sibling directory, then launches that candidate's runtime
-and `game.eve` for 30 update/render/present frames, with a 60-second timeout.
+and `game.eve` for 30 update/render/present frames, with a 60-second timeout
+(180 seconds on macOS Intel to allow cold MoltenVK pipeline compilation with
+validation enabled).
 Initialization and frame exceptions fail acceptance. A display/Vulkan/audio setup
 is required just as for `eve run`; on headless Linux use the documented Xvfb setup.
 The target runtime must run on the packaging host. The browser/WASM host reports
