@@ -51,16 +51,6 @@ std::string ensureDotExt(std::string ext) {
     return ext;
 }
 
-medialoader::LoadOptions toMedialoader(const ModelLoadOptions &opt) {
-    medialoader::LoadOptions m;
-    m.triangulate = opt.triangulate;
-    m.generateNormalsIfMissing = opt.generateNormalsIfMissing;
-    m.joinIdenticalVertices = opt.joinIdenticalVertices;
-    m.flipUVs = opt.flipUVs;
-    m.improveCacheLocality = opt.improveCacheLocality;
-    return m;
-}
-
 medialoader::ModelScene loadOrThrow(medialoader::ModelLoader &loader, const void *data, size_t size,
                                     const char *hint, const medialoader::LoadOptions &opt) {
     try {
@@ -122,8 +112,7 @@ ModelData *Model3D::newModelData(Data *data, std::string hintExt,
     EveFileSystem eveFs(fs);
     medialoader::ModelLoader loader(&eveFs);
 
-    auto scene = loadOrThrow(loader, encoded, encodedSize, hint.c_str(),
-                             toMedialoader(options));
+    auto scene = loadOrThrow(loader, encoded, encodedSize, hint.c_str(), detail::toMedialoader(options));
     if (scene.empty())
         throw eve::Exception("Could not decode model data");
 
@@ -131,7 +120,7 @@ ModelData *Model3D::newModelData(Data *data, std::string hintExt,
     if (auto *fd = dynamic_cast<filesystem::FileData *>(data))
         uri = "file://" + fd->getFilename();
 
-    return new ModelData(std::move(scene), std::move(uri), options.flipUVs);
+    return new ModelData(std::move(scene), std::move(uri), options.flipUVs, options.autoSmooth);
 }
 
 ModelData *Model3D::newModelDataFromFile(std::string path) {
@@ -322,6 +311,8 @@ void Model3D::expose(ssq::Class &cls) {
                 options.triangulate = flag;
             else if (key == "generateNormalsIfMissing")
                 options.generateNormalsIfMissing = flag;
+            else if (key == "autoSmooth")
+                options.autoSmooth = flag;
             else if (key == "joinIdenticalVertices")
                 options.joinIdenticalVertices = flag;
             else if (key == "flipUVs")

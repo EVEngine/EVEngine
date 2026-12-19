@@ -19,13 +19,8 @@ namespace model3d {
 class ModelData;
 
 /**
- * @brief Toggles for the Assimp post-processing steps applied by medialoader on
- * decode. All default to on (matches the historical behavior); disabling a
- * step changes vertex/triangle layout (e.g. joinIdenticalVertices=false keeps
- * per-face vertices for hard-edged flat shading). Normals are generated with
- * aiProcess_GenSmoothNormals when a mesh lacks them (see the configure-time
- * medialoader patch in CMakeLists.txt), keeping hard seams beyond the 80-degree
- * smoothing angle.
+ * @brief Assimp decode options and optional engine normal generation.
+ * The default path preserves authored normals and generates missing ones in Assimp.
  */
 struct ModelLoadOptions {
     bool triangulate = true;
@@ -34,6 +29,10 @@ struct ModelLoadOptions {
     bool joinIdenticalVertices = true;
     bool flipUVs = true;
     bool improveCacheLocality = true;
+    /** @brief Rebuild even authored normals with an 80-degree crease threshold.
+     * Overrides generateNormalsIfMissing and disables vertex joining to retain hard edges.
+     */
+    bool autoSmooth = false;
 };
 
 /**

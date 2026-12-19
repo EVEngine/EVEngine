@@ -11,6 +11,23 @@ local models = eve.Model3D();
 local mesh = models.newModelDataFromFile("models/hero.glb");
 ```
 
+## 四边面自动平滑
+
+加载四边面模型时，启用 `autoSmooth` 可以重算法线，消除平面四边形拆成三角形后因对角线重复计权产生的明暗偏差。模型轮廓和 UV 保持不变。
+
+```squirrel
+local models = eve.Model3D();
+local result = models.loadModelDataWithOptions("models/body.obj", { autoSmooth = true });
+if (!result.ok) throw result.status.summary;
+local md = result.value;
+```
+
+同一个 mesh 内，共边且面法线夹角不超过 80° 的面按顶点夹角加权平滑。UV 接缝两侧的位置相同、边方向相反时也可平滑。较大的折角保留硬边。默认开启三角化，供渲染使用；设为 `triangulate = false` 可以在 CPU 上直接按四边面计算法线。
+
+`autoSmooth` 默认关闭。开启后会替换已有法线，优先于 `generateNormalsIfMissing`，并关闭导入时的顶点合并以保留硬边，因此顶点数可能增加。带该选项的模型单独缓存。
+
+已有的独立模型可以在上传 GPU 前调用 `md.applyVertexNormals(0, "smooth")`。此调用不拆分已经合并的顶点。如果硬边两侧已经共用一个顶点索引，请在加载时启用 `autoSmooth`。
+
 ## 读取材质并装配渲染对象
 
 `ModelData` 可以直接读取材质参数（base color、metallic/roughness、贴图路径与内嵌贴图），
