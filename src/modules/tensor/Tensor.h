@@ -232,6 +232,15 @@ public:
 
     /** @brief 矩阵乘法 / 转置 / 变形。 */
     Tensor *matmul(const Tensor *other) const;
+    /**
+     * @brief Compute alpha * op(A) * op(B) + beta * C for two matrices.
+     * @note Inputs are borrowed for this call. C may be null or broadcast to the product shape.
+     *       Run on the calling thread with eager inputs.
+     * @return A new eager Tensor owned by the caller. Invalid shapes throw eve::Exception.
+     * @cost O(M*N*K) per evaluation. Reuse a compiled graph for repeated shapes.
+     */
+    [[nodiscard]] Tensor* gemm(const Tensor* b, const Tensor* c = nullptr, float alpha = 1.f, float beta = 1.f,
+                               bool transA = false, bool transB = false) const;
     /** @brief Transpose. */
     Tensor *transpose() const;
     /** @brief Permute. */
@@ -263,6 +272,7 @@ public:
     static int product(const int *dims, int rank);
 
 private:
+    void checkGemm(const Tensor* b, const Tensor* c, bool transA, bool transB) const;
     friend class TF;
     friend class Func;
     friend class CompiledFunction;
