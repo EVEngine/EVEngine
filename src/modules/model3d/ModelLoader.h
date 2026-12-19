@@ -1,7 +1,7 @@
 #pragma once
 
-#include "model3d/Model3D.h"
 #include "medialoader/model/ModelLoader.h"
+#include "model3d/Model3D.h"
 
 #include <string>
 
@@ -15,9 +15,9 @@ inline medialoader::LoadOptions toMedialoader(const ModelLoadOptions &opt) {
     // One index cannot hold two normals across a crease. Keep the face
     // corners separate until smoothing has classified the edges.
     m.generateNormalsIfMissing = !opt.autoSmooth && opt.generateNormalsIfMissing;
-    m.joinIdenticalVertices = !opt.autoSmooth && opt.joinIdenticalVertices;
-    m.flipUVs = opt.flipUVs;
-    m.improveCacheLocality = opt.improveCacheLocality;
+    m.joinIdenticalVertices    = !opt.autoSmooth && opt.joinIdenticalVertices;
+    m.flipUVs                  = opt.flipUVs;
+    m.improveCacheLocality     = opt.improveCacheLocality;
     return m;
 }
 }  // namespace detail

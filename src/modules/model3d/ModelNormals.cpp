@@ -184,8 +184,7 @@ eve::Result<void> ModelData::applyVertexNormalsFrom(int meshIndex, std::string_v
             invalidArg("invalid mesh index", "model3d.applyVertexNormalsFrom"));
     if (kind == "smooth") {
         if (detail::smoothNormals(*mesh) != detail::SmoothStatus::Applied)
-            return eve::Result<void>::failure(
-                invalidArg("mesh has no valid surface", "model3d.applyVertexNormals"));
+            return eve::Result<void>::failure(invalidArg("mesh has no valid surface", "model3d.applyVertexNormals"));
         return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
     }
     if (kind != "radial")

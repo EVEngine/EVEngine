@@ -104,8 +104,8 @@ TEST_CASE("model3d.normals.spec.smooth_quad_diagonal_and_uv_seam") {
     for (bool triangulate : {false, true}) {
         eve::model3d::ModelLoadOptions options;
         options.triangulate = triangulate;
-        options.autoSmooth = true;
-        auto model = loadObj(kBentQuads, false, options);
+        options.autoSmooth  = true;
+        auto model          = loadObj(kBentQuads, false, options);
         REQUIRE(model != nullptr);
         CHECK_EQ(model->getFaceCount(0), triangulate ? 4 : 2);
         int seam = 0;
@@ -123,8 +123,10 @@ TEST_CASE("model3d.normals.spec.smooth_quad_diagonal_and_uv_seam") {
 TEST_CASE("model3d.normals.spec.smooth_preserves_split_right_angle") {
     eve::model3d::ModelLoadOptions options;
     options.autoSmooth = true;
-    auto model = loadObj("v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nv 1 0 1\nv 1 1 1\n"
-                         "f 1 2 3 4\nf 2 5 6 3\n", false, options);
+    auto model         = loadObj(
+        "v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nv 1 0 1\nv 1 1 1\n"
+                "f 1 2 3 4\nf 2 5 6 3\n",
+        false, options);
     REQUIRE(model != nullptr);
     REQUIRE(model->hasNormals(0));
     int side = 0, top = 0;
@@ -137,15 +139,15 @@ TEST_CASE("model3d.normals.spec.smooth_preserves_split_right_angle") {
 }
 
 TEST_CASE("model3d.normals.spec.auto_smooth_opt_in_and_cache_key") {
-    const char *obj = "v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nvn 0 1 0\nf 1//1 2//1 3//1 4//1\n";
-    auto original = loadObj(obj);
+    const char* obj      = "v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nvn 0 1 0\nf 1//1 2//1 3//1 4//1\n";
+    auto        original = loadObj(obj);
     CHECK_EQ(original->getVertexNormal(0, 0, 1), 1.f);
     REQUIRE(original->applyVertexNormals(0, "smooth").ok());
     CHECK_EQ(original->getVertexNormal(0, 0, 2), 1.f);
     eve::model3d::ModelLoadOptions options;
-    const auto originalKey = eve::model3d::modelCacheKey("a.obj", options);
-    options.autoSmooth = true;
-    const auto key = eve::model3d::modelCacheKey("a.obj", options);
+    const auto                     originalKey = eve::model3d::modelCacheKey("a.obj", options);
+    options.autoSmooth                         = true;
+    const auto key                             = eve::model3d::modelCacheKey("a.obj", options);
     CHECK(key != originalKey);
     CHECK(eve::model3d::modelOptionsFromKey(key).autoSmooth);
     auto smoothed = loadObj(obj, false, options);

@@ -112,8 +112,7 @@ ModelData *Model3D::newModelData(Data *data, std::string hintExt,
     EveFileSystem eveFs(fs);
     medialoader::ModelLoader loader(&eveFs);
 
-    auto scene = loadOrThrow(loader, encoded, encodedSize, hint.c_str(),
-                             detail::toMedialoader(options));
+    auto scene = loadOrThrow(loader, encoded, encodedSize, hint.c_str(), detail::toMedialoader(options));
     if (scene.empty())
         throw eve::Exception("Could not decode model data");
 

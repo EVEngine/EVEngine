@@ -71,7 +71,7 @@ ModelLoadOptions parseOptions(const std::string &key) {
     ModelLoadOptions o;
     o.triangulate = queryBool(key, "triangulate", o.triangulate);
     o.generateNormalsIfMissing = queryBool(key, "normals", o.generateNormalsIfMissing);
-    o.autoSmooth = queryBool(key, "smooth", o.autoSmooth);
+    o.autoSmooth               = queryBool(key, "smooth", o.autoSmooth);
     o.joinIdenticalVertices = queryBool(key, "join", o.joinIdenticalVertices);
     o.flipUVs = queryBool(key, "flipuv", o.flipUVs);
     o.improveCacheLocality = queryBool(key, "cache", o.improveCacheLocality);
