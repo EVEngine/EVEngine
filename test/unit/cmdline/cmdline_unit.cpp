@@ -106,7 +106,7 @@ TEST_CASE("cmdline.runArgs rejects unknown commands and malformed platform optio
         {{"eve", "frobnicate"}, -1, "not expected"},
         {{"eve", "build"}, 2, "missing platform"},
         {{"eve", "build", "-p", "nonsense"}, 2, "unknown platform"},
-        {{"eve", "get", "ios"}, 2, "not implemented"},
+        {{"eve", "get", "linux"}, 2, "not implemented"},
         {{"eve", "build", "-d", "-r", "android"}, 1, "both debug and release"},
     };
     for (const auto& example : examples) {

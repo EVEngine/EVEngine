@@ -184,7 +184,15 @@ function(eve_thirdparty_libs out_var)
 
         elseif(g STREQUAL "jolt")
             if(EVENGINE_BUILD_JOLT)
-                list(APPEND _libs Jolt::Jolt)
+                # Physics privately consumes Jolt's ABI/compile requirements.
+                # Hosts, tests and link groups need only its archive: importing
+                # Release NDEBUG there changes Vulkan-Hpp dispatcher layouts.
+                # Keep LINK_ONLY in an interface for CMake 3.21 compatibility.
+                if(NOT TARGET eve_jolt_link)
+                    add_library(eve_jolt_link INTERFACE)
+                    target_link_libraries(eve_jolt_link INTERFACE "$<LINK_ONLY:Jolt::Jolt>")
+                endif()
+                list(APPEND _libs eve_jolt_link)
             endif()
 
         elseif(g STREQUAL "box3d")
