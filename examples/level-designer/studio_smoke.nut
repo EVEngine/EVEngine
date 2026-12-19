@@ -73,6 +73,18 @@ smokeCheck("bad terrain document rejects atomically",rejected && level.session.s
 bad=levelCopy(doc);bad.pieces[0].recipe="prototype.does-not-exist";rejected=false;
 try { levelDocumentApply(bad); } catch(error) { rejected=true; }
 smokeCheck("unknown mesh recipe rejects atomically",rejected && level.session.saveJson()==validScene);
+local buildTerrain = terrainBuild;
+terrainBuild = function(reference, surface = null, publish = true) { return null; };
+local newRejected = !levelNewDocument();
+terrainBuild = buildTerrain;
+smokeCheck("New keeps the live scene on terrain preparation failure", newRejected &&
+    level.session.saveJson() == validScene && terrainEncodeSurface(level.terrain) == validTerrain);
+local syncSpawns = spawnSyncTransforms;
+spawnSyncTransforms = function() { throw "injected preview failure"; };
+local warning = levelDocumentApply(doc);
+spawnSyncTransforms = syncSpawns;
+smokeCheck("committed document reports preview failure separately", warning.find("injected preview failure") != null &&
+    levelObject(instance) != null && level.revision == level.session.getRevision());
 levelDocumentApply(doc);
 smokeCheck("library and nesting survive document round trip",level.library.len()>0 && levelObject(instance)!=null);
 local legacy=levelCopy(doc);legacy.schemaVersion=1;delete legacy.surface;delete legacy.library;

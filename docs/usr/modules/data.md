@@ -20,17 +20,20 @@ local json = data.newJsonDocument();
 
 ### 解析和保存 JSON
 
-用 `decodeJson(text)` 得到文档，修改后调用 `encodeJson(doc, true)` 输出易读文本；网络传输可用非 pretty 格式减小体积。解析外部数据时必须处理异常或错误返回。
+用 `decodeJson(text)` 得到文档，修改后调用 `encodeJson(doc, true)` 输出易读文本；网络传输可用非 pretty 格式减小体积。脚本编解码失败会抛出带诊断信息的异常，原生 API 通过 Result 返回拥有型文档、文本或字节以及类型化失败。
 
 ### 管理二进制缓冲区
 
-`newByteData(size)` 创建拥有内存的缓冲区；`newDataView(data, offset, size)` 只引用一段范围。View 的生命周期不能超过底层 Data，跨线程前应明确所有权。
+`newByteData(size)` 创建拥有内存的缓冲区；`newDataView(data, offset, size)` 只引用一段范围。脚本 View 保留其来源，直到自己被释放。原生 View 借用底层 Data，调用者负责保证源存活并同步并发访问。
 
 ## 常见问题
 
-- DataView 活得比底层 ByteData 久：会产生悬空引用。
 - 信任网络 JSON 字段：解析成功后仍需做 schema/范围校验。
 - pretty JSON 用于网络包：会无谓增加体积。
+
+## 模块接口
+
+原生接口同步读取调用者借用的数据，JSON/XML 输入和输出各自独立拥有存储。编解码时分配与输入或输出规模成比例的存储。脚本在当前 VM 释放新建和解码的文档、缓冲区与视图；视图保留其来源。模块既不注册能力、事件、ECS 组件或 Link，也不发布工具协议。
 
 ## 使用要点
 

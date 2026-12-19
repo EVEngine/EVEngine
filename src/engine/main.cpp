@@ -1,11 +1,4 @@
 #include "CrashReporter.h"
-#include "common/config.h"
-#include "common/CrashHandler.h"
-#include "common/CrashLog.h"
-#include "common/SnapshotHash.h"
-#include "cmdline/cmdline.h"
-#include <CLI11.hpp>
-#include <rang.hpp>
 #include <chrono>
 #include <csignal>
 #include <cstdio>
@@ -14,6 +7,11 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "cmdline/cmdline.h"
+#include "common/CrashHandler.h"
+#include "common/CrashLog.h"
+#include "common/SnapshotHash.h"
+#include "common/config.h"
 
 #if defined(EVENGINE_ANDROID) || defined(EVENGINE_IOS) || defined(EVENGINE_WEBGPU)
 #include <SDL2/SDL.h>
@@ -28,23 +26,10 @@
 #include "webgpu/webplatform.h"
 #endif
 
-using namespace eve;
-using namespace std;
-
 namespace {
 // Earliest code we control: runs during static initialization, before main().
 const auto gEveStaticInitStart = std::chrono::steady_clock::now();
 }  // namespace
-
-class MyFormatter : public CLI::Formatter {
-public:
-    std::string make_usage(const CLI::App *app, std::string name) const override {
-        std::string usage = "Usage: ";
-        usage += name;
-        usage += " [Options] [Root Folder]";
-        return usage;
-    }
-};
 
 int main(int argc, char **argv)
 {

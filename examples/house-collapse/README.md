@@ -26,7 +26,8 @@ lateral spread, colour, opacity, fog extinction/support radius, bake/display fre
 froxel grid and depth image resolution. Each impact emits gas into the existing
 VolumeFluid solver. Negative buoyancy raises dust, drag slows outward motion and
 the last two seconds fade out. Fixed 24Hz samples use 144Hz internal substeps. A
-compact `.evedust` sidecar saves XYZ/RGBA, keyed by the rigid asset and dust script.
+compact `.evedust` sidecar saves XYZ/RGBA, keyed by the rigid asset, dust script
+and configuration.
 Later launches create neither a rigid world nor a fluid solver. Pause/seek affect
 both tracks directly without simulation catch-up.
 

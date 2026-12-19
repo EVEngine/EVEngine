@@ -72,9 +72,14 @@ class IMapRoadMeshSink {
 public:
     /** @brief Releases IMapRoadMeshSink resources. */
     virtual ~IMapRoadMeshSink() = default;
-    /** @brief Atomically publish or replace one generated road mesh. */
-    virtual Result<void> publishRoad(const std::string& document, const StableId& road, Revision revision,
-                                           const EditorValue& mesh) = 0;
+    /** @brief Atomically publish or replace one generated road mesh tagged with its source revision.
+     * @ownership Document id, road id and mesh are borrowed during the synchronous call. Copy data retained afterward.
+     * @thread Call on the target owner thread.
+     * @reentrancy The sink may advance the source document while publishing a revision-tagged snapshot.
+     * @return The outcome of this publication. A failure leaves the previous published mesh intact.
+     */
+    [[nodiscard]] virtual Result<void> publishRoad(const std::string& document, const StableId& road, Revision revision,
+                                                   const EditorValue& mesh) = 0;
     /** @brief Remove a previously published road mesh. */
     virtual Result<void> removeRoad(const std::string& document, const StableId& road) = 0;
 };
@@ -88,7 +93,7 @@ struct MapObjectImportRecord {
     double      scaleX = 1.0, scaleY = 1.0, scaleZ = 1.0;
 };
 
-/** @brief Side-effect-free batch import plan for map object placements. */
+/** @brief Side-effect-free batch import plan for map object placements; operations is empty on failure. */
 struct MapObjectImportPlan {
     EditorStatus                  status           = EditorStatus::Failed;
     Revision                      documentRevision = 0;
@@ -171,12 +176,18 @@ public:
 
     /** @brief Validate layers, spline geometry and placement references. */
     std::vector<EditorDiagnostic> validate() const;
-    /** @brief Build a deterministic XZ road strip for viewport preview and budget diagnostics. */
+    /** @brief Build a deterministic XZ road strip for viewport preview and budget diagnostics.
+     * @cost Linear in the number of points and output triangles. Reuse a preview while its source revision matches.
+     */
     MapRoadPreviewResult previewRoad(const StableId& road, int triangleBudget = 10000) const;
     /** @brief Capture deterministic map structure data. */
     EditorValue snapshotValue() const;
-    /** @brief Atomically load schema-version-one map structure data. */
-    Result<void> loadSnapshot(const EditorValue& snapshot);
+    /** @brief Atomically replace map structure from schema version one.
+     * @note Existing content on locked layers is restored. Unknown fields are ignored.
+     * @return Structured validation failure leaves the live document and revision intact.
+     * @cost Parses and stages all records before replacing state; call on a document-load boundary.
+     */
+    [[nodiscard]] Result<void> loadSnapshot(const EditorValue& snapshot);
 
 private:
     std::string                            id_;
@@ -188,9 +199,16 @@ private:
 /** @brief Publishes validated road previews while rejecting stale document revisions. */
 class EVENGINE_API_WORLD MapRoadMeshPublisher {
 public:
-    /** @brief Generate and publish one road mesh to the supplied host sink. */
-    Result<void> publish(const MapDocumentTarget& document, const StableId& road, Revision expectedRevision,
-                               IMapRoadMeshSink& sink, int triangleBudget = 10000) const;
+    /** @brief Generate and publish one road mesh to the supplied host sink.
+     * @return A stale starting revision is rejected before invoking the sink. A submitted mesh retains its source
+     * revision. The returned result describes the publication even if the sink edits the document synchronously.
+     * @ownership Target, road id and sink are borrowed and remain alive throughout the call.
+     * @thread Call on the target owner thread.
+     * @cost Builds one bounded strip and calls its host sink. Coalesce publication by source revision.
+     */
+    [[nodiscard]] Result<void> publish(const MapDocumentTarget& document, const StableId& road,
+                                       Revision expectedRevision, IMapRoadMeshSink& sink,
+                                       int triangleBudget = 10000) const;
 };
 
 /** @brief Converts external object records into one atomic placement transaction plan. */

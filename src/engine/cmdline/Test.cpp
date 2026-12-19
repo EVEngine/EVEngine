@@ -29,9 +29,9 @@ struct TestArgs : Handler {
 CMD_REG(TestArgs);
 
 
-// create a new project
-int Cmdline::Test(std::string path) {
-    return 0;
+int Cmdline::Test(std::string) {
+    cerr << "eve test: not implemented; use the project test runner." << endl;
+    return 2;
 }
 
 } // namespace eve

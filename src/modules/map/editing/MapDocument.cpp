@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
+#include <optional>
 #include <set>
 #include <utility>
 
@@ -13,6 +15,24 @@ const EditorValue* field(const EditorValue& value, const char* key) {
     if (!object) return nullptr;
     const auto found = object->find(key);
     return found == object->end() ? nullptr : &found->second;
+}
+
+std::optional<double> numberField(const EditorValue& value, const char* key) {
+    const auto* entry = field(value, key);
+    if (!entry) return std::nullopt;
+    if (const auto* real = entry->getIf<double>()) return *real;
+    if (const auto* integer = entry->getIf<int64_t>()) return static_cast<double>(*integer);
+    return std::nullopt;
+}
+
+Result<void> validateLayer(const MapLayerRecord& layer) {
+    const auto& kind = layer.kind;
+    if (layer.id.empty() || layer.name.empty() ||
+        (kind != "tile" && kind != "object" && kind != "road" && kind != "group") || !std::isfinite(layer.opacity) ||
+        layer.opacity < 0.0 || layer.opacity > 1.0)
+        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-layer"),
+                                          "Map layer has invalid identity, kind or opacity");
+    return eve::editing::applied<void>();
 }
 
 EditorValue layerValue(const MapLayerRecord& layer) {
@@ -27,7 +47,6 @@ Result<MapLayerRecord> parseLayer(const EditorValue& value) {
     const auto* kindValue    = field(value, "kind");
     const auto* visibleValue = field(value, "visible");
     const auto* lockedValue  = field(value, "locked");
-    const auto* opacityValue = field(value, "opacity");
     const auto* orderValue   = field(value, "order");
 
     const auto* id   = idValue ? idValue->getIf<std::string>() : nullptr;
@@ -36,16 +55,17 @@ Result<MapLayerRecord> parseLayer(const EditorValue& value) {
 
     const auto* visible = visibleValue ? visibleValue->getIf<bool>() : nullptr;
     const auto* locked  = lockedValue ? lockedValue->getIf<bool>() : nullptr;
-    const auto* opacity = opacityValue ? opacityValue->getIf<double>() : nullptr;
+    const auto  opacity = numberField(value, "opacity");
     const auto* order   = orderValue ? orderValue->getIf<int64_t>() : nullptr;
 
-    static const std::set<std::string> kinds{"tile", "object", "road", "group"};
-    if (!id || id->empty() || !name || name->empty() || !kind || !kinds.contains(*kind) || !visible || !locked ||
-        !opacity || *opacity < 0.0 || *opacity > 1.0 || !order)
+    if (!id || !name || !kind || !visible || !locked || !opacity || !order ||
+        *order < (std::numeric_limits<int>::min)() || *order > (std::numeric_limits<int>::max)())
         return eve::editing::failed<MapLayerRecord>(EditorStatus::Rejected, RuleId("editor.map.invalid-layer"),
                                                     "Map layer has invalid identity, kind, opacity or order");
-    return eve::editing::applied<MapLayerRecord>(
-        {StableId(*id), *name, *kind, *visible, *locked, *opacity, static_cast<int>(*order)});
+    MapLayerRecord layer{StableId(*id), *name, *kind, *visible, *locked, *opacity, static_cast<int>(*order)};
+    auto           valid = validateLayer(layer);
+    if (!valid.ok()) return Result<MapLayerRecord>::failure(valid.status());
+    return eve::editing::applied<MapLayerRecord>(std::move(layer));
 }
 
 EditorValue pointValue(const MapSplinePointRecord& point) {
@@ -55,20 +75,15 @@ EditorValue pointValue(const MapSplinePointRecord& point) {
 
 Result<MapSplinePointRecord> parsePoint(const EditorValue& value) {
     const auto* idValue    = field(value, "id");
-    const auto* xValue     = field(value, "x");
-    const auto* yValue     = field(value, "y");
-    const auto* zValue     = field(value, "z");
-    const auto* widthValue = field(value, "width");
     const auto* id         = idValue ? idValue->getIf<std::string>() : nullptr;
-    const auto* x          = xValue ? xValue->getIf<double>() : nullptr;
-    const auto* y          = yValue ? yValue->getIf<double>() : nullptr;
-    const auto* z          = zValue ? zValue->getIf<double>() : nullptr;
-    const auto* width      = widthValue ? widthValue->getIf<double>() : nullptr;
-    if (!id || id->empty() || !x || !y || !z || !width || *width <= 0.0 || !std::isfinite(*x) || !std::isfinite(*y) ||
-        !std::isfinite(*z) || !std::isfinite(*width))
-        return eve::editing::failed<MapSplinePointRecord>(
-            EditorStatus::Rejected, RuleId("editor.map.invalid-spline-point"),
-            "Spline point requires finite coordinates and positive width");
+    const auto  x          = numberField(value, "x");
+    const auto  y          = numberField(value, "y");
+    const auto  z          = numberField(value, "z");
+    const auto  width      = numberField(value, "width");
+    if (!id || !x || !y || !z || !width)
+        return eve::editing::failed<MapSplinePointRecord>(EditorStatus::Rejected,
+                                                          RuleId("editor.map.invalid-spline-point"),
+                                                          "Spline point requires an id, coordinates and width");
     return eve::editing::applied<MapSplinePointRecord>({StableId(*id), *x, *y, *z, *width});
 }
 
@@ -78,6 +93,26 @@ EditorValue roadValue(const MapRoadRecord& road) {
     return EditorValue::Object{{"id", road.id.value()}, {"layer", road.layer.value()},
                                {"name", road.name},     {"materialAsset", road.materialAsset},
                                {"closed", road.closed}, {"points", std::move(points)}};
+}
+
+Result<void> validateRoad(const MapRoadRecord& road) {
+    if (road.id.empty() || road.layer.empty() || road.name.empty() || road.points.size() < 2)
+        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-road"),
+                                          "Road requires identity, layer, name and at least two points");
+    if (road.closed && road.points.size() < 3)
+        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.closed-road-point-count"),
+                                          "Closed road requires at least three points");
+    std::set<StableId> pointIds;
+    for (const auto& point : road.points) {
+        if (point.id.empty() || !std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(point.z) ||
+            !std::isfinite(point.width) || point.width <= 0.0)
+            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-spline-point"),
+                                              "Spline point requires an id, finite coordinates and positive width");
+        if (!pointIds.insert(point.id).second)
+            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.duplicate-spline-point"),
+                                              "Road spline point ids must be unique");
+    }
+    return eve::editing::applied<void>();
 }
 
 Result<MapRoadRecord> parseRoad(const EditorValue& value) {
@@ -95,23 +130,18 @@ Result<MapRoadRecord> parseRoad(const EditorValue& value) {
     const auto* closed   = closedValue ? closedValue->getIf<bool>() : nullptr;
     const auto* points   = pointsValue ? pointsValue->getIf<EditorValue::Array>() : nullptr;
 
-    if (!id || id->empty() || !layer || layer->empty() || !name || name->empty() || !material || !closed || !points ||
-        points->size() < 2)
+    if (!id || !layer || !name || !material || !closed || !points)
         return eve::editing::failed<MapRoadRecord>(EditorStatus::Rejected, RuleId("editor.map.invalid-road"),
                                                    "Road requires identity, layer, name and at least two points");
     MapRoadRecord      result{StableId(*id), StableId(*layer), *name, *material, *closed, {}};
-    std::set<StableId> pointIds;
+    result.points.reserve(points->size());
     for (const EditorValue& pointValueEntry : *points) {
         auto point = parsePoint(pointValueEntry);
-        if (!point.ok() || !pointIds.insert(point.value().id).second)
-            return eve::editing::failed<MapRoadRecord>(EditorStatus::Rejected,
-                                                       RuleId("editor.map.duplicate-spline-point"),
-                                                       "Road spline point ids must be unique");
+        if (!point.ok()) return Result<MapRoadRecord>::failure(point.status());
         result.points.push_back(std::move(point).value());
     }
-    if (result.closed && result.points.size() < 3)
-        return eve::editing::failed<MapRoadRecord>(EditorStatus::Rejected, RuleId("editor.map.closed-road-point-count"),
-                                                   "Closed road requires at least three points");
+    auto valid = validateRoad(result);
+    if (!valid.ok()) return Result<MapRoadRecord>::failure(valid.status());
     return eve::editing::applied<MapRoadRecord>(std::move(result));
 }
 
@@ -130,38 +160,46 @@ EditorValue placementValue(const MapPlacementRecord& placement) {
                                {"scaleZ", placement.scaleZ}};
 }
 
+Result<void> validatePlacement(const MapPlacementRecord& placement) {
+    if (placement.id.empty() || placement.layer.empty() || placement.asset.empty() || placement.scaleX <= 0.0 ||
+        placement.scaleY <= 0.0 || placement.scaleZ <= 0.0)
+        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-placement"),
+                                          "Placement requires ids, asset and positive scale");
+    for (const double value : {placement.x, placement.y, placement.z, placement.rotationX, placement.rotationY,
+                               placement.rotationZ, placement.scaleX, placement.scaleY, placement.scaleZ}) {
+        if (!std::isfinite(value))
+            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.nonfinite-placement"),
+                                              "Placement transform must be finite");
+    }
+    return eve::editing::applied<void>();
+}
+
 Result<MapPlacementRecord> parsePlacement(const EditorValue& value) {
     const auto string = [&](const char* key) -> const std::string* {
         const EditorValue* entry = field(value, key);
         return entry ? entry->getIf<std::string>() : nullptr;
     };
-    const auto number = [&](const char* key) -> const double* {
-        const EditorValue* entry = field(value, key);
-        return entry ? entry->getIf<double>() : nullptr;
-    };
+    const auto  number = [&](const char* key) { return numberField(value, key); };
     const auto* id    = string("id");
     const auto* layer = string("layer");
     const auto* asset = string("asset");
-    const auto* x     = number("x");
-    const auto* y     = number("y");
-    const auto* z     = number("z");
-    const auto* rx    = number("rotationX");
-    const auto* ry    = number("rotationY");
-    const auto* rz    = number("rotationZ");
-    const auto* sx    = number("scaleX");
-    const auto* sy    = number("scaleY");
-    const auto* sz    = number("scaleZ");
-    if (!id || id->empty() || !layer || layer->empty() || !asset || asset->empty() || !x || !y || !z || !rx || !ry ||
-        !rz || !sx || !sy || !sz || *sx <= 0.0 || *sy <= 0.0 || *sz <= 0.0)
+    const auto  x      = number("x");
+    const auto  y      = number("y");
+    const auto  z      = number("z");
+    const auto  rx     = number("rotationX");
+    const auto  ry     = number("rotationY");
+    const auto  rz     = number("rotationZ");
+    const auto  sx     = number("scaleX");
+    const auto  sy     = number("scaleY");
+    const auto  sz     = number("scaleZ");
+    if (!id || !layer || !asset || !x || !y || !z || !rx || !ry || !rz || !sx || !sy || !sz)
         return eve::editing::failed<MapPlacementRecord>(
             EditorStatus::Rejected, RuleId("editor.map.invalid-placement"),
             "Placement requires ids, asset, complete TRS and positive scale");
-    for (const double* component : {x, y, z, rx, ry, rz, sx, sy, sz})
-        if (!std::isfinite(*component))
-            return eve::editing::failed<MapPlacementRecord>(
-                EditorStatus::Rejected, RuleId("editor.map.nonfinite-placement"), "Placement transform must be finite");
-    return eve::editing::applied<MapPlacementRecord>(
-        {StableId(*id), StableId(*layer), *asset, *x, *y, *z, *rx, *ry, *rz, *sx, *sy, *sz});
+    MapPlacementRecord placement{StableId(*id), StableId(*layer), *asset, *x, *y, *z, *rx, *ry, *rz, *sx, *sy, *sz};
+    auto               valid = validatePlacement(placement);
+    if (!valid.ok()) return Result<MapPlacementRecord>::failure(valid.status());
+    return eve::editing::applied<MapPlacementRecord>(std::move(placement));
 }
 
 DomainOperation operation(std::string type, std::string inverseType, const std::string& target, EditorValue payload,
@@ -201,9 +239,7 @@ Result<void> MapDocumentTarget::applyDomainOperation(const DomainOperation& doma
                                           "Map operation targets another document");
     if (domainOperation.type == "map.layer.create.v1") {
         auto layer = parseLayer(domainOperation.payload);
-        if (!layer.ok())
-            return eve::editing::failed<void>(layer.code(), RuleId("editor.map.invalid-layer"),
-                                              "Layer payload is invalid");
+        if (!layer.ok()) return Result<void>::failure(layer.status());
         if (layers_.contains(layer.value().id))
             return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.map.layer-exists"),
                                               "Map layer already exists");
@@ -217,7 +253,8 @@ Result<void> MapDocumentTarget::applyDomainOperation(const DomainOperation& doma
         layers_.emplace(layerValue.id, std::move(layerValue));
     } else if (domainOperation.type == "map.layer.delete.v1") {
         auto layer = parseLayer(domainOperation.payload);
-        if (!layer.ok() || !layers_.contains(layer.value().id))
+        if (!layer.ok()) return Result<void>::failure(layer.status());
+        if (!layers_.contains(layer.value().id))
             return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.map.layer-not-found"),
                                               "Map layer was not found");
         if (layers_.at(layer.value().id).locked)
@@ -238,7 +275,8 @@ Result<void> MapDocumentTarget::applyDomainOperation(const DomainOperation& doma
         layers_.erase(layer.value().id);
     } else if (domainOperation.type == "map.layer.set.v1") {
         auto layer = parseLayer(domainOperation.payload);
-        if (!layer.ok() || !layers_.contains(layer.value().id))
+        if (!layer.ok()) return Result<void>::failure(layer.status());
+        if (!layers_.contains(layer.value().id))
             return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.map.layer-not-found"),
                                               "Map layer was not found");
         for (const auto& [id, current] : layers_)
@@ -263,9 +301,7 @@ Result<void> MapDocumentTarget::applyDomainOperation(const DomainOperation& doma
         layers_[layerValue.id] = std::move(layerValue);
     } else if (domainOperation.type == "map.road.set.v1") {
         auto road = parseRoad(domainOperation.payload);
-        if (!road.ok())
-            return eve::editing::failed<void>(road.code(), RuleId("editor.map.invalid-road"),
-                                              "Road payload is invalid");
+        if (!road.ok()) return Result<void>::failure(road.status());
         const auto layer = layers_.find(road.value().layer);
         if (layer == layers_.end() || layer->second.kind != "road")
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.road-layer-required"),
@@ -281,7 +317,8 @@ Result<void> MapDocumentTarget::applyDomainOperation(const DomainOperation& doma
         roads_[roadValue.id] = std::move(roadValue);
     } else if (domainOperation.type == "map.road.delete.v1") {
         auto road = parseRoad(domainOperation.payload);
-        if (!road.ok() || !roads_.contains(road.value().id))
+        if (!road.ok()) return Result<void>::failure(road.status());
+        if (!roads_.contains(road.value().id))
             return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.map.road-not-found"),
                                               "Road was not found");
         if (layers_.at(roads_.at(road.value().id).layer).locked)
@@ -290,9 +327,7 @@ Result<void> MapDocumentTarget::applyDomainOperation(const DomainOperation& doma
         roads_.erase(road.value().id);
     } else if (domainOperation.type == "map.placement.set.v1") {
         auto placement = parsePlacement(domainOperation.payload);
-        if (!placement.ok())
-            return eve::editing::failed<void>(placement.code(), RuleId("editor.map.invalid-placement"),
-                                              "Placement payload is invalid");
+        if (!placement.ok()) return Result<void>::failure(placement.status());
         const auto layer = layers_.find(placement.value().layer);
         if (layer == layers_.end() || layer->second.kind != "object")
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.object-layer-required"),
@@ -308,7 +343,8 @@ Result<void> MapDocumentTarget::applyDomainOperation(const DomainOperation& doma
         placements_[placementValue.id] = std::move(placementValue);
     } else if (domainOperation.type == "map.placement.delete.v1") {
         auto placement = parsePlacement(domainOperation.payload);
-        if (!placement.ok() || !placements_.contains(placement.value().id))
+        if (!placement.ok()) return Result<void>::failure(placement.status());
+        if (!placements_.contains(placement.value().id))
             return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.map.placement-not-found"),
                                               "Placement was not found");
         if (layers_.at(placements_.at(placement.value().id).layer).locked)
@@ -372,10 +408,8 @@ std::vector<MapPlacementRecord> MapDocumentTarget::mapPlacements() const {
 }
 
 Result<DomainOperation> MapDocumentTarget::makeCreateLayer(const MapLayerRecord& layer) const {
-    auto parsed = parseLayer(layerValue(layer));
-    if (!parsed.ok())
-        return eve::editing::failed<DomainOperation>(parsed.code(), RuleId("editor.map.invalid-layer"),
-                                                     "Layer is invalid");
+    auto valid = validateLayer(layer);
+    if (!valid.ok()) return Result<DomainOperation>::failure(valid.status());
     if (layers_.contains(layer.id))
         return eve::editing::failed<DomainOperation>(EditorStatus::Conflict, RuleId("editor.map.layer-exists"),
                                                      "Map layer already exists");
@@ -420,10 +454,8 @@ Result<DomainOperation> MapDocumentTarget::makeSetLayer(const MapLayerRecord& la
     if (found == layers_.end())
         return eve::editing::failed<DomainOperation>(EditorStatus::NotFound, RuleId("editor.map.layer-not-found"),
                                                      "Map layer was not found");
-    auto parsed = parseLayer(layerValue(layer));
-    if (!parsed.ok())
-        return eve::editing::failed<DomainOperation>(parsed.code(), RuleId("editor.map.invalid-layer"),
-                                                     "Layer is invalid");
+    auto valid = validateLayer(layer);
+    if (!valid.ok()) return Result<DomainOperation>::failure(valid.status());
     for (const auto& [id, current] : layers_)
         if (id != layer.id && current.order == layer.order)
             return eve::editing::failed<DomainOperation>(EditorStatus::Conflict,
@@ -450,10 +482,8 @@ Result<DomainOperation> MapDocumentTarget::makeSetLayer(const MapLayerRecord& la
 }
 
 Result<DomainOperation> MapDocumentTarget::makeSetRoad(const MapRoadRecord& road) const {
-    auto parsed = parseRoad(roadValue(road));
-    if (!parsed.ok())
-        return eve::editing::failed<DomainOperation>(parsed.code(), RuleId("editor.map.invalid-road"),
-                                                     "Road is invalid");
+    auto valid = validateRoad(road);
+    if (!valid.ok()) return Result<DomainOperation>::failure(valid.status());
     const auto layer = layers_.find(road.layer);
     if (layer == layers_.end() || layer->second.kind != "road")
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.map.road-layer-required"),
@@ -484,10 +514,8 @@ Result<DomainOperation> MapDocumentTarget::makeDeleteRoad(const StableId& road) 
 }
 
 Result<DomainOperation> MapDocumentTarget::makeSetPlacement(const MapPlacementRecord& placement) const {
-    auto parsed = parsePlacement(placementValue(placement));
-    if (!parsed.ok())
-        return eve::editing::failed<DomainOperation>(parsed.code(), RuleId("editor.map.invalid-placement"),
-                                                     "Placement is invalid");
+    auto valid = validatePlacement(placement);
+    if (!valid.ok()) return Result<DomainOperation>::failure(valid.status());
     const auto layer = layers_.find(placement.layer);
     if (layer == layers_.end() || layer->second.kind != "object")
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.map.object-layer-required"),
@@ -579,18 +607,26 @@ MapRoadPreviewResult MapDocumentTarget::previewRoad(const StableId& roadId, int 
             DiagnosticSeverity::Error, "Road preview triangle budget must be positive"));
         return result;
     }
-    const MapRoadRecord& road          = found->second;
-    const int            segmentCount  = static_cast<int>(road.points.size()) - (road.closed ? 0 : 1);
-    const int            triangleCount = segmentCount * 2;
-    if (triangleCount > triangleBudget) {
+    const MapRoadRecord& road         = found->second;
+    const size_t         segmentCount = road.points.size() - (road.closed ? 0 : 1);
+    if (segmentCount > static_cast<size_t>(triangleBudget / 2)) {
         result.status = EditorStatus::Rejected;
         result.diagnostics.push_back(eve::editing::ruleDiagnostic(
             eve::DiagnosticCode::PreconditionViolation, RuleId("editor.map.road-preview-budget"),
             DiagnosticSeverity::Error, "Road strip exceeds preview triangle budget"));
         return result;
     }
+    const auto nonFinite = [&]() {
+        result.status = EditorStatus::Rejected;
+        result.diagnostics.push_back(eve::editing::ruleDiagnostic(
+            eve::DiagnosticCode::InvalidArgument, RuleId("editor.map.road-preview-range"), DiagnosticSeverity::Error,
+            "Road preview exceeds the finite coordinate or length range"));
+        return std::move(result);
+    };
     EditorValue::Array vertices;
     EditorValue::Array indices;
+    vertices.reserve(road.points.size() * 2);
+    indices.reserve(segmentCount * 6);
     for (size_t index = 0; index < road.points.size(); ++index) {
         const MapSplinePointRecord& point = road.points[index];
         const MapSplinePointRecord& previous =
@@ -599,7 +635,8 @@ MapRoadPreviewResult MapDocumentTarget::previewRoad(const StableId& roadId, int 
             road.points[index + 1 == road.points.size() ? (road.closed ? 0 : road.points.size() - 1) : index + 1];
         double       tangentX = next.x - previous.x;
         double       tangentZ = next.z - previous.z;
-        const double length   = std::sqrt(tangentX * tangentX + tangentZ * tangentZ);
+        const double length   = std::hypot(tangentX, tangentZ);
+        if (!std::isfinite(length)) return nonFinite();
         if (length <= 1e-9) {
             result.status = EditorStatus::Failed;
             result.diagnostics.push_back(eve::editing::ruleDiagnostic(
@@ -610,32 +647,28 @@ MapRoadPreviewResult MapDocumentTarget::previewRoad(const StableId& roadId, int 
         }
         tangentX /= length;
         tangentZ /= length;
-        const double halfWidth = point.width * 0.5;
-        vertices.emplace_back(
-            EditorValue::Array{point.x - tangentZ * halfWidth, point.y, point.z + tangentX * halfWidth});
-        vertices.emplace_back(
-            EditorValue::Array{point.x + tangentZ * halfWidth, point.y, point.z - tangentX * halfWidth});
-        if (index > 0) {
-            const int64_t base = static_cast<int64_t>(index * 2);
-            for (const int64_t value : {base - 2, base - 1, base, base, base - 1, base + 1})
-                indices.emplace_back(value);
-            const double dx = point.x - previous.x;
-            const double dy = point.y - previous.y;
-            const double dz = point.z - previous.z;
-            result.centerlineLength += std::sqrt(dx * dx + dy * dy + dz * dz);
-        }
+        const double offsetX = tangentZ * point.width * 0.5;
+        const double offsetZ = tangentX * point.width * 0.5;
+        const double leftX = point.x - offsetX, rightX = point.x + offsetX;
+        const double leftZ = point.z + offsetZ, rightZ = point.z - offsetZ;
+        if (!std::isfinite(leftX) || !std::isfinite(rightX) || !std::isfinite(leftZ) || !std::isfinite(rightZ))
+            return nonFinite();
+        vertices.emplace_back(EditorValue::Array{leftX, point.y, leftZ});
+        vertices.emplace_back(EditorValue::Array{rightX, point.y, rightZ});
     }
-    if (road.closed) {
-        const int64_t last = static_cast<int64_t>(road.points.size() * 2 - 2);
-        for (const int64_t value : {last, last + 1, int64_t{0}, int64_t{0}, last + 1, int64_t{1}})
+    double centerlineLength = 0.0;
+    for (size_t segment = 0; segment < segmentCount; ++segment) {
+        const size_t next = (segment + 1) % road.points.size();
+        const auto&  from = road.points[segment];
+        const auto&  to   = road.points[next];
+        centerlineLength += std::hypot(to.x - from.x, to.y - from.y, to.z - from.z);
+        if (!std::isfinite(centerlineLength)) return nonFinite();
+        const auto startIndex = static_cast<int64_t>(segment) * 2;
+        const auto endIndex   = static_cast<int64_t>(next) * 2;
+        for (const int64_t value : {startIndex, startIndex + 1, endIndex, endIndex, startIndex + 1, endIndex + 1})
             indices.emplace_back(value);
-        const MapSplinePointRecord& first     = road.points.front();
-        const MapSplinePointRecord& lastPoint = road.points.back();
-        const double                dx        = first.x - lastPoint.x;
-        const double                dy        = first.y - lastPoint.y;
-        const double                dz        = first.z - lastPoint.z;
-        result.centerlineLength += std::sqrt(dx * dx + dy * dy + dz * dz);
     }
+    result.centerlineLength = centerlineLength;
     result.mesh   = EditorValue::Object{{"primitive", "triangles"},
                                         {"vertices", std::move(vertices)},
                                         {"indices", std::move(indices)},
@@ -670,35 +703,34 @@ Result<void> MapDocumentTarget::loadSnapshot(const EditorValue& snapshot) {
         return eve::editing::failed<void>(EditorStatus::Unsupported, RuleId("editor.map.invalid-snapshot"),
                                           "Map snapshot schema is invalid or unsupported");
     MapDocumentTarget candidate(id_);
+    std::set<int>     orders;
     for (const EditorValue& value : *layers) {
         auto layer = parseLayer(value);
-        if (!layer.ok())
-            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-layer"),
-                                              "Invalid layer");
-        auto create = candidate.makeCreateLayer(layer.value());
-        if (!create.ok() || !candidate.applyDomainOperation(create.value()).ok())
+        if (!layer.ok()) return Result<void>::failure(layer.status());
+        auto record = std::move(layer).value();
+        if (!orders.insert(record.order).second || !candidate.layers_.try_emplace(record.id, std::move(record)).second)
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-layer-set"),
                                               "Map snapshot contains conflicting layers");
     }
     for (const EditorValue& value : *roads) {
         auto road = parseRoad(value);
-        if (!road.ok())
-            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-road"),
-                                              "Invalid road");
-        auto set = candidate.makeSetRoad(road.value());
-        if (!set.ok() || !candidate.applyDomainOperation(set.value()).ok())
+        if (!road.ok()) return Result<void>::failure(road.status());
+        auto       record = std::move(road).value();
+        const auto layer  = candidate.layers_.find(record.layer);
+        if (layer == candidate.layers_.end() || layer->second.kind != "road" ||
+            !candidate.roads_.try_emplace(record.id, std::move(record)).second)
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-road-set"),
-                                              "Map snapshot contains an invalid road layer reference");
+                                              "Map snapshot contains a duplicate road id or invalid road layer");
     }
     for (const EditorValue& value : *placements) {
         auto placement = parsePlacement(value);
-        if (!placement.ok())
-            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-placement"),
-                                              "Invalid placement");
-        auto set = candidate.makeSetPlacement(placement.value());
-        if (!set.ok() || !candidate.applyDomainOperation(set.value()).ok())
+        if (!placement.ok()) return Result<void>::failure(placement.status());
+        auto       record = std::move(placement).value();
+        const auto layer  = candidate.layers_.find(record.layer);
+        if (layer == candidate.layers_.end() || layer->second.kind != "object" ||
+            !candidate.placements_.try_emplace(record.id, std::move(record)).second)
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.map.invalid-placement-set"),
-                                              "Map snapshot contains an invalid placement layer reference");
+                                              "Map snapshot contains a duplicate placement id or invalid object layer");
     }
     layers_.swap(candidate.layers_);
     roads_.swap(candidate.roads_);

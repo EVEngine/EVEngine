@@ -36,13 +36,13 @@ make run/<platform>-debug GAME=examples/mesh-modifier-lab
 | Vertex Editor | `selectVerticesBox` → `moveSelectedVertices` / `manipulateSelectedVertices` |
 | Sound React | `deform.soundReact`（电平 / 阈值 / 频率驱动变形） |
 
-图编译同时验证了融合优化：控制台会打印编译后的段数与融合的操作数
+图编译会在控制台打印编译后的段数与融合的操作数
 （`getCompiledSegmentCount()` / `getFusedOperationCount()`）。
 
 成功标记：
 
 - 控制台打印 `MESH_MODIFIER_LAB_PASS variants=13 ...`
-- 当前目录写出 `mesh-modifier-lab.png`
+- 截图成功时，当前目录写出 `mesh-modifier-lab-capture.png`
 
 ## 文件
 
@@ -50,7 +50,7 @@ make run/<platform>-debug GAME=examples/mesh-modifier-lab
 |---|---|
 | `main.nut` | 全部逻辑：源网格、13 个变体、相机、截图 |
 | `config.nut` | 引擎 `config`：1280×720、`hotReload = true` |
-| `mesh-modifier-lab.png` | 期望产出的画面（示例自带参考图） |
+| `mesh-modifier-lab.png` | 示例自带参考图 |
 
 ## 契约
 

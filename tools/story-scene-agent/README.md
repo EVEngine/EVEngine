@@ -36,6 +36,12 @@ python -m story_scene_agent.cli \
 
 产物：`<out-dir>/story_scene_report.json`（含 stage / plan / build / qc / final）+ 截图。
 
+真实截图需要 `ai-stage` 这样的宿主每帧调用 `refresh` 和 `mark_rendered`；工具等待
+相应场景修订渲染完成才保存图片。普通 `basic` 示例没有这个协议，会明确超时。
+安装、场景命令或必需截图失败会终止任务，不会继续报告成功。
+目录中的模型及 QC 配置路径相对于该配置文件解析；输出目录仍相对于启动目录。
+剧情中的角色目前会映射为基础几何体，干跑只是编排仿真，不能代表真实场景质检通过。
+
 ## 参数
 
 | 参数 | 说明 |

@@ -2,6 +2,7 @@
 #include "common/Export.h"
 
 
+#include "common/LifetimeWitness.h"
 #include "common/Module.h"
 #include "common/Result.h"
 
@@ -26,6 +27,16 @@ class Query;
 
 using Value = std::variant<std::monostate, std::int64_t, double, std::string, bool>;
 using Row   = std::unordered_map<std::string, Value>;
+
+namespace detail {
+/**
+ * @brief Quote one SQLite identifier, including any embedded double quotes.
+ * @param name Unquoted table, column or alias name.
+ * @return Owning SQL identifier with double-quote delimiters.
+ * @throws std::invalid_argument If the name is empty or contains NUL.
+ */
+[[nodiscard]] EVENGINE_API_FOUNDATION std::string quoteIdentifier(const std::string& name);
+}  // namespace detail
 
 /** @brief A named field used by the small, explicit ORM mapping layer. */
 template <class T>
@@ -66,7 +77,10 @@ struct Mapping {
 
 /**
  * @brief SQLite connection with a small ORM layer on top of Poco::Data.
- * Tables/columns are quoted identifiers; values are bound as literals.
+ * Tables/columns are quoted identifiers; values are encoded as SQL literals.
+ * Finite doubles retain round-trip precision independent of locale. Non-finite numbers
+ * and embedded NUL in text literals throw std::invalid_argument before executing SQL.
+ * @thread Connection and its queries belong to one caller-controlled thread.
  */
 class EVENGINE_API_FOUNDATION Connection {
 public:
@@ -82,11 +96,18 @@ public:
     bool             isConnected() const;
     /** @brief Closes the session (idempotent). */
     void             close();
-    /** @brief Begins a nested-counted transaction (`BEGIN` on the outermost enter). */
+    /** @brief Begins a nested-counted transaction (`BEGIN` on the outermost enter).
+     * @return Success, or a backend/precondition diagnostic without increasing nesting.
+     */
     [[nodiscard]] eve::Result<void> beginTransaction();
-    /** @brief Commits one nesting level (`COMMIT` when the outermost level exits). */
+    /** @brief Commits one nesting level (`COMMIT` when the outermost level exits).
+     * @return Success, or a backend/precondition diagnostic. A rejected COMMIT retains
+     * nesting so the caller can correct a deferred constraint and retry, or roll back.
+     */
     [[nodiscard]] eve::Result<void> commitTransaction();
-    /** @brief Rolls back the whole open transaction and clears nesting. */
+    /** @brief Rolls back the whole open transaction and clears nesting only after SQL succeeds.
+     * @return Success, or a backend/precondition diagnostic retaining nesting on failure.
+     */
     [[nodiscard]] eve::Result<void> rollbackTransaction();
     /** @brief Compatibility-only boolean facade over beginTransaction(). */
     bool begin();
@@ -129,13 +150,13 @@ public:
     /**
      * @brief Builds a script-facing Model repository for a table.
      * @ownership Caller deletes.
-     * @lifetime Valid until the caller deletes it; must not outlive this Connection.
+     * @lifetime Valid until caller deletion. Database operations throw if this connection is destroyed.
      */
     Model*           model(std::string table, std::string primaryKey = "id");
     /**
      * @brief Builds a fluent Query builder for a table.
      * @ownership Caller deletes.
-     * @lifetime Valid until the caller deletes it; must not outlive this Connection.
+     * @lifetime Valid until caller deletion. Query execution throws if this connection is destroyed.
      */
     Query*           from(std::string table);
 
@@ -170,6 +191,11 @@ public:
     }
 
 private:
+    friend class Model;
+    friend class Query;
+    template <class T>
+    friend class Repository;
+    eve::LifetimeOwner                   lifetime_;
     std::unique_ptr<Poco::Data::Session> session_;
     int                                  transactionDepth_ = 0;
 };
@@ -350,6 +376,8 @@ public:
     int              count();
 
 private:
+    Connection& requireConnection() const;
+
     struct Predicate {
         bool        combineWithOr = false;
         std::string sql;
@@ -384,6 +412,7 @@ private:
     Query* addAnyGroup(bool combineWithOr, const std::string& predicatesJson);
 
     Connection*              connection_;
+    eve::LifetimeWitness     connectionLifetime_;
     std::string              table_;
     std::vector<std::string> columns_;
     std::vector<Join>        joins_;
@@ -396,43 +425,51 @@ private:
     bool                     distinct_ = false;
 };
 
-/** @brief Typed active-record repository built from a Mapping<T>. */
+/**
+ * @brief Typed active-record repository built from a Mapping<T>.
+ * @ownership Owns its mapping and observes the caller-owned Connection.
+ * @lifetime Database operations throw std::runtime_error after the connection is destroyed.
+ * @thread Use on the Connection's owner thread.
+ */
 template <class T>
-/** @brief Repository public API. */
 class Repository {
 public:
     /** @brief Constructs a Repository. */
-    Repository(Connection& connection, Mapping<T> mapping) : connection_(connection), mapping_(std::move(mapping)) {}
+    Repository(Connection& connection, Mapping<T> mapping)
+        : connection_(&connection), connectionLifetime_(connection.lifetime_.witness()), mapping_(std::move(mapping)) {}
 
     /** @brief Creates table. */
     void createTable(bool ifNotExists = true) {
         if (mapping_.fields.empty()) throw std::invalid_argument("ORM mapping has no fields");
         std::string sql = "CREATE TABLE ";
         if (ifNotExists) sql += "IF NOT EXISTS ";
-        sql += mapping_.table + " (";
+        sql += detail::quoteIdentifier(mapping_.table) + " (";
         for (std::size_t i = 0; i < mapping_.fields.size(); ++i) {
             const auto& field = mapping_.fields[i];
             if (i) sql += ',';
-            sql += field.name + " " + field.sqlType;
+            sql += detail::quoteIdentifier(field.name) + " " + field.sqlType;
             if (field.primaryKey) sql += " PRIMARY KEY";
         }
-        connection_.execute(sql + ")");
+        requireConnection().execute(sql + ")");
     }
 
     /** @brief Inserts insert. */
-    int insert(const T& object) { return connection_.insert(mapping_.table, mapping_.toRow(object)); }
+    int insert(const T& object) {
+        requireConnection();
+        const Row values = mapping_.toRow(object);
+        // Mapping can call user code, so resolve the original connection after it returns.
+        return requireConnection().insert(mapping_.table, values);
+    }
 
     /** @brief All. */
     std::vector<T> all() {
-        std::vector<T> objects;
-        for (const auto& row : connection_.query("SELECT * FROM " + mapping_.table))
-            objects.push_back(mapping_.fromRow(row));
-        return objects;
+        Query query(&requireConnection(), mapping_.table);
+        return decodeRows(query.all());
     }
 
     /** @brief Finds find. */
     bool find(const Value& id, T& object) {
-        auto rows = connection_.queryByKey(mapping_.table, primaryKey().name, id);
+        auto rows = requireConnection().queryByKey(mapping_.table, primaryKey().name, id);
         if (rows.empty()) return false;
         object = mapping_.fromRow(rows.front());
         return true;
@@ -440,36 +477,46 @@ public:
 
     /** @brief Updates update. */
     int update(const T& object) {
+        requireConnection();
         const auto& key    = primaryKey();
         Row         values = mapping_.toRow(object);
         Value       id     = values.at(key.name);
         values.erase(key.name);
-        return connection_.updateByKey(mapping_.table, values, key.name, id);
+        return requireConnection().updateByKey(mapping_.table, values, key.name, id);
     }
 
     /** @brief Removes remove. */
-    int remove(const Value& id) { return connection_.removeByKey(mapping_.table, primaryKey().name, id); }
+    int remove(const Value& id) { return requireConnection().removeByKey(mapping_.table, primaryKey().name, id); }
 
     /** @brief Select. */
     std::vector<T> select(const std::function<void(Query&)>& configure) {
-        /** @brief Queries query. */
-        Query query(&connection_, mapping_.table);
-        /** @brief Configure. */
+        Query query(&requireConnection(), mapping_.table);
         configure(query);
-        std::vector<T> objects;
-        for (const auto& row : query.all()) objects.push_back(mapping_.fromRow(row));
-        return objects;
+        return decodeRows(query.all());
     }
 
 private:
+    std::vector<T> decodeRows(const std::vector<Row>& rows) const {
+        std::vector<T> objects;
+        objects.reserve(rows.size());
+        for (const auto& row : rows) objects.push_back(mapping_.fromRow(row));
+        return objects;
+    }
+
+    Connection& requireConnection() const {
+        if (!connectionLifetime_.isAlive()) throw std::runtime_error("ORM repository connection has been destroyed");
+        return *connection_;
+    }
+
     const Field<T>& primaryKey() const {
         for (const auto& field : mapping_.fields)
             if (field.primaryKey) return field;
         throw std::logic_error("ORM mapping requires one primary key field");
     }
 
-    Connection& connection_;
-    Mapping<T>  mapping_;
+    Connection* const    connection_;
+    eve::LifetimeWitness connectionLifetime_;
+    Mapping<T>           mapping_;
 };
 
 /** @brief Runtime ORM model exposed to Squirrel. */
@@ -491,7 +538,10 @@ public:
     Query*      query();
 
 private:
+    Connection& requireConnection() const;
+
     Connection* connection_;
+    eve::LifetimeWitness connectionLifetime_;
     std::string table_;
     std::string primaryKey_;
 };

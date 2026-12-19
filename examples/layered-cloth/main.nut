@@ -4,17 +4,10 @@ persist sheets = null
 persist supportBar = null
 persist accumulator = 0.0
 persist simulationTime = 0.0
-persist previousKeys = {}
 persist paused = false
 persist windOn = true
 persist reportTime = 0.0
 
-function pressed(name) {
-    local down = keyboard.isDown(name);
-    local was = (name in previousKeys) ? previousKeys[name] : false;
-    previousKeys[name] <- down;
-    return down && !was;
-}
 eve_init = function() {
     clothModule = eve.Cloth();
     sheets = eve.LayeredCloth3D(3, 10, 10, 0.25, 0.10, -1.1, 2.6, -1.1);
@@ -38,13 +31,13 @@ eve_init = function() {
     print("layered-cloth: C inter collision | W wind | P pause | R reset\n");
 };
 eve_update = function(dt) {
-    if (pressed("C")) {
+    if (key_just_pressed("C")) {
         sheets.setInterCollision(!sheets.getInterCollision());
         print("inter collision: " + sheets.getInterCollision() + "\n");
     }
-    if (pressed("W")) windOn = !windOn;
-    if (pressed("P")) paused = !paused;
-    if (pressed("R")) { sheets.reset(); accumulator = 0.0; simulationTime = 0.0; }
+    if (key_just_pressed("W")) windOn = !windOn;
+    if (key_just_pressed("P")) paused = !paused;
+    if (key_just_pressed("R")) { sheets.reset(); accumulator = 0.0; simulationTime = 0.0; }
     if (paused) return;
     accumulator += dt;
     // Limit work per rendered frame while retaining the remaining backlog.

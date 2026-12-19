@@ -508,13 +508,19 @@ eve::Result<std::size_t> PixelWorld::paintCircleChecked(int centerX, int centerY
     return eve::Result<std::size_t>::success(changed);
 }
 
-eve::Result<PixelEditReceipt> PixelWorld::applyEdit(const PixelEditCommand& command) {
+eve::Result<void> PixelWorld::validateEdit(const PixelEditCommand& command, std::uint64_t previousSequence) const {
     const auto reject = [](std::string message, std::string path) {
-        return eve::Result<PixelEditReceipt>::failure(eve::Diagnostic::error(
+        return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::PreconditionViolation, std::move(message), std::move(path), {}, "pixelworld.edit"));
     };
-    if (command.sequence != impl_->lastEditSequence + 1)
+    if (previousSequence == std::numeric_limits<std::uint64_t>::max() || command.sequence != previousSequence + 1)
         return reject("edit sequence must be exactly previous sequence + 1", "sequence");
+    switch (command.kind) {
+        case PixelEditKind::PaintCircle:
+        case PixelEditKind::HeatCircle:
+        case PixelEditKind::Explosion: break;
+        default: return reject("edit kind is not supported", "kind");
+    }
     if (command.radius < 0 || command.radius > 4096)
         return reject("edit radius must be in [0, 4096]", "radius");
     if (command.centerX < -100'000'000 || command.centerX > 100'000'000 ||
@@ -525,7 +531,16 @@ eve::Result<PixelEditReceipt> PixelWorld::applyEdit(const PixelEditCommand& comm
         return reject("paint command references an unknown material id", "material");
     if (command.kind == PixelEditKind::Explosion && (command.strength < 0 || command.strength > 1'000'000))
         return reject("explosion strength must be in [0, 1000000]", "strength");
+    return eve::Result<void>::success();
+}
 
+eve::Result<PixelEditReceipt> PixelWorld::applyEdit(const PixelEditCommand& command) {
+    auto admitted = validateEdit(command, impl_->lastEditSequence);
+    if (!admitted) return eve::Result<PixelEditReceipt>::failure(admitted.status());
+    return eve::Result<PixelEditReceipt>::success(applyAdmittedEdit(command));
+}
+
+PixelEditReceipt PixelWorld::applyAdmittedEdit(const PixelEditCommand& command) {
     struct Candidate {
         int x = 0;
         int y = 0;
@@ -590,7 +605,7 @@ eve::Result<PixelEditReceipt> PixelWorld::applyEdit(const PixelEditCommand& comm
     impl_->lastEditSequence = command.sequence;
     ++impl_->revision;
     receipt.revisionAfter = impl_->revision;
-    return eve::Result<PixelEditReceipt>::success(receipt);
+    return receipt;
 }
 
 PixelEditReceipt PixelWorld::explode(int centerX, int centerY, int radius, int strength,

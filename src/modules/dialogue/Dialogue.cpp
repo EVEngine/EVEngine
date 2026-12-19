@@ -172,6 +172,9 @@ Dialogue::Dialogue() {
 }
 
 Dialogue::~Dialogue() {
+    for (auto &character : characters_) {
+        if (character.avatar && character.avatarHook) character.avatar->removeDestroyHook(*character.avatarHook);
+    }
     withdrawScriptStateQuerySeam();
     withdrawScriptStateMutationSeam();
     liveDialogues().erase(std::remove(liveDialogues().begin(), liveDialogues().end(), this), liveDialogues().end());
@@ -918,9 +921,11 @@ bool Dialogue::bindAvatar(const std::string &id, avatar::AvatarInstance *av) {
     }
     c->avatar = av;
     if (av) {
-        c->avatarHook = av->addDestroyHook([this, key = id](avatar::AvatarInstance*) {
-            if (Character *ch = findCharacter(key))
+        c->avatarHook = av->addDestroyHook([this, key = id](avatar::AvatarInstance *) {
+            if (Character *ch = findCharacter(key)) {
                 ch->avatar = nullptr;
+                ch->avatarHook.reset();
+            }
         });
     }
     return true;

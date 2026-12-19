@@ -5,7 +5,6 @@ local sheet = null;
 local clip = null;
 local actors = [];
 local elapsed = 0.0;
-local captured = false;
 
 function make_actor(x, y, speed, scale, phase, reverse) {
     local quad = gfx.newQuad(0, 0, 128, 128);
@@ -93,13 +92,7 @@ eve_update = function(dt) {
         if (eventName != "") print("actor " + i + " event=" + eventName + "\n");
     }
 
-    // saveFramePng reads the previously presented frame.
-    if (!captured && elapsed > 1.5) {
-        if (gfx.saveFramePng("sprite-animation-vfx.png")) {
-            captured = true;
-            print("sprite-animation-vfx: screenshot saved\n");
-        }
-    }
+
 };
 
 eve_render = function() {

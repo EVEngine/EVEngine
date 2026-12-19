@@ -45,7 +45,7 @@ make run/linux-debug GAME=examples/hex-levels
 
 ## 关卡启动配置
 
-每个关卡从 `data/catalog.json`（示例侧镜像为 `data/fixtures.nut`）读取独立启动配置：
+每个关卡从 `data/catalog.json` 读取独立启动配置，拾取数量由 `data/loot_tables.json` 定义：
 
 | 字段 | 作用 |
 |------|------|
@@ -71,4 +71,3 @@ make run/linux-debug GAME=examples/hex-levels
 | `maps/*.json` | 手搓六角地图 |
 | `particles/*.json` | 粒子发射器配置 |
 | `tiles/kenney_hex.png` | Kenney CC0 尖顶六边形图集（墙/地/门） |
-| `fixtures.nut` | 示例脚本加载的 catalog / loot 镜像 |

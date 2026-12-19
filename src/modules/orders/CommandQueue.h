@@ -203,16 +203,11 @@ public:
     [[nodiscard]] eve::Result<void> restore(std::string_view json);
 
 private:
-    std::string appendUnchecked(const std::string& kind, int priority, double timeoutSeconds);
-    std::string replaceUnchecked(const std::string& kind, int priority, double timeoutSeconds);
-    std::string interruptUnchecked(const std::string& kind, int priority, double timeoutSeconds);
-    bool        completeUnchecked(const std::string& id);
-    bool        failUnchecked(const std::string& id, const std::string& reason);
-    bool        cancelUnchecked(const std::string& id, const std::string& reason);
-    void        updateUnchecked(double dtSeconds);
+    [[nodiscard]] eve::Result<void> finishActive(const std::string& id, OrderState state, const std::string& reason);
+    void                            finishActiveUnchecked(OrderState state, const std::string& reason);
     std::string create(const std::string& kind, int priority, double timeoutSeconds, bool activateNow);
     void        activateNext();
-    bool        transition(Order& order, OrderState state, const std::string& reason);
+    void                            transition(Order& order, OrderState state, const std::string& reason);
     void        cancelUnfinished(const std::string& reason);
 
     uint64_t               nextId_       = 1;

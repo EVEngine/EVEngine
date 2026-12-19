@@ -12,18 +12,14 @@ namespace eve::scene_physics {
 Module_IMPL(ScenePhysics, new ScenePhysics());
 
 eve::Result<void> ScenePhysics::bindGeneratedColliders(eve::physics::World3D& world) {
-    auto result = eve::physics::physicsArtifactProvider().bindWorld(world);
-    if (!result) return eve::Result<void>::failure(result.status());
-    return result;
+    return eve::physics::physicsArtifactProvider().bindWorld(world);
 }
 
 eve::Result<void> ScenePhysics::unbindGeneratedColliders() {
     const auto bound = eve::physics::physicsArtifactProvider().boundWorld();
     if (bound.isInvalid())
         return eve::Result<void>::success(eve::Status::success(eve::StatusCode::NoOp));
-    auto result = eve::physics::physicsArtifactProvider().unbindWorld(bound);
-    if (!result) return eve::Result<void>::failure(result.status());
-    return result;
+    return eve::physics::physicsArtifactProvider().unbindWorld(bound);
 }
 
 eve::physics::PhysicsWorldHandle ScenePhysics::boundWorld() const noexcept {

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <iterator>
 #include <limits>
 #include <queue>
 #include <unordered_map>
@@ -336,7 +337,15 @@ private:
 
 bool VirtualGeometryBuilder::build(const MeshInput &in, const Options &opt,
                                    VirtualGeometryAsset &out) {
-    if (in.vertexCount <= 0 || !in.positions || !in.indices || in.indexCount < 3) return false;
+    if (in.vertexCount <= 0 || !in.positions || !in.indices || in.indexCount < 3 || in.indexCount % 3 != 0 ||
+        opt.maxVerticesPerCluster < 3 || opt.maxVerticesPerCluster > 256 || opt.maxTrianglesPerCluster < 1 ||
+        opt.maxTrianglesPerCluster > 512 || opt.minLodLevels < 1 || opt.minLodLevels > 16 || opt.mergeFactor < 2 ||
+        static_cast<std::size_t>(opt.mergeFactor) > std::size(VgCluster{}.children) ||
+        !std::isfinite(opt.lodTargetRatio) || opt.lodTargetRatio <= 0.f || opt.lodTargetRatio >= 1.f)
+        return false;
+    if (std::any_of(in.indices, in.indices + in.indexCount,
+                    [&](std::uint32_t index) { return index >= static_cast<std::uint32_t>(in.vertexCount); }))
+        return false;
 
     out = VirtualGeometryAsset();
     out.vertexCount = in.vertexCount;

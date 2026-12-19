@@ -22,25 +22,19 @@ public:
     /**
      * @brief Create a presentation renderer that borrows an instance.
      * @param instance Borrowed geometry-collection instance; must be non-null.
-     * @ownership Caller owns the returned renderer. instance remains borrowed.
-     * @lifetime Renderer must not outlive instance unless setInstance(null) first.
+     * @return An owning renderer or a diagnostic before construction.
+     * @ownership Caller owns the returned renderer. The renderer observes instance retirement.
+     * @thread Render thread; no callbacks.
      */
     [[nodiscard("check geometry-collection renderer creation")]]
-    eve::Result<GeometryCollectionRenderer*> createRenderer(GeometryCollectionInstance* instance);
+    eve::Result<std::unique_ptr<GeometryCollectionRenderer>> createRenderer(GeometryCollectionInstance* instance);
 
     /** @brief Create an owning renderer for physics-independent animation playback.
      * @return Owning renderer with no instance/world binding; prepare meshes before drawing.
-     * @ownership Caller owns it; graphics used for preparation must outlive it.
+     * @ownership Caller owns it; Graphics retirement invalidates its prepared meshes.
      * @thread Render thread; no callbacks. No physical world or cook dependency is required.
      */
     [[nodiscard]] eve::Result<std::unique_ptr<GeometryCollectionRenderer>> createAnimationRenderer();
-
-    /**
-     * @brief Script facade that projects creation failure to an exception.
-     * @ownership Script VM owns the returned renderer.
-     * @lifetime Same as createRenderer.
-     */
-    GeometryCollectionRenderer* createRendererScript(GeometryCollectionInstance* instance);
 };
 
 }  // namespace eve::physics

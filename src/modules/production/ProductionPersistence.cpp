@@ -1,13 +1,12 @@
 #include "production/Production.h"
 
-#include "common/Json.h"
-#include <algorithm>
 #include <exception>
 #include <functional>
 #include <iomanip>
 #include <set>
 #include <sstream>
 #include <utility>
+#include "common/Json.h"
 
 namespace eve::production {
 namespace {
@@ -20,29 +19,6 @@ eve::Result<T> persistenceFailure(eve::DiagnosticCode code, std::string message,
 
 std::string quote(std::string_view value) {
     return eve::json::quoteString(value, eve::json::StringEscapeStyle::UnicodeBackspaceFormFeed);
-}
-
-std::string canonicalJson(const eve::json::Value& value) {
-    if (value.isNull()) return "null";
-    if (value.isBool()) return value.asBool() ? "true" : "false";
-    if (value.isNumber()) return value.asString();
-    if (value.isString()) return quote(value.asString());
-    if (value.isArray()) {
-        std::string out = "[";
-        for (size_t i = 0; i < value.size(); ++i) {
-            if (i) out += ',';
-            out += canonicalJson(value.at(i));
-        }
-        return out + ']';
-    }
-    auto keys = value.keys();
-    std::sort(keys.begin(), keys.end());
-    std::string out = "{";
-    for (size_t i = 0; i < keys.size(); ++i) {
-        if (i) out += ',';
-        out += quote(keys[i]) + ':' + canonicalJson(value.get(keys[i].c_str()));
-    }
-    return out + '}';
 }
 
 bool parseU64(const eve::json::Value& value, uint64_t& result) {
@@ -390,7 +366,7 @@ eve::Result<void> WorkQueue::restore(std::string_view json) {
         task->owner           = value.get("owner").asString();
         task->kind            = value.get("kind").asString();
         task->product         = value.get("product").asString();
-        auto context          = eve::Value::fromJson(canonicalJson(value.get("context")));
+        auto context          = eve::json::copyOwnedValue(value.get("context"));
         if (!context.ok()) return eve::Result<void>::failure(context.status());
         if (!context.value().isObject())
             return persistenceFailure<void>(eve::DiagnosticCode::ParseError,
@@ -416,12 +392,14 @@ eve::Result<void> WorkQueue::restore(std::string_view json) {
                 return persistenceFailure<void>(eve::DiagnosticCode::ParseError,
                                                        "definition generation has no definition", "tasks.definition");
             }
-            auto reservation = eve::Value::fromJson(canonicalJson(value.get("reservation")));
-            auto settlementPayload = eve::Value::fromJson(canonicalJson(value.get("settlementPayload")));
-            if (!reservation || !settlementPayload || !reservation.value().isObject() ||
-                !settlementPayload.value().isObject())
-                return persistenceFailure<void>(eve::DiagnosticCode::ParseError,
-                                                       "invalid reservation or settlement payload", "tasks");
+            auto reservation = eve::json::copyOwnedValue(value.get("reservation"));
+            if (!reservation.ok() || !reservation.value().isObject())
+                return persistenceFailure<void>(eve::DiagnosticCode::ParseError, "invalid reservation payload",
+                                                "tasks.reservation");
+            auto settlementPayload = eve::json::copyOwnedValue(value.get("settlementPayload"));
+            if (!settlementPayload.ok() || !settlementPayload.value().isObject())
+                return persistenceFailure<void>(eve::DiagnosticCode::ParseError, "invalid settlement payload",
+                                                "tasks.settlementPayload");
             task->reservation = std::move(reservation).takeValue();
             task->settlement.settlementId = value.get("settlementId").asString();
             task->settlement.payload = std::move(settlementPayload).takeValue();
@@ -574,7 +552,7 @@ eve::Result<void> WorkQueue::restore(std::string_view json) {
             else if (reservationState == "released") task->reservationState = ReservationState::Released;
             else return persistenceFailure<void>(eve::DiagnosticCode::ParseError,
                                                  "invalid reservation state", "tasks.reservationState");
-            auto releasePayload = eve::Value::fromJson(canonicalJson(value.get("reservationReleasePayload")));
+            auto      releasePayload = eve::json::copyOwnedValue(value.get("reservationReleasePayload"));
             const int releaseRefund = value.get("reservationReleaseRefundPermille").asInt();
             if (!releasePayload || !releasePayload.value().isObject() || releaseRefund < 0 || releaseRefund > 1000)
                 return persistenceFailure<void>(eve::DiagnosticCode::ParseError,

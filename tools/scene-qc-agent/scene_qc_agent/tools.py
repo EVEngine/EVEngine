@@ -9,7 +9,8 @@ import zlib
 from typing import Any, Dict, List
 
 from .models import parse_json_block
-from .report import GeometryInfo, Issue
+from .mcp_client import McpError
+from .report import GeometryInfo, Issue, parse_issues, quality_score
 
 
 def _png_bytes(width: int = 16, height: int = 16, seed: int = 0) -> bytes:
@@ -81,9 +82,7 @@ class ToolRegistry:
         if self.dry:
             return self._dry(capability, kwargs)
         tool = self.cfg.tool(capability)
-        args: Dict[str, Any] = {}
-        for k, v in tool.get("args", {}).items():
-            args[k] = kwargs.get(k, v)
+        args = {**tool.get("args", {}), **kwargs}
         return self.client.call_tool(tool["name"], args)
 
     def _dry(self, capability: str, kwargs: Dict[str, Any]) -> str:
@@ -118,7 +117,9 @@ class ToolRegistry:
         parsed = parse_json_block(raw)
         if isinstance(parsed, dict):
             parsed = parsed.get("cameras") or parsed.get("data") or parsed.get("result")
-        return parsed if isinstance(parsed, list) else [{"id": "cam_0"}]
+        if not isinstance(parsed, list) or not parsed or not all(isinstance(camera, dict) for camera in parsed):
+            raise McpError("camera generation returned no valid inspection views")
+        return parsed
 
     def screenshot(self, camera: dict) -> tuple:
         """返回 (frame_id, base64_bytes, meta)。
@@ -143,36 +144,38 @@ class ToolRegistry:
             image_b64 = parsed.get("image_b64", "")
             if not image_b64 and parsed.get("path"):
                 image_b64 = self._b64_of_file(str(parsed["path"]))
+            if not image_b64:
+                raise McpError("screenshot returned no image")
             return parsed.get("frame_id", frame_id), image_b64, parsed
-        return frame_id, "", {}
+        raise McpError("screenshot returned invalid metadata")
 
     @staticmethod
     def _b64_of_file(path: str) -> str:
-        try:
-            with open(path, "rb") as f:
-                data = f.read()
-            import base64
-
-            return base64.b64encode(data).decode("ascii")
-        except OSError:
-            return ""
+        with open(path, "rb") as f:
+            data = f.read()
+        import base64
+        return base64.b64encode(data).decode("ascii")
 
     def scene_info(self, frame_id: str, targets: List[str]) -> GeometryInfo:
         raw = self._call("scene_info", frame_id=frame_id, targets=targets)
         parsed = parse_json_block(raw)
-        if isinstance(parsed, dict):
-            gi = GeometryInfo(frame_id=frame_id)
-            for o in parsed.get("objects", []) or parsed.get("props", []):
-                gi.objects.append(o)
-            for it in parsed.get("issues", []):
-                gi.issues.append(Issue(**{k: it[k] for k in ("code", "message", "severity", "target", "suggestion")
-                                          if k in it}))
-            gi.score = float(parsed.get("score", 1.0))
-            return gi
-        return GeometryInfo(frame_id=frame_id)
+        if not isinstance(parsed, dict):
+            raise McpError("scene inspection returned invalid geometry metadata")
+        objects = parsed.get("objects", parsed.get("props"))
+        if not isinstance(objects, list) or not all(isinstance(item, dict) for item in objects):
+            raise McpError("scene inspection requires an array of geometry objects")
+        try:
+            return GeometryInfo(frame_id=frame_id, objects=objects,
+                                issues=parse_issues(parsed.get("issues", []), "geometry"),
+                                score=quality_score(parsed.get("score", 1.0)))
+        except ValueError as error:
+            raise McpError(str(error)) from error
 
     def scene_modify(self, action: str, target: str, params: Dict[str, Any]) -> str:
         return self._call("scene_modify", action=action, target=target, params=params)
 
     def run_script(self, source: str) -> str:
-        return self._call("run_script", source=source)
+        result = self._call("run_script", source=source)
+        if not self.dry and result.strip() != "ok":
+            raise McpError(f"script execution failed: {result}")
+        return result

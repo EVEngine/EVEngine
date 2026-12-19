@@ -3,7 +3,6 @@
 
 persist forestSeed = 42
 persist forestPoints = null
-persist pipelineStatus = "not generated"
 persist debugStage = "trees"
 persist debugPoints = null
 persist previousDebugPoints = null
@@ -22,10 +21,10 @@ function selectDebugStage(name) {
 function rebuildForest() {
     local contextResult = procgen.beginSystem("forest", forestSeed);
     if (!contextResult.ok) {
-        pipelineStatus = contextResult.status.summary;
-        return;
+        return contextResult.status.summary;
     }
     local ctx = contextResult.value;
+    local roadPreview = null;
 
     try {
         if (!ctx.beginTrace("sampleGrid", 0)) throw ctx.getError();
@@ -43,12 +42,12 @@ function rebuildForest() {
         if (road.add(510.0, 0.0, 150.0) < 0) throw "road point insertion failed";
         if (road.add(720.0, 0.0, 410.0) < 0) throw "road point insertion failed";
         local roadKey = "road-preview-v1:seed=" + forestSeed;
-        roadPoints = ctx.reuseStage("road preview", roadKey);
-        if (roadPoints == null) {
+        roadPreview = ctx.reuseStage("road preview", roadKey);
+        if (roadPreview == null) {
             local roadPointsResult = procgen.sampleSpline(road, 10.0, ctx.seedFor("road preview"), 0.0);
             if (!roadPointsResult.ok) throw roadPointsResult.status.summary;
-            roadPoints = roadPointsResult.value;
-            if (!ctx.cacheStage("road preview", roadKey, roadPoints)) throw ctx.getError();
+            roadPreview = roadPointsResult.value;
+            if (!ctx.cacheStage("road preview", roadKey, roadPreview)) throw ctx.getError();
         }
         if (!ctx.beginTrace("exclude road", candidates.getCount())) throw ctx.getError();
         local awayResult = procgen.filterSplineDistance(candidates, road, 42.0, 100000.0);
@@ -56,7 +55,7 @@ function rebuildForest() {
         local awayFromRoad = awayResult.value;
         if (!ctx.endTrace(awayFromRoad.getCount())) throw ctx.getError();
         if (!ctx.captureDebug("outside road", awayFromRoad)) throw ctx.getError();
-        if (!ctx.captureDebug("road", roadPoints)) throw ctx.getError();
+        if (!ctx.captureDebug("road", roadPreview)) throw ctx.getError();
 
         if (!ctx.beginTrace("self prune", awayFromRoad.getCount())) throw ctx.getError();
         local treesResult = procgen.selfPrune(awayFromRoad, 32.0);
@@ -66,38 +65,36 @@ function rebuildForest() {
         if (!ctx.captureDebug("trees", trees)) throw ctx.getError();
         if (!ctx.publish("trees", trees)) throw ctx.getError();
 
-        local commitResult = procgen.commitSystem(ctx);
-        if (!commitResult.ok) throw commitResult.status.summary;
-        local outputResult = procgen.getSystemOutput("forest", "trees");
-        forestPoints = outputResult.ok ? outputResult.value : null;
-        selectDebugStage(debugStage);
-        pipelineStatus = procgen.getSystemDebugReport("forest");
-        local diff = procgen.getSystemDebugDiffReport("forest");
-        print("\n" + pipelineStatus + "\n");
-        print(diff + "\n");
     } catch (error) {
         ctx.fail(error.tostring());
-        // A failed commit closes staging but leaves the last committed forest intact.
-        local rollbackResult = procgen.commitSystem(ctx);
-        local outputResult = procgen.getSystemOutput("forest", "trees");
-        forestPoints = outputResult.ok ? outputResult.value : null;
-        pipelineStatus = "rebuild failed, previous snapshot kept: " + error.tostring();
-        if (!rollbackResult.ok) pipelineStatus += " (rollback: " + rollbackResult.status.summary + ")";
     }
+    // A failed commit closes staging and keeps the previously displayed snapshot.
+    local commitResult = procgen.commitSystem(ctx);
+    if (!commitResult.ok) return commitResult.status.summary;
+    roadPoints = roadPreview;
+    local outputResult = procgen.getSystemOutput("forest", "trees");
+    if (!outputResult.ok) throw outputResult.status.summary;
+    forestPoints = outputResult.value;
+    selectDebugStage(debugStage);
+    print("\n" + procgen.getSystemDebugReport("forest") + "\n");
+    print(procgen.getSystemDebugDiffReport("forest") + "\n");
+    return null;
 }
 
 eve_init <- function() {
-    rebuildForest();
+    local error = rebuildForest();
+    if (error != null) throw error;
 };
 
 eve_reload <- function() {
-    rebuildForest();
+    local error = rebuildForest();
+    if (error != null) print("forest rebuild retained previous output: " + error + "\n");
 };
 
 eve_update <- function(dt) {
     if (key_just_pressed("R")) {
         forestSeed += 1;
-        rebuildForest();
+        eve_reload();
     }
     if (key_just_pressed("1")) selectDebugStage("candidates");
     if (key_just_pressed("2")) selectDebugStage("outside road");

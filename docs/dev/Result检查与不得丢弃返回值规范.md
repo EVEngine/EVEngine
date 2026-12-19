@@ -106,7 +106,7 @@ Result& operator=(const Result&) = delete;
 移动构造/赋值必须转移检查责任，并解除 moved-from 对象的析构检查：
 
 ```cpp
-Result(Result&& other) noexcept {
+Result(Result&& other) {
     // move payload; observation flags are also updated in assertion-disabled builds
     observed_ = other.observed_;
     mustObserve_ = other.mustObserve_;
@@ -117,6 +117,12 @@ Result(Result&& other) noexcept {
 如果未来确实需要可复制 Result，不能给每个副本独立 `observed_`，否则会产生误报；应让 Debug 副本共享 observation token，或显式 `cloneValue()` 生成不带检查责任的普通数据。默认不要为便利开放复制。
 
 移动赋值前必须处理目标对象尚未消费的责任；Debug 下若目标 `mustObserve_ && !observed_`，应立即断言，不能用另一个 Result 覆盖并静默丢失。
+
+载荷构造完成前，目标观察 token 必须保持 inactive；失败的半构造对象不产生新的消费义务。
+移动构造先完成载荷，再转移 Status 和观察责任，因此载荷抛异常时源的诊断仍然可查。
+移动赋值提供基本异常保证：若重建载荷失败，目标变为无值的 Failed 状态，原异常向上传播；
+源保留 Status 和观察责任，载荷内容遵循其自身类型的异常保证。异常本身承载失败细节，
+此路径不为补充诊断分配内存，也不承诺恢复已销毁的目标载荷。同型和增加 const 的转换遵循同一规则。
 
 ## 多个 Result 的组合条件（短路陷阱）
 

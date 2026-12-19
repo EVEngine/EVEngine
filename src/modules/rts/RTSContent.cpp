@@ -4,6 +4,8 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
+#include <limits>
 #include <set>
 #include <string>
 #include <utility>
@@ -17,6 +19,8 @@ struct StagedDefinition {
     std::string id;
     Value       value;
 };
+
+using DefinitionKeys = std::set<std::pair<std::string, std::string>>;
 
 const Value* field(const Value::Object& object, std::string_view name) {
     const auto it = object.find(std::string(name));
@@ -37,13 +41,20 @@ double number(const Value::Object& object, std::string_view name, double fallbac
     return fallback;
 }
 
-void normalizeWeapon(Value::Object& object) {
+Result<void> normalizeWeapon(Value::Object& object) {
     if (field(object, "kind") == nullptr) object.emplace("kind", Value("ranged"));
     const double speed = number(object, "projectileSpeed", 0.0);
     if (field(object, "logic") == nullptr) object.emplace("logic", Value(speed > 0.0 ? "projectile" : "hitscan"));
     if (field(object, "ammo") == nullptr) {
-        const int magazine = std::max(1, static_cast<int>(number(object, "magazineSize", 0.0)));
-        const int reserve = number(object, "magazineSize", 0.0) > 0.0 ? 0 : -1;
+        const auto*  sizeField = field(object, "magazineSize");
+        const double size      = number(object, "magazineSize", 0.0);
+        if ((sizeField != nullptr && !sizeField->isNumeric()) || !std::isfinite(size) || std::trunc(size) != size ||
+            size < (std::numeric_limits<int>::min)() || size > (std::numeric_limits<int>::max)())
+            return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                           "RTS magazine size must be a representable integer",
+                                                           "magazineSize", {}, "rts.content"));
+        const int magazine = std::max(1, static_cast<int>(size));
+        const int reserve  = size > 0.0 ? 0 : -1;
         object.emplace("ammo", Value(Value::Object{{"mag", Value(magazine)},
                                                     {"reload", Value(number(object, "reloadTime", 1.0))},
                                                     {"reserve", Value(reserve)}}));
@@ -60,23 +71,22 @@ void normalizeWeapon(Value::Object& object) {
         object.emplace("targetsGround", Value(targets != "air"));
     if (field(object, "targetsAir") == nullptr)
         object.emplace("targetsAir", Value(targets != "ground"));
+    return Result<void>::success();
 }
 
-bool available(const definitions::DefinitionRegistry& registry, const std::vector<StagedDefinition>& staged,
-               std::string_view type, std::string_view id) {
+bool available(const definitions::DefinitionRegistry& registry, const DefinitionKeys& keys, std::string_view type,
+               std::string_view id) {
     if (id.empty()) return true;
-    if (std::any_of(staged.begin(), staged.end(), [&](const auto& value) {
-            return value.type == type && value.id == id;
-        })) return true;
+    if (keys.contains({std::string(type), std::string(id)})) return true;
     auto resolved = registry.resolve(std::string(type), std::string(id));
     if (resolved) return true;
     resolved.ignore("optional RTS content cross-reference lookup");
     return false;
 }
 
-Result<void> requireReference(const definitions::DefinitionRegistry& registry,
-                              const std::vector<StagedDefinition>& staged, const StagedDefinition& owner,
-                              const Value::Object& object, std::string_view member, std::string_view targetType) {
+Result<void> requireReference(const definitions::DefinitionRegistry& registry, const DefinitionKeys& keys,
+                              const StagedDefinition& owner, const Value::Object& object, std::string_view member,
+                              std::string_view targetType) {
     const auto* source = field(object, member);
     if (source == nullptr) return Result<void>::success(Status::success(StatusCode::NoOp));
     const auto* id = source->getIf<std::string>();
@@ -84,7 +94,7 @@ Result<void> requireReference(const definitions::DefinitionRegistry& registry,
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "RTS content reference must be a string",
                               owner.type + "." + owner.id + "." + std::string(member), {}, "rts.content"));
-    if (!available(registry, staged, targetType, *id))
+    if (!available(registry, keys, targetType, *id))
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument,
                               "RTS content references an unknown " + std::string(targetType) + " '" + *id + "'",
@@ -108,7 +118,7 @@ Result<ContentImportReceipt> RTSContentLoader::load(definitions::DefinitionRegis
         {"statusEffects", "effect"}, {"abilities", "ability"}, {"damageMultipliers", "damage_multiplier"},
     }};
     std::vector<StagedDefinition> staged;
-    std::set<std::pair<std::string, std::string>> keys;
+    DefinitionKeys                                                                keys;
     for (const auto& [member, type] : arrays) {
         const auto* value = field(*object, member);
         if (value == nullptr) continue;
@@ -141,7 +151,10 @@ Result<ContentImportReceipt> RTSContentLoader::load(definitions::DefinitionRegis
                 return Result<ContentImportReceipt>::failure(Diagnostic::error(
                     DiagnosticCode::InvalidArgument, "RTS content pack contains a duplicate definition",
                     std::string(type) + ":" + id, {}, "rts.content"));
-            if (type == "weapon") normalizeWeapon(normalized);
+            if (type == "weapon") {
+                auto valid = normalizeWeapon(normalized);
+                if (!valid) return Result<ContentImportReceipt>::failure(valid.status());
+            }
             staged.push_back({std::string(type), std::move(id), Value(std::move(normalized))});
         }
     }
@@ -150,13 +163,13 @@ Result<ContentImportReceipt> RTSContentLoader::load(definitions::DefinitionRegis
         if (definition.type == "unit") {
             for (const auto& [member, target] : {std::pair{"weaponType", "weapon"},
                                                  {"producer", "building"}, {"prerequisite", "building"}}) {
-                auto checked = requireReference(registry, staged, definition, *item, member, target);
+                auto checked = requireReference(registry, keys, definition, *item, member, target);
                 if (!checked) return Result<ContentImportReceipt>::failure(checked.status());
             }
         } else if (definition.type == "building") {
             for (const auto& [member, target] : {std::pair{"weaponType", "weapon"},
                                                  {"prerequisite", "building"}}) {
-                auto checked = requireReference(registry, staged, definition, *item, member, target);
+                auto checked = requireReference(registry, keys, definition, *item, member, target);
                 if (!checked) return Result<ContentImportReceipt>::failure(checked.status());
             }
         } else if (definition.type == "upgrade") {
@@ -164,13 +177,13 @@ Result<ContentImportReceipt> RTSContentLoader::load(definitions::DefinitionRegis
                                                  {"prerequisiteBuilding", "building"},
                                                  {"prerequisiteUpgrade", "upgrade"},
                                                  {"targetUnit", "unit"}, {"targetBuilding", "building"}}) {
-                auto checked = requireReference(registry, staged, definition, *item, member, target);
+                auto checked = requireReference(registry, keys, definition, *item, member, target);
                 if (!checked) return Result<ContentImportReceipt>::failure(checked.status());
             }
         } else if (definition.type == "ability") {
             for (const auto& [member, target] : {std::pair{"casterUnit", "unit"},
                                                  {"statusEffect", "effect"}}) {
-                auto checked = requireReference(registry, staged, definition, *item, member, target);
+                auto checked = requireReference(registry, keys, definition, *item, member, target);
                 if (!checked) return Result<ContentImportReceipt>::failure(checked.status());
             }
         }

@@ -3,16 +3,11 @@ class TrialRunner extends eve.Entity { body = null; }
 site <- null;
 state <- {};
 intent <- {x=0.0,z=0.0,jump=false};
-previous <- {};
 fontData <- null;
 hudFont <- null;
 function min3(a,b) { return a<b?a:b; }
 function max3(a,b) { return a>b?a:b; }
 function clamp3(v,a,b) { return max3(a,min3(b,v)); }
-function pressed3(k) {
-    local down=keyboard.isDown(k), old=k in previous?previous[k]:false;
-    previous[k] <- down; return down && !old;
-}
 dofile("course.nut");
 dofile("simulation.nut");
 dofile("presentation.nut");
@@ -34,11 +29,11 @@ eve_init <- function() {
     createCourse(); resetCourse();
 };
 eve_update <- function(dt) {
-    if(pressed3("return") || pressed3("enter")) site.overview=false;
-    if(pressed3("f")) site.overview=!site.overview;
-    if(pressed3("r")) returnToCheckpoint(false);
-    if(pressed3("t")) resetCourse();
-    if(pressed3("space") || intent.jump) { site.jumpBuffer=0.16; intent.jump=false; }
+    if(key_just_pressed("return")) site.overview=false;
+    if(key_just_pressed("f")) site.overview=!site.overview;
+    if(key_just_pressed("r")) returnToCheckpoint(false);
+    if(key_just_pressed("t")) resetCourse();
+    if(key_just_pressed("space") || intent.jump) { site.jumpBuffer=0.16; intent.jump=false; }
     if(!site.overview) {
         if(keyboard.isDown("q")) site.yaw-=dt*1.8;
         if(keyboard.isDown("e")) site.yaw+=dt*1.8;

@@ -317,11 +317,51 @@ bool stringToDouble(const std::string& s, double& out) {
     }
 }
 
+Result<eve::Value> copyOwnedNode(const Node& node) {
+    using Owned = eve::Value;
+    switch (node.kind) {
+        case Node::Kind::Null: return Result<Owned>::success(Owned{});
+        case Node::Kind::Bool: return Result<Owned>::success(Owned(node.boolVal));
+        case Node::Kind::String: return Result<Owned>::success(Owned(node.stringVal));
+        case Node::Kind::Number:
+            if (!node.integerLiteral) return Result<Owned>::success(Owned(node.numberVal));
+            if (node.hasInt64) return Result<Owned>::success(Owned(node.intVal));
+            return Result<Owned>::failure(
+                Diagnostic::error(DiagnosticCode::ParseError, "JSON integer is outside the canonical Int64 range"));
+        case Node::Kind::Array: {
+            Owned::Array result;
+            result.reserve(node.elements.size());
+            for (const auto& child : node.elements) {
+                auto value = copyOwnedNode(child);
+                if (!value.ok()) return Result<Owned>::failure(value.status());
+                result.push_back(std::move(value).takeValue());
+            }
+            return Result<Owned>::success(Owned(std::move(result)));
+        }
+        case Node::Kind::Object: {
+            Owned::Object result;
+            for (std::size_t index = 0; index < node.memberNames.size(); ++index) {
+                auto value = copyOwnedNode(node.memberValues[index]);
+                if (!value.ok()) return Result<Owned>::failure(value.status());
+                result.emplace(node.memberNames[index], std::move(value).takeValue());
+            }
+            return Result<Owned>::success(Owned(std::move(result)));
+        }
+    }
+    return Result<Owned>::failure(Diagnostic::error(DiagnosticCode::ParseError, "unsupported JSON value kind"));
+}
+
 }  // namespace
 
 // ---------------------------------------------------------------------------
 // Value
 // ---------------------------------------------------------------------------
+
+Result<eve::Value> copyOwnedValue(const Value& source) {
+    if (!source.node_)
+        return Result<eve::Value>::failure(Diagnostic::error(DiagnosticCode::ParseError, "missing JSON value"));
+    return copyOwnedNode(*source.node_);
+}
 
 bool Value::isNull() const { return !node_ || node_->kind == Node::Kind::Null; }
 bool Value::isBool() const { return node_ && node_->kind == Node::Kind::Bool; }
@@ -333,9 +373,12 @@ bool Value::isObject() const { return node_ && node_->kind == Node::Kind::Object
 bool Value::isArray() const { return node_ && node_->kind == Node::Kind::Array; }
 
 bool Value::has(const char* key) const { return static_cast<bool>(get(key)); }
+bool Value::has(std::string_view key) const { return static_cast<bool>(get(key)); }
 
-Value Value::get(const char* key) const {
-    if (!node_ || node_->kind != Node::Kind::Object || !key) return Value();
+Value Value::get(const char* key) const { return key ? get(std::string_view(key)) : Value(); }
+
+Value Value::get(std::string_view key) const {
+    if (!isObject()) return Value();
     for (size_t i = 0; i < node_->memberNames.size(); ++i)
         if (node_->memberNames[i] == key) return Value(&node_->memberValues[i]);
     return Value();
@@ -463,7 +506,10 @@ std::unordered_map<std::string, std::string> Value::getStringMap(const char* key
     std::unordered_map<std::string, std::string> out;
     const Value obj = get(key);
     if (!obj.isObject()) return out;
-    for (const auto& name : obj.keys()) out[name] = obj.getString(name.c_str());
+    const Node& node = *obj.node_;
+    out.reserve(node.memberNames.size());
+    for (size_t i = 0; i < node.memberNames.size(); ++i)
+        out.emplace(node.memberNames[i], Value(&node.memberValues[i]).asString());
     return out;
 }
 
@@ -471,7 +517,10 @@ std::unordered_map<std::string, int> Value::getIntMap(const char* key) const {
     std::unordered_map<std::string, int> out;
     const Value obj = get(key);
     if (!obj.isObject()) return out;
-    for (const auto& name : obj.keys()) out[name] = obj.getInt(name.c_str(), 0);
+    const Node& node = *obj.node_;
+    out.reserve(node.memberNames.size());
+    for (size_t i = 0; i < node.memberNames.size(); ++i)
+        out.emplace(node.memberNames[i], Value(&node.memberValues[i]).asInt());
     return out;
 }
 

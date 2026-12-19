@@ -7,16 +7,13 @@ import json
 import sys
 from pathlib import Path
 
+from squirrel_literals import number as _number, string
+
 
 SOURCE = (
     "/Game/Medieval_Docks/Water/Materials/WaterSurface/"
     "Water_Material_CustomMesh.Water_Material_CustomMesh"
 )
-
-
-def _number(value: float) -> str:
-    encoded = format(float(value), ".9g")
-    return encoded if any(c in encoded for c in ".eE") else encoded + ".0"
 
 
 def build_profile(audit: dict) -> dict:
@@ -69,7 +66,7 @@ def write_nut(profile: dict, output: Path) -> None:
         "// Generated from UE's effective Water_Material_CustomMesh instance.",
         "// Spatial values are converted cm -> m; unsupported source terms remain audit fields.",
         "persist medievalWaterMaterialProfile = {",
-        f'    sourceMaterial = "{profile["sourceMaterial"]}",',
+        f'    sourceMaterial = {string(profile["sourceMaterial"])},',
     ]
     for key in (
         "waveSpeed", "waveAmplitude", "waveScale", "foamWidth", "foamSoftness",

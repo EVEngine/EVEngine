@@ -8,6 +8,7 @@ persist bridgeTypes = ["beam", "slab", "arch", "tiedArch", "throughTruss", "deck
 persist bridgeIndex = 0
 persist bridgeFrame = 0
 persist bridgeGallery = false
+persist bridgeSingleCapture = false
 persist bridgeCaptured = false
 persist bridgeSun = null
 
@@ -23,7 +24,7 @@ function bridgeBuild(index) {
     local type = bridgeTypes[index];
     if (!(type in bridgeCache)) {
         local params = bridgeRequire(procgen.newParams(), "bridge parameters");
-        params.setString("bridgeType", type);
+        bridgeRequire(params.setString("bridgeType", type), "choose bridge preset");
         // The selected preset is the single authority for dimensions and structural rules.
         // Explicit setFloat/setInt overrides may be placed before this call.
         bridgeRequire(procgen.applyMeshRecipeDefaults("mesh.autoBridge", params), "selected bridge defaults");
@@ -49,7 +50,7 @@ function bridgeBuild(index) {
     }
     local built = bridgeCache[type];
     while (bridgeParts.len() < built.parts.len()) bridgeParts.append(eve.Renderable3D());
-    foreach (part in bridgeParts) part.setVisible(false);
+    for (local i = built.parts.len(); i < bridgeParts.len(); ++i) bridgeParts[i].setVisible(false);
     foreach (i, asset in built.parts) {
         local part = bridgeParts[i];
         part.setMesh(asset.mesh); part.setMaterial(asset.material); part.setCamera(bridgeCamera);
@@ -84,16 +85,24 @@ if (!bridgeReady) {
     gfx.setShadowSchemeDirectionalEnabled(true);
     gfx.setBackgroundColor(0.12, 0.20, 0.25, 1.0);
     local initial = 0;
-    try {
+    if (file_exists("capture.txt")) {
         local input = file("capture.txt", "r");
-        if (input != null) {
-            local command = input.read().tostring(); input.close();
-            local end = command.find("\n"); if (end != null) command = command.slice(0, end);
-            end = command.find("\r"); if (end != null) command = command.slice(0, end);
-            if (command == "gallery") bridgeGallery = true;
-            foreach (i, type in bridgeTypes) if (command == type) { initial = i; bridgeGallery = true; }
+        local command = input.read().tostring(); input.close();
+        local end = command.find("\n"); if (end != null) command = command.slice(0, end);
+        end = command.find("\r"); if (end != null) command = command.slice(0, end);
+        if (command == "gallery") {
+            bridgeGallery = true;
+            bridgeSingleCapture = false;
         }
-    } catch (missingCaptureRequest) {}
+        foreach (i, type in bridgeTypes) {
+            if (command == type) {
+                initial = i;
+                bridgeGallery = true;
+                bridgeSingleCapture = true;
+                break;
+            }
+        }
+    }
     bridgeBuild(initial);
     bridgeReady = true;
 }
@@ -105,20 +114,30 @@ function eve_update(dt) {
         local wasDown = key in bridgeKeys ? bridgeKeys[key] : false;
         bridgeKeys[key] <- down;
         if (down && !wasDown) {
-            if (key == "g") { bridgeGallery = !bridgeGallery; if (bridgeGallery) bridgeBuild(0); }
+            if (key == "g") {
+                bridgeGallery = !bridgeGallery;
+                if (bridgeGallery) {
+                    bridgeSingleCapture = false;
+                    bridgeBuild(0);
+                }
+            }
             else { bridgeGallery = false; bridgeBuild(key == "0" ? 9 : key.tointeger() - 1); }
         }
     }
     if (bridgeGallery && !bridgeCaptured && bridgeFrame > 24) {
-        local path = "renders/" + bridgeTypes[bridgeIndex] + ".png";
+        local path = "gallery/" + bridgeTypes[bridgeIndex] + ".png";
         if (gfx.saveFramePng(path)) {
             bridgeCaptured = true;
             print("AUTO_BRIDGE_CAPTURED type=" + bridgeTypes[bridgeIndex] + " path=" + path + "\n");
         }
     }
     if (bridgeGallery && bridgeCaptured && bridgeFrame > 32) {
-        if (bridgeIndex < 9) bridgeBuild(bridgeIndex + 1);
-        else { bridgeGallery = false; print("AUTO_BRIDGE_GALLERY_COMPLETE count=10\n"); }
+        if (!bridgeSingleCapture && bridgeIndex + 1 < bridgeTypes.len()) bridgeBuild(bridgeIndex + 1);
+        else {
+            bridgeGallery = false;
+            if (bridgeSingleCapture) print("AUTO_BRIDGE_CAPTURE_COMPLETE type=" + bridgeTypes[bridgeIndex] + "\n");
+            else print("AUTO_BRIDGE_GALLERY_COMPLETE count=" + bridgeTypes.len() + "\n");
+        }
     }
 }
 function eve_reload() { bridgeCache = {}; bridgeReady = false; }

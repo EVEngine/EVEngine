@@ -20,7 +20,7 @@ public:
 
     /**
      * @brief Create a renderer-independent reflection-probe visualizer.
-     * @param probe Borrowed probe that must outlive the returned visualizer.
+     * @param probe Nullable probe observed on the owner thread. The visualizer detaches when it dies.
      * @return Independently owned visualizer.
      */
     [[nodiscard]] std::unique_ptr<editor::ReflectionProbeVisualizer> newReflectionProbeVisualizer(

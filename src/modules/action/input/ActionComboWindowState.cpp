@@ -6,9 +6,6 @@
 #include <utility>
 
 namespace eve::action::input {
-namespace {
-
-}  // namespace
 
 ActionComboWindowState::ActionComboWindowState(ComboSubjectResolver resolver) : resolver_(std::move(resolver)) {}
 
@@ -21,11 +18,12 @@ bool ActionComboWindowState::enabled() const {
 }
 
 void ActionComboWindowState::setEnabled(bool value) {
-    const bool current = enabled();
-    if (value && !current)
-        cap::addListener<IActionStateWindowSink>(this);
-    else if (!value && current)
+    if (!value) {
         cap::removeListener<IActionStateWindowSink>(this);
+        active_.clear();
+    } else if (!enabled()) {
+        cap::addListener<IActionStateWindowSink>(this);
+    }
 }
 
 bool ActionComboWindowState::supports(ActionStateWindowKind kind) const noexcept {
@@ -38,6 +36,9 @@ Result<void> ActionComboWindowState::enter(const ActionStateWindowBinding& bindi
     if (!supports(binding.kind))
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::Unsupported, "input adapter does not own this window kind", "kind"));
+    if (binding.resource.empty())
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "combo input is empty", "input"));
     if (!resolver_)
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::NotFound, "combo subject resolver is unavailable", "resolver"));

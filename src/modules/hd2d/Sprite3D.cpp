@@ -9,13 +9,13 @@
 #include "graphics/Texture.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <glm/glm.hpp>
 #include <glm/gtx/euler_angles.hpp>
 #include <limits>
 #include <string>
-#include <vector>
 
 namespace eve::hd2d {
 
@@ -23,12 +23,10 @@ namespace {
 
 // Unit quad in the XY plane, normal -Z, full 0..1 UV. Spans [-0.5,0.5] so the
 // Renderable3D scale maps it to the requested world-space size.
-const std::vector<float> kQuadPos = {-0.5f, -0.5f, 0.f, 0.5f, -0.5f, 0.f,
-                                     0.5f,  0.5f,  0.f, -0.5f, 0.5f, 0.f};
-const std::vector<float> kQuadNrm = {0.f, 0.f, -1.f, 0.f, 0.f, -1.f,
-                                     0.f, 0.f, -1.f, 0.f, 0.f, -1.f};
-const std::vector<uint32_t> kQuadIdx = {0, 2, 1, 0, 3, 2};
-const std::vector<float> kQuadUv = {0.f, 0.f, 1.f, 0.f, 1.f, 1.f, 0.f, 1.f};
+constexpr std::array<float, 12>   kQuadPos = {-0.5f, -0.5f, 0.f, 0.5f, -0.5f, 0.f, 0.5f, 0.5f, 0.f, -0.5f, 0.5f, 0.f};
+constexpr std::array<float, 12>   kQuadNrm = {0.f, 0.f, -1.f, 0.f, 0.f, -1.f, 0.f, 0.f, -1.f, 0.f, 0.f, -1.f};
+constexpr std::array<uint32_t, 6> kQuadIdx = {0, 2, 1, 0, 3, 2};
+constexpr std::array<float, 8>    kQuadUv  = {0.f, 0.f, 1.f, 0.f, 1.f, 1.f, 0.f, 1.f};
 
 }  // namespace
 
@@ -49,10 +47,8 @@ void Sprite3D::buildQuad(graphics::Graphics *gfx) {
                                    int(kQuadIdx.size()));
     if (!quad_) throw eve::Exception("Sprite3D: quad mesh creation failed");
 
-    renderable_ = graphics::Renderable3D::create();
-    if (!renderable_) throw eve::Exception("Sprite3D: Renderable3D create failed");
-    renderable_->setMesh(quad_);
     auto *material = gfx->newMaterial();
+    if (!material) throw eve::Exception("Sprite3D: material creation failed");
     material->setSurfaceMode("masked");
     material->setReceiveLight(false);
     material->setAlbedoTexture(texture_);
@@ -60,6 +56,10 @@ void Sprite3D::buildQuad(graphics::Graphics *gfx) {
     material->setAlphaCutoff(alphaCutoff_);
     material->setDepthWrite(depthWrite_);
     material->setDoubleSided(doubleSided_);
+    updateFrameUv();
+    renderable_ = graphics::Renderable3D::create();
+    if (!renderable_) throw eve::Exception("Sprite3D: Renderable3D create failed");
+    renderable_->setMesh(quad_);
     renderable_->setMaterial(material);
     // 2D sprites are self-lit (HD-2D characters), not shaded by 3D lights.
     renderable_->setReceiveLight(false);
@@ -67,7 +67,6 @@ void Sprite3D::buildQuad(graphics::Graphics *gfx) {
     renderable_->setPosition(x_, y_, z_);
     renderable_->setTint(tintR_, tintG_, tintB_, tintA_);
     renderable_->setVisible(visible_);
-    updateFrameUv();
 }
 
 void Sprite3D::syncMaterial() {
@@ -83,7 +82,7 @@ void Sprite3D::syncMaterial() {
 
 void Sprite3D::updateFrameUv() {
     if (!gfx_ || !quad_) return;
-    std::vector<float> uv(8);
+    std::array<float, 8> uv{};
     for (int i = 0; i < 4; ++i) {
         // The visible front is -Z, so local +X is the viewer's left.
         float u = (i == 0 || i == 3) ? u1_ : u0_;
@@ -248,8 +247,8 @@ float Sprite3D::getPositionY() const { return y_; }
 float Sprite3D::getPositionZ() const { return z_; }
 
 void Sprite3D::setSize(float width, float height) {
-    if (width <= 0.f || height <= 0.f)
-        throw eve::Exception("Sprite3D.setSize: width and height must be > 0");
+    if (!std::isfinite(width) || !std::isfinite(height) || width <= 0.f || height <= 0.f)
+        throw eve::Exception("Sprite3D.setSize: width and height must be finite and > 0");
     width_ = width;
     height_ = height;
     if (renderable_) renderable_->setScale(width, height, 1.f);

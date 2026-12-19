@@ -23,9 +23,9 @@ function whiteboxBeginDrag(hit) {
     local schema = whiteboxSchema(level.piece);
     if (point == null || schema == null) return;
     local preview = {recipe = level.piece, values = whiteboxDefaultValues(schema), entity = null};
-    if (!whiteboxCreateRenderable(preview, schema)) return;
+    if (!whiteboxCreateRenderable(preview, schema)) { levelReleaseRenderable(preview.entity); return; }
     level.buildDrag = {preview = preview, start = point, point = point,
-        half = preview.half, scale = [1.0, 1.0, 1.0]};
+        half = preview.half, scale = [1.0, 1.0, 1.0], name = schema.getDisplayName()};
     whiteboxUpdateDrag(hit);
 }
 
@@ -46,9 +46,11 @@ function whiteboxUpdateDrag(hit) {
 function whiteboxCommitDrag() {
     local drag = level.buildDrag;
     if (drag == null) return;
-    local id = whiteboxPlace(drag.preview.recipe, drag.point.x, drag.point.y, drag.point.z, drag.scale);
-    whiteboxCancelDrag();
-    if (id != "") level.status = "Built piece. W/R/T: move / rotate / scale; Esc: cancel drag";
+    level.buildDrag = null;
+    local position = scene.worldToLocalAt(levelHost(), level.scope, drag.point.x, drag.point.y, drag.point.z);
+    local result = whiteboxPublishPrepared(drag.preview, levelNextId("piece"), drag.name,
+        position, [0.0, 0.0, 0.0], drag.scale, level.scope);
+    level.status = result.ok ? "Built piece. W/R/T: move / rotate / scale; Esc: cancel drag" : result.message;
     levelMarkPanelsDirty();
 }
 

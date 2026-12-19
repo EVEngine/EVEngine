@@ -47,6 +47,9 @@ function activateLanguageService(context) {
   const diagnostics = vscode.languages.createDiagnosticCollection('evescript');
   /** @type {Map<string, LspClient>} */
   const sessions = new Map();
+  const starting = new Map();
+  const opened = new WeakMap();
+  let disposed = false;
   let missingEveWarned = false;
 
   context.subscriptions.push(output, diagnostics, {
@@ -62,9 +65,21 @@ function activateLanguageService(context) {
    * @returns {Promise<LspClient | null>}
    */
   async function ensureSession(root) {
+    if (disposed) return null;
+    if (starting.has(root)) return starting.get(root);
     const existing = sessions.get(root);
     if (existing) return existing;
 
+    const pending = startSession(root);
+    starting.set(root, pending);
+    try {
+      return await pending;
+    } finally {
+      if (starting.get(root) === pending) starting.delete(root);
+    }
+  }
+
+  async function startSession(root) {
     const cfg = vscode.workspace.getConfiguration('eve');
     if (cfg.get('languageServer.enabled') === false) return null;
 
@@ -86,8 +101,10 @@ function activateLanguageService(context) {
       onStderr: (text) => output.append(text),
       onLog: trace ? (line) => output.appendLine(line) : undefined,
     });
+    sessions.set(root, client);
+    opened.set(client, new Map());
     client.on('textDocument/publishDiagnostics', (params) => {
-      if (!params || !params.uri) return;
+      if (disposed || sessions.get(root) !== client || !params || !params.uri) return;
       const items = Array.isArray(params.diagnostics) ? params.diagnostics : [];
       diagnostics.set(
         vscode.Uri.parse(params.uri),
@@ -104,7 +121,7 @@ function activateLanguageService(context) {
       );
     });
     client.child.on('exit', (code, signal) => {
-      sessions.delete(root);
+      if (sessions.get(root) === client) sessions.delete(root);
       output.appendLine(`[lsp] language-server exited code=${code} signal=${signal} root=${root}`);
     });
 
@@ -121,14 +138,15 @@ function activateLanguageService(context) {
           },
         },
       });
+      if (disposed || sessions.get(root) !== client) return null;
       client.notify('initialized', {});
     } catch (err) {
       output.appendLine(`[lsp] initialize failed: ${err.message}`);
+      if (sessions.get(root) === client) sessions.delete(root);
       await client.shutdown();
       return null;
     }
 
-    sessions.set(root, client);
     for (const document of vscode.workspace.textDocuments) {
       if (document.languageId === 'nut' && document.uri.scheme === 'file') {
         const docRoot = findProjectRoot(document.uri.fsPath, workspaceRoot);
@@ -143,6 +161,9 @@ function activateLanguageService(context) {
    * @param {vscode.TextDocument} document
    */
   function openDocument(client, document) {
+    const uri = document.uri.toString();
+    const versions = opened.get(client);
+    if (disposed || document.isClosed || versions.has(uri)) return;
     client.notify('textDocument/didOpen', {
       textDocument: {
         uri: document.uri.toString(),
@@ -151,6 +172,7 @@ function activateLanguageService(context) {
         text: document.getText(),
       },
     });
+    versions.set(uri, document.version);
   }
 
   /**
@@ -164,6 +186,7 @@ function activateLanguageService(context) {
   }
 
   async function stopAll() {
+    disposed = true;
     const running = [...sessions.values()];
     sessions.clear();
     diagnostics.clear();
@@ -174,33 +197,39 @@ function activateLanguageService(context) {
     vscode.workspace.onDidOpenTextDocument((document) => {
       void clientFor(document).then((client) => {
         if (client) openDocument(client, document);
-      });
+      }).catch((err) => output.appendLine(`[lsp] open failed: ${err.message}`));
     }),
     vscode.workspace.onDidChangeTextDocument((event) => {
       const document = event.document;
       if (document.languageId !== 'nut' || document.uri.scheme !== 'file') return;
+      const uri = document.uri.toString();
+      const version = document.version;
+      const changes = event.contentChanges.map((change) => ({
+        range: toRange(change.range),
+        text: change.text,
+      }));
       void clientFor(document).then((client) => {
-        if (!client) return;
-        const changes = event.contentChanges.map((change) => ({
-          range: toRange(change.range),
-          text: change.text,
-        }));
+        if (!client || disposed || document.isClosed) return;
+        openDocument(client, document);
+        const versions = opened.get(client);
+        if (versions.get(uri) >= version) return;
         client.notify('textDocument/didChange', {
-          textDocument: { uri: document.uri.toString(), version: document.version },
+          textDocument: { uri, version },
           contentChanges: changes,
         });
-      });
+        versions.set(uri, version);
+      }).catch((err) => output.appendLine(`[lsp] change failed: ${err.message}`));
     }),
     vscode.workspace.onDidCloseTextDocument((document) => {
       if (document.uri.scheme !== 'file') return;
       const workspaceRoot = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
       const root = findProjectRoot(document.uri.fsPath, workspaceRoot);
       const client = sessions.get(root);
-      if (!client) return;
+      diagnostics.delete(document.uri);
+      if (!client || !opened.get(client).delete(document.uri.toString())) return;
       client.notify('textDocument/didClose', {
         textDocument: { uri: document.uri.toString() },
       });
-      diagnostics.delete(document.uri);
     })
   );
 
@@ -220,7 +249,8 @@ function activateLanguageService(context) {
           return items.map((item) => {
             const completion = new vscode.CompletionItem(
               String(item.label || ''),
-              typeof item.kind === 'number' ? item.kind : vscode.CompletionItemKind.Text
+              Number.isInteger(item.kind) && item.kind >= 1 && item.kind <= 25
+                ? item.kind - 1 : vscode.CompletionItemKind.Text
             );
             if (item.detail) completion.detail = item.detail;
             if (item.insertText) completion.insertText = item.insertText;
@@ -309,7 +339,8 @@ function activateLanguageService(context) {
           const symbol = new vscode.DocumentSymbol(
             String(item.name || ''),
             String(item.detail || ''),
-            typeof item.kind === 'number' ? item.kind : vscode.SymbolKind.Variable,
+            Number.isInteger(item.kind) && item.kind >= 1 && item.kind <= 26
+              ? item.kind - 1 : vscode.SymbolKind.Variable,
             range,
             asRange(item.selectionRange || item.range)
           );
@@ -415,7 +446,7 @@ function activateLanguageService(context) {
   );
 
   for (const document of vscode.workspace.textDocuments) {
-    void clientFor(document);
+    void clientFor(document).catch((err) => output.appendLine(`[lsp] start failed: ${err.message}`));
   }
 }
 

@@ -157,6 +157,9 @@ private:
     [[nodiscard]] biome_editing::Result<void> commit(
         biome_editing::Result<biome_editing::DomainOperation> operation, std::string label);
     [[nodiscard]] biome_editing::Result<void> refreshPreview();
+    [[nodiscard]] biome_editing::Result<editor::TransactionReceipt> finishHistory(
+        biome_editing::Result<editor::TransactionReceipt> result);
+    void                                            repairSelection();
     void                                            seedPreviewDocument();
     editor::SelectionSnapshot                       selection() const;
     /** @ownership Borrowed layer owned by the document target. @lifetime Valid until the next document mutation or destruction; null when no layer is selected. */

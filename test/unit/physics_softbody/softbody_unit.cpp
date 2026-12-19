@@ -12,10 +12,14 @@
 
 #include "physics/cloth/Cloth.h"
 #include "physics/cloth/Cloth3D.h"
+#include "physics/softbody/SoftBody3D.h"
+#include "physics/softbody/SoftBody3DDefinition.h"
+#include "physics/softbody/SoftBodyModelDefinition.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
 #include <cmath>
+#include <limits>
 
 using eve::physics::Cloth;
 using eve::physics::Cloth3D;
@@ -31,6 +35,76 @@ void advance(Cloth3D& cloth, int frames) {
 }
 
 }  // namespace
+
+TEST_CASE("softbody.volume.definitionRejectsOverflowBeforeAllocating") {
+    eve::physics::SoftBody3DDefinition definition;
+    definition.cols = definition.rows = definition.layers = 1 << 22;
+    REQUIRE(!definition.validate().ok());
+
+    definition.cols   = 100;
+    definition.rows   = 100;
+    definition.layers = 100;
+    REQUIRE(definition.validate().ok());
+    ++definition.layers;
+    REQUIRE(!definition.validate().ok());
+
+    definition.layers  = 2;
+    definition.spacing = std::numeric_limits<float>::max();
+    REQUIRE(!definition.validate().ok());
+}
+
+TEST_CASE("softbody.volume.legacyControlsPreserveFiniteState") {
+    using eve::physics::SoftBody3D;
+    auto        body      = SoftBody3D::create(2, 2, 2, 1.f, 0.f, 0.f, 0.f).expect("create body");
+    auto        reference = SoftBody3D::create(2, 2, 2, 1.f, 0.f, 0.f, 0.f).expect("create reference body");
+    const float nan       = std::numeric_limits<float>::quiet_NaN();
+    const float largest   = std::numeric_limits<float>::max();
+
+    body->setDamping(nan);
+    body->setDeformationResistance(nan);
+    CHECK_EQ(body->getDamping(), reference->getDamping());
+    CHECK_EQ(body->getDeformationResistance(), reference->getDeformationResistance());
+
+    CHECK_EQ(body->grabAt(std::numeric_limits<float>::infinity(), 0.f, 0.f, largest), -1);
+    CHECK_EQ(body->grabAt(largest, 0.f, 0.f, largest / 2.f), -1);
+    CHECK(!body->isGrabbing());
+    const int grabbed = body->grabAt(0.f, 0.f, 0.f, 0.1f);
+    REQUIRE(grabbed >= 0);
+    body->moveGrab(nan, 2.f, 3.f);
+    CHECK_EQ(body->getParticleX(grabbed), 0.f);
+    CHECK_EQ(body->getParticleY(grabbed), 0.f);
+    CHECK_EQ(body->getParticleZ(grabbed), 0.f);
+    body->releaseGrab();
+
+    body->update(nan);
+    body->applyForce(largest, 0.f, 0.f);
+    body->applyForce(largest, 0.f, 0.f);
+    body->applyForce(-largest, 0.f, 0.f);
+    body->update(0.01f);
+    reference->update(0.01f);
+    for (int i = 0; i < body->getParticleCount(); ++i) {
+        CHECK_EQ(body->getParticleX(i), reference->getParticleX(i));
+        CHECK_EQ(body->getParticleY(i), reference->getParticleY(i));
+        CHECK_EQ(body->getParticleZ(i), reference->getParticleZ(i));
+    }
+}
+
+TEST_CASE("softbody.model.definitionChecksRangeBeforeNarrowing") {
+    using eve::physics::SoftBodyModelDefinition;
+    SoftBodyModelDefinition definition;
+    definition.sourceMesh = "test.mesh";
+    auto  encoded         = definition.toValue().expect("encode model definition");
+    auto* object          = encoded.getIf<eve::Value::Object>();
+    REQUIRE(object != nullptr);
+
+    (*object)["maxAnisotropy"] = 5.0 + 1e-9;
+    CHECK(!SoftBodyModelDefinition::fromValue(encoded).ok());
+    (*object)["maxAnisotropy"] = 5.0;
+    (*object)["smoothing"]     = 1.0 + 1e-9;
+    CHECK(!SoftBodyModelDefinition::fromValue(encoded).ok());
+    (*object)["smoothing"] = 1.0;
+    REQUIRE(SoftBodyModelDefinition::fromValue(encoded).ok());
+}
 
 TEST_CASE("Cloth2D grid and interaction contract") {
     SUB_CASE("grid layout reports origin spacing and fixed top row") {

@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include <cstddef>
@@ -33,8 +34,11 @@ using ParallelForBody = std::function<void(int first, int last)>;
  * that fires on the finishing worker.
  *
  * Heap jobs are owned by the caller: delete them once they have finished
- * (isDone() or after wait()). Frame jobs are owned by the JobSystem arena and
- * must never be deleted; they stay valid until the next beginFrame()/endFrame().
+ * (isDone() or after wait()). Discarding an unscheduled heap job cancels its
+ * dependents and detaches its prerequisite edges. Heap handles can be inspected
+ * after the scheduler has retired. Frame jobs are owned by the JobSystem arena
+ * and must never be deleted; the next beginFrame()/endFrame() or scheduler
+ * destruction invalidates them.
  *
  * Thread-safety: a job may be waited on or deleted from any thread, and
  * dependencies may be added from any thread, but a job must be fully wired
@@ -46,7 +50,7 @@ public:
     virtual ~Job() = default;
 
     /**
-     * @brief Block until this job finishes (done or failed).
+     * @brief Block until this job is terminal and its scheduler-dispatched callback has returned.
      *
      * Safe to call from a JobSystem worker: the calling worker helps execute
      * ready jobs while it waits (fork/join pattern). Throws if a job waits on
@@ -54,15 +58,15 @@ public:
      */
     virtual void wait() = 0;
 
-    /** @brief Whether the job has finished (done or failed). */
+    /** @brief Whether the job has finished successfully, failed, or been cancelled. */
     virtual bool isDone() const = 0;
 
-    /** @brief Whether the job body (or completion callback) failed. */
+    /** @brief Whether the job body, completion callback or a parallel child failed, or the job was cancelled. */
     virtual bool hasFailed() const = 0;
 
     /**
      * @brief Error message from a failed body or completion callback.
-     * @return Empty string when the job did not fail.
+     * @return Failure or cancellation information, including callback errors when present.
      */
     virtual std::string getError() const = 0;
 
@@ -76,8 +80,9 @@ public:
      * @brief Make this job wait for another job to finish first.
      *
      * Must be called before schedule(); throws otherwise. A dependency on an
-     * already-finished job is ignored. Both jobs must belong to the same
-     * JobSystem.
+     * already-finished job is ignored unless it was cancelled. Both jobs must
+     * belong to the same JobSystem. Duplicate edges are ignored and cycles are
+     * rejected. Retiring an unscheduled predecessor cancels the dependent.
      *
      * @param predecessor Job that must complete before this one runs.
      */
@@ -88,10 +93,11 @@ public:
      *
      * Runs on the worker that executed the job, before any dependent job is
      * released, so it is safe for the callback to publish results that
-     * downstream jobs consume. Exceptions thrown by the callback are caught and
-     * recorded (hasFailed() stays false for the body's sake; getError() reports
-     * the callback failure). If the job already finished, the callback runs
-     * immediately on the calling thread.
+     * downstream jobs consume. Callback exceptions are caught and reported
+     * through hasFailed() and getError(). After completion dispatch has started,
+     * a newly registered callback runs immediately on the calling thread.
+     * The caller keeps the job alive until that registration returns.
+     * Cancelled jobs do not invoke callbacks.
      *
      * @param callback Callable invoked on completion (may be empty to clear).
      */
@@ -159,6 +165,12 @@ public:
     /** @brief Releases JobSystem resources. */
     virtual ~JobSystem() = default;
 
+    /**
+     * @brief Observe owner retirement without retaining this scheduler.
+     * @return Witness valid until destruction. Synchronize destruction with all in-flight calls.
+     */
+    [[nodiscard]] LifetimeWitness lifetimeWitness() const noexcept { return lifetime_.witness(); }
+
     /** @brief Number of scheduler worker threads. */
     virtual int getWorkerCount() const = 0;
 
@@ -205,8 +217,9 @@ public:
      *
      * The range is statically split into ceil((last-first)/chunk) child jobs;
      * the returned job represents the whole loop and finishes when every child
-     * is done. chunk <= 0 picks an automatic chunk targeting ~4 tasks per
-     * worker.
+     * is done. A submission failure accepts no child. The first failing child
+     * by range order determines the loop's failure. chunk <= 0 picks an automatic
+     * chunk targeting ~4 tasks per worker.
      *
      * @param first First index (inclusive).
      * @param last  One past the last index (exclusive).
@@ -262,7 +275,10 @@ public:
      * @brief End the frame: join outstanding frame jobs and recycle the arena.
      *
      * Blocks until every frame-scoped job finished, so results are safe to
-     * consume (e.g. before swapping GPU buffers). Idempotent with beginFrame().
+     * consume. A frame job that never became runnable because an input job was
+     * never submitted is cancelled. Idempotent with beginFrame().
+     * @throws eve::Exception after retiring a frame with such cancelled jobs, or
+     * when called from this system's worker (which cannot wait for itself).
      */
     virtual void endFrame() = 0;
 
@@ -276,9 +292,16 @@ public:
 
     /**
      * @brief Stop accepting work and join workers. Idempotent.
+     * @details Accepted runnable work drains through completion. An accepted job
+     * blocked by a never-submitted dependency, and its dependents, complete as
+     * cancelled. Their bodies and callbacks are skipped. The failure queries
+     * report cancellation. No accepted work is still running on return.
      * @throws eve::Exception when called from one of this system's workers.
      */
     virtual void stop() = 0;
+
+private:
+    LifetimeOwner lifetime_;
 };
 
 /**
@@ -289,8 +312,9 @@ public:
  *
  * @param workerCount Worker thread count; <= 0 means hardware concurrency.
  * @return New JobSystem; the caller owns it and must delete it.
- * @ownership Caller owns the returned scheduler and releases it with delete after all jobs are joined.
- * @lifetime Valid until deleted by the caller; outstanding Job/TaskGroup handles must not outlive it.
+ * @ownership Caller owns the returned scheduler and releases it with delete.
+ * @lifetime The caller synchronizes deletion with scheduler calls. Heap jobs and
+ * groups retain terminal state; frame handles are invalid on scheduler destruction.
  */
 EVENGINE_API_FOUNDATION JobSystem *createJobSystem(int workerCount = 0);
 

@@ -55,4 +55,5 @@ cd examples/character-cape-hair && ../../build/linux-debug/src/engine/eve run
     free cloth that hair volume can push back.
   - Every hair bone after the root is a kinematic sphere in `bodyWorld` so free cape
     cloth cannot sink into the hair curtain.
-  - Same-frame second DynamicBone pass after `cape.update` removes one-tick lag.
+  - DynamicBone's frame step is split around `cape.update`, so the second pass
+    reacts to updated cloth without advancing the springs beyond the frame time.

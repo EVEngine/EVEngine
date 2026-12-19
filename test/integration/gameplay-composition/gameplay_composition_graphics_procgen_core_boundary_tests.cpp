@@ -13,7 +13,8 @@
     "physics_editor",
     "physics_softbody",
     "pixelworld_editor",
-    "procgen"
+    "procgen",
+    "procgen_graphics_editing"
   ],
   "origins": [
     "particles_dynamic_bones.cpp",
@@ -36,12 +37,15 @@
       "physics_destruction_graphics.staleWorldRejectsDraw"
     ],
     "render-offscreen": [
-      "graphics.pcgMeshLod.speedTreeFadeUsesComplementaryOpaqueCoverage"
+      "graphics.pcgMeshLod.speedTreeFadeUsesComplementaryOpaqueCoverage",
+      "physics_destruction_graphics.preparedRendererSurvivesGraphicsRetirement",
+      "authoringPreview.heightmapReplacesTopologyAndRejectsInvalidUpdates"
     ],
     "render-window": [
       "physics_destruction_graphics.drawsActiveAndBatchesSleepingBones"
     ],
     "script-binding": [
+      "physics_destruction_graphics.rendererFactoryProjectsOwnedInstance",
       "procgen.pcgMeshLod.realVmBuildsAndCopiesLevel",
       "ui.pcgPhotoModeApply.scriptProviderAnswersTheSinkThroughTheSeam",
       "ui.pcgPhotoModeApply.scriptRefusalDrivesThePlanRollback"
@@ -1022,9 +1026,11 @@ TEST_CASE("camera.pcgFree.focusAndInvalidInputAreSafe") {
     REQUIRE(f.capture(c).ok());
     PcgFreeCameraInput i;
     i.focused = false;
+    i.rightPressed = true;
     REQUIRE(f.update(c, i, .1f).ok());
     CHECK(!f.getCaptured());
     float x  = c->getEyeX();
+    i        = {};
     i.mouseX = std::numeric_limits<float>::quiet_NaN();
     CHECK(!f.update(c, i, .1f).ok());
     CHECK_EQ(c->getEyeX(), x);
@@ -1390,11 +1396,13 @@ TEST_CASE("graphics.pcgWaterPhotoMode.authorityLeaseRevokesOnDestruction") {
 #include "daynight/PcgLightingSunPhotoMode.h"
 #include "daynight/PcgLightingTimePhotoMode.h"
 #include "graphics/AntiAliasing.h"
+#include "graphics/Mesh.h"
 #include "graphics/PcgGraphicsPhotoMode.h"
 #include "graphics/RenderControl.h"
 #include "graphics/ShadowScheme.h"
 #include "graphics/Volumetric.h"
 #include "os/OS.h"
+#include "procgen/graphics_editing/HeightmapMesh.h"
 #include "procgen/heightmap/PcgTerrainPhotoMode.h"
 #include "procgen/heightmap/PcgTerrainStreaming.h"
 #include "procgen/heightmap/TerrainPipeline.h"
@@ -1403,6 +1411,52 @@ TEST_CASE("graphics.pcgWaterPhotoMode.authorityLeaseRevokesOnDestruction") {
 #include "weather/Weather.h"
 // pcg_photo_mode_apply.cpp
 namespace test_pcg_photo_mode_apply {
+
+TEST_CASE("authoringPreview.heightmapReplacesTopologyAndRejectsInvalidUpdates") {
+    using namespace eve;
+    auto* gfx = graphics::parity_test::headlessGraphics();
+    REQUIRE(gfx != nullptr);
+    procgen::Heightmap map(3, 4);
+    auto               created = procgen_graphics_editing::createHeightmapMesh(&map, 1.0f, 1.0f, true);
+    REQUIRE(created.ok());
+    auto* mesh = created.value();
+    REQUIRE(mesh != nullptr);
+    REQUIRE_EQ(mesh->gpuVertexCount, 12);
+    REQUIRE_EQ(mesh->indexCount, 36);
+
+    map.resize(2, 3);
+    map.setHeight(1, 2, 5.0f);
+    REQUIRE(procgen_graphics_editing::updateHeightmapMesh(mesh, gfx, &map, 2.0f, 3.0f, true).ok());
+    REQUIRE_EQ(mesh->gpuVertexCount, 6);
+    REQUIRE_EQ(mesh->indexCount, 12);
+    auto bounds = mesh->localBounds();
+    REQUIRE(bounds.ok());
+    REQUIRE_EQ(bounds.value()[4], 15.0f);
+
+    const auto generation = mesh->geometryGeneration();
+    map.setHeight(1, 2, std::numeric_limits<float>::max());
+    auto invalid = procgen_graphics_editing::updateHeightmapMesh(mesh, gfx, &map, 2.0f, 3.0f, true);
+    REQUIRE(!invalid.ok());
+    REQUIRE(invalid.status().code() == StatusCode::Rejected);
+    REQUIRE_EQ(mesh->geometryGeneration(), generation);
+    REQUIRE_EQ(mesh->indexCount, 12);
+    REQUIRE_EQ(map.height(1, 2), std::numeric_limits<float>::max());
+
+    map.setHeight(1, 2, 1.0e10f);
+    REQUIRE(procgen_graphics_editing::updateHeightmapMesh(mesh, gfx, &map, 1.0e-30f, 1.0f, true).ok());
+    REQUIRE(procgen_graphics_editing::updateHeightmapMesh(mesh, gfx, &map, 1.0e20f, 1.0f, false).ok());
+    REQUIRE_EQ(mesh->gpuVertexCount, 12);
+    REQUIRE_EQ(mesh->indexCount, 12);
+
+    graphics::Mesh unallocated;
+    auto           failed = procgen_graphics_editing::updateHeightmapMesh(&unallocated, gfx, &map, 1.0f, 1.0f, false);
+    REQUIRE(!failed.ok());
+    REQUIRE(failed.status().code() == StatusCode::Failed);
+    REQUIRE_EQ(unallocated.geometryGeneration(), 0U);
+
+    REQUIRE(gfx->releaseMesh(mesh));
+    delete mesh;
+}
 using namespace eve;
 using namespace eve::ui;
 namespace {
@@ -2304,7 +2358,7 @@ public:
     }
 };
 
-enum class ProviderBehavior { Succeed, SucceedWithWarning, CreateFailure, StepFailure };
+enum class ProviderBehavior { Succeed, SucceedWithWarning, CreateFailure, StepFailure, ReturnNull };
 
 class SatelliteProvider final : public IAcceleratorBackendProvider {
 public:
@@ -2350,6 +2404,8 @@ public:
 
     eve::Result<std::unique_ptr<ISimulationBackend>> create(SimulationBackendDomain, void*) override {
         ++createCount;
+        if (behavior_ == ProviderBehavior::ReturnNull)
+            return eve::Result<std::unique_ptr<ISimulationBackend>>::success(std::unique_ptr<ISimulationBackend>{});
         if (behavior_ == ProviderBehavior::CreateFailure) {
             return eve::Result<std::unique_ptr<ISimulationBackend>>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::Failed, "domain provider creation failed", "physics.accelerator.registry.create"));
@@ -2507,6 +2563,32 @@ TEST_CASE("physics.accelerator.registryTriesNextSupportingProviderAfterFailure")
     CHECK_EQ(succeeding.createCount, 1);
 }
 
+TEST_CASE("physics.accelerator.registryTreatsNullBackendAsFailedAttempt") {
+    CapabilityReset reset;
+    constexpr auto  domain = SimulationBackendDomain::SurfaceFluid;
+    DomainProvider  broken(domain, ProviderBehavior::ReturnNull);
+    auto first = AcceleratorBackendProviderRegistration::registerProvider(broken, 0).expect("register null backend");
+
+    auto fallback = detail::selectSimulationBackend(domain, cpuBackend(), nullptr, true);
+    REQUIRE(fallback.ok());
+    CHECK(fallback.value().usedFallback);
+    REQUIRE_EQ(fallback.diagnostics().size(), 2U);
+    const auto& failure = fallback.diagnostics()[1];
+    CHECK(failure.code() == eve::DiagnosticCode::InvariantViolation);
+    CHECK(failure.severity() == eve::Severity::Warning);
+    CHECK_EQ(diagnosticDetail(failure, "providerAttempt"), "1");
+
+    DomainProvider working(domain, ProviderBehavior::Succeed);
+    auto second = AcceleratorBackendProviderRegistration::registerProvider(working, 10).expect("register accelerator");
+    auto selected = detail::selectSimulationBackend(domain, cpuBackend(), nullptr, true);
+    REQUIRE(selected.ok());
+    CHECK(!selected.value().usedFallback);
+    CHECK_EQ(selected.value().actualKind, SimulationBackendKind::MockAccelerator);
+    REQUIRE_EQ(selected.diagnostics().size(), 1U);
+    CHECK(selected.diagnostics().front().severity() == eve::Severity::Warning);
+    CHECK_EQ(working.createCount, 1);
+}
+
 TEST_CASE("physics.accelerator.registryRejectsDuplicateLiveRegistration") {
     CapabilityReset reset;
     DomainProvider  provider(SimulationBackendDomain::Cloth2D, ProviderBehavior::Succeed);
@@ -2559,11 +2641,19 @@ TEST_CASE("physics.accelerator.registryPreservesLegacySingleProviderCompatibilit
 #include "physics/Body3D.h"
 #include "physics/Physics.h"
 #include "physics/World3D.h"
+#if !defined(EVENGINE_WEBGPU)
+#include "graphics/vulkan/Graphics.h"
+#include "physics/destruction/CollapseAnimation.h"
+#include "physics/destruction/cook/AssemblyFractureSettings.h"
+#include "physics/destruction/cook/VoronoiCook.h"
+#endif
+#include "physics/destruction/Destruction.h"
 #include "physics/destruction/DestructionField.h"
 #include "physics/destruction/FractureRecipe.h"
 #include "physics/destruction/GeometryCollectionAsset.h"
 #include "physics/destruction/GeometryCollectionInstance.h"
 #include "physics/destruction/editing/FractureRecipeSchema.h"
+#include "physics/destruction/graphics/DestructionFx.h"
 #include "physics/destruction/graphics/GeometryCollectionRenderer.h"
 #include "window/Window.h"
 // physics_destruction_graphics.cpp
@@ -2690,7 +2780,75 @@ TEST_CASE("physics_destruction_graphics.staleWorldRejectsDraw") {
     REQUIRE(!instance->hasLiveWorld());
     auto drawn = renderer.draw(nullptr);
     REQUIRE(!drawn.ok());
+    instance.reset();
+    CHECK(renderer.getInstance() == nullptr);
+    auto prepared = renderer.prepareInstance(nullptr);
+    REQUIRE(!prepared.ok());
+    REQUIRE(prepared.error() != nullptr);
+    CHECK(prepared.error()->code() == eve::DiagnosticCode::StaleHandle);
 }
+
+TEST_CASE("physics_destruction_graphics.rendererFactoryProjectsOwnedInstance") {
+    World3D world(0.f, 0.f, 0.f, true);
+    auto    asset    = GeometryCollectionAsset::makeWeldedBoxesFixture(1.f).expect("welded boxes asset");
+    auto    instance = GeometryCollectionInstance::create(world, asset, 0.f, 0.f, 0.f).expect("collection");
+    ssq::VM vm(1024);
+    auto    table = vm.addTable("eve");
+    eve::physics::Destruction::expose(table);
+    eve::physics::DestructionFx::expose(table);
+    vm.addFunc("borrowCollection", [&] { return instance.get(); });
+    vm.addFunc("discardCollection", [&] { instance.reset(); });
+    vm.addFunc("hasNativeReleaseHook", [](const ssq::Object& object) {
+        const auto raw = object.getHandle();
+        sq_pushobject(raw, object.getRaw());
+        const auto releaseHook = sq_getreleasehook(raw, -1);
+        sq_pop(raw, 1);
+        return releaseHook != nullptr;
+    });
+    vm.run(vm.compileSource(R"(
+        local fx = eve.DestructionFx();
+        assert(!fx.createRenderer(null).ok);
+        assert(!fx.createRenderer(fx).ok);
+        local created = fx.createRenderer(borrowCollection());
+        assert(created.ok && hasNativeReleaseHook(created.value));
+        assert(created.value.getInstance() != null);
+        discardCollection();
+        assert(created.value.getInstance() == null);
+        created = null;
+        collectgarbage();
+    )"));
+    REQUIRE(instance == nullptr);
+}
+
+#if !defined(EVENGINE_WEBGPU)
+TEST_CASE("physics_destruction_graphics.preparedRendererSurvivesGraphicsRetirement") {
+    World3D world(0.f, 0.f, 0.f, true);
+    auto    asset = GeometryCollectionAsset::makeWeldedBoxesFixture(1.f).expect("welded boxes asset");
+    eve::physics::destruction_cook::AssemblyFractureSettings recipe;
+    REQUIRE(recipe.setGroupPolicy(0, {1, 20.f, 20.f}).ok());
+    auto cooked   = eve::physics::destruction_cook::cookVoronoiAssembly(asset, recipe).expect("cooked fragments");
+    auto instance = GeometryCollectionInstance::createFractured(world, cooked.collection, cooked.geometry, 0, 0, 0)
+                        .expect("geometry instance");
+    eve::physics::CollapseAnimation animation;
+    REQUIRE(animation.capture(*instance, 0).ok());
+    auto renderer = std::make_unique<GeometryCollectionRenderer>(instance.get());
+    {
+        eve::graphics::vulkan::Graphics graphics;
+        graphics.initHeadless(16, 16);
+        REQUIRE(renderer->prepareAnimation(animation, &graphics).ok());
+        REQUIRE(renderer->submitAnimation(animation, 0.f, 0.f, 0.f, 0.f).ok());
+    }
+    auto stale = renderer->submitAnimation(animation, 0.f, 0.f, 0.f, 0.f);
+    REQUIRE(!stale.ok());
+    REQUIRE(stale.error()->code() == eve::DiagnosticCode::PreconditionViolation);
+
+    eve::graphics::vulkan::Graphics replacement;
+    replacement.initHeadless(16, 16);
+    REQUIRE(renderer->prepareAnimation(animation, &replacement).ok());
+    REQUIRE(renderer->submitAnimation(animation, 0.f, 0.f, 0.f, 0.f).ok());
+    renderer.reset();
+}
+#endif
 }  // namespace test_physics_destruction_graphics
 
 // Contract section: physics editor boot
@@ -2842,6 +3000,10 @@ TEST_CASE("pixelworld_editor_material_draft_is_transactional_and_codec_canonical
 
     auto decoded = PixelWorldCatalogPanel::create(beforeFailure).expect("decode panel document");
     CHECK_EQ(decoded.draft().fingerprint(), panel.draft().fingerprint());
+    const auto loaded = panel.loadDocument(beforeFailure).expect("reload canonical catalog");
+    CHECK_EQ(loaded.revisionBefore, initialRevision + 1);
+    CHECK_EQ(loaded.revisionAfter, initialRevision + 2);
+    CHECK_EQ(loaded.fingerprint, decoded.draft().fingerprint());
     CHECK(!panel.loadDocument("{broken").ok());
     CHECK_EQ(panel.document().expect("document after malformed load"), beforeFailure);
 }
@@ -2905,6 +3067,22 @@ TEST_CASE("pixelworld_editor_mounts_a_live_panel_and_reconciles_callback_edits")
     CHECK(panel.isOpen());
     auto host = eve::ui::UIHost::resolve(hostHandle);
     REQUIRE(host.has_value());
+    const auto filter = host->get().findById("material-filter");
+    REQUIRE(filter.has_value());
+    REQUIRE(filter->get().handlerText > 0);
+    const auto textChanged = host->get().tree()->textHandlers[filter->get().handlerText - 1];
+    REQUIRE(bool(textChanged));
+    const auto beforeFiltering = panel.revision();
+    textChanged("STONE");
+    REQUIRE(host->get().findById("material/1").has_value());
+    REQUIRE(!host->get().findById("material/0").has_value());
+    CHECK_EQ(panel.revision(), beforeFiltering);
+    const auto filteredField = host->get().findById("material-filter");
+    REQUIRE(filteredField.has_value());
+    CHECK_EQ(filteredField->get().valueText, std::string("STONE"));
+    textChanged("");
+    REQUIRE(host->get().findById("material/0").has_value());
+
     auto stone = host->get().findById("material/1");
     REQUIRE(stone.has_value());
     const auto handler = stone->get().handlerClick;
@@ -2918,6 +3096,111 @@ TEST_CASE("pixelworld_editor_mounts_a_live_panel_and_reconciles_callback_edits")
     panel.close();
     CHECK(!panel.isOpen());
     panel.open().expect("reopen catalog panel");
+    CHECK(panel.isOpen());
+}
+
+TEST_CASE("pixelworld_editor_old_callbacks_resolve_rules_by_id") {
+    auto panel = PixelWorldCatalogPanel::builtIn();
+    REQUIRE(!panel.draft().reactions().empty());
+    auto reaction     = panel.draft().reactions().front();
+    reaction.id       = "captured-reaction";
+    reaction.priority = 10000;
+    panel.addReaction(reaction).expect("add selected reaction");
+    auto  tree     = panel.buildWidgetTree();
+    auto* repeated = findWidget(tree, "reaction-heat");
+    auto* remove   = findWidget(tree, "reaction-delete");
+    auto* choose   = findWidget(tree, "reaction-select");
+    REQUIRE(repeated && repeated->onTextChange);
+    REQUIRE(remove && remove->onClick);
+    REQUIRE(choose && choose->onValue);
+
+    REQUIRE_EQ(*panel.selectedReactionIndex(), std::size_t(0));
+    reaction.priority = -10000;
+    panel.replaceReaction(0, reaction).expect("reorder the selected reaction");
+    REQUIRE(panel.selectedReactionIndex().has_value());
+    REQUIRE(*panel.selectedReactionIndex() > 0);
+    panel.selectReaction(0).expect("select an unrelated reaction");
+    choose->onValue(0.f);
+    REQUIRE(panel.selectedReactionIndex().has_value());
+    CHECK_EQ(panel.draft().reactions()[*panel.selectedReactionIndex()].id, reaction.id);
+    const auto firstHeat = panel.draft().reactions().front().heatDelta;
+    repeated->onTextChange("153");
+    CHECK_EQ(panel.draft().reactions()[*panel.selectedReactionIndex()].heatDelta, std::int16_t(153));
+    CHECK_EQ(panel.draft().reactions().front().heatDelta, firstHeat);
+    remove->onClick();
+    const auto deletedRevision = panel.revision();
+    repeated->onTextChange("154");
+    CHECK_EQ(panel.revision(), deletedRevision);
+    CHECK(panel.statusText().find("removed") != std::string::npos);
+
+    REQUIRE(!panel.draft().phaseRules().empty());
+    auto phase     = panel.draft().phaseRules().front();
+    phase.id       = "captured-phase";
+    phase.priority = 10000;
+    panel.addPhase(phase).expect("add selected phase");
+    auto  oldPhaseTree   = panel.buildWidgetTree();
+    auto* rename         = findWidget(oldPhaseTree, "phase-id");
+    auto* removeOldPhase = findWidget(oldPhaseTree, "phase-delete");
+    REQUIRE(rename && rename->onTextChange);
+    REQUIRE(removeOldPhase && removeOldPhase->onClick);
+    phase.priority = -10000;
+    panel.replacePhase(0, phase).expect("reorder the selected phase");
+    rename->onTextChange("renamed-phase");
+    REQUIRE(panel.selectedPhaseIndex().has_value());
+    CHECK_EQ(panel.draft().phaseRules()[*panel.selectedPhaseIndex()].id, std::string("renamed-phase"));
+    const auto renameRevision = panel.revision();
+    removeOldPhase->onClick();
+    CHECK_EQ(panel.revision(), renameRevision);
+}
+
+TEST_CASE("pixelworld_editor_retires_hosts_on_move_and_panel_destruction") {
+    ecs::Table            table;
+    ecs::ScopedTable      current(table);
+    eve::ui::UIHostHandle transferred;
+    {
+        auto       receiver = PixelWorldCatalogPanel::builtIn();
+        const auto retired  = receiver.open().expect("open receiver host");
+        auto       sender   = PixelWorldCatalogPanel::builtIn();
+        {
+            ecs::ScopedDefer deferred;
+            transferred = sender.open().expect("open deferred sender host");
+        }
+        REQUIRE(eve::ui::UIHost::resolve(transferred).has_value());
+        receiver = std::move(sender);
+        CHECK(!eve::ui::UIHost::resolve(retired).has_value());
+        CHECK(sender.host().table == nullptr);
+        CHECK(receiver.isOpen());
+        auto active = eve::ui::UIHost::resolve(transferred);
+        REQUIRE(active.has_value());
+        auto stone = active->get().findById("material/1");
+        REQUIRE(stone.has_value());
+        REQUIRE(stone->get().handlerClick > 0);
+        const auto click = active->get().tree()->clickHandlers[stone->get().handlerClick - 1];
+        click();
+        CHECK_EQ(receiver.selectedMaterialIndex(), std::size_t(1));
+    }
+    CHECK(!eve::ui::UIHost::resolve(transferred).has_value());
+}
+
+TEST_CASE("pixelworld_editor_survives_deleted_and_recreated_ui_table") {
+    std::optional<ecs::Table>             table(std::in_place);
+    std::optional<PixelWorldCatalogPanel> previous;
+    previous.emplace(PixelWorldCatalogPanel::builtIn());
+    {
+        ecs::ScopedTable current(*table);
+        previous->open().expect("open host in original table");
+        CHECK(previous->isOpen());
+    }
+    table.reset();
+    CHECK(!previous->isOpen());
+    CHECK(previous->host().table == nullptr);
+
+    table.emplace();
+    ecs::ScopedTable current(*table);
+    auto             panel   = PixelWorldCatalogPanel::builtIn();
+    const auto       newHost = panel.open().expect("open host in reconstructed table");
+    previous.reset();
+    REQUIRE(eve::ui::UIHost::resolve(newHost).has_value());
     CHECK(panel.isOpen());
 }
 

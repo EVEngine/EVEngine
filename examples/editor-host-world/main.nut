@@ -1,5 +1,5 @@
 // Multi-domain EditorHost with a visible status view of the real mount state.
-// Domains advertise EditorPackage; Host autoMount + attachEditor completes MCP.
+// Domains advertise EditorPackage; Host autoMount + exportMcp completes MCP.
 
 persist hostWorld = {
     editor = null,
@@ -11,30 +11,29 @@ persist hostWorld = {
 
 function boot() {
     if (hostWorld.editor != null) return;
-    hostWorld.editor = eve.Editor();
-    hostWorld.action = eve.ActionEditorModule();
-    hostWorld.voxel = eve.VoxelEditorModule();
-    hostWorld.host = hostWorld.editor.newHost("world", "World Host");
-    local mounted = hostWorld.host.autoMount();
+    local editor = eve.Editor();
+    local action = eve.ActionEditorModule();
+    local voxel = eve.VoxelEditorModule();
+    local host = editor.newHost("world", "World Host");
+    local mounted = host.autoMount();
     if (mounted < 0) throw "EditorHost package mount failed";
-    if (!hostWorld.host.exportMcp()) throw "EditorHost MCP export failed";
-    // Prefer eve.mcp.attachEditor when DevTools is present; exportMcp is equivalent.
-    if ("mcp" in eve && "attachEditor" in eve.mcp) eve.mcp.attachEditor(hostWorld.host);
-    hostWorld.status = "Mounted packages: " + mounted + " | Panels: " + hostWorld.host.getPanelCount();
+    if (!host.exportMcp()) throw "EditorHost MCP export failed";
+    local status = "Mounted packages: " + mounted + " | Panels: " + host.getPanelCount();
     ui.beginBuild();
     ui.beginWindow("EditorHost / World", "root");
     ui.text("Native editor package composition", "title");
     ui.separator("sep");
-    ui.text(hostWorld.status, "status");
-    ui.text("Action package: " + (hostWorld.host.isMounted("action_editor") ? "mounted" : "not mounted"), "action");
-    ui.text("Voxel package: " + (hostWorld.host.isMounted("voxel_editor") ? "mounted" : "not mounted"), "voxel");
+    ui.text(status, "status");
+    ui.text("Action package: " + (host.isMounted("action_editor") ? "mounted" : "not mounted"), "action");
+    ui.text("Voxel package: " + (host.isMounted("voxel_editor") ? "mounted" : "not mounted"), "voxel");
     ui.text("MCP scope: world. Domain panels are UI-neutral descriptors.", "scope");
     ui.end();
-    ui.mountBuildAs("world-status");
-    ui.select("world-status");
+    if (!ui.mountBuildAs("world-status")) throw "World status window mount failed";
+    if (!ui.select("world-status")) throw "World status window selection failed";
     ui.setHostOverlay(true);
     ui.setHostPos(24.0, 24.0, 0.0, 0.0);
     ui.setHostSize(760.0, 260.0);
+    hostWorld = { editor = editor, host = host, action = action, voxel = voxel, status = status };
 }
 
 function eve_init() {

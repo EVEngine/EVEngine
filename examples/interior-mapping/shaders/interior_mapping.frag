@@ -24,10 +24,6 @@ layout(set = 0, binding = 0, std140) uniform Frame {
 layout(set = 0, binding = 1) uniform sampler2D albedoSampler;
 layout(push_constant) uniform Externals { float data[32]; } pc;
 
-// Facade layout matches main.nut (WIN_X=6, WIN_Y=4, 1 world unit per window).
-const float kWinX = 6.0;
-const float kWinY = 4.0;
-
 float hash21(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
     p += dot(p, p + 45.32);
@@ -126,15 +122,16 @@ void main() {
     if (randomRoom > 0.5)
         roomIndex = floor(hash22(tileIndex + randomSeed * 7.31) * atlasSize);
 
-    // World XY of this window's center (mesh: UV0→(-kWinX/2,-kWinY/2), 1 unit/window).
-    vec2 winCenterWS = tileIndex + 0.5 - vec2(kWinX, kWinY) * 0.5;
+    // The facade has one world unit per UV tile. Derive the translated window
+    // center from the surface position to keep the room aligned with the mesh.
+    vec2 winCenterWS = vWorldPos.xy - (localUV - 0.5);
 
     // Camera in room space: XY relative to window center (window spans [-1,1]),
     // Z so facade world z=0 maps to room z=+1 (window plane).
     vec3 camRoom;
     // Scale so window half-extent (0.5 world) maps to room 1.0.
     camRoom.xy = (vCameraPos.xy - winCenterWS) * 2.0;
-    camRoom.z = vCameraPos.z + 1.0;
+    camRoom.z = vCameraPos.z - vWorldPos.z + 1.0;
 
     vec3 rayPos = vec3(localUV * 2.0 - 1.0, 0.999);
     vec3 rayDir = rayPos - camRoom; // camera → surface (Joost)

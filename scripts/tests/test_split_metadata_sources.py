@@ -12,9 +12,34 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_bindings  # noqa: E402
 import check_module_manifest  # noqa: E402
+import profile_matrix  # noqa: E402
+from unittest.mock import patch
 
 
 class SplitMetadataSourceTests(unittest.TestCase):
+    def test_manifest_and_profile_share_comment_and_block_boundaries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "manifest.cmake"
+            path.write_text(
+                '# L2\neve_declare_module(NAME fixture # NAME wrong CORE )\n'
+                ' LAYER 2 DEPS common GROUP "3d" # ignored (\n)\n', encoding="utf-8")
+            declaration, = check_module_manifest.parse_manifest(path)
+            block, line, section = next(check_module_manifest.module_blocks(path))
+            contract = profile_matrix._parse_contract(block)
+            self.assertEqual((declaration.name, contract.name), ("fixture", "fixture"))
+            self.assertFalse(declaration.core)
+            self.assertFalse(contract.core)
+            self.assertEqual((line, section), (2, (2,)))
+            self.assertEqual(contract.deps, ("common",))
+            self.assertEqual(contract.groups, ("3d",))
+            path.write_text('eve_declare_module(NAME incomplete\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unterminated"):
+                check_module_manifest.parse_manifest(path)
+
+    def test_explicit_empty_contract_set_does_not_reload_repository(self):
+        with patch.object(profile_matrix, "contracts", side_effect=AssertionError("unexpected reload")):
+            self.assertEqual(profile_matrix.resolve("3d", []), ([], []))
+
     def test_manifest_fragments_follow_entrypoint_include_order(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

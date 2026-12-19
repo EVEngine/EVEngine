@@ -73,8 +73,13 @@ def capture(eve, folder, output, port):
                 stream.close()
             if connection:
                 connection.close()
-            process.terminate()
-            process.wait(timeout=10)
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=10)
 
 
 def cube_interior_changes(enabled, disabled):
@@ -98,6 +103,8 @@ def cube_interior_changes(enabled, disabled):
         on = image.convert("RGB")
     with Image.open(disabled) as image:
         off = image.convert("RGB")
+    if on.size != off.size:
+        raise RuntimeError(f"Cube comparison size mismatch: {on.size} vs {off.size}")
     width, height = on.size
     tangent = math.tan(math.radians(38.0) / 2)
     points = []

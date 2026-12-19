@@ -27,7 +27,7 @@ TEST_CASE("climbing.contactPresentation.fixedStepBlendReleasesAndRejectsAtomical
     const auto source = buffer.str();
     // Execute the production functions without loading graphics or assets.
     const auto clampBegin = source.find("function clampf(");
-    const auto clampEnd   = source.find("function edgePressed(", clampBegin);
+    const auto clampEnd   = source.find("function keyEither(", clampBegin);
     const auto begin      = source.find("function emptyContactBlend(");
     const auto end        = source.find("function configureContactPose(", begin);
     REQUIRE(clampBegin != std::string::npos);

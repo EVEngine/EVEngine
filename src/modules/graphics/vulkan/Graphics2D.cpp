@@ -564,7 +564,9 @@ void Graphics::setCanvas(Canvas *canvas) {
     bool hasSolid = false;
     for (const auto &sb : solidBatches)
         if (!sb.batch.empty()) hasSolid = true;
-    if (hasSolid || !texturedBatches.empty() || !litBatches.empty()) flushBatch();
+    const auto *offscreen = dynamic_cast<const OffscreenCanvas *>(activeCanvas);
+    if ((offscreen && offscreen->isClearPending()) || hasSolid || !texturedBatches.empty() || !litBatches.empty())
+        flushBatch();
     if (next && sceneColorPassOpen) {
         endSceneColorRenderPass();
         queueSceneColorResolve();
@@ -1453,21 +1455,7 @@ void Graphics::flushToSwapchain() {
         }
     };
     auto swapchainSolidPipe = [&](BlendMode mode) -> vk::Pipeline {
-        if (presentComposeActive_) {
-            switch (mode) {
-                case BlendMode::Additive:
-                    return hdrOffscreenAdditiveSolidPipeline;
-                case BlendMode::Premultiplied:
-                    return hdrOffscreenPremultipliedSolidPipeline;
-                case BlendMode::Multiply:
-                    return hdrOffscreenMultiplySolidPipeline;
-                case BlendMode::Alpha:
-                    return hdrOffscreenSolidAlphaPipeline;
-                case BlendMode::Opaque:
-                default:
-                    return hdrOffscreenSolidPipeline;
-            }
-        }
+        if (presentComposeActive_) return offscreenSolidPipelineFor(mode, true);
         switch (mode) {
             case BlendMode::Additive:
                 return additiveSolidPipeline;

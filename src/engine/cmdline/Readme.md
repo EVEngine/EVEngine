@@ -12,6 +12,11 @@ Cmdline
 
 其中核心是执行、测试、创建、打包
 
+`eve zip` 输出 ZIP32，不支持 ZIP64：条目数最多 65,534，名称最长 65,535 字节，
+单项尺寸和总归档偏移必须小于 4 GiB。目录遍历、文件读取、压缩或输出失败会使命令失败，
+不会把无法读取的源文件静默漏掉后报告成功。直接 `zip` 失败时可能留下未完成的输出文件；
+只有成功返回的归档可供使用。`package` 的候选验证与目录发布规则见下文。
+
 执行逻辑(目录)：
 1. 创建脚本VM
 2. 查看当前文件夹下是否有启动脚本 boot.nut
@@ -52,7 +57,7 @@ Cmdline
 加 `-d` 为 debug。完全基于打包好的 SDK，不依赖源码、Makefile、cmake 或 NDK：
 SDK 自带 android 的 APK 工程模板（`platform/apk`）、预编译 native 库
 （`lib/*.so`）和演示游戏壳（`platform/game-shell`）。
-流程：复制模板到输出目录（`-o`，默认 `<游戏目录>/build/eve-android`）→ 注入
+流程：复制模板到输出目录（`-o`，默认 `<当前工作目录>/build/eve-android`）→ 注入
 游戏资源 → 拷入 .so → 写 `local.properties`（sdk.dir）→ 调用 Gradle
 assembleRelease/assembleDebug 产出 APK。SDK 根目录按 `--sdk <dir>`、
 `$EVENGINE_SDK`、`<sdk>/bin` 下的 eve 可执行文件位置依次查找。
@@ -68,6 +73,17 @@ assembleRelease/assembleDebug 产出 APK。SDK 根目录按 `--sdk <dir>`、
    platforms;android-34、build-tools;34.0.0、Gradle 8.5 以及 JDK 17（Temurin），
    默认安装到 `%LOCALAPPDATA%/Android/Sdk`（可用 `EVENGINE_ANDROID_SDK` 或
    `ANDROID_HOME` 覆盖）。
+
+EVEngine SDK 安装在 `<安装根>/<platform>.install-lock` 内下载和解压，保证候选与目标
+在同一文件系统。该目录同时作为每平台的安装者互斥锁；已有锁时不会清理它，也不会开始下载。
+校验通过后，旧 SDK 先重命名为锁目录内的 `previous`，再将候选重命名到目标。
+发布失败会恢复旧 SDK；恢复也失败时保留整个锁目录并返回旧 SDK 的恢复路径。
+普通下载、校验和解压失败不改变已有 SDK。
+
+这是带失败恢复的目录发布，不是断电原子替换：两次重命名之间目标路径会短暂缺席。
+安装锁只协调安装者，不锁定其他读取者，安装期间需停止使用目标 SDK。
+进程中断后应先检查锁目录及目标：若目标缺失而 `previous` 存在，应将它恢复到目标；
+确认现有 SDK 或恢复副本完整后，才移除锁目录重试。不要直接删除含 `previous` 的锁目录。
 
 完成后 `eve build android` 即可直接构建 APK，不需要源码 / Makefile /
 Android Studio / NDK / 任何系统工具。环境变量持久化文件为
@@ -102,3 +118,5 @@ frame count. Readers ignore unknown keys and reject unsupported versions; versio
 1 has no earlier format to migrate. These hashes identify contents, not signatures.
 Thirty frames are startup smoke acceptance; project-specific gameplay acceptance
 remains additional verification.
+
+Android build 输出不得等于或包含游戏源目录，也不得与 EVEngine SDK、Android SDK、JDK、Gradle 目录重叠（解析符号链接/junction 后检查）。允许输出位于游戏内，但复制游戏时排除该输出子树。路径和 SDK 模板/库预检失败保留原输出；开始组装后失败可能留下部分工程。调用者应保证构建期间输入和输出无并发修改。复制、配置写入、Gradle 失败或没有非空 APK 均返回非零状态。

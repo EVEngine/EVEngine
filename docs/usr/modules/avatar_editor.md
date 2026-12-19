@@ -11,15 +11,17 @@
 
 ## 任务二：预览、提交与清理
 
-第二个任务是换装/表达式预览：保持骨架、附件和材质引用有效，预览修改不覆盖角色运行时的权威状态。撤销恢复文档，再重建投影；退出先解绑角色预览，再释放对应 Avatar/Skeleton。
+预览按层排序，使用文档里的位置、大小和颜色绘制矩形。选中状态由对象类别和 ID 共同决定。选择条目不改文档版本；成功编辑或撤销、重做会重建矩形。历史操作删除当前选中条目时清除选中；失败操作保留现有文档和预览。
 
-编辑文档、撤销命令、运行时投影分别有自己的 owner；持久化保存文档版本与逻辑 ID，
-不保存临时指针或本次进程的 handle。未知字段及迁移策略沿所属文档 schema，
-加载失败保留旧可见版本。编辑器 provider 需在其依赖还存活时注销。
+编辑器预览独立于游戏角色。脚本通过自己的 VM 持有编辑器实例。保存的是版本化文档与逻辑 ID，加载失败保留旧版本。
+
+## 模块接口
+
+Avatar 编辑器借用 Editor 的命令注册能力，并发布 Avatar 自动化目标工厂。命令清理只撤回由本实例在原注册器安装的条目；注册失败也会清理本次已安装的命令。脚本入口为 `eve.AvatarEditorModule().create(id)`，由 VM 持有编辑器。自动化通过 Editor 现有协议访问文档目标。本模块不创建角色 ECS 实体、不保存跨域 Link，也不广播事件。编辑、选择和预览在编辑器线程执行。
 
 ## 核对证据
 
-实现：[avatar_editor.cpp](../../../src/modules/avatar/editor/avatar_editor.cpp)。流程与边界测试：[editor_avatar_document_script.cpp](../../../test/editor_avatar_document_script.cpp)。
+实现：[avatar_editor.cpp](../../../src/modules/avatar/editor/avatar_editor.cpp)。流程与边界测试：[gameplay_composition_graphics_editor_tests.cpp](../../../test/integration/gameplay-composition/gameplay_composition_graphics_editor_tests.cpp)。
 先看测试中的 fixture/资源条件，再移植到游戏；没有脚本方法的 C++ 契约不自动可调用。
 
 补充入口见 [绑定参考](avatar_editor/api-reference.md)；通用工作区与撤销见 [Editor](editor.md)。

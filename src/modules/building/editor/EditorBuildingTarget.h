@@ -53,8 +53,9 @@ struct BuildingEdgeCurveToolSelection {
  * @brief EditorSession tool that turns one curve-handle drag into one authority transaction.
  *
  * @ownership Borrows viewport and authority; both must outlive the tool or be explicitly cleared.
- * The selected BuildingPlacementTarget is borrowed only during EditorSession callbacks. Preview
- * state is tool-owned and never mutates the target until pointer-up authority commit succeeds.
+ * The selected BuildingPlacementTarget must remain bound in the originating EditorSession for the
+ * gesture. A changed or expired binding cancels the gesture before further edits. Preview state
+ * is tool-owned and never mutates the target until pointer-up authority commit succeeds.
  * @thread Editor/viewport thread only.
  */
 class EVENGINE_API_EDITORS BuildingEdgeCurveTool final : public IEditorTool {
@@ -103,8 +104,9 @@ private:
     void recordFailure(const editing::Status& status,
                        const std::vector<editing::Diagnostic>& diagnostics);
     void recordPreview(building_editing::BuildingEdgeCurveDragPreview preview);
+    [[nodiscard]] editing::Result<void> updatePreview(EditorContext& context, const EditorPointerEvent& event);
     ToolResponse begin(EditorContext& context, const EditorPointerEvent& event);
-    ToolResponse move(const EditorPointerEvent& event);
+    ToolResponse                        move(EditorContext& context, const EditorPointerEvent& event);
     ToolResponse finish(EditorContext& context, const EditorPointerEvent& event);
 
     ToolDescriptor descriptor_{"building.edge-curve", "Edit Building Curve", {}};
@@ -117,5 +119,6 @@ private:
     editing::Status lastStatus_ = editing::Status::NotFound;
     std::vector<editing::Diagnostic> diagnostics_;
     std::uint64_t transactionSequence_ = 0;
+    std::uint64_t                                                   dragBindingEpoch_    = 0;
 };
 }

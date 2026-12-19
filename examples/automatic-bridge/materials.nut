@@ -24,9 +24,9 @@ function bridgeMaterial(name) {
         local params = bridgeRequire(procgen.newParams(), "material parameters");
         bridgeRequire(params.setSeed(37), "material seed");
         bridgeRequire(params.setSize(256, 256), "material resolution");
-        params.setInt("colors", 64);
-        params.setFloat("scale", name == "water" ? 3.0 : 1.0);
-        params.setFloat("normalStrength", name == "water" ? 5.0 : 0.8);
+        bridgeRequire(params.setInt("colors", 64), "material palette size");
+        bridgeRequire(params.setFloat("scale", name == "water" ? 3.0 : 1.0), "material scale");
+        bridgeRequire(params.setFloat("normalStrength", name == "water" ? 5.0 : 0.8), "material normal strength");
         local generated = bridgeRequire(procgen.generatePbrMaterial(recipe, params), "generate " + recipe);
         local albedo = generated.getAlbedo();
         if (name == "concrete" || name == "limestone" || name == "water" || name == "gravel") {

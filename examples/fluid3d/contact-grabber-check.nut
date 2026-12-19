@@ -24,8 +24,8 @@ local moved = checked(solver.updateGrabbedParticles(92, 0.3, 0.7, 0.0,
 if (moved != 1) throw "contact grabber did not update particle";
 checked(solver.step(1.0 / 120.0, 1));
 local held = checked(solver.snapshot()).particles[0];
-if (abs(held.position[0] - before[0] - 0.3) > 0.000001 ||
-    abs(held.position[1] - before[1] - 0.2) > 0.000001)
+if (fabs(held.position[0] - before[0] - 0.3) > 0.000001 ||
+    fabs(held.position[1] - before[1] - 0.2) > 0.000001)
     throw "contact grabber local pose was not preserved";
 if (checked(solver.releaseGrabbedParticles(92)) != 1) throw "contact grabber release mismatch";
 ::contactGrabberPass <- true;

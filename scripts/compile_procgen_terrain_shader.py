@@ -1,10 +1,13 @@
 """Compile/embed the portable terrain material shaders."""
 
+from pathlib import Path
 import shutil
 import subprocess
 
 import utf8_stdio
-from compile_graphics_water_shaders import ROOT, spv_to_inc
+from spirv_embed import spv_to_inc
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 SHADER = ROOT / "src" / "modules" / "procgen" / "shaders" / "terrain_material.frag"

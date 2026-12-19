@@ -25,7 +25,6 @@ local transitionParticleEmitter=null;
 local surfaceVfxEmitter=null;
 local groundParticleEmitter=null;
 local horizonEntity=null;
-local triggerWorld=null;
 local disableTriggerState=null;
 local originShiftedParticles=0;
 local terrainGravityActivated=false;
@@ -33,13 +32,14 @@ local followWaterApplied=false;
 local seconds=0.0;
 
 function retain(v){if(v==null)throw "pcg-underwater: null resource";retained.append(v);return v;}
-function requireResult(r,name){if(!r.ok)throw "pcg-underwater: "+name+" failed";return r.value;}
+function requireResult(r,name){if(!r.ok)throw "pcg-underwater: "+name+": "+r.status.summary;return r.value;}
 function object(mesh,x,y,z,sx,sy,sz,r,g,b){
     local e=retain(eve.Renderable3D());e.setMesh(mesh);e.setPosition(x,y,z);e.setScale(sx,sy,sz);
     e.setTint(r,g,b,1.0);e.setRoughness(0.82);e.setCastShadow(true);return e;
 }
 function buildCausticCookie(){
-    causticTexture=retain(gfx.newTextureFromFile("caustic-cookie.png"));
+    local cookie=eve.Image().newImageDataFromFile("caustic-cookie.png");
+    causticTexture=retain(gfx.newTexture(cookie,false,false));
 }
 function setupUnderwaterAudio(){
     local sound=retain(eve.Sound());local audio=retain(eve.Audio());
@@ -57,7 +57,6 @@ function setupUnderwaterAudio(){
         throw "pcg-underwater: ambience source mismatch";
 }
 function setupUnderwaterVisualLifecycle(){
-    particleModule=retain(eve.Particles());
     underwaterParticleEmitter=retain(particleModule.newEmitter(256));
     underwaterParticleEmitter.setPosition(480.0,520.0);underwaterParticleEmitter.setEmissionArea("rectangle",400.0,35.0);
     underwaterParticleEmitter.setEmissionRate(18.0);underwaterParticleEmitter.setParticleLifetime(2.0,4.5);
@@ -66,6 +65,7 @@ function setupUnderwaterVisualLifecycle(){
     underwaterParticleEmitter.setColorStart(0.55,0.88,1.0,0.55);underwaterParticleEmitter.setColorEnd(0.35,0.72,1.0,0.0);
     transitionParticleEmitter=retain(particleModule.newEmitter(96));
     transitionParticleEmitter.setPosition(480.0,320.0);transitionParticleEmitter.setEmissionRate(90.0);
+    transitionParticleEmitter.setLooping(false);
     transitionParticleEmitter.setEmitterLifetime(0.35);transitionParticleEmitter.setParticleLifetime(0.25,0.7);
     transitionParticleEmitter.setSpeed(45.0,110.0);transitionParticleEmitter.setSpread(6.283);
     transitionParticleEmitter.setParticleSize(5.0,5.0);transitionParticleEmitter.setColorStart(0.65,0.92,1.0,0.7);
@@ -86,17 +86,17 @@ function setupUnderwaterVisualLifecycle(){
         throw "pcg-underwater: visual lifecycle mismatch";
 }
 function verifyDisableTriggerLifecycle(){
-    local groundParticles=retain(eve.Particles());groundParticleEmitter=retain(groundParticles.newEmitter(64));
+    groundParticleEmitter=retain(particleModule.newEmitter(64));
     groundParticleEmitter.stop();
     groundParticleEmitter.setSimulationSpace("world");groundParticleEmitter.setPosition(1200.0,0.0);
     groundParticleEmitter.emit(2);
     originShiftedParticles=requireResult(eve.shiftWorldSpaceParticles(groundParticleEmitter,1000.0,0.0),"particle origin shift");
     if(originShiftedParticles!=2||!groundParticleEmitter.isStopped())throw "pcg-underwater: particle origin shift mismatch";
-    local physics=retain(eve.Physics());triggerWorld=retain(physics.newWorld3D(0.0,0.0,0.0,false));
+    local triggerWorld=physics.newWorld3D(0.0,0.0,0.0,false);
     local zone=triggerWorld.newBody("static",0.0,0.0,0.0);local sensor=zone.newBoxShape(4.0,4.0,4.0,1.0,0.5,0.0);
     sensor.setTag(8101);sensor.setSensor(true);
     local visitor=triggerWorld.newBody("dynamic",0.0,0.0,0.0);local visitorShape=visitor.newSphereShape(0.5,1.0,0.5,0.0);
-    local gravityWait=retain(eve.TerrainLoadGravityState());
+    local gravityWait=eve.TerrainLoadGravityState();
     requireResult(eve.beginTerrainLoadGravity(gravityWait,visitor,true),"terrain gravity begin");
     if(visitor.getGravityScale()!=0.0)throw "pcg-underwater: terrain wait did not suppress gravity";
     requireResult(eve.advanceTerrainLoadGravity(gravityWait,visitor,false,0.5,2.0),"terrain gravity wait");
@@ -119,9 +119,11 @@ function verifyDisableTriggerLifecycle(){
     requireResult(eve.applyGroundParticleCulling(groundParticleEmitter,8102,event.visitorTag,false,true),"ground particle exit");
     if(!groundParticleEmitter.isStopped())throw "pcg-underwater: ground particles did not stop";
     if(!disableTriggerState.effectsEnabled)throw "pcg-underwater: disable trigger did not restore effects";
+    triggerWorld.destroy();
 }
 
 eve_init=function(){
+    particleModule=eve.Particles();
     verifyDisableTriggerLifecycle();
     buildCausticCookie();
     gfx.setBackgroundColor(0.015,0.06,0.10,1.0);
@@ -198,10 +200,11 @@ eve_init=function(){
     print("PCG_UNDERWATER_READY depth="+underwaterOutput.depth01+" caustic="+underwaterOutput.causticFrame+" fog="+underwaterOutput.getFogB()+" transition="+underwaterOutput.transitionWeight+" audio=looping particles=active surfaceVfx=paused trigger=restored groundParticles=culled originParticles="+originShiftedParticles+" terrainGravity=activated followWater=applied material=mainLight horizon=visible\n");
 };
 
-eve_update=function(dt){seconds+=dt;water.update(dt);fog.setTime(seconds);};
+eve_update=function(dt){seconds+=dt;water.update(dt);fog.setTime(seconds);particleModule.update(dt);};
 eve_render=function(){
     gfx.clear();gfx.render3D();
     local depth=gfx.getRenderControl().getGBuffer().getDepthTexture();
     if(underwaterOutput.caustics)requireResult(fog.projectDirectionalCookie(gfx,depth,causticTexture,underwaterOutput.causticSize,0.85),"caustic projector");
     fog.applyFog(gfx,depth);
+    particleModule.render(gfx);
 };

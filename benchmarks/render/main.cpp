@@ -18,6 +18,7 @@
 #endif
 
 #if defined(EVENGINE_BENCH_PARTICLES)
+#include "graphics/GpuParticles.h"
 #include "particles/ParticleEmitter.h"
 #include "particles/ParticleSystem.h"
 #include "particles/Particles.h"
@@ -30,6 +31,7 @@
 #include <stdexcept>
 
 #include <algorithm>
+#include <charconv>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -38,6 +40,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <map>
 #include <memory>
 #include <string>
@@ -58,18 +61,14 @@ using eve::graphics::RenderSystem;
 using eve::graphics::RenderSystem3D;
 using eve::graphics::Texture;
 
-std::size_t parsePositive(char *text, std::size_t fallback) {
+std::size_t parsePositive(const char *text, std::size_t fallback, std::size_t maximum, const char *name) {
     if (text == nullptr) return fallback;
-    char *end = nullptr;
-    const unsigned long long value = std::strtoull(text, &end, 10);
-    return end != text && *end == '\0' && value > 0 ? std::size_t(value) : fallback;
-}
-
-int parseEnvFrames(int fallback) {
-    const char *env = std::getenv("EVENGINE_PERF_FRAMES");
-    if (!env || !env[0]) return fallback;
-    const int n = std::atoi(env);
-    return n > 8 ? n : 8;
+    std::size_t value  = 0;
+    const char *end    = text + std::strlen(text);
+    const auto  parsed = std::from_chars(text, end, value);
+    if (parsed.ec != std::errc{} || parsed.ptr != end || value == 0 || value > maximum)
+        throw std::runtime_error(std::string("Invalid benchmark setting: ") + name);
+    return value;
 }
 
 void pumpEvents() {
@@ -421,8 +420,9 @@ int runWorkload(Graphics *gfx, std::string_view workload, int frames, std::size_
         stats = measureFrames(warmup, frames, [&] { RenderSystem::render(*gfx); });
     } else if (workload == "3d-highpoly" || workload == "3d-highpoly-shadows") {
         const auto started       = std::chrono::steady_clock::now();
-        const auto requestedSide = parsePositive(std::getenv("EVENGINE_BENCH_SUBDIV"), 128);
-        if (requestedSide > 512 || items > 256) throw std::runtime_error("subdiv <= 512 and items <= 256 required");
+        const auto requestedSide =
+            parsePositive(std::getenv("EVENGINE_BENCH_SUBDIV"), 128, 512, "EVENGINE_BENCH_SUBDIV");
+        if (items > 256) throw std::runtime_error("high-poly items must be <= 256");
         measuredMesh = highPolyMesh(gfx, int(requestedSide), std::getenv("EVENGINE_BENCH_MODEL"));
         if (!measuredMesh) throw std::runtime_error("mesh upload failed");
         spawnCubes(measuredMesh, tint, items, true, workload == "3d-highpoly-shadows");
@@ -440,7 +440,8 @@ int runWorkload(Graphics *gfx, std::string_view workload, int frames, std::size_
     }
 #if defined(EVENGINE_BENCH_PARTICLES)
     else if (workload == "gpu-particles") {
-        if (!gfx->supportsGpuParticles()) {
+        auto *particlesBackend = gfx->gpuParticles();
+        if (!particlesBackend || !particlesBackend->supportsGpuParticles()) {
             std::cerr << "gpu-particles skipped: backend has no resident GPU particles\n";
             return 0;
         }
@@ -504,12 +505,20 @@ int main(int argc, char **argv) {
         usage();
         return 0;
     }
-    const int frames = parseEnvFrames(int(parsePositive(argc > 2 ? argv[2] : nullptr, 60)));
-    const std::size_t items = parsePositive(argc > 3 ? argv[3] : nullptr, 0);
-    const int width = int(parsePositive(argc > 4 ? argv[4] : nullptr, 1280));
-    const int height = int(parsePositive(argc > 5 ? argv[5] : nullptr, 720));
-
     try {
+        if (argc > 6) {
+            usage();
+            return 2;
+        }
+        constexpr auto maxInt          = std::size_t(std::numeric_limits<int>::max());
+        constexpr auto maxDimension    = std::size_t(std::numeric_limits<std::uint16_t>::max());
+        const auto     requestedFrames = parsePositive(argc > 2 ? argv[2] : nullptr, 60, maxInt, "frames");
+        const char    *frameOverride   = std::getenv("EVENGINE_PERF_FRAMES");
+        const int frames = int(parsePositive(frameOverride && *frameOverride ? frameOverride : nullptr, requestedFrames,
+                                             maxInt, "EVENGINE_PERF_FRAMES"));
+        const std::size_t items  = parsePositive(argc > 3 ? argv[3] : nullptr, 0, maxInt, "items");
+        const auto        width  = parsePositive(argc > 4 ? argv[4] : nullptr, 1280, maxDimension, "width");
+        const auto        height = parsePositive(argc > 5 ? argv[5] : nullptr, 720, maxDimension, "height");
         auto *win = eve::window::Window::create();
         auto *gfx = Graphics::create();
         if (!win || !gfx) {

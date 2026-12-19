@@ -553,7 +553,7 @@ CTEST_LABEL_FILTER = $(if $(LABEL_FILTER),-L '$(LABEL_FILTER)') $(CTEST_LEVEL_SE
 # one monolithic unit_test to keep its debug info small). A monolithic build
 # carries only the `unit_test` label, so DOMAIN= there would silently select zero
 # cases and exit 0; --no-tests=error turns that into a failure instead.
-CTEST_DOMAIN_SEL = $(if $(DOMAIN),-L '^unit_test_$(DOMAIN)$$' --no-tests=error,)
+CTEST_DOMAIN_SEL = $(if $(DOMAIN),-L '^unit_test_$(DOMAIN)$$',)
 
 # Default: run tests per case (process-isolated; this is the fast path on CI —
 # main runs 1526 cases in ~2-11 min).  "bundle/<file>" entries stay registered
@@ -564,7 +564,8 @@ CTEST_DOMAIN_SEL = $(if $(DOMAIN),-L '^unit_test_$(DOMAIN)$$' --no-tests=error,)
 # Run FILTER=ClassicScenes.perf.maxFps or INCLUDE_BENCHMARKS=1 to include them.
 INCLUDE_BENCHMARKS ?= 0
 CTEST_BENCHMARK_SEL = $(if $(FILTER),,$(if $(filter 1,$(INCLUDE_BENCHMARKS)),,-LE benchmark))
-CTEST_RUN_SEL = $(if $(filter bundle/%,$(FILTER)),-L bundle,-E '^bundle/') $(CTEST_BENCHMARK_SEL)
+# An empty selection (including malformed regexes) is not a successful test run.
+CTEST_RUN_SEL = --no-tests=error $(if $(filter bundle/%,$(FILTER)),-L bundle,-E '^bundle/') $(CTEST_BENCHMARK_SEL)
 
 # Retry each failed test once before reporting it (see CI-DEBUG-PLAYBOOK:
 # xvfb display allocation, first-run network fetches and TCP echo timing can
@@ -613,7 +614,7 @@ test/macosx-debug: ensure-built/macosx-debug
 # Host-debug shortcut by test-name prefix, e.g. `make test/graphics.print`
 # (explicit test/<platform> rules above take precedence over this pattern).
 test/%: ensure-built/$(PLATFORM)-debug
-	$(CTEST_ENV) ctest --test-dir build/$(PLATFORM)-debug --output-on-failure -j $(CTEST_JOBS) $(CTEST_LABEL_FILTER) -R '^$(subst .,\.,$*)' $(CTEST_REPEAT)
+	$(CTEST_ENV) ctest --test-dir build/$(PLATFORM)-debug --output-on-failure --no-tests=error -j $(CTEST_JOBS) $(CTEST_LABEL_FILTER) -R '^$(subst .,\.,$*)' $(CTEST_REPEAT)
 
 # Build only one domain link unit. With EVENGINE_TEST_DOMAIN_SPLIT (on by
 # default for the SHARED route; the archive route builds one monolithic unit_test

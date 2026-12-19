@@ -2,6 +2,8 @@ import hashlib
 import io
 import tempfile
 import threading
+import subprocess
+import queue
 import unittest
 from pathlib import Path
 from unittest.mock import Mock
@@ -14,6 +16,26 @@ ART = {'kind': 'image', 'mimeType': 'image/png', 'url': '/api/generation/v1/arti
 
 
 class ClientTests(unittest.TestCase):
+    def test_engine_close_reaps_child_that_ignores_termination(self):
+        engine = Engine.__new__(Engine)
+        engine.process = Mock()
+        engine.process.poll.return_value = None
+        engine.process.wait.side_effect = [subprocess.TimeoutExpired("fixture", 5),
+                                          subprocess.TimeoutExpired("fixture", 5), 0]
+        engine.close()
+        engine.process.terminate.assert_called_once()
+        engine.process.kill.assert_called_once()
+        engine.process.stdout.close.assert_called_once()
+
+    def test_rpc_timeout_is_explicit(self):
+        engine = Engine.__new__(Engine)
+        engine.process = Mock()
+        engine.counter = 0
+        engine.responses = Mock()
+        engine.responses.get.side_effect = queue.Empty
+        with self.assertRaises(TimeoutError):
+            engine.rpc("test", {})
+
     def test_mcp_tool_name_does_not_conflict_with_argument_name(self):
         engine = Engine.__new__(Engine)
         engine.rpc = Mock(return_value={'content': [{'type': 'text', 'text': 'ok'}]})

@@ -43,7 +43,7 @@ eve::schema::SchemaDefinition ropeCreateSchema() {
     schema.description          = "Validated construction and initial solver settings for Rope3D.";
     schema.additionalProperties = false;
     schema.fields               = {
-        ropeField("particleCount", ValueType::Integer, true, 2, 100000),
+        ropeField("particleCount", ValueType::Integer, true, 2, kMaximumRopeParticles),
         ropeField("startX", ValueType::Number, true),
         ropeField("startY", ValueType::Number, true),
         ropeField("startZ", ValueType::Number, true),

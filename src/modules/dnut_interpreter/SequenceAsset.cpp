@@ -6,10 +6,6 @@
 
 namespace eve::dnut {
 
-namespace {
-
-}  // namespace
-
 bool isCoreSequenceNodeType(const std::string& type) noexcept {
     return type == "branch" || type == "choice" || type == "call" || type == "command" || type == "wait" ||
            type == "end" || type == "label" || type == "jump" || type == "loop" || type == "break" ||
@@ -79,13 +75,13 @@ eve::Result<void> SequenceAsset::validate() const {
         }
     }
 
-    if (!findNode(entry))
+    if (!ids.contains(entry))
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::NotFound, "entry node '" + entry + "' does not exist", "entry", {}, "dnut.sequence"));
 
     const auto checkReference = [&](const std::string& owner, const std::string& field,
                                     const std::string& reference) -> eve::Result<void> {
-        if (reference.empty() || findNode(reference)) return eve::Result<void>::success();
+        if (reference.empty() || ids.contains(reference)) return eve::Result<void>::success();
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::NotFound, "sequence node '" + owner + "' references missing node '" + reference + "'", "nodes." + owner + "." + field, {}, "dnut.sequence"));
     };

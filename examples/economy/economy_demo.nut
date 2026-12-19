@@ -36,7 +36,7 @@ print("====================================================================\n");
 // ---------------------------------------------------------------------------
 print("\n[1] 矿物采集：矿点 30，双槽位，工人 A(载荷5, 速率1, 单程2t) + 工人 B(载荷3, 速率2, 单程3t)\n");
 
-eco.registerResourceType("minerals", "stock", 100, "finite");
+if (!eco.registerResourceType("minerals", "stock", 100, "finite")) throw "minerals registration failed";
 eco.clearEvents();
 
 local mine = eve.GatherNode("minerals", 30, 2, 0);
@@ -44,9 +44,9 @@ local workerA = eve.Collector(5, 1, 2);
 local workerB = eve.Collector(3, 2, 3);
 
 print("  槽位: " + mine.freeSlots() + " 空闲\n");
-workerA.assign(mine);
+if (!workerA.assign(mine)) throw "workerA assignment failed";
 print("  A 进入矿点, 槽位: " + mine.freeSlots() + " 空闲\n");
-workerB.assign(mine);
+if (!workerB.assign(mine)) throw "workerB assignment failed";
 print("  B 进入矿点, 槽位: " + mine.freeSlots() + " 空闲\n");
 
 local events = 0;
@@ -61,6 +61,8 @@ for (local t = 0; t < 300; ++t) {
     }
 }
 
+if (doneTick < 0 || mine.amount() != 0 || eco.get(1, "minerals") != 30)
+    throw "mineral collection did not settle with all 30 units credited";
 print("\n  矿点采空于 t=" + doneTick + "\n");
 print("  A: 往返 " + workerA.trips() + " 次, 累计入账 " + workerA.totalGathered() + "\n");
 print("  B: 往返 " + workerB.trips() + " 次, 累计入账 " + workerB.totalGathered() + "\n");
@@ -81,12 +83,12 @@ mine = null;
 // ---------------------------------------------------------------------------
 print("\n[2] 满仓浪费：玩家持有上限 10，节点 25，载荷 5（第 3 次起全部浪费）\n");
 
-eco.registerResourceType("gold", "stock", 10, "finite");
+if (!eco.registerResourceType("gold", "stock", 10, "finite")) throw "gold registration failed";
 eco.clearEvents();
 
 local goldNode = eve.GatherNode("gold", 25, 1, 0);
 local miner = eve.Collector(5, 1, 1);
-miner.assign(goldNode);
+if (!miner.assign(goldNode)) throw "miner assignment failed";
 
 events = 0;
 doneTick = -1;
@@ -99,6 +101,8 @@ for (local t = 0; t < 300; ++t) {
     }
 }
 
+if (doneTick < 0 || goldNode.amount() != 0 || eco.get(2, "gold") != 10 || eco.getWasted(2, "gold") != 15)
+    throw "gold collection did not settle with 10 credited and 15 wasted";
 print("\n  采空于 t=" + doneTick + "\n");
 print("  玩家2 黄金余额: " + eco.get(2, "gold") + " / 上限 " + eco.getCap(2, "gold") +
       ", 浪费 " + eco.getWasted(2, "gold") + "\n");
@@ -142,7 +146,8 @@ print("  江南 -> " + eco.findRegionalMarket("jiangnan") +
       " / 全国 -> " + eco.findNationalMarket("song") + "\n");
 local buy = eco.quoteBuyPrice("mkt.jiangnan", "rice");
 local sell = eco.quoteSellPrice("mkt.jiangnan", "rice");
-if (!buy.ok || !sell.ok) throw "quote failed";
+if (!buy.ok) throw buy.status.summary;
+if (!sell.ok) throw sell.status.summary;
 print("  江南米价 买=" + buy.value + " 卖=" + sell.value + "\n");
 
 print("\n====================================================================\n");

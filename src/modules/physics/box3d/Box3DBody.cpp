@@ -64,6 +64,16 @@ class Box3DBody final : public IBodyBackend3D {
         }
     }
 
+    template <class Vector, class Query>
+    eve::Result<Vector> queryVector(const char *source, const char *operation, const char *parameter, float x, float y,
+                                    float z, Query query) const {
+        return checked(source, [&] {
+            const auto value = query(bodyId_, checkedVector(x, y, z, operation, parameter));
+            return eve::Result<Vector>::success(
+                {static_cast<float>(value.x), static_cast<float>(value.y), static_cast<float>(value.z)});
+        });
+    }
+
 public:
     explicit Box3DBody(b3BodyId id) : bodyId_(id) {}
     ~Box3DBody() override { destroy(); }
@@ -184,48 +194,28 @@ public:
                        [&] { return eve::Result<float>::success(b3Body_GetAngularVelocity(bodyId_).z); });
     }
     eve::Result<std::vector<float>> localToWorldPoint(float x, float y, float z) const override {
-        return checked("physics.body3d.localToWorldPoint", [&] {
-            const b3Pos value =
-                b3Body_GetWorldPoint(bodyId_, checkedVector(x, y, z, "Body3D.localToWorldPoint", "point"));
-            return eve::Result<std::vector<float>>::success(
-                {static_cast<float>(value.x), static_cast<float>(value.y), static_cast<float>(value.z)});
-        });
+        return queryVector<std::vector<float>>("physics.body3d.localToWorldPoint", "Body3D.localToWorldPoint", "point",
+                                               x, y, z, b3Body_GetWorldPoint);
     }
     eve::Result<PhysicsVector3D> localToWorldPointOwned(float x, float y, float z) const override {
-        return checked("physics.body3d.localToWorldPointOwned", [&] {
-            checkedVector(x, y, z, "Body3D.localToWorldPointOwned", "value");
-            const b3Pos value = b3Body_GetWorldPoint(bodyId_, b3Vec3{x, y, z});
-            return eve::Result<PhysicsVector3D>::success(
-                {static_cast<float>(value.x), static_cast<float>(value.y), static_cast<float>(value.z)});
-        });
+        return queryVector<PhysicsVector3D>("physics.body3d.localToWorldPointOwned", "Body3D.localToWorldPointOwned",
+                                            "value", x, y, z, b3Body_GetWorldPoint);
     }
     eve::Result<std::vector<float>> worldToLocalPoint(float x, float y, float z) const override {
-        return checked("physics.body3d.worldToLocalPoint", [&] {
-            const b3Vec3 value =
-                b3Body_GetLocalPoint(bodyId_, checkedVector(x, y, z, "Body3D.worldToLocalPoint", "point"));
-            return eve::Result<std::vector<float>>::success({value.x, value.y, value.z});
-        });
+        return queryVector<std::vector<float>>("physics.body3d.worldToLocalPoint", "Body3D.worldToLocalPoint", "point",
+                                               x, y, z, b3Body_GetLocalPoint);
     }
     eve::Result<PhysicsVector3D> worldToLocalPointOwned(float x, float y, float z) const override {
-        return checked("physics.body3d.worldToLocalPointOwned", [&] {
-            checkedVector(x, y, z, "Body3D.worldToLocalPointOwned", "value");
-            const b3Vec3 value = b3Body_GetLocalPoint(bodyId_, b3Vec3{x, y, z});
-            return eve::Result<PhysicsVector3D>::success({value.x, value.y, value.z});
-        });
+        return queryVector<PhysicsVector3D>("physics.body3d.worldToLocalPointOwned", "Body3D.worldToLocalPointOwned",
+                                            "value", x, y, z, b3Body_GetLocalPoint);
     }
     eve::Result<std::vector<float>> localToWorldVector(float x, float y, float z) const override {
-        return checked("physics.body3d.localToWorldVector", [&] {
-            const b3Vec3 value =
-                b3Body_GetWorldVector(bodyId_, checkedVector(x, y, z, "Body3D.localToWorldVector", "vector"));
-            return eve::Result<std::vector<float>>::success({value.x, value.y, value.z});
-        });
+        return queryVector<std::vector<float>>("physics.body3d.localToWorldVector", "Body3D.localToWorldVector",
+                                               "vector", x, y, z, b3Body_GetWorldVector);
     }
     eve::Result<PhysicsVector3D> localToWorldVectorOwned(float x, float y, float z) const override {
-        return checked("physics.body3d.localToWorldVectorOwned", [&] {
-            checkedVector(x, y, z, "Body3D.localToWorldVectorOwned", "value");
-            const b3Vec3 value = b3Body_GetWorldVector(bodyId_, b3Vec3{x, y, z});
-            return eve::Result<PhysicsVector3D>::success({value.x, value.y, value.z});
-        });
+        return queryVector<PhysicsVector3D>("physics.body3d.localToWorldVectorOwned", "Body3D.localToWorldVectorOwned",
+                                            "value", x, y, z, b3Body_GetWorldVector);
     }
     eve::Result<std::vector<float>> worldToLocalVector(float x, float y, float z) const override {
         return checked("physics.body3d.worldToLocalVector", [&] {
@@ -235,18 +225,13 @@ public:
         });
     }
     eve::Result<std::vector<float>> getLocalPointVelocity(float x, float y, float z) const override {
-        return checked("physics.body3d.getLocalPointVelocity", [&] {
-            const b3Vec3 value =
-                b3Body_GetLocalPointVelocity(bodyId_, checkedVector(x, y, z, "Body3D.getLocalPointVelocity", "point"));
-            return eve::Result<std::vector<float>>::success({value.x, value.y, value.z});
-        });
+        return queryVector<std::vector<float>>("physics.body3d.getLocalPointVelocity", "Body3D.getLocalPointVelocity",
+                                               "point", x, y, z, b3Body_GetLocalPointVelocity);
     }
     eve::Result<PhysicsVector3D> getLocalPointVelocityOwned(float x, float y, float z) const override {
-        return checked("physics.body3d.getLocalPointVelocityOwned", [&] {
-            checkedVector(x, y, z, "Body3D.getLocalPointVelocityOwned", "value");
-            const b3Vec3 value = b3Body_GetLocalPointVelocity(bodyId_, b3Vec3{x, y, z});
-            return eve::Result<PhysicsVector3D>::success({value.x, value.y, value.z});
-        });
+        return queryVector<PhysicsVector3D>("physics.body3d.getLocalPointVelocityOwned",
+                                            "Body3D.getLocalPointVelocityOwned", "value", x, y, z,
+                                            b3Body_GetLocalPointVelocity);
     }
     eve::Result<std::vector<float>> getWorldPointVelocity(float x, float y, float z) const override {
         return checked("physics.body3d.getWorldPointVelocity", [&] {
@@ -375,7 +360,7 @@ public:
     }
     eve::Result<float> getLinearDamping() const override {
         return checked("physics.body3d.getLinearDamping",
-                       [&] { return eve::Result<float>::success(isValid() ? b3Body_GetLinearDamping(bodyId_) : 0.f); });
+                       [&] { return eve::Result<float>::success(b3Body_GetLinearDamping(bodyId_)); });
     }
     eve::Result<void> setAngularDamping(float damping) override {
         return checked("physics.body3d.setAngularDamping", [&] {
@@ -386,9 +371,8 @@ public:
         });
     }
     eve::Result<float> getAngularDamping() const override {
-        return checked("physics.body3d.getAngularDamping", [&] {
-            return eve::Result<float>::success(isValid() ? b3Body_GetAngularDamping(bodyId_) : 0.f);
-        });
+        return checked("physics.body3d.getAngularDamping",
+                       [&] { return eve::Result<float>::success(b3Body_GetAngularDamping(bodyId_)); });
     }
     eve::Result<void> setGravityScale(float scale) override {
         return checked("physics.body3d.setGravityScale", [&] {
@@ -400,7 +384,7 @@ public:
     }
     eve::Result<float> getGravityScale() const override {
         return checked("physics.body3d.getGravityScale",
-                       [&] { return eve::Result<float>::success(isValid() ? b3Body_GetGravityScale(bodyId_) : 0.f); });
+                       [&] { return eve::Result<float>::success(b3Body_GetGravityScale(bodyId_)); });
     }
     eve::Result<void> setSleepEnabled(bool enabled) override {
         return checked("physics.body3d.setSleepEnabled", [&] {
@@ -411,7 +395,7 @@ public:
     }
     eve::Result<bool> isSleepEnabled() const override {
         return checked("physics.body3d.isSleepEnabled",
-                       [&] { return eve::Result<bool>::success(isValid() ? b3Body_IsSleepEnabled(bodyId_) : false); });
+                       [&] { return eve::Result<bool>::success(b3Body_IsSleepEnabled(bodyId_)); });
     }
     eve::Result<void> setSleepThreshold(float threshold) override {
         return checked("physics.body3d.setSleepThreshold", [&] {
@@ -422,9 +406,8 @@ public:
         });
     }
     eve::Result<float> getSleepThreshold() const override {
-        return checked("physics.body3d.getSleepThreshold", [&] {
-            return eve::Result<float>::success(isValid() ? b3Body_GetSleepThreshold(bodyId_) : 0.f);
-        });
+        return checked("physics.body3d.getSleepThreshold",
+                       [&] { return eve::Result<float>::success(b3Body_GetSleepThreshold(bodyId_)); });
     }
     eve::Result<void> setMotionLocks(bool linearX, bool linearY, bool linearZ, bool angularX, bool angularY,
                                      bool angularZ) override {
@@ -435,34 +418,28 @@ public:
         });
     }
     eve::Result<bool> isLinearXLocked() const override {
-        return checked("physics.body3d.isLinearXLocked", [&] {
-            return eve::Result<bool>::success(isValid() ? b3Body_GetMotionLocks(bodyId_).linearX : false);
-        });
+        return checked("physics.body3d.isLinearXLocked",
+                       [&] { return eve::Result<bool>::success(b3Body_GetMotionLocks(bodyId_).linearX); });
     }
     eve::Result<bool> isLinearYLocked() const override {
-        return checked("physics.body3d.isLinearYLocked", [&] {
-            return eve::Result<bool>::success(isValid() ? b3Body_GetMotionLocks(bodyId_).linearY : false);
-        });
+        return checked("physics.body3d.isLinearYLocked",
+                       [&] { return eve::Result<bool>::success(b3Body_GetMotionLocks(bodyId_).linearY); });
     }
     eve::Result<bool> isLinearZLocked() const override {
-        return checked("physics.body3d.isLinearZLocked", [&] {
-            return eve::Result<bool>::success(isValid() ? b3Body_GetMotionLocks(bodyId_).linearZ : false);
-        });
+        return checked("physics.body3d.isLinearZLocked",
+                       [&] { return eve::Result<bool>::success(b3Body_GetMotionLocks(bodyId_).linearZ); });
     }
     eve::Result<bool> isAngularXLocked() const override {
-        return checked("physics.body3d.isAngularXLocked", [&] {
-            return eve::Result<bool>::success(isValid() ? b3Body_GetMotionLocks(bodyId_).angularX : false);
-        });
+        return checked("physics.body3d.isAngularXLocked",
+                       [&] { return eve::Result<bool>::success(b3Body_GetMotionLocks(bodyId_).angularX); });
     }
     eve::Result<bool> isAngularYLocked() const override {
-        return checked("physics.body3d.isAngularYLocked", [&] {
-            return eve::Result<bool>::success(isValid() ? b3Body_GetMotionLocks(bodyId_).angularY : false);
-        });
+        return checked("physics.body3d.isAngularYLocked",
+                       [&] { return eve::Result<bool>::success(b3Body_GetMotionLocks(bodyId_).angularY); });
     }
     eve::Result<bool> isAngularZLocked() const override {
-        return checked("physics.body3d.isAngularZLocked", [&] {
-            return eve::Result<bool>::success(isValid() ? b3Body_GetMotionLocks(bodyId_).angularZ : false);
-        });
+        return checked("physics.body3d.isAngularZLocked",
+                       [&] { return eve::Result<bool>::success(b3Body_GetMotionLocks(bodyId_).angularZ); });
     }
     eve::Result<void> setMassProperties(float mass, float centerX, float centerY, float centerZ, float inertiaXX,
                                         float inertiaYY, float inertiaZZ, float inertiaXY, float inertiaXZ,
@@ -510,69 +487,57 @@ public:
         });
     }
     eve::Result<float> getInertiaXX() const override {
-        return checked("physics.body3d.getInertiaXX", [&] {
-            return eve::Result<float>::success(isValid() ? b3Body_GetMassData(bodyId_).inertia.cx.x : 0.f);
-        });
+        return checked("physics.body3d.getInertiaXX",
+                       [&] { return eve::Result<float>::success(b3Body_GetMassData(bodyId_).inertia.cx.x); });
     }
     eve::Result<float> getInertiaYY() const override {
-        return checked("physics.body3d.getInertiaYY", [&] {
-            return eve::Result<float>::success(isValid() ? b3Body_GetMassData(bodyId_).inertia.cy.y : 0.f);
-        });
+        return checked("physics.body3d.getInertiaYY",
+                       [&] { return eve::Result<float>::success(b3Body_GetMassData(bodyId_).inertia.cy.y); });
     }
     eve::Result<float> getInertiaZZ() const override {
-        return checked("physics.body3d.getInertiaZZ", [&] {
-            return eve::Result<float>::success(isValid() ? b3Body_GetMassData(bodyId_).inertia.cz.z : 0.f);
-        });
+        return checked("physics.body3d.getInertiaZZ",
+                       [&] { return eve::Result<float>::success(b3Body_GetMassData(bodyId_).inertia.cz.z); });
     }
     eve::Result<float> getInertiaXY() const override {
-        return checked("physics.body3d.getInertiaXY", [&] {
-            return eve::Result<float>::success(isValid() ? b3Body_GetMassData(bodyId_).inertia.cx.y : 0.f);
-        });
+        return checked("physics.body3d.getInertiaXY",
+                       [&] { return eve::Result<float>::success(b3Body_GetMassData(bodyId_).inertia.cx.y); });
     }
     eve::Result<float> getInertiaXZ() const override {
-        return checked("physics.body3d.getInertiaXZ", [&] {
-            return eve::Result<float>::success(isValid() ? b3Body_GetMassData(bodyId_).inertia.cx.z : 0.f);
-        });
+        return checked("physics.body3d.getInertiaXZ",
+                       [&] { return eve::Result<float>::success(b3Body_GetMassData(bodyId_).inertia.cx.z); });
     }
     eve::Result<float> getInertiaYZ() const override {
-        return checked("physics.body3d.getInertiaYZ", [&] {
-            return eve::Result<float>::success(isValid() ? b3Body_GetMassData(bodyId_).inertia.cy.z : 0.f);
-        });
+        return checked("physics.body3d.getInertiaYZ",
+                       [&] { return eve::Result<float>::success(b3Body_GetMassData(bodyId_).inertia.cy.z); });
     }
     eve::Result<float> getLocalCenterX() const override {
         return checked("physics.body3d.getLocalCenterX", [&] {
-            return eve::Result<float>::success(isValid() ? static_cast<float>(b3Body_GetLocalCenterOfMass(bodyId_).x)
-                                                         : 0.f);
+            return eve::Result<float>::success(static_cast<float>(b3Body_GetLocalCenterOfMass(bodyId_).x));
         });
     }
     eve::Result<float> getLocalCenterY() const override {
         return checked("physics.body3d.getLocalCenterY", [&] {
-            return eve::Result<float>::success(isValid() ? static_cast<float>(b3Body_GetLocalCenterOfMass(bodyId_).y)
-                                                         : 0.f);
+            return eve::Result<float>::success(static_cast<float>(b3Body_GetLocalCenterOfMass(bodyId_).y));
         });
     }
     eve::Result<float> getLocalCenterZ() const override {
         return checked("physics.body3d.getLocalCenterZ", [&] {
-            return eve::Result<float>::success(isValid() ? static_cast<float>(b3Body_GetLocalCenterOfMass(bodyId_).z)
-                                                         : 0.f);
+            return eve::Result<float>::success(static_cast<float>(b3Body_GetLocalCenterOfMass(bodyId_).z));
         });
     }
     eve::Result<float> getWorldCenterX() const override {
         return checked("physics.body3d.getWorldCenterX", [&] {
-            return eve::Result<float>::success(isValid() ? static_cast<float>(b3Body_GetWorldCenterOfMass(bodyId_).x)
-                                                         : 0.f);
+            return eve::Result<float>::success(static_cast<float>(b3Body_GetWorldCenterOfMass(bodyId_).x));
         });
     }
     eve::Result<float> getWorldCenterY() const override {
         return checked("physics.body3d.getWorldCenterY", [&] {
-            return eve::Result<float>::success(isValid() ? static_cast<float>(b3Body_GetWorldCenterOfMass(bodyId_).y)
-                                                         : 0.f);
+            return eve::Result<float>::success(static_cast<float>(b3Body_GetWorldCenterOfMass(bodyId_).y));
         });
     }
     eve::Result<float> getWorldCenterZ() const override {
         return checked("physics.body3d.getWorldCenterZ", [&] {
-            return eve::Result<float>::success(isValid() ? static_cast<float>(b3Body_GetWorldCenterOfMass(bodyId_).z)
-                                                         : 0.f);
+            return eve::Result<float>::success(static_cast<float>(b3Body_GetWorldCenterOfMass(bodyId_).z));
         });
     }
     eve::Result<void> setType(const std::string &bodyType) override {
@@ -616,7 +581,7 @@ public:
     }
     eve::Result<bool> isActive() const override {
         return checked("physics.body3d.isActive",
-                       [&] { return eve::Result<bool>::success(isValid() ? b3Body_IsEnabled(bodyId_) : false); });
+                       [&] { return eve::Result<bool>::success(b3Body_IsEnabled(bodyId_)); });
     }
     eve::Result<void> setBullet(bool bullet) override {
         return checked("physics.body3d.setBullet", [&] {
@@ -626,8 +591,7 @@ public:
         });
     }
     eve::Result<bool> isBullet() const override {
-        return checked("physics.body3d.isBullet",
-                       [&] { return eve::Result<bool>::success(isValid() ? b3Body_IsBullet(bodyId_) : false); });
+        return checked("physics.body3d.isBullet", [&] { return eve::Result<bool>::success(b3Body_IsBullet(bodyId_)); });
     }
     eve::Result<void> setAwake(bool awake) override {
         return checked("physics.body3d.setAwake", [&] {
@@ -637,8 +601,7 @@ public:
         });
     }
     eve::Result<bool> isAwake() const override {
-        return checked("physics.body3d.isAwake",
-                       [&] { return eve::Result<bool>::success(isValid() ? b3Body_IsAwake(bodyId_) : false); });
+        return checked("physics.body3d.isAwake", [&] { return eve::Result<bool>::success(b3Body_IsAwake(bodyId_)); });
     }
 
 private:

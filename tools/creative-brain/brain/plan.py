@@ -28,7 +28,7 @@ def build_plan(
     cfg: SceneConfig = intent.parse_intent(user_prompt, seed=seed)
     catalog = Catalog.load(catalog_path or str(DEFAULT_CATALOG))
     whitelist, missing = catalog.match_to_config(cfg)
-    plan = layout.apply_layout(cfg, whitelist, missing, seed=seed or cfg.terrain.seed)
+    plan = layout.apply_layout(cfg, whitelist, missing, seed=cfg.terrain.seed if seed is None else seed)
     return plan
 
 
@@ -49,7 +49,7 @@ def run_pipeline(
     plan = build_plan(user_prompt, catalog_path=catalog_path, seed=seed)
 
     if plan.missing_assets:
-        broker = ResourceBroker.from_env()
+        broker = ResourceBroker()
         for asset_id in plan.missing_assets:
             broker.request(asset_id)
 

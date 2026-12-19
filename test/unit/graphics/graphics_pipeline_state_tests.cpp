@@ -28,6 +28,7 @@
     "graphics_skin_palette.cpp",
     "graphics_vegetation_extras.cpp",
     "graphics_webgpu_pbr_variant.cpp",
+    "graphics_webgpu_readback.cpp",
     "grass_billboard.cpp",
     "grass.cpp",
     "grass_wind.cpp",
@@ -430,6 +431,13 @@ TEST_CASE("graphics.instanceRange.visibleBoundsRespectClipDepthAndHorizontalDist
         range.count = 0;
         CHECK(!meshInstanceRangeVisible(range, identity, identity, glm::vec3(0.f)));
     };
+    SUB_CASE("distance is measured to the nearest horizontal bounds corner") {
+        range.minimum                   = {-1.f, -0.2f, 0.f};
+        range.maximum                   = {1.f, 0.2f, 2.f};
+        range.maximumHorizontalDistance = 1.f;
+        REQUIRE(meshInstanceRangeVisible(range, identity, identity, glm::vec3(1.6f, 0.f, 2.6f)));
+        REQUIRE(!meshInstanceRangeVisible(range, identity, identity, glm::vec3(1.8f, 0.f, 2.8f)));
+    };
 }
 TEST_CASE("graphics.instanceRange.invalidIndexBoundsAndDistanceFailValidation") {
     using namespace eve::graphics;
@@ -491,6 +499,12 @@ TEST_CASE("graphics.parallax.parametersClampScaleAndLayerOrder") {
     clampParallaxParams(params);
     CHECK_EQ(params.scale, 0.f);
     CHECK_EQ(params.maxLayers, 16.f);
+
+    params.minLayers = 120.f;
+    params.maxLayers = 12.f;
+    clampParallaxParams(params);
+    REQUIRE_EQ(params.minLayers, 64.f);
+    CHECK_EQ(params.maxLayers, 64.f);
 }
 
 TEST_CASE("graphics.parallax.chartCoverageIncludesClosedEdgesAndOptionalPadding") {
@@ -1693,6 +1707,7 @@ TEST_CASE("graphics.shader.meshTextureSlotsBorrowPointersAndRejectOutOfRangeAtom
 #endif
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_graphics_primitives)
 #include "graphics/Batcher.h"
+#include "graphics/DrawItem2D.h"
 #include "graphics/PrimitiveDrawList.h"
 #include "graphics/PrimitivePath.h"
 #include "graphics/PrimitiveScene.h"
@@ -1708,6 +1723,22 @@ TEST_CASE("graphics.shader.meshTextureSlotsBorrowPointersAndRejectOutOfRangeAtom
 
 namespace test_graphics_primitives {
 using namespace eve::graphics;
+
+TEST_CASE("graphics.drawItems2D.ordersExplicitItemsWithinDepthSortedSlots") {
+    std::vector<DrawItem2D> items{
+        {.x = 4.f, .depthY = 2.f},
+        {.x = 2.f, .depthY = 1.f, .order = 2, .hasOrder = true},
+        {.x = 3.f, .depthY = 2.f},
+        {.x = 1.f, .depthY = 3.f, .order = 1, .hasOrder = true},
+        {.x = 5.f, .depthY = 4.f, .order = 0, .hasOrder = true, .layer = 1},
+    };
+    sortDrawItems2D(items);
+    REQUIRE_EQ(items[0].x, 1.f);
+    REQUIRE_EQ(items[1].x, 4.f);
+    REQUIRE_EQ(items[2].x, 3.f);
+    REQUIRE_EQ(items[3].x, 2.f);
+    REQUIRE_EQ(items[4].x, 5.f);
+}
 
 SceneDrawContext view3d() {
     SceneDrawContext context;
@@ -2183,6 +2214,33 @@ TEST_CASE("graphics.webgpuPbrVariant.specializationRemovesUnreachableTextureDecl
     CHECK(specialized.fragment.find("detailMap2_image") == std::string::npos);
 }
 }  // namespace test_webgpu_pbr_variant
+#endif
+
+#if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_graphics_webgpu_readback)
+#include "graphics/webgpu/ReadbackStateInternal.h"
+#include "zeroerr/unittest.h"
+
+TEST_CASE("graphics.webgpuReadback.mapFailureIsTerminalAndCallbackCanOutliveRequest") {
+    using namespace eve::graphics::webgpu::readback;
+    auto                            state     = std::make_shared<ReadbackMapState>(ReadbackState::Pending);
+    std::weak_ptr<ReadbackMapState> abandoned = state;
+    auto                            next      = std::make_shared<ReadbackMapState>(ReadbackState::Pending);
+    {
+        auto finish = mapReadbackCompletion(state);
+        REQUIRE_EQ(state->load(), ReadbackState::Pending);
+        state.reset();
+        finish(false);
+        const auto failed = abandoned.lock();
+        REQUIRE(failed != nullptr);
+        CHECK_EQ(failed->load(), ReadbackState::Failed);
+        CHECK_EQ(static_cast<int>(failed->load()), 3);
+        CHECK_EQ(next->load(), ReadbackState::Pending);
+    }
+    CHECK(abandoned.expired());
+    mapReadbackCompletion(next)(true);
+    CHECK_EQ(next->load(), ReadbackState::Complete);
+    CHECK_EQ(static_cast<int>(next->load()), 2);
+}
 #endif
 #endif
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_grass_billboard)
@@ -3131,6 +3189,7 @@ TEST_CASE("graphics.treeWind.invalidGeometryOrSchemaPreservesAllShaderParameters
 
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_MaterialRenderControl)
 #include "PrivateTestScope.h"
+#include "graphics/DirectionalLightInternal.h"
 #include "graphics/GBuffer.h"
 #include "graphics/Material.h"
 #include "graphics/Mesh.h"
@@ -3143,6 +3202,35 @@ TEST_CASE("graphics.treeWind.invalidGeometryOrSchemaPreservesAllShaderParameters
 
 namespace test_MaterialRenderControl {
 using namespace eve::graphics;
+
+TEST_CASE("graphics.meshLighting.normalizesDirectionAfterSelectingNondegenerateInput") {
+    const auto zero = detail::normalizedDirectionalLight({0.f, 0.f, 0.f});
+    REQUIRE_EQ(zero.y, 1.f);
+    CHECK_EQ(zero.x, 0.f);
+    CHECK_EQ(zero.z, 0.f);
+    CHECK_EQ(detail::normalizedDirectionalLight({1e-7f, 0.f, 0.f}).y, 1.f);
+
+    const auto direction = detail::normalizedDirectionalLight({3.f, 4.f, 0.f});
+    CHECK_LT(std::fabs(direction.x - 0.6f), 1e-6f);
+    CHECK_LT(std::fabs(direction.y - 0.8f), 1e-6f);
+    CHECK_EQ(direction.z, 0.f);
+}
+
+TEST_CASE("graphics.parallax.materialAndRenderableExposeTheSameOrderedBounds") {
+    ecs::Table       table;
+    ecs::ScopedTable scope(table);
+    Material         material;
+    auto*            renderable = Renderable3D::create();
+    REQUIRE(renderable != nullptr);
+    material.setParallax(0.5f, 120.f, 12.f);
+    renderable->setParallax(0.5f, 120.f, 12.f);
+    REQUIRE_EQ(material.getParallaxScale(), 0.25f);
+    REQUIRE_EQ(material.getParallaxMinLayers(), 64.f);
+    REQUIRE_EQ(material.getParallaxMaxLayers(), 64.f);
+    CHECK_EQ(renderable->getParallaxScale(), material.getParallaxScale());
+    CHECK_EQ(renderable->getParallaxMinLayers(), material.getParallaxMinLayers());
+    CHECK_EQ(renderable->getParallaxMaxLayers(), material.getParallaxMaxLayers());
+}
 
 TEST_CASE("Material surface contract") {
     SUB_CASE("Material shading model selects lighting policy and clamps physical inputs") {

@@ -53,7 +53,7 @@ runpy.run_path(r"C:\path\to\EVEngine\examples\blender_hot_reload\blender_bridge.
 - 每次保存导出到临时 GLB，再重命名为唯一 `scene-<32位hex>.glb`。
   最后用 `os.replace` 原子发布 `current-v1.txt`，避免读到半写入文件。
 - v1 版本文件是无换行的单个相对文件名，只接受 `scene.glb` 或上述版本名；
-  未知内容被拒绝。不存在版本文件时使用随附的 `scene.glb`。
+  空文件、暂时读不到的文件或未知内容都会保留当前场景。不存在版本文件时使用随附的 `scene.glb`。
 - 引擎先以不同路径加载候选场景，返回空时保留旧场景并自动重试。
   成功后在同一次主线程 update 中卸载旧路径，下一次绘制只看到新场景。
   此处“原子”指帧边界可见性及解码失败保留，不是 GPU 分配失败的事务回滚。

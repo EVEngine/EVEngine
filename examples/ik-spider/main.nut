@@ -22,14 +22,11 @@ dofile("spider.nut");
 persist spider = null
 persist ikMod = null
 persist spiderReadyPrinted = false
-persist spiderScreenshotSaved = false
+persist spiderCaptureAttempted = false
 persist spiderFrame = 0
 persist trail = []
 persist showGuides = true
 persist paused = false
-persist lastSpace = false
-persist lastG = false
-persist lastR = false
 
 function spiderDrawArena(gfx, w, h) {
     // Floor wash.
@@ -71,11 +68,10 @@ function spiderPushTrail(sp) {
 
 function spiderRebuild() {
     ikMod = eve.IK();
-    math.setRandomSeed(20261105);
     spider = spiderMake(ikMod, config.width * 0.5, config.height * 0.55);
     spiderPickWaypoint(spider, config.width, config.height, 110.0);
     trail = [];
-    spiderScreenshotSaved = false;
+    spiderCaptureAttempted = false;
     spiderFrame = 0;
 }
 
@@ -98,34 +94,24 @@ eve_init <- function() {
 eve_update <- function(dt) {
     if (spider == null) return;
 
-    local spaceDown = false;
-    local gDown = false;
-    local rDown = false;
-    if (has_module("keyboard")) {
-        spaceDown = keyboard.isDown("space");
-        gDown = keyboard.isDown("g") || keyboard.isDown("G");
-        rDown = keyboard.isDown("r") || keyboard.isDown("R");
-    }
-    if (spaceDown && !lastSpace) paused = !paused;
-    if (gDown && !lastG) showGuides = !showGuides;
-    if (rDown && !lastR) spiderRebuild();
-    lastSpace = spaceDown;
-    lastG = gDown;
-    lastR = rDown;
+    if (key_just_pressed("space")) paused = !paused;
+    if (key_just_pressed("g", "G")) showGuides = !showGuides;
+    if (key_just_pressed("r", "R")) spiderRebuild();
 
     if (!paused) {
         spiderUpdate(spider, dt, config.width.tofloat(), config.height.tofloat());
         if ((spiderFrame % 3) == 0) spiderPushTrail(spider);
     }
     spiderFrame += 1;
+    if (spiderFrame == 1) gfx.saveFramePng("ik-spider-capture.png");
 
     // Wait until the tetrapod gait has taken several strides so the preview
     // shows planted feet, a body trail, and a non-rest pose.
-    if (!spiderScreenshotSaved && spider.age > 2.8 && spider.steps >= 24) {
-        if (gfx.saveFramePng("ik-spider.png")) {
-            spiderScreenshotSaved = true;
+    if (!spiderCaptureAttempted && spider.age > 2.8 && spider.steps >= 24) {
+        spiderCaptureAttempted = true;
+        if (gfx.saveFramePng("ik-spider-capture.png")) {
             print("IK_SPIDER_SHOT steps=" + spider.steps + " age=" + spider.age + "\n");
-        }
+        } else print("ik-spider: could not save screenshot\n");
     }
 };
 

@@ -73,9 +73,9 @@ public:
     Status() noexcept;
     /** @brief Release the owned diagnostic list. */
     ~Status() noexcept;
-    /** @brief Deep-copy the diagnostic list. */
+    /** @brief Copy the status while sharing its immutable diagnostic storage. */
     Status(const Status& other);
-    /** @brief Replace the status by deep-copying its diagnostic list. */
+    /** @brief Replace the status while sharing immutable diagnostic storage. */
     Status& operator=(const Status& other);
     /** @brief Transfer diagnostic ownership without throwing. */
     Status(Status&& other) noexcept;

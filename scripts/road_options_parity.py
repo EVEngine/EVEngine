@@ -154,8 +154,7 @@ def measure_bridge(triangles: list, checks: dict) -> dict:
 
 
 def prepare(args: argparse.Namespace) -> None:
-    preview.CASES = CASES
-    preview.prepare(args)
+    preview.prepare(args, cases=CASES)
     for case in CASES:
         source = args.root / "source" / case
         author = source / "recipe_network.json"

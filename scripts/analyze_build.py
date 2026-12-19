@@ -9,12 +9,12 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from cpp_source import literal_includes, mask_cpp
 import utf8_stdio
 
 
 SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx"}
 HEADER_SUFFIXES = {".h", ".hh", ".hpp", ".hxx"}
-INCLUDE_RE = re.compile(r'^\s*#\s*include\s*["<]([^">]+)[">]', re.MULTILINE)
 TEMPLATE_RE = re.compile(r"\btemplate\s*<")
 
 
@@ -53,24 +53,28 @@ def direct_header_metrics(source_dir: Path) -> list[HeaderMetric]:
             if path.is_file() and path.suffix.lower() in HEADER_SUFFIXES:
                 headers.setdefault(path.relative_to(root).as_posix(), path)
 
-    users: dict[str, set[Path]] = collections.defaultdict(set)
+    owned_headers = {path.resolve(): path for path in files if path.suffix.lower() in HEADER_SUFFIXES}
+    users: dict[Path, set[Path]] = collections.defaultdict(set)
     for path in files:
         text = path.read_text(encoding="utf-8", errors="ignore")
-        for include in INCLUDE_RE.findall(text):
-            if include in headers:
-                users[include].add(path)
+        for delimiter, include in literal_includes(text):
+            header = owned_headers.get((path.parent / include).resolve()) if delimiter == '"' else None
+            if header is None:
+                header = headers.get(include)
+            if header is not None:
+                users[header].add(path)
 
     metrics = []
-    for include, consumers in users.items():
-        path = headers[include]
-        text = path.read_text(encoding="utf-8", errors="ignore")
+    for path, consumers in users.items():
+        raw = path.read_bytes()
+        text = raw.decode("utf-8", errors="ignore")
         metrics.append(
             HeaderMetric(
                 path=path.relative_to(source_dir).as_posix(),
                 fanout=len(consumers),
-                lines=text.count("\n") + 1,
-                bytes=len(text.encode("utf-8")),
-                templates=len(TEMPLATE_RE.findall(text)),
+                lines=raw.count(b"\n") + bool(raw and not raw.endswith(b"\n")),
+                bytes=len(raw),
+                templates=len(TEMPLATE_RE.findall(mask_cpp(text))),
             )
         )
     return sorted(metrics, key=lambda metric: (-metric.impact, -metric.fanout, metric.path))

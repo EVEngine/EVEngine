@@ -2,7 +2,7 @@
 
 本示例在脚本内用 `procgen` 生成一块 257×257 高度图，经热力、水力与河流三种侵蚀后
 切分成 2×2 个地形区块，并直写交换链渲染完整的 3D 地形。除地表 splat 贴图外，它还按
-高度图与分层数据生成程序化河道与湖面水体，并在演示稳定后自动抓取一帧 PNG 供视觉审计。
+高度图与分层数据生成程序化河道与湖面水体，可通过引擎截图工具保存 PNG 供视觉审计。
 
 ## 运行
 
@@ -40,11 +40,7 @@ Windows 下引擎可执行文件为 `build/win32-debug/src/engine/eve.exe`。
 
 ## 截图
 
-`eve_render` 每帧调用 `gfx.clear()` 与 `gfx.render3D()` 并累计已渲染帧数。当
-`elapsed > 1.5`（约 1.5 秒）且 `renderedFrames >= 8` 时，脚本调用
-`gfx.saveFramePng("/private/tmp/evengine-terrain-preview.png")` 写出这一帧 PNG；
-成功后打印 `terrain preview frame saved: /private/tmp/evengine-terrain-preview.png`
-并把 `saved` 置为 `true`，因此整个进程只抓一帧。
+`eve_render` 每帧调用 `gfx.clear()` 与 `gfx.render3D()`。需要截图时，通过引擎截图工具显式指定构建产物目录中的输出路径；运行不再依赖 macOS 临时目录。
 
 ## 相关文件
 

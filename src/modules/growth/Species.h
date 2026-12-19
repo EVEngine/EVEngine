@@ -130,7 +130,14 @@ class EVENGINE_API_FOUNDATION SpeciesRegistry {
 public:
     /** @brief Registers or replaces a species after normalizing legacy fields. Empty id fails. */
     [[nodiscard]] static Result<void> registerSpecies(const SpeciesDef& def);
-    /** @brief Parses a JSON object or array of species and registers each. */
+    /**
+     * @brief Validate a JSON species import in full, then publish it to the registry.
+     * @param json Borrowed JSON object or array, used synchronously during this call.
+     * @return Accepted record count, including repeated IDs. The last record for an ID wins.
+     *         On failure the registry keeps all of its previous entries.
+     * @note Call on the registry's owner thread. Does not invoke callbacks.
+     * @cost Parses the input, stages and normalizes imported records, and may rehash the registry once.
+     */
     [[nodiscard]] static Result<int> loadFromJson(std::string_view json);
     /**
      * @brief Looks up a species; nullptr when missing.

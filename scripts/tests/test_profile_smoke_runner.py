@@ -21,6 +21,22 @@ class ProfileSmokeRunnerTests(unittest.TestCase):
         path.chmod(0o755)
         return path
 
+    def test_web_profile_requires_platform_bridge_probe(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary) / "web"
+            directory.mkdir()
+            names = ["eve_capability_present_check", "eve_capability_absent_check", "eve_web_platform_check"]
+            for name in names[:2]:
+                self.make_binary(directory, name + ".js")
+            args = argparse.Namespace(build_root=temporary)
+            with mock.patch.object(profile_matrix, "run_command") as run:
+                with self.assertRaisesRegex(RuntimeError, "eve_web_platform_check"):
+                    profile_matrix.run_smoke(args, "web")
+                run.assert_not_called()
+                self.make_binary(directory, names[-1] + ".js")
+                profile_matrix.run_smoke(args, "web")
+                self.assertEqual([Path(call.args[0][1]).stem for call in run.call_args_list], names)
+
     def test_missing_playback_or_capability_is_not_success(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary) / "physics-bake-only"

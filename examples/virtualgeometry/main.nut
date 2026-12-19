@@ -4,7 +4,7 @@ dofile("demo.nut");
 
 function eve_update(dt) {
     if ("vg_step" in getroottable())
-        vg_step();
+        vg_step(dt);
 }
 
 function eve_render() {

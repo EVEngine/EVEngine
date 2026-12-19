@@ -19,7 +19,6 @@ persist bootstrapped = false
 persist hudFont = null
 persist logLines = []
 persist patrolIndex = 0
-persist prevKeys = {}
 persist camera = null
 persist sea = null
 persist visuals = null
@@ -88,13 +87,6 @@ function pushLog(text) {
     while (logLines.len() > 8)
         logLines.remove(0);
     print("[warship] " + text + "\n");
-}
-
-function keyPressed(name) {
-    local down = keyboard.isDown(name);
-    local prev = (name in prevKeys) ? prevKeys[name] : false;
-    prevKeys[name] <- down;
-    return down && !prev;
 }
 
 function currentShip() {
@@ -239,29 +231,29 @@ eve_init <- function() {
 
 eve_update <- function(dt) {
     ensureSetup();
-    if (keyPressed("1")) { selected = 0; pushLog("selected destroyer (055)"); }
-    if (keyPressed("2")) { selected = 1; pushLog("selected clipper (scaled 055)"); }
-    if (keyPressed("3")) { selected = 2; pushLog("selected carrier (scaled 055)"); }
-    if (keyPressed("4")) { selected = 3; pushLog("selected cruiser (scaled 055)"); }
-    if (keyPressed("t")) {
+    if (key_just_pressed("1")) { selected = 0; pushLog("selected destroyer (055)"); }
+    if (key_just_pressed("2")) { selected = 1; pushLog("selected clipper (scaled 055)"); }
+    if (key_just_pressed("3")) { selected = 2; pushLog("selected carrier (scaled 055)"); }
+    if (key_just_pressed("4")) { selected = 3; pushLog("selected cruiser (scaled 055)"); }
+    if (key_just_pressed("t")) {
         viewMode = (viewMode == "top") ? "chase" : "top";
         pushLog("view=" + viewMode);
     }
 
     local ship = currentShip();
     if (ship != null) {
-        if (keyPressed("space") || keyPressed("SPACE")) {
+        if (key_just_pressed("space")) {
             local p = patrols[patrolIndex % patrols.len()];
             patrolIndex += 1;
             warship.moveTo(ship, p.x, p.y);
             pushLog("moveTo " + p.x + "," + p.y);
         }
-        if (keyPressed("h")) {
+        if (key_just_pressed("h")) {
             local r = warship.placeCompartment(ship, 0, 0, 3, "hangar");
             if (r.ok) pushLog("placed hangar; hangar=" + warship.getHangarCapacity(ship));
             else pushLog("hangar place failed: " + r.status.summary);
         }
-        if (keyPressed("r")) {
+        if (key_just_pressed("r")) {
             local layout = @"[
               {""deck"":0,""row"":0,""col"":0,""function"":""bridge""},
               {""deck"":0,""row"":0,""col"":1,""function"":""reactor""},
@@ -273,7 +265,7 @@ eve_update <- function(dt) {
             if (r.ok) pushLog("rearranged layout; power=" + warship.getPowerNet(ship));
             else pushLog("rearrange failed: " + r.status.summary);
         }
-        if (keyPressed("c")) {
+        if (key_just_pressed("c")) {
             local r = warship.clearCompartment(ship, 0, 0, 1);
             if (r.ok) pushLog("cleared reactor cell; underpowered=" + warship.isUnderpowered(ship));
             else pushLog("clear failed: " + r.status.summary);

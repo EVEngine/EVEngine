@@ -4,7 +4,7 @@ local camera=null;
 
 function keep(value) { retained.append(value); return value; }
 function need(result, label) {
-    if(!result.ok) throw "pcg-detail-overwrite: "+label+" failed";
+    if(!result.ok) throw "pcg-detail-overwrite: "+label+": "+result.status.summary;
     return result.value;
 }
 

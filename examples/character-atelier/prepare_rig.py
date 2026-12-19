@@ -37,7 +37,8 @@ WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 def main():
     source = (ASSETS / "female.vrm").read_bytes()
     manifest = json.loads((ASSETS / "manifest.json").read_text(encoding="utf-8"))
-    assert hashlib.sha256(source).hexdigest() == manifest["sha256"]
+    if hashlib.sha256(source).hexdigest() != manifest["sha256"]:
+        raise ValueError("Source VRM does not match its pinned SHA-256")
     size = struct.unpack_from("<I", source, 12)[0]
     doc = json.loads(source[20:20 + size])
     data = bytearray(source[28 + size:])
@@ -171,10 +172,12 @@ def main():
                             counts[CONTROLS[int(ci)][0]] += 1
                 chosen = sorted(merged.items(), key=lambda v: v[1], reverse=True)[:4]
                 total = sum(v for _, v in chosen)
-                assert total > 0
+                if not total > 0:
+                    raise ValueError(f"No skin influence for vertex {vi} of {mat_name}")
                 for k, (j, w) in enumerate(chosen):
                     out_j[vi, k], out_w[vi, k] = j, w/total
-            assert np.isfinite(out_w).all() and np.allclose(out_w.sum(axis=1), 1, atol=1e-6)
+            if not np.isfinite(out_w).all() or not np.allclose(out_w.sum(axis=1), 1, atol=1e-6):
+                raise ValueError(f"Invalid normalized skin weights for {mat_name}")
             # Every new binding must reconstruct exactly the unchanged source position at rest.
             matrices = [world(n) @ np.linalg.inv(world(n)) for n in joints]
             homogeneous = np.c_[pos, np.ones(len(pos))]
@@ -185,8 +188,10 @@ def main():
             bind_error = max(bind_error, float(np.max(np.abs(reconstructed[:, :3]-pos))))
             a["JOINTS_0"] = append(out_j, "VEC4", 5123)
             a["WEIGHTS_0"] = append(out_w, "VEC4")
-    assert all(v > 0 for v in counts.values()), counts
-    assert bind_error < 1e-6, bind_error
+    if not all(v > 0 for v in counts.values()):
+        raise ValueError(f"Missing weighted facial joints: {counts}")
+    if not bind_error < 1e-6:
+        raise ValueError(f"Reconstructed bind positions differ by {bind_error}")
     # Preserve authored expressions in a small script descriptor; render with YSA, not MToon.
     expressions = {}
     for name, expression in vrm["expressions"]["preset"].items():
@@ -212,7 +217,6 @@ def main():
     glb = struct.pack("<III", 0x46546c67, 2, 28+len(raw)+len(data))
     glb += struct.pack("<II", len(raw), 0x4e4f534a)+raw
     glb += struct.pack("<II", len(data), 0x004e4942)+data
-    (ASSETS / "female-rig.glb").write_bytes(glb)
     material_info = {}
     for mat in doc["materials"]:
         pbr = mat["pbrMetallicRoughness"]
@@ -221,13 +225,15 @@ def main():
         view = doc["bufferViews"][image["bufferView"]]
         start = view.get("byteOffset", 0)
         raw_image = bytes(data[start:start+view["byteLength"]])
-        assert raw_image[:8] == b"\x89PNG\r\n\x1a\n"
+        if raw_image[:8] != b"\x89PNG\r\n\x1a\n":
+            raise ValueError(f"Expected embedded PNG for {mat['name']}")
         width, height = struct.unpack_from(">II", raw_image, 16)
         material_info[mat["name"]] = {"width": width, "height": height,
             "alphaMode": mat.get("alphaMode", "OPAQUE"), "tint": pbr.get("baseColorFactor", [1, 1, 1, 1]), "sha256": hashlib.sha256(raw_image).hexdigest()}
     descriptor = {"materials": material_info, "controls": controls, "humanoid": {k: doc["nodes"][v]["name"] for k, v in humanoid.items()},
                   "expressions": expressions, "weightedVertices": counts,
                   "maxBindError": bind_error, "sourceSha256": manifest["sha256"]}
+    (ASSETS / "female-rig.glb").write_bytes(glb)
     (ASSETS / "rig.json").write_text(json.dumps(descriptor, indent=2)+"\n", encoding="utf-8")
     # Squirrel accepts JSON object syntax via the engine's compile-time parser only with = fields;
     # emit an explicit table literal instead of relying on a second runtime JSON loader.

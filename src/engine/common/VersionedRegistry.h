@@ -391,6 +391,23 @@ public:
     }
 
     /**
+     * @brief Visits entries in key order from an inclusive lower bound.
+     * @param lowerBound First possible key under the registry comparator.
+     * @param visit Synchronous callback accepting a borrowed `const Key&` and
+     *              `const Entry&`. Returns true to continue or false to stop.
+     * @thread Owner thread. The callback must not mutate this registry during traversal.
+     * @cost One logarithmic seek followed by a single pass over the visited range.
+     */
+    template <typename Visitor>
+    void visitFrom(const Key& lowerBound, Visitor&& visit) const {
+        auto it = state_.entries.lower_bound(lowerBound);
+        for (; it != state_.entries.end(); ++it) {
+            const auto& [key, entry] = *it;
+            if (!visit(key, entry)) break;
+        }
+    }
+
+    /**
      * @brief Returns a retained event by insertion sequence order, or nullptr.
      * @return Borrowed pointer into registry state; nullptr when `index` is out of range.
      * @ownership Borrowed; the registry owns the event.
@@ -405,6 +422,9 @@ public:
 
     /** @brief Number of retained mutation events. */
     [[nodiscard]] std::size_t eventCount() const noexcept { return state_.events.size(); }
+
+    /** @brief Returns the committed allocator sequence for the next event even after clearEvents(). */
+    [[nodiscard]] EventSequence nextEventSequence() const noexcept { return state_.nextEventSequence; }
 
     /** @brief Clears retained events without changing entries or sequence monotonicity. */
     void clearEvents() noexcept { state_.events.clear(); }

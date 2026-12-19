@@ -29,6 +29,7 @@ function refreshBinding() {
     weather.setLightningEnabled(targetWeather.preset=="storm");
     tour_state.revision=conf.revision;
     tour_state.weather=targetWeather.preset;
+    tour_state.trees=r.trees;
     ui.select("tour");
     ui.setText("region",r.name);
     ui.setText("description",r.description);
@@ -100,7 +101,7 @@ eve_init=function() {
     if(!controller.switchTo("meadow.arrival",5.0)) throw "Missing initial camera view";
     controller.update(5.0); controller.playSequence(10.0);
     weather.init(gfx); weather.setEnvironmentEnabled(false);
-    local rc=gfx.getRenderControl(); rc.enable("gbuffer"); rc.compile();
+    local rc=gfx.getRenderControl(); need(rc.requestFeature("gbuffer",true)); rc.compile();
     fog=gfx.newVolumetric(); fog.setMode("fog"); fog.setQuality("medium");
     fog.setFogStart(7.0); fog.setFogEnd(110.0); fog.setFogHeight(1.5);
     fog.setFogHeightFalloff(0.20); fog.setFogNoise(0.23);
@@ -130,7 +131,6 @@ eve_update=function(dt) {
     residentTime+=dt; poll+=dt;
     if(poll>=0.25) {
         poll=0.0; refreshBinding();
-        tour_state.trees=regions[active].trees;
         tour_state.cameraX=camera.getEyeX();
         ui.select("tour"); ui.setText("progress",(tour_state.paused?"PAUSED":"AUTO TOUR")+" / visited "+tour_state.visited+" of 4");
         ui.select("controls"); ui.setText("notice",notice);
@@ -150,7 +150,8 @@ eve_update=function(dt) {
     foreach(f in world.fauna) {
         local x=f.x+(f.animal?sin(elapsed*0.32+f.phase)*0.6:0.0);
         local z=f.z+(f.animal?cos(elapsed*0.32+f.phase)*0.3:0.0);
-        foreach(p in f.parts) p.o.setPosition(x+p.x,groundHeight(x,z)+p.y+sin(elapsed*2.0+f.phase)*0.025,z+p.z);
+        local y=groundHeight(x,z)+sin(elapsed*2.0+f.phase)*0.025;
+        foreach(p in f.parts) p.o.setPosition(x+p.x,y+p.y,z+p.z);
     }
 };
 

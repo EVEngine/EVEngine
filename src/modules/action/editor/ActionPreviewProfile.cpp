@@ -274,7 +274,8 @@ Result<void> ActionPreviewProfileStore::save(const ActionPreviewProfile& profile
     if (!json) return Result<void>::failure(json.status());
 
     const auto destination = pathFor(profile.actionAsset);
-    const auto temporary   = std::filesystem::path(destination.string() + ".tmp");
+    auto       temporary   = destination;
+    temporary += ".tmp";
     std::error_code error;
     std::filesystem::create_directories(destination.parent_path(), error);
     if (error)
@@ -286,21 +287,19 @@ Result<void> ActionPreviewProfileStore::save(const ActionPreviewProfile& profile
             return Result<void>::failure(Diagnostic::error(
                 DiagnosticCode::Failed, "could not open action preview sidecar temporary file", temporary.string()));
         output << json.value();
-        output.flush();
-        if (!output)
+        output.close();
+        if (!output) {
+            std::filesystem::remove(temporary, error);
             return Result<void>::failure(Diagnostic::error(
                 DiagnosticCode::Failed, "could not write action preview sidecar", temporary.string()));
+        }
     }
     std::filesystem::rename(temporary, destination, error);
     if (error) {
-        std::error_code removeError;
-        std::filesystem::remove(destination, removeError);
-        error.clear();
-        std::filesystem::rename(temporary, destination, error);
-    }
-    if (error)
+        std::filesystem::remove(temporary, error);
         return Result<void>::failure(Diagnostic::error(
             DiagnosticCode::Failed, "could not atomically replace action preview sidecar", destination.string()));
+    }
     return Result<void>::success(Status::success(StatusCode::Applied));
 }
 

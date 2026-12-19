@@ -226,6 +226,13 @@ public:
     std::string attributeAt(int index) const;
 
 private:
+    friend class AttributeProjection;
+    friend class AttributeSetResourceAccount;
+    friend class AttributeSetStateAdapter;
+
+    struct Detached {};
+    AttributeSet(const AttributeSet& other, Detached);
+    void        adoptValues(AttributeSet&& candidate) noexcept;
     void rebuildOrder() const;
     static bool isValidOperation(const AttributeModifier& modifier) noexcept;
     void        publishWorldAdapter();

@@ -184,6 +184,15 @@ execute.when = "kind == \"damage\" && context.target_hp_ratio < 0.3 && has_tag(\
 事件日志运行时分配的 `eventId` 与 `sequence` 不属于结算语义，因此不会造成回放伪差异；因果、关联、
 schema、tick、flags 和 payload 仍会参与比较。
 
+`settlement:result` 事件的 tick 和随机决定序号均在有符号 64 位范围内时，载荷沿用
+schema version 1 的 JSON 整数表示。任一字段超出该范围时使用 schema version 2，
+该事件的 tick 与所有随机决定序号统一写成无符号十进制字符串。回放先验证历史结果摘要，
+再核对旧版载荷中的窄化整数与信封 tick、请求中的随机流和序号。匹配时按新版表示比较，
+实际字段差异仍会报告。
+
+条件中的十进制和十六进制数字使用点作小数点，支持各自的科学计数法。转换采用固定语法，
+超出浮点可表示范围时，条件编译会给出解析诊断。
+
 RPG 吸血链可以为父伤害和派生治疗分别保存记录，再从父请求恢复并执行完整链。Combat/RTS 的
 `DamageOutcome` 直接保留实际进入共享流水线的 `settlementRequest` 与 `settlementResult`，因此批量单位伤害
 不需要由调用方重新拼装审计数据，也不会出现领域结果与回放结果来自两次计算的问题。

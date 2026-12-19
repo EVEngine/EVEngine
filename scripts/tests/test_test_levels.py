@@ -7,6 +7,7 @@ import sys
 import tempfile
 import subprocess
 import unittest
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 if str(SCRIPTS) not in sys.path:
@@ -15,6 +16,32 @@ import test_levels as levels  # noqa: E402
 
 
 class TestLevelCatalogueTests(unittest.TestCase):
+    def test_literal_names_preserve_commas_escapes_and_ignore_comments(self):
+        text = r'''TEST_CASE(/* "not a name" */ "comma, " "and \"quote\"") {}
+TEST_CASE_FIXTURE(Fixture, "fixture,comma", skip()) {}
+#define GENERATED(x) TEST_CASE("prefix," #x) {}
+'''
+        self.assertEqual(set(levels.cases_in(text)), {'comma, and "quote"', 'fixture,comma'})
+        self.assertEqual(levels.generated_prefixes_in(text), {'prefix,'})
+
+    def test_failed_metadata_write_preserves_previous_file_and_removes_candidate(self):
+        data, _ = self.fixture()
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "levels.cmake"
+            output.write_text("previous", encoding="utf-8")
+            create = levels.tempfile.NamedTemporaryFile
+
+            def failing_stream(*args, **kwargs):
+                stream = create(*args, **kwargs)
+                stream.write = mock.Mock(side_effect=OSError("disk full"))
+                return stream
+
+            with mock.patch.object(levels.tempfile, "NamedTemporaryFile", side_effect=failing_stream):
+                with self.assertRaisesRegex(OSError, "disk full"):
+                    levels.emit_cmake(data, output)
+            self.assertEqual(output.read_text(encoding="utf-8"), "previous")
+            self.assertEqual(list(Path(directory).iterdir()), [output])
+
     def test_default_ctest_selection_excludes_physical_gpu_benchmarks_and_their_bundles(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
@@ -412,6 +439,7 @@ void build() { ScriptTest script("fixture"); }
     def test_generator_calls_cannot_share_a_registration_line(self):
         text = '#define Generate(name) TEST_CASE("generated." #name) { CHECK(true); }\nGenerate(one) Generate(two)\n'
         self.assertEqual(levels.generator_line_collisions(text), [2])
+        self.assertEqual(levels.generator_line_collisions(text.replace("Generate(one)", "Generate(\none)")), [3])
         self.assertEqual(levels.generator_line_collisions(text.replace("Generate(one) Generate(two)", "Generate(one)\nGenerate(two)")), [])
 
     def test_integration_sources_do_not_use_legacy_origin_selectors(self):

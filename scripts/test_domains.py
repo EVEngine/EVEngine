@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import utf8_stdio
+from cpp_source import literal_includes
 
 REPO = Path(__file__).resolve().parent.parent
 TEST_DIR = REPO / "test"
@@ -26,7 +27,6 @@ DOMAIN_TABLE = TEST_DIR / "test_domains.cmake"
 MODULES_DIR = REPO / "src" / "modules"
 
 TABLE_ROW_RE = re.compile(r'"([^";]+);([a-z0-9_]+)"')
-MODULE_INCLUDE_RE = re.compile(r'#include\s+"([A-Za-z0-9_/.]+)"')
 DOMAIN_NAME_RE = re.compile(r"^\s*([a-z0-9_]+)\s*$", re.MULTILINE)
 
 # A test translation unit that provides the runner entry point for every domain
@@ -169,8 +169,8 @@ def _module_domains(
     """
     counts: dict[str, int] = {}
     order: list[str] = []
-    for match in MODULE_INCLUDE_RE.finditer(source):
-        parts = match.group(1).split("/")
+    for _delimiter, name in literal_includes(source):
+        parts = name.split("/")
         if len(parts) < 2:
             continue
         two_segment = "/".join(parts[:2])
@@ -184,7 +184,7 @@ def _module_domains(
             counts[domain] = 0
             order.append(domain)
         counts[domain] += 1
-    return sorted(order, key=lambda domain: (-counts[domain], order.index(domain)))
+    return sorted(order, key=lambda domain: -counts[domain])
 
 
 def classify(

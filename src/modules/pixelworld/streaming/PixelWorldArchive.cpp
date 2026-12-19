@@ -159,7 +159,14 @@ eve::Result<eve::SnapshotEnvelope> archiveChunkBatch(
         return eve::Result<eve::SnapshotEnvelope>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "Chunk archive exceeds record budget",
                                    "chunks", {}, "pixelworld.chunk-archive"));
+    const auto liveChunks =
+        std::count_if(batch.chunks.begin(), batch.chunks.end(), [](const auto& chunk) { return !chunk.removed; });
+    if (static_cast<std::uint64_t>(liveChunks) > kMaximumDecodedBytes / kDecodedChunkBytes)
+        return eve::Result<eve::SnapshotEnvelope>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "Chunk archive exceeds decoded byte budget",
+                                   "chunks", {}, "pixelworld.chunk-archive"));
     eve::Value::Array records;
+    records.reserve(batch.chunks.size());
     std::optional<std::pair<int, int>> previous;
     for (const auto& chunk : batch.chunks) {
         const std::pair<int, int> key{chunk.y, chunk.x};
@@ -229,13 +236,16 @@ eve::Result<eve::pixelworld::PixelChunkBatch> decodeChunkBatchArchive(
                                                                   "sourceSeed"});
     if (!root) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(root.status());
     auto catalog = decimal(root.value()->at("catalogFingerprint"), "payload.catalogFingerprint");
+    if (!catalog.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(catalog.status());
     auto seed = decimal(root.value()->at("sourceSeed"), "payload.sourceSeed");
+    if (!seed.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(seed.status());
     auto sequence = versionOne
                         ? eve::Result<std::uint64_t>::success(0)
                         : decimal(root.value()->at("sourceLastEditSequence"),
                                   "payload.sourceLastEditSequence");
+    if (!sequence.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(sequence.status());
     const auto* records = root.value()->at("chunks").getIf<eve::Value::Array>();
-    if (!catalog || !seed || !sequence || !records || records->size() > kMaximumArchiveChunks)
+    if (!records || records->size() > kMaximumArchiveChunks)
         return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::ParseError, "invalid Chunk archive payload", "payload", {},
                                    "pixelworld.chunk-archive"));
@@ -263,14 +273,18 @@ eve::Result<eve::pixelworld::PixelChunkBatch> decodeChunkBatchArchive(
                               "stored", "x", "y"});
         if (!record) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(record.status());
         auto x = integer(record.value()->at("x"), path + ".x");
+        if (!x.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(x.status());
         auto y = integer(record.value()->at("y"), path + ".y");
+        if (!y.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(y.status());
         auto revision = decimal(record.value()->at("revision"), path + ".revision");
+        if (!revision.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(revision.status());
         auto decodedSize = decimal(record.value()->at("decodedSize"), path + ".decodedSize");
+        if (!decodedSize.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(decodedSize.status());
         const auto* removed = record.value()->at("removed").getIf<bool>();
         auto codecValue = integer(record.value()->at("codec"), path + ".codec");
+        if (!codecValue.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(codecValue.status());
         const auto* hashText = record.value()->at("contentHash").getIf<std::string>();
-        if (!x || !y || !revision || !decodedSize || !removed || !codecValue || !hashText ||
-            revision.value() == 0 || revision.value() > batch.sourceRevision ||
+        if (!removed || !hashText || revision.value() == 0 || revision.value() > batch.sourceRevision ||
             codecValue.value() < 0 || codecValue.value() > int(PixelChunkArchiveCodec::Zstd))
             return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::ParseError, "invalid Chunk archive record", path, {}, "pixelworld.chunk-archive"));
@@ -301,7 +315,8 @@ eve::Result<eve::pixelworld::PixelChunkBatch> decodeChunkBatchArchive(
         if (!decoded) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(decoded.status());
         const auto expectedHash = eve::ContentId::parse(*hashText);
         auto actualHash = digest(decoded.value(), hashProvider);
-        if (!expectedHash || !actualHash || actualHash.value() != *expectedHash)
+        if (!actualHash.ok()) return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(actualHash.status());
+        if (!expectedHash || actualHash.value() != *expectedHash)
             return eve::Result<eve::pixelworld::PixelChunkBatch>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::HashMismatch, "decoded Chunk content hash does not match",
                                        path, {}, "pixelworld.chunk-archive"));

@@ -17,9 +17,11 @@ class RunCiTestsTests(unittest.TestCase):
                 with self.subTest(platform=platform, mode=mode), tempfile.TemporaryDirectory() as directory:
                     root = Path(directory)
                     (root / "Makefile").write_text(
+                        ("SHELL := cmd.exe\n" if os.name == "nt" else "SHELL := /bin/sh\n") +
                         f".PHONY: build/{platform} ensure-built/{platform} test/{platform}\n"
                         f"build/{platform}:\n\t@echo unexpected > unexpected-rebuild\n\t@exit 17\n"
                         f"ensure-built/{platform}: build/{platform}\n"
+                        "\t@echo unexpected > unexpected-reconfigure\n\t@exit 18\n"
                         f"test/{platform}: ensure-built/{platform}\n"
                         "\t@echo jobs=$(CTEST_JOBS)\n\t@echo label=$(LABEL_FILTER)\n", encoding="utf-8")
                     env = dict(os.environ, CI_TEST_MODE=mode, MAKE=shutil.which("make") or "make")
@@ -31,5 +33,6 @@ class RunCiTestsTests(unittest.TestCase):
                         capture_output=True, encoding="utf-8", check=False)
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.assertFalse((root / "unexpected-rebuild").exists())
+                    self.assertFalse((root / "unexpected-reconfigure").exists())
                     self.assertIn("jobs=3", result.stdout)
                     self.assertIn("label=" + label, result.stdout)

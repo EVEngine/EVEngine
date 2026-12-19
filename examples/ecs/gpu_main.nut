@@ -23,8 +23,6 @@ class CpuMoveSystem extends eve.System {
         foreach (e in entities()) {
             e.pos.x += e.vel.x * dt
             e.pos.y += e.vel.y * dt
-            if (e.pos.x < 0.0 || e.pos.x > config.width - 24.0) e.vel.x = -e.vel.x
-            if (e.pos.y < 0.0 || e.pos.y > config.height - 24.0) e.vel.y = -e.vel.y
         }
     }
 }
@@ -80,12 +78,18 @@ eve_init = function() {
 }
 
 eve_update = function(dt) {
-    if (moveSys != null) moveSys.update(dt)
-    // Bounce on CPU so the GPU kernel stays a pure integrator.
-    if (useGpu) {
-        foreach (e in movers) {
-            if (e.pos.x < 0.0 || e.pos.x > config.width - 24.0) e.vel.x = -e.vel.x
-            if (e.pos.y < 0.0 || e.pos.y > config.height - 24.0) e.vel.y = -e.vel.y
+    moveSys.update(dt)
+    // Both paths integrate first and share the same boundary response.
+    local right = config.width - 24.0
+    local bottom = config.height - 24.0
+    foreach (e in movers) {
+        if (e.pos.x < 0.0 || e.pos.x > right) {
+            e.pos.x = e.pos.x < 0.0 ? 0.0 : right
+            e.vel.x = -e.vel.x
+        }
+        if (e.pos.y < 0.0 || e.pos.y > bottom) {
+            e.pos.y = e.pos.y < 0.0 ? 0.0 : bottom
+            e.vel.y = -e.vel.y
         }
     }
 }

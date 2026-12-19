@@ -129,8 +129,9 @@ function levelDocumentTerrainReference(raw) {
 /**
  * @brief Replace the live level with `document`.
  *
- * Everything is validated and the replacement is staged before the session is
- * mutated, so a rejected document leaves the editor exactly as it was.
+ * Validation and resource preparation precede scene publication. After commit,
+ * history and preview refresh problems are returned as displayable warnings.
+ * @return Empty string when publication and presentation both succeed.
  */
 function levelDocumentApply(document) {
     if(level.mode!="edit") throw "Stop Play before loading a document";
@@ -184,7 +185,7 @@ function levelDocumentApply(document) {
         }
     }
     foreach(record in library) levelValidateBlockRecord(record);
-    local stagedTerrain=null,stagedPieces={};
+    local stagedTerrain=null,stagedPieces={},stagedSpawns={},stagedLibrary=levelCopy(library);
     try {
         stagedTerrain=terrainBuild(reference,surface,false);
         if(stagedTerrain==null) throw level.status;
@@ -198,102 +199,103 @@ function levelDocumentApply(document) {
             if(!whiteboxCreateRenderable(piece,schema)) throw level.status;
             piece.entity.setVisible(false);
         }
+        foreach(record in document.spawns) {
+            local spawn=spawnDefault();
+            if("yaw" in record) spawn.yaw=record.yaw;
+            if("character" in record) spawn.character=record.character;
+            if("motionSet" in record) spawn.motionSet=record.motionSet;
+            stagedSpawns[record.object] <- spawn;
+            spawnBuildMarker(spawn);
+            spawn.facing.setVisible(false);
+        }
         local restored=level.session.restoreJson(sceneText);
         if(!restored.ok) throw restored.status.summary;
     } catch(error) {
         if(stagedTerrain!=null) levelReleaseRenderable(stagedTerrain.entity);
         foreach(id,piece in stagedPieces) levelReleaseRenderable(piece.entity);
+        foreach(id,spawn in stagedSpawns) spawnReleaseProjection(spawn);
         throw error;
     }
-    whiteboxCancelDrag();
-    foreach(id,piece in level.pieceHistory) levelReleaseRenderable(piece.entity);
+    local oldDrag=level.buildDrag, oldHistory=level.pieceHistory, oldTerrain=level.terrain,
+        oldPieces=level.pieces, oldSpawns=level.spawns;
+    level.buildDrag = null;
     level.pieceHistory = {};
-    terrainDispose();level.terrain=stagedTerrain;stagedTerrain.entity.setVisible(true);
-    foreach(id,piece in level.pieces) levelReleaseRenderable(piece.entity);
-    foreach(id,spawn in level.spawns) {
-        spawnReleaseProjection(spawn);
-    }
-    spawnReleaseRigCache();
-    level.pieces=stagedPieces;level.spawns={};level.library=levelCopy(library);
-    foreach(record in document.spawns) {
-        local spawn=spawnDefault();
-        if("yaw" in record) spawn.yaw=record.yaw;
-        if("character" in record) spawn.character=record.character;
-        if("motionSet" in record) spawn.motionSet=record.motionSet;
-        level.spawns[record.object] <- spawn;
-    }
+    level.terrain=stagedTerrain;
+    level.pieces=stagedPieces;level.spawns=stagedSpawns;level.library=stagedLibrary;
     if("player" in document) {
         if("character" in document.player) level.characterName=document.player.character;
         if("motionSet" in document.player) level.motionSetName=document.player.motionSet;
     }
     level.selected="";level.selection.clear();level.scope="root";level.blockIndex=-1;
     level.terrainUndo.clear();level.terrainRedo.clear();level.strokeBefore=null;level.terrainDraft=null;
-    scene.updateTransformsAll();levelRefreshObjects();
-    foreach(id,spawn in level.spawns) spawnBuildMarker(spawn,levelObject(id));
-    whiteboxReconcile();whiteboxSyncTransforms();spawnSyncTransforms();
     // A load establishes a new editing baseline; old semantic records are released.
     // Reopen on the loaded host to establish an empty command history.
-    local reopened=eve.SceneEditorModule().createLiveSession("level-designer.scene",levelHost());
-    if(!reopened.ok) throw reopened.status.summary;
-    level.session=reopened.value;
-    return true;
+    local warning = "";
+    try {
+        local reopened=eve.SceneEditorModule().createLiveSession("level-designer.scene",levelHost());
+        if(reopened.ok) level.session=reopened.value;
+        else warning = " · history could not be reset: " + reopened.status.summary;
+    } catch(error) {
+        warning = " · history could not be reset: " + error;
+    }
+    try {
+        stagedTerrain.entity.setVisible(true);
+        if(oldDrag!=null) levelReleaseRenderable(oldDrag.preview.entity);
+        if(oldTerrain!=null) levelReleaseRenderable(oldTerrain.entity);
+        foreach(id,piece in oldHistory) levelReleaseRenderable(piece.entity);
+        foreach(id,piece in oldPieces) levelReleaseRenderable(piece.entity);
+        foreach(id,spawn in oldSpawns) spawnReleaseProjection(spawn);
+        spawnReleaseRigCache();
+        levelRefreshObjects();
+        whiteboxSyncTransforms();spawnSyncTransforms();
+    } catch(error) {
+        warning += " · preview could not be refreshed: " + error;
+    }
+    return warning;
 }
 
 function levelLoadDocument() {
+    local warning;
     try {
         local fs = levelDocumentFilesystem();
         local text = fs.readText(levelDocumentPath());
         if (text == null || text.len() == 0) { level.status = "no saved level at " + levelDocumentPath(); return false; }
         local document = levelJsonDecode(text);
         if (typeof document != "table") throw "document root must be an object";
-        levelDocumentValidate(document);
-        levelDocumentApply(document);
-        levelFrameTerrain();
-        level.status = "loaded " + levelDocumentPath();
-        levelRefreshPanels();
-        return true;
+        warning = levelDocumentApply(document);
     } catch (error) {
         // A rejected document never leaves a partially mutated editor behind.
         level.status = "load failed: " + error;
         levelRefreshPanels();
         return false;
     }
+    levelPresentDocument("loaded " + levelDocumentPath() + warning);
+    return true;
 }
 
-/** @brief Discard authored content and start from an empty level. */
+function levelPresentDocument(message) {
+    level.status = message;
+    try {
+        levelFrameTerrain();
+        levelRefreshPanels();
+    } catch(error) {
+        levelStatus(message + " · panels could not be refreshed: " + error);
+    }
+}
+
+/** @brief Discard authored content only after staging an empty level. */
 function levelNewDocument() {
-    terrainEndStroke();
     if (level.mode == "play") levelStopPlay();
-    // Delete authored nodes through the session so the hierarchy stays the single
-    // authority. Deepest nodes go first: the session refuses to delete a node that
-    // still has children.
-    local order = levelHierarchyOrder();
-    for (local i = order.len() - 1; i >= 0; --i) {
-        if (order[i].id == "root") continue;
-        local removed = level.session.execute("scene.object.delete.v1", {object = order[i].id});
-        if (!removed.ok) level.status = removed.status.summary;
+    local candidate = levelJsonDecode(level.session.saveJson());
+    candidate.objects = [levelObject("root")];
+    local warning;
+    try {
+        warning = levelDocumentApply({schema=levelDocumentSchema(), schemaVersion=levelDocumentVersion(),
+            terrain=terrainDefaultReference(), scene=candidate, pieces=[], spawns=[]});
+    } catch (error) {
+        levelStatus("New level failed: " + error);
+        return false;
     }
-    foreach (id, piece in level.pieces)
-        levelReleaseRenderable(piece.entity);
-    foreach (id, spawn in level.spawns) {
-        spawnReleaseProjection(spawn);
-    }
-    whiteboxCancelDrag();
-    foreach(id,piece in level.pieceHistory) levelReleaseRenderable(piece.entity);
-    level.pieceHistory = {};
-    spawnReleaseRigCache();
-    level.pieces = {};
-    level.spawns = {};
-    level.selected = ""; level.selection.clear(); level.scope = "root";
-    level.library.clear(); level.blockIndex = -1;
-    level.terrainUndo.clear(); level.terrainRedo.clear();
-    terrainDispose();
-    if (terrainBuild(terrainDefaultReference()) == null) { level.status = "terrain rebuild failed"; return; }
-    local reopened=eve.SceneEditorModule().createLiveSession("level-designer.scene",levelHost());
-    if(!reopened.ok) throw reopened.status.summary;
-    level.session=reopened.value;
-    level.terrainDraft=null;
-    levelFrameTerrain();
-    levelRefreshPanels();
-    level.status = "new level";
+    levelPresentDocument("new level" + warning);
+    return true;
 }

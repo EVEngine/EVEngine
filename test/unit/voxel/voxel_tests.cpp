@@ -72,16 +72,44 @@ TEST_CASE("voxel.faceDir.y_rotation_cycle_and_normals") {
 
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_voxel)
 #include "voxel/Chunk.h"
+#include "voxel/CubeTypeRegistry.h"
+#include "voxel/Frustum.h"
 #include "voxel/VoxelPack.h"
 #include "voxel/VoxelRectDecode.h"
 #include "voxel/VoxelWorld.h"
 
 #include <array>
 #include <cstdint>
+#include <string>
 #include <vector>
 
 namespace test_voxel_unit {
 using namespace eve::voxel;
+
+TEST_CASE("voxel.frustum.rejectsBoxesBehindZeroToOneNearPlane") {
+    constexpr float identity[] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    const auto      frustum    = Frustum::fromViewProjColumnMajor(identity);
+    REQUIRE(!frustum.intersectsAABB(-.5f, -.5f, -.75f, .5f, .5f, -.25f));
+    REQUIRE(frustum.intersectsAABB(-.5f, -.5f, -.25f, .5f, .5f, .25f));
+    REQUIRE(frustum.intersectsAABB(-.5f, -.5f, .25f, .5f, .5f, .75f));
+    REQUIRE(!frustum.intersectsAABB(-.5f, -.5f, 1.25f, .5f, .5f, 1.75f));
+}
+
+TEST_CASE("voxel.cubeRegistry.countsOnlyRegisteredVariantsOnCapacityFailure") {
+    CubeTypeRegistry registry;
+    for (int id = 1; id <= 254; ++id) {
+        CubeType type;
+        type.name = std::to_string(id);
+        REQUIRE_NE(registry.add(type), 0);
+    }
+    std::string error;
+    CHECK_EQ(registry.loadFromJson(R"([{"name":"large","directional":true},{"name":"small"}])", &error), 1);
+    CHECK(!error.empty());
+    CHECK(registry.find("large") == nullptr);
+    REQUIRE(registry.find("small") != nullptr);
+    CHECK_EQ(registry.find("small")->id, 255);
+    CHECK_EQ(registry.variantCount(), 255);
+}
 
 // The 32-bit instance format is the CPU/GPU contract: local coordinates and
 // rectangle extents have five bits; texture has seven bits.

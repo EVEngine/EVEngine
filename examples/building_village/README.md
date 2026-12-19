@@ -77,7 +77,7 @@ grid through a physically checked connector. Falling itself continues when a rou
 
 - **Run complete workflow demo** needs an empty village. It checks blueprint disk round-trip,
   two independent houses, remodel isolation, roof support rejection, roof removal/undo,
-  world disk round-trip and undo/redo. Success prints `building_village.workflow PASS`.
+  world disk round-trip and undo/redo in dedicated `saves/workflow-check-*.json` files. Success prints `building_village.workflow PASS`.
 - **Test navigation** uses the bundled open-door single-floor recipe and checks four rotations,
   furniture clearance, removed targets, closed doors and restored door state, then actually
   walks inside. Success prints `building_village.navigation PASS`.
@@ -88,7 +88,7 @@ grid through a physically checked connector. Falling itself continues when a rou
   rejection and restore. The visitor then climbs two staircases to level 2 (about 6.1 m) and
   walks back outside. Success prints `building_village.multilevel topology PASS`,
   `building_village.multilevel ascent PASS` and `building_village.multilevel PASS`.
-  The recipe is saved through the same blueprint codec and can be copied into the village.
+  The recipe is saved separately as `saves/multilevel-check-blueprint.json` and selected for placement in the village.
 
 Tests use the bundled fixture shapes; arbitrary remodels may intentionally make routes
 unreachable. Existing houses are not deleted to make room for a demonstration.

@@ -14,6 +14,7 @@ from typing import List, Optional
 from .config import load_config
 from .models import OpenAIClient
 from .report import AssetRequest
+from .registry import McpError
 
 
 def _build_client(cfg, tier: str):
@@ -53,7 +54,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(
         prog="asset-pipeline-agent",
         description="外部素材管线：检索合规素材 -> Headless Blender 标准化 -> 入库 & 回调")
-    ap.add_argument("--config", default="config.example.json")
+    ap.add_argument("--config", help="JSON configuration path; omitted uses built-in defaults")
     ap.add_argument("--request", required=True, help="场景 Agent 的素材需求文本")
     ap.add_argument("--dry-run", action="store_true", help="不连引擎/API/Blender，使用仿真源闭合闭环")
     ap.add_argument("--trace", action="store_true", help="打印调度轨迹")
@@ -68,20 +69,30 @@ def main(argv: Optional[List[str]] = None) -> int:
         overrides["output"] = {"trace": True}
     if args.callback:
         overrides["callback"] = args.callback
-    cfg = load_config(args.config, overrides)
+    try:
+        cfg = load_config(args.config, overrides)
+    except (OSError, ValueError) as error:
+        ap.error(str(error))
     if args.trace:
         cfg.raw["trace"] = True
 
     request = AssetRequest()
     if args.up_axis:
         request.up_axis = args.up_axis
-    if args.max_triangles:
+    if args.max_triangles is not None:
         request.max_triangles = args.max_triangles
     if args.callback:
         request.callback = args.callback
 
-    brain, registry = build_runtime(cfg)
-    report = brain.run(args.request, request)
+    try:
+        brain, registry = build_runtime(cfg)
+    except McpError as error:
+        print(f"[error] {error}", file=sys.stderr)
+        return 1
+    try:
+        report = brain.run(args.request, request)
+    finally:
+        registry.close()
 
     print(json.dumps({
         "accepted": report.accepted,
@@ -89,7 +100,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         "summary": report.summary,
         "outcomes": [o.to_dict() for o in report.outcomes],
     }, ensure_ascii=False))
-    registry.close()
 
     out_path = args.report or cfg.get("output", {}).get("report_path", "asset_pipeline_report.json")
     try:
@@ -101,7 +111,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             }, ensure_ascii=False, indent=2))
         print(f"[info] report written to {out_path}", file=sys.stderr)
     except OSError as e:
-        print(f"[warn] cannot write report: {e}", file=sys.stderr)
+        print(f"[error] cannot write report: {e}", file=sys.stderr)
+        return 1
 
     return 0 if report.accepted > 0 else 1
 

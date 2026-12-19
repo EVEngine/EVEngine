@@ -39,7 +39,9 @@ public:
     /** @brief Action cancel window state. */
     ~ActionCancelWindowState() override;
 
-    /** @brief Sets the enabled. */
+    /** @brief Opt this state owner into or out of Action window dispatch.
+     * @param enabled False also clears the owner's active windows.
+     */
     void setEnabled(bool enabled);
     /** @brief Enabled. */
     [[nodiscard]] bool enabled() const;

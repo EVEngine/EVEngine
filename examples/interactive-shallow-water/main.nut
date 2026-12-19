@@ -26,7 +26,8 @@ persist cam=null
 persist fieldImage=null
 persist fieldTex=null
 persist pondGradient=null
-persist pondBeds=[]
+persist pondResetPending=false
+persist pondDebugMesh=null
 persist shoreTelemetry={tick=0,depth=0.0,speed=0.0,outwardFlow=0.0,surface=0.55,wetFront=0.0}
 persist showFieldBoards=false
 persist paused=false
@@ -74,7 +75,10 @@ function pondCamera() {
 }
 function pondReset() {
     requireOk(sim.fillSurface(WATER_DEPTH),"level lake over shore bed");elapsed=0.0;fixedTick=0;accumulator=0.0;
-    characterX=6.4;characterZ=6.4;pondShorePath=false;footfallCount=0;wader.previous.clear();pondProbe=null;pondProbePrevious=null;
+    characterX=6.4;characterZ=6.4;characterVx=0.0;characterVz=0.0;
+    pondShorePath=false;footfallCount=0;wader.previous.clear();wader.contact=[false,false];
+    pondProbe=null;pondProbePrevious=null;pondColliderSamples.clear();
+    pondProbeObject.setVisible(false);pondResetPending=true;
     requireOk(sim.clearColliders(),"reset colliders");
 }
 function pondShoreWalk() {
@@ -90,16 +94,12 @@ function pondStartProbe(vx,vz) {
     pondProbe={x=6.4,z=6.4,age=0.0,vx=vx,vz=vz,plunge=false};pondProbePrevious=null;
 }
 function pondPick(mx,my) {
-    local fx=pondTarget[0]-pondEye[0],fy=pondTarget[1]-pondEye[1],fz=pondTarget[2]-pondEye[2];
-    local len=sqrt(fx*fx+fy*fy+fz*fz);fx/=len;fy/=len;fz/=len;
-    local rx=-fz,rz=fx;local rlen=sqrt(rx*rx+rz*rz);rx/=rlen;rz/=rlen;
-    local ux=-rz*fy,uy=rz*fx-rx*fz,uz=rx*fy;
-    local sx=(mx/gfx.getWidth().tofloat()*2.0-1.0)*gfx.getWidth().tofloat()/gfx.getHeight()*0.41421356;
-    local sy=(1.0-my/gfx.getHeight().tofloat()*2.0)*0.41421356;
-    local dx=fx+rx*sx+ux*sy,dy=fy+uy*sy,dz=fz+rz*sx+uz*sy;
+    cam.screenToRay(mx.tofloat(),my.tofloat(),gfx.getWidth().tofloat(),gfx.getHeight().tofloat());
+    local dy=cam.getScreenRayDirY();
     if(dy>=-0.001) return null;
-    local travel=(WATER_DEPTH-pondEye[1])/dy;
-    return [pondEye[0]+dx*travel,pondEye[2]+dz*travel];
+    local travel=(WATER_DEPTH-cam.getScreenRayOriginY())/dy;
+    return [cam.getScreenRayOriginX()+cam.getScreenRayDirX()*travel,
+        cam.getScreenRayOriginZ()+cam.getScreenRayDirZ()*travel];
 }
 function pondSyncMesh() {
     pondBegin("surfaceSyncMs");
@@ -138,13 +138,12 @@ function pondUpdateProbe(dt) {
 }
 function pondDebugBoxes() {
     if(!pondColliderDebug) {foreach(box in pondColliderBoxes) box.setVisible(false);return;}
-    local cube=null;if(pondColliderBoxes.len()<pondColliderSamples.len()*12) cube=gfx.newMeshCube(1.0);
+    if(pondDebugMesh==null && pondColliderSamples.len()>0) pondDebugMesh=gfx.newMeshCube(1.0);
     while(pondColliderBoxes.len()<pondColliderSamples.len()*12) {
-        local box=sceneProp(cube,"",[1.0,0.3,0.04],0.0,0.0,0.0,0.01,0.01,0.01,cam);
+        local box=sceneProp(pondDebugMesh,"",[1.0,0.3,0.04],0.0,0.0,0.0,0.01,0.01,0.01,cam);
         box.setCastShadow(false);box.setReceiveLight(false);box.setVisible(false);pondColliderBoxes.append(box);
     }
-    foreach(i,box in pondColliderBoxes) box.setVisible(false);
-    if(!pondColliderDebug) return;
+    for(local i=pondColliderSamples.len()*12;i<pondColliderBoxes.len();++i) pondColliderBoxes[i].setVisible(false);
     foreach(i,c in pondColliderSamples) {
         local edge=0;
         for(local axis=0;axis<3;++axis) for(local a=-1;a<=1;a+=2) for(local b=-1;b<=1;b+=2) {
@@ -168,6 +167,7 @@ function pondSamplePhysics() {
 }
 function pondAdvance(count) {
     for(local i=0;i<count;++i) pondStep();pondSyncMesh();pondSamplePhysics();pondDebugBoxes();
+    pondResetPending=false;
 }
 eve_init=function() {
     gfx.setBackgroundColor(0.12,0.24,0.39,1.0);local rc=gfx.getRenderControl();rc.disable("gbuffer");rc.enable("shadow");
@@ -191,6 +191,7 @@ eve_init=function() {
     sceneEnvironment(cam,6.4,1.0,6.4);
     fluids=eve.Fluids();imageApi=eve.Image();sim=fluids.newShallowWater(RES,RES,CELL,true);
     if(sim==null) throw "Shallow-water solver unavailable";
+    local pondBeds=[];
     for(local z=0;z<RES;++z) for(local x=0;x<RES;++x) pondBeds.append(pondBed((x+0.5)*CELL,(z+0.5)*CELL));
     requireOk(sim.setBed(pondBeds),"shared visible and physical shore bed");
     waterFx=gfx.newWater();waterFx.createPlane(LAKE,LAKE,RES-1,RES-1);
@@ -203,7 +204,7 @@ eve_init=function() {
     fieldTex=waterFx.getDepthGradientTexture();
     gfx.setTextureSampler(fieldTex,"linear","linear",1.0,0.0);
     pondProbeObject=sceneProp(gfx.newMeshSphere(16,10),"wood",[0.8,0.65,0.35],6.4,0.5,6.4,0.19,0.19,0.19,cam);
-    pondProbeObject.setVisible(false);pondCharacterInit();pondReset();pondCharacterPose(0.0);pondSyncMesh();
+    pondProbeObject.setVisible(false);pondCharacterInit();pondReset();
     pondTelemetry.backend=sim.usingGpu()?"GPU":(sim.usedBackendFallback()?"CPU-fallback":"CPU");
     print("interactive-shallow-water ready: "+pondTelemetry.backend+"; WASD move, LMB splash, P auto walk, V view, Space pause, R reset, F data\n");
 };
@@ -236,11 +237,16 @@ eve_update=function(dt) {
     local down=mouse.isDown(1);
     if(down && !prevMouse && !paused) {local hit=pondPick(mouse.getX(),mouse.getY());if(hit!=null) pondSplash(hit[0],hit[1]);}
     prevMouse=down;
+    local steps=0;
     if(!paused) {
         accumulator+=dt>0.1?0.1:dt;
-        local steps=0;while(accumulator>=FIXED_DT && steps<6) {pondStep();accumulator-=FIXED_DT;++steps;}
-        if(steps>0) pondSyncMesh();
+        while(accumulator>=FIXED_DT && steps<6) {pondStep();accumulator-=FIXED_DT;++steps;}
+    }
+    if(steps>0 || pondResetPending) {
+        if(steps==0) pondCharacterPose(0.0);
+        pondSyncMesh();
         pondSamplePhysics();
+        pondResetPending=false;
     }
     if(pondView==1) pondCamera();
     if(pondColliderDebug) pondDebugBoxes();

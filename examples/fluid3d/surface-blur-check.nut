@@ -2,7 +2,7 @@
 function verifySurfaceBlurRadius() {
     local localSurface = fluids.newSurfaceRenderer(64, 64);
     local configured = localSurface.configureSurfaceBlurRadius(0.02);
-    if (!configured.ok) throw configured.error.message;
+    if (!configured.ok) throw configured.status.summary;
     if (localSurface.configureSurfaceBlurRadius(-0.01).ok)
         throw "Negative surface blur radius was accepted";
     if (localSurface.configureSurfaceBlurRadius(0.1001).ok)

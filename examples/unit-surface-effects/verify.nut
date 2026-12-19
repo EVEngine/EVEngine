@@ -1,5 +1,5 @@
 // Called after real shader creation; verifies public parameter and isolation contracts.
-function verifyUnitSurfaceEffects(effects,units,neutral) {
+function verifyUnitSurfaceEffects(units,neutral) {
     function rejects(action) {
         local rejected=false;
         try {action();} catch(error) {rejected=true;}
@@ -7,25 +7,28 @@ function verifyUnitSurfaceEffects(effects,units,neutral) {
     }
     if(unitSurfaceUniforms.len()!=32) throw "unit-surface: expected 128-byte parameter block";
     local ids=unitSurfacePresetNames();
-    if(ids.len()!=26 || effects.len()!=26) throw "unit-surface contract: incomplete catalogue";
+    if(ids.len()!=26 || units.len()!=ids.len()) throw "unit-surface contract: incomplete catalogue";
     foreach(i,id in ids) {
-        if(effects[i].values.mode!=i.tofloat()) throw "unit-surface contract: unstable preset mode";
+        local effect=units[i].effect;
+        if(effect.values.mode!=i.tofloat()) throw "unit-surface contract: unstable preset mode";
         local hasMaterial=("material" in unitSurfacePresets[id]) && unitSurfacePresets[id].material;
-        if((effects[i].materialShader!=null)!=hasMaterial) throw "material stage availability mismatch";
-        effects[i].set("time",1.25);effects[i].set("seed",17.0);
-        effects[i].set("progress",0.5);
-        effects[i].set("distortion",0.35);effects[i].set("seed",0.0);
+        if((effect.materialShader!=null)!=hasMaterial) throw "material stage availability mismatch";
+        effect.set("time",1.25);effect.set("seed",17.0);
+        effect.set("progress",0.5);
+        effect.set("distortion",0.35);effect.set("seed",0.0);
     }
-    foreach(i,body in units) foreach(part in body) {
-        if(part.overlay.getMaterial().getSurfaceMode()!="transparent") throw "overlay entered opaque queue";
-        if(part.overlay.getMaterial().getDepthWrite()) throw "overlay unexpectedly writes depth";
+    foreach(i,unit in units) {
+        foreach(layer in unit.layers) {
+            if(layer.getMaterial().getSurfaceMode()!="transparent") throw "overlay entered opaque queue";
+            if(layer.getMaterial().getDepthWrite()) throw "overlay unexpectedly writes depth";
+        }
         local expected=i==8?"transparent":"opaque";
-        if(part.object.getMaterial().getSurfaceMode()!=expected) throw "base queue mismatch";
-        effects[i].setBaseEnabled(part.object,neutral,false);
-        if(part.object.getMaterial().getSurfaceMode()!="opaque") throw "neutral queue restore failed";
-        effects[i].setBaseEnabled(part.object,neutral,true);
+        if(unit.body.getMaterial().getSurfaceMode()!=expected) throw "base queue mismatch";
+        unit.effect.setBaseEnabled(unit.body,neutral,false);
+        if(unit.body.getMaterial().getSurfaceMode()!="opaque") throw "neutral queue restore failed";
+        unit.effect.setBaseEnabled(unit.body,neutral,true);
     }
-    local shield=effects[0], hit=effects[1];
+    local shield=units[0].effect, hit=units[1].effect;
     shield.set("opacity",0.4);
     if(hit.values.opacity!=0.8) throw "unit-surface contract: shared instance parameters";
     rejects(function(){shield.set("opacity",1.1);});

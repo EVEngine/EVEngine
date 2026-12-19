@@ -12,8 +12,10 @@
         "emitterLife": 1.8,
         "looping": true,
         "emissionRate": 0.0,
+        "randomSeed": 20260827,
+        "autoRandomSeed": false,
         "bursts": [[0.0, 28], [0.9, 18]],
-        "particleLifetime": [0.45, 0.85],
+        "particleLife": [0.45, 0.85],
         "particleSize": [24.0, 24.0],
         "sizes": [1.4, 0.25],
         "speed": [35.0, 95.0],
@@ -35,8 +37,10 @@
         "emitterLife": 1.8,
         "looping": true,
         "emissionRate": 0.0,
+        "randomSeed": 20260828,
+        "autoRandomSeed": false,
         "bursts": [[0.0, 72], [0.9, 36]],
-        "particleLifetime": [0.7, 1.4],
+        "particleLife": [0.7, 1.4],
         "particleSize": [7.0, 22.0],
         "sizes": [1.2, 0.15],
         "speed": [80.0, 230.0],
@@ -46,7 +50,7 @@
         "renderMode": "velocity",
         "stretch": 0.08,
         "blendMode": "additive",
-        "colorOverLifetime": [
+        "colorOverLife": [
           [0.0, 1.0, 0.96, 0.65, 1.0],
           [0.35, 1.0, 0.35, 0.08, 0.9],
           [1.0, 0.3, 0.04, 0.01, 0.0]

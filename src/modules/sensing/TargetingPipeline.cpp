@@ -2,6 +2,7 @@
 #include "sensing/TargetingPipeline.h"
 
 #include "common/Capability.h"
+#include "sensing/SensingGeometry.h"
 
 #include <algorithm>
 #include <cmath>
@@ -12,24 +13,6 @@ namespace eve::sensing {
 namespace {
 
 bool finite(float v) noexcept { return std::isfinite(v); }
-
-bool insideCone(float px, float py, float apexX, float apexY, float dirX, float dirY, float halfAngle,
-                float range) noexcept {
-    const float dx     = px - apexX;
-    const float dy     = py - apexY;
-    const float distSq = dx * dx + dy * dy;
-    if (distSq > range * range) return false;
-    if (distSq == 0.f) return true;
-    const float facingLen = std::hypot(dirX, dirY);
-    if (!(facingLen > 0.f)) return false;
-    const float invDist = 1.f / std::sqrt(distSq);
-    const float nx      = dx * invDist;
-    const float ny      = dy * invDist;
-    const float fx      = dirX / facingLen;
-    const float fy      = dirY / facingLen;
-    const float dot     = std::clamp(nx * fx + ny * fy, -1.f, 1.f);
-    return std::acos(dot) <= halfAngle;
-}
 
 [[nodiscard]] bool matchesFactFilters(const Subject& subject, float distance, const QuerySpec& spec) {
     for (const auto& tag : spec.requiredTags)
@@ -110,7 +93,7 @@ public:
                                        const TargetingTaskStep& step) const override {
         if (!finite(step.coneHalfAngle) || step.coneHalfAngle < 0.f || step.coneHalfAngle > 3.14159265f ||
             !finite(step.coneRange) || step.coneRange < 0.f || !finite(context.dirX) || !finite(context.dirY) ||
-            !(std::hypot(context.dirX, context.dirY) > 0.f)) {
+            (context.dirX == 0.f && context.dirY == 0.f)) {
             return Result<void>::failure(
                 Diagnostic::error(DiagnosticCode::InvalidArgument,
                                   "sensing.filter.cone requires finite facing, halfAngle in [0,pi], range >= 0",
@@ -119,8 +102,8 @@ public:
         std::vector<RankedCandidate> kept;
         kept.reserve(inout.size());
         for (const auto& candidate : inout) {
-            if (insideCone(candidate.x, candidate.y, context.origin.x, context.origin.y, context.dirX, context.dirY,
-                           step.coneHalfAngle, step.coneRange)) {
+            if (detail::isInsideCone2D(double(candidate.x) - context.origin.x, double(candidate.y) - context.origin.y,
+                                       context.dirX, context.dirY, step.coneHalfAngle, step.coneRange)) {
                 kept.push_back(candidate);
             }
         }
@@ -295,6 +278,7 @@ Result<TargetingPlan> TargetingPipeline::compile(const TargetingPreset& preset) 
         if (step.taskId == "sensing.select.world") {
             plan.minCount_ = step.querySpec.minCount;
             plan.maxCount_ = step.querySpec.maxCount;
+            plan.countPolicy_ = step.querySpec.countPolicy;
         }
         plan.steps_.push_back({found->second, step});
     }
@@ -304,12 +288,13 @@ Result<TargetingPlan> TargetingPipeline::compile(const TargetingPreset& preset) 
 Result<void> TargetingPipeline::registerPreset(TargetingPreset preset) {
     auto compiled = compile(preset);
     if (!compiled) return Result<void>::failure(compiled.status());
-    presets_.insert_or_assign(preset.id, std::move(compiled).takeValue());
+    auto plan = std::make_shared<const TargetingPlan>(std::move(compiled).takeValue());
+    presets_.insert_or_assign(std::move(preset.id), std::move(plan));
     return Result<void>::success(Status::success(StatusCode::Applied));
 }
 
 bool TargetingPipeline::hasPreset(std::string_view presetId) const noexcept {
-    return presets_.find(std::string(presetId)) != presets_.end();
+    return presets_.find(presetId) != presets_.end();
 }
 
 Result<CandidateQueryResult> TargetingPipeline::execute(TargetingSourceContext& context,
@@ -337,22 +322,24 @@ Result<CandidateQueryResult> TargetingPlan::execute(TargetingSourceContext& cont
             return a.id < b.id;
         });
     }
-    if (working.size() > maxCount_) working.resize(maxCount_);
-    if (working.size() < minCount_) {
-        return Result<CandidateQueryResult>::failure(Diagnostic::error(
-            DiagnosticCode::PreconditionViolation, "final candidates below minCount", "pipeline.count", {}, "sensing"));
+    if (working.size() > maxCount_ && countPolicy_ == CountPolicy::TruncateToMax) working.resize(maxCount_);
+    if (working.size() < minCount_ || working.size() > maxCount_) {
+        return Result<CandidateQueryResult>::failure(Diagnostic::error(DiagnosticCode::PreconditionViolation,
+                                                                       "final candidate count violates query policy",
+                                                                       "pipeline.count", {}, "sensing"));
     }
     return Result<CandidateQueryResult>::success(CandidateQueryResult{std::move(working)});
 }
 
 Result<CandidateQueryResult> TargetingPipeline::executePreset(TargetingSourceContext& context,
                                                               std::string_view         presetId) const {
-    const auto found = presets_.find(std::string(presetId));
+    const auto found = presets_.find(presetId);
     if (found == presets_.end()) {
         return Result<CandidateQueryResult>::failure(Diagnostic::error(
             DiagnosticCode::NotFound, "targeting preset is not registered", "preset.id", {}, "sensing"));
     }
-    return found->second.execute(context);
+    const auto plan = found->second;
+    return plan->execute(context);
 }
 
 }  // namespace eve::sensing

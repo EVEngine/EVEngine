@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "AudioTypes.h"
+#include "common/LifetimeWitness.h"
 #include "common/Result.h"
 
 namespace eve {
@@ -29,12 +30,24 @@ class Audio;
  */
 class EVENGINE_API_BACKENDS Source {
 public:
-    /** @brief Creates a static source from decoded audio (both arguments required). */
+    /**
+     * @brief Upload decoded PCM to a static OpenAL source.
+     * @param audio Active playback owner, borrowed for the source lifetime.
+     * @param data Decoded PCM borrowed only during construction.
+     * @throws eve::Exception if the input or OpenAL upload cannot be admitted.
+     */
     Source(Audio *audio, sound::SoundData *data);
     /** @brief Creates a streaming (or static-decoder) source; ownership of decoder is optional. */
     Source(Audio *audio, sound::Decoder *decoder, bool streaming, bool takeDecoderOwnership = false);
     /** @brief Source. */
     ~Source();
+
+    /**
+     * @brief Observe this source identity without extending its ownership.
+     * @return A witness invalidated when this source starts destruction.
+     * @thread Playback owner thread only.
+     */
+    [[nodiscard]] LifetimeWitness lifetime() const noexcept { return lifetime_.witness(); }
 
     /** @brief Starts (or resumes) playback. */
     void play();
@@ -144,17 +157,20 @@ public:
 private:
     friend class Audio;
 
+    LifetimeOwner lifetime_;
+
     void                       applyGainPitch();
     void                       applyRolloff();
     void                       applyBalanceToAl();
     ALenum                     alFormat() const;
-    void                       ensureStaticBuffer();
+    void                       releaseOpenAlSource() noexcept;
     int                        decoderSampleRateOr(int fallback) const;
     float                      currentAudibleVolume() const noexcept;
     [[nodiscard]] Result<void> beginFade(float targetVolume, float durationSeconds, float now, bool stopWhenSilent);
 
     Audio*            audio       = nullptr;
-    sound::SoundData* staticData  = nullptr;
+    int               staticChannels_ = 0;
+    double            staticDuration_ = 0.0;
     sound::Decoder*   decoder     = nullptr;
     bool              ownsDecoder = false;
     bool              streaming   = false;

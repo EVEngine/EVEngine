@@ -13,6 +13,10 @@
 #include <span>
 #include <vector>
 
+namespace eve::pixelworld_replay {
+class PixelReplayLog;
+}
+
 namespace eve::pixelworld {
 
 class PixelWorldControlService;
@@ -373,6 +377,9 @@ public:
 
 private:
     friend class PixelWorldControlService;
+    friend class eve::pixelworld_replay::PixelReplayLog;
+    [[nodiscard]] eve::Result<void> validateEdit(const PixelEditCommand& command, std::uint64_t previousSequence) const;
+    [[nodiscard]] PixelEditReceipt  applyAdmittedEdit(const PixelEditCommand& command);
     eve::Result<StepStats> advanceImpl(eve::SimulationTick tick, PixelWorkScheduler* scheduler);
     struct Impl;
     std::unique_ptr<Impl> impl_;

@@ -129,7 +129,7 @@ def execute(adapter, request, directory, timeout, origin):
             )
         result.update(outcome)
         value = read_json(result_path) if result_path.exists() else None
-        if value is not None:
+        if result_path.exists():
             result["usage"] = usage_metrics(value)
         if value and value.get("failureKind") == "provider_policy_denied":
             result["status"] = "blocked"
@@ -293,6 +293,7 @@ def run_workers(tasks, base, root, spec, adapter, args, origin):
     baseline_hashes = tree(base)
     baseline_head = git(base, "rev-parse", "HEAD").stdout.strip()
     results = {}
+    ancestors = {}
     pending = {t["id"]: t for t in tasks}
     phase_start = time.monotonic()
     slots = args.workers if args.schedule == "parallel" else 1
@@ -312,8 +313,10 @@ def run_workers(tasks, base, root, spec, adapter, args, origin):
                     }
                     del pending[task["id"]]
                 elif len(futures) < slots:
+                    dependencies = set(task["dependsOn"])
+                    ancestors[task["id"]] = dependencies.union(*(ancestors[d] for d in dependencies))
                     dependency_outputs = {
-                        d: results[d].get("outputs", {}) for d in task["dependsOn"]
+                        d: results[d]["outputs"] for d in sorted(ancestors[task["id"]])
                     }
                     request = request_for(
                         "worker",

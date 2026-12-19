@@ -1,7 +1,9 @@
 #include "common/grid/GridProjection.h"
+#include "common/Exception.h"
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 namespace eve::grid {
 namespace {
@@ -22,7 +24,8 @@ PlanarPoint cellToWorld(const GridConfig &cfg, int cx, int cy) {
         case GridLayout::Isometric:
         case GridLayout::IsometricZAsY:
             // 菱形投影（IsometricZAsY 在 v1 与 Isometric 同构，Z-as-Y 由平面轴承担）。
-            return {cfg.originX + float(cx - cy) * tw * 0.5f, cfg.originY + float(cx + cy) * th * 0.5f};
+            return {cfg.originX + (float(cx) - float(cy)) * tw * 0.5f,
+                    cfg.originY + (float(cx) + float(cy)) * th * 0.5f};
         case GridLayout::Staggered:
         case GridLayout::Hexagon: {
             const bool hex = cfg.layout == GridLayout::Hexagon && cfg.hexSideLength > 0.f;
@@ -43,38 +46,44 @@ PlanarPoint cellToWorld(const GridConfig &cfg, int cx, int cy) {
 float cellToDepthY(const GridConfig &cfg, int cx, int cy) { return cellToWorld(cfg, cx, cy).y + cfg.cellH; }
 
 CellCoord worldToCell(const GridConfig &cfg, float px, float py, int mapW, int mapH) {
+    const double tw = double(cfg.cellW) + cfg.cellGapX;
+    const double th = double(cfg.cellH) + cfg.cellGapY;
+    if (!std::isfinite(px) || !std::isfinite(py) || !std::isfinite(cfg.originX) || !std::isfinite(cfg.originY) ||
+        !std::isfinite(tw) || !std::isfinite(th) || tw <= 0.0 || th <= 0.0 || !std::isfinite(cfg.hexSideLength))
+        throw eve::Exception("Grid picking requires finite coordinates and positive finite cell pitches.");
+    const auto floorIndex = [](double value) {
+        const double rounded = std::floor(value);
+        if (!std::isfinite(rounded) || rounded < std::numeric_limits<int>::min() ||
+            rounded > std::numeric_limits<int>::max())
+            throw eve::Exception("Grid coordinate exceeds the supported integer range.");
+        return static_cast<int>(rounded);
+    };
+    const double lx = double(px) - cfg.originX;
+    const double ly = double(py) - cfg.originY;
     switch (cfg.layout) {
         case GridLayout::Rectangle: {
-            const float lx = px - cfg.originX;
-            const float ly = py - cfg.originY;
-            const float tw = cfg.cellW > 0.f ? cellPitchX(cfg) : 1.f;
-            const float th = cfg.cellH > 0.f ? cellPitchY(cfg) : 1.f;
-            return {int(std::floor(lx / tw)), int(std::floor(ly / th))};
+            return {floorIndex(lx / tw), floorIndex(ly / th)};
         }
         case GridLayout::Isometric:
         case GridLayout::IsometricZAsY: {
-            const float lx = px - cfg.originX;
-            const float ly = py - cfg.originY;
-            const float tw = cfg.cellW > 0.f ? cellPitchX(cfg) * 0.5f : 1.f;
-            const float th = cfg.cellH > 0.f ? cellPitchY(cfg) * 0.5f : 1.f;
-            const float a  = lx / tw;
-            const float b  = ly / th;
-            return {int(std::floor((b + a) * 0.5f)), int(std::floor((b - a) * 0.5f))};
+            const double a = lx / tw;
+            const double b = ly / th;
+            return {floorIndex(b + a), floorIndex(b - a)};
         }
         default: {
             // 最近格中心（staggered / hex）。
             CellCoord closest{};
-            float     best = 1e30f;
+            double    best = std::numeric_limits<double>::infinity();
             const int w    = std::max(1, mapW);
             const int h    = std::max(1, mapH);
             for (int y = 0; y < h; ++y) {
                 for (int x = 0; x < w; ++x) {
                     auto [wx, wy] = cellToWorld(cfg, x, y);
-                    wx += cfg.cellW * 0.5f;
-                    wy += cfg.cellH * 0.5f;
-                    const float dx = wx - px;
-                    const float dy = wy - py;
-                    const float d  = dx * dx + dy * dy;
+                    if (!std::isfinite(wx) || !std::isfinite(wy))
+                        throw eve::Exception("Grid cell position exceeds the supported float range.");
+                    const double dx = double(wx) + cfg.cellW * 0.5 - px;
+                    const double dy = double(wy) + cfg.cellH * 0.5 - py;
+                    const double d  = dx * dx + dy * dy;
                     if (d < best) {
                         best    = d;
                         closest = {x, y};

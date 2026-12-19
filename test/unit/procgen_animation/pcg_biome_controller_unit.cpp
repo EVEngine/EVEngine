@@ -166,7 +166,7 @@ TEST_CASE("procgen.pcg.spec.skinnedMeshCombination") {
         auto firstSkin = skinFor(first, {10, 10}, {bindA, bindB}, {0, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1},
                                  {1, 0, 0, 0, .75f, 0, 0, 0, 0, 0, 0, 0});
         auto secondSkin =
-            skinFor(second, {10, 20}, {bindA, identityBind()}, {0, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1},
+            skinFor(second, {10, 20}, {bindB, identityBind()}, {0, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1},
                     {.5f, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0});
         procgen_animation::PcgSkinnedMeshPlan plan;
         PcgMeshTransform                      transform;
@@ -176,12 +176,13 @@ TEST_CASE("procgen.pcg.spec.skinnedMeshCombination") {
         REQUIRE(procgen_animation::combinePcgSkinnedMeshesInto(output, plan).ok());
         REQUIRE(output.valid());
         REQUIRE(output.mesh()->getVertexCount() == 6);
-        REQUIRE(output.skin()->getBoneCount() == 4);
+        REQUIRE(output.skin()->getBoneCount() == 3);
         REQUIRE(output.skin()->getVertexSkinJoint(0, 0) == 0);
-        REQUIRE(output.skin()->getVertexSkinJoint(1, 0) == 2);
-        REQUIRE(output.skin()->getVertexSkinJoint(4, 0) == 3);
+        REQUIRE(output.skin()->getVertexSkinJoint(1, 0) == 1);
+        REQUIRE(output.skin()->getVertexSkinJoint(3, 0) == 1);
+        REQUIRE(output.skin()->getVertexSkinJoint(4, 0) == 2);
         REQUIRE(output.skin()->getVertexWeight(1, 0) == .75f);
-        REQUIRE(output.skin()->getInverseBindElement(2, 12) == 3.f);
+        REQUIRE(output.skin()->getInverseBindElement(1, 12) == 3.f);
     };
     SUB_CASE("invalid input and empty publication do not replace prior result") {
         eve::animation::AnimSkinStreamData invalid;
@@ -201,6 +202,15 @@ TEST_CASE("procgen.pcg.spec.skinnedMeshCombination") {
         REQUIRE(!procgen_animation::combinePcgSkinnedMeshesInto(output, empty).ok());
         REQUIRE(output.skin() == beforeSkin);
         REQUIRE(output.mesh()->getVertexCount() == beforeVertices);
+
+        auto malformed              = mesh;
+        malformed.indices().front() = static_cast<std::uint32_t>(malformed.getVertexCount());
+        REQUIRE(!plan.appendSource(malformed, *skin, transform, "kept").ok());
+        REQUIRE(plan.getSourceCount() == 1);
+        REQUIRE(procgen_animation::combinePcgSkinnedMeshesInto(output, plan).ok());
+        REQUIRE(output.skin()->getVertexCount() == beforeVertices);
+        plan.clear();
+        REQUIRE(plan.getSourceCount() == 0);
     };
 }
 

@@ -73,7 +73,8 @@ function buildLivingScene() {
         }
     }
     local terrainMesh = eve.HeightmapTargetModule().newMesh(hm, CELL, 8.0);
-    skyTerrain = addObject(terrainMesh, -18.0, -1.5, -18.0,
+    if (!terrainMesh.ok) throw terrainMesh.status.summary;
+    skyTerrain = addObject(terrainMesh.value, -18.0, -1.5, -18.0,
         1.0, 1.0, 1.0, 0.17, 0.31, 0.16, 0.98);
     skyTerrain.setCastShadow(true);
     local pixels=eve.Image().newEmptyImageData(TW,TH,"RGBA8");
@@ -135,7 +136,7 @@ function buildSkyPanel() {
     ui.button("Strike lightning (S)", "strike");
     ui.text("Space pause | arrows time | C orbit | G curve", "hint");
     ui.end();
-    ui.mountBuildAs("skyPanel");
+    if (!ui.mountBuildAs("skyPanel")) throw "Living Sky panel mount failed";
     ui.select("skyPanel");
     ui.setHostOverlay(true);
     ui.setHostPos(24.0, 24.0, 265.0, 390.0);
@@ -167,6 +168,7 @@ eve_init = function() {
     skyCamera.setActive(true);
     skyCamera.setTarget(0.0, 1.8, -3.5);
     skyCamera.setFov(52.0);
+    skyCamera.setClipPlanes(0.1, 120.0);
     buildLivingScene();
     if (!skyUiReady) buildSkyPanel();
 
@@ -203,8 +205,6 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    updateRiver(dt);
-    updateNativeVegetation(dt);
     if (skyAutoCamera) {
         skyCamAngle += dt * 0.018;
         skyCamera.setEye(math.polarX(19.2, skyCamAngle), 8.0,
@@ -232,16 +232,21 @@ eve_update = function(dt) {
     }
 
     weather.update(dt, gfx);
+    updateRiver(dt);
+    updateNativeVegetation(dt);
     local p = skyPresets[skyWeather];
     daynight.setWeatherInfluence(p.cloud, weather.getFlash());
     daynight.update(dt, gfx);
 
-    local ex = math.polarX(19.2, skyCamAngle);
-    local ez = math.polarY(19.2, skyCamAngle);
-    skyClouds.setCamera(ex, 8.0, ez, 0.0, 1.8, -3.5, 0.0, 1.0, 0.0,
-                        52.0, 1.7778, 0.1, 120.0);
-    skyFog.setCamera(ex, 8.0, ez, 0.0, 1.8, -3.5, 0.0, 1.0, 0.0,
-                     52.0, 1.7778, 0.1, 120.0);
+    local width = gfx.getWidth(), height = gfx.getHeight();
+    if (width > 0 && height > 0) {
+        local ex = skyCamera.getEyeX(), ey = skyCamera.getEyeY(), ez = skyCamera.getEyeZ();
+        local tx = skyCamera.getTargetX(), ty = skyCamera.getTargetY(), tz = skyCamera.getTargetZ();
+        local fov = skyCamera.getFov(), nearClip = skyCamera.getNearClip(), farClip = skyCamera.getFarClip();
+        local aspect = width.tofloat()/height;
+        skyClouds.setCamera(ex, ey, ez, tx, ty, tz, 0.0, 1.0, 0.0, fov, aspect, nearClip, farClip);
+        skyFog.setCamera(ex, ey, ez, tx, ty, tz, 0.0, 1.0, 0.0, fov, aspect, nearClip, farClip);
+    }
     daynight.applyAtmosphere(skyClouds);
     daynight.applyAtmosphere(skyFog);
     skyCamera.setAmbient(daynight.getAmbientR() * 1.35, daynight.getAmbientG() * 1.35,
@@ -249,8 +254,8 @@ eve_update = function(dt) {
 
     if (skyUiReady) {
         ui.select("skyPanel");
-        ui.setText("clock", format("%02.0f:%02.0f", daynight.getTimeOfDay(),
-            (daynight.getTimeOfDay() % 1.0) * 60.0) +
+        local minutes = (daynight.getTimeOfDay() * 60).tointeger();
+        ui.setText("clock", format("%02d:%02d", minutes / 60, minutes % 60) +
             (daynight.isPaused() ? "  PAUSED" : ""));
         local phase = daynight.isNight() ? "Moonlit night" :
             (daynight.getSunElevation() < 12.0 ? "Golden hour" : "Daylight");

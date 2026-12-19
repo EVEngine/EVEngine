@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <numeric>
 
 namespace eve::physics {
 namespace {
@@ -12,27 +13,29 @@ using V = Rope3D::Vec3;
 V     add(V a, V b) { return {a.x + b.x, a.y + b.y, a.z + b.z}; }
 V     sub(V a, V b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
 V     mul(V a, float s) { return {a.x * s, a.y * s, a.z * s}; }
-float dot(V a, V b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-float length(V v) { return std::sqrt(dot(v, v)); }
+float length(V v) { return std::hypot(v.x, v.y, v.z); }
 bool  finite(V v) { return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z); }
 }  // namespace
 
 Rope3D::Rope3D(int count, float sx, float sy, float sz, float ex, float ey, float ez) {
     const Vec3 start{sx, sy, sz};
     const Vec3 end{ex, ey, ez};
-    if (count < 2 || !finite(start) || !finite(end) || length(sub(end, start)) <= 1e-6f)
-        throw Exception("Rope3D: requires at least two particles and distinct finite endpoints");
+    const double span = std::hypot(double(ex) - sx, double(ey) - sy, double(ez) - sz);
+    if (count < 2 || count > kMaximumRopeParticles || !finite(start) || !finite(end) || span <= 1e-6 ||
+        span > std::numeric_limits<float>::max())
+        throw Exception("Rope3D: requires supported particle count and a representable nonzero endpoint span");
+    const float segmentLength = static_cast<float>(span / (count - 1));
     particles_.resize(static_cast<std::size_t>(count));
     elements_.resize(static_cast<std::size_t>(count - 1));
     for (int i = 0; i < count; ++i) {
         const float t = static_cast<float>(i) / static_cast<float>(count - 1);
         auto&       p = particles_[static_cast<std::size_t>(i)];
-        p.position = p.previous = add(start, mul(sub(end, start), t));
+        p.position = p.previous = {std::lerp(sx, ex, t), std::lerp(sy, ey, t), std::lerp(sz, ez, t)};
         if (i + 1 < count) {
             auto& e      = elements_[static_cast<std::size_t>(i)];
             e.a          = i;
             e.b          = i + 1;
-            e.restLength = length(sub(end, start)) / static_cast<float>(count - 1);
+            e.restLength = segmentLength;
         }
     }
     syncBendState();
@@ -40,17 +43,19 @@ Rope3D::Rope3D(int count, float sx, float sy, float sz, float ex, float ey, floa
 
 void Rope3D::update(float dt) {
     if (!std::isfinite(dt) || dt < 0.f) throw Exception("Rope3D: dt must be finite and non-negative");
-    if (dt == 0.f) return;
+    advanceParticles(std::min(dt, 0.05f), 4, 3);
+}
+
+void Rope3D::advanceParticles(float dt, int substeps, int iterations) {
+    const float h = dt / static_cast<float>(substeps);
+    if (h == 0.f) return;
     lastTornElements_.clear();
-    dt                     = std::clamp(dt, 0.f, 0.05f);
-    constexpr int substeps = 4;
     for (int substep = 0; substep < substeps; ++substep) {
-        const float h = dt / static_cast<float>(substeps);
         for (auto& element : elements_) element.lambda = 0.f;
         integrate(h);
         collideBorrowedSurfaces(h);
         if (bendConstraintsEnabled_) updatePlasticity(h);
-        for (int iteration = 0; iteration < 3; ++iteration) {
+        for (int iteration = 0; iteration < iterations; ++iteration) {
             if (distanceConstraintsEnabled_) solveStretch(h);
             if (bendConstraintsEnabled_) solveBend(h);
             if (selfCollision_) solveSelfCollision();
@@ -66,39 +71,9 @@ void Rope3D::update(float dt) {
 eve::Result<void> Rope3D::step(const eve::SimulationStep& tick, const SimulationSettings& settings) {
     auto validation = detail::validateSimulationStep(tick, settings, observation_);
     if (!validation) return validation;
-    const float dt                  = static_cast<float>(tick.delta.seconds());
-    const auto  oldParticles        = particles_;
-    const auto  oldElements         = elements_;
-    const auto  oldBendPlasticity   = bendPlasticity_;
-    const auto  oldTopologyRevision = topologyRevision_;
-    const auto  oldTornElements     = lastTornElements_;
-    lastTornElements_.clear();
-    for (int substep = 0; substep < settings.subStepCount; ++substep) {
-        const float h = dt / static_cast<float>(settings.subStepCount);
-        for (auto& element : elements_) element.lambda = 0.f;
-        integrate(h);
-        collideBorrowedSurfaces(h);
-        if (bendConstraintsEnabled_) updatePlasticity(h);
-        for (int iteration = 0; iteration < settings.positionIterations; ++iteration) {
-            if (distanceConstraintsEnabled_) solveStretch(h);
-            if (bendConstraintsEnabled_) solveBend(h);
-            if (selfCollision_) solveSelfCollision();
-            solveExternalCollisions();
-            collideBounds();
-            applyAttachments();
-        }
-    }
-    applyTearing();
-    force_    = {};
     auto next = detail::advanceSimulationObservation(observation_, tick);
-    if (!next) {
-        particles_        = oldParticles;
-        elements_         = oldElements;
-        bendPlasticity_   = oldBendPlasticity;
-        topologyRevision_ = oldTopologyRevision;
-        lastTornElements_ = oldTornElements;
-        return eve::Result<void>::failure(next.status());
-    }
+    if (!next) return eve::Result<void>::failure(next.status());
+    advanceParticles(static_cast<float>(tick.delta.seconds()), settings.subStepCount, settings.positionIterations);
     observation_ = std::move(next).takeValue();
     return eve::Result<void>::success();
 }
@@ -159,8 +134,10 @@ void Rope3D::setRadius(float value) {
 void Rope3D::setBounds(float x, float y, float z, float w, float h, float d) {
     if (!finite({x, y, z}) || !finite({w, h, d}) || w <= 0.f || h <= 0.f || d <= 0.f)
         throw Exception("Rope3D: bounds extents must be finite and positive");
+    const Vec3 maximum{x + w, y + h, z + d};
+    if (!finite(maximum)) throw Exception("Rope3D: bounds endpoints must be finite");
     boundsMin_ = {x, y, z};
-    boundsMax_ = {x + w, y + h, z + d};
+    boundsMax_ = maximum;
     hasBounds_ = true;
 }
 
@@ -214,17 +191,25 @@ eve::Result<RopeTopologyChange> Rope3D::setRestLength(float requested) {
                                    "physics.rope3d.setRestLength"));
     if (std::abs(requested - current) <= 1e-6f)
         return eve::Result<RopeTopologyChange>::success(RopeTopologyChange::Unchanged);
-    const float scale = requested / current;
+    const double scale = static_cast<double>(requested) / current;
+    for (const auto& e : elements_) {
+        if (!e.active) continue;
+        const double scaled = e.restLength * scale;
+        if (scaled < std::numeric_limits<float>::denorm_min() || scaled > std::numeric_limits<float>::max())
+            return eve::Result<RopeTopologyChange>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvalidArgument, "Scaled segment length is outside the solver range",
+                "physics.rope3d.setRestLength"));
+    }
     for (auto& e : elements_)
-        if (e.active) e.restLength *= scale;
+        if (e.active) e.restLength = static_cast<float>(e.restLength * scale);
     ++topologyRevision_;
     return eve::Result<RopeTopologyChange>::success(RopeTopologyChange::Changed);
 }
 float Rope3D::getRestLength() const {
-    float sum = 0.f;
+    double sum = 0.;
     for (const auto& e : elements_)
         if (e.active) sum += e.restLength;
-    return sum;
+    return static_cast<float>(std::min(sum, double(std::numeric_limits<float>::max())));
 }
 float Rope3D::calculateLength() const {
     float sum = 0.f;
@@ -305,6 +290,8 @@ void Rope3D::integrate(float dt) {
 }
 void Rope3D::solveStretch(float dt) {
     const float invMass = 1.f / particleMass_;
+    const double dtSquared = static_cast<double>(dt) * dt;
+    const double alpha     = stretchCompliance_ / dtSquared;
     for (auto& e : elements_) {
         if (!e.active) continue;
         auto&       a     = particles_[e.a];
@@ -315,17 +302,20 @@ void Rope3D::solveStretch(float dt) {
         const float target = std::max(e.restLength * (1.f - maxCompression_), std::min(l, e.restLength));
         const float c      = l - target;
         const float wa = a.attached ? 0.f : invMass, wb = b.attached ? 0.f : invMass;
-        const float alpha = stretchCompliance_ / (dt * dt);
-        const float dl    = (-c - alpha * e.lambda) / (wa + wb + alpha);
+        const double denominator = static_cast<double>(wa) + wb + alpha;
+        if (denominator == 0.f) continue;
+        const float dl = static_cast<float>((-c - alpha * e.lambda) / denominator);
         e.lambda += dl;
         const Vec3 correction = mul(delta, dl / l);
         if (!a.attached) a.position = sub(a.position, mul(correction, wa));
         if (!b.attached) b.position = add(b.position, mul(correction, wb));
-        e.force = std::abs(e.lambda) / (dt * dt);
+        e.force =
+            static_cast<float>(std::min(std::abs(e.lambda) / dtSquared, double(std::numeric_limits<float>::max())));
     }
 }
 void Rope3D::solveBend(float dt) {
-    const float invMass = 1.f / particleMass_, alpha = bendCompliance_ / (dt * dt);
+    const float  invMass = 1.f / particleMass_;
+    const double alpha   = bendCompliance_ / (static_cast<double>(dt) * dt);
     for (std::size_t i = 1; i < particles_.size() - 1; ++i) {
         if (!elements_[i - 1].active || !elements_[i].active) continue;
         auto&       a        = particles_[i - 1];
@@ -337,7 +327,9 @@ void Rope3D::solveBend(float dt) {
         if (l < 1e-7f) continue;
         if (l >= rest) continue;
         const float wa = a.attached ? 0.f : invMass, wc = c.attached ? 0.f : invMass;
-        const float dl   = -(l - rest) / (wa + wc + alpha);
+        const double denominator = static_cast<double>(wa) + wc + alpha;
+        if (denominator == 0.f) continue;
+        const float dl   = static_cast<float>(-(l - rest) / denominator);
         const Vec3  corr = mul(delta, dl / l);
         if (!a.attached) a.position = sub(a.position, mul(corr, wa));
         if (!c.attached) c.position = add(c.position, mul(corr, wc));
@@ -373,11 +365,17 @@ void Rope3D::solveSelfCollision() {
 }
 void Rope3D::collideBounds() {
     if (!hasBounds_) return;
+    const auto constrain = [radius = radius_](float position, float minimum, float maximum) {
+        const float innerMinimum = minimum + radius;
+        const float innerMaximum = maximum - radius;
+        if (innerMinimum > innerMaximum) return std::midpoint(minimum, maximum);
+        return std::clamp(position, innerMinimum, innerMaximum);
+    };
     for (auto& p : particles_)
         if (!p.attached) {
-            p.position.x = std::clamp(p.position.x, boundsMin_.x + radius_, boundsMax_.x - radius_);
-            p.position.y = std::clamp(p.position.y, boundsMin_.y + radius_, boundsMax_.y - radius_);
-            p.position.z = std::clamp(p.position.z, boundsMin_.z + radius_, boundsMax_.z - radius_);
+            p.position.x = constrain(p.position.x, boundsMin_.x, boundsMax_.x);
+            p.position.y = constrain(p.position.y, boundsMin_.y, boundsMax_.y);
+            p.position.z = constrain(p.position.z, boundsMin_.z, boundsMax_.z);
         }
 }
 void Rope3D::applyAttachments() {

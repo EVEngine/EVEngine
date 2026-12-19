@@ -17,6 +17,7 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <memory>
 #include <string>
 
 #if defined(EVENGINE_WINDOWS) || defined(_WIN32)
@@ -43,11 +44,20 @@ eve::caps::IGpuInfo *gpuInfoOrNull() {
 Module_IMPL(OS, new OS());
 
 OS::OS() {
-    SDL_InitSubSystem(SDL_INIT_TIMER);
-    cap::provide<IFramePacing>(this);
+    if (SDL_InitSubSystem(SDL_INIT_TIMER) < 0)
+        throw Exception("Could not initialize SDL timer subsystem (%s)", SDL_GetError());
+    try {
+        cap::provide<IFramePacing>(this);
+    } catch (...) {
+        SDL_QuitSubSystem(SDL_INIT_TIMER);
+        throw;
+    }
 }
 
-OS::~OS() { cap::revoke<IFramePacing>(this); }
+OS::~OS() {
+    cap::revoke<IFramePacing>(this);
+    SDL_QuitSubSystem(SDL_INIT_TIMER);
+}
 
 Result<void> OS::setVerticalSyncCount(int count) {
     if (count < 0 || count > 2)
@@ -197,12 +207,8 @@ int OS::getPowerPercent() const {
 }
 
 std::string OS::getClipboardText() const {
-    if (!SDL_HasClipboardText()) return {};
-    char *t = SDL_GetClipboardText();
-    if (!t) return {};
-    std::string out(t);
-    SDL_free(t);
-    return out;
+    const std::unique_ptr<char, decltype(&SDL_free)> text(SDL_GetClipboardText(), &SDL_free);
+    return text ? std::string(text.get()) : std::string{};
 }
 
 void OS::setClipboardText(const std::string &text) {

@@ -22,7 +22,7 @@ example displays its bind pose, without an animation claim.
 
 Use `python3 verify.py --seconds 120` for a fresh headless run. It checks startup,
 both arrivals, crashes, script diagnostics, progress and process memory growth.
-Engine-owned screenshot output is `overview.png`.
+Capture a new frame explicitly with the engine screenshot tool into a build-artifact directory; startup does not overwrite the reference image.
 
 See [VERIFICATION.md](VERIFICATION.md) for current results and limits, and
 [asset attribution](assets/ATTRIBUTION.md) for the model licence.

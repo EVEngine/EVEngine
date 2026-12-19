@@ -3,7 +3,9 @@
 #include "editing/PropertySchemaJson.h"
 #include "voxel/editing/VoxelCatalog.h"
 
+#include <cmath>
 #include <cstdint>
+#include <limits>
 #include <string>
 
 namespace eve::voxel_editing {
@@ -24,11 +26,15 @@ const std::string* stringField(const editing::Value& value, const char* key) {
 bool readInt(const editing::Value& value, const char* key, int& output, bool required) {
     const editing::Value* entry = field(value, key);
     if (!entry) return !required;
+    constexpr int lower = (std::numeric_limits<int>::min)();
+    constexpr int upper = (std::numeric_limits<int>::max)();
     if (const auto* integer = entry->getIf<int64_t>()) {
+        if (*integer < lower || *integer > upper) return false;
         output = static_cast<int>(*integer);
         return true;
     }
     if (const auto* real = entry->getIf<double>()) {
+        if (!std::isfinite(*real) || *real < lower || *real > upper || std::trunc(*real) != *real) return false;
         output = static_cast<int>(*real);
         return true;
     }

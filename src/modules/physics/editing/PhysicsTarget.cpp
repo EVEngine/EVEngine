@@ -1,5 +1,8 @@
 #include "physics/editing/PhysicsTarget.h"
 
+#include "editing/EditingValueRead.h"
+
+#include <limits>
 #include <utility>
 
 namespace eve::physics_editing {
@@ -76,7 +79,7 @@ Result<void> PhysicsColliderTarget::commitDomainState(std::unique_ptr<IDomainOpe
     if (!typed || typed->id_ != id_ || typed->dimensions_ != dimensions_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.physics.candidate-mismatch"),
                                           "Collider candidate belongs to another target");
-    *this = *typed;
+    *this = std::move(*typed);
     return eve::editing::applied<void>();
 }
 
@@ -148,15 +151,17 @@ PropertySchema PhysicsColliderTarget::colliderSchema() const {
     auto body      = property("body.type", "editor.physics.body-type", "body", PropertyType::Enum, "static");
     body.enumItems = {"static", "kinematic", "dynamic"};
     result.properties.push_back(std::move(body));
-    auto shape      = property("shape.kind", "editor.physics.shape", "shape", PropertyType::Enum,
-                               dimensions_ == 2 ? EditorValue("box") : EditorValue("box"));
+    auto shape      = property("shape.kind", "editor.physics.shape", "shape", PropertyType::Enum, "box");
     shape.enumItems = dimensions_ == 2 ? std::vector<std::string>{"box", "circle", "polygon", "chain"}
                                        : std::vector<std::string>{"box",         "sphere",        "capsule",
                                                                   "convex-hull", "triangle-mesh", "height-field"};
     result.properties.push_back(std::move(shape));
     auto vector = [&](const char* path, const char* label, EditorValue value) {
-        result.properties.push_back(property(
-            path, label, "shape", dimensions_ == 2 ? PropertyType::Vec2 : PropertyType::Vec3, std::move(value)));
+        auto descriptor = property(path, label, "shape", dimensions_ == 2 ? PropertyType::Vec2 : PropertyType::Vec3,
+                                   std::move(value));
+        descriptor.numeric.minimum = -std::numeric_limits<float>::max();
+        descriptor.numeric.maximum = std::numeric_limits<float>::max();
+        result.properties.push_back(std::move(descriptor));
     };
     vector(
         "shape.offset", "editor.physics.offset",
@@ -204,15 +209,10 @@ Result<void> PhysicsColliderTarget::validateAssignment(const PropertyDescriptor&
                                                              const EditorValue&        value) const {
     auto result = validatePropertyValue(descriptor, value);
     if (!result.ok()) return result;
-    if (descriptor.path == PropertyPath("shape.size") || descriptor.path == PropertyPath("shape.offset")) {
-        const auto*       tuple    = value.getIf<EditorValue::Array>();
-        const std::size_t expected = dimensions_ == 2 ? 2 : 3;
-        if (!tuple || tuple->size() != expected)
-            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.physics.vector-size"),
-                                              "Physics vector has the wrong dimensionality");
-        for (const EditorValue& component : *tuple) {
-            const auto* number = component.getIf<double>();
-            if (!number || (descriptor.path == PropertyPath("shape.size") && *number <= 0.0))
+    if (descriptor.path == PropertyPath("shape.size")) {
+        for (const EditorValue& component : *value.getIf<EditorValue::Array>()) {
+            auto number = editing::numericValue(component);
+            if (!number.ok() || static_cast<float>(number.value()) <= 0.f)
                 return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.physics.vector-value"),
                                                   "Physics size components must be positive numbers");
         }

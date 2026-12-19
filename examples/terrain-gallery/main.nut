@@ -3,12 +3,6 @@
 local keepAlive = [];
 local terrainShader = null;
 local waterShader = null;
-local elapsed = 0.0;
-local renderedFrames = 0;
-local saved = false;
-local closeupSaved = false;
-local terrainOnlySaved = false;
-local hydrologySaved = false;
 local camera = null;
 local waterEntities = [];
 
@@ -113,47 +107,28 @@ eve_init = function() {
     camera.setActive(true);
 };
 
-eve_update = function(dt) { elapsed += dt; };
-
-eve_render = function() {
-    gfx.clear();
-    gfx.render3D();
-    ++renderedFrames;
-    if (!saved && elapsed > 1.5 && renderedFrames >= 8) {
-        if (gfx.saveFramePng("/private/tmp/evengine-terrain-gallery.png")) {
-            print("terrain gallery saved: /private/tmp/evengine-terrain-gallery.png\n");
-            saved = true;
-            camera.setEye(36.2, 12.5, 29.0);
-            camera.setTarget(36.2, 1.4, 11.0);
-            camera.setFov(34.0);
-            renderedFrames = 0;
-        }
+eve_update = function(dt) {
+    local overview = key_just_pressed("1");
+    local waterView = key_just_pressed("2");
+    local dryView = key_just_pressed("3");
+    local topView = key_just_pressed("4");
+    if (overview) {
+        camera.setEye(36.0, 34.0, 58.0);
+        camera.setTarget(36.0, 3.2, 10.5);
+        camera.setFov(52.0);
     }
-    if (saved && !closeupSaved && elapsed > 2.3 && renderedFrames >= 8) {
-        if (gfx.saveFramePng("/private/tmp/evengine-terrain-gallery-closeup.png")) {
-            print("terrain closeup saved: /private/tmp/evengine-terrain-gallery-closeup.png\n");
-            closeupSaved = true;
-            foreach (water in waterEntities) water.setVisible(false);
-            renderedFrames = 0;
-        }
+    if (waterView || dryView) {
+        camera.setEye(36.2, 12.5, 29.0);
+        camera.setTarget(36.2, 1.4, 11.0);
+        camera.setFov(34.0);
     }
-    if (closeupSaved && !terrainOnlySaved && elapsed > 3.0 && renderedFrames >= 8) {
-        if (gfx.saveFramePng("/private/tmp/evengine-terrain-gallery-geometry.png")) {
-            print("terrain geometry saved: /private/tmp/evengine-terrain-gallery-geometry.png\n");
-            terrainOnlySaved = true;
-            foreach (water in waterEntities) water.setVisible(true);
-            // Near-orthographic audit view: a tiny target offset avoids a
-            // look-at/up-vector singularity while retaining a map-like view.
-            camera.setEye(36.2, 34.0, 11.12);
-            camera.setTarget(36.2, 0.0, 11.0);
-            camera.setFov(37.0);
-            renderedFrames = 0;
-        }
+    if (topView) {
+        camera.setEye(36.2, 34.0, 11.12);
+        camera.setTarget(36.2, 0.0, 11.0);
+        camera.setFov(37.0);
     }
-    if (terrainOnlySaved && !hydrologySaved && elapsed > 3.7 && renderedFrames >= 8) {
-        if (gfx.saveFramePng("/private/tmp/evengine-terrain-gallery-hydrology.png")) {
-            print("terrain hydrology saved: /private/tmp/evengine-terrain-gallery-hydrology.png\n");
-            hydrologySaved = true;
-        }
-    }
+    if (dryView) foreach (water in waterEntities) water.setVisible(false);
+    else if (overview || waterView || topView)
+        foreach (water in waterEntities) water.setVisible(true);
 };
+eve_render = function() { gfx.clear(); gfx.render3D(); };

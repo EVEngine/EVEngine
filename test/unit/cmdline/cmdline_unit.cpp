@@ -18,6 +18,7 @@
 #include <iostream>
 #include <memory>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -96,6 +97,39 @@ TEST_CASE("cmdline.runArgs: informational flags return success and print their d
     };
 }
 
+TEST_CASE("cmdline.runArgs releases handlers when setup or execution throws") {
+    struct State {
+        int stage = 0;
+        int live  = 0;
+    };
+    struct ThrowingHandler : eve::cmd::Handler {
+        std::shared_ptr<State> state;
+        explicit ThrowingHandler(std::shared_ptr<State> value) : state(std::move(value)) { ++state->live; }
+        ~ThrowingHandler() override { --state->live; }
+        void setup(CLI::App&, std::shared_ptr<CLI::Formatter>) override {
+            if (state->stage == 1) throw std::runtime_error("handler setup");
+        }
+        int parse(CLI::App&, eve::cmd::Cmdline&) override {
+            if (state->stage == 2) throw std::runtime_error("handler execution");
+            return -1;
+        }
+    };
+    auto               state = std::make_shared<State>();
+    eve::cmd::Register registration([state] { return new ThrowingHandler(state); });
+    for (int stage : {1, 2}) {
+        state->stage = stage;
+        bool caught  = false;
+        try {
+            invoke({"eve", "--version"});
+        } catch (const std::runtime_error&) {
+            caught = true;
+        }
+        state->stage = 0;
+        REQUIRE(caught);
+        REQUIRE_EQ(state->live, 0);
+    }
+}
+
 TEST_CASE("cmdline.runArgs rejects unknown commands and malformed platform options") {
     struct Example {
         std::vector<std::string> argv;
@@ -107,6 +141,8 @@ TEST_CASE("cmdline.runArgs rejects unknown commands and malformed platform optio
         {{"eve", "build"}, 2, "missing platform"},
         {{"eve", "build", "-p", "nonsense"}, 2, "unknown platform"},
         {{"eve", "get", "ios"}, 2, "not implemented"},
+        {{"eve", "clean"}, 2, "not implemented"},
+        {{"eve", "test"}, 2, "not implemented"},
         {{"eve", "build", "-d", "-r", "android"}, 1, "both debug and release"},
     };
     for (const auto& example : examples) {

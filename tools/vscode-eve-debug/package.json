@@ -19,7 +19,7 @@
   ],
   "main": "./extension.js",
   "scripts": {
-    "test": "node test/extension.test.js",
+    "test": "node --test test/lspClient.test.js test/language.test.js test/debugLifecycle.test.js && node test/extension.test.js",
     "package": "vsce package --no-dependencies"
   },
   "devDependencies": {

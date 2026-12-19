@@ -26,7 +26,7 @@ class RtsUnit </ id="rts.unit", version=1, title="RTS Unit", additionalPropertie
     </ min=0, max=20 />
     speed = 0.0
     </ min=0.1, max=5 />
-    radius = 0.0
+    radius = 0.35
 }
 
 class GameplayEditorComponents {
@@ -44,21 +44,23 @@ class GameplayEditorComponents {
         crowdSim = eve.Crowd();
         units = [];
 
-        if (!schemas.registerFromClass(CardDefinition) ||
-            !schemas.registerFromClass(RtsUnit)) return;
+        foreach (schema in [CardDefinition, RtsUnit]) {
+            local registered = schemas.registerFromClass(schema);
+            if (!registered.ok) throw registered.status.summary;
+        }
 
         local cardJson = @"{""id"":""card.scout"",""name"":""Terrain Scout"",""kind"":""creature"",""cost"":2,""attack"":3,""health"":2}";
-        if (schemas.validateJson("card.definition", cardJson).ok) {
-            definitions.insert("card", "card.scout", 1, cardJson);
-            cards.registerCardsFromJson(cardJson);
-        }
+        local valid = schemas.validateJson("card.definition", cardJson);
+        if (!valid.ok) throw valid.status.summary;
+        local inserted = definitions.insert("card", "card.scout", 1, cardJson);
+        if (!inserted.ok) throw inserted.status.summary;
+        if (cards.registerCardsFromJson(cardJson) != 1) throw "Could not register the Scout card";
         deck = cards.newDeck();
     }
 
     // Convert the live terrain into movement cost. The gameplay simulator and
     // terrain editor therefore share data without either depending on a UI.
     function bindTerrain(heightmap, cellSize) {
-        crowdSim.clearAgents();
         crowdSim.resizeField(heightmap.getWidth(), heightmap.getHeight(), cellSize, 0.0, 0.0);
         for (local y = 0; y < heightmap.getHeight(); ++y)
             for (local x = 0; x < heightmap.getWidth(); ++x)
@@ -75,13 +77,16 @@ class GameplayEditorComponents {
     }
 
     function createRtsUnit(stableId, entity, x, z) {
-        local unitJson = "{\"id\":\"" + stableId + "\",\"speed\":6,\"radius\":0.35}";
+        local encoded = eve.json.encode({id=stableId, speed=6.0, radius=0.35});
+        if (!encoded.ok) return false;
+        local unitJson = encoded.value;
         if (!schemas.validateJson("rts.unit", unitJson).ok) return false;
-        local definitionResult = definitions.insert("rts.unit", stableId, 1, unitJson);
-        if (!definitionResult.ok) return false;
         local index = crowdSim.addNamedAgent(stableId, x, z, 0.0, 0.35);
         if (index < 0) return false;
-        crowdSim.setAgentSpeed(index, 6.0);
+        if (!crowdSim.setAgentSpeed(index, 6.0) || !definitions.insert("rts.unit", stableId, 1, unitJson).ok) {
+            if (!crowdSim.removeNamedAgent(stableId)) throw "Could not retire rejected RTS unit " + stableId;
+            return false;
+        }
         units.push({ id=stableId, entity=entity });
         return true;
     }

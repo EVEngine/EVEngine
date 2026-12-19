@@ -148,8 +148,13 @@ double computeAttributeValue(const AttributeValue& attribute, const AttributeOpe
 void AttributeSet::publishWorldAdapter() {
     if (worldAdapter_) return;
     worldAdapter_ = std::make_unique<AttributeSetStateAdapter>(*this);
-    eve::cap::addListener<eve::IStateQuery>(static_cast<eve::IStateQuery*>(worldAdapter_.get()));
-    eve::cap::addListener<eve::IStateMutation>(static_cast<eve::IStateMutation*>(worldAdapter_.get()));
+    try {
+        eve::cap::addListener<eve::IStateQuery>(worldAdapter_.get());
+        eve::cap::addListener<eve::IStateMutation>(worldAdapter_.get());
+    } catch (...) {
+        withdrawWorldAdapter();
+        throw;
+    }
 }
 
 void AttributeSet::withdrawWorldAdapter() {
@@ -163,12 +168,20 @@ AttributeSet::AttributeSet(std::string subject) : subject_(std::move(subject)) {
 
 AttributeSet::~AttributeSet() { withdrawWorldAdapter(); }
 
-AttributeSet::AttributeSet(const AttributeSet& other)
+AttributeSet::AttributeSet(const AttributeSet& other, Detached)
     : subject_(other.subject_),
       values_(other.values_),
       nextSequence_(other.nextSequence_),
-      nextModifierId_(other.nextModifierId_) {
-    publishWorldAdapter();
+      nextModifierId_(other.nextModifierId_) {}
+
+AttributeSet::AttributeSet(const AttributeSet& other) : AttributeSet(other, Detached{}) { publishWorldAdapter(); }
+
+void AttributeSet::adoptValues(AttributeSet&& candidate) noexcept {
+    values_.swap(candidate.values_);
+    nextSequence_   = candidate.nextSequence_;
+    nextModifierId_ = candidate.nextModifierId_;
+    order_.clear();
+    orderDirty_ = true;
 }
 
 AttributeSet& AttributeSet::operator=(const AttributeSet& other) {

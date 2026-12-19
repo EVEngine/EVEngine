@@ -1,12 +1,16 @@
 #include "sensing/Targeting.h"
 
+#include "sensing/SensingGeometry.h"
+
 #include <algorithm>
 #include <cmath>
+#include <exception>
 #include <iterator>
 #include <limits>
 #include <set>
 #include <string>
 #include <type_traits>
+#include <unordered_set>
 #include <utility>
 
 namespace eve::sensing {
@@ -81,14 +85,29 @@ bool inZone(const TargetCandidate& candidate, const std::optional<ZoneRef>& zone
     return std::find(candidate.zones.begin(), candidate.zones.end(), *zone) != candidate.zones.end();
 }
 
-bool matches(const TargetingQuery& query, const TargetCandidate& candidate) {
-    if (!candidate.subject.isValid() || !sameSpace(candidate.location, query.spec.space)) return false;
-    if (query.spec.domain != TargetDomain::Any && candidate.domain != query.spec.domain) return false;
-    if (!containsAllTags(candidate.tags, query.spec.requiredTags, query.spec.excludedTags)) return false;
-    if (!inZone(candidate, query.spec.zone) || !contains(query.spec, candidate.location)) return false;
+Result<TargetDomain> projectFaction(const FactionRelationFn& relation, std::string_view origin,
+                                    std::string_view candidate) {
+    try {
+        return relation(origin, candidate);
+    } catch (const std::exception& exception) {
+        return Result<TargetDomain>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, exception.what(), "query.factionRelation"));
+    } catch (...) {
+        return Result<TargetDomain>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, "faction relation threw", "query.factionRelation"));
+    }
+}
+
+std::optional<double> matchingDistance(const TargetingQuery& query, const TargetCandidate& candidate) {
+    if (!candidate.subject.isValid() || !sameSpace(candidate.location, query.spec.space)) return std::nullopt;
+    if (query.spec.domain != TargetDomain::Any && candidate.domain != query.spec.domain) return std::nullopt;
+    if (!containsAllTags(candidate.tags, query.spec.requiredTags, query.spec.excludedTags)) return std::nullopt;
+    if (!inZone(candidate, query.spec.zone) || !contains(query.spec, candidate.location)) return std::nullopt;
 
     const double distance = std::sqrt(distanceSquared(query.originLocation, candidate.location));
-    return distance >= static_cast<double>(query.spec.minRange) && distance <= static_cast<double>(query.spec.maxRange);
+    if (distance < static_cast<double>(query.spec.minRange) || distance > static_cast<double>(query.spec.maxRange))
+        return std::nullopt;
+    return distance;
 }
 
 Result<void> validateWorldPair(WorldPoint minimum, WorldPoint maximum, CoordinateSpace expected,
@@ -178,7 +197,7 @@ Result<WorldArea> WorldArea::box3D(WorldPoint minimum, WorldPoint maximum) {
 Result<WorldArea> WorldArea::cone2D(WorldPoint apex, float dirX, float dirY, float halfAngleRadians, float range) {
     if (!apex.isValid() || apex.space() != CoordinateSpace::World2D || !std::isfinite(dirX) || !std::isfinite(dirY) ||
         !std::isfinite(halfAngleRadians) || !std::isfinite(range) || halfAngleRadians < 0.f ||
-        halfAngleRadians > 3.14159265f || range < 0.f || !(std::hypot(dirX, dirY) > 0.f)) {
+        halfAngleRadians > 3.14159265f || range < 0.f || (dirX == 0.f && dirY == 0.f)) {
         return Result<WorldArea>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument,
             "WorldArea.cone2D requires World2D apex, non-zero dir, halfAngle in [0,pi], non-negative range", {}));
@@ -192,27 +211,12 @@ Result<WorldArea> WorldArea::cone2D(WorldPoint apex, float dirX, float dirY, flo
 bool WorldArea::contains(WorldPoint point) const noexcept {
     if (!valid_ || !point.isValid() || point.space() != space_) return false;
     if (shape_ == Shape::Circle2D || shape_ == Shape::Sphere3D) {
-        const double dx       = static_cast<double>(point.x()) - first_.x();
-        const double dy       = static_cast<double>(point.y()) - first_.y();
-        const double dz       = static_cast<double>(point.z()) - first_.z();
-        const double distance = dx * dx + dy * dy + dz * dz;
-        return distance <= static_cast<double>(radius_) * radius_;
+        return detail::isWithinRadius(double(point.x()) - first_.x(), double(point.y()) - first_.y(),
+                                      double(point.z()) - first_.z(), radius_);
     }
     if (shape_ == Shape::Cone2D) {
-        const float dx     = point.x() - first_.x();
-        const float dy     = point.y() - first_.y();
-        const float distSq = dx * dx + dy * dy;
-        if (distSq > radius_ * radius_) return false;
-        if (distSq == 0.f) return true;
-        const float facingLen = std::hypot(second_.x(), second_.y());
-        if (!(facingLen > 0.f)) return false;
-        const float invDist = 1.f / std::sqrt(distSq);
-        const float nx      = dx * invDist;
-        const float ny      = dy * invDist;
-        const float fx      = second_.x() / facingLen;
-        const float fy      = second_.y() / facingLen;
-        const float dot     = std::clamp(nx * fx + ny * fy, -1.f, 1.f);
-        return std::acos(dot) <= halfAngle_;
+        return detail::isInsideCone2D(double(point.x()) - first_.x(), double(point.y()) - first_.y(), second_.x(),
+                                      second_.y(), halfAngle_, radius_);
     }
     return point.x() >= first_.x() && point.x() <= second_.x() && point.y() >= first_.y() && point.y() <= second_.y() &&
            (shape_ == Shape::Box2D || (point.z() >= first_.z() && point.z() <= second_.z()));
@@ -389,9 +393,25 @@ Result<std::vector<TargetCandidate>> SensingCandidateProvider::query(const Targe
     result.reserve(candidates_.size());
     for (const auto& [key, candidate] : candidates_) {
         (void)key;
-        if (matches(query, candidate)) result.push_back(candidate);
+        if (matchingDistance(query, candidate)) result.push_back(candidate);
     }
     return Result<std::vector<TargetCandidate>>::success(std::move(result));
+}
+
+SensingWorldCandidateProvider::SensingWorldCandidateProvider(const SensingWorldCandidateProvider& other)
+    : world_(other.world_),
+      relation_(other.relation_ ? std::make_shared<FactionRelationFn>(*other.relation_) : nullptr) {}
+
+SensingWorldCandidateProvider& SensingWorldCandidateProvider::operator=(const SensingWorldCandidateProvider& other) {
+    if (this != &other) {
+        setFactionRelation(other.relation_ ? *other.relation_ : FactionRelationFn{});
+        world_ = other.world_;
+    }
+    return *this;
+}
+
+void SensingWorldCandidateProvider::setFactionRelation(FactionRelationFn relation) {
+    relation_ = relation ? std::make_shared<FactionRelationFn>(std::move(relation)) : nullptr;
 }
 
 Result<std::vector<TargetCandidate>> SensingWorldCandidateProvider::query(const TargetingQuery& query) const {
@@ -406,7 +426,10 @@ Result<std::vector<TargetCandidate>> SensingWorldCandidateProvider::query(const 
     if (query.spec.gridArea)
         return Result<std::vector<TargetCandidate>>::failure(Diagnostic::error(
             DiagnosticCode::Unsupported, "SensingWorldCandidateProvider does not support grid areas", {}));
-    if (query.spec.domain != TargetDomain::Any && !relation_)
+    const auto relation        = relation_;
+    const auto requestedDomain = query.spec.domain;
+    const auto requestedZone   = query.spec.zone;
+    if (requestedDomain != TargetDomain::Any && !relation)
         return Result<std::vector<TargetCandidate>>::failure(Diagnostic::error(
             DiagnosticCode::Unsupported,
             "TargetDomain filters require an injected FactionRelationFn on SensingWorldCandidateProvider", {}));
@@ -428,17 +451,21 @@ Result<std::vector<TargetCandidate>> SensingWorldCandidateProvider::query(const 
     spec.sortKey         = SortKey::DistanceAscending;
 
     spec.axes    = query.spec.space == CoordinateSpace::World3D ? QueryAxes::XYZ : QueryAxes::XY;
-    auto queried = world_->query(
-        QueryOrigin{originPoint->x(), originPoint->y(), query.origin.format(), originPoint->z(), query.spec.space},
-        spec);
+    const auto originId = query.origin.format();
+    auto       queried  = world_->query(
+        QueryOrigin{originPoint->x(), originPoint->y(), originId, originPoint->z(), query.spec.space}, spec);
     if (!queried) return Result<std::vector<TargetCandidate>>::failure(queried.status());
 
     std::string originFaction;
-    if (const auto found = world_->subjects().find(query.origin.format()); found != world_->subjects().end())
-        originFaction = found->second.faction;
-
+    const auto&                  worldFacts = world_->subjects();
+    std::vector<std::string>     factions;
     std::vector<TargetCandidate> result;
     result.reserve(queried.value().size());
+    if (relation) {
+        if (const auto found = worldFacts.find(originId); found != worldFacts.end())
+            originFaction = found->second.faction;
+        factions.reserve(queried.value().size());
+    }
     for (const auto& ranked : queried.value().ranked()) {
         auto persistent = PersistentId::parse(ranked.id);
         if (!persistent)
@@ -450,24 +477,12 @@ Result<std::vector<TargetCandidate>> SensingWorldCandidateProvider::query(const 
         if (!location) return Result<std::vector<TargetCandidate>>::failure(location.status());
         if (query.spec.worldArea && !query.spec.worldArea->contains(location.value())) continue;
 
-        TargetDomain domain = TargetDomain::Neutral;
-        if (relation_) {
-            const auto subjectIt = world_->subjects().find(ranked.id);
-            const std::string_view candidateFaction =
-                subjectIt == world_->subjects().end() ? std::string_view{} : std::string_view{subjectIt->second.faction};
-            auto related = relation_(originFaction, candidateFaction);
-            if (!related) return Result<std::vector<TargetCandidate>>::failure(related.status());
-            domain = std::move(related).takeValue();
-        }
-        if (query.spec.domain != TargetDomain::Any && domain != query.spec.domain) continue;
-
         TargetCandidate candidate;
         candidate.subject  = SubjectRef::fromPersistentId(*persistent);
         candidate.location = std::move(location).takeValue();
-        candidate.domain   = domain;
-        const auto& subjectFacts = world_->subjects().at(ranked.id);
+        const auto& subjectFacts = worldFacts.at(ranked.id);
+        if (relation) factions.push_back(subjectFacts.faction);
         candidate.tags.assign(subjectFacts.tags.begin(), subjectFacts.tags.end());
-        candidate.zones.clear();
         candidate.zones.reserve(subjectFacts.zones.size());
         for (const auto& zoneText : subjectFacts.zones) {
             auto logical = LogicalId::parse(zoneText);
@@ -482,9 +497,20 @@ Result<std::vector<TargetCandidate>> SensingWorldCandidateProvider::query(const 
                                       "SensingWorld subject zone must form a valid ZoneRef", "subject.zones"));
             candidate.zones.push_back(*zone);
         }
-        if (query.spec.zone && !inZone(candidate, query.spec.zone)) continue;
         result.push_back(std::move(candidate));
     }
+    // Relation callbacks run only after all candidate facts are detached from the world.
+    if (relation) {
+        for (std::size_t index = 0; index < result.size(); ++index) {
+            auto domain = projectFaction(*relation, originFaction, factions[index]);
+            if (!domain) return Result<std::vector<TargetCandidate>>::failure(domain.status());
+            result[index].domain = std::move(domain).takeValue();
+        }
+    }
+    std::erase_if(result, [&](const TargetCandidate& candidate) {
+        return (requestedDomain != TargetDomain::Any && candidate.domain != requestedDomain) ||
+               !inZone(candidate, requestedZone);
+    });
     return Result<std::vector<TargetCandidate>>::success(std::move(result));
 }
 
@@ -511,7 +537,7 @@ Result<TargetSet> TargetingResolver::resolve(const TargetingQuery& query) const 
     }
 
     struct Ranked {
-        TargetCandidate candidate;
+        SubjectRef      subject;
         double          distance = 0.0;
     };
     std::vector<Ranked> accepted;
@@ -524,20 +550,29 @@ Result<TargetSet> TargetingResolver::resolve(const TargetingQuery& query) const 
         if (!sameSpace(candidate.location, query.spec.space))
             return Result<TargetSet>::failure(Diagnostic::error(DiagnosticCode::InvariantViolation,
                                                                 "candidate provider mixed coordinate spaces", {}));
-        if (!matches(query, candidate)) continue;
+        const auto distance = matchingDistance(query, candidate);
+        if (!distance) continue;
         if (los) {
             auto visible = los->query(query.originLocation, candidate.location);
             if (!visible) return Result<TargetSet>::failure(visible.status());
             if (!std::move(visible).takeValue().visible) continue;
         }
-        accepted.push_back(Ranked{candidate, std::sqrt(distanceSquared(query.originLocation, candidate.location))});
+        accepted.push_back(Ranked{candidate.subject, *distance});
     }
 
-    if (query.spec.countPolicy == CountPolicy::TruncateToMax) {
+    const bool truncate = query.spec.countPolicy == CountPolicy::TruncateToMax;
+    if (truncate) {
         std::sort(accepted.begin(), accepted.end(), [](const Ranked& a, const Ranked& b) {
             if (a.distance != b.distance) return a.distance < b.distance;
-            return a.candidate.subject.format() < b.candidate.subject.format();
+            return a.subject.persistentId() < b.subject.persistentId();
         });
+    }
+    // Count identities, preserving provider order or the nearest eligible entry after ranking.
+    std::unordered_set<SubjectRef> seen;
+    seen.reserve(accepted.size());
+    std::erase_if(accepted, [&](const Ranked& entry) { return !seen.insert(entry.subject).second; });
+
+    if (truncate) {
         if (accepted.size() > static_cast<std::size_t>(query.spec.maxCount))
             accepted.resize(static_cast<std::size_t>(query.spec.maxCount));
         if (accepted.size() < static_cast<std::size_t>(query.spec.minCount))
@@ -552,7 +587,7 @@ Result<TargetSet> TargetingResolver::resolve(const TargetingQuery& query) const 
 
     TargetSet result;
     for (const auto& entry : accepted) {
-        auto added = result.addSubject(entry.candidate.subject);
+        auto added = result.addSubject(entry.subject);
         std::move(added).expect("TargetingResolver could not add a validated candidate");
     }
     return Result<TargetSet>::success(std::move(result));

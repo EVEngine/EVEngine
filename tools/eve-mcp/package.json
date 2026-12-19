@@ -7,6 +7,9 @@
     "eve-mcp": "./server.js"
   },
   "type": "commonjs",
+  "scripts": {
+    "test": "node --test process-lifecycle.test.js"
+  },
   "engines": {
     "node": ">=18"
   }

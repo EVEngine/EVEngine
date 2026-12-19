@@ -1,9 +1,11 @@
 #pragma once
 
+#include "graphics/shaders/ViewProjectionWgsl.h"
+
 namespace eve::graphics::shaders {
 
 /** @lifetime Shader source has static storage for the process lifetime. */
-inline constexpr const char* kContactShadowCommon = R"wgsl(
+inline constexpr auto kContactShadowCommonSource = prependViewProjection(R"wgsl(
 struct FSIn { @location(0) color: vec4f, @location(1) uv: vec2f };
 struct Externals { data: array<vec4f, 8> };
 @group(0) @binding(0) var mainTex: texture_2d<f32>;
@@ -26,7 +28,9 @@ fn hash12(q: vec2f) -> f32 {
   p3 = p3 + dot(p3, p3.yzx + 33.33);
   return fract((p3.x + p3.y) * p3.z);
 }
-)wgsl";
+)wgsl");
+/** @brief Borrowed shader text. @lifetime Owned by static storage for the process lifetime. */
+inline constexpr const char* kContactShadowCommon = kContactShadowCommonSource.data();
 
 /** @lifetime Shader source has static storage for the process lifetime. */
 inline constexpr const char* kContactShadow = R"wgsl(
@@ -118,7 +122,7 @@ fn occ_or_zero(o: f32) -> f32 { return select(o, 0.0, o < 0.0); }
   if (dot(n, cam - pos) < 0.0) { n = -n; }
   let n_dot_l = dot(n, light);
   if (n_dot_l <= 0.02) { return vec4f(0.0); }
-  let view_proj = inverse(m);
+  let view_proj = view_projection(m);
   let origin = pos + n * start_bias + light * start_bias;
   let up_ref = select(vec3f(1.0, 0.0, 0.0), vec3f(0.0, 1.0, 0.0), abs(light.y) < 0.99);
   let tangent = normalize(cross(light, up_ref));

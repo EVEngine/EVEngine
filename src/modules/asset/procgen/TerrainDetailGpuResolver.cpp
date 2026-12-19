@@ -231,37 +231,39 @@ Result<void> TerrainDetailGpuResolver::drawShadow(
 Result<void> TerrainDetailGpuResolver::release() {
     Status failed;
     for (auto iterator = impl_->resources.begin(); iterator != impl_->resources.end();) {
-        if (iterator->second.material) {
-            auto material = impl_->graphics.gpuDrivenReleaseMaterialRecord(iterator->second.material.get());
+        auto& resource = iterator->second;
+        if (resource.material) {
+            auto material = impl_->graphics.gpuDrivenReleaseMaterialRecord(resource.material.get());
             if (material)
-                iterator->second.material.reset();
-            else
+                resource.material.reset();
+            else if (!failed.isFailure())
                 failed = material.status();
         }
-        if (iterator->second.prefab) {
-            auto prefab = iterator->second.prefab->release();
+        if (resource.prefab) {
+            auto prefab = resource.prefab->release();
             if (prefab)
-                iterator->second.prefab.reset();
-            else
+                resource.prefab.reset();
+            else if (!failed.isFailure())
                 failed = prefab.status();
         }
-        Result<void> image = Result<void>::success();
-        Result<void> mesh  = Result<void>::success();
-        if (iterator->second.texture) {
-            image = impl_->images.releaseImage(iterator->second.texture);
-            if (image) iterator->second.texture = nullptr;
+        if (resource.texture && !resource.material) {
+            auto image = impl_->images.releaseImage(resource.texture);
+            if (image)
+                resource.texture = nullptr;
+            else if (!failed.isFailure())
+                failed = image.status();
         }
-        if (iterator->second.mesh) {
-            mesh = impl_->meshes.releaseMesh(iterator->second.mesh);
-            if (mesh) iterator->second.mesh = nullptr;
+        if (resource.mesh) {
+            auto mesh = impl_->meshes.releaseMesh(resource.mesh);
+            if (mesh)
+                resource.mesh = nullptr;
+            else if (!failed.isFailure())
+                failed = mesh.status();
         }
-        if (!iterator->second.texture && !iterator->second.mesh && !iterator->second.material &&
-            !iterator->second.prefab)
+        if (!resource.texture && !resource.mesh && !resource.material && !resource.prefab)
             iterator = impl_->resources.erase(iterator);
-        else {
-            failed = !image ? image.status() : mesh.status();
+        else
             ++iterator;
-        }
     }
     if (failed.isFailure()) return Result<void>::failure(failed);
     return Result<void>::success();

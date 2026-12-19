@@ -15,7 +15,7 @@ namespace eve::platform_event::sdl {
 class Event final : public eve::platform_event::PlatformEvent {
 public:
     /** @brief Constructs a Event. */
-    Event();
+    EVENGINE_API_FOUNDATION Event();
     /** @brief Releases Event resources. */
     virtual ~Event();
 

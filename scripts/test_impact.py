@@ -20,10 +20,10 @@ import sys
 import tempfile
 
 import utf8_stdio
+from cpp_source import literal_includes
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "evengine.test-impact"
-INCLUDE = re.compile(r'^\s*#\s*include\s*([<"])([^">\n]+)[">]', re.MULTILINE)
 COMPILED = {".c", ".cc", ".cpp", ".cxx", ".m", ".mm"}
 
 
@@ -54,14 +54,16 @@ def write_json(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() and path.read_text(encoding="utf-8") == rendered:
         return
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                     prefix=path.name + ".", delete=False) as stream:
-        stream.write(rendered)
-        temporary = Path(stream.name)
+    temporary = None
     try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=path.name + ".", delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(rendered)
         temporary.replace(path)
     finally:
-        temporary.unlink(missing_ok=True)
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def codemodel(build: Path, config: str) -> tuple[dict, dict[str, dict], dict]:
@@ -113,7 +115,9 @@ def compiler_dependencies(build: Path, generator: str) -> dict[Path, set[Path]]:
                for item in database if Path(item["file"]).suffix.lower() in COMPILED}
     records: dict[Path, set[Path]] = defaultdict(set)
     source = None
-    for line in invoke([ninja, "-C", str(build), "-t", "deps"]).splitlines():
+    # Tool mode still opens logs for writing unless -n is set. In a build rule,
+    # recompaction can conflict with the parent Ninja process on Windows.
+    for line in invoke([ninja, "-C", str(build), "-n", "-t", "deps"]).splitlines():
         header = re.match(r"^(.+): #deps \d+", line)
         if header:
             source = objects.get(absolute(header[1], build))
@@ -128,9 +132,8 @@ def direct_includes(source: Path, dirs: tuple[Path, ...], root: Path) -> tuple[P
     if not source.is_file() or local is None or local.startswith(("external/", "third-party/", "build/")):
         return ()
     text = source.read_text(encoding="utf-8", errors="replace")
-    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.DOTALL)
     dependencies = []
-    for delimiter, name in INCLUDE.findall(text):
+    for delimiter, name in literal_includes(text):
         search = ((source.parent,) if delimiter == '"' else ()) + dirs
         for directory in search:
             candidate = absolute(name, directory)

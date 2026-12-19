@@ -9,7 +9,7 @@ persist voxelUi = {
     mouseDown = false, rightDown = false, lastX = 0.0, lastY = 0.0,
     yaw = 0.7, pitch = 0.45, distance = 18.0,
     syncedRevision = -1, syncedModel = "",
-    frame = 0, screenshotSaved = false,
+    frame = 0, listRevision = -1,
 };
 
 const TILE = 32;
@@ -31,9 +31,10 @@ function mat4Perspective(fovyDeg, aspect, near, far) {
     local m = math.newMat4();
     m.set(0, f / aspect);
     m.set(5, -f);
-    m.set(10, (far + near) / (near - far));
+    m.set(10, far / (near - far));
     m.set(11, -1.0);
-    m.set(14, (2.0 * far * near) / (near - far));
+    m.set(14, (far * near) / (near - far));
+    m.set(15, 0.0);
     return m;
 }
 
@@ -62,8 +63,6 @@ function mat4LookAt(eye, target, up) {
     m.set(15, 1.0);
     return m;
 }
-
-function clampf(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
 function modelCenter() {
     return [
@@ -249,12 +248,12 @@ function updatePointer() {
     local mx = mouse.getX().tofloat();
     local my = mouse.getY().tofloat();
     local hovered = inCenter(mx, my) && !ui.wantCaptureMouse();
-    local left = hovered && mouse.isDown(1);
-    local right = hovered && mouse.isDown(2);
-    if (right && voxelUi.rightDown) {
+    local left = mouse.isDown(1);
+    local right = mouse.isDown(2);
+    if (hovered && right && voxelUi.rightDown) {
         voxelUi.yaw -= (mx - voxelUi.lastX) * 0.01;
         voxelUi.pitch = clampf(voxelUi.pitch + (my - voxelUi.lastY) * 0.01, -1.2, 1.2);
-    } else if (left && !voxelUi.mouseDown) {
+    } else if (hovered && left && !voxelUi.mouseDown) {
         local w = gfx.getWidth().tofloat();
         local h = gfx.getHeight().tofloat();
         voxelUi.cam.screenToRay(mx, my, w, h);
@@ -273,14 +272,23 @@ function updatePointer() {
 
 function updateKeyboardShortcuts() {
     local control = keyboard.isDown("lctrl") || keyboard.isDown("rctrl") || keyboard.isDown("ctrl");
-    local undo = control && (keyboard.isDown("z") || keyboard.isDown("Z"));
-    local redo = control && (keyboard.isDown("y") || keyboard.isDown("Y"));
+    local undo = control && keyboard.isDown("z");
+    local redo = control && keyboard.isDown("y");
     if (undo && !voxelUi.undoWas) applyHistory("undo");
     if (redo && !voxelUi.redoWas) applyHistory("redo");
     voxelUi.undoWas = undo; voxelUi.redoWas = redo;
 }
 
 function updateLabels() {
+    local revision = voxelUi.catalog.getRevision();
+    if (revision != voxelUi.listRevision) {
+        ui.beginBuild();
+        ui.beginWindow("Models", "root");
+        panelModels();
+        ui.end();
+        if (!ui.remountBuildAs("voxel.models")) throw "Unable to refresh voxel model list";
+        voxelUi.listRevision = revision;
+    }
     ui.select("voxel.inspector");
     ui.setText("selection", voxelUi.catalog.getSelectedId() + "  " +
         format("%dx%dx%d  %d voxels  rev %d",
@@ -353,8 +361,5 @@ eve_render = function() {
     drawWorld();
     ui.beginFrameAndRender();
     voxelUi.frame += 1;
-    if (!voxelUi.screenshotSaved && voxelUi.frame > 90 && gfx.saveFramePng("voxel-catalog-editor.png")) {
-        voxelUi.screenshotSaved = true;
-        print("voxel-catalog-editor: saved voxel-catalog-editor.png\n");
-    }
+
 };

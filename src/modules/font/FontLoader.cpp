@@ -15,9 +15,10 @@
 #include "font/FontData.h"
 
 #include <cctype>
-#include <cstdlib>
+#include <charconv>
 #include <memory>
 #include <string>
+#include <string_view>
 
 namespace eve::font {
 namespace {
@@ -35,23 +36,25 @@ bool isFontPath(const std::string &path) {
     return ext == ".ttf" || ext == ".otf" || ext == ".ttc";
 }
 
-int queryInt(const std::string &key, const std::string &name, int fallback) {
-    const auto q = key.find('?');
-    if (q == std::string::npos) return fallback;
-
-    std::string rest = key.substr(q + 1);
-    size_t pos = 0;
-    while (pos < rest.size()) {
-        const size_t amp = rest.find('&', pos);
-        const std::string pair =
-            rest.substr(pos, amp == std::string::npos ? std::string::npos : amp - pos);
-        const auto eq = pair.find('=');
-        if (eq != std::string::npos && pair.substr(0, eq) == name)
-            return std::atoi(pair.c_str() + eq + 1);
-        if (amp == std::string::npos) break;
-        pos = amp + 1;
+int queryPixelSize(std::string_view key) {
+    const auto query = key.find('?');
+    if (query == std::string_view::npos) return 16;
+    key.remove_prefix(query + 1);
+    while (!key.empty()) {
+        const auto separator = key.find('&');
+        const auto parameter = key.substr(0, separator);
+        if (parameter.starts_with("size=")) {
+            const auto input        = parameter.substr(5);
+            int        size         = 0;
+            const auto [end, error] = std::from_chars(input.data(), input.data() + input.size(), size);
+            if (error != std::errc{} || end != input.data() + input.size() || size <= 0)
+                throw Exception("Font cache query requires a positive integer pixel size");
+            return size;
+        }
+        if (separator == std::string_view::npos) break;
+        key.remove_prefix(separator + 1);
     }
-    return fallback;
+    return 16;
 }
 
 class FontLoader : public eve::caps::IAssetReloader {
@@ -72,7 +75,7 @@ public:
     eve::Resource *load(const std::string &key) override {
         const std::string path = eve::ResourceManager::pathOfKey(key);
         if (!isFontPath(path)) return nullptr;
-        const int size = queryInt(key, "size", 16);
+        const int size = queryPixelSize(key);
 
         auto *fs = filesystem::Filesystem::create();
         if (!fs) return nullptr;

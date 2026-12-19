@@ -75,12 +75,13 @@ struct EVENGINE_API_DOMAINS TrajectoryFrame {
  * @brief Owner-thread authority for bone-bound collider catalogs and continuous sweeps.
  *
  * Pose sources are borrowed and must outlive the binding or be cleared first.
- * The World3D is observed through its weak lifetime token, so destroying the
- * world first safely invalidates later advances without retaining body pointers.
+ * Destruction or successful restoration of the observed World3D invalidates
+ * arming, sampling and advancing. Construct a fresh runtime after restoration.
+ * A rejected restore preserves the session. Local counts and cleanup remain usable.
  *
  * @ownership Catalog and armed state are owned by this runtime. World3D owns
  *            all solver bodies/shapes. Hits publish process-local handles only.
- * @thread Affine to the physics owner thread; callbacks are never invoked.
+ * @thread Affine to the physics owner thread; attachment sources are sampled synchronously.
  * @reentrancy Methods must not re-enter this runtime or mutate World3D topology
  *             from an attachment source during sampling.
  */
@@ -88,7 +89,7 @@ class EVENGINE_API_DOMAINS TrajectoryCollisionRuntime {
 public:
     /**
      * @brief Construct a runtime bound to one borrowed World3D.
-     * @param world World observed through its weak lifetime token; it may be destroyed first.
+     * @param world World observed through its weak lifetime token and current query epoch.
      */
     explicit TrajectoryCollisionRuntime(World3D& world);
     /** @brief Releases TrajectoryCollisionRuntime resources. */
@@ -97,7 +98,11 @@ public:
     TrajectoryCollisionRuntime(const TrajectoryCollisionRuntime&)            = delete;
     TrajectoryCollisionRuntime& operator=(const TrajectoryCollisionRuntime&) = delete;
 
-    /** @brief Register or replace one collider catalog entry after full validation. */
+    /**
+     * @brief Register or replace a collider and rebase its armed windows on the replacement pose.
+     * @return Failure leaves the definition, poses, and per-target hit history unchanged.
+     * @cost Replacement scans the armed windows and samples each matching collider; new entries do no pose work.
+     */
     [[nodiscard]] Result<void> registerCollider(BoneColliderDefinition definition);
     /** @brief Remove one catalog entry and disarm every matching armed window. */
     [[nodiscard]] Result<void> unregisterCollider(std::string_view colliderId);
@@ -106,6 +111,9 @@ public:
      * @brief Bind a subject's attachment pose source.
      * @param subject Non-nil subject that owns the animated skeleton.
      * @param source Borrowed pose source; must outlive this binding or be cleared.
+     * @return Replacing a source requires a new baseline for every matching armed collider before publication.
+     * A failed sample preserves the previous source and all armed state. The current hit history is retained.
+     * @cost Source replacement scans the armed windows and samples their matching attachments.
      */
     [[nodiscard]] Result<void> bindPoseSource(SubjectRef subject, IAttachmentPointSource& source);
     /** @brief Remove one subject's pose source and disarm its armed colliders. */
@@ -123,10 +131,12 @@ public:
     /**
      * @brief Sample poses for armed colliders, sweep previous→current through World3D, emit unique hits.
      * @param tick Deterministic simulation tick; must be non-decreasing.
+     * @return The owning frame, or a pose validation failure before any sweep is applied.
+     * @cost One sampling pass across armed colliders followed by up to one physics cast per collider.
      */
     [[nodiscard]] Result<TrajectoryFrame> advance(SimulationTick tick);
 
-    /** @brief Current world-space sample for one armed collider, or NotFound. */
+    /** @brief Current world-space sample for one armed collider, or NotFound or StaleHandle. */
     [[nodiscard]] Result<TrajectorySample> sampleArmed(SubjectRef subject,
                                                        std::string_view colliderId) const;
 
@@ -141,9 +151,7 @@ private:
     struct ArmedCollider {
         SubjectRef        subject;
         std::string       colliderId;
-        TrajectorySample  previous{};
         TrajectorySample  current{};
-        bool              hasSample = false;
     };
     using ArmedKey     = std::tuple<std::string, std::string>;
     using HitMemoryKey = std::tuple<std::string, std::string, int, int>;
@@ -151,13 +159,13 @@ private:
     [[nodiscard]] World3D* liveWorld() const noexcept;
     [[nodiscard]] Result<TrajectorySample> sampleCollider(SubjectRef subject,
                                                           const BoneColliderDefinition& def) const;
-    [[nodiscard]] Result<void> sweepArmed(World3D& world, ArmedCollider& armed,
-                                          const BoneColliderDefinition& def,
-                                          std::vector<TrajectoryHit>& outHits);
+    void sweepArmed(World3D& world, const ArmedCollider& armed, const BoneColliderDefinition& def,
+                    AttachmentPoint delta, std::vector<TrajectoryHit>& outHits);
 
     World3D*                      world_       = nullptr;
     std::weak_ptr<const void>     worldLifetime_;
     PhysicsWorldHandle            worldHandle_ = PhysicsWorldHandle::invalid();
+    std::uint64_t                                               worldEpoch_;
     std::map<std::string, BoneColliderDefinition, std::less<>> colliders_;
     std::map<std::string, IAttachmentPointSource*, std::less<>> poses_;
     std::map<ArmedKey, ArmedCollider>                           armed_;

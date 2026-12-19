@@ -16,6 +16,7 @@
 #include "zeroerr/unittest.h"
 
 #include <cstdint>
+#include <limits>
 #include <string>
 
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_event_envelope)
@@ -135,6 +136,38 @@ TEST_CASE("Game event typed envelope publication and persistence contract") {
         REQUIRE_EQ(log.snapshotJson(), before);
     };
 }
+
+TEST_CASE("gameEvent.snapshotRoundTripsUnsignedTicksAndCompactedHistory") {
+    const auto hash = [](std::string_view) {
+        return eve::Result<eve::ContentId>::success(*eve::ContentId::parse("018f0f4e-6b3c-7abc-8def-0123456789ab"));
+    };
+    constexpr auto maxTick = std::numeric_limits<std::uint64_t>::max();
+    GameEventLog   source;
+    REQUIRE(source.append(envelope(id("018f0f4e-6b3c-7ab1-8def-0123456789ab"), maxTick)).ok());
+    REQUIRE(source.append(envelope(id("018f0f4e-6b3c-7ab2-8def-0123456789ab"), 1)).ok());
+
+    GameEventLog restored;
+    REQUIRE(restored.restore(source.snapshotJson()).ok());
+    REQUIRE_EQ(restored.find(EventSequence(1))->tick.value(), maxTick);
+    auto* cursor = restored.newConsumer(1);
+    REQUIRE_EQ(cursor->read(1), 1);
+    REQUIRE_EQ(restored.queryType("damage.applied"), 2);
+
+    source.clearBefore(EventSequence(2));
+    auto saved = source.snapshot(hash);
+    REQUIRE(saved.ok());
+    REQUIRE_EQ(saved.value().tick.value(), maxTick);
+    REQUIRE(restored.restoreSnapshot(saved.value(), hash).ok());
+    REQUIRE_EQ(restored.snapshotJson(), source.snapshotJson());
+    CHECK(restored.queryAt(0) == nullptr);
+    CHECK_EQ(cursor->batchCount(), 0);
+    CHECK_EQ(cursor->position().value(), 2u);
+    REQUIRE_EQ(cursor->read(1), 1);
+    REQUIRE(cursor->batchAt(0) == restored.find(EventSequence(2)));
+    auto roundTrip = restored.snapshot(hash);
+    REQUIRE(roundTrip.ok());
+    REQUIRE_EQ(roundTrip.value().tick.value(), maxTick);
+}
 }  // namespace test_event_envelope
 #endif
 
@@ -154,6 +187,56 @@ EventSequence append(GameEventLog& log, std::uint64_t serial, const char* type, 
 }
 
 TEST_CASE("Game event stream query cursor and retention contract") {
+    SUB_CASE("move construction and assignment keep source consumers attached to their events") {
+        GameEventLog source;
+        append(source, 1, "first", "origin", "subject");
+        append(source, 2, "second", "origin", "subject");
+        auto* consumer = source.newConsumer(1);
+        REQUIRE_EQ(consumer->read(1), 1);
+        REQUIRE_EQ(source.queryType("first"), 1);
+        GameEventLog moved(std::move(source));
+        CHECK(consumer->batchAt(0) == moved.find(1));
+        CHECK(moved.queryAt(0) == moved.find(1));
+        CHECK_EQ(consumer->read(1), 1);
+        CHECK(consumer->batchAt(0) == moved.find(2));
+
+        GameEventLog destination;
+        append(destination, 99, "overwritten", "origin", "subject");
+        destination = std::move(moved);
+        append(destination, 3, "third", "origin", "subject");
+        REQUIRE_EQ(consumer->read(1), 1);
+        REQUIRE(consumer->batchAt(0) == destination.find(3));
+        CHECK_EQ(consumer->batchAt(0)->type, std::string("third"));
+    };
+
+    SUB_CASE("batch rejection preserves retained events queries and consumer position") {
+        GameEventLog log;
+        append(log, 1, "retained", "origin", "subject");
+        auto* consumer = log.newConsumer(1);
+        REQUIRE_EQ(consumer->read(1), 1);
+        REQUIRE_EQ(log.queryType("retained"), 1);
+        const auto before    = log.snapshotJson();
+        auto       next      = test::envelope(2, "next", "origin", "subject", "", "", 2, 0, "{ \"amount\" : 1 }");
+        auto       duplicate = test::envelope(1, "duplicate", "origin", "subject", "", "", 3, 0);
+        auto       rejected  = log.appendBatch({next, duplicate});
+        REQUIRE(!rejected.ok());
+        REQUIRE(rejected.error() != nullptr);
+        CHECK(rejected.error()->code() == eve::DiagnosticCode::Conflict);
+        CHECK_EQ(log.snapshotJson(), before);
+        CHECK_EQ(consumer->position().value(), 2u);
+        CHECK(consumer->batchAt(0) == log.find(1));
+        CHECK(log.queryAt(0) == log.find(1));
+
+        auto other    = test::envelope(3, "other", "origin", "subject", "", "", 3, 0);
+        auto accepted = log.appendBatch({next, other});
+        REQUIRE(accepted.ok());
+        REQUIRE_EQ(accepted.value().size(), 2u);
+        CHECK_EQ(accepted.value()[0].sequence.value(), 2u);
+        CHECK_EQ(accepted.value()[1].sequence.value(), 3u);
+        CHECK_EQ(accepted.value()[0].payload, std::string("{\"amount\":1}"));
+        CHECK(consumer->batchAt(0) == log.find(1));
+    };
+
     SUB_CASE("game event stream contract: query filters retained envelopes in sequence order") {
         GameEventLog log;
         append(log, 1, "a", "one", "x");

@@ -1,5 +1,9 @@
 #include "audio/editing/AudioTarget.h"
+#include "editing/EditingValueRead.h"
 
+#include <cmath>
+#include <limits>
+#include <set>
 #include <utility>
 
 namespace eve::audio_editing {
@@ -10,6 +14,10 @@ const EditorValue* field(const EditorValue& value, const char* key) {
     if (!object) return nullptr;
     const auto found = object->find(key);
     return found == object->end() ? nullptr : &found->second;
+}
+
+bool validVolume(double volume) {
+    return std::isfinite(volume) && volume >= 0.0 && volume <= std::numeric_limits<float>::max();
 }
 
 }  // namespace
@@ -35,8 +43,7 @@ Result<void> AudioMixerTarget::applyDomainOperation(const DomainOperation& opera
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.audio.mixer-payload"),
                                           "Mixer operation contains an invalid bus");
     if (operation.type == "audio.bus.create.v1") {
-        if (buses_.contains(parsed.value().id) ||
-            (!parsed.value().parent.empty() && !buses_.contains(parsed.value().parent)))
+        if (buses_.contains(parsed.value().id) || !buses_.contains(parsed.value().parent))
             return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.audio.bus-create"),
                                               "Mixer bus already exists or its parent is missing");
         buses_.emplace(parsed.value().id, parsed.value());
@@ -72,7 +79,9 @@ Result<void> AudioMixerTarget::commitDomainState(
     if (!typed || typed->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.audio.mixer-candidate-mismatch"),
                                           "Mixer candidate belongs to another target");
-    *this = *typed;
+    buses_.swap(typed->buses_);
+    setRevision(typed->revisionValue());
+    setDirtyRegion(typed->dirtyRegion());
     return eve::editing::applied<void>();
 }
 
@@ -92,8 +101,8 @@ std::vector<ObjectId> AudioMixerTarget::children(const ObjectId& parent) const {
 }
 
 Result<DomainOperation> AudioMixerTarget::makeCreate(AudioBusSnapshot bus) const {
-    if (bus.id.empty() || bus.id == ObjectId("master") || bus.name.empty() ||
-        bus.volume < 0.0 || buses_.contains(bus.id) || !buses_.contains(bus.parent))
+    if (bus.id.empty() || bus.id == ObjectId("master") || bus.name.empty() || !validVolume(bus.volume) ||
+        buses_.contains(bus.id) || !buses_.contains(bus.parent))
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.audio.bus-create"),
                                                      "Mixer bus id/name/volume/parent is invalid");
     DomainOperation operation;
@@ -126,8 +135,7 @@ Result<DomainOperation> AudioMixerTarget::makeDelete(const ObjectId& id) const {
 Result<DomainOperation> AudioMixerTarget::makeReplace(AudioBusSnapshot changed) const {
     const auto found = buses_.find(changed.id);
     if (found == buses_.end() || changed.id == ObjectId("master") || changed.name.empty() ||
-        changed.volume < 0.0 || !buses_.contains(changed.parent) ||
-        wouldCycle(changed.id, changed.parent))
+        !validVolume(changed.volume) || !buses_.contains(changed.parent) || wouldCycle(changed.id, changed.parent))
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.audio.bus-replace"),
                                                      "Mixer bus settings or hierarchy are invalid");
     DomainOperation operation;
@@ -170,16 +178,20 @@ Result<AudioBusSnapshot> AudioMixerTarget::parseBus(const EditorValue& value) {
     const auto* id = field(value, "id") ? field(value, "id")->getIf<std::string>() : nullptr;
     const auto* parent = field(value, "parent") ? field(value, "parent")->getIf<std::string>() : nullptr;
     const auto* name = field(value, "name") ? field(value, "name")->getIf<std::string>() : nullptr;
-    const auto* volume = field(value, "volume") ? field(value, "volume")->getIf<double>() : nullptr;
+    const auto*        encodedVolume = field(value, "volume");
     const auto* mute = field(value, "mute") ? field(value, "mute")->getIf<bool>() : nullptr;
     const auto* solo = field(value, "solo") ? field(value, "solo")->getIf<bool>() : nullptr;
     const EditorValue* effects = field(value, "effects");
-    if (!id || id->empty() || !parent || !name || name->empty() || !volume || *volume < 0.0 ||
-        !mute || !solo || !effects || effects->type() != EditorValue::Type::Array)
+    if (!id || id->empty() || !parent || !name || name->empty() || !encodedVolume || !mute || !solo || !effects ||
+        effects->type() != EditorValue::Type::Array)
         return eve::editing::failed<AudioBusSnapshot>(EditorStatus::Rejected, RuleId("editor.audio.bus-value"),
                                                       "Mixer bus value is invalid");
+    auto volume = editing::numericValue(*encodedVolume);
+    if (!volume || !validVolume(volume.value()))
+        return eve::editing::failed<AudioBusSnapshot>(EditorStatus::Rejected, RuleId("editor.audio.bus-value"),
+                                                      "Mixer bus volume is invalid");
     return eve::editing::applied<AudioBusSnapshot>(
-        {ObjectId(*id), ObjectId(*parent), *name, *volume, *mute, *solo, *effects});
+        {ObjectId(*id), ObjectId(*parent), *name, volume.value(), *mute, *solo, *effects});
 }
 
 EditorValue AudioMixerTarget::snapshotValue() const {
@@ -213,14 +225,12 @@ Result<void> AudioMixerTarget::loadSnapshot(const EditorValue& snapshot) {
     if (master == candidate.end() || !master->second.parent.empty())
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.audio.mixer-master"),
                                           "Mixer snapshot requires one root master bus");
+    std::set<ObjectId> resolved{master->first};
     for (const auto& [id, bus] : candidate) {
-        if (id == ObjectId("master")) continue;
-        if (!candidate.contains(bus.parent))
-            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.audio.mixer-parent"),
-                                              "Mixer snapshot contains a missing parent bus");
-        ObjectId ancestor = bus.parent;
-        while (ancestor != ObjectId("master")) {
-            if (ancestor == id)
+        (void)bus;
+        std::set<ObjectId> path;
+        for (ObjectId ancestor = id; !resolved.contains(ancestor);) {
+            if (!path.insert(ancestor).second)
                 return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.audio.mixer-cycle"),
                                                   "Mixer snapshot contains a routing cycle");
             const auto found = candidate.find(ancestor);
@@ -229,6 +239,7 @@ Result<void> AudioMixerTarget::loadSnapshot(const EditorValue& snapshot) {
                                                   "Every mixer bus must route to master");
             ancestor = found->second.parent;
         }
+        resolved.merge(path);
     }
     buses_ = std::move(candidate);
     bumpRevision();

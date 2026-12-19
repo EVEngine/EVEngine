@@ -24,7 +24,7 @@ eve run examples/daynight
 - `L` — toggle moonlight.
 - `F` — toggle fireflies.
 - `M` — toggle the campfire point light.
-- Camera auto-orbits the diorama.
+- `O` — toggle camera orbit.
 
 ## Scene
 

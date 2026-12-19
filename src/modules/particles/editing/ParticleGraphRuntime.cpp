@@ -102,7 +102,7 @@ Result<void> ParticleGraphRuntimeBuilder::apply(const GraphDocumentData& graph,
     emitter->setGpuSimulation(*field(*renderer, "gpu")->getIf<bool>());
     emitter->setSoftParticles(*field(*renderer, "softParticles")->getIf<bool>(),
                               number(*renderer, "softDepth"), number(*renderer, "softFade"));
-    if (resolvedTexture) emitter->setTexture(resolvedTexture);
+    emitter->setTexture(resolvedTexture);
     emitter->setPriority(integer(*output, "priority"));
     emitter->setMinimumQuality(integer(*output, "minimumQuality"));
     emitter->setMaxSpawnPerFrame(integer(*output, "maxSpawnPerFrame"));

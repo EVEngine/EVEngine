@@ -16,11 +16,24 @@ bool sameGeneration(const EvpackHandle& handle, const Entry& entry) {
     return handle.generation == entry.generation && handle.buildId == entry.pack->buildId();
 }
 
-std::vector<Diagnostic> dispatchCallbacks(const std::vector<EvpackRegistry::Callback>& callbacks,
-                                          const EvpackRegistryEvent&                   event) {
+using CallbackOwner = std::shared_ptr<const EvpackRegistry::Callback>;
+
+std::vector<CallbackOwner> snapshotCallbacks(const std::map<std::uint64_t, CallbackOwner>& registered) {
+    std::vector<CallbackOwner> snapshot;
+    snapshot.reserve(registered.size());
+    for (const auto& [id, callback] : registered) {
+        (void)id;
+        snapshot.push_back(callback);
+    }
+    return snapshot;
+}
+
+std::vector<Diagnostic> dispatchCallbacks(const std::vector<CallbackOwner>& callbacks,
+                                          const EvpackRegistryEvent&        event) {
     std::vector<Diagnostic> diagnostics;
-    for (const auto& callback : callbacks) {
+    for (const auto& owner : callbacks) {
         try {
+            auto callback = *owner;
             auto notified = callback(event);
             if (!notified && notified.error()) diagnostics.push_back(*notified.error());
         } catch (const std::exception& error) {
@@ -46,17 +59,32 @@ Result<PreparedEvpackMount> prepareEvpackMount(std::span<const std::uint8_t> byt
     return Result<PreparedEvpackMount>::success(PreparedEvpackMount(std::move(pack)));
 }
 
+EvpackRegistry::~EvpackRegistry() {
+    decltype(callbacks_) retired;
+    {
+        std::lock_guard lock(mutex_);
+        retiring_ = true;
+        retired.swap(callbacks_);
+    }
+}
+
 Result<EvpackRegistrySubscription> EvpackRegistry::subscribe(Callback callback) {
     if (!callback)
         return Result<EvpackRegistrySubscription>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "registry callback is empty", {}, {}, "asset.evpack.registry"));
+    auto            owner = std::make_shared<const Callback>(std::move(callback));
     std::lock_guard lock(mutex_);
+    if (retiring_)
+        return Result<EvpackRegistrySubscription>::failure(Diagnostic::error(DiagnosticCode::PreconditionViolation,
+                                                                             "registry is retiring subscriptions", {},
+                                                                             {}, "asset.evpack.registry"));
     if (nextSubscription_ == std::numeric_limits<std::uint64_t>::max())
         return Result<EvpackRegistrySubscription>::failure(
             Diagnostic::error(DiagnosticCode::InvariantViolation, "registry subscription identity is exhausted", {}, {},
                               "asset.evpack.registry"));
-    const auto id = ++nextSubscription_;
-    callbacks_.emplace(id, std::move(callback));
+    const auto id = nextSubscription_ + 1;
+    callbacks_.emplace(id, owner);
+    nextSubscription_ = id;
     return Result<EvpackRegistrySubscription>::success({id});
 }
 
@@ -65,8 +93,12 @@ Result<void> EvpackRegistry::unsubscribe(EvpackRegistrySubscription subscription
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "registry subscription identity is invalid", {}, {},
                                                        "asset.evpack.registry"));
-    std::lock_guard lock(mutex_);
-    if (callbacks_.erase(subscription.value) == 0)
+    decltype(callbacks_)::node_type retired;
+    {
+        std::lock_guard lock(mutex_);
+        retired = callbacks_.extract(subscription.value);
+    }
+    if (retired.empty())
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::NotFound, "registry subscription is not active",
                                                        {}, {}, "asset.evpack.registry"));
     return Result<void>::success();
@@ -80,7 +112,7 @@ Result<EvpackMountReceipt> EvpackRegistry::commit(PreparedEvpackMount candidate)
     const PersistentId    packageId = candidate.pack_->packageId();
     bool                  replaced  = false;
     EvpackHandle          handle;
-    std::vector<Callback> callbacks;
+    std::vector<CallbackOwner> callbacks;
     {
         std::lock_guard        lock(mutex_);
         std::set<PersistentId> available;
@@ -124,15 +156,12 @@ Result<EvpackMountReceipt> EvpackRegistry::commit(PreparedEvpackMount candidate)
             return Result<EvpackMountReceipt>::failure(
                 Diagnostic::error(DiagnosticCode::InvariantViolation, "package generation is exhausted",
                                   packageId.format(), {}, "asset.evpack.registry"));
-        ++next;
+        callbacks             = snapshotCallbacks(callbacks_);
+        const auto generation = next + 1;
         auto pack = std::move(candidate.pack_);
-        handle    = {packageId, pack->buildId(), next};
-        packages_.insert_or_assign(packageId, Entry{std::move(pack), next});
-        callbacks.reserve(callbacks_.size());
-        for (const auto& [id, callback] : callbacks_) {
-            (void)id;
-            callbacks.push_back(callback);
-        }
+        handle                = {packageId, pack->buildId(), generation};
+        packages_.insert_or_assign(packageId, Entry{std::move(pack), generation});
+        next = generation;
     }
     const EvpackRegistryEvent event{replaced ? EvpackRegistryEventKind::Replaced : EvpackRegistryEventKind::Mounted,
                                     handle};
@@ -226,7 +255,7 @@ Result<std::vector<std::uint8_t>> EvpackRegistry::copyChunkBytes(const EvpackChu
 }
 
 Result<EvpackUnmountReceipt> EvpackRegistry::unmount(const EvpackHandle& handle) {
-    std::vector<Callback> callbacks;
+    std::vector<CallbackOwner> callbacks;
     {
         std::lock_guard lock(mutex_);
         const auto      found = packages_.find(handle.packageId);
@@ -236,12 +265,21 @@ Result<EvpackUnmountReceipt> EvpackRegistry::unmount(const EvpackHandle& handle)
         if (!sameGeneration(handle, found->second))
             return Result<EvpackUnmountReceipt>::failure(Diagnostic::error(
                 DiagnosticCode::StaleHandle, "runtime package handle is stale", {}, {}, "asset.evpack.registry"));
-        packages_.erase(found);
-        callbacks.reserve(callbacks_.size());
-        for (const auto& [id, callback] : callbacks_) {
-            (void)id;
-            callbacks.push_back(callback);
+        std::set<PersistentId> removedAssets;
+        for (const auto& chunk : found->second.pack->chunks()) removedAssets.insert(chunk.assetId);
+        for (const auto& [package, entry] : packages_) {
+            if (package == handle.packageId) continue;
+            for (const auto& chunk : entry.pack->chunks()) {
+                for (const auto& dependency : chunk.dependencies) {
+                    if (removedAssets.contains(dependency))
+                        return Result<EvpackUnmountReceipt>::failure(Diagnostic::error(
+                            DiagnosticCode::Conflict, "unmount would invalidate a mounted package dependency",
+                            dependency.format(), {}, "asset.evpack.registry"));
+                }
+            }
         }
+        callbacks = snapshotCallbacks(callbacks_);
+        packages_.erase(found);
     }
     const EvpackRegistryEvent event{EvpackRegistryEventKind::Unmounted, handle};
     auto                      callbackDiagnostics = dispatchCallbacks(callbacks, event);

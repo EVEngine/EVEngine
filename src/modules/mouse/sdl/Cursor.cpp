@@ -1,30 +1,40 @@
 
 #include "mouse/sdl/Cursor.h"
 #include "common/Exception.h"
-#include "common/config.h"
 
-namespace eve::mouse::sdl
-{
+#if defined(EVE_MOUSE_IMAGE_CURSOR)
+#include <SDL2/SDL_surface.h>
+#include <limits>
+#include <memory>
+#include "image/ImageData.h"
+#endif
 
-Cursor::Cursor(image::ImageData *data, int hotx, int hoty)
-	: cursor(nullptr)
-	, is_custom(true)
-	, systemType("")
-{
-	// int w = data->getWidth();
-	// int h = data->getHeight();
-	// int pitch = w * 4;
+namespace eve::mouse::sdl {
 
-	// SDL_Surface *surface = SDL_CreateRGBSurfaceFrom(data->getData(), w, h, 32, pitch, rmask, gmask, bmask, amask);
-	// if (!surface)
-	// 	throw Exception("Cannot create cursor: out of memory!");
+#if defined(EVE_MOUSE_IMAGE_CURSOR)
+Cursor::Cursor(image::ImageData* image, int hotx, int hoty) : cursor(nullptr), is_custom(true) {
+    if (!image || image->getFormat() != "RGBA8" || !image->getData())
+        throw Exception("Cannot create custom cursor: expected RGBA8 image pixels");
+    const int     width     = image->getWidth();
+    const int     height    = image->getHeight();
+    constexpr int rgbaBytes = 4;
+    if (width <= 0 || height <= 0 || width > (std::numeric_limits<int>::max)() / rgbaBytes || hotx < 0 ||
+        hotx >= width || hoty < 0 || hoty >= height)
+        throw Exception("Cannot create custom cursor: invalid dimensions or hotspot");
 
-	// cursor = SDL_CreateColorCursor(surface, hotx, hoty);
-	// SDL_FreeSurface(surface);
-
-	if (!cursor)
-		throw Exception("Cannot create cursor: %s", SDL_GetError());
+    const std::unique_ptr<SDL_Surface, decltype(&SDL_FreeSurface)> surface(
+        SDL_CreateRGBSurfaceWithFormatFrom(image->getData(), width, height, 32, width * rgbaBytes,
+                                           SDL_PIXELFORMAT_RGBA32),
+        SDL_FreeSurface);
+    if (!surface) throw Exception("Cannot create custom cursor surface: %s", SDL_GetError());
+    cursor = SDL_CreateColorCursor(surface.get(), hotx, hoty);
+    if (!cursor) throw Exception("Cannot create custom cursor: %s", SDL_GetError());
 }
+#else
+Cursor::Cursor(image::ImageData *, int, int) : cursor(nullptr), is_custom(true) {
+    throw Exception("Cannot create custom cursor: the image module is unavailable");
+}
+#endif
 
 Cursor::Cursor(std::string cursortype)
 	: cursor(nullptr)
@@ -67,4 +77,4 @@ std::map<std::string, SDL_SystemCursor> Cursor::systemCursorEntries =
 	{"HAND", SDL_SYSTEM_CURSOR_HAND},
 };
 
-} // eve::mouse::sdl
+}  // namespace eve::mouse::sdl

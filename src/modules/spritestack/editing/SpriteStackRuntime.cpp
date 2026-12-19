@@ -35,50 +35,59 @@ SpriteStackBakeRuntime::~SpriteStackBakeRuntime() = default;
 
 Result<std::vector<SpriteStackLayerArtifact>> SpriteStackBakeRuntime::bake(
     const SpriteStackDocumentTarget& document, const ISpriteStackModelResolver* resolver) {
-    const auto diagnostics = document.validate();
+    using Artifacts  = std::vector<SpriteStackLayerArtifact>;
+    auto diagnostics = document.validate();
     for (const auto& d : diagnostics)
         if (d.severity() == DiagnosticSeverity::Error)
-            return Result<std::vector<SpriteStackLayerArtifact>>::failure(
-                eve::Status(EditorStatus::Rejected, diagnostics));
-    std::vector<image::ImageData*> raw;
+            return Result<Artifacts>::failure(eve::Status(EditorStatus::Rejected, std::move(diagnostics)));
+
+    const Revision sourceRevision = document.revisionValue();
     try {
-        if (document.value().sourceKind == "primitive")
-            raw = spritestack::slicePrimitiveToLayers(document.value().source, document.value().bake);
-        else {
+        auto                           value = document.value();
+        std::vector<image::ImageData*> raw;
+        const auto                     releaseUnclaimed = [](auto* images) {
+            for (auto* image : *images) delete image;
+        };
+        std::unique_ptr<decltype(raw), decltype(releaseUnclaimed)> unclaimed(&raw, releaseUnclaimed);
+        if (value.sourceKind == "primitive") {
+            raw = spritestack::slicePrimitiveToLayers(value.source, value.bake);
+        } else {
             if (!resolver)
-                return eve::editing::failed<std::vector<SpriteStackLayerArtifact>>(
-                    EditorStatus::Rejected, RuleId("editor.spritestack.resolver"),
-                    "Model SpriteStack bake requires an asset resolver");
-            auto resolved = resolver->resolveModel(document.value().source);
-            if (!resolved.ok() || !resolved.value())
-                return Result<std::vector<SpriteStackLayerArtifact>>::failure(resolved.status());
-            raw = spritestack::sliceModelToLayers(resolved.value(), document.value().bake);
+                return eve::editing::failed<Artifacts>(EditorStatus::Rejected, RuleId("editor.spritestack.resolver"),
+                                                       "Model SpriteStack bake requires an asset resolver");
+            auto resolved = resolver->resolveModel(value.source);
+            if (!resolved.ok()) return Result<Artifacts>::failure(resolved.status());
+            if (sourceRevision != document.revisionValue())
+                return eve::editing::failed<Artifacts>(EditorStatus::Conflict, RuleId("editor.spritestack.stale"),
+                                                       "SpriteStack document changed during model resolution");
+            if (!resolved.value())
+                return eve::editing::failed<Artifacts>(EditorStatus::NotFound, RuleId("editor.spritestack.model"),
+                                                       "Model resolver returned no model");
+            raw = spritestack::sliceModelToLayers(resolved.value(), value.bake);
         }
+        if (raw.size() != static_cast<std::size_t>(value.bake.layerCount) ||
+            std::any_of(raw.begin(), raw.end(), [](auto* image) { return image == nullptr; }))
+            return eve::editing::failed<Artifacts>(EditorStatus::Failed, RuleId("editor.spritestack.layer-count"),
+                                                   "SpriteStack baker returned an incomplete generation");
+
+        std::vector<std::unique_ptr<image::ImageData>> layers;
+        Artifacts                                      artifacts;
+        layers.reserve(raw.size());
+        artifacts.reserve(raw.size());
+        for (auto*& layer : raw) {
+            artifacts.push_back(artifact(*layer, static_cast<int>(layers.size())));
+            layers.emplace_back(std::exchange(layer, nullptr));
+        }
+        auto result = eve::editing::applied<Artifacts>(std::move(artifacts), std::move(diagnostics));
+        value_      = std::move(value);
+        layers_     = std::move(layers);
+        stack_.reset();
+        revision_ = sourceRevision;
+        return result;
     } catch (const std::exception& exception) {
-        for (auto* layer : raw) delete layer;
-        return eve::editing::failed<std::vector<SpriteStackLayerArtifact>>(
-            EditorStatus::Failed, RuleId("editor.spritestack.bake"), exception.what());
+        return eve::editing::failed<Artifacts>(EditorStatus::Failed, RuleId("editor.spritestack.bake"),
+                                               exception.what());
     }
-    if (raw.size() != static_cast<std::size_t>(document.value().bake.layerCount) ||
-        std::any_of(raw.begin(), raw.end(), [](auto* p) { return p == nullptr; })) {
-        for (auto* layer : raw) delete layer;
-        return eve::editing::failed<std::vector<SpriteStackLayerArtifact>>(
-            EditorStatus::Failed, RuleId("editor.spritestack.layer-count"),
-            "SpriteStack baker returned an incomplete generation");
-    }
-    std::vector<std::unique_ptr<image::ImageData>> candidate;
-    std::vector<SpriteStackLayerArtifact>          artifacts;
-    candidate.reserve(raw.size());
-    artifacts.reserve(raw.size());
-    for (std::size_t i = 0; i < raw.size(); ++i) {
-        candidate.emplace_back(raw[i]);
-        artifacts.push_back(artifact(*raw[i], static_cast<int>(i)));
-    }
-    layers_ = std::move(candidate);
-    stack_.reset();
-    value_             = document.value();
-    revision_          = document.revision();
-    return eve::editing::applied<std::vector<SpriteStackLayerArtifact>>(std::move(artifacts), diagnostics);
 }
 
 Result<spritestack::SpriteStack2D*> SpriteStackBakeRuntime::publish(graphics::Graphics* graphics,

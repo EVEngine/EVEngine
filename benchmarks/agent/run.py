@@ -208,7 +208,7 @@ def trial_run(suite, task, seed, repeat, args, directory):
                 command, workspace, task["timeoutSeconds"], directory / "agent.log", env=env
             )
         adapter_result = read_json(result_path) if result_path.exists() else None
-        if adapter_result is not None:
+        if result_path.exists():
             row["usage"] = usage_metrics(adapter_result)
         if (
             adapter_result is not None

@@ -44,9 +44,9 @@ function saveAtlas() {
         }
         payload += row;
     }
-    if (!fs.writeText(ATLAS_PATH,payload)) throw "Cannot write atlas";
+    if (!fs.writeTextAtomic(ATLAS_PATH,payload)) throw "Cannot write atlas";
     local metadata = "{\"schema\":\"eve.example.smoke-flipbook\",\"version\":1,\"texture\":\"smoke-flipbook-v1.tga\",\"columns\":6,\"rows\":6,\"frames\":36,\"fps\":18,\"cellSize\":128,\"seed\":37,\"fixedDt\":0.0185185185185}";
-    if (!fs.writeText("smoke-flipbook-v1.json",metadata)) throw "Cannot write atlas metadata";
+    if (!fs.writeTextAtomic("smoke-flipbook-v1.json",metadata)) throw "Cannot write atlas metadata";
 }
 function finishBake() {
     saveAtlas();
@@ -100,7 +100,7 @@ function bakeFrame() {
 }
 eve_init = function() {
     gfx.setBackgroundColor(0.035,0.045,0.065,1.0);
-    if (!fs.setIdentity("smoke-flipbook",true) || !fs.setupWriteDirectory()) throw "Cannot initialize save directory";
+    if ((fs.getIdentity()=="" && !fs.setIdentity("smoke-flipbook",true)) || !fs.setupWriteDirectory()) throw "Cannot initialize save directory";
     images=eve.Image();
     framePixels=images.newEmptyImageData(CELL,CELL,"RGBA8");
     atlas=images.newEmptyImageData(CELL*GRID,CELL*GRID,"RGBA8");

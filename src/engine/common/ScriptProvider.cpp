@@ -10,6 +10,9 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdio>
+#include <exception>
+#include <limits>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -23,8 +26,7 @@ namespace {
 struct ProviderEntry {
     /** Rooted while published; unbound after retirement. */
     script::OwnedSquirrelObject instance;
-    /** 0 means "never published". Retired entries keep an advanced value so an old
-     *  handle can never resolve against a later incarnation. */
+    /** Publication identity allocated by the registry. */
     std::uint64_t generation = 0;
     /** Capability this provider was published for; empty when published plainly. */
     std::string capability;
@@ -56,42 +58,19 @@ std::string lastScriptErrorText(HSQUIRRELVM vm) {
 }
 
 /**
- * @brief Retire one entry: drop its VM reference and its capability adapter.
- *
- * `entry` is not touched after the unbinder runs, because the unbinder is
- * user-provided and may publish again, which can rehash the registry's map.
- *
- * @return The unbinder's outcome, or success when the entry had no adapter.
- */
-Result<void> retireEntry(ProviderEntry& entry, const std::string& name) {
-    const std::uint64_t retiredGeneration = entry.generation;
-    entry.instance                        = script::OwnedSquirrelObject{};
-    ++entry.generation;
-    entry.capability.clear();
-    ScriptCapabilityUnbinder unbinder = std::move(entry.unbinder);
-    entry.unbinder                    = {};
-    if (!unbinder) return Result<void>::success();
-    const ScriptProviderHandle retired{name, retiredGeneration};
-    return unbinder(retired);
-}
-
-/**
  * @brief Push the value of `instance.method`, or report why it cannot be called.
  * @return Success with the closure on top of the stack, or a structured failure.
- * @remarks Every failure path restores the VM stack to `top`.
+ * @remarks The caller owns the stack frame.
  */
 Result<void> pushProviderMethod(HSQUIRRELVM vm, HSQOBJECT instance, const std::string& method) {
-    const SQInteger top = sq_gettop(vm);
     sq_pushobject(vm, instance);
     sq_pushstring(vm, method.c_str(), -1);
     if (SQ_FAILED(sq_get(vm, -2))) {
-        sq_settop(vm, top);
         return Result<void>::failure(
             providerDiagnostic(DiagnosticCode::Unsupported, "script provider has no method '" + method + "'", method));
     }
     const SQObjectType type = sq_gettype(vm, -1);
     if (type != OT_CLOSURE && type != OT_NATIVECLOSURE) {
-        sq_settop(vm, top);
         return Result<void>::failure(providerDiagnostic(
             DiagnosticCode::Unsupported, "script provider member '" + method + "' is not a method", method));
     }
@@ -243,38 +222,63 @@ auto invokeProvider(const ssq::Object& instance, std::string_view method, std::s
             providerDiagnostic(DiagnosticCode::Failed, "script provider has no live VM", methodName));
     }
 
+    struct StackRestore {
+        HSQUIRRELVM vm;
+        SQInteger   top;
+        ~StackRestore() { sq_settop(vm, top); }
+    } stack{vm, sq_gettop(vm)};
+
     const HSQOBJECT raw    = instance.getRaw();
     auto            pushed = pushProviderMethod(vm, raw, methodName);
     if (!pushed) return Outcome::failure(pushed.status());
 
-    const SQInteger top = sq_gettop(vm);
-    sq_pushobject(vm, raw);  // `this`
+    sq_push(vm, -2);  // Copy the rooted receiver as `this`.
     for (const ScriptArg& arg : args) {
         auto pushed = pushScriptArg(vm, arg);
-        if (!pushed) {
-            sq_settop(vm, top);
-            return Outcome::failure(pushed.status());
-        }
+        if (!pushed) return Outcome::failure(pushed.status());
     }
 
     const SQInteger argCount = SQInteger(args.size()) + 1;
     if (SQ_FAILED(sq_call(vm, argCount, SQTrue, SQFalse))) {
         const std::string detail = lastScriptErrorText(vm);
-        sq_settop(vm, top);
         return Outcome::failure(providerDiagnostic(
             DiagnosticCode::Failed, "script provider method '" + methodName + "' raised: " + detail, methodName));
     }
 
-    auto outcome = std::invoke(readResult, vm, methodName);
-    sq_settop(vm, top);
-    return outcome;
+    return std::invoke(readResult, vm, methodName);
 }
 
 }  // namespace
 
 struct ScriptProviderRegistry::Impl {
-    std::unordered_map<std::string, ProviderEntry>  entries;
+    using Entries = std::unordered_map<std::string, ProviderEntry>;
+    struct ClosingVm {
+        HSQUIRRELVM handle;
+        ClosingVm*  previous;
+    };
+
+    Entries                                         entries;
     std::unordered_map<std::string, CapabilitySeam> capabilities;
+    std::uint64_t                                   lastGeneration = 0;
+    ClosingVm*                                      closingVm      = nullptr;
+
+    bool isClosing(HSQUIRRELVM vm) const noexcept {
+        for (const auto* scope = closingVm; scope; scope = scope->previous) {
+            if (scope->handle == vm) return true;
+        }
+        return false;
+    }
+
+    bool isLive(const ProviderEntry& entry) const noexcept {
+        return entry.instance.isBound() && !isClosing(entry.instance.get().getHandle());
+    }
+
+    Result<void> retire(Entries::iterator found) {
+        auto entry              = entries.extract(found);
+        entry.mapped().instance = script::OwnedSquirrelObject{};
+        if (!entry.mapped().unbinder) return Result<void>::success();
+        return entry.mapped().unbinder({std::move(entry.key()), entry.mapped().generation});
+    }
 };
 
 ScriptArg ScriptArg::fromInteger(std::int64_t value) {
@@ -317,7 +321,7 @@ ScriptProviderRegistry::~ScriptProviderRegistry() = default;
 
 ScriptProviderRegistry& ScriptProviderRegistry::instance() {
     // Function-local so the registry exists before any static module registration
-    // touches it. Runtime::shutdown clears it before the VM is destroyed.
+    // touches it. Runtime::shutdown revokes each VM before it is destroyed.
     static ScriptProviderRegistry registry;
     return registry;
 }
@@ -332,20 +336,30 @@ Result<ScriptProviderHandle> ScriptProviderRegistry::publish(std::string name, c
             providerDiagnostic(DiagnosticCode::InvalidArgument, "script provider must be a live class instance", name));
     }
 
+    if (impl_->isClosing(instance.getHandle())) {
+        return Result<ScriptProviderHandle>::failure(
+            providerDiagnostic(DiagnosticCode::Failed, "script provider VM is shutting down", name));
+    }
+
     // Superseding a capability-bound provider must also remove its adapter; leaving
     // it installed would keep routing native consumers into a dead script object.
     auto previous = impl_->entries.find(name);
     if (previous != impl_->entries.end() && previous->second.unbinder) {
-        auto retired = retireEntry(previous->second, name);
+        auto retired = impl_->retire(previous);
         if (!retired) return Result<ScriptProviderHandle>::failure(retired.status());
     }
 
     // Re-lookup: running the unbinder above may have rehashed the map.
+    if (impl_->lastGeneration == std::numeric_limits<std::uint64_t>::max()) {
+        return Result<ScriptProviderHandle>::failure(
+            providerDiagnostic(DiagnosticCode::Failed, "script provider generations exhausted", name));
+    }
     ProviderEntry& entry = impl_->entries[name];
     entry.instance       = script::OwnedSquirrelObject(instance);
     entry.capability.clear();
     entry.unbinder                 = {};
-    const std::uint64_t generation = ++entry.generation;
+    const std::uint64_t generation = ++impl_->lastGeneration;
+    entry.generation               = generation;
     return Result<ScriptProviderHandle>::success(ScriptProviderHandle{std::move(name), generation});
 }
 
@@ -356,14 +370,12 @@ Result<void> ScriptProviderRegistry::unload(const ScriptProviderHandle& handle) 
         return Result<void>::failure(providerDiagnostic(
             DiagnosticCode::StaleHandle, "script provider generation is no longer published", handle.name));
     }
-    // Keep the slot so the retired generation can never be resolved again, and so a
-    // later publish cannot hand an old handle a new instance.
-    return retireEntry(found->second, handle.name);
+    return impl_->retire(found);
 }
 
 std::uint64_t ScriptProviderRegistry::generationOf(std::string_view name) const {
     auto found = impl_->entries.find(std::string(name));
-    if (found == impl_->entries.end() || !found->second.instance.isBound()) return 0;
+    if (found == impl_->entries.end() || !impl_->isLive(found->second)) return 0;
     return found->second.generation;
 }
 
@@ -373,7 +385,7 @@ std::size_t ScriptProviderRegistry::size() const {
     std::size_t count = 0;
     for (const auto& [key, entry] : impl_->entries) {
         (void)key;
-        if (entry.instance.isBound()) ++count;
+        if (impl_->isLive(entry)) ++count;
     }
     return count;
 }
@@ -393,7 +405,7 @@ std::vector<ScriptProviderInfo> ScriptProviderRegistry::published() const {
     std::vector<ScriptProviderInfo> entries;
     entries.reserve(impl_->entries.size());
     for (const auto& [name, entry] : impl_->entries) {
-        if (!entry.instance.isBound()) continue;
+        if (!impl_->isLive(entry)) continue;
         entries.push_back(ScriptProviderInfo{name, entry.generation, entry.capability});
     }
     std::sort(entries.begin(), entries.end(),
@@ -477,32 +489,45 @@ Result<ScriptProviderHandle> ScriptProviderRegistry::publishForCapability(std::s
 }
 
 void ScriptProviderRegistry::clearAll() {
-    // Detach every adapter before invoking any unbinder: an unbinder is
-    // user-provided and may publish again, which would rehash the map under a live
-    // iterator. Declared capability seams survive, because they are composition-time
-    // declarations rather than published state.
-    std::vector<std::pair<std::string, ScriptProviderHandle>> retired;
-    std::vector<ScriptCapabilityUnbinder>                     unbinders;
-    for (auto& [name, entry] : impl_->entries) {
+    // Unpublish the entire snapshot before running reentrant callbacks.
+    Impl::Entries retired;
+    retired.swap(impl_->entries);
+    for (auto& pair : retired) pair.second.instance = script::OwnedSquirrelObject{};
+    for (auto& [name, entry] : retired) {
         if (!entry.unbinder) continue;
-        retired.emplace_back(name, ScriptProviderHandle{name, entry.generation});
-        unbinders.push_back(std::move(entry.unbinder));
-        entry.unbinder = {};
-        entry.capability.clear();
-    }
-    impl_->entries.clear();
-
-    for (std::size_t i = 0; i < unbinders.size(); ++i) {
-        auto removed = unbinders[i](retired[i].second);
-        // Shutdown teardown: the adapter dies with the VM either way, so the only
-        // requirement is that the unbinder ran.
+        auto removed = entry.unbinder({name, entry.generation});
         removed.ignore("clearAll cannot report per-adapter teardown failures");
     }
 }
 
+void ScriptProviderRegistry::clearForVm(ssq::VM& vm) noexcept {
+    const HSQUIRRELVM handle = vm.getHandle();
+    if (impl_->isClosing(handle)) return;
+    Impl::ClosingVm scope{handle, impl_->closingVm};
+    impl_->closingVm = &scope;
+
+    // Extract one entry at a time without allocating or holding a map iterator
+    // across a callback. A closing VM cannot acquire new registrations.
+    for (;;) {
+        auto found = std::find_if(impl_->entries.begin(), impl_->entries.end(), [handle](const auto& pair) {
+            return pair.second.instance.get().getHandle() == handle;
+        });
+        if (found == impl_->entries.end()) break;
+        try {
+            auto removed = impl_->retire(found);
+            removed.ignore("VM shutdown must release every provider even if adapter teardown fails");
+        } catch (const std::exception& error) {
+            std::fprintf(stderr, "Script provider unbinder threw during VM shutdown: %s\n", error.what());
+        } catch (...) {
+            std::fputs("Script provider unbinder threw during VM shutdown\n", stderr);
+        }
+    }
+    impl_->closingVm = scope.previous;
+}
+
 Result<const ssq::Object*> ScriptProviderRegistry::resolve(const ScriptProviderHandle& handle) const {
     auto found = impl_->entries.find(handle.name);
-    if (found == impl_->entries.end() || !found->second.instance.isBound() ||
+    if (found == impl_->entries.end() || !impl_->isLive(found->second) ||
         found->second.generation != handle.generation) {
         return Result<const ssq::Object*>::failure(providerDiagnostic(
             DiagnosticCode::StaleHandle, "script provider generation is no longer published", handle.name));

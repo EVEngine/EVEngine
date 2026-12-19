@@ -1,5 +1,6 @@
 #include "i18n/editing/LocalizationDocument.h"
 
+#include <cmath>
 #include <set>
 #include <utility>
 
@@ -65,9 +66,9 @@ Result<void> LocalizationDocument::setVariant(const std::string& key, std::strin
     if (row == rows_.end())
         return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.localization.key-not-found"),
                                           "Localization key was not found: " + key);
-    if (locale.empty() || variant.voiceDuration < 0.0)
+    if (locale.empty() || !std::isfinite(variant.voiceDuration) || variant.voiceDuration < 0.0)
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.localization.invalid-variant"),
-                                          "Locale is required and voice duration cannot be negative");
+                                          "Locale is required and voice duration must be finite and non-negative");
     static const std::set<std::string> statuses{"", "missing", "recording", "review", "approved"};
     if (!statuses.contains(variant.voiceStatus))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.localization.invalid-voice-status"),
@@ -173,11 +174,14 @@ Result<void> LocalizationDocument::loadSnapshot(const EditorValue& snapshot) {
             const auto* text          = textValue ? textValue->getIf<std::string>() : nullptr;
             const auto* asset         = assetValue ? assetValue->getIf<std::string>() : nullptr;
             const auto* status        = statusValue ? statusValue->getIf<std::string>() : nullptr;
-            const auto* duration      = durationValue ? durationValue->getIf<double>() : nullptr;
-            if (!text || !asset || !status || !duration ||
-                !candidate.setVariant(*key, locale, {*text, *asset, *status, *duration}).ok())
+            const auto* duration        = durationValue ? durationValue->getIf<double>() : nullptr;
+            const auto* integerDuration = durationValue ? durationValue->getIf<std::int64_t>() : nullptr;
+            if (!text || !asset || !status || (!duration && !integerDuration))
                 return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.localization.invalid-variant"),
                                                   "Localization snapshot contains an invalid locale variant");
+            const double seconds = duration ? *duration : static_cast<double>(*integerDuration);
+            auto         updated = candidate.setVariant(*key, locale, {*text, *asset, *status, seconds});
+            if (!updated) return updated;
         }
     }
     rows_ = std::move(candidate.rows_);

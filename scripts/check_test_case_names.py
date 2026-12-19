@@ -32,7 +32,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-import check_test_assert_level
+from cpp_source import LEXEME, mask_cpp, string_literals, in_macro_definition
 import utf8_stdio
 
 SOURCE_ROOT = Path("test")
@@ -51,58 +51,26 @@ def read_string_literal(text: str, start: int) -> str | None:
     blanks literals (that is how a `TEST_CASE(` inside a comment or a raw string is ignored).
     Offsets are stable across masking, which is what makes this pairing safe.
     """
+    tokens = []
     index = start
-    while index < len(text) and text[index] in " \t\r\n":
-        index += 1
-    if index >= len(text) or text[index] != '"':
-        return None
-    index += 1
-    value: list[str] = []
     while index < len(text):
-        char = text[index]
-        if char == "\\" and index + 1 < len(text):
-            value.append(text[index + 1])
-            index += 2
-            continue
-        if char == '"':
-            return "".join(value)
-        value.append(char)
-        index += 1
-    return None
-
-
-def in_macro_definition(masked: str, position: int) -> bool:
-    """True when `position` sits inside a `#define` body, continuation lines included.
-
-    The script-test files define their own case macro
-    (`#define TestScript(func) \\` then `TEST_CASE_FIXTURE(FilesystemTest, "FilesystemTest." #func)`),
-    so the macro *definition* looks like a case declaration with a strange name -- and its body
-    is on the line *after* the `#define`. Only invocations declare cases.
-    """
-    lines = masked.splitlines(keepends=True)
-    consumed = 0
-    index = 0
-    for number, line in enumerate(lines):
-        consumed += len(line)
-        if consumed > position:
-            index = number
+        while index < len(text) and text[index].isspace():
+            index += 1
+        match = LEXEME.match(text, index)
+        if match is None or not match[0].startswith(('"', '//', '/*')):
             break
-    while index >= 0:
-        stripped = lines[index].strip()
-        if stripped.startswith("#define"):
-            return True
-        # A line continued with a trailing backslash belongs to the previous line's macro.
-        if index > 0 and lines[index - 1].rstrip().endswith("\\"):
-            index -= 1
-            continue
-        return False
-    return False
+        if match[0].startswith('"'):
+            tokens.append(match[0])
+        index = match.end()
+    return "".join(string_literals(" ".join(tokens))) if tokens else None
+
+
 
 
 def declared_names(path: Path) -> list[tuple[str, int]]:
     """Return (case name, line) for every case the file declares."""
     text = path.read_text(encoding="utf-8")
-    masked = check_test_assert_level.mask_non_code(text)
+    masked = mask_cpp(text)
     found: list[tuple[str, int]] = []
     for match in CASE_MACRO.finditer(masked):
         if in_macro_definition(masked, match.start()):
@@ -140,7 +108,7 @@ def registered_names(binary: Path) -> set[str]:
         text=True,
         encoding="utf-8",
         errors="replace",
-        check=False,
+        check=True,
     )
     names = set()
     for line in result.stdout.splitlines():

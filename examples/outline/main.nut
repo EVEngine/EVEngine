@@ -10,15 +10,15 @@
 // Controls: 1 toggle outline, [ / ] thickness, C cycle color.
 
 // --- Outline configuration ------------------------------------------------
-persist outlineColor = [0.05, 0.04, 0.07]
-persist outlineWidth = 1.6
-persist outlineDepthThreshold = 0.3
-persist outlineDepthSensitivity = 0.0
-persist outlineNormalThreshold = 0.4
-persist outlineSoftness = 0.2
+local outlineColor = [0.05, 0.04, 0.07]
+local outlineWidth = 1.6
+local outlineDepthThreshold = 0.3
+local outlineDepthSensitivity = 0.0
+local outlineNormalThreshold = 0.4
+local outlineSoftness = 0.2
 persist outlineEnabled = true
 
-persist OUTLINE_COLORS = [
+local OUTLINE_COLORS = [
         [0.05, 0.04, 0.07],  // ink
         [0.97, 0.95, 0.90],  // paper
         [0.85, 0.10, 0.12],  // red
@@ -29,10 +29,7 @@ persist OUTLINE_COLORS = [
 persist olCube = null
 persist olCamera = null
 persist olYaw = 0.0
-persist olColorIdx = 0
-function olPressed(k) {
-    return key_just_pressed(k);
-}
+local olColorIdx = 0
 
 function applyOutlineConfig() {
     local o = gfx.getOutline();
@@ -80,15 +77,15 @@ function eve_update(dt) {
     olYaw += dt * 1.0;
     olCube.setYaw(olYaw);
 
-    if (olPressed("1")) {
+    if (key_just_pressed("1")) {
         outlineEnabled = !outlineEnabled;
         local rc = gfx.getRenderControl();
         if (outlineEnabled) rc.enable("outline"); else rc.disable("outline");
         rc.compile();
     }
-    if (olPressed("leftbracket")) { outlineWidth = max(0.5, outlineWidth - 0.25); applyOutlineConfig(); }
-    if (olPressed("rightbracket")) { outlineWidth = min(6.0, outlineWidth + 0.25); applyOutlineConfig(); }
-    if (olPressed("c") || olPressed("C")) {
+    if (key_just_pressed("leftbracket")) { outlineWidth = max(0.5, outlineWidth - 0.25); applyOutlineConfig(); }
+    if (key_just_pressed("rightbracket")) { outlineWidth = min(6.0, outlineWidth + 0.25); applyOutlineConfig(); }
+    if (key_just_pressed("c", "C")) {
         olColorIdx = (olColorIdx + 1) % OUTLINE_COLORS.len();
         outlineColor = OUTLINE_COLORS[olColorIdx];
         applyOutlineConfig();

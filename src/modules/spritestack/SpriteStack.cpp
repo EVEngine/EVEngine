@@ -7,6 +7,8 @@
 #include <cmath>
 #include <cstring>
 #include <glm/glm.hpp>
+#include <limits>
+#include <memory>
 #include <string>
 #include <utility>
 #include <vector>
@@ -58,14 +60,13 @@ void rasterizeCrossSection(const std::vector<Tri2D> &tris, float dc, int w, int 
         const glm::vec2 &a = tri.px[0];
         const glm::vec2 &b = tri.px[1];
         const glm::vec2 &c = tri.px[2];
-        int x0 = int(std::floor(std::min(a.x, std::min(b.x, c.x))));
-        int x1 = int(std::ceil(std::max(a.x, std::max(b.x, c.x))));
-        int y0 = int(std::floor(std::min(a.y, std::min(b.y, c.y))));
-        int y1 = int(std::ceil(std::max(a.y, std::max(b.y, c.y))));
-        x0 = std::max(0, x0);
-        y0 = std::max(0, y0);
-        x1 = std::min(w - 1, x1);
-        y1 = std::min(h - 1, y1);
+        const auto       bound = [](double value, int extent) {
+            return static_cast<int>(std::clamp(value, 0.0, static_cast<double>(extent - 1)));
+        };
+        const int x0 = bound(std::floor(std::min({a.x, b.x, c.x})), w);
+        const int x1 = bound(std::ceil(std::max({a.x, b.x, c.x})), w);
+        const int y0 = bound(std::floor(std::min({a.y, b.y, c.y})), h);
+        const int y1 = bound(std::ceil(std::max({a.y, b.y, c.y})), h);
 
         const glm::vec2 e0 = b - a;
         const glm::vec2 e1 = c - a;
@@ -116,20 +117,24 @@ void rasterizeCrossSection(const std::vector<Tri2D> &tris, float dc, int w, int 
     }
 }
 
-std::vector<image::ImageData *> sliceArrays(const float *pos, const float *nrm, const float *rgb,
-                                            int vertexCount, const uint32_t *indices, int indexCount,
-                                            const SliceOptions &opt) {
+std::vector<image::ImageData *> sliceArrays(const float *pos, const float *rgb, int vertexCount,
+                                            const uint32_t *indices, int indexCount, const SliceOptions &opt) {
     if (!pos || vertexCount < 3 || !indices || indexCount < 3)
         throw eve::Exception("SpriteStack.sliceMesh: invalid mesh arrays");
     if (opt.layerCount <= 0) throw eve::Exception("SpriteStack.sliceMesh: layerCount must be > 0");
     if (opt.imageW <= 0 || opt.imageH <= 0)
         throw eve::Exception("SpriteStack.sliceMesh: image size must be > 0");
+    if (!std::isfinite(opt.padding) || !std::isfinite(opt.thickness))
+        throw eve::Exception("SpriteStack.sliceMesh: padding and thickness must be finite");
 
     const Projection proj = projectionForAxis(opt.axis);
 
-    glm::vec3 mn(1e30f), mx(-1e30f);
+    glm::vec3 mn(std::numeric_limits<float>::max()), mx(-std::numeric_limits<float>::max());
     for (int i = 0; i < vertexCount; ++i) {
-        const glm::vec3 p(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+        const auto      offset = static_cast<std::size_t>(i) * 3;
+        const glm::vec3 p(pos[offset], pos[offset + 1], pos[offset + 2]);
+        if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z))
+            throw eve::Exception("SpriteStack.sliceMesh: vertex position must be finite");
         mn = glm::min(mn, p);
         mx = glm::max(mx, p);
     }
@@ -139,7 +144,8 @@ std::vector<image::ImageData *> sliceArrays(const float *pos, const float *nrm, 
     const float d1 = opt.thickness > 0.f ? d0 + opt.thickness * float(opt.layerCount - 1)
                                          : mx[proj.d];
     const float slab = opt.thickness > 0.f ? opt.thickness : (d1 - d0) / float(opt.layerCount);
-    if (slab <= 0.f) throw eve::Exception("SpriteStack.sliceMesh: zero slice thickness");
+    if (!std::isfinite(d1) || !std::isfinite(slab) || slab <= 0.f)
+        throw eve::Exception("SpriteStack.sliceMesh: invalid slice thickness");
 
     const float uMin = mn[proj.u] - opt.padding * std::max(1.f, mx[proj.u] - mn[proj.u]);
     const float uMax = mx[proj.u] + opt.padding * std::max(1.f, mx[proj.u] - mn[proj.u]);
@@ -147,24 +153,25 @@ std::vector<image::ImageData *> sliceArrays(const float *pos, const float *nrm, 
     const float vMax = mx[proj.v] + opt.padding * std::max(1.f, mx[proj.v] - mn[proj.v]);
     const float uSpan = uMax - uMin;
     const float vSpan = vMax - vMin;
-    if (uSpan <= 0.f || vSpan <= 0.f)
+    if (!std::isfinite(uSpan) || !std::isfinite(vSpan) || uSpan <= 0.f || vSpan <= 0.f)
         throw eve::Exception("SpriteStack.sliceMesh: degenerate projected AABB");
 
     const glm::vec3 viewDir =
         proj.d == 0 ? glm::vec3(1.f, 0.f, 0.f)
                     : (proj.d == 1 ? glm::vec3(0.f, 1.f, 0.f) : glm::vec3(0.f, 0.f, 1.f));
 
-    std::vector<image::ImageData *> layers;
+    std::vector<std::unique_ptr<image::ImageData>> layers;
     layers.reserve(size_t(opt.layerCount));
     const int triangleCount = indexCount / 3;
     std::vector<Tri2D> tris;
     tris.reserve(size_t(triangleCount));
 
     for (int t = 0; t < triangleCount; ++t) {
-        const uint32_t i0 = indices[t * 3];
-        const uint32_t i1 = indices[t * 3 + 1];
-        const uint32_t i2 = indices[t * 3 + 2];
-        if (int(i0) >= vertexCount || int(i1) >= vertexCount || int(i2) >= vertexCount) continue;
+        const auto i0    = static_cast<std::size_t>(indices[t * 3]);
+        const auto i1    = static_cast<std::size_t>(indices[t * 3 + 1]);
+        const auto i2    = static_cast<std::size_t>(indices[t * 3 + 2]);
+        const auto count = static_cast<std::size_t>(vertexCount);
+        if (i0 >= count || i1 >= count || i2 >= count) continue;
 
         const glm::vec3 a(pos[i0 * 3], pos[i0 * 3 + 1], pos[i0 * 3 + 2]);
         const glm::vec3 b(pos[i1 * 3], pos[i1 * 3 + 1], pos[i1 * 3 + 2]);
@@ -197,6 +204,10 @@ std::vector<image::ImageData *> sliceArrays(const float *pos, const float *nrm, 
                               (1.f - (b[proj.v] - vMin) / vSpan) * float(opt.imageH - 1));
         tri.px[2] = glm::vec2((c[proj.u] - uMin) / uSpan * float(opt.imageW - 1),
                               (1.f - (c[proj.v] - vMin) / vSpan) * float(opt.imageH - 1));
+        for (const auto &point : tri.px) {
+            if (!std::isfinite(point.x) || !std::isfinite(point.y))
+                throw eve::Exception("SpriteStack.sliceMesh: projected position must be finite");
+        }
         tri.depth[0] = a[proj.d];
         tri.depth[1] = b[proj.d];
         tri.depth[2] = c[proj.d];
@@ -205,14 +216,17 @@ std::vector<image::ImageData *> sliceArrays(const float *pos, const float *nrm, 
     }
 
     for (int li = 0; li < opt.layerCount; ++li) {
-        auto *img = new image::ImageData(opt.imageW, opt.imageH, "RGBA8");
+        auto  img  = std::make_unique<image::ImageData>(opt.imageW, opt.imageH, "RGBA8");
         auto *data = static_cast<uint8_t *>(img->getData());
         std::memset(data, 0, size_t(opt.imageW) * size_t(opt.imageH) * 4);
         const float dc = d0 + (float(li) + 0.5f) * slab;
         rasterizeCrossSection(tris, dc, opt.imageW, opt.imageH, data);
-        layers.push_back(img);
+        layers.push_back(std::move(img));
     }
-    return layers;
+    std::vector<image::ImageData *> result;
+    result.reserve(layers.size());
+    for (auto &layer : layers) result.push_back(layer.release());
+    return result;
 }
 
 void makeBox(std::vector<float> &pos, std::vector<float> &nrm, std::vector<uint32_t> &idx) {
@@ -325,8 +339,7 @@ void makeLathe(const std::string &kind, int slices, std::vector<float> &pos,
 }  // namespace
 
 std::vector<image::ImageData *> sliceMeshToLayers(const SliceInput &input, const SliceOptions &opt) {
-    return sliceArrays(input.posXYZ, input.nrmXYZ, input.rgb, input.vertexCount, input.indices,
-                       input.indexCount, opt);
+    return sliceArrays(input.posXYZ, input.rgb, input.vertexCount, input.indices, input.indexCount, opt);
 }
 
 std::vector<image::ImageData *> slicePrimitiveToLayers(const std::string &kind,
@@ -347,7 +360,7 @@ std::vector<image::ImageData *> slicePrimitiveToLayers(const std::string &kind,
     in.vertexCount = int(pos.size() / 3);
     in.indices = idx.data();
     in.indexCount = int(idx.size());
-    return sliceArrays(in.posXYZ, in.nrmXYZ, nullptr, in.vertexCount, in.indices, in.indexCount, opt);
+    return sliceMeshToLayers(in, opt);
 }
 
 // ---------------------------------------------------------------------------

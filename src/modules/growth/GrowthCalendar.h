@@ -68,8 +68,13 @@ public:
     /** @brief Day within the current season [0, slot.days). */
     [[nodiscard]] int dayOfSeason() const noexcept;
 
-    /** @brief Advances the calendar by whole simulation days (truncated toward zero). */
-    void advanceWholeDays(std::int64_t days) noexcept;
+    /**
+     * @brief Advances the calendar by whole simulation days without changing the fraction.
+     * @param days Non-positive values leave the cursor unchanged.
+     * @return Success or InvalidArgument if the resulting day is outside Int64. Failure preserves the cursor.
+     * @note Owner-thread mutation. No callbacks are invoked.
+     */
+    [[nodiscard]] Result<void> advanceWholeDays(std::int64_t days);
     /** @brief Resets to day 0 (tests). */
     void reset() noexcept;
 
@@ -83,10 +88,14 @@ public:
     [[nodiscard]] static const char* seasonName(Season season) noexcept;
 
 private:
+    friend class GrowthWorld;
+
+    void                       advanceAdmittedWholeDays(std::int64_t days) noexcept;
     [[nodiscard]] std::int64_t yearLength() const noexcept;
 
     std::vector<SeasonSlotDef> seasons_;
     std::int64_t               dayIndex_ = 0;
+    double                     dayFraction_ = 0.0;
 };
 
 }  // namespace eve::growth

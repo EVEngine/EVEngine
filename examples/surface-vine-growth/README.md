@@ -52,7 +52,7 @@ python3 scripts/check_examples.py
 MIN_RUN_SECONDS=2 bash scripts/smoke_examples.sh surface-vine-growth
 ```
 
-引擎读回预览（约 2.8s 生长后自动写出）：
+已有引擎读回参考图；启动不会覆盖此文件。新截图请通过引擎截图工具保存到构建产物目录：
 
 ![贴面爬藤生长画面](surface-vine-growth.png)
 

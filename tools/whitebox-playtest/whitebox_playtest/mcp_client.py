@@ -42,7 +42,11 @@ class McpClient:
                 self._sock = None
 
     def __enter__(self) -> "McpClient":
-        self.connect()
+        try:
+            self.connect()
+        except Exception:
+            self.close()
+            raise
         return self
 
     def __exit__(self, *exc: object) -> None:
@@ -74,7 +78,21 @@ class McpClient:
         if params is not None:
             req["params"] = params
         self.send(req)
-        return self._recv(self._seq)
+        response = self._recv(self._seq)
+        if "error" in response:
+            raise McpError(f"{method}: {response['error']}")
+        return response
+
+    def available_tools(self) -> set[str]:
+        names: set[str] = set()
+        params: Dict[str, Any] = {}
+        while True:
+            result = self.call("tools/list", params).get("result", {})
+            names.update(tool["name"] for tool in result.get("tools", []))
+            cursor = result.get("nextCursor")
+            if not cursor:
+                return names
+            params = {"cursor": cursor}
 
     def tool(self, name: str, arguments: Optional[Dict[str, Any]] = None) -> Any:
         resp = self.call("tools/call", {"name": name, "arguments": arguments or {}})
@@ -87,7 +105,7 @@ class McpClient:
             if isinstance(c, dict) and c.get("type") == "text"
         ]
         text = "\n".join(texts)
-        if text.startswith("error:"):
+        if result.get("isError") or text.startswith("error:"):
             raise McpError(text)
         try:
             return json.loads(text)

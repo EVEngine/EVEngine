@@ -88,6 +88,7 @@ Graphics::Graphics() {
 
 Graphics::~Graphics() {
     abort3DFrameToCanvas();
+    if (pendingReadback_ && pendingReadback_->dst) pendingReadback_->dst.Destroy();
     destroyDeferredLightingResources();
     retireResourceLifetime();
     detachGraphicsArtifactProvider(this);
@@ -462,11 +463,11 @@ void Graphics::popValidationScope() {
 void Graphics::present() {
     ensureFileTexturesReady();
     applyPendingResourceChanges();
+    pumpReadback();
     if (headless_) return;
     if (!isActive()) return;
     if (isCanvasActive()) throw Exception("present: cannot present while a Canvas is active");
     if (!device || !surface || !swapchainConfigured) return;
-    pumpReadback();
     rebuildSwapchainIfNeeded();
     if (!swapchainConfigured) return;
     // RenderControl can toggle MSAA without resizing the window. Re-evaluate

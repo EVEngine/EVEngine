@@ -15,6 +15,7 @@
 */
 // clang-format on
 
+#include <map>
 #include <unordered_map>
 #include "procgen/editing/RoadNetworkEditTarget.h"
 #include "procgen/road/RoadNetworkCodec.h"
@@ -29,15 +30,50 @@ class Registry final : public IEditingCommandRegistry {
 public:
     std::unordered_map<std::string, EditingCommandPlanner> planners;
     eve::editing::Result<void>                             registerPlannedCommand(EditingCommandDescriptor descriptor,
-                                                                                  EditingCommandPlanner    planner) override {
-        planners.emplace(descriptor.id.value(), std::move(planner));
+                                                                                  EditingCommandPlanner    planner,
+                                                                                  std::uint64_t*           issuedGeneration = nullptr) override {
+        const auto id = descriptor.id.value();
+        if (planners.contains(id))
+            return eve::editing::failed<void>(eve::editing::Status::Conflict, RuleId("test.registration.duplicate"),
+                                                                          "Duplicate command");
+        planners.emplace(id, std::move(planner));
+        identities.emplace(id, std::pair{std::move(descriptor.ownerModule), nextGeneration});
+        if (issuedGeneration) *issuedGeneration = nextGeneration;
+        ++nextGeneration;
         return eve::editing::Result<void>::success();
     }
-    eve::editing::Result<std::size_t> unregisterOwner(const std::string&) override {
-        const auto count = planners.size();
-        planners.clear();
-        return eve::editing::Result<std::size_t>::success(count);
+
+    std::weak_ptr<void>        lifetime() const override { return lifetime_; }
+    eve::editing::Result<void> unregisterPlannedCommand(
+        const eve::editing::CommandId& id, const std::string& owner,
+        std::optional<std::uint64_t> expectedGeneration = std::nullopt) override {
+        const auto found = identities.find(id.value());
+        if (found != identities.end() && found->second.first == owner &&
+            (!expectedGeneration || found->second.second == *expectedGeneration)) {
+            planners.erase(found->first);
+            identities.erase(found);
+        }
+        return eve::editing::Result<void>::success();
     }
+
+    eve::editing::Result<std::size_t> unregisterOwner(const std::string& owner) override {
+        std::size_t removed = 0;
+        for (auto it = identities.begin(); it != identities.end();) {
+            if (it->second.first != owner) {
+                ++it;
+                continue;
+            }
+            planners.erase(it->first);
+            it = identities.erase(it);
+            ++removed;
+        }
+        return eve::editing::Result<std::size_t>::success(removed);
+    }
+
+private:
+    std::shared_ptr<void>                                        lifetime_ = std::make_shared<int>(0);
+    std::map<std::string, std::pair<std::string, std::uint64_t>> identities;
+    std::uint64_t                                                nextGeneration = 1;
 };
 }  // namespace
 TEST_CASE("procgen.road.editingNoOp.buildersReturnSuccessAndPreserveAuthor") {

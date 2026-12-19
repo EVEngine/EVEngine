@@ -13,16 +13,16 @@ eve::Result<eve::MutationReceipt> failure(eve::DiagnosticCode code, std::string 
 
 bool isTagKey(std::string_view key) { return key.starts_with("tag.") || key.starts_with("tag:"); }
 
-std::string tagName(std::string_view key) {
+std::string_view tagName(std::string_view key) {
     if (key.starts_with("tag.") || key.starts_with("tag:")) key.remove_prefix(4);
-    return std::string(key);
+    return key;
 }
 
 }  // namespace
 
 std::optional<eve::Value> TagStoreStateAdapter::value(std::string_view subject, std::string_view key) const {
-    if (subject.empty() || key.empty() || !isTagKey(key)) return std::nullopt;
-    return eve::Value(store_.hasTag(std::string(subject), tagName(key)));
+    if (subject.empty() || !isTagKey(key) || tagName(key).empty()) return std::nullopt;
+    return eve::Value(store_.hasTag(std::string(subject), std::string(tagName(key))));
 }
 
 std::optional<bool> TagStoreStateAdapter::hasTag(std::string_view subject, std::string_view tag) const {
@@ -42,7 +42,7 @@ eve::Result<eve::MutationReceipt> TagStoreStateAdapter::apply(std::span<const ev
             return failure(eve::DiagnosticCode::Unsupported,
                            "TagStore mutations are volatile; use StatePatch for persistence",
                            "mutations[" + std::to_string(index) + "]");
-        if (mutation.subject.empty() || mutation.key.empty())
+        if (mutation.subject.empty() || tagName(mutation.key).empty())
             return failure(eve::DiagnosticCode::InvalidArgument, "tag mutation requires subject and tag",
                            "mutations[" + std::to_string(index) + "]");
         if ((mutation.kind == eve::MutationKind::Set) && (!isTagKey(mutation.key) || !mutation.value.isBool()))
@@ -58,7 +58,7 @@ eve::Result<eve::MutationReceipt> TagStoreStateAdapter::apply(std::span<const ev
     TagStore    candidate = store_;
     std::size_t changed   = 0;
     for (const auto& mutation : mutations) {
-        const std::string tag       = tagName(mutation.key);
+        const std::string tag(tagName(mutation.key));
         bool              didChange = false;
         switch (mutation.kind) {
             case eve::MutationKind::Set:

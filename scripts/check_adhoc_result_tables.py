@@ -1,4 +1,4 @@
-#!/ usr / bin / env python3
+#!/usr/bin/env python3
 """Forbid hand-built `{ok, ...}` Squirrel Result tables outside a shrink-only allowlist.
 
 Canonical script Results must come from `eve::script::projectResult` /
@@ -17,10 +17,11 @@ import sys
 from pathlib import Path
 
 import utf8_stdio
+from cpp_source import mask_comments, mask_cpp
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ALLOWLIST = ROOT / "scripts" / "adhoc_result_tables_allowlist.json"
-OK_SET = re.compile(r"""\.set\(\s*["']ok["']\s*,""")
+OK_SET = re.compile(r"""\.\s*set\s*\(\s*["']ok["']\s*,""")
 REQUIRED = ("owner", "issue", "reason", "expiry")
 
 
@@ -32,9 +33,12 @@ def discover_hits(src_root: Path) -> list[tuple[str, int, str]]:
             text = path.read_text(encoding="utf-8")
         except OSError as error:
             raise SystemExit(f"FAIL cannot read {rel}: {error}") from error
-        for line_no, line in enumerate(text.splitlines(), start=1):
-            if OK_SET.search(line):
-                hits.append((rel, line_no, line.strip()))
+        code = mask_cpp(text)
+        lines = text.splitlines()
+        for match in OK_SET.finditer(mask_comments(text)):
+            if code[match.start()] == ".":
+                line_no = text.count("\n", 0, match.start()) + 1
+                hits.append((rel, line_no, lines[line_no - 1].strip()))
     return hits
 
 

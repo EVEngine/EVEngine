@@ -7,6 +7,7 @@
   "modules": [
     "domain_gizmo_editing",
     "editor",
+    "hd2d_editing",
     "queue_editing"
   ],
   "origins": [
@@ -28,6 +29,9 @@
     "editor_material_batch_target.cpp"
   ],
   "cases": {
+    "render-offscreen": [
+      "editor.hd2d.runtime_preserves_authored_sprite_frame"
+    ],
     "script-binding": [
       "editor.script.composes_heightmap_target_field_tool_and_transaction"
     ]
@@ -88,8 +92,10 @@ TEST_CASE("editor.behavior.graph_compiles_deterministic_tree") {
     auto compiled = domain.compile(graph.snapshot(domain.domain()));
     CHECK_EQ(static_cast<int>(compiled.status), static_cast<int>(EditorStatus::Applied));
     CHECK_EQ(compiled.root.value(), std::string("root"));
-    CHECK_EQ(compiled.instructions.size(), 4U);
+    REQUIRE_EQ(compiled.instructions.size(), 4U);
     CHECK_EQ(compiled.instructions[1].children.size(), 2U);
+    REQUIRE_EQ(compiled.instructions[2].node.value(), "condition");
+    REQUIRE_EQ(compiled.instructions[3].node.value(), "action");
 }
 
 TEST_CASE("editor.behavior.graph_rejects_cycles_or_unreachable_nodes") {
@@ -104,6 +110,74 @@ TEST_CASE("editor.behavior.graph_rejects_cycles_or_unreachable_nodes") {
     auto wrongDirection = domain.canConnect({GraphPinId("a"), GraphNodeId("a"), "flow", GraphPinDirection::Input},
                                             {GraphPinId("b"), GraphNodeId("b"), "flow", GraphPinDirection::Output});
     CHECK(!wrongDirection.allowed);
+}
+
+TEST_CASE("editor.behavior.compile_validates_untrusted_pin_records") {
+    BehaviorGraphDomain domain;
+    GraphDocumentData   graph;
+    graph.domain = "behavior";
+    graph.nodes  = {node("root", "root", false, true), node("action", "action", true, false)};
+    graph.edges  = {{StableId("edge"), GraphPinId("root.out"), GraphPinId("action.in")}};
+    REQUIRE_EQ(static_cast<int>(domain.compile(graph).status), static_cast<int>(EditorStatus::Applied));
+    auto rejects = [&](const GraphDocumentData& malformed) {
+        const auto result = domain.compile(malformed);
+        REQUIRE_EQ(static_cast<int>(result.status), static_cast<int>(EditorStatus::Failed));
+        REQUIRE(result.instructions.empty());
+        REQUIRE(!result.diagnostics.empty());
+    };
+    auto malformed = graph;
+    malformed.nodes[0].pins.push_back(malformed.nodes[0].pins.front());
+    rejects(malformed);
+    malformed                            = graph;
+    malformed.nodes[0].pins[0].direction = GraphPinDirection::Input;
+    rejects(malformed);
+    malformed                       = graph;
+    malformed.nodes[1].pins[0].type = "number";
+    rejects(malformed);
+    malformed                       = graph;
+    malformed.nodes[1].pins[0].node = GraphNodeId("another-owner");
+    rejects(malformed);
+    malformed                     = graph;
+    malformed.nodes[1].pins[0].id = GraphPinId{};
+    rejects(malformed);
+    malformed               = graph;
+    malformed.schemaVersion = 2;
+    rejects(malformed);
+}
+
+TEST_CASE("editor.behavior.deep_graph_compiles_and_reports_cycles_without_recursion") {
+    constexpr std::size_t length = 16000;
+    GraphDocumentData     graph;
+    graph.domain   = "behavior";
+    graph.revision = 19;
+    graph.nodes.reserve(length);
+    graph.edges.reserve(length);
+    for (std::size_t index = 0; index < length; ++index) {
+        const auto id   = "node-" + std::to_string(index);
+        const auto type = index == 0 ? "root" : index + 1 == length ? "action" : "sequence";
+        graph.nodes.push_back(node(id.c_str(), type, index != 0, index + 1 != length));
+        if (index != 0)
+            graph.edges.push_back({StableId("edge-" + std::to_string(index)),
+                                   GraphPinId("node-" + std::to_string(index - 1) + ".out"), GraphPinId(id + ".in")});
+    }
+    BehaviorGraphDomain domain;
+    const auto          compiled = domain.compile(graph);
+    REQUIRE_EQ(static_cast<int>(compiled.status), static_cast<int>(EditorStatus::Applied));
+    REQUIRE_EQ(compiled.documentRevision, graph.revision);
+    REQUIRE_EQ(compiled.instructions.size(), length);
+    for (std::size_t index = 0; index < length; ++index)
+        REQUIRE_EQ(compiled.instructions[index].node.value(), graph.nodes[index].id.value());
+
+    auto& tail = graph.nodes.back();
+    tail.type  = "sequence";
+    tail.pins.push_back({GraphPinId("tail.out"), tail.id, "flow", GraphPinDirection::Output});
+    graph.edges.push_back({StableId("cycle"), GraphPinId("tail.out"), GraphPinId("node-1.in")});
+    const auto cyclic = domain.compile(graph);
+    REQUIRE_EQ(static_cast<int>(cyclic.status), static_cast<int>(EditorStatus::Failed));
+    REQUIRE(cyclic.instructions.empty());
+    REQUIRE_EQ(cyclic.diagnostics.size(), 2U);
+    REQUIRE_EQ(diagnosticRule(cyclic.diagnostics[0]).value(), "editor.behavior.multiple-parents");
+    REQUIRE_EQ(diagnosticRule(cyclic.diagnostics[1]).value(), "editor.behavior.cycle");
 }
 
 // editor_crowd_document.cpp
@@ -216,7 +290,9 @@ TEST_CASE("editor.crowd.document_applies_to_named_runtime_agents") {
 #include <map>
 #include "common/Capability.h"
 #include "common/EditorAutomation.h"
+#include "editing/EditingCommandRegistry.h"
 #include "editor/Editor.h"
+#include "editor/EditorAutomationTargetFactory.h"
 #include "editor/EditorWorkspace.h"
 #include "procgen/PointSet.h"
 #include "procgen/SpatialData.h"
@@ -270,6 +346,11 @@ TEST_CASE("editor.biome.rules_editor_exclusions_reduce_points_and_reject_invalid
     CHECK(!rejected.ok());
     CHECK_EQ(editor.previewRevision(), revision);
     CHECK_EQ(editor.pointCount(), before);
+    const auto documentRevision = editor.revision();
+    CHECK(!editor.addExclusion("asset://preview/missing.spatial").ok());
+    CHECK_EQ(editor.revision(), documentRevision);
+    CHECK_EQ(editor.exclusionCount(), 0);
+    CHECK_EQ(editor.pointCount(), before);
 }
 
 // editor_biome_target.cpp
@@ -305,11 +386,12 @@ TEST_CASE("editor.biome.properties_are_reversible_and_snapshot_load_is_atomic") 
     apply(target, target.makeCreateLayer(layer));
     apply(target, target.makeCreateAsset(layer.id, {ObjectId("oak"), "models/oak.prefab", 2.f, .8f, 1.2f, true}));
     const auto selection = select(target, ObjectId("oak"), "biome.asset");
-    const auto scale =
-        target.makeSet(selection, PropertyPath("asset.scale"), EditorValue::Array{.5, 1.5}, PropertySetMode::Absolute);
+    const auto scale = target.makeSet(selection, PropertyPath("asset.scale"), EditorValue::Array{.5, std::int64_t{2}},
+                                      PropertySetMode::Absolute);
     REQUIRE(scale.ok());
     REQUIRE(target.applyDomainOperation(scale.value()).ok());
     CHECK_EQ(target.layers()[0].assets[0].minScale, .5f);
+    CHECK_EQ(target.layers()[0].assets[0].maxScale, 2.f);
     DomainOperation undo = scale.value();
     undo.payload         = scale.value().inverse;
     REQUIRE(target.applyDomainOperation(undo).ok());
@@ -324,6 +406,13 @@ TEST_CASE("editor.biome.properties_are_reversible_and_snapshot_load_is_atomic") 
     (*first)["density"]       = 2.0;
     CHECK_EQ(static_cast<int>(target.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
     CHECK_EQ(target.snapshotValue(), before);
+    (*first)["density"]  = std::int64_t{1};
+    (*first)["priority"] = std::int64_t{4294967297LL};
+    CHECK(!target.loadSnapshot(invalid).ok());
+    CHECK_EQ(target.snapshotValue(), before);
+    (*first)["priority"] = std::int64_t{1};
+    REQUIRE(target.loadSnapshot(invalid).ok());
+    CHECK_EQ(target.layers()[0].density, 1.f);
 }
 
 TEST_CASE("editor.biome.runtime_publishes_candidates_and_previews_deterministically") {
@@ -479,6 +568,164 @@ TEST_CASE("editor.biome.region_lifetime_restore_and_failed_publication") {
     (*malformed.getIf<EditorValue::Object>())["seed"]  = std::int64_t{9};
     (*malformed.getIf<EditorValue::Object>())["biome"] = "another.biome";
     CHECK(!replacement.restoreRegion(malformed).ok());
+}
+
+TEST_CASE("editor.biome.runtime_rejects_resolver_changes_without_stamping_mixed_generation") {
+    BiomeDocumentTarget document("world.forest");
+    apply(document, document.makeCreateLayer({ObjectId("forest"), "forest", "project://forest", 1, 1.f, {}}));
+    apply(document, document.makeSetScheme(BiomeSchemeKind::Weather, "project://clear"));
+    eve::procgen::SpatialData domain = eve::procgen::SpatialData::box(0.f, 0.f, 0.f, 4.f, 0.f, 4.f);
+    SpatialResolver           stable;
+    stable.assets["project://forest"] = &domain;
+    BiomeDocumentRuntime runtime;
+    REQUIRE(runtime.publish(document, stable).ok());
+    auto binding = runtime.bindRegion(ObjectId("region"), "project://forest", 42);
+    REQUIRE(binding.ok());
+    const auto previous = runtime.revision();
+
+    class CallbackResolver final : public IBiomeSpatialResolver {
+    public:
+        Result<eve::procgen::SpatialData*> resolve(const std::string&) const override { return callback(); }
+        std::function<Result<eve::procgen::SpatialData*>()> callback;
+    } mutating;
+    mutating.callback = [&] {
+        apply(document, document.makeSetScheme(BiomeSchemeKind::Weather, "project://rain"));
+        return eve::editing::applied<eve::procgen::SpatialData*>(&domain);
+    };
+    auto rejected = runtime.publish(document, mutating);
+    REQUIRE_EQ(rejected.code(), EditorStatus::Conflict);
+    REQUIRE_EQ(runtime.revision(), previous);
+    auto unchanged = binding.value().configuration();
+    REQUIRE(unchanged.ok());
+    REQUIRE_EQ(unchanged.value().schemes[4]->format(), std::string("project://clear"));
+
+    mutating.callback = [&] {
+        REQUIRE(runtime.publish(document, stable).ok());
+        return eve::editing::applied<eve::procgen::SpatialData*>(&domain);
+    };
+    auto stalePreview = runtime.previewRegion(binding.value(), mutating, 2.f, 0.f);
+    REQUIRE_EQ(stalePreview.code(), EditorStatus::Conflict);
+    auto current = binding.value().configuration();
+    REQUIRE(current.ok());
+    REQUIRE_EQ(current.value().revision, document.revision());
+    REQUIRE_EQ(current.value().schemes[4]->format(), std::string("project://rain"));
+    REQUIRE(runtime.previewRegion(binding.value(), stable, 2.f, 0.f).ok());
+}
+
+TEST_CASE("editor.biome.empty_preview_and_history_preserve_committed_state_and_selection") {
+    BiomeRulesEditor editor("preview.empty");
+    REQUIRE(editor.selectAsset("oak").ok());
+    REQUIRE(editor.deleteSelectedAsset().ok());
+    REQUIRE_EQ(editor.selectedId(), std::string("forest"));
+    REQUIRE(editor.undo().ok());
+    REQUIRE(editor.selectAsset("oak").ok());
+    REQUIRE(editor.redo().ok());
+    REQUIRE_EQ(editor.selectedId(), std::string("forest"));
+    REQUIRE(editor.deleteSelectedLayer().ok());
+    REQUIRE_EQ(editor.layerCount(), 0);
+    REQUIRE_EQ(editor.pointCount(), 0);
+    REQUIRE_EQ(editor.previewRevision(), editor.revision());
+    REQUIRE(editor.selectedId().empty());
+    REQUIRE(editor.undo().ok());
+    REQUIRE_EQ(editor.layerCount(), 1);
+    REQUIRE_EQ(editor.selectedId(), std::string("forest"));
+    REQUIRE(editor.redo().ok());
+    REQUIRE_EQ(editor.previewRevision(), editor.revision());
+    REQUIRE(editor.selectedId().empty());
+}
+
+TEST_CASE("editor.biome.adapter_conflict_rolls_back_exact_commands_and_does_not_touch_replacement_host") {
+    using eve::biome_editor::BiomeEditorModule;
+    using eve::editor::Editor;
+    using Factory  = eve::editor::IEditorAutomationTargetFactory;
+    auto  host     = std::make_unique<Editor>();
+    auto* registry = eve::cap::query<IEditingCommandRegistry>();
+    REQUIRE(registry != nullptr);
+    const auto planner = [](IEditableTarget&, const CommandRequest&) {
+        return Result<CommandPlan>::success(CommandPlan{});
+    };
+    EditingCommandDescriptor foreign;
+    foreign.id          = CommandId("biome.asset.create.v1");
+    foreign.ownerModule = "test.foreign";
+    REQUIRE(registry->registerPlannedCommand(foreign, planner).ok());
+    EditingCommandDescriptor neighbor;
+    neighbor.id          = CommandId("biome.sibling");
+    neighbor.ownerModule = "biome_editing";
+    REQUIRE(registry->registerPlannedCommand(neighbor, planner).ok());
+
+    const auto count  = eve::cap::listenerCount<Factory>();
+    bool       caught = false;
+    try {
+        BiomeEditorModule conflicting;
+    } catch (const std::runtime_error&) {
+        caught = true;
+    }
+    REQUIRE(caught);
+    REQUIRE_EQ(eve::cap::listenerCount<Factory>(), count);
+    auto* automation = eve::cap::query<eve::IEditorAutomation>();
+    REQUIRE(automation != nullptr);
+    const auto after = automation->invoke("commands", "{}");
+    REQUIRE(after.find("biome.asset.create.v1") != std::string::npos);
+    REQUIRE(after.find("biome.sibling") != std::string::npos);
+    REQUIRE(after.find("biome.layer.create.v1") == std::string::npos);
+    REQUIRE(registry->unregisterPlannedCommand(foreign.id, foreign.ownerModule).ok());
+
+    auto adapter = std::make_unique<BiomeEditorModule>();
+    host.reset();
+    Editor            replacement;
+    BiomeEditorModule replacementAdapter;
+    auto*             replacementAutomation = eve::cap::query<eve::IEditorAutomation>();
+    REQUIRE(replacementAutomation != nullptr);
+    adapter.reset();
+    const auto surviving = replacementAutomation->invoke("commands", "{}");
+    REQUIRE(surviving.find("biome.layer.create.v1") != std::string::npos);
+    REQUIRE(surviving.find("biome.asset.create.v1") != std::string::npos);
+}
+
+TEST_CASE("editor.biome.exact_command_cleanup_keeps_same_owner_replacements") {
+    using eve::editor::Editor;
+    Editor editor;
+    auto*  registry = eve::cap::query<IEditingCommandRegistry>();
+    REQUIRE(registry != nullptr);
+    const auto planner = [](IEditableTarget&, const CommandRequest&) {
+        return Result<CommandPlan>::success(CommandPlan{});
+    };
+    const std::string        owner = "test.same-owner";
+    EditingCommandDescriptor command;
+    command.id          = CommandId("fixture.same-owner");
+    command.displayName = "original";
+    auto previous       = std::make_unique<PlannedCommandRegistration>(*registry, owner);
+    REQUIRE(previous->add(command, planner).ok());
+    REQUIRE(registry->unregisterPlannedCommand(command.id, owner).ok());
+
+    auto replacement    = std::make_unique<PlannedCommandRegistration>(*registry, owner);
+    command.displayName = "new adapter";
+    REQUIRE(replacement->add(command, planner).ok());
+    previous.reset();
+    const auto* current = editor.commandService().find(command.id);
+    REQUIRE(current != nullptr);
+    REQUIRE_EQ(current->displayName, std::string("new adapter"));
+
+    eve::editor::CommandDescriptor direct;
+    direct.id          = command.id;
+    direct.ownerModule = owner;
+    direct.displayName = "direct replacement";
+    REQUIRE(editor.commandService()
+                .registerPlannedCommand(
+                    std::move(direct),
+                    [](const CommandRequest&) { return Result<CommandPlan>::success(CommandPlan{}); },
+                    [](const CommandRequest&, const CommandPlan&) {
+                        return Result<TransactionReceipt>::success(TransactionReceipt{});
+                    },
+                    true)
+                .ok());
+    replacement.reset();
+    const auto* afterDirectReplacement = editor.commandService().find(command.id);
+    REQUIRE(afterDirectReplacement != nullptr);
+    REQUIRE_EQ(afterDirectReplacement->displayName, std::string("direct replacement"));
+    REQUIRE_EQ(editor.commandService().unregisterCommand(command.id, "other owner").code(), EditorStatus::NoOp);
+    REQUIRE_EQ(editor.commandService().unregisterCommand(command.id, owner).code(), EditorStatus::Applied);
+    REQUIRE_EQ(editor.commandService().unregisterCommand(command.id, owner).code(), EditorStatus::NoOp);
 }
 
 TEST_CASE("editor.biome.adapter_registers_commands_and_owns_automation_targets") {
@@ -1266,6 +1513,9 @@ TEST_CASE("editor.building.brush_conflict_discards_complete_staging_candidate") 
 #include "building/editor/EditorBuildingTarget.h"
 #include "editor/EditorSession.h"
 // editor_building_tool.cpp
+#include <functional>
+#include "editor/EditorTargetCoordinator.h"
+
 namespace test_editor_building_tool {
 namespace {
 
@@ -1291,6 +1541,11 @@ void registerToolFence() {
 class TestBuildingViewport final : public IBuildingViewportAdapter {
 public:
     eve::editing::Result<BuildingViewportRay> pointerRay(const EditorPointerEvent& event) const override {
+        if (onPointer) onPointer(event.phase);
+        if (rejectRelease && event.phase == EditorPointerEvent::Phase::Up)
+            return eve::editing::failed<BuildingViewportRay>(eve::editing::Status::Rejected,
+                                                             eve::editing::RuleId("test.viewport.release-unavailable"),
+                                                             "The release position is outside the viewport");
         BuildingViewportRay ray;
         ray.origin    = {event.x, 30.0, event.y};
         ray.direction = {0.0, -1.0, 0.0};
@@ -1301,6 +1556,9 @@ public:
         return eve::editing::applied<OverlayPoint>(
             {static_cast<float>(world[0]), static_cast<float>(world[2]), static_cast<float>(world[1])});
     }
+
+    std::function<void(EditorPointerEvent::Phase)> onPointer;
+    bool                                           rejectRelease = false;
 };
 
 class CountingAuthority final : public eve::editing::IEditAuthority {
@@ -1311,7 +1569,9 @@ public:
         const eve::editing::TransactionSpec&           transaction,
         std::span<const eve::editing::DomainOperation> operations) override {
         ++preflights;
-        return local_.preflight(transaction, operations);
+        auto plan = local_.preflight(transaction, operations);
+        if (onPreflight) onPreflight();
+        return plan;
     }
 
     eve::editing::Result<eve::editing::TransactionReceipt> commit(const eve::editing::AuthorityPlan& plan) override {
@@ -1326,6 +1586,7 @@ public:
 
     int preflights = 0;
     int commits    = 0;
+    std::function<void()> onPreflight;
 
 private:
     eve::editing::LocalWorldAuthority local_;
@@ -1461,11 +1722,71 @@ TEST_CASE("editor.building.curve_tool_cancel_and_miss_do_not_mutate") {
     CHECK_EQ(after.value(), before.value());
     eve::building::BuildingRegistry::clear();
 }
+
+TEST_CASE("editor.building.curve_tool_rejects_failed_release_and_rebound_target") {
+    registerToolFence();
+    eve::building::PlacementWorld world(12, 12, 10.f);
+    world.setGridPlane("xz");
+    BuildingPlacementTarget              target("building-curve-tool-identity", &world);
+    auto                                 selection      = placedCurve(world, target);
+    const auto                           revisionBefore = target.revision();
+    TestBuildingViewport                 viewport;
+    CountingAuthority                    authority(&target);
+    BuildingEdgeCurveTool                tool(&viewport, &authority);
+    eve::editor::EditorCommandService    commands;
+    eve::editor::EditorTargetCoordinator coordinator(commands);
+    REQUIRE(coordinator.registerTarget(target).ok());
+    eve::editor::EditorSession session;
+    session.bindTarget(target);
+    REQUIRE(tool.setSelection(selection).ok());
+    REQUIRE(session.addTool(&tool));
+    REQUIRE(session.activateTool(tool.descriptor().id));
+    const auto down = pointer(EditorPointerEvent::Phase::Down, 10.f, 10.f);
+    const auto move = pointer(EditorPointerEvent::Phase::Move, 20.f, 10.f);
+    const auto up   = pointer(EditorPointerEvent::Phase::Up, 20.f, 10.f);
+
+    REQUIRE(session.dispatchPointer(down).capturePointer);
+    REQUIRE(session.dispatchPointer(move).handled);
+    viewport.rejectRelease = true;
+    REQUIRE(session.dispatchPointer(up).releasePointer);
+    REQUIRE(tool.lastStatus() == eve::editing::Status::Rejected);
+    REQUIRE(!tool.diagnostics().empty());
+    REQUIRE_EQ(authority.preflights, 0);
+    REQUIRE_EQ(world.getBuildingInstanceAt(0), selection.memberInstanceId);
+    REQUIRE_EQ(target.revision(), revisionBefore);
+
+    viewport.rejectRelease = false;
+    REQUIRE(session.dispatchPointer(down).capturePointer);
+    const auto directGeneration = session.contextSnapshot().targetGeneration;
+    const auto directEpoch      = session.targetBindingEpoch();
+    viewport.onPointer          = [&](EditorPointerEvent::Phase phase) {
+        if (phase == EditorPointerEvent::Phase::Move)
+            REQUIRE(coordinator.bind(session, eve::editing::TargetId(target.targetId())).ok());
+    };
+    REQUIRE(session.dispatchPointer(move).releasePointer);
+    REQUIRE_EQ(session.contextSnapshot().targetGeneration, directGeneration);
+    REQUIRE(session.targetBindingEpoch() != directEpoch);
+    REQUIRE(!session.hasPointerCapture());
+    REQUIRE(tool.lastStatus() == eve::editing::Status::Conflict);
+    REQUIRE_EQ(authority.preflights, 0);
+
+    viewport.onPointer    = {};
+    authority.onPreflight = [&] { session.bindTarget(target); };
+    REQUIRE(session.dispatchPointer(down).capturePointer);
+    REQUIRE(session.dispatchPointer(up).releasePointer);
+    REQUIRE(tool.lastStatus() == eve::editing::Status::Conflict);
+    REQUIRE_EQ(authority.preflights, 1);
+    REQUIRE_EQ(authority.commits, 0);
+    REQUIRE_EQ(target.revision(), revisionBefore);
+    REQUIRE(!tool.lastReceipt().has_value());
+    eve::building::BuildingRegistry::clear();
+}
 }  // namespace test_editor_building_tool
 
 // Contract section: editor camera target
 #include "PrivateTestScope.h"
 
+#include <limits>
 #include <memory>
 #include <string>
 #include "camera/CameraController.h"
@@ -1475,14 +1796,17 @@ TEST_CASE("editor.building.curve_tool_cancel_and_miss_do_not_mutate") {
 #include "decal/editing/DecalTarget.h"
 #include "fluids/editor/EditorSurfaceFluidPreview.h"
 #include "graphics/Canvas.h"
+#include "graphics/Graphics.h"
 #include "graphics/ICanvasFactory.h"
 #include "graphics/ICanvasTarget.h"
 #include "graphics/ISolidRectRenderer.h"
 #include "graphics/Light.h"
 #include "graphics/RenderSystem3D.h"
+#include "graphics/Texture.h"
 #include "graphics/lighting/editing/LightingTarget.h"
 #include "graphics/material/editing/MaterialGraph.h"
 #include "graphics/material/editor/EditorMaterialOffscreen.h"
+#include "hd2d/Hd2d.h"
 #include "hd2d/editing/Hd2dTarget.h"
 #include "image/ImageData.h"
 #include "particles/graphics_editing/ParticleOffscreen.h"
@@ -1709,6 +2033,14 @@ TEST_CASE("editor.camera.invalid_snapshot_and_runtime_generation_are_atomic") {
     (*first)["fov"]     = 200.0;
     CHECK_EQ(static_cast<int>(target.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
     CHECK_EQ(target.snapshotValue(), before);
+    (*first)["fov"]      = 60.0;
+    (*first)["priority"] = std::int64_t{4294967296};
+    CHECK_EQ(static_cast<int>(target.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
+    CHECK_EQ(target.snapshotValue(), before);
+    (*first)["priority"] = std::int64_t{0};
+    (*first)["target"]   = EditorValue::Array{std::numeric_limits<double>::max(), 0.0, 0.0};
+    CHECK_EQ(static_cast<int>(target.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
+    CHECK_EQ(target.snapshotValue(), before);
     CameraDocumentRuntime runtime;
     REQUIRE(runtime.publish(target, nullptr).ok());
     auto*                generation = runtime.controller();
@@ -1717,6 +2049,26 @@ TEST_CASE("editor.camera.invalid_snapshot_and_runtime_generation_are_atomic") {
     REQUIRE(runtime.publish(empty, nullptr).ok());
     CHECK(runtime.controller() != generation);
     CHECK(runtime.revision() != revision);
+}
+
+TEST_CASE("editor.camera.preparing_mixed_rig_modes_preserves_live_camera_projection") {
+    CameraDocumentTarget target("shot");
+    apply(target, target.makeCreateRig(rig("oblique", "ortho")));
+    apply(target, target.makeCreateRig(rig("hero", "follow")));
+    auto* camera = eve::graphics::Camera3D::createCamera();
+    REQUIRE(camera != nullptr);
+    camera->setOrthographic(10.f);
+    {
+        CameraDocumentRuntime runtime;
+        REQUIRE(runtime.publish(target, camera).ok());
+        REQUIRE(runtime.controller()->getCamera() == camera);
+        REQUIRE(camera->isOrthographic());
+    }
+    CameraDocumentRuntime detached;
+    REQUIRE(detached.publish(target, camera).ok());
+    REQUIRE(detached.publish(target, nullptr).ok());
+    REQUIRE(detached.controller()->getCamera() == nullptr);
+    ecs::DestroyEntity(camera);
 }
 
 // editor_decal_target.cpp
@@ -1732,7 +2084,9 @@ SelectionSnapshot selection(const char* target) {
 class Assets final : public IDecalRuntimeAssetResolver {
 public:
     std::map<std::string, eve::graphics::Texture*> values;
+    std::function<void(const std::string&)>        onResolve;
     Result<eve::graphics::Texture*>                texture(const std::string& asset) const override {
+        if (onResolve) onResolve(asset);
         auto found = values.find(asset);
         if (found == values.end())
             return eve::editing::failed<eve::graphics::Texture*>(EditorStatus::NotFound, RuleId("test.decal.texture"),
@@ -1769,6 +2123,15 @@ TEST_CASE("editor.decal.properties_are_reversible_persistent_and_gizmo_ready") {
     DecalDocumentTarget restored("copy");
     REQUIRE(restored.loadSnapshot(target.snapshotValue()).ok());
     CHECK_EQ(*restored.value("texture.albedo")->getIf<std::string>(), std::string("textures/scorch.png"));
+    REQUIRE(set(target, "projection.size", std::int64_t{2}).ok());
+    REQUIRE(
+        set(target, "transform.normal", EditorValue::Array{std::int64_t{0}, std::int64_t{2}, std::int64_t{0}}).ok());
+    const auto* projectionSize = target.value("projection.size");
+    REQUIRE(projectionSize != nullptr);
+    const auto* size = projectionSize->getIf<double>();
+    REQUIRE(size != nullptr);
+    CHECK_EQ(*size, 2.0);
+    CHECK_EQ(DecalGizmoPreviewService().build(target).primitives.size(), 2U);
     CHECK_EQ(*restored.value("receiver.mask")->getIf<int64_t>(), int64_t{4});
     CHECK_EQ(*restored.value("decal.sortOrder")->getIf<int64_t>(), int64_t{-25});
 }
@@ -1915,6 +2278,39 @@ TEST_CASE("editor.decal.runtime_replacement_resolves_assets_before_atomic_genera
     CHECK_EQ(manager.count(), 0);
 }
 
+TEST_CASE("editor.decal.runtime_publishes_one_snapshot_across_resolver_mutation") {
+    eve::graphics::Texture albedo;
+    eve::graphics::Texture originalNormal;
+    eve::graphics::Texture replacementNormal;
+    auto&                  manager = eve::decal::DecalManager::inst();
+    struct ClearDecals {
+        eve::decal::DecalManager& manager;
+        ~ClearDecals() { manager.clearAll(); }
+    } cleanup{manager};
+    manager.clearAll();
+
+    DecalDocumentTarget target("snapshot");
+    REQUIRE(set(target, "texture.albedo", "albedo.png").ok());
+    REQUIRE(set(target, "texture.normal", "normal.png").ok());
+    REQUIRE(set(target, "projection.depth", 0.3).ok());
+    Assets assets;
+    assets.values = {{"albedo.png", &albedo}, {"normal.png", &originalNormal}, {"replacement.png", &replacementNormal}};
+    assets.onResolve = [&](const std::string& key) {
+        if (key != "albedo.png") return;
+        REQUIRE(set(target, "texture.normal", "replacement.png").ok());
+        REQUIRE(set(target, "projection.depth", 0.8).ok());
+    };
+
+    DecalRuntimeBinding binding(&manager, &assets);
+    REQUIRE(binding.publish(target).ok());
+    REQUIRE_EQ(manager.count(), 1);
+    CHECK_EQ(manager.instances().front().albedo, &albedo);
+    CHECK_EQ(manager.instances().front().normal, &originalNormal);
+    CHECK_EQ(manager.instances().front().depth, 0.3f);
+    CHECK_EQ(*target.value("projection.depth")->getIf<double>(), 0.8);
+    CHECK_EQ(*target.value("texture.normal")->getIf<std::string>(), "replacement.png");
+}
+
 TEST_CASE("editor.decal.publishing_target_preserves_author_and_runtime_on_rejection") {
     auto& manager = eve::decal::DecalManager::inst();
     manager.clearAll();
@@ -2050,19 +2446,28 @@ TEST_CASE("editor.particles.offscreen_preview_compiles_and_budget_checks_before_
     ParticleOffscreenPreviewService renderer(
         &offscreen, [&](const eve::particles_editing::ParticleGraphCompileResult& compiled,
                         const eve::particles_editing::ParticleGraphPreviewResult& estimate, auto*, auto*) {
-            CHECK_EQ(compiled.documentRevision, estimate.documentRevision);
+            REQUIRE_EQ(compiled.documentRevision, estimate.documentRevision);
+            REQUIRE_EQ(estimate.spawnedParticles, 1);
+            REQUIRE_EQ(estimate.droppedParticles, 24);
+            REQUIRE_EQ(estimate.simulatedSeconds, 2.5);
             ++draws;
             return eve::editing::applied<void>();
         });
     ParticleOffscreenPreviewRequest request;
     request.previewId = StableId("particles");
     request.graph     = particleGraph();
+    request.seconds        = 2.5;
+    request.particleBudget = 1;
     auto artifact     = renderer.render(request);
     REQUIRE(artifact.ok());
     CHECK_EQ(draws, 1);
     request.seconds = -1.0;
     CHECK_EQ(static_cast<int>(renderer.render(request).code()), static_cast<int>(EditorStatus::Rejected));
     CHECK_EQ(draws, 1);
+    request.seconds = 2.5;
+    request.graph.nodes.clear();
+    REQUIRE_EQ(static_cast<int>(renderer.render(request).code()), static_cast<int>(EditorStatus::Failed));
+    REQUIRE_EQ(draws, 1);
 }
 
 namespace {
@@ -2257,6 +2662,18 @@ public:
                                                              "missing texture");
     }
 };
+
+class SpriteTexture final : public IHd2dTextureResolver {
+public:
+    explicit SpriteTexture(eve::graphics::Texture* texture) : texture_(texture) {}
+
+    Result<eve::graphics::Texture*> texture(const std::string&) const override {
+        return eve::editing::applied<eve::graphics::Texture*>(texture_);
+    }
+
+private:
+    eve::graphics::Texture* texture_;
+};
 }  // namespace
 TEST_CASE("editor.hd2d.sprite_preset_is_reversible_and_scrubs_frames") {
     Hd2dDocumentTarget target("hero");
@@ -2312,6 +2729,85 @@ TEST_CASE("editor.hd2d.runtime_resolves_assets_before_live_creation") {
     CHECK_EQ(runtime.revision(), Revision(0));
 }
 
+TEST_CASE("editor.hd2d.rejects_fractional_edits_and_loads_legacy_whole_grid") {
+    Hd2dDocumentTarget target("hero");
+    const auto         selection = select(target);
+    const auto         before    = target.snapshotValue();
+    REQUIRE(!target
+                 .makeSet(selection, PropertyPath("sprite.grid"), EditorValue::Array{4.0000000001, 1.0},
+                          PropertySetMode::Absolute)
+                 .ok());
+    REQUIRE(!target
+                 .makeSet(selection, PropertyPath("sprite.animation"), EditorValue::Array{0.25, 0.5},
+                          PropertySetMode::Absolute)
+                 .ok());
+    REQUIRE_EQ(target.snapshotValue(), before);
+    apply(target, target.makeSet(selection, PropertyPath("sprite.grid"), EditorValue::Array{std::int64_t{4}, 2.0},
+                                 PropertySetMode::Absolute));
+    REQUIRE_EQ(target.value().columns, 4);
+    REQUIRE_EQ(target.value().rows, 2);
+
+    auto  previous        = target.snapshotValue();
+    auto* root            = previous.getIf<EditorValue::Object>();
+    auto* content         = (*root)["content"].getIf<EditorValue::Object>();
+    (*content)["columns"] = std::int64_t{4097};
+    (*content)["rows"]    = std::int64_t{1};
+    REQUIRE(target.loadSnapshot(previous).ok());
+    REQUIRE_EQ(target.value().columns, 4097);
+    auto scrub = Hd2dFramePreviewService{}.evaluate(target, 1.0f);
+    REQUIRE(scrub.ok());
+    REQUIRE_EQ(scrub.value().frame, 0);
+}
+
+TEST_CASE("editor.hd2d.runtime_preserves_authored_sprite_frame") {
+    auto* graphics = eve::graphics::Graphics::create();
+    graphics->initHeadless(64, 64);
+    auto*                  module  = eve::hd2d::Hd2D::create();
+    constexpr std::uint8_t rgba[]  = {255, 255, 255, 255};
+    auto*                  texture = graphics->newTexture(1, 1, rgba);
+    REQUIRE(texture != nullptr);
+    SpriteTexture textures(texture);
+
+    Hd2dDocumentTarget target("hero");
+    const auto         selection = select(target);
+    apply(target, target.makeSet(selection, PropertyPath("asset.source"), "hero.png", PropertySetMode::Absolute));
+    apply(target, target.makeSet(selection, PropertyPath("sprite.grid"), EditorValue::Array{4.0, 1.0},
+                                 PropertySetMode::Absolute));
+    apply(target, target.makeSet(selection, PropertyPath("sprite.animation"), EditorValue::Array{0.0, 3.0},
+                                 PropertySetMode::Absolute));
+    apply(target, target.makeSet(selection, PropertyPath("sprite.frame"), std::int64_t{2}, PropertySetMode::Absolute));
+
+    Hd2dDocumentRuntime runtime;
+    auto                published = runtime.publishSprite(target, module, graphics, nullptr, textures);
+    REQUIRE(published.ok());
+    REQUIRE_EQ(published.value()->getFrameIndex(), 2);
+    REQUIRE_EQ(published.value()->getTexture(), texture);
+    REQUIRE_EQ(runtime.revision(), target.revision());
+}
+
+TEST_CASE("editor.hd2d.tile_builder_publication_preserves_previous_output_on_failure") {
+    auto*              module = eve::hd2d::Hd2D::create();
+    Hd2dDocumentTarget target("terrain");
+    const auto         selection = select(target);
+    apply(target, target.makeSet(selection, PropertyPath("asset.kind"), "tilemap", PropertySetMode::Absolute));
+    apply(target, target.makeSet(selection, PropertyPath("tile.sideDepth"), 8.0, PropertySetMode::Absolute));
+    apply(target, target.makeSet(selection, PropertyPath("tile.heightScale"), 2.0, PropertySetMode::Absolute));
+
+    Hd2dDocumentRuntime runtime;
+    auto                published = runtime.publishTileMap(target, module);
+    REQUIRE(published.ok());
+    auto*      builder  = published.value();
+    const auto revision = runtime.revision();
+    REQUIRE_EQ(revision, target.revision());
+    REQUIRE_EQ(builder->getSideDepth(), 8.f);
+    REQUIRE_EQ(builder->getHeightScale(), 2.f);
+    apply(target, target.makeSet(selection, PropertyPath("asset.kind"), "sprite", PropertySetMode::Absolute));
+
+    REQUIRE(!runtime.publishTileMap(target, module).ok());
+    REQUIRE_EQ(runtime.revision(), revision);
+    REQUIRE_EQ(builder->getSideDepth(), 8.f);
+}
+
 // editor_lighting_target.cpp
 using namespace eve::lighting_editing;
 using namespace eve::editing;
@@ -2359,6 +2855,24 @@ TEST_CASE("editor.lighting.light3d_properties_validate_snapshot_and_apply_runtim
     Light3DDocumentTarget restored("restored-light");
     REQUIRE(restored.loadSnapshot(snapshot).ok());
     CHECK_EQ(restored.snapshotValue(), snapshot);
+}
+
+TEST_CASE("editor.lighting.accepts_integer_numeric_values_on_edit_and_restore") {
+    Light3DDocumentTarget document("lamp");
+    set(document, "transform.direction", EditorValue::Array{std::int64_t{0}, std::int64_t{-1}, 0.0});
+    set(document, "light.intensity", std::int64_t{4});
+    auto  snapshot   = document.snapshotValue();
+    auto& properties = *snapshot.getIf<EditorValue::Object>()->at("properties").getIf<EditorValue::Object>();
+    properties["transform.position"] = EditorValue::Array{std::int64_t{3}, 0.0, 0.0};
+    properties["shadow.strength"]    = std::int64_t{1};
+    REQUIRE(document.loadSnapshot(snapshot).ok());
+    auto* light = eve::graphics::Light3D::createLight();
+    REQUIRE(light != nullptr);
+    REQUIRE(Light3DRuntimeApplier{}.apply(document, light).ok());
+    CHECK_EQ(light->getX(), 3.f);
+    CHECK_EQ(light->getDirY(), -1.f);
+    CHECK_EQ(light->data()->intensity, 4.f);
+    CHECK_EQ(light->getShadowStrength(), 1.f);
 }
 
 TEST_CASE("editor.lighting.light3d_spot_applies_cone_and_perspective_shadow") {
@@ -2977,6 +3491,7 @@ TEST_CASE("editor.timeline_capacity_drops_oldest_and_payload_is_bounded") {
 }  // namespace test_editor_core_v2
 
 // Contract section: editor definition target
+#include <optional>
 #include "PrivateTestScope.h"
 
 #include "definitions/Definitions.h"
@@ -2993,6 +3508,44 @@ namespace test_editor_definition_target {
 // editor_definition_target.cpp
 using namespace eve::definitions_editing;
 using namespace eve::editing;
+
+TEST_CASE("editor.definition.schema_form_owns_schema_and_rejects_retired_document") {
+    std::optional<DefinitionDocument> document(std::in_place, "weapon", "sword", 2);
+    REQUIRE(document->setJson(R"({"damage":10})").ok());
+    SelectionSnapshot selected;
+    selected.items.push_back({SelectionDomain::Asset, document->targetId(), StableId("sword"), "weapon"});
+    const PropertyPath path("damage");
+    const auto         form = [&] {
+        eve::schema::SchemaDefinition schema;
+        schema.id      = "weapon";
+        schema.version = 2;
+        eve::schema::FieldDefinition damage;
+        damage.name = "damage";
+        damage.type = eve::schema::ValueType::Number;
+        schema.fields.push_back(std::move(damage));
+        return DefinitionSchemaFormTarget(&*document, &schema);
+    }();
+    REQUIRE(form.schema(selected).find(path) != nullptr);
+    REQUIRE(form.currentRevision(selected).ok());
+    const auto  reading = form.read(selected, path);
+    const auto* damage  = reading.value.getIf<double>();
+    REQUIRE(damage != nullptr);
+    REQUIRE_EQ(*damage, 10.0);
+    REQUIRE(form.validate().empty());
+
+    document.reset();
+    document.emplace("weapon", "sword", 2);
+    REQUIRE(document->setJson(R"({"damage":50})").ok());
+    auto expired = form.currentRevision(selected);
+    REQUIRE(!expired.ok());
+    REQUIRE(expired.error() != nullptr);
+    REQUIRE_EQ(expired.error()->code(), eve::DiagnosticCode::StaleHandle);
+    REQUIRE(form.read(selected, path).state == PropertyReadState::Missing);
+    REQUIRE(!form.makeSet(selected, path, 25.0, PropertySetMode::Absolute).ok());
+    REQUIRE(!form.makeReset(selected, path).ok());
+    REQUIRE(!form.validate().empty());
+    REQUIRE_EQ(document->json(), std::string(R"({"damage":50})"));
+}
 
 TEST_CASE("editor.definition.schema_form_exposes_field_metadata_and_reversible_edits") {
     DefinitionDocument document("weapon", "sword", 2);
@@ -3067,6 +3620,9 @@ TEST_CASE("editor.definition.snapshot_load_is_atomic") {
     REQUIRE(object);
     (*object)["definitionVersion"] = int64_t{0};
     CHECK_EQ(static_cast<int>(restored.loadSnapshot(broken).code()), static_cast<int>(EditorStatus::Rejected));
+    (*object)["definitionVersion"] = std::int64_t{2147483648LL};
+    CHECK(!restored.loadSnapshot(broken).ok());
+    CHECK(!restored.setJson("{invalid}").ok());
     CHECK_EQ(restored.revision(), before);
     CHECK_EQ(restored.snapshotValue(), snapshot);
 }
@@ -3173,6 +3729,53 @@ TEST_CASE("editor.social.snapshot_rejects_dangling_or_duplicate_semantics_atomic
     CHECK_EQ(static_cast<int>(loaded.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
     CHECK_EQ(loaded.entities().size(), 2U);
 }
+
+TEST_CASE("editor.social.plan_apply_and_restore_enforce_exclusive_runtime_slots") {
+    for (const std::string kind : {"owner", "controller"}) {
+        SocialDocumentTarget document("social-graph");
+        for (const char* id : {"unit", "first", "second"}) {
+            auto add = document.makeSetEntity({StableId(id), id, "actor"});
+            REQUIRE(add.ok());
+            REQUIRE(document.applyDomainOperation(add.value()).ok());
+        }
+        SocialEdgeRecord edge{StableId("valid"), StableId("unit"), StableId("first"), kind, {}, 1.0};
+        auto             add = document.makeSetEdge(edge);
+        REQUIRE(add.ok());
+        REQUIRE(document.applyDomainOperation(add.value()).ok());
+
+        const auto revision = document.revision();
+        edge.id             = StableId("duplicate");
+        edge.target         = StableId("second");
+        REQUIRE_EQ(document.makeSetEdge(edge).code(), EditorStatus::Conflict);
+
+        auto  forged  = add.value();
+        auto* payload = forged.payload.getIf<EditorValue::Object>();
+        REQUIRE(payload);
+        payload->at("id")     = EditorValue("duplicate");
+        payload->at("target") = EditorValue("second");
+        payload->at("weight") = EditorValue(std::int64_t{1});
+        REQUIRE_EQ(document.applyDomainOperation(forged).code(), EditorStatus::Conflict);
+        REQUIRE_EQ(document.revision(), revision);
+
+        auto  invalidSnapshot = document.snapshotValue();
+        auto* root            = invalidSnapshot.getIf<EditorValue::Object>();
+        REQUIRE(root);
+        auto* edges = root->at("edges").getIf<EditorValue::Array>();
+        REQUIRE(edges);
+        edges->push_back(forged.payload);
+        REQUIRE(!document.loadSnapshot(invalidSnapshot).ok());
+        REQUIRE_EQ(document.revision(), revision);
+        REQUIRE_EQ(document.edges().size(), 1u);
+        eve::social::SocialGraph runtime;
+        REQUIRE(SocialRuntimeApplier().apply(document, &runtime).ok());
+        REQUIRE_EQ(kind == "owner" ? runtime.ownerOf("unit") : runtime.controllerOf("unit"), "first");
+
+        payload->at("id") = EditorValue("valid");
+        REQUIRE(document.applyDomainOperation(forged).ok());
+        REQUIRE(SocialRuntimeApplier().apply(document, &runtime).ok());
+        REQUIRE_EQ(kind == "owner" ? runtime.ownerOf("unit") : runtime.controllerOf("unit"), "second");
+    }
+}
 }  // namespace test_editor_definition_target
 
 // Contract section: editor dialogue graph
@@ -3234,10 +3837,10 @@ GraphDocumentData conversationGraph(DialogueGraphDomain& domain) {
 TEST_CASE("editor.dialogue.graph_compiles_nodes_routes_and_localization_metadata") {
     DialogueGraphDomain              domain;
     const GraphDocumentData          graph    = conversationGraph(domain);
-    const DialogueGraphCompileResult compiled = domain.compile(graph);
-    CHECK_EQ(static_cast<int>(compiled.status), static_cast<int>(EditorStatus::Applied));
-    CHECK_EQ(compiled.documentRevision, graph.revision);
-    const auto* definition = compiled.definition.getIf<EditorValue::Object>();
+    const auto                       compiled = domain.compile(graph);
+    REQUIRE(compiled.ok());
+    CHECK_EQ(compiled.value().documentRevision, graph.revision);
+    const auto* definition = compiled.value().definition.getIf<EditorValue::Object>();
     REQUIRE(definition);
     CHECK_EQ(*definition->at("id").getIf<std::string>(), "intro");
     CHECK_EQ(*definition->at("version").getIf<int64_t>(), int64_t{2});
@@ -3249,18 +3852,41 @@ TEST_CASE("editor.dialogue.graph_rejects_bypassed_or_incomplete_routes") {
     GraphDocumentData   graph = conversationGraph(domain);
     graph.edges.erase(graph.edges.begin() + 1);
     const auto incomplete = domain.compile(graph);
-    CHECK_EQ(static_cast<int>(incomplete.status), static_cast<int>(EditorStatus::Failed));
-    REQUIRE(!incomplete.diagnostics.empty());
+    REQUIRE(!incomplete.ok());
+    REQUIRE_EQ(incomplete.code(), EditorStatus::Failed);
+    REQUIRE(!incomplete.status().diagnostics().empty());
 
     graph               = conversationGraph(domain);
     graph.schemaVersion = 3;
-    CHECK_EQ(static_cast<int>(domain.compile(graph).status), static_cast<int>(EditorStatus::Unsupported));
+    const auto unsupported = domain.compile(graph);
+    REQUIRE(!unsupported.ok());
+    REQUIRE_EQ(unsupported.code(), EditorStatus::Unsupported);
 
     graph            = conversationGraph(domain);
     auto* parameters = graph.parameters.getIf<EditorValue::Object>();
     REQUIRE(parameters);
     (*parameters)["entry"] = "answer.yes";
-    CHECK_EQ(static_cast<int>(domain.compile(graph).status), static_cast<int>(EditorStatus::Failed));
+    REQUIRE(!domain.compile(graph).ok());
+}
+
+TEST_CASE("editor.dialogue.graph_rejects_short_node_kind_forged_pin_owner_and_version_overflow") {
+    DialogueGraphDomain domain;
+    auto                graph = conversationGraph(domain);
+    graph.nodes.front().type  = "bad";
+    REQUIRE(!domain.compile(graph).ok());
+
+    graph                                 = conversationGraph(domain);
+    graph.nodes.front().pins.front().node = GraphNodeId("forged");
+    REQUIRE(!domain.compile(graph).ok());
+
+    graph       = conversationGraph(domain);
+    auto& first = graph.nodes.front();
+    first.pins.push_back({GraphPinId("greeting.unused-output"), first.id, "dialogue.flow", GraphPinDirection::Output});
+    REQUIRE(!domain.compile(graph).ok());
+
+    graph                                                       = conversationGraph(domain);
+    (*graph.parameters.getIf<EditorValue::Object>())["version"] = std::int64_t{4294967297};
+    CHECK(!DialogueGraphRuntimeBuilder{}.build(graph).ok());
 }
 
 TEST_CASE("editor.dialogue.graph_builds_real_conversation_document") {
@@ -3269,7 +3895,7 @@ TEST_CASE("editor.dialogue.graph_builds_real_conversation_document") {
     DialogueGraphRuntimeBuilder builder;
     auto                        built = builder.build(graph);
     REQUIRE(built.ok());
-    auto* document = built.value();
+    auto& document = built.value();
     REQUIRE(document);
     CHECK_EQ(document->getId(), "intro");
     CHECK_EQ(document->getEntry(), "greeting");
@@ -3278,7 +3904,6 @@ TEST_CASE("editor.dialogue.graph_builds_real_conversation_document") {
     CHECK_EQ(document->getRouteLabel("answer", 0), "Yes");
     CHECK_EQ(document->getRouteTarget("answer", 0), "done");
     CHECK(document->validate());
-    delete document;
 }
 
 // editor_dialogue_preview.cpp
@@ -3315,6 +3940,31 @@ TEST_CASE("editor.dialogue.subtitle_preview_checks_safe_area_readability_and_lip
     const auto stale       = service.build(request, &waveform);
     CHECK_EQ(static_cast<int>(stale.status), static_cast<int>(EditorStatus::Applied));
     CHECK(stale.lipEnvelope.empty());
+}
+TEST_CASE("editor.dialogue.subtitle_preview_wraps_utf8_codepoints") {
+    DialogueSubtitleRequest request;
+    request.lineId                   = "localized";
+    request.locale                   = "zh-CN";
+    request.text                     = "你好世界🙂再见";
+    request.viewportWidth            = 1920.0;
+    request.viewportHeight           = 1080.0;
+    request.maximumCharactersPerLine = 3;
+    request.maximumLines             = 3;
+    request.minimumDuration          = 0.0;
+    request.charactersPerSecond      = 2.0;
+    DialogueSubtitlePreviewService service;
+    const auto                     preview = service.build(request);
+    REQUIRE_EQ(static_cast<int>(preview.status), static_cast<int>(EditorStatus::Applied));
+    REQUIRE_EQ(preview.lines.size(), 3U);
+    REQUIRE_EQ(preview.lines[0], "你好世");
+    REQUIRE_EQ(preview.lines[1], "界🙂再");
+    REQUIRE_EQ(preview.lines[2], "见");
+    REQUIRE_EQ(preview.estimatedReadDuration, 3.5);
+    request.text                     = "你好 世界";
+    request.maximumCharactersPerLine = 5;
+    const auto words                 = service.build(request);
+    REQUIRE_EQ(words.lines.size(), 1U);
+    REQUIRE_EQ(words.lines.front(), request.text);
 }
 }  // namespace test_editor_dialogue_graph
 
@@ -3477,7 +4127,7 @@ TEST_CASE("editor.script.composes_heightmap_target_field_tool_and_transaction") 
         tool.setStrength(0.25);
         session <- editor.newSession();
         added <- session.addFieldTool(tool);
-        heightmapTargets.bind(session, target);
+        if (!heightmapTargets.bind(session, target).ok) throw "heightmap binding failed";
         activated <- session.activateTool("terrain.raise");
         down <- session.dispatchPointer(0, 1, 0, 3.0, 4.0, 0.0, 0.0, 1.0);
         up <- session.dispatchPointer(2, 1, 0, 3.0, 4.0, 0.0, 0.0, 1.0);
@@ -3487,7 +4137,7 @@ TEST_CASE("editor.script.composes_heightmap_target_field_tool_and_transaction") 
         restored <- target.readScalar(3, 4);
         redone <- session.redo();
         replayed <- target.readScalar(3, 4);
-        encoded <- heightmapTargets.encodeDocument(heightmap, 0.5, 0.5);
+        encoded <- heightmapTargets.encodeDocument(heightmap, 0.5, 0.75);
         target.writeScalar(3, 4, -2.0);
         decoded <- heightmapTargets.decodeDocument(encoded.value, heightmap);
         documentRestored <- target.readScalar(3, 4);
@@ -3504,7 +4154,11 @@ TEST_CASE("editor.script.composes_heightmap_target_field_tool_and_transaction") 
     CHECK(vm.find("redone").toBool());
     CHECK_GT(vm.find("replayed").toFloat(), 0.2f);
     CHECK(vm.find("encoded").toTable().find("ok").toBool());
-    CHECK(vm.find("decoded").toTable().find("ok").toBool());
+    const auto decoded = vm.find("decoded").toTable();
+    REQUIRE(decoded.find("ok").toBool());
+    const auto spacing = decoded.find("value").toTable();
+    REQUIRE_EQ(spacing.find("spacingX").toFloat(), .5f);
+    REQUIRE_EQ(spacing.find("spacingZ").toFloat(), .75f);
     CHECK_GT(vm.find("documentRestored").toFloat(), 0.2f);
 }
 
@@ -3563,6 +4217,22 @@ TEST_CASE("editor.gizmo.builds_physics_audio_and_light_overlays") {
     CHECK_EQ(static_cast<int>(lightGizmo.status), static_cast<int>(EditorStatus::Applied));
     REQUIRE_EQ(lightGizmo.primitives.size(), 1U);
     CHECK_EQ(lightGizmo.primitives[0].kind, "arrow");
+}
+
+TEST_CASE("editor.gizmo.resolvesBothBodyResultsBeforeReportingFailure") {
+    eve::domain_gizmo_editing::EditorGizmoPreviewBuilder builder;
+    PhysicsJointTarget                                   joint("hinge");
+    set(joint, joint, selection("hinge"), "body.a", "body-a");
+    set(joint, joint, selection("hinge"), "body.b", "body-b");
+    int        attempts = 0;
+    const auto preview  = builder.joint(joint, [&](const std::string&) {
+        ++attempts;
+        return eve::editing::failed<std::array<double, 3>>(EditorStatus::Rejected, RuleId("test.missing-body"),
+                                                            "missing body");
+    });
+    REQUIRE_EQ(attempts, 2);
+    REQUIRE(preview.primitives.empty());
+    REQUIRE_EQ(preview.diagnostics.size(), 1U);
 }
 
 // editor_import_coordinator.cpp
@@ -3652,6 +4322,49 @@ TEST_CASE("editor.input_map.snapshot_load_is_atomic") {
     (*first)["kind"]    = "vector3";
     CHECK_EQ(static_cast<int>(target.loadSnapshot(invalid).code()), static_cast<int>(EditorStatus::Rejected));
     CHECK_EQ(target.snapshotValue(), before);
+}
+
+TEST_CASE("editor.input_map.full_binding_budget_can_commit_and_reload") {
+    InputMapTarget target("game.input");
+    apply(target, target.makeCreateAction({ObjectId("jump"), "jump", "button"}));
+    EditorValue snapshot = target.snapshotValue();
+    auto&       content  = *snapshot.getIf<EditorValue::Object>()->at("content").getIf<EditorValue::Object>();
+    auto&       bindings = *content.at("bindings").getIf<EditorValue::Array>();
+    for (int index = 0; index < 8191; ++index) {
+        const std::string key = "Control" + std::to_string(index);
+        bindings.emplace_back(EditorValue::Object{{"id", key},
+                                                  {"action", "jump"},
+                                                  {"device", "gamepad"},
+                                                  {"control", key},
+                                                  {"scale", 1.0},
+                                                  {"deadzone", 0.0},
+                                                  {"invert", false}});
+    }
+    REQUIRE(target.loadSnapshot(snapshot).ok());
+    apply(target, target.makeCreateBinding({ObjectId("space"), ObjectId("jump"), "keyboard", "Space"}));
+    CHECK_EQ(target.bindings().size(), std::size_t(8192));
+    InputMapTarget loaded("game.input");
+    REQUIRE(loaded.loadSnapshot(target.snapshotValue()).ok());
+    CHECK_EQ(loaded.bindings().size(), target.bindings().size());
+}
+
+TEST_CASE("editor.input_map.rejects_nonfinite_bound_control_sample") {
+    InputMapTarget target("game.input");
+    apply(target, target.makeCreateAction({ObjectId("move"), "move", "axis1d"}));
+    apply(target, target.makeCreateBinding({ObjectId("stick"), ObjectId("move"), "gamepad", "x"}));
+    InputMapEvaluator evaluator;
+    const double      nan = std::numeric_limits<double>::quiet_NaN();
+    CHECK_EQ(evaluator.evaluate(target, {{"gamepad", "x", nan}}).code(), EditorStatus::Rejected);
+}
+
+TEST_CASE("editor.input_map.accepts_integer_numeric_property_edits") {
+    InputMapTarget target("game.input");
+    apply(target, target.makeCreateAction({ObjectId("move"), "move", "axis1d"}));
+    apply(target, target.makeCreateBinding({ObjectId("stick"), ObjectId("move"), "gamepad", "x"}));
+    SelectionSnapshot selection;
+    selection.items.push_back({SelectionDomain::Asset, TargetId("game.input"), StableId("stick"), "input.binding"});
+    apply(target, target.makeSet(selection, PropertyPath("binding.scale"), std::int64_t{2}, PropertySetMode::Absolute));
+    CHECK_EQ(target.bindings().front().scale, 2.0);
 }
 
 // editor_material_studio.cpp
@@ -3844,11 +4557,38 @@ TEST_CASE("editor.fluids.settings_are_reversible_persistent_and_budgeted") {
     CHECK(restored.loadSnapshot(fluid.snapshotValue()).ok());
     CHECK_EQ(restored.snapshotValue(), fluid.snapshotValue());
     CHECK_EQ(static_cast<int>(fluid.previewBudget(1, 1).status), static_cast<int>(EditorStatus::Rejected));
+    auto gravity = fluid.makeSet(selection, PropertyPath("gravity"),
+                                 EditorValue::Array{std::int64_t{0}, std::int64_t{-9}, 0.0}, PropertySetMode::Absolute);
+    REQUIRE(gravity.ok());
+    REQUIRE(fluid.applyDomainOperation(gravity.value()).ok());
+    CHECK_EQ(fluid.settings().gravityY, -9.0);
 }
 
 // editor_fluids_module.cpp
 using namespace eve::editor;
 using namespace eve::fluids_editor;
+
+TEST_CASE("editor.fluids.surface_reads_values_and_rejects_narrowing_before_publication") {
+    eve::fluids_editing::SurfaceFluidTarget surface("rain");
+    SelectionSnapshot                       selection;
+    selection.items.push_back({SelectionDomain::Asset, TargetId("rain"), StableId("settings"), "surface-fluid"});
+    const auto initial = surface.read(selection, PropertyPath("gravity"));
+    REQUIRE(initial.state == PropertyReadState::Value);
+    REQUIRE(initial.value.getIf<EditorValue::Array>() != nullptr);
+    auto edited = surface.makeSet(selection, PropertyPath("friction"), std::int64_t{2}, PropertySetMode::Absolute);
+    REQUIRE(edited.ok());
+    REQUIRE(surface.applyDomainOperation(edited.value()).ok());
+    CHECK_EQ(surface.settings().friction, 2.0);
+    const auto before            = surface.snapshotValue();
+    auto       broken            = before;
+    auto*      settings          = broken.getIf<EditorValue::Object>()->at("settings").getIf<EditorValue::Object>();
+    settings->at("maxCrossings") = std::int64_t{4294967297LL};
+    CHECK(!surface.loadSnapshot(broken).ok());
+    settings->at("maxCrossings") = std::int64_t{1};
+    settings->at("friction")     = (std::numeric_limits<double>::max)();
+    CHECK(!surface.loadSnapshot(broken).ok());
+    CHECK_EQ(surface.snapshotValue(), before);
+}
 
 TEST_CASE("editor.fluids_factory_creates_all_schema_targets") {
     FluidsAutomationTargetFactory factory;
@@ -4005,6 +4745,18 @@ TEST_CASE("editor.gpuagents_document_schema_set_undo_and_runtime_apply") {
     GpuAgentsDocumentTarget target("school");
     const auto              selected = selection("school");
     CHECK(target.schema(selected).properties.size() >= 20u);
+    const auto initial = target.read(selected, PropertyPath("worldSize"));
+    REQUIRE(initial.state == PropertyReadState::Value);
+    REQUIRE(initial.value.getIf<double>());
+    CHECK_EQ(*initial.value.getIf<double>(), 32.0);
+    auto setWorld = target.makeSet(selected, PropertyPath("worldSize"), std::int64_t{24}, PropertySetMode::Absolute);
+    REQUIRE(setWorld.ok());
+    REQUIRE(target.applyDomainOperation(setWorld.value()).ok());
+    CHECK_EQ(target.settings().worldSize, 24.0);
+    auto badSnapshot                                                = target.snapshotValue();
+    badSnapshot.getIf<EditorValue::Object>()->at("fieldResolution") = std::int64_t{2147483648LL};
+    CHECK(!target.loadSnapshot(badSnapshot).ok());
+    CHECK_EQ(target.settings().fieldResolution, std::int64_t{64});
     auto setKind =
         target.makeSet(selected, PropertyPath("kind"), std::string("LifeNetwork"), PropertySetMode::Absolute);
     REQUIRE(setKind.ok());
@@ -4019,12 +4771,22 @@ TEST_CASE("editor.gpuagents_document_schema_set_undo_and_runtime_apply") {
     REQUIRE(target.applyDomainOperation(undo).ok());
     CHECK_EQ(target.settings().depositStrength, 0.35);
 
+    auto setOrigin =
+        target.makeSet(selected, PropertyPath("origin"), EditorValue::Array{-3.0, 2.0, 5.0}, PropertySetMode::Absolute);
+    REQUIRE(setOrigin.ok());
+    REQUIRE(target.applyDomainOperation(setOrigin.value()).ok());
+
     GpuAgentWorld           world;
     EffectBackend           backend;
     GpuAgentsRuntimeApplier applier;
     REQUIRE(applier.apply(target, &backend, &world).ok());
     CHECK_EQ(static_cast<int>(backend.kind()), static_cast<int>(EffectKind::LifeNetwork));
-    CHECK_EQ(world.surface().resolution, static_cast<int>(target.settings().fieldResolution));
+    const auto& life = backend.simulation().profile().life;
+    CHECK_EQ(world.surface().resolution, life.fieldResolution);
+    CHECK_EQ(world.surface().worldSize, life.worldSize);
+    CHECK(world.surface().origin == life.origin);
+    REQUIRE(!world.surface().height.empty());
+    CHECK_EQ(world.surface().height.front(), 2.f);
 }
 
 TEST_CASE("editor.gpuagents_preview_steps_life_network") {
@@ -4152,8 +4914,12 @@ TEST_CASE("editor.housegen.invalid_snapshot_does_not_partially_replace_document"
 
 #include <zeroerr/assert.h>
 #include <zeroerr/unittest.h>
+#include "audio/Audio.h"
+#include "audio/Source.h"
+#include "dialogue/DialogueVoice.h"
 #include "i18n/editing/LocalizationDocument.h"
 #include "profiler/editing/ProfilerModel.h"
+#include "sound/SoundData.h"
 // editor_localization.cpp
 namespace test_editor_localization {
 // editor_localization.cpp
@@ -4195,6 +4961,57 @@ TEST_CASE("editor.localization_snapshot_round_trip_is_atomic_and_deterministic")
     CHECK_EQ(restored.snapshotValue(), snapshot);
 }
 
+TEST_CASE("editor.localization_voice_audition_rejects_document_changes_during_resolution") {
+    LocalizationDocument document;
+    REQUIRE(document.addRow("line", "Hello").ok());
+    REQUIRE(document.setVariant("line", "en", {"Hello", "old.ogg", "approved", 1.0}).ok());
+
+    auto* audio = eve::audio::Audio::create();
+    REQUIRE(audio != nullptr);
+    eve::sound::SoundData               pcm(std::vector<std::uint8_t>(16000), 8000, 16, 1);
+    std::unique_ptr<eve::audio::Source> source(audio->newSource(&pcm));
+    REQUIRE(source != nullptr);
+    source->setLooping(true);
+    eve::dialogue::DialogueVoice voice;
+    REQUIRE(voice.registerClip("previous", "", 1.f, "0,1"));
+    REQUIRE(voice.play("previous", ""));
+    LocalizationVoiceAudition audition;
+    auto                      conflicted = audition.play(document, "line", "en", &voice, [&](const std::string& asset) {
+        REQUIRE_EQ(asset, std::string("old.ogg"));
+        REQUIRE(document.setVariant("line", "en", {"Hello", "new.ogg", "approved", 1.0}).ok());
+        return source.get();
+    });
+    REQUIRE_EQ(conflicted.code(), EditorStatus::Conflict);
+    REQUIRE_EQ(voice.getCurrentLineId(), std::string("previous"));
+    REQUIRE(!source->isPlaying());
+
+    LocalizationDocument replacement = document;
+    REQUIRE(replacement.loadSnapshot(document.snapshotValue()).ok());
+    REQUIRE(replacement.setVariant("line", "en", {"Hello", "replacement.ogg", "approved", 1.0}).ok());
+    REQUIRE(document.loadSnapshot(document.snapshotValue()).ok());
+    REQUIRE(document.loadSnapshot(document.snapshotValue()).ok());
+    const auto sameRevision = document.revision();
+    REQUIRE_EQ(replacement.revision(), sameRevision);
+
+    auto swapped = audition.play(document, "line", "en", &voice, [&](const std::string& asset) {
+        REQUIRE_EQ(asset, std::string("new.ogg"));
+        document = std::move(replacement);
+        REQUIRE_EQ(document.revision(), sameRevision);
+        return source.get();
+    });
+    REQUIRE_EQ(swapped.code(), EditorStatus::Conflict);
+    REQUIRE_EQ(voice.getCurrentLineId(), std::string("previous"));
+    REQUIRE(!source->isPlaying());
+
+    auto played = audition.play(document, "line", "en", &voice, [&](const std::string& asset) {
+        REQUIRE_EQ(asset, std::string("replacement.ogg"));
+        return source.get();
+    });
+    REQUIRE(played.ok());
+    REQUIRE_EQ(voice.getCurrentLineId(), std::string("line"));
+    REQUIRE(source->isPlaying());
+}
+
 TEST_CASE("editor.localization_rejects_duplicate_keys_and_invalid_voice_status") {
     LocalizationDocument document;
     REQUIRE(document.addRow("line.one", "One").ok());
@@ -4202,6 +5019,7 @@ TEST_CASE("editor.localization_rejects_duplicate_keys_and_invalid_voice_status")
              static_cast<int>(EditorStatus::Conflict));
     CHECK_EQ(static_cast<int>(document.setVariant("line.one", "en-US", {"One", "", "done", 0.0}).code()),
              static_cast<int>(EditorStatus::Rejected));
+    CHECK(!document.setVariant("line.one", "en-US", {"One", "", "", std::numeric_limits<double>::quiet_NaN()}).ok());
     CHECK_EQ(static_cast<int>(document.setVariant("missing", "en-US", {"Missing", "", "", 0.0}).code()),
              static_cast<int>(EditorStatus::NotFound));
 }
@@ -4254,6 +5072,19 @@ TEST_CASE("editor.profiler filters sorts and summarizes latest frame") {
     CHECK(modules[0].module == "physics");
     CHECK(modules[0].selfMs == 7.0);
     CHECK(modules[0].count == 3);
+
+    auto             extreme    = frame(2, 12.0, 11.0);
+    constexpr double timeLimit  = std::numeric_limits<double>::max();
+    constexpr int    countLimit = std::numeric_limits<int>::max();
+    extreme.zones[0].selfMs = extreme.zones[0].totalMs = timeLimit;
+    extreme.zones[2].selfMs = extreme.zones[2].totalMs = timeLimit;
+    extreme.zones[0].count                             = countLimit;
+    REQUIRE(model.ingest(std::move(extreme)).code() == EditorStatus::Applied);
+    const auto saturated = model.moduleSummary();
+    REQUIRE(saturated.size() == 2);
+    REQUIRE_EQ(saturated[0].selfMs, timeLimit);
+    REQUIRE_EQ(saturated[0].totalMs, timeLimit);
+    REQUIRE_EQ(saturated[0].count, countLimit);
 }
 
 TEST_CASE("editor.profiler reports configured budget violations") {
@@ -4278,6 +5109,8 @@ TEST_CASE("editor.profiler rejects invalid frames atomically") {
 #include "map/Map.h"
 #include "map/TileLayer.h"
 #include "map/editing/TileLayerTarget.h"
+#include "voxel/VoxelWorld.h"
+#include "voxel/editing/VoxelWorldTarget.h"
 // editor_map.cpp
 namespace test_editor_map {
 using namespace eve::editor;
@@ -4300,6 +5133,33 @@ TEST_CASE("editor.map.tileLayerTargetUsesLiveRevision") {
     command.revert();
     CHECK_EQ(layer->getTile(2, 1), 9);
 }
+
+TEST_CASE("editor.map.tileLayerTargetRejectsDestroyedSource") {
+    auto* layer  = eve::map::TileLayer::createLayer(4, 3, 8.f, 8.f);
+    auto  target = eve::map_editing::createTileLayerTarget("ground", layer);
+    REQUIRE(target->layer() == layer);
+    ecs::DestroyEntity(layer);
+    auto* replacement = eve::map::TileLayer::createLayer(4, 3, 8.f, 8.f);
+    CHECK(target->layer() == nullptr);
+    CHECK_EQ(target->revision(), std::uint64_t(0));
+    CHECK_EQ(static_cast<int>(target->writeInt(2, 1, 9)), static_cast<int>(FieldWriteStatus::Rejected));
+    CHECK_EQ(replacement->getTile(2, 1), 0);
+    ecs::DestroyEntity(replacement);
+}
+
+TEST_CASE("editor.voxel.worldTargetRejectsDestroyedSource") {
+    auto world = std::make_unique<eve::voxel::VoxelWorld>();
+    {
+        auto target = eve::voxel_editing::createVoxelWorldTarget("terrain", world.get());
+        REQUIRE_EQ(static_cast<int>(target->writeInt3(1, 2, 3, 1)), static_cast<int>(FieldWriteStatus::Applied));
+    }
+    REQUIRE_EQ(static_cast<int>(world->getVoxel(1, 2, 3)), 1);
+    auto target = eve::voxel_editing::createVoxelWorldTarget("terrain", world.get());
+    world.reset();
+    REQUIRE_EQ(target->revision(), std::uint64_t(0));
+    REQUIRE_EQ(target->readInt3(1, 2, 3), 0);
+    REQUIRE_EQ(static_cast<int>(target->writeInt3(1, 2, 3, 2)), static_cast<int>(FieldWriteStatus::Rejected));
+}
 }  // namespace test_editor_map
 
 // Contract section: editor map document
@@ -4319,12 +5179,14 @@ public:
         published         = road;
         publishedRevision = revision;
         value             = mesh;
+        if (onPublish) onPublish();
         return eve::editing::applied<void>();
     }
     Result<void> removeRoad(const std::string&, const StableId&) override { return eve::editing::applied<void>(); }
     StableId     published;
     Revision     publishedRevision = 0;
     EditorValue  value;
+    std::function<void()> onPublish;
 };
 }  // namespace
 
@@ -4352,6 +5214,15 @@ TEST_CASE("editor.map.road_mesh_publication_and_object_import_are_revision_safe"
     CHECK_EQ(sink.publishedRevision, map.revision());
     CHECK_EQ(static_cast<int>(publisher.publish(map, StableId("main"), map.revision() - 1, sink).code()),
              static_cast<int>(EditorStatus::Conflict));
+    const auto sourceRevision = map.revision();
+    sink.onPublish            = [&] {
+        auto renamed = map.makeSetLayer({StableId("roads"), "Renamed", "road", true, false, 1.0, 0});
+        REQUIRE(renamed.ok());
+        REQUIRE(map.applyDomainOperation(renamed.value()).ok());
+    };
+    REQUIRE(publisher.publish(map, StableId("main"), sourceRevision, sink).ok());
+    REQUIRE_EQ(sink.publishedRevision, sourceRevision);
+    REQUIRE(map.revision() > sourceRevision);
 
     MapObjectImporter importer;
     const auto        imported =
@@ -4361,6 +5232,10 @@ TEST_CASE("editor.map.road_mesh_publication_and_object_import_are_revision_safe"
     REQUIRE_EQ(imported.operations.size(), 1U);
     CHECK(map.applyDomainOperation(imported.operations[0]).ok());
     CHECK_EQ(map.mapPlacements()[0].id.value(), "import/forest/tree-01");
+    const auto rejected = importer.plan(
+        map, StableId("objects"), {{"duplicate", "asset://tree"}, {"duplicate", "asset://rock"}}, "import/forest");
+    REQUIRE(rejected.status == EditorStatus::Conflict);
+    REQUIRE(rejected.operations.empty());
 }
 
 namespace {
@@ -4512,6 +5387,87 @@ TEST_CASE("editor.map.snapshot_round_trip_and_geometry_diagnostics") {
     CHECK_EQ(static_cast<int>(restored.loadSnapshot(broken).code()), static_cast<int>(EditorStatus::Unsupported));
     CHECK_EQ(restored.revision(), before);
     CHECK_EQ(restored.snapshotValue(), snapshot);
+}
+
+TEST_CASE("editor.map.snapshotRestoresLockedContentAndRejectsDuplicateIdentities") {
+    MapDocumentTarget map("locked-map");
+    MapLayerRecord    roads{StableId("roads"), "Roads", "road"};
+    MapLayerRecord    objects{StableId("objects"), "Objects", "object", true, false, 1.0, 1};
+    createLayer(map, roads);
+    createLayer(map, objects);
+    auto addRoad = map.makeSetRoad(road());
+    REQUIRE(addRoad.ok());
+    REQUIRE(map.applyDomainOperation(addRoad.value()).ok());
+    auto addPlacement = map.makeSetPlacement({StableId("tree"), objects.id, "asset://tree"});
+    REQUIRE(addPlacement.ok());
+    REQUIRE(map.applyDomainOperation(addPlacement.value()).ok());
+    roads.locked   = true;
+    objects.locked = true;
+    for (const auto& layer : {roads, objects}) {
+        auto lock = map.makeSetLayer(layer);
+        REQUIRE(lock.ok());
+        REQUIRE(map.applyDomainOperation(lock.value()).ok());
+    }
+    const auto snapshot                                            = map.snapshotValue();
+    auto       wire                                                = snapshot;
+    auto&      root                                                = *wire.getIf<EditorValue::Object>();
+    auto&      wireLayers                                          = *root.at("layers").getIf<EditorValue::Array>();
+    wireLayers.front().getIf<EditorValue::Object>()->at("opacity") = int64_t{1};
+    auto& wireRoads                                                = *root.at("roads").getIf<EditorValue::Array>();
+    wireRoads.front()
+        .getIf<EditorValue::Object>()
+        ->at("points")
+        .getIf<EditorValue::Array>()
+        ->front()
+        .getIf<EditorValue::Object>()
+        ->at("x")        = int64_t{0};
+    auto& wirePlacements = *root.at("placements").getIf<EditorValue::Array>();
+    wirePlacements.front().getIf<EditorValue::Object>()->at("scaleX") = int64_t{1};
+    MapDocumentTarget restored("locked-map");
+    REQUIRE(restored.loadSnapshot(wire).ok());
+    REQUIRE_EQ(restored.snapshotValue(), snapshot);
+    REQUIRE(!restored.makeSetRoad(road()).ok());
+    REQUIRE(!restored.makeDeletePlacement(StableId("tree")).ok());
+    const auto revision = restored.revision();
+    for (const char* section : {"roads", "placements"}) {
+        auto  duplicate = wire;
+        auto& records   = *duplicate.getIf<EditorValue::Object>()->at(section).getIf<EditorValue::Array>();
+        records.push_back(records.front());
+        REQUIRE(!restored.loadSnapshot(duplicate).ok());
+    }
+    auto& layer       = *wireLayers.front().getIf<EditorValue::Object>();
+    layer.at("order") = int64_t{2147483648LL};
+    REQUIRE(!restored.loadSnapshot(wire).ok());
+    layer.at("order")   = int64_t{0};
+    layer.at("opacity") = std::numeric_limits<double>::quiet_NaN();
+    REQUIRE(!restored.loadSnapshot(wire).ok());
+    REQUIRE_EQ(restored.revision(), revision);
+    REQUIRE_EQ(restored.snapshotValue(), snapshot);
+}
+
+TEST_CASE("editor.map.roadPreviewChecksBudgetAndFiniteGeometry") {
+    MapDocumentTarget map("road-preview");
+    createLayer(map, {StableId("roads"), "Roads", "road"});
+    auto straight = road();
+    straight.points.resize(2);
+    straight.points.back().x = 1e200;
+    const auto apply         = [&](const MapRoadRecord& input) {
+        auto operation = map.makeSetRoad(input);
+        REQUIRE(operation.ok());
+        REQUIRE(map.applyDomainOperation(operation.value()).ok());
+    };
+    apply(straight);
+    REQUIRE(map.previewRoad(straight.id, 1).status == EditorStatus::Rejected);
+    const auto valid = map.previewRoad(straight.id, 2);
+    REQUIRE(valid.status == EditorStatus::Applied);
+    REQUIRE(std::abs(valid.centerlineLength / 1e200 - 1.0) < 1e-12);
+    const double largest      = (std::numeric_limits<double>::max)();
+    straight.points.front().z = straight.points.back().z = largest * .9;
+    straight.points.front().width = straight.points.back().width = largest;
+    apply(straight);
+    const auto invalid = map.previewRoad(straight.id, 2);
+    REQUIRE(invalid.status == EditorStatus::Rejected);
+    REQUIRE(invalid.mesh == EditorValue());
 }
 }  // namespace test_editor_map_document
 

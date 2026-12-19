@@ -16,6 +16,7 @@
 #include "zeroerr/unittest.h"
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <utility>
 #include <vector>
@@ -149,6 +150,27 @@ TEST_CASE("schema.registry.versionConflictRemovalAndInvalidDefinitionContract") 
                    .ok());
         CHECK(!SchemaRegistry::registerFromJsonVersioned(R"({"id":"bad","version":1,"schemaVersion":2})").ok());
         CHECK_EQ(SchemaRegistry::count(), 0);
+    };
+    SUB_CASE("recursive arrays are rejected and shared nonrecursive nodes are accepted") {
+        SchemaRegistry::clear();
+        auto schema                      = definition(1);
+        auto item                        = std::make_shared<eve::schema::SchemaNode>();
+        item->type                       = ValueType::Array;
+        item->itemSchema                 = item;
+        schema.fields.front().type       = ValueType::Array;
+        schema.fields.front().itemSchema = item;
+        const auto result                = SchemaRegistry::registerVersioned(schema);
+        item->itemSchema.reset();
+        REQUIRE(!result.ok());
+        REQUIRE(result.error() != nullptr);
+        REQUIRE(result.error()->message().find("inline schema cycle") != std::string::npos);
+        REQUIRE(SchemaRegistry::find(schema.id) == nullptr);
+
+        item->type = ValueType::Integer;
+        auto other = schema.fields.front();
+        other.name = "other";
+        schema.fields.push_back(std::move(other));
+        REQUIRE(registered(SchemaRegistry::registerVersioned(schema)));
     };
 }
 

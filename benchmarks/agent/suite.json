@@ -1,7 +1,7 @@
 {
   "schema": "eve.agent-benchmark-suite/v1",
   "id": "evengine-agent-core",
-  "version": 1,
+  "version": 2,
   "fixture": "examples/ai-game",
   "seeds": [
     17,
@@ -86,7 +86,7 @@
     }
   ],
   "inputTextSha256": {
-    "examples/ai-game/main.nut": "1dd97066eb078731ae3a9cbf3a02b159bfbdf475c1e4ff84e45a2ffee1ce365d",
+    "examples/ai-game/main.nut": "f8e81cdc6249938dbe2adaff86ee77546b723c6f3bbe79786f1eeaf5093b0bc5",
     "examples/ai-game/config.nut": "9657a6806e2dc14ecad0c1fe5a14f5fef8deb2336cb3ad66875e4ca97218140b",
     "examples/ai-game/game.agent.json": "f97714078cc0ce0ce4703f2020d96f4669b7a82788d7546a38b70ad8c42c441b",
     ".cursor/skills/evescript/SKILL.md": "653c1342a84ab3f99e7a42ed253fa4b694ae083b43369b87ddbc79f9000de677"

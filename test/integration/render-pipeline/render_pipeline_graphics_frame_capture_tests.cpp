@@ -16,14 +16,50 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cstring>
+#include <memory>
 #include <thread>
+#include "common/Capability.h"
 #include "common/FrameCaptureImage.h"
+#include "common/RenderCapture.h"
+#include "common/b64.h"
 #include "graphics/Graphics.h"
 #include "graphics/PbrSurface.h"
 #include "graphics/Shadow.h"
 #include "window/Window.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
+
+TEST_CASE("graphics.frameCapture.pngDataUrlContainsThePresentedImage") {
+    auto*                       window = eve::window::Window::create();
+    auto*                       gfx    = eve::graphics::Graphics::create();
+    eve::window::WindowSettings settings;
+    settings.width  = 48;
+    settings.height = 32;
+    REQUIRE(window->setWindowSettings(settings));
+    auto* capture = eve::cap::query<eve::IRenderCapture>();
+    REQUIRE(capture != nullptr);
+    capture->setReadbackEnabled(true);
+    for (int frame = 0; frame < 3; ++frame) {
+        gfx->clear(eve::graphics::Color(0.2f, 0.4f, 0.8f, 1.f), std::nullopt, std::nullopt);
+        gfx->present();
+    }
+    const auto        url    = capture->capturePngDataUrl();
+    const std::string prefix = "data:image/png;base64,";
+    REQUIRE(url.starts_with(prefix));
+    std::size_t                   size = 0;
+    const std::unique_ptr<char[]> png(eve::b64_decode(url.data() + prefix.size(), url.size() - prefix.size(), size));
+    REQUIRE(size >= 24);
+    const unsigned char signature[]{137, 80, 78, 71, 13, 10, 26, 10};
+    REQUIRE(std::memcmp(png.get(), signature, sizeof(signature)) == 0);
+    const auto dimension = [&](std::size_t offset) {
+        std::uint32_t value = 0;
+        for (std::size_t i = 0; i < 4; ++i) value = (value << 8) | static_cast<unsigned char>(png[offset + i]);
+        return value;
+    };
+    REQUIRE_EQ(dimension(16), static_cast<std::uint32_t>(gfx->getPixelWidth()));
+    REQUIRE_EQ(dimension(20), static_cast<std::uint32_t>(gfx->getPixelHeight()));
+}
 
 TEST_CASE("graphics.frameCapture.sameFrameNativeAttachmentsAndFrozenSnapshots") {
     auto*                       window = eve::window::Window::create();

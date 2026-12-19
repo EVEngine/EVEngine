@@ -22,8 +22,8 @@ make run/<platform>-debug GAME=examples/pcg-thunder-strike
 
 - `eve.ThunderStrikeSettings`：`intensity = 2.5`、`radius = 420.0`、`volume = 0.8`、
   `audioClipCount = 4`；
-- `eve.triggerThunderStrike(state, settings, 0.0, 0.0, -8.0, 20260912)` 必须
-  `assert(strike.ok)`；落点与半径写进 `eve.Light3D`（点光源，颜色 0.40/0.58/1.0，强度 2.5）；
+- 脚本检查 `eve.triggerThunderStrike(state, settings, 0.0, 0.0, -8.0, 20260912)`
+  返回的结果，再把落点与半径写入 `eve.Light3D`（点光源，颜色 0.40/0.58/1.0，强度 2.5）；
 - `eve.Weather` 预置 `"storm"`、强度 0.72，并调用 `strike()`；
 - 每帧 `advanceThunderStrike(state, dt)`，光源 `setEnabled(state.playing)`、强度跟随
   `state.intensity`。

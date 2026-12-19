@@ -121,4 +121,17 @@ TEST_CASE("physics.backend.restore installs valid metadata and preserves state o
     invalid.simulatedSeconds += 1.0;
     CHECK(!restored->restoreObservation(invalid).ok());
     expectUnchanged(beforeFailure, restored->observation());
+
+    SimulationObservation empty;
+    invalid                   = empty;
+    invalid.simulatedDuration = at(0).delta;
+    invalid.simulatedSeconds  = invalid.simulatedDuration.seconds();
+    REQUIRE(!restored->restoreObservation(invalid).ok());
+    expectUnchanged(beforeFailure, restored->observation());
+
+    REQUIRE(source->restoreObservation(empty).ok());
+    REQUIRE(source->step(at(1, 0), SimulationSettings{}).ok());
+    const auto zeroDeltaStep = source->observation();
+    REQUIRE(restored->restoreObservation(zeroDeltaStep).ok());
+    expectUnchanged(zeroDeltaStep, restored->observation());
 }

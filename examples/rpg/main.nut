@@ -66,17 +66,6 @@ function logLine(text) {
         battleLog.remove(0);
 }
 
-// 部分构建的脚本绑定不含 isCastingSkill / getCastProgress（ECS 实体反射差异），
-// 用 feature-detect 兜底，保证示例在任意构建下都能运行。
-function actorCasting(actor) {
-    return actor != null && ("isCastingSkill" in actor) && actor.isCastingSkill();
-}
-
-function actorCastProgress(actor) {
-    if (actor == null || !("getCastProgress" in actor)) return 0.0;
-    return actor.getCastProgress();
-}
-
 // ---------------------------------------------------------------------------
 // 数据驱动内容：效果 / 技能定义。注册接口是幂等的（按 id 覆盖），软重载时
 // 重复调用也没问题，方便边跑边改数值。
@@ -170,10 +159,6 @@ function applyDamage(target, isPlayerTarget, dmg) {
 // ---------------------------------------------------------------------------
 // 玩家输入：边沿检测（仅在“刚按下”那一帧触发），避免长按重复施法。
 // ---------------------------------------------------------------------------
-function keyPressed(key) {
-    return key_just_pressed(key);
-}
-
 function tryPlayerSkill(skillId, target, label) {
     if (player.canCastSkill(skillId)) {
         player.beginCastSkill(skillId, target);
@@ -188,7 +173,7 @@ function tryPlayerSkill(skillId, target, label) {
 // 敌人 AI：简单的冷却+概率决策，学到的两个技能都靠 SkillSystem 管理冷却/读条。
 // ---------------------------------------------------------------------------
 function updateEnemyAI() {
-    if (actorCasting(enemy)) return;
+    if (enemy.isCastingSkill()) return;
     if (enemy.canCastSkill("enemy.roar") && randf(0.0, 1.0) < 0.35) {
         enemy.beginCastSkill("enemy.roar", player);
         return;
@@ -354,7 +339,7 @@ function refreshHud() {
     ui.setText("sttext", "耐力 " + roundi(st) + "/" + roundi(PLAYER_MAX_STAMINA));
     ui.setText("pstatus", statusLines(player));
 
-    local hint1 = actorCasting(player) ? format("读条中 %.0f%%", actorCastProgress(player) * 100.0) : "";
+    local hint1 = player.isCastingSkill() ? format("读条中 %.0f%%", player.getCastProgress() * 100.0) : "";
     ui.setText("s1", "[1] 普通攻击" + (player.getSkillCooldown("player.strike") > 0.0 ? format(" (CD %.1fs)", player.getSkillCooldown("player.strike")) : ""));
     ui.setText("s2", "[2] 火球术 (MP15)" + (player.getSkillCooldown("player.fireball") > 0.0 ? format(" (CD %.1fs)", player.getSkillCooldown("player.fireball")) : "") + (hint1 != "" ? "  " + hint1 : ""));
     ui.setText("s3", "[3] 力量姿态 (耐力10)" + (player.getSkillCooldown("player.power_stance") > 0.0 ? format(" (CD %.1fs)", player.getSkillCooldown("player.power_stance")) : ""));
@@ -435,17 +420,17 @@ eve_update = function(dt) {
     if (hitFlash.enemy > 0.0) hitFlash.enemy -= dt;
 
     if (!gameOver) {
-        if (keyPressed("1")) tryPlayerSkill("player.strike", enemy, "普通攻击");
-        if (keyPressed("2")) tryPlayerSkill("player.fireball", enemy, "火球术");
-        if (keyPressed("3")) tryPlayerSkill("player.power_stance", null, "力量姿态");
-        if (keyPressed("4")) tryPlayerSkill("player.potion", null, "治疗药水");
+        if (key_just_pressed("1")) tryPlayerSkill("player.strike", enemy, "普通攻击");
+        if (key_just_pressed("2")) tryPlayerSkill("player.fireball", enemy, "火球术");
+        if (key_just_pressed("3")) tryPlayerSkill("player.power_stance", null, "力量姿态");
+        if (key_just_pressed("4")) tryPlayerSkill("player.potion", null, "治疗药水");
 
         updateEnemyAI();
 
         rpg.update(dt);
         processEvents();
         checkOutcomes();
-    } else if (keyPressed("R")) {
+    } else if (key_just_pressed("R")) {
         startNewGame();
     }
 
@@ -464,8 +449,8 @@ eve_render = function() {
     local pf = hitFlash.player > 0.0 ? 0.6 : 0.0;
     gfx.drawSolidRect(px - 30.0, py, 60.0, 90.0, 0.25 + pf, 0.45 + pf, 0.8 + pf, 1.0);
     gfx.drawSolidRect(px - 16.0, py - 34.0, 32.0, 32.0, 0.35 + pf, 0.55 + pf, 0.85 + pf, 1.0);
-    if (actorCasting(player)) {
-        local prog = actorCastProgress(player);
+    if (player.isCastingSkill()) {
+        local prog = player.getCastProgress();
         gfx.drawSolidRect(px - 30.0, py - 46.0, 60.0, 6.0, 0.2, 0.2, 0.25, 1.0);
         gfx.drawSolidRect(px - 30.0, py - 46.0, 60.0 * prog, 6.0, 0.95, 0.75, 0.25, 1.0);
     }
@@ -479,9 +464,9 @@ eve_render = function() {
     gfx.drawSolidRect(ex - esize * 0.5, ey, esize, esize, 0.75 + ef, 0.25 + ef, 0.2 + ef, 1.0);
     gfx.drawSolidRect(ex - esize * 0.22, ey + esize * 0.25, esize * 0.14, esize * 0.14, 1.0, 1.0, 0.6, 1.0);
     gfx.drawSolidRect(ex + esize * 0.08, ey + esize * 0.25, esize * 0.14, esize * 0.14, 1.0, 1.0, 0.6, 1.0);
-    if (actorCasting(enemy)) {
+    if (enemy.isCastingSkill()) {
         gfx.drawSolidRect(ex - esize * 0.5, ey - 12.0, esize, 6.0, 0.2, 0.2, 0.25, 1.0);
-        gfx.drawSolidRect(ex - esize * 0.5, ey - 12.0, esize * actorCastProgress(enemy), 6.0, 0.9, 0.35, 0.35, 1.0);
+        gfx.drawSolidRect(ex - esize * 0.5, ey - 12.0, esize * enemy.getCastProgress(), 6.0, 0.9, 0.35, 0.35, 1.0);
     }
 
     ui.beginFrameAndRender();

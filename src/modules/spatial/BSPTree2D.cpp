@@ -83,22 +83,8 @@ bool BSPTree2D::insertInto(Node &node, int id, const AABB2 &bounds) {
         return true;
     }
 
-    // Fully on one side of the split plane?
-    if (node.axis == 0) {
-        if (bounds.maxX <= node.split && node.left) {
-            return insertInto(*node.left, id, bounds);
-        }
-        if (bounds.minX >= node.split && node.right) {
-            return insertInto(*node.right, id, bounds);
-        }
-    } else {
-        if (bounds.maxY <= node.split && node.left) {
-            return insertInto(*node.left, id, bounds);
-        }
-        if (bounds.minY >= node.split && node.right) {
-            return insertInto(*node.right, id, bounds);
-        }
-    }
+    if (node.left->bounds.containsAABB(bounds)) return insertInto(*node.left, id, bounds);
+    if (node.right->bounds.containsAABB(bounds)) return insertInto(*node.right, id, bounds);
     node.itemIds.push_back(id);
     return true;
 }
@@ -127,31 +113,23 @@ void BSPTree2D::split(Node &node) {
     for (int id : node.itemIds) {
         auto it = items_.find(id);
         if (it == items_.end()) continue;
-        const AABB2 &b = it->second;
-        if (node.axis == 0) {
-            if (b.maxX <= node.split) {
-                node.left->itemIds.push_back(id);
-            } else if (b.minX >= node.split) {
-                node.right->itemIds.push_back(id);
-            } else {
-                remain.push_back(id);
-            }
+        if (node.left->bounds.containsAABB(it->second)) {
+            node.left->itemIds.push_back(id);
+        } else if (node.right->bounds.containsAABB(it->second)) {
+            node.right->itemIds.push_back(id);
         } else {
-            if (b.maxY <= node.split) {
-                node.left->itemIds.push_back(id);
-            } else if (b.minY >= node.split) {
-                node.right->itemIds.push_back(id);
-            } else {
-                remain.push_back(id);
-            }
+            remain.push_back(id);
         }
     }
     node.itemIds.swap(remain);
 }
 
 void BSPTree2D::collect(Node &node, const AABB2 *rect, float cx, float cy, float radius, bool useCircle) {
-    if (rect && !node.bounds.intersectsAABB(*rect)) return;
-    if (useCircle && !node.bounds.intersectsCircle(cx, cy, radius)) return;
+    const bool intersects = rect        ? node.bounds.intersectsAABB(*rect)
+                            : useCircle ? node.bounds.intersectsCircle(cx, cy, radius)
+                                        : node.bounds.containsPoint(cx, cy);
+    // Root-held items may extend beyond the domain used to prune all children.
+    if (!intersects && node.depth != 0) return;
 
     for (int id : node.itemIds) {
         auto it = items_.find(id);
@@ -168,7 +146,7 @@ void BSPTree2D::collect(Node &node, const AABB2 *rect, float cx, float cy, float
         if (hit) results_.addUnique(id);
     }
 
-    if (!node.isLeaf()) {
+    if (intersects && !node.isLeaf()) {
         if (node.left) collect(*node.left, rect, cx, cy, radius, useCircle);
         if (node.right) collect(*node.right, rect, cx, cy, radius, useCircle);
     }
@@ -279,24 +257,8 @@ bool BSPTree3D::insertInto(Node &node, int id, const AABB3 &bounds) {
         return true;
     }
 
-    float bMin = 0.f, bMax = 0.f;
-    if (node.axis == 0) {
-        bMin = bounds.minX;
-        bMax = bounds.maxX;
-    } else if (node.axis == 1) {
-        bMin = bounds.minY;
-        bMax = bounds.maxY;
-    } else {
-        bMin = bounds.minZ;
-        bMax = bounds.maxZ;
-    }
-
-    if (bMax <= node.split && node.left) {
-        return insertInto(*node.left, id, bounds);
-    }
-    if (bMin >= node.split && node.right) {
-        return insertInto(*node.right, id, bounds);
-    }
+    if (node.left->bounds.containsAABB(bounds)) return insertInto(*node.left, id, bounds);
+    if (node.right->bounds.containsAABB(bounds)) return insertInto(*node.right, id, bounds);
     node.itemIds.push_back(id);
     return true;
 }
@@ -335,21 +297,9 @@ void BSPTree3D::split(Node &node) {
     for (int id : node.itemIds) {
         auto it = items_.find(id);
         if (it == items_.end()) continue;
-        const AABB3 &ib   = it->second;
-        float        iMin = 0.f, iMax = 0.f;
-        if (node.axis == 0) {
-            iMin = ib.minX;
-            iMax = ib.maxX;
-        } else if (node.axis == 1) {
-            iMin = ib.minY;
-            iMax = ib.maxY;
-        } else {
-            iMin = ib.minZ;
-            iMax = ib.maxZ;
-        }
-        if (iMax <= node.split) {
+        if (node.left->bounds.containsAABB(it->second)) {
             node.left->itemIds.push_back(id);
-        } else if (iMin >= node.split) {
+        } else if (node.right->bounds.containsAABB(it->second)) {
             node.right->itemIds.push_back(id);
         } else {
             remain.push_back(id);
@@ -359,8 +309,11 @@ void BSPTree3D::split(Node &node) {
 }
 
 void BSPTree3D::collect(Node &node, const AABB3 *box, float cx, float cy, float cz, float radius, bool useSphere) {
-    if (box && !node.bounds.intersectsAABB(*box)) return;
-    if (useSphere && !node.bounds.intersectsSphere(cx, cy, cz, radius)) return;
+    const bool intersects = box         ? node.bounds.intersectsAABB(*box)
+                            : useSphere ? node.bounds.intersectsSphere(cx, cy, cz, radius)
+                                        : node.bounds.containsPoint(cx, cy, cz);
+    // Root-held items may extend beyond the domain used to prune all children.
+    if (!intersects && node.depth != 0) return;
 
     for (int id : node.itemIds) {
         auto it = items_.find(id);
@@ -377,7 +330,7 @@ void BSPTree3D::collect(Node &node, const AABB3 *box, float cx, float cy, float 
         if (hit) results_.addUnique(id);
     }
 
-    if (!node.isLeaf()) {
+    if (intersects && !node.isLeaf()) {
         if (node.left) collect(*node.left, box, cx, cy, cz, radius, useSphere);
         if (node.right) collect(*node.right, box, cx, cy, cz, radius, useSphere);
     }

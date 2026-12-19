@@ -21,7 +21,6 @@ persist paletteIndex = 0
 persist gold = 0
 persist wood = 0
 persist logLines = []
-persist prevKeys = {}
 persist prevMouse = { left = false, right = false }
 persist uiBuilt = false
 persist mapOriginX = 24.0
@@ -44,10 +43,6 @@ function pushLog(text) {
         logLines.remove(0);
 }
 
-function keyPressed(name) {
-    return key_just_pressed(name);
-}
-
 // 鼠标按键编号：1 = 左键，2 = 右键（与 engine mouse::isDown 一致）。
 function mousePressed(button) {
     local down = mouse.isDown(button);
@@ -64,7 +59,7 @@ function mousePressed(button) {
 }
 
 function registerBuildings() {
-    bld.registerBuildingsFromJson(@"[
+    local count = bld.registerBuildingsFromJson(@"[
       {""id"":""road"",""displayName"":""石板路"",""category"":""infra"",
        ""footprintW"":1,""footprintH"":1,""tags"":[""road""],""requireTerrain"":[1],""cost"":{""gold"":2}},
       {""id"":""house.wood"",""displayName"":""石屋"",""category"":""housing"",
@@ -84,6 +79,7 @@ function registerBuildings() {
        ""footprintMask"":[1,1,1,0],""requireTerrain"":[1],
        ""cost"":{""gold"":18,""wood"":24}}
     ]");
+    if (count != 5) throw "Could not register the town palette";
 }
 
 function paintTerrain() {
@@ -189,11 +185,6 @@ function mouseOnMap() {
            my < mapOriginY + gridH * cellPx;
 }
 
-function tryPlace() {
-    updateGhostFromMouse();
-    tryPlaceGhost();
-}
-
 function tryPlaceGhost() {
     local id = currentBuildingId();
     local afford = canAfford(id);
@@ -248,7 +239,6 @@ function footprintCells(buildingId, ox, oy, rot, sink) {
     // 与引擎 cardinal 旋转约定一致，便于绘制鬼影（不依赖私有 API）
     local w = bld.getBuildingFootprintW(buildingId);
     local h = bld.getBuildingFootprintH(buildingId);
-    local mask = null;
     // barn.l 已知掩码；其它视为实心。旋转后枚举局部格。
     local q = ((rot / 90.0 + 0.5).tointeger()) % 4;
     if (q < 0) q += 4;
@@ -373,7 +363,7 @@ eve_reload <- function() {
 eve_update = function(dt) {
     if (world == null || ghost == null) return;
     waterTime += dt;
-    if (keyPressed("t")) showGrid = !showGrid;
+    if (key_just_pressed("t")) showGrid = !showGrid;
 
     local clicked = ui.consumeClick();
     while (clicked != "") {
@@ -389,29 +379,25 @@ eve_update = function(dt) {
             pushLog("旋转 → " + ghost.getRotationDeg().tointeger() + "°");
         } else if (clicked == "hud/reset") {
             resetTown();
-        } else {
-            for (local y = 0; y < gridH; y += 1)
-                for (local x = 0; x < gridW; x += 1)
-                    if (clicked == "map-input/cell-" + x + "-" + y)
-                        tryPlaceCell(x, y);
+        } else if (clicked.find("map-input/cell-") == 0) {
+            local cell = clicked.slice("map-input/cell-".len());
+            local separator = cell.find("-");
+            tryPlaceCell(cell.slice(0, separator).tointeger(), cell.slice(separator + 1).tointeger());
         }
         clicked = ui.consumeClick();
     }
 
-    if (keyPressed("1")) selectPalette(0);
-    if (keyPressed("2")) selectPalette(1);
-    if (keyPressed("3")) selectPalette(2);
-    if (keyPressed("4")) selectPalette(3);
-    if (keyPressed("5")) selectPalette(4);
+    for (local i = 0; i < palette.len(); ++i)
+        if (key_just_pressed((i + 1).tostring())) selectPalette(i);
 
-    if (keyPressed("r") || keyPressed("R")) {
+    if (key_just_pressed("r")) {
         ghost.rotateBy(90.0);
         hiddenGhostCellX = -999;
         hiddenGhostCellY = -999;
         pushLog("旋转 → " + ghost.getRotationDeg().tointeger() + "°");
     }
 
-    if (keyPressed("space") || keyPressed("Space")) {
+    if (key_just_pressed("space")) {
         resetTown();
         refreshHud();
         return;
@@ -424,7 +410,7 @@ eve_update = function(dt) {
     // player interaction on the mouse path, bounded to the map so sidebar
     // clicks cannot place buildings behind the panel.
     if (mousePressed(1) && mouseOnMap())
-        tryPlace();
+        tryPlaceGhost();
     if (mousePressed(2) && mouseOnMap())
         tryRemove();
 

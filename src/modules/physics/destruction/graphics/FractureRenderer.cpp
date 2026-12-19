@@ -3,6 +3,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/quaternion.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <utility>
 #include "common/Assert.h"
 #include "common/Exception.h"
 #include "graphics/Color.h"
@@ -34,6 +35,7 @@ void GeometryCollectionRenderer::releaseFragmentMeshes(graphics::Graphics* graph
             }
     fragmentBatches_ = {};
     preparedGeometry_.reset();
+    preparedGroups_.clear();
     poseScratch_.clear();
     boneMatrices_.clear();
 }
@@ -45,30 +47,43 @@ eve::Result<void> GeometryCollectionRenderer::prepareAnimation(const CollapseAni
         if (!pose) return eve::Result<void>::failure(pose.status());
         groups.push_back(pose.value().clusterId);
     }
-    return prepareGeometry(animation.fragmentGeometry(), graphics, groups);
+    return prepareGeometry(animation.fragmentGeometry(), graphics, std::move(groups));
 }
 eve::Result<void> GeometryCollectionRenderer::prepareInstance(graphics::Graphics* graphics) {
-    if (!instance_)
+    const auto* instance = getInstance();
+    if (!instance)
         return eve::Result<void>::failure(
-            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "no instance to prepare", "instance"));
+            eve::Diagnostic::error(instance_ ? eve::DiagnosticCode::StaleHandle : eve::DiagnosticCode::InvalidArgument,
+                                   "no live instance to prepare", "instance"));
     std::vector<int> groups;
-    for (int bone = 0; bone < instance_->boneCount(); ++bone) {
-        auto pose = instance_->bonePresentation(bone);
+    for (int bone = 0; bone < instance->boneCount(); ++bone) {
+        auto pose = instance->bonePresentation(bone);
         if (!pose) return eve::Result<void>::failure(pose.status());
         groups.push_back(pose.value().clusterId);
     }
-    return prepareGeometry(instance_->fragmentGeometry(), graphics, groups);
+    return prepareGeometry(instance->fragmentGeometry(), graphics, std::move(groups));
 }
 eve::Result<void> GeometryCollectionRenderer::prepareGeometry(std::shared_ptr<const FractureGeometry> geometry,
-                                                              graphics::Graphics*                     graphics,
-                                                              const std::vector<int>&                 groups) {
+                                                              graphics::Graphics* graphics, std::vector<int> groups) {
     if (!graphics)
         return eve::Result<void>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "graphics required", "graphics"));
-    if (preparedGeometry_ == geometry && meshOwner_ == graphics) return eve::Result<void>::success();
     if (geometry && groups.size() != geometry->fragments.size())
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "one structural group per fragment required", "groups"));
+    if (!geometry) groups.clear();
+    if (preparedGeometry_ == geometry && meshOwner_ == graphics && preparedGroups_ == groups)
+        return eve::Result<void>::success();
+    if (submitted_)
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::Conflict, "render the queued frame before replacing fragment meshes", "geometry"));
+    const bool   switchOwner = meshOwner_ != graphics;
+    Subscription nextObservation;
+    if (switchOwner) {
+        auto observed = observeMeshOwner(*graphics);
+        if (!observed) return eve::Result<void>::failure(observed.status());
+        nextObservation = std::move(observed).takeValue();
+    }
     std::vector<FragmentBatch>                  candidate;
     std::map<std::pair<int, bool>, std::size_t> batches;
     auto                                        cleanup = [&] {
@@ -102,7 +117,8 @@ eve::Result<void> GeometryCollectionRenderer::prepareGeometry(std::shared_ptr<co
                         auto id   = f.indices[t * 3 + static_cast<std::size_t>(k)];
                         points[k] = {f.positions[3 * id], f.positions[3 * id + 1], f.positions[3 * id + 2]};
                     }
-                    const auto n = glm::normalize(glm::cross(points[1] - points[0], points[2] - points[0]));
+                    const auto n = glm::vec3(glm::normalize(glm::cross(glm::dvec3(points[1]) - glm::dvec3(points[0]),
+                                                                       glm::dvec3(points[2]) - glm::dvec3(points[0]))));
                     for (auto p : points) {
                         batch.indices.push_back(static_cast<std::uint32_t>(batch.restPositions.size() / 3));
                         batch.bones.push_back(static_cast<std::uint32_t>(bone));
@@ -123,6 +139,11 @@ eve::Result<void> GeometryCollectionRenderer::prepareGeometry(std::shared_ptr<co
                 cleanup();
                 return eve::Result<void>::failure(eve::Diagnostic::error(
                     eve::DiagnosticCode::Failed, "fragment batch allocation failed", "geometry"));
+            }
+            auto bounds = batch.mesh->localBounds();
+            if (!bounds) {
+                cleanup();
+                return eve::Result<void>::failure(bounds.status());
             }
         }
     } catch (const std::exception& error) {
@@ -177,12 +198,16 @@ eve::Result<void> GeometryCollectionRenderer::prepareGeometry(std::shared_ptr<co
     }
     forwardToken_ = token;
     shadowToken_  = shadowToken;
-    if (meshOwner_ != graphics)
+    if (switchOwner) {
         releaseOwnedMeshes(meshOwner_);
-    else
+        meshOwner_           = graphics;
+        meshOwnerRetirement_ = std::move(nextObservation);
+    } else {
         releaseFragmentMeshes(graphics);
-    meshOwner_        = graphics;
+    }
+    submitted_        = false;
     preparedGeometry_ = std::move(geometry);
+    preparedGroups_   = std::move(groups);
     fragmentBatches_  = std::move(candidate);
     poseScratch_      = std::move(poses);
     boneMatrices_     = std::move(matrices);
@@ -251,9 +276,18 @@ eve::Result<void> GeometryCollectionRenderer::updateGeometry(graphics::Graphics&
                                                                  "prepared pose count mismatch", "geometry"));
     for (std::size_t i = 0; i < poseScratch_.size(); ++i) {
         const auto&     b = poseScratch_[i];
-        const glm::quat q(b.rotW, b.rotX, b.rotY, b.rotZ);
-        const auto      m =
-            glm::translate(glm::mat4(1.f), glm::vec3(b.worldX, b.worldY, b.worldZ)) * glm::mat4_cast(glm::normalize(q));
+        if (b.clusterId != preparedGroups_[i])
+            return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::PreconditionViolation,
+                                                                     "prepare meshes for the sampled structural groups",
+                                                                     "groups"));
+        const glm::dquat q(b.rotW, b.rotX, b.rotY, b.rotZ);
+        const double     lengthSquared = glm::dot(q, q);
+        if (!std::isfinite(lengthSquared) || lengthSquared <= 0.0 || !std::isfinite(b.worldX) ||
+            !std::isfinite(b.worldY) || !std::isfinite(b.worldZ))
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvalidArgument, "fragment pose must be finite with nonzero rotation", "pose"));
+        const auto m = glm::translate(glm::mat4(1.f), glm::vec3(b.worldX, b.worldY, b.worldZ)) *
+                       glm::mat4_cast(glm::quat(glm::normalize(q)));
         std::copy_n(glm::value_ptr(m), 16, boneMatrices_[i].data());
     }
     for (auto& batch : fragmentBatches_) {
@@ -268,13 +302,26 @@ eve::Result<void> GeometryCollectionRenderer::updateGeometry(graphics::Graphics&
             for (std::size_t axis = 0; axis < 3; ++axis) {
                 batch.positions[offset + axis] = m[axis] * x + m[4 + axis] * y + m[8 + axis] * z + m[12 + axis];
                 batch.normals[offset + axis]   = m[axis] * nx + m[4 + axis] * ny + m[8 + axis] * nz;
+                if (!std::isfinite(batch.positions[offset + axis]) || !std::isfinite(batch.normals[offset + axis]))
+                    return eve::Result<void>::failure(
+                        eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                               "transformed fragment vertices exceed float range", "geometry"));
             }
         }
-        if (!graphics.updateMeshVertices(batch.mesh, batch.positions.data(), batch.normals.data(), batch.uv.data(),
-                                         static_cast<int>(batch.positions.size() / 3), batch.indices.data(),
-                                         static_cast<int>(batch.indices.size())))
-            return eve::Result<void>::failure(
-                eve::Diagnostic::error(eve::DiagnosticCode::Failed, "fragment batch upload failed", "geometry"));
+    }
+    try {
+        for (auto& batch : fragmentBatches_) {
+            if (!graphics.updateMeshVertices(batch.mesh, batch.positions.data(), batch.normals.data(), batch.uv.data(),
+                                             static_cast<int>(batch.positions.size() / 3), batch.indices.data(),
+                                             static_cast<int>(batch.indices.size())))
+                return eve::Result<void>::failure(
+                    eve::Diagnostic::error(eve::DiagnosticCode::Failed, "fragment batch upload failed", "geometry"));
+            auto bounds = batch.mesh->localBounds();
+            if (!bounds) return eve::Result<void>::failure(bounds.status());
+        }
+    } catch (const std::exception& error) {
+        return eve::Result<void>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::Failed, error.what(), "geometry"));
     }
     return eve::Result<void>::success();
 }

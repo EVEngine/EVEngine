@@ -49,8 +49,12 @@ public:
     /** @brief Compatibility-only boolean projection of redoAction(). */
     bool redo();
 
-    /** @brief Apply last undone/redone tile group to buffer (no-op for opaque actions). */
-    /** @brief Apply the latest tile action with a structured failure result. */
+    /**
+     * @brief Replay the last undone or redone tile group, in reverse or forward order respectively.
+     * @param buffer Borrowed tile buffer, mutated synchronously on the caller's thread.
+     * @return Applied, or a failure leaving the buffer unchanged if the action is missing, opaque, or out of bounds.
+     * @cost Linear in the group's recorded changes.
+     */
     [[nodiscard]] editing::Result<void> applyLastToBufferChecked(TileBuffer& buffer);
     /** @brief Compatibility-only nullable pointer projection of applyLastToBufferChecked(). */
     bool applyLastToBuffer(TileBuffer *buffer);

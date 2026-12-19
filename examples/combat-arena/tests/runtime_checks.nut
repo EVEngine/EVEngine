@@ -15,7 +15,9 @@ checkArena(activateArenaSkill(0),"light admitted");
 local paid=arenaStats.getBase("Attribute.Energy",0.0);
 checkArena(!activateArenaSkill(1) && arenaStats.getBase("Attribute.Energy",0.0)==paid,"exclusive group rejection costs no energy");
 cancelArenaAbility();eve_update(0.01);
-checkArena(arenaHitCount==0 && arenaAbilities.findAction(arenaLastExecution).value.phase=="cancelled" && arenaAbilities.advanceAbilities(tick,0.0).value.activeCount==0,"cancel windup prevents damage and marks execution terminal");
+local cancelledAction=requireArena(arenaAbilities.findAction(arenaLastExecution),"Read cancelled fixture action");
+local afterCancel=requireArena(arenaAbilities.advanceAbilities(tick+1,0.0),"Inspect next fixture tick after cancellation");
+checkArena(arenaHitCount==0 && cancelledAction.phase=="cancelled" && afterCancel.activeCount==0,"cancel windup prevents damage and marks execution terminal");
 checkArena(arenaStats.getBase("Attribute.Energy",0.0)<86.0,"cancel does not refund admitted cost");
 
 startArenaCheck();
@@ -52,9 +54,9 @@ startArenaCheck();
 for(local hit=0;hit<4;++hit) {
     checkArena(activateArenaSkill(0),"stacking attack admitted");eve_update(2.1);
 }
-checkArena(arenaHitCount==4 && abs(arenaEnemyState.health-144.8)<0.01,"damage uses accumulating native vulnerability attribute");
+checkArena(arenaHitCount==4 && fabs(arenaEnemyState.health-144.8)<0.01,"damage uses accumulating native vulnerability attribute");
 checkArena(arenaEffects.taggedCount(enemyId,"State.Exposed")==3 && arenaTargetStats.getModifierCount()==3,"independent effect stacks capped at three");
-checkArena(abs(arenaTargetStats.getFinal("Attribute.DamageTaken",1.0)-1.3)<0.01,"payload projects additive modifiers");
+checkArena(fabs(arenaTargetStats.getFinal("Attribute.DamageTaken",1.0)-1.3)<0.01,"payload projects additive modifiers");
 dispelArenaEffects();
 checkArena(arenaEffects.effectCount()==0 && arenaTargetStats.getModifierCount()==0,"dispel removes all effects and source modifiers");
 checkArena(arenaTargetStats.getFinal("Attribute.DamageTaken",1.0)==1.0,"dispel restores incoming damage baseline");
@@ -62,6 +64,6 @@ applyArenaExposed();applyArenaOverdrive();eve_update(12.1);
 checkArena(arenaEffects.effectCount()==0 && arenaStats.getModifierCount()==0 && arenaTargetStats.getModifierCount()==0,"lifecycle events clean both subjects on expiry");
 resetArena();
 for(local frame=0;frame<50;++frame) eve_update(0.1);
-checkArena(arenaHitCount==2 && abs(arenaEnemyState.health-140.48)<0.01,"automatic showcase composes buff and target vulnerability");
+checkArena(arenaHitCount==2 && fabs(arenaEnemyState.health-140.48)<0.01,"automatic showcase composes buff and target vulnerability");
 checkArena(arenaStats.getFinal("Attribute.Attack",0.0)==18.0 && arenaEffects.taggedCount(enemyId,"State.Exposed")==2,"automatic showcase exposes live native modifiers");
 print("ALL ARENA GAS API CHECKS PASSED\n");

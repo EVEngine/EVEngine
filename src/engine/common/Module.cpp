@@ -211,8 +211,6 @@ void ModuleManager::expose(ssq::VM& vm) {
     exposeVM(vm);
 }
 
-ssq::VM* ModuleManager::vm() { return inst().state_->active_vm_; }
-
 int ModuleManager::expose_pending() {
     Runtime* active = inst().state_->active_runtime_;
     if (!active)

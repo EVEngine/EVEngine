@@ -42,7 +42,10 @@
     ],
     "render-window": [
       "keyboard.keyScancodeRoundTrip",
-      "keyboard.textInput"
+      "keyboard.eventOwnerDestructionKeepsNewerSettings",
+      "keyboard.textInput",
+      "keyboard.textInputRejectsInvalidRectanglesBeforeChangingActivation",
+      "touch.eventsScaleCoordinatesAndRespectOwnerDestructionOrder"
     ],
     "script-binding": [
       "Scene.componentScheduling.scriptCoalescingAndFailureRecovery",
@@ -61,6 +64,9 @@
 #include "zeroerr/assert.h"
 
 #include <SDL2/SDL.h>
+#include <array>
+#include <limits>
+#include <memory>
 #include "mouse/Mouse.h"
 #include "platform_event/PlatformEvent.h"
 #include "zeroerr/unittest.h"
@@ -109,6 +115,7 @@ TEST_CASE("mouse.wheel snapshot accumulates precise flipped input and resets per
 #include <string>
 #include <vector>
 #include "common/Capability.h"
+#include "common/Exception.h"
 #include "common/Runtime.h"
 #include "common/SceneQuery.h"
 #include "ui/ScenePanel.h"
@@ -654,7 +661,10 @@ TEST_CASE("gameplay.control.squirrelFacadeUsesTheSharedJsonRouter") {
 // Contract section: keyboard cpp
 #include "PrivateTestScope.h"
 
+#include <type_traits>
 #include "keyboard/Keyboard.h"
+#include "keyboard/sdl/Keyboard.h"
+#include "platform_event/PlatformEventSink.h"
 #include "window/Window.h"
 // keyboard_cpp.cpp
 namespace test_keyboard_cpp {
@@ -705,6 +715,43 @@ TEST_CASE("keyboard.textInput") {
     CHECK(!kb->hasTextInput());
 }
 
+TEST_CASE("keyboard.textInputRejectsInvalidRectanglesBeforeChangingActivation") {
+    REQUIRE(ensureVideoWindow() != nullptr);
+    auto* kb = keyboard();
+    REQUIRE(kb != nullptr);
+    struct Restore {
+        eve::keyboard::Keyboard& keyboard;
+        bool                     enabled;
+        ~Restore() { keyboard.setTextInput(enabled); }
+    } restore{*kb, kb->hasTextInput()};
+    const double                               nan      = std::numeric_limits<double>::quiet_NaN();
+    const double                               infinity = std::numeric_limits<double>::infinity();
+    const double                               huge     = std::numeric_limits<double>::max();
+    const std::array<std::array<double, 4>, 8> invalid{{{nan, 0, 1, 1},
+                                                        {0, infinity, 1, 1},
+                                                        {0, 0, -1, 1},
+                                                        {0, 0, 1, -1},
+                                                        {huge, 0, 1, 1},
+                                                        {-huge, 0, 1, 1},
+                                                        {0, 0, huge, 1},
+                                                        {0, 0, 1, infinity}}};
+    for (const bool initial : {false, true}) {
+        kb->setTextInput(initial);
+        for (const auto& rect : invalid) {
+            bool rejected = false;
+            try {
+                kb->setTextInput(!initial, rect[0], rect[1], rect[2], rect[3]);
+            } catch (const eve::Exception&) {
+                rejected = true;
+            }
+            REQUIRE(rejected);
+            REQUIRE_EQ(kb->hasTextInput(), initial);
+        }
+    }
+    kb->setTextInput(false, 0.5, -0.5, 10.25, 20.75);
+    REQUIRE(!kb->hasTextInput());
+}
+
 TEST_CASE("keyboard.keyScancodeRoundTrip") {
     auto* win = ensureVideoWindow();
     if (win == nullptr) return;
@@ -724,6 +771,54 @@ TEST_CASE("keyboard.isDownUnknown") {
     REQUIRE(kb != nullptr);
     CHECK(!kb->isDown("NotARealKey"));
     CHECK(!kb->isScancodeDown("NotARealScancode"));
+    REQUIRE_EQ(kb->isDown("A"), kb->isDown(std::vector<std::string>{"A"}));
+    REQUIRE_EQ(kb->isScancodeDown("A"), kb->isScancodeDown(std::vector<std::string>{"A"}));
+    REQUIRE(!kb->isDown(std::vector<std::string>{}));
+    REQUIRE(!kb->isScancodeDown(std::vector<std::string>{}));
+}
+
+TEST_CASE("keyboard.eventOwnerDestructionKeepsNewerSettings") {
+    static_assert(!std::is_copy_constructible_v<eve::keyboard::sdl::Keyboard>);
+    REQUIRE(SDL_InitSubSystem(SDL_INIT_VIDEO) == 0);
+    struct VideoLease {
+        ~VideoLease() { SDL_QuitSubSystem(SDL_INIT_VIDEO); }
+    } externalVideo;
+    SDL_Event event{};
+    event.type                = SDL_KEYDOWN;
+    event.key.repeat          = 1;
+    event.key.keysym.sym      = SDLK_a;
+    event.key.keysym.scancode = SDL_SCANCODE_A;
+    const auto translated     = [&] {
+        std::unique_ptr<eve::platform_event::Message> message;
+        eve::cap::forEachUntil<eve::platform_event::IPlatformEventSink>(
+            [&](eve::platform_event::IPlatformEventSink* sink) {
+                message.reset(sink->translatePlatformEvent(&event));
+                return message != nullptr;
+            });
+        return message;
+    };
+    for (const bool olderFirst : {true, false}) {
+        std::unique_ptr<eve::keyboard::Keyboard> older(new eve::keyboard::sdl::Keyboard());
+        std::unique_ptr<eve::keyboard::Keyboard> newer(new eve::keyboard::sdl::Keyboard());
+        older->setKeyRepeat(true);
+        newer->setKeyRepeat(false);
+        REQUIRE(translated() == nullptr);
+        if (olderFirst) {
+            older.reset();
+            REQUIRE(translated() == nullptr);
+            newer->setKeyRepeat(true);
+            REQUIRE(translated() != nullptr);
+            newer.reset();
+        } else {
+            older->setKeyRepeat(false);
+            newer.reset();
+            REQUIRE(translated() != nullptr);
+            older.reset();
+        }
+        // An absent module leaves the existing unfiltered keyboard translation available.
+        REQUIRE(translated() != nullptr);
+        REQUIRE((SDL_WasInit(SDL_INIT_VIDEO) & SDL_INIT_VIDEO) != 0);
+    }
 }
 }  // namespace test_keyboard_cpp
 
@@ -736,6 +831,54 @@ TEST_CASE("keyboard.isDownUnknown") {
 // os.cpp
 namespace test_os {
 using namespace eve::os;
+
+TEST_CASE("os.timerOwnersBalanceSdlReferencesAndProviderDestruction") {
+    static_assert(!std::is_copy_constructible_v<OS>);
+    static_assert(!std::is_copy_constructible_v<eve::timer::Timer>);
+    struct RestoreProviders {
+        eve::IFramePacing*    pacing = eve::cap::query<eve::IFramePacing>();
+        eve::service::ITimer* timer  = eve::cap::query<eve::service::ITimer>();
+        eve::ITimeSource*     source = eve::cap::query<eve::ITimeSource>();
+        ~RestoreProviders() {
+            if (pacing) eve::cap::provide<eve::IFramePacing>(pacing);
+            if (timer) eve::cap::provide<eve::service::ITimer>(timer);
+            if (source) eve::cap::provide<eve::ITimeSource>(source);
+        }
+    } restoreProviders;
+    const Uint32 initialTimer = SDL_WasInit(SDL_INIT_TIMER);
+    for (const bool osFirst : {true, false}) {
+        REQUIRE(SDL_InitSubSystem(SDL_INIT_TIMER) == 0);
+        {
+            struct TimerLease {
+                ~TimerLease() { SDL_QuitSubSystem(SDL_INIT_TIMER); }
+            } externalTimer;
+            auto os    = std::make_unique<OS>();
+            auto timer = std::make_unique<eve::timer::Timer>();
+            REQUIRE(eve::cap::query<eve::IFramePacing>() == os.get());
+            REQUIRE(eve::cap::query<eve::ITimeSource>() == timer.get());
+            REQUIRE(eve::cap::query<eve::service::ITimer>() == timer.get());
+            if (osFirst) {
+                os.reset();
+                REQUIRE(eve::cap::query<eve::IFramePacing>() == nullptr);
+                REQUIRE(eve::cap::query<eve::ITimeSource>() == timer.get());
+                REQUIRE(timer->monotonicNow() >= eve::MonotonicTimestamp::zero());
+                timer.reset();
+            } else {
+                timer.reset();
+                REQUIRE(eve::cap::query<eve::ITimeSource>() == nullptr);
+                REQUIRE(eve::cap::query<eve::service::ITimer>() == nullptr);
+                REQUIRE(eve::cap::query<eve::IFramePacing>() == os.get());
+                os->sleepMilliseconds(0);
+                os.reset();
+            }
+            REQUIRE(eve::cap::query<eve::IFramePacing>() == nullptr);
+            REQUIRE(eve::cap::query<eve::ITimeSource>() == nullptr);
+            REQUIRE(eve::cap::query<eve::service::ITimer>() == nullptr);
+            REQUIRE((SDL_WasInit(SDL_INIT_TIMER) & SDL_INIT_TIMER) != 0);
+        }
+        REQUIRE_EQ(SDL_WasInit(SDL_INIT_TIMER), initialTimer);
+    }
+}
 
 TEST_CASE("os.module.basics") {
     auto* sys = OS::create();
@@ -758,7 +901,7 @@ TEST_CASE("os.cpuAndRam") {
 TEST_CASE("os.wallTimeAndSleep") {
     auto* sys = OS::create();
     float t0  = sys->getWallTime();
-    // float epoch seconds only have ~1s precision; just sanity-check magnitude.
+    // Float epoch seconds have coarse precision; just sanity-check magnitude.
     CHECK_GT(t0, 1.0e9f);
     // sleep must not throw / hang forever — measure with Timer (monotonic).
     auto* timer = eve::timer::Timer::create();
@@ -791,15 +934,13 @@ TEST_CASE("os.gpuBeforeInit") {
 
 TEST_CASE("os.clipboardRoundTrip") {
     auto* sys = OS::create();
-    // Clipboard may fail in headless CI; soft-check.
-    try {
-        sys->setClipboardText("eve-os-clipboard-test");
-        std::string got = sys->getClipboardText();
-        CHECK_EQ(got, std::string("eve-os-clipboard-test"));
-    } catch (...) {
-        // Accept failure when no clipboard provider is available.
-        CHECK(true);
+    if ((SDL_WasInit(SDL_INIT_VIDEO) & SDL_INIT_VIDEO) == 0) {
+        REQUIRE(sys->getClipboardText().empty());
+        CHECK_THROWS((sys->setClipboardText("eve-os-clipboard-test"), false));
+        return;
     }
+    sys->setClipboardText("eve-os-clipboard-test");
+    REQUIRE_EQ(sys->getClipboardText(), std::string("eve-os-clipboard-test"));
 }
 }  // namespace test_os
 
@@ -2026,15 +2167,168 @@ TEST_CASE("timer.simulationClockUsesInjectedFixedSteps") {
     CHECK(t->monotonicNow() >= eve::MonotonicTimestamp::zero());
     CHECK(t->wallClockNow().unixNanoseconds() != 0);
 }
+
+TEST_CASE("timer.sdlAdmissionFailurePreservesProvidersAndAllowsRetry") {
+    struct PreviousProvider final : eve::service::ITimer, eve::ITimeSource {
+        double                  elapsedSeconds() override { return 0.0; }
+        eve::MonotonicTimestamp monotonicNow() const override { return eve::MonotonicTimestamp::zero(); }
+        eve::WallClockTimestamp wallClockNow() const override { return {}; }
+    } previous;
+    struct SdlMemoryFunctions {
+        SDL_malloc_func  mallocFunction;
+        SDL_calloc_func  callocFunction;
+        SDL_realloc_func reallocFunction;
+        SDL_free_func    freeFunction;
+
+        SdlMemoryFunctions() {
+            SDL_GetMemoryFunctions(&mallocFunction, &callocFunction, &reallocFunction, &freeFunction);
+        }
+        ~SdlMemoryFunctions() { SDL_SetMemoryFunctions(mallocFunction, callocFunction, reallocFunction, freeFunction); }
+    };
+    REQUIRE_EQ(SDL_WasInit(SDL_INIT_TIMER), 0U);
+    // SDL allocates error storage on first use. Keep that path functional and
+    // fail only the first calloc, which allocates the timer subsystem mutex.
+    SDL_SetError("prepare timer failure injection");
+    SDL_ClearError();
+    static SDL_calloc_func   backingCalloc    = nullptr;
+    static thread_local bool rejectNextCalloc = false;
+    eve::cap::provide<eve::service::ITimer>(&previous);
+    eve::cap::provide<eve::ITimeSource>(&previous);
+    bool rejected = false;
+    {
+        SdlMemoryFunctions original;
+        backingCalloc    = original.callocFunction;
+        rejectNextCalloc = true;
+        REQUIRE_EQ(SDL_SetMemoryFunctions(
+                       original.mallocFunction,
+                       [](size_t count, size_t size) -> void* {
+                           if (rejectNextCalloc) {
+                               rejectNextCalloc = false;
+                               return nullptr;
+                           }
+                           return backingCalloc(count, size);
+                       },
+                       original.reallocFunction, original.freeFunction),
+                   0);
+        try {
+            eve::timer::Timer timer;
+        } catch (const eve::Exception& error) {
+            rejected = std::string_view(error.what()).find("Could not initialize SDL timer subsystem") !=
+                       std::string_view::npos;
+        }
+    }
+    REQUIRE(!rejectNextCalloc);
+    REQUIRE(rejected);
+    REQUIRE_EQ(SDL_WasInit(SDL_INIT_TIMER), 0U);
+    REQUIRE(eve::cap::query<eve::service::ITimer>() == &previous);
+    REQUIRE(eve::cap::query<eve::ITimeSource>() == &previous);
+
+    {
+        eve::timer::Timer timer;
+        REQUIRE(eve::cap::query<eve::service::ITimer>() == &timer);
+        REQUIRE(eve::cap::query<eve::ITimeSource>() == &timer);
+        REQUIRE_EQ(SDL_WasInit(SDL_INIT_TIMER), static_cast<Uint32>(SDL_INIT_TIMER));
+    }
+    REQUIRE_EQ(SDL_WasInit(SDL_INIT_TIMER), 0U);
+}
+
+TEST_CASE("timer.legacyStepReturnsZeroOnRejectedClockSample") {
+    struct ManualTimer final : eve::timer::Timer {
+        eve::MonotonicTimestamp now{1000000};
+        eve::MonotonicTimestamp monotonicNow() const override { return now; }
+    } timer;
+    REQUIRE(timer.stepSimulation().ok());
+    timer.now = eve::MonotonicTimestamp(3000000);
+    REQUIRE_GT(timer.step(), 0.f);
+    const auto delta = timer.getDeltaDuration();
+    const auto frame = timer.getFrameIndex();
+
+    timer.now     = eve::MonotonicTimestamp(2000000);
+    auto rejected = timer.stepSimulation();
+    REQUIRE(!rejected.ok());
+    REQUIRE(rejected.error() != nullptr);
+    REQUIRE(rejected.error()->code() == eve::DiagnosticCode::PreconditionViolation);
+    REQUIRE_EQ(timer.step(), 0.f);
+    REQUIRE(timer.getFrameIndex() == frame);
+    REQUIRE(timer.getDeltaDuration() == delta);
+
+    timer.now = eve::MonotonicTimestamp(4000000);
+    REQUIRE(timer.stepSimulation().ok());
+    REQUIRE_EQ(timer.getDeltaDuration().nanoseconds(), 1000000);
+}
 }  // namespace test_timer_cpp
 
 // Contract section: touch
 #include "PrivateTestScope.h"
 
 #include <cstdint>
+#include "common/config.h"
+#include "platform_event/PlatformEventSink.h"
 #include "touch/Touch.h"
+#include "touch/sdl/Touch.h"
 // touch.cpp
 namespace test_touch {
+TEST_CASE("touch.eventsScaleCoordinatesAndRespectOwnerDestructionOrder") {
+    REQUIRE(SDL_InitSubSystem(SDL_INIT_VIDEO) == 0);
+    struct VideoLease {
+        ~VideoLease() { SDL_QuitSubSystem(SDL_INIT_VIDEO); }
+    } videoLease;
+    std::unique_ptr<SDL_Window, decltype(&SDL_DestroyWindow)> window(
+        SDL_CreateWindow("touch-contract", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 640, 480,
+                         SDL_WINDOW_HIDDEN),
+        &SDL_DestroyWindow);
+    REQUIRE(window != nullptr);
+    int width = 0, height = 0;
+    SDL_GetWindowSize(window.get(), &width, &height);
+    REQUIRE(width > 0);
+    REQUIRE(height > 0);
+#ifdef EVENGINE_MACOSX
+    const double scaleX = 1.0, scaleY = 1.0;
+#else
+    const double scaleX = width, scaleY = height;
+#endif
+    SDL_Event event{};
+    event.tfinger.windowID = SDL_GetWindowID(window.get());
+    event.tfinger.fingerId = 123;
+    event.tfinger.x        = 0.5f;
+    event.tfinger.y        = 0.25f;
+    event.tfinger.dx       = 0.125f;
+    event.tfinger.dy       = -0.125f;
+    event.tfinger.pressure = 0.75f;
+    const auto dispatch    = [&](Uint32 type) {
+        event.type = type;
+        return eve::cap::forEachUntil<eve::platform_event::IPlatformEventSink>(
+            [&](eve::platform_event::IPlatformEventSink* sink) { return sink->shouldConsumePlatformEvent(&event); });
+    };
+    for (const bool olderFirst : {true, false}) {
+        std::unique_ptr<eve::touch::Touch> older(new eve::touch::sdl::Touch());
+        std::unique_ptr<eve::touch::Touch> newer(new eve::touch::sdl::Touch());
+        REQUIRE(dispatch(SDL_FINGERDOWN));
+        REQUIRE(older->getTouches().empty());
+        REQUIRE_EQ(newer->getTouchCount(), 1);
+        const auto& touch = newer->getTouch(123);
+        REQUIRE_EQ(touch.x, 0.5 * scaleX);
+        REQUIRE_EQ(touch.y, 0.25 * scaleY);
+        REQUIRE_EQ(touch.dx, 0.125 * scaleX);
+        REQUIRE_EQ(touch.dy, -0.125 * scaleY);
+        REQUIRE_EQ(touch.pressure, 0.75);
+        if (olderFirst) {
+            older.reset();
+            REQUIRE(dispatch(SDL_FINGERMOTION));
+            REQUIRE_EQ(newer->getTouchCount(), 1);
+            REQUIRE(dispatch(SDL_FINGERUP));
+            REQUIRE(newer->getTouches().empty());
+            newer.reset();
+        } else {
+            newer.reset();
+            REQUIRE(!dispatch(SDL_FINGERMOTION));
+            REQUIRE(older->getTouches().empty());
+            older.reset();
+        }
+        REQUIRE(!dispatch(SDL_FINGERUP));
+    }
+}
+
 TEST_CASE("touch.getTouchesEmpty") {
     auto* t = eve::touch::Touch::create();
     REQUIRE(t != nullptr);
@@ -2047,11 +2341,12 @@ TEST_CASE("touch.getTouchInvalidThrows") {
 
     bool threw = false;
     try {
-        (void)t->getTouch(999);
-    } catch (const eve::Exception&) {
+        (void)t->getTouch(INT64_C(4294967297));
+    } catch (const eve::Exception& error) {
         threw = true;
+        REQUIRE(std::string(error.what()).find("4294967297") != std::string::npos);
     }
-    CHECK(threw);
+    REQUIRE(threw);
 }
 }  // namespace test_touch
 

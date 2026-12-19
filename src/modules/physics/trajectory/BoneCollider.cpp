@@ -1,4 +1,5 @@
 #include "physics/trajectory/BoneCollider.h"
+#include "physics/World3DInternal.h"
 
 #include <cmath>
 
@@ -24,9 +25,9 @@ Result<void> BoneColliderDefinition::validate() const {
     if (maxHits < 1)
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "bone collider maxHits must be >= 1", "maxHits"));
-    if (ignoredBodyId < -1)
-        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                       "bone collider ignoredBodyId is invalid", "ignoredBodyId"));
+    if (!world3d_detail::isQueryExclusionId(ignoredBodyId))
+        return Result<void>::failure(Diagnostic::error(
+            DiagnosticCode::InvalidArgument, "bone collider ignoredBodyId must be -1 or positive", "ignoredBodyId"));
 
     if (kind == BoneColliderShapeKind::Sphere) {
         if (!endBoneName.empty())

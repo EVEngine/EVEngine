@@ -44,9 +44,8 @@ bool mkdir(const char *path) {
             return false;
     }
 
-    if (::mkdir(p.c_str(), 0770) != 0 && errno != EEXIST)
-        return false;
-    return true;
+    if (::mkdir(p.c_str(), 0770) == 0) return true;
+    return errno == EEXIST && directoryExists(p.c_str());
 }
 
 bool createStorageDirectories() {
@@ -106,11 +105,13 @@ void freeGameArchiveMemory(void *ptr) {
 }
 
 std::string getExecutablePath() {
-    char buffer[2048] = {0};
-    ssize_t len = readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
-    if (len > 0)
-        return std::string(buffer, static_cast<size_t>(len));
-    return {};
+    std::vector<char> buffer(256);
+    for (;;) {
+        const ssize_t length = readlink("/proc/self/exe", buffer.data(), buffer.size());
+        if (length <= 0) return {};
+        if (static_cast<size_t>(length) < buffer.size()) return std::string(buffer.data(), static_cast<size_t>(length));
+        buffer.resize(buffer.size() * 2);
+    }
 }
 
 std::string getHotReloadDirectory() {
@@ -118,7 +119,7 @@ std::string getHotReloadDirectory() {
     if (!internal)
         return {};
     std::string dir = std::string(internal) + "/hotreload";
-    mkdir(dir.c_str());
+    if (!mkdir(dir.c_str())) return {};
     return dir;
 }
 

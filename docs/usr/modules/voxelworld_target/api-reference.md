@@ -7,18 +7,18 @@
 
 ## VoxelWorldTarget
 
-- `getDirtyMaxX()` → `dynamic`；[绑定实现 L53](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L53)。
-- `getDirtyMaxY()` → `dynamic`；[绑定实现 L56](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L56)。
-- `getDirtyMaxZ()` → `dynamic`；[绑定实现 L59](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L59)。
-- `getDirtyMinX()` → `dynamic`；[绑定实现 L44](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L44)。
-- `getDirtyMinY()` → `dynamic`；[绑定实现 L47](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L47)。
-- `getDirtyMinZ()` → `dynamic`；[绑定实现 L50](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L50)。
-- `getRevision()` → `dynamic`；[绑定实现 L36](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L36)。
-- `getTargetId()` → `dynamic`；[绑定实现 L33](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L33)。
+- `getDirtyMaxX()` → `dynamic`；[绑定实现 L56](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L56)。
+- `getDirtyMaxY()` → `dynamic`；[绑定实现 L57](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L57)。
+- `getDirtyMaxZ()` → `dynamic`；[绑定实现 L58](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L58)。
+- `getDirtyMinX()` → `dynamic`；[绑定实现 L53](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L53)。
+- `getDirtyMinY()` → `dynamic`；[绑定实现 L54](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L54)。
+- `getDirtyMinZ()` → `dynamic`；[绑定实现 L55](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L55)。
+- `getRevision()` → `dynamic`；[绑定实现 L45](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L45)。
+- `getTargetId()` → `dynamic`；[绑定实现 L44](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L44)。
 
 ## 接收者见绑定源码
 
-- `bind(session: EditorSession, target: VoxelWorldTarget)` → `void`；[绑定实现 L72](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L72)。
+- `bind(session: EditorSession, target: VoxelWorldTarget)` → `dynamic`；[绑定实现 L72](../../../../src/modules/voxel/voxelworld_target/VoxelWorldTargetModule.cpp#L72)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

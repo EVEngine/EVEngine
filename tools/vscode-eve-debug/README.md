@@ -31,7 +31,7 @@ debug-only.
 ./build/macosx-debug/test/unit_test --testcase='^devtools\.(debugger|dap)\..*$'
 
 # Extension helpers + live DAP (needs a display; skips cleanly if SDL has no video)
-node tools/vscode-eve-debug/test/extension.test.js
+npm --prefix tools/vscode-eve-debug test
 ```
 
 ## Install (Cursor / VS Code)
@@ -135,6 +135,8 @@ Handled by `load.nut` when running with `--debug` (same semantics):
   webview that walks the object's children through DAP `variables` requests,
   so tables / arrays / instances / classes can be explored side-by-side with
   the stack (Godot-style remote inspector).
+  Inspector panels close when execution resumes because DAP variable references
+  belong to the paused state. Reopen the inspector after the next stop.
 - **Error slice**: while a `--debug` session is running, **EVEngine: Show Error
   Slice** asks the adapter for DAP `errorSlice` (same CallGraph backward slice
   as the in-game DevTools / MCP `eve_error_slice`). The report goes to

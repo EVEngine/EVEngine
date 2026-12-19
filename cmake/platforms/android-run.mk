@@ -4,13 +4,17 @@
 sync/android-libs:
 	cmake -DBUILD_DIR="$(BUILD_DIR)" -DJNI_LIBS="$(JNI_LIBS)" -DANDROID_ABI="$(ANDROID_ABI)" -DANDROID_NDK="$(ANDROID_NDK)" -P cmake/sync_android_libs.cmake
 
+ANDROID_TEST_STAGE = $(APK_DIR)/app/build/evengine-test
+ANDROID_TEST_APK = $(APK_DIR)/app/build/outputs/apk/runner/app-runner.apk
+ANDROID_TEST_ACTIVITY = com.evengine.example.testapp/com.evengine.example.EVTestActivity
+.PHONY: install/android-test-debug
+
 # Populate APK assets/game from a source tree (do not hand-edit assets/game).
 #   make sync/android-assets                 # default: demo shell
 #   make sync/android-assets ANDROID_GAME=example
 sync/android-assets:
-	@rm -rf "$(ANDROID_ASSETS_GAME)"
-	@mkdir -p "$(ANDROID_ASSETS_GAME)"
-	@if [ "$(ANDROID_GAME)" = "example" ]; then \
+	@set -eu; \
+	if [ "$(ANDROID_GAME)" = "example" ]; then \
 	  src="example"; \
 	elif [ "$(ANDROID_GAME)" = "demo" ]; then \
 	  src="platform/android/game-shell"; \
@@ -20,20 +24,33 @@ sync/android-assets:
 	  echo "ANDROID_GAME must be 'demo', 'example', or a directory (got: $(ANDROID_GAME))"; \
 	  exit 1; \
 	fi; \
-	cp -R "$$src"/. "$(ANDROID_ASSETS_GAME)/"; \
-	touch "$(ANDROID_ASSETS_GAME)/.gitkeep"; \
-	echo "Synced Android game assets ($$src) -> $(ANDROID_ASSETS_GAME)"; \
-	ls -la "$(ANDROID_ASSETS_GAME)"
+	src=$$(cd "$$src" && pwd -P); \
+	parent=$$(cd "$$(dirname "$(ANDROID_ASSETS_GAME)")" && pwd -P); \
+	target="$$parent/$$(basename "$(ANDROID_ASSETS_GAME)")"; \
+	case "$$src/" in "$$target/"*) echo "Android game source overlaps its destination" >&2; exit 1;; esac; \
+	case "$$target/" in "$$src/"*) echo "Android game destination overlaps its source" >&2; exit 1;; esac; \
+	stage=$$(mktemp -d "$$parent/.android-game.XXXXXX"); \
+	trap 'rm -rf "$$stage"' EXIT; \
+	mkdir "$$stage/game"; \
+	cp -R "$$src"/. "$$stage/game/"; \
+	touch "$$stage/game/.gitkeep"; \
+	if [ -e "$$target" ] || [ -L "$$target" ]; then mv "$$target" "$$stage/previous"; fi; \
+	if ! mv "$$stage/game" "$$target"; then \
+	  if [ -e "$$stage/previous" ] || [ -L "$$stage/previous" ]; then \
+	    if ! mv "$$stage/previous" "$$target"; then \
+	      trap - EXIT; echo "Previous Android game assets retained at $$stage/previous" >&2; \
+	    fi; \
+	  fi; \
+	  exit 1; \
+	fi; \
+	echo "Synced Android game assets ($$src) -> $$target"
 
 # Populate APK assets/test + assets/examples for the Android test app
 # (EVTestActivity unpacks them to <files>/evengine_test at first launch).
 sync/android-test-assets:
-	@rm -rf "$(APK_DIR)/app/src/main/assets/test" "$(APK_DIR)/app/src/main/assets/examples" "$(APK_DIR)/app/src/main/assets/game"
-	@mkdir -p "$(APK_DIR)/app/src/main/assets/test" "$(APK_DIR)/app/src/main/assets/examples"
-	cp -R test/. "$(APK_DIR)/app/src/main/assets/test/"
-	cp -R examples/. "$(APK_DIR)/app/src/main/assets/examples/"
-	@echo "Synced Android test assets -> $(APK_DIR)/app/src/main/assets/{test,examples}"
-	ls -la "$(APK_DIR)/app/src/main/assets/test" | head -20
+	cmake -E rm -rf "$(ANDROID_TEST_STAGE)/assets/test" "$(ANDROID_TEST_STAGE)/assets/examples"
+	cmake -E copy_directory test "$(ANDROID_TEST_STAGE)/assets/test"
+	cmake -E copy_directory examples "$(ANDROID_TEST_STAGE)/assets/examples"
 
 install/android-debug:
 	$(ANDROID_SDK)/platform-tools/adb install -r \
@@ -52,9 +69,9 @@ log/android:
 build/android-debug-test: build/android-debug-test/build.ninja
 	cmake --build $@ --target deps -j $(ANDROID_JOBS)
 	cmake --build $@ -j $(ANDROID_JOBS)
-	$(MAKE) sync/android-libs BUILD_DIR=build/android-debug-test
+	$(MAKE) sync/android-libs BUILD_DIR=build/android-debug-test JNI_LIBS="$(ANDROID_TEST_STAGE)/jniLibs/$(ANDROID_ABI)"
 	$(MAKE) sync/android-test-assets
-	cd $(APK_DIR) && JAVA_HOME="$(JAVA_HOME)" ANDROID_HOME="$(ANDROID_SDK)" ./gradlew assembleDebug
+	cd "$(APK_DIR)" && JAVA_HOME="$(JAVA_HOME)" ANDROID_HOME="$(ANDROID_SDK)" ./gradlew assembleRunner -PevengineAbi="$(ANDROID_ABI)"
 
 build/android-debug-test/build.ninja:
 	cmake -G Ninja \
@@ -73,13 +90,15 @@ build/android-debug-test/build.ninja:
 		$(CMAKE_EXTRA_ARGS) \
 		-B build/android-debug-test -S .
 
-# Convenience: reuse the game APK's install/run with the test filter extra.
 FILTER ?=
-run/android-test-debug: install/android-debug
+install/android-test-debug:
+	"$(ANDROID_SDK)/platform-tools/adb" install -r "$(ANDROID_TEST_APK)"
+
+run/android-test-debug: install/android-test-debug
 	@if [ -n "$(FILTER)" ]; then \
-	  $(ANDROID_SDK)/platform-tools/adb shell am start -n com.evengine.example/.EVTestActivity --es evengine.test.filter "$(FILTER)"; \
+	  "$(ANDROID_SDK)/platform-tools/adb" shell am start -n "$(ANDROID_TEST_ACTIVITY)" --es evengine.test.filter "$(FILTER)"; \
 	else \
-	  $(ANDROID_SDK)/platform-tools/adb shell am start -n com.evengine.example/.EVTestActivity; \
+	  "$(ANDROID_SDK)/platform-tools/adb" shell am start -n "$(ANDROID_TEST_ACTIVITY)"; \
 	fi
 
 log/android-test:

@@ -217,9 +217,12 @@ function civEndTurn() {
             civilization.technology[owner]=true;
             civNotify(owner==1 ? "Writing discovered. Beacon unlocked." : "Rival discovered Writing.");
         }
-        foreach(city in eve.view(Colony)) if(city.settlement.owner==owner && city.settlement.wonder)
-            civilization.outcome=owner==1 ? "VICTORY - Your Beacon unites the planet" : "DEFEAT - The rival completed its Beacon";
     }
+    local finished = [false,false,false];
+    foreach(city in eve.view(Colony)) if(city.settlement.wonder) finished[city.settlement.owner]=true;
+    if(finished[1] && finished[2]) civilization.outcome="DRAW - Both Beacons finished this round";
+    else if(finished[1]) civilization.outcome="VICTORY - Your Beacon unites the planet";
+    else if(finished[2]) civilization.outcome="DEFEAT - The rival completed its Beacon";
     civilization.message="New turn. Explore, expand and choose city projects.";
     civUpdateReach();
     civEconomy.clearEvents();
@@ -273,6 +276,7 @@ function civReset(seed) {
     civCity(first,1); civCity(second,2);
     civCredit(1,"gold",50); civCredit(2,"gold",50);
     civilization.selected=first; civReveal(first);
+    civView.mode="city"; civView.hover=-1; civView.preview=null; civView.revision="";
     civValue(battle.start("side_alternating")); civActing();
     civUpdateReach();
     print("hex civilization: ready | economy + tactics graph + production + ECS | seed "+seed+"\n");

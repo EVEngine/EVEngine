@@ -1,9 +1,9 @@
 // Project-owned presentation. Replace this UI, camera or primitive projection
 // without changing SceneEditorSession or any domain operation.
 persist sceneDemo = {
-    session=null, camera=null, gizmo=null, selected="", selection=[], objects=[], shapes=[], axes=[],
+    session=null, camera=null, gizmo=null, selected="", selection=[], objects=[], axes=[],
     revision=-1, serial=0, down=false, status="Select an object in the world or hierarchy",
-    mounted=false, frame=0, yaw=0.63, pitch=0.48, distance=15.0, lastX=0.0,lastY=0.0,orbit=false,
+    yaw=0.63, pitch=0.48, distance=15.0, lastX=0.0,lastY=0.0,orbit=false,
     physicsFrame=null, placementKind="", gizmoMode="move"
 };
 const SCENE_HOST = "scene-components";
@@ -45,6 +45,12 @@ function startScenePhysicsPlacement(mode) {
     sceneDemo.status=mode=="drop" ? "Dropping selection..." : "Physics placement";
     return true;
 }
+function finishScenePhysicsPlacement(commit) {
+    local result = commit ? sceneDemo.session.commitPhysicsPlacement() : sceneDemo.session.cancelPhysicsPlacement();
+    if (!sceneChecked(result)) return;
+    sceneDemo.physicsFrame=null; sceneDemo.placementKind="";
+    refreshSceneComponents();
+}
 function sceneCommand(command, payload) {
     if (sceneChecked(sceneDemo.session.execute(command, payload))) {
         sceneDemo.status = command;
@@ -77,7 +83,6 @@ function scenePreviewPoint(x,y,z) {
     return sceneParentPoint(x+g.getPositionX(),y+g.getPositionY(),z+g.getPositionZ());
 }
 function drawSceneComponents() {
-    clearSceneShapes(sceneDemo.shapes);
     scene.updateTransforms();
     local slot=0;
     foreach (object in sceneDemo.objects) {
@@ -215,7 +220,6 @@ function mountScenePanels() {
     ui.end(); ui.mountBuildAs("scene-tools"); ui.select("scene-tools");
     ui.setHostPos(16.0,16.0,0.0,0.0); ui.setHostSize(365.0, sceneToolsFull ? config.height-32.0 : 260.0);
     ui.setHostOverlay(true);
-    sceneDemo.mounted=true;
 }
 function refreshSceneComponents() {
     local snapshot=sceneDemo.session.snapshot();
@@ -273,7 +277,9 @@ function handleSceneAction(id) {
             "Saved scene and collider cache" : "Save failed";
     } else if (id=="load") {
         local fs=eve.Filesystem();
-        sceneChecked(sceneDemo.session.restoreJson(fs.readText(SCENE_SAVE)));
+        if (!sceneChecked(sceneDemo.session.restoreJson(fs.readText(SCENE_SAVE)))) {
+            ui.setText("status",sceneDemo.status); return;
+        }
         local cache=fs.readText(SCENE_COLLIDER_CACHE);
         if (cache!="") sceneChecked(sceneDemo.session.restorePhysicsPlacementColliderCacheJson(cache));
         refreshSceneComponents();
@@ -297,13 +303,11 @@ function handleSceneAction(id) {
     }
     else if (id=="physics:commit") {
         if (sceneDemo.session.isPhysicsPlacementActive()) {
-            sceneChecked(sceneDemo.session.commitPhysicsPlacement());
-            sceneDemo.physicsFrame=null; sceneDemo.placementKind=""; refreshSceneComponents();
+            finishScenePhysicsPlacement(true);
         }
     }
     else if (id=="physics:cancel") {
-        if (sceneDemo.session.isPhysicsPlacementActive()) sceneChecked(sceneDemo.session.cancelPhysicsPlacement());
-        sceneDemo.physicsFrame=null; sceneDemo.placementKind=""; drawSceneComponents();
+        if (sceneDemo.session.isPhysicsPlacementActive()) finishScenePhysicsPlacement(false);
     }
     else if (id=="delete") sceneCommand("scene.object.delete.v1",{object=sceneDemo.selected});
     else if (id=="apply") {
@@ -373,9 +377,7 @@ function scenePointer() {
         local scale=[g.getScaleX(),g.getScaleY(),g.getScaleZ()];
         g.endDrag();
         if (sceneDemo.session.isPhysicsPlacementActive()) {
-            sceneChecked(sceneDemo.session.commitPhysicsPlacement());
-            sceneDemo.physicsFrame=null; sceneDemo.placementKind="";
-            refreshSceneComponents();
+            finishScenePhysicsPlacement(true);
         } else sceneCommand("scene.transform.set.v1",{object=sceneDemo.selected,position=position,rotation=rotation,scale=scale});
     }
     sceneDemo.down=down;
@@ -418,8 +420,7 @@ eve_update=function(dt) {
         if (sceneChecked(preview)) {
             sceneDemo.physicsFrame=preview.value; drawSceneComponents();
             if (preview.value.settled) {
-                sceneChecked(sceneDemo.session.commitPhysicsPlacement());
-                sceneDemo.physicsFrame=null; sceneDemo.placementKind=""; refreshSceneComponents();
+                finishScenePhysicsPlacement(true);
             }
         }
     }

@@ -14,6 +14,7 @@
 
 namespace ssq {
 class Object;
+class VM;
 }
 
 namespace eve {
@@ -102,14 +103,13 @@ using ScriptCapabilityUnbinder = std::function<Result<void>(const ScriptProvider
  *
  * @ownership The registry owns one VM reference per published provider. Callers hold
  *            borrowed handles, never the object.
- * @lifetime A published provider stays valid until `unload` or `clearAll`. Handles
- *           outlive retirement on purpose and then report `StaleHandle`.
+ * @lifetime A published provider stays valid until replacement, unload, registry
+ *           reset, or its VM's shutdown. Retired handles report `StaleHandle`.
  * @thread Main/script thread only, like every other Squirrel entry point. There is no
  *         internal lock: a lookup and a call both touch the VM.
  * @reentrancy A published method is user script and may re-enter the registry
- *             (`publish`, `unload`) while it runs. `call` therefore re-resolves after
- *             the call only for its own bookkeeping and never holds a reference to
- *             the provider across an invocation it does not own.
+ *             (`publish`, `unload`) while it runs. The VM stack roots the receiver
+ *             for the duration of the call.
  */
 class EVENGINE_API_FOUNDATION ScriptProviderRegistry {
 public:
@@ -164,8 +164,8 @@ public:
     [[nodiscard]] std::vector<ScriptProviderInfo> published() const;
     /**
      * @brief Drop every published provider and release its VM reference.
-     * @remarks Test-only reset, and the hook the runtime uses at shutdown: a rooted
-     *          `ssq::Object` must not outlive its VM.
+     * @remarks Process-wide test reset. Declared capability seams remain
+     *          registered, and existing provider handles become permanently stale.
      */
     void clearAll();
 
@@ -317,6 +317,17 @@ public:
                                                                     const ssq::Object& instance);
 
 private:
+    friend class Runtime;
+
+    /**
+     * @brief Retire providers rooted in a VM before Runtime destroys it.
+     * @param vm Borrowed VM, still live through teardown.
+     * @thread Main/script thread.
+     * @reentrancy Unbinders may use other VMs. The closing VM rejects publications.
+     * @cost Scans current registrations per retirement to tolerate reentrant mutations.
+     */
+    void clearForVm(ssq::VM& vm) noexcept;
+
     ScriptProviderRegistry();
     ~ScriptProviderRegistry();
     ScriptProviderRegistry(const ScriptProviderRegistry&)            = delete;

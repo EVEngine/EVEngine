@@ -4,7 +4,9 @@
 
 #include "map/level/editing/TileBuffer.h"
 
+#include <cstdint>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace eve::level_editing {
@@ -43,7 +45,13 @@ public:
     /** @brief Returns the erase tile. */
     int getEraseTile() const { return eraseTile_; }
 
-    /** @brief Sets the stamp size. */
+    /**
+     * @brief Replace the stamp with a cleared grid. Either dimension may be zero.
+     * @param width Number of columns.
+     * @param height Number of rows.
+     * @throws eve::Exception for negative dimensions or a cell count outside the supported range.
+     * @cost Initializes one value per requested stamp cell.
+     */
     void setStampSize(int width, int height);
     /** @brief Returns the stamp width. */
     int getStampWidth() const { return stampW_; }
@@ -104,13 +112,15 @@ private:
 
     void clearChanges();
     void clearPreview();
-    void collectBrushCells(int tx, int ty, std::vector<std::pair<int, int>> &out) const;
-    void collectLineCells(int x0, int y0, int x1, int y1, std::vector<std::pair<int, int>> &out) const;
-    void collectRectCells(int x0, int y0, int x1, int y1, bool filled,
-                          std::vector<std::pair<int, int>> &out) const;
-    int applyCells(TileBuffer *buffer, const std::vector<std::pair<int, int>> &cells, int gid);
-    int applyStamp(TileBuffer *buffer, int tx, int ty);
-    int previewCells(TileBuffer *buffer, const std::vector<std::pair<int, int>> &cells, int gid);
+    using Coordinates = std::vector<std::pair<int, int>>;
+    void appendBrushCells(const TileBuffer& buffer, std::int64_t tx, std::int64_t ty, Coordinates& out) const;
+    void collectLineCells(const TileBuffer& buffer, int x0, int y0, int x1, int y1, Coordinates& out) const;
+    void collectRectCells(const TileBuffer& buffer, int x0, int y0, int x1, int y1, bool filled,
+                          Coordinates& out) const;
+    void collectStamp(const TileBuffer& buffer, int tx, int ty, std::vector<Cell>& out) const;
+    int  applyCells(TileBuffer& buffer, const Coordinates& cells, int gid);
+    int  applyStamp(TileBuffer& buffer, int tx, int ty);
+    int  previewCells(const TileBuffer& buffer, const Coordinates& cells, int gid);
     bool validChange(int index) const;
     bool validPreview(int index) const;
 

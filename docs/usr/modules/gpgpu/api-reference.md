@@ -7,11 +7,11 @@
 
 ## EcsShaderSystem
 
-- `clearBuffers()` → `void`；[绑定实现 L472](../../../../src/modules/gpgpu/Gpgpu.cpp#L472)。
-- `getGpgpu()` → `Gpgpu`；[绑定实现 L455](../../../../src/modules/gpgpu/Gpgpu.cpp#L455)。
-- `getLocalSize()` → `int`；[绑定实现 L460](../../../../src/modules/gpgpu/Gpgpu.cpp#L460)。
-- `getShader()` → `ComputeShader`；[绑定实现 L458](../../../../src/modules/gpgpu/Gpgpu.cpp#L458)。
-- `setLocalSize(localSize: int)` → `void`；[绑定实现 L459](../../../../src/modules/gpgpu/Gpgpu.cpp#L459)。
+- `clearBuffers()` → `void`；[绑定实现 L474](../../../../src/modules/gpgpu/Gpgpu.cpp#L474)。
+- `getGpgpu()` → `Gpgpu`；[绑定实现 L457](../../../../src/modules/gpgpu/Gpgpu.cpp#L457)。
+- `getLocalSize()` → `int`；[绑定实现 L462](../../../../src/modules/gpgpu/Gpgpu.cpp#L462)。
+- `getShader()` → `ComputeShader`；[绑定实现 L460](../../../../src/modules/gpgpu/Gpgpu.cpp#L460)。
+- `setLocalSize(localSize: int)` → `void`；[绑定实现 L461](../../../../src/modules/gpgpu/Gpgpu.cpp#L461)。
 
 ## GpuBuffer
 
@@ -20,14 +20,14 @@
 
 ## GpuSequence
 
-- `getStatus()` → `string`；[绑定实现 L447](../../../../src/modules/gpgpu/Gpgpu.cpp#L447)。
+- `getStatus()` → `string`；[绑定实现 L449](../../../../src/modules/gpgpu/Gpgpu.cpp#L449)。
 
 ## 接收者见绑定源码
 
-- `packEcsFloats(entities: dynamic, slot: string, fields: dynamic, buf: GpuBuffer)` → `int`；[绑定实现 L474](../../../../src/modules/gpgpu/Gpgpu.cpp#L474)。
-- `packEcsFloatsRange(entities: dynamic, slot: string, fields: dynamic, buf: GpuBuffer, firstEntity: int, entityCount: int)` → `int`；[绑定实现 L475](../../../../src/modules/gpgpu/Gpgpu.cpp#L475)。
-- `unpackEcsFloats(entities: dynamic, slot: string, fields: dynamic, buf: GpuBuffer, entityCount: int)` → `int`；[绑定实现 L476](../../../../src/modules/gpgpu/Gpgpu.cpp#L476)。
-- `unpackEcsFloatsRange(entities: dynamic, slot: string, fields: dynamic, buf: GpuBuffer, firstEntity: int, entityCount: int)` → `int`；[绑定实现 L477](../../../../src/modules/gpgpu/Gpgpu.cpp#L477)。
+- `packEcsFloats(entities: dynamic, slot: string, fields: dynamic, buf: GpuBuffer)` → `int`；[绑定实现 L476](../../../../src/modules/gpgpu/Gpgpu.cpp#L476)。
+- `packEcsFloatsRange(entities: dynamic, slot: string, fields: dynamic, buf: GpuBuffer, firstEntity: int, entityCount: int)` → `int`；[绑定实现 L477](../../../../src/modules/gpgpu/Gpgpu.cpp#L477)。
+- `unpackEcsFloats(entities: dynamic, slot: string, fields: dynamic, buf: GpuBuffer, entityCount: int)` → `int`；[绑定实现 L478](../../../../src/modules/gpgpu/Gpgpu.cpp#L478)。
+- `unpackEcsFloatsRange(entities: dynamic, slot: string, fields: dynamic, buf: GpuBuffer, firstEntity: int, entityCount: int)` → `int`；[绑定实现 L479](../../../../src/modules/gpgpu/Gpgpu.cpp#L479)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

@@ -230,11 +230,13 @@ std::optional<McpProfileEscalate> mcpProfileEscalateHint(std::string_view profil
         hint.reason = "workshop facade is limited to workshop.rpg";
         return hint;
     }
-    if ((startsWith(tool, "eve_editor_") || startsWith(tool, "eve_host_")) &&
-        (profile == "verify.play" || profile == "script.bind" || profile == "content.scene")) {
-        hint.to     = profile == "content.scene" ? "content.map" : "workshop.rpg";
-        hint.reason = "editor/host tools require content.map or workshop.rpg";
-        return hint;
+    if (startsWith(tool, "eve_editor_") && (profile == "verify.play" || profile == "content.scene")) {
+        const std::string_view target = profile == "content.scene" ? "content.map" : "workshop.rpg";
+        if (mcpProfileAllowsTool(target, tool)) {
+            hint.to     = target;
+            hint.reason = "the target profile includes this editor tool";
+            return hint;
+        }
     }
     if ((tool == "eve_play" || tool == "eve_gameplay" || startsWith(tool, "eve_input_") ||
          startsWith(tool, "eve_ui_")) &&

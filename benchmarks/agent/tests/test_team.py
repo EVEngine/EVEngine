@@ -71,6 +71,12 @@ class TeamProjectTests(unittest.TestCase):
         plan["tasks"][-1]["dependsOn"] = ["mine"]
         self.assertTrue(validate_plan(plan, spec)["valid"])
 
+    def test_task_ids_do_not_alias_case_insensitive_directories(self):
+        spec = spec_for("independent-levels", 17)
+        plan = reference_plan(spec)
+        plan["tasks"][1]["id"] = "Village"
+        self.assertFalse(validate_plan(plan, spec)["valid"])
+
     def test_clean_json_can_fail_semantic_integration(self):
         spec = spec_for("dependency-chain", 17)
         with tempfile.TemporaryDirectory() as directory:
@@ -195,6 +201,47 @@ class TeamWorkflowTests(unittest.TestCase):
         self.assertEqual(row["status"], "pass")
         self.assertTrue(
             any((self.root / "reference/shared-catalog-s17-r0/workers").rglob("candidate.patch"))
+        )
+
+    def test_transitive_ancestors_provide_frozen_outputs(self):
+        base = self.root / "transitive"
+        base.mkdir()
+        adapter = base / "adapter.json"
+        wrapper = base / "wrapper.py"
+        wrapper.write_text(
+            "import json, pathlib, subprocess, sys\n"
+            "request = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding='utf-8'))\n"
+            "status = subprocess.call([sys.executable, sys.argv[1], 'reference', *sys.argv[2:]])\n"
+            "if request['role'] == 'planner':\n"
+            "    path = pathlib.Path(request['workspace']) / 'plan.json'\n"
+            "    plan = json.loads(path.read_text(encoding='utf-8'))\n"
+            "    plan['tasks'][-1]['dependsOn'] = ['mine']\n"
+            "    path.write_text(json.dumps(plan), encoding='utf-8')\n"
+            "raise SystemExit(status)\n",
+            encoding="utf-8",
+        )
+        write_json(adapter, {
+            "schema": "eve.agent-benchmark-adapter/v1",
+            "calibrationOnly": True,
+            "command": [
+                "{python}", str(wrapper), "{benchmark}/adapters/team_calibration.py",
+                "{request}", "{result}",
+            ],
+        })
+        out = base / "out"
+        process = subprocess.run(
+            [
+                sys.executable, str(HERE / "team.py"), "run", "--adapter", str(adapter),
+                "--output", str(out), "--seeds", "17", "--repeats", "1",
+                "--scenario", "dependency-chain", "--calibration",
+            ],
+            capture_output=True, text=True, encoding="utf-8", timeout=40,
+        )
+        self.assertEqual(process.returncode, 0, process.stderr + process.stdout)
+        request = read_json(out / "dependency-chain-s17-r0/workers/world/run/request.json")
+        self.assertEqual(
+            {task: list(files) for task, files in request["dependencyOutputs"].items()},
+            {task: [f"levels/{task}.json"] for task in ("village", "forest", "mine")},
         )
 
     def test_clean_merge_is_not_semantic_success(self):

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import copy
-import hashlib
 import json
 import shutil
 import struct
@@ -15,10 +14,7 @@ import numpy as np
 from PIL import Image
 
 import utf8_stdio
-
-
-def sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from road_parity import digest as sha
 
 
 def json_read(path: Path):

@@ -174,7 +174,18 @@ TEST_CASE("editor.controlRig.failedHistoryPreviewRestoresDocument") {
     d.nodes[0].operation = eve::animation::RigOperation::FK;
     REQUIRE(editor.replace(d).ok());
     REQUIRE(editor.seek(1).ok());
+    const auto               revision = editor.revision();
+    eve::animation::AnimPose beforeFailure;
+    REQUIRE(editor.copyPose(beforeFailure).ok());
+    d.nodes[0].operation = eve::animation::RigOperation::Aim;
+    REQUIRE(!editor.replace(d).ok());
     CHECK(!editor.undo().ok());
+    CHECK_EQ(editor.revision(), revision);
+    CHECK_EQ(editor.time(), 1.0);
+    eve::animation::AnimPose afterFailure;
+    REQUIRE(editor.copyPose(afterFailure).ok());
+    CHECK_EQ(afterFailure.local(0).px, beforeFailure.local(0).px);
+    CHECK_EQ(afterFailure.local(0).qw, beforeFailure.local(0).qw);
     auto unchanged = editor.snapshot();
     REQUIRE(unchanged.ok());
     auto definition = eve::animation::decodeControlRig(unchanged.value());
@@ -182,6 +193,7 @@ TEST_CASE("editor.controlRig.failedHistoryPreviewRestoresDocument") {
     CHECK(definition.value().nodes[0].operation == eve::animation::RigOperation::FK);
     REQUIRE(editor.seek(0).ok());
     REQUIRE(editor.undo().ok());
+    REQUIRE(editor.redo().ok());
 }
 
 TEST_CASE("editor.controlRig.scriptFacadeProjectsNumericTimeAndOwnedResults") {

@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include <array>
@@ -29,6 +30,9 @@ public:
     explicit ReflectionProbeCapture(Graphics *gfx);
     /** @brief Detach this probe from every registry before script-owned destruction. */
     ~ReflectionProbeCapture();
+
+    /** @brief Observe probe lifetime without retaining the capture. Owner-thread only. */
+    [[nodiscard]] LifetimeWitness lifetimeWitness() const noexcept { return lifetime_.witness(); }
 
     /**
      * @brief Configure the probe origin, face resolution and clipping planes.
@@ -328,6 +332,7 @@ private:
     float influenceIntensity_ = 1.f;
     float influenceBlendDistance_ = 1.f;
     int influencePriority_ = 0;
+    LifetimeOwner                          lifetime_;
     std::vector<ReflectionProbeRegistry *> registries_;
 };
 

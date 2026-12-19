@@ -9,13 +9,9 @@ persist active = 0
 persist segments = 6
 persist segLength = 2.0
 persist autoSpin = true
-persist yaw = 0.0
 persist camYaw = 0.0
 persist uiReady = false
-persist rWasDown = false
-persist tabWas = false
-persist plusWas = false
-persist minusWas = false
+persist structureCamera = null
 
 local STRUCT_RECIPES = [
     { id = "mesh.fence",       file = "assets/wood.jpg",  tex = "tex.soil",  tint = { r=1.0, g=0.92, b=0.78 } },
@@ -26,18 +22,15 @@ local STRUCT_RECIPES = [
     { id = "mesh.chevaldefrise", file = "assets/wood.jpg", tex = "tex.soil", tint = { r=0.94, g=0.78, b=0.55 } },
 ];
 
-function loadStructureTexture(spec, p) {
+function loadStructureTexture(spec) {
     local path = spec.file;
-    if (path != null && path.len() > 0) {
-        try {
-            return gfx.newTextureFromFileRepeated(path, true, true);
-        } catch (err) {
-            // Fall back to a procedural texture if the CC0 file is missing.
-        }
+    try {
+        local texture = gfx.newTextureFromFileRepeated(path, true, true);
+        if (texture != null) return texture;
+    } catch (error) {
+        print("linear-structures: using " + spec.tex + " for " + path + ": " + error + "\n");
     }
-    local paramsResult = procgen.newParams();
-    if (!paramsResult.ok) return null;
-    local tp = paramsResult.value;
+    local tp = checked(procgen.newParams());
     tp.setSeed(7);
     tp.setSize(128, 128);
     tp.setFloat("scale", 4.0);
@@ -45,81 +38,68 @@ function loadStructureTexture(spec, p) {
     tp.setInt("colors", 6);
     tp.setInt("pixelSize", 2);
     tp.setInt("seamless", 1);
-    local textureResult = procgen.generateTexture(spec.tex, tp, gfx);
-    if (!textureResult.ok) return null;
-    return textureResult.value;
+    return checked(procgen.generateTexture(spec.tex, tp, gfx));
 }
 
-function buildOne(spec, x, y, z) {
-    local paramsResult = procgen.newParams();
-    if (!paramsResult.ok) {
-        ui.select("lab");
-        ui.setText("status", "Parameter creation failed: " + paramsResult.status.summary);
-        return null;
-    }
-    local p = paramsResult.value;
-    p.setInt("segments", segments);
-    p.setFloat("segLength", segLength);
-    p.setFloat("uvRepeat", 2.0);
+function checked(result) {
+    if (!result.ok) throw result.status.summary;
+    return result.value;
+}
 
-    local meshResult = procgen.generateMesh(spec.id, p, gfx);
-    if (!meshResult.ok) {
-        ui.select("lab");
-        ui.setText("status", "FAIL " + spec.id + ": " + meshResult.status.summary);
-        return null;
+function createStructures() {
+    local entries = [];
+    foreach (spec in STRUCT_RECIPES) entries.append(loadStructureTexture(spec));
+    foreach (i, texture in entries) {
+        local spec = STRUCT_RECIPES[i];
+        local ent = eve.Renderable3D();
+        ent.setTexture(texture);
+        ent.setTint(spec.tint.r, spec.tint.g, spec.tint.b, 1.0);
+        ent.setRoughness(0.85);
+        ent.setMetallic(0.03);
+        ent.setCastShadow(true);
+        ent.setReceiveShadow(true);
+        structures.append(ent);
     }
-    local mesh = meshResult.value;
-    local tex = loadStructureTexture(spec, p);
+}
 
-    local ent = eve.Renderable3D();
-    ent.setMesh(mesh);
-    ent.setTexture(tex);
-    ent.setTint(spec.tint.r, spec.tint.g, spec.tint.b, 1.0);
-    ent.setRoughness(0.85);
-    ent.setMetallic(0.03);
-    ent.setCastShadow(true);
-    ent.setReceiveShadow(true);
-    ent.setPosition(x, y, z);
-    return ent;
+function refreshPanel() {
+    ui.select("lab");
+    ui.setText("sample", STRUCT_RECIPES[active].id);
 }
 
 function rebuild() {
-    foreach (s in structures) if (s != null) s.setVisible(false);
-
-    local total = 0.0;
-    local widths = [];
-    foreach (spec in STRUCT_RECIPES) {
-        // Rough footprint: length = segments * segLength. Depth used for spacing in Z.
-        widths.push(segments * segLength);
-        total += segments * segLength;
-    }
-    local gap = 3.0;
-    total += gap * (STRUCT_RECIPES.len() - 1);
-    local startX = -total * 0.5;
-
-    structures = [];
-    local cx = startX;
-    for (local i = 0; i < STRUCT_RECIPES.len(); i++) {
-        local spec = STRUCT_RECIPES[i];
-        local w = widths[i];
-        // Center the structure at the midpoint of its slot.
-        local px = cx + w * 0.5;
-        structures.push(buildOne(spec, px, 0.0, 0.0));
-        cx += w + gap;
-    }
-
-    if (uiReady) {
+    local meshes = [];
+    try {
+        local params = checked(procgen.newParams());
+        params.setInt("segments", segments);
+        params.setFloat("segLength", segLength);
+        params.setFloat("uvRepeat", 2.0);
+        foreach (spec in STRUCT_RECIPES)
+            meshes.append(checked(procgen.generateMesh(spec.id, params, gfx)));
+    } catch (error) {
         ui.select("lab");
-        ui.setText("status", STRUCT_RECIPES[active].id + "  /  segments=" + segments);
+        ui.setText("status", "Build rejected: " + error);
+        if (structures.len() == 0) throw error;
+        return;
     }
+    if (structures.len() == 0) createStructures();
+    local stride = segments * segLength + 3.0;
+    local center = (STRUCT_RECIPES.len() - 1) * 0.5;
+    foreach (i, mesh in meshes) {
+        structures[i].setMesh(mesh);
+        structures[i].setPosition((i - center) * stride, 0.0, 0.0);
+    }
+    ui.select("lab");
+    ui.setText("status", "Ready / segments=" + segments);
 }
 
 function setupCamera() {
-    camera = eve.Camera3D();
-    camera.setEye(0.0, 6.5, 16.0);
-    camera.setTarget(0.0, 1.2, 0.0);
-    camera.setFov(50.0);
-    camera.setAmbient(0.30, 0.30, 0.28);
+    structureCamera = eve.Camera3D();
+    structureCamera.setEye(0.0, 6.5, 16.0);
+    structureCamera.setTarget(0.0, 1.2, 0.0);
+    structureCamera.setFov(50.0);
+    structureCamera.setAmbient(0.30, 0.30, 0.28);
+    structureCamera.setActive(true);
     gfx.setDirectionalLight(-0.5, 0.9, 0.4, 1.9, 1.6, 1.3);
 }
 
@@ -134,6 +114,7 @@ function buildPanel() {
     ui.slider("Unit length", segLength, 0.5, 6.0, "segLength");
     ui.button("Next structure", "next");
     ui.button("Rebuild", "rebuild");
+    ui.button(autoSpin ? "Pause rotation" : "Resume rotation", "spin");
     ui.text("Cycle structures with Tab • +/- adjust segments", "hint");
     ui.text("Ready.", "status");
     ui.end();
@@ -144,11 +125,9 @@ function buildPanel() {
     uiReady = true;
 }
 
-function activeId() { return STRUCT_RECIPES[active].id; }
-
 eve_init = function() {
     gfx.setBackgroundColor(0.05, 0.06, 0.07, 1.0);
-    setupCamera();
+    if (structureCamera == null) setupCamera();
     if (!uiReady) buildPanel();
     rebuild();
 };
@@ -158,39 +137,40 @@ eve_update = function(dt) {
         camYaw += dt * 0.5;
         local ex = math.polarX(16.0, camYaw);
         local ez = math.polarY(16.0, camYaw);
-        camera.setEye(ex, 6.5, ez);
-        camera.setTarget(0.0, 1.2, 0.0);
+        structureCamera.setEye(ex, 6.5, ez);
     }
 
+    local dirty = false;
+    ui.select("lab");
     local changed = ui.consumeChange();
     while (changed != "") {
-        ui.select("lab");
-        if (changed == "lab/segments") { segments = ui.getValue("segments").tointeger(); rebuild(); }
-        else if (changed == "lab/segLength") { segLength = ui.getValue("segLength"); rebuild(); }
+        if (changed == "lab/segments") { segments = ui.getValue("segments").tointeger(); dirty = true; }
+        else if (changed == "lab/segLength") { segLength = ui.getValue("segLength"); dirty = true; }
         changed = ui.consumeChange();
+    }
+
+    local previousActive = active;
+    if (key_just_pressed("tab")) active = (active + 1) % STRUCT_RECIPES.len();
+    local previousSegments = segments;
+    if (key_just_pressed("plus", "equals") && segments < 24) segments++;
+    if (key_just_pressed("minus") && segments > 1) segments--;
+    if (previousSegments != segments) {
+        ui.setValue("segments", segments.tofloat());
+        dirty = true;
     }
 
     local clicked = ui.consumeClick();
     while (clicked != "") {
-        if (clicked == "lab/next") { active = (active + 1) % STRUCT_RECIPES.len(); rebuild(); }
-        else if (clicked == "lab/rebuild") { rebuild(); }
+        if (clicked == "lab/next") active = (active + 1) % STRUCT_RECIPES.len();
+        else if (clicked == "lab/rebuild") dirty = true;
+        else if (clicked == "lab/spin") {
+            autoSpin = !autoSpin;
+            ui.setText("spin", autoSpin ? "Pause rotation" : "Resume rotation");
+        }
         clicked = ui.consumeClick();
     }
-
-    local tabDown = keyboard.isDown("tab");
-    local tabPressed = tabDown && !tabWas;
-    tabWas = tabDown;
-    if (tabPressed) { active = (active + 1) % STRUCT_RECIPES.len(); rebuild(); }
-
-    local plus = keyboard.isDown("plus") || keyboard.isDown("equals");
-    local wasPlus = plusWas;
-    plusWas = plus;
-    if (plus && !wasPlus) { segments = segments + 1; rebuild(); }
-
-    local minus = keyboard.isDown("minus");
-    local wasMinus = minusWas;
-    minusWas = minus;
-    if (minus && !wasMinus) { if (segments > 1) { segments = segments - 1; rebuild(); } }
+    if (previousActive != active) refreshPanel();
+    if (dirty) rebuild();
 };
 
 eve_render = function() {

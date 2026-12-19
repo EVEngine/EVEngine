@@ -1,6 +1,7 @@
 // Script-owned visual simulation; metres, seconds, deterministic local RNG.
 // All meshes/materials are pooled once. No resources are loaded in render().
 persist rail = null
+local volumeGeometry = null;
 
 function rgClamp(x) { return x < 0.0 ? 0.0 : (x > 1.0 ? 1.0 : x); }
 function rgRand() {
@@ -100,7 +101,8 @@ function rgBeamBatch() {
 }
 
 function rgFire() {
-    rail.age=0.0; rail.seed=7193;
+    rail.age=0.0;
+    if ("volumeClock" in rail) rail.volumeClock=1.0;
     print("RAILGUN_FIRE length="+rail.length+" spacing="+rail.spacing+"\n");
 }
 function eve_init() {
@@ -122,7 +124,8 @@ function eve_init() {
     for(local k=0;k<3;k++) u[k]/=ul;
     rail.u <- u; rail.v <- [n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
     rail.cylinder <- gfx.newMeshCylinder(12,1,true);
-    rail.smokeTexture <- gfx.newTextureFromFile("assets/smoke.png");
+    local smoke=eve.Image().newImageDataFromFile("assets/smoke.png");
+    rail.smokeTexture <- gfx.newTexture(smoke,false,false);
     gfx.setTextureSampler(rail.smokeTexture,"linear","none",1.0,0.0);
     rail.beamBatch <- rgBeamBatch();
     rail.flash <- rgObject(rail.cylinder,"additive");
@@ -131,6 +134,7 @@ function eve_init() {
     rail.camera <- eve.Camera3D(); rail.camera.setEye(15.0,10.0,23.0);
     rail.camera.setTarget(0.0,2.8,0.0); rail.camera.setUp(0.0,1.0,0.0);
     rail.camera.setFov(46.0); rail.camera.setAmbient(0.3,0.35,0.45); rail.camera.setActive(true);
+    rail.camera.setClipPlanes(0.1,65.0);
     rail.camera.setBloom(0.65,0.85);
     local bloom=gfx.setBloomFilter("gaussianPyramid",0.78,6,48.0);
     if(!bloom.ok) throw "railgun bloom: "+bloom.status.summary;
@@ -166,6 +170,15 @@ function rgVolumeUpdate(dt) {
         local rc=gfx.getRenderControl(); rc.enable("gbuffer");
         rc.enable("volumetricFog"); rc.compile();
     }
+    if (volumeGeometry==null) {
+        volumeGeometry=[];
+        foreach (i, fog in rail.volumeMedia) {
+            local distance=rail.length*i/5.0;
+            local point=rgPoint(distance,0.0,0.0);
+            fog.setPosition(point[0],point[1],point[2]);
+            volumeGeometry.append({point=point,delay=distance/rail.length*rail.flight});
+        }
+    }
     if(key_just_pressed("V")) rail.volumeOn=!rail.volumeOn;
     if(!rail.volumeOn || rail.age>2.6) return;
     rail.volumeClock+=dt;
@@ -174,15 +187,14 @@ function rgVolumeUpdate(dt) {
     local v=rail.volume;
     v.setCamera(rail.camera.getEyeX(),rail.camera.getEyeY(),rail.camera.getEyeZ(),
         rail.camera.getTargetX(),rail.camera.getTargetY(),rail.camera.getTargetZ(),
-        0.0,1.0,0.0,rail.camera.getFov(),1280.0/720.0,0.1,65.0);
+        0.0,1.0,0.0,rail.camera.getFov(),gfx.getWidth().tofloat()/gfx.getHeight(),0.1,65.0);
     v.clearFroxelGrid();
-    for(local i=0;i<rail.volumeMedia.len();i++) {
-        local distance=rail.length*i/5.0;
-        local t=rail.age-distance/rail.length*rail.flight;
+    foreach (i, fog in rail.volumeMedia) {
+        local entry=volumeGeometry[i];
+        local t=rail.age-entry.delay;
         local fade=rgClamp(1.0-t/2.5);
-        if(t<0.0 || fade<=0.0 || !rail.volumeOn) continue;
-        local point=rgPoint(distance,0.0,0.0);
-        local fog=rail.volumeMedia[i]; fog.setPosition(point[0],point[1],point[2]);
+        if(t<0.0 || fade<=0.0) continue;
+        local point=entry.point;
         fog.setExtinction(0.055*fade);
         v.injectFroxelLocalVolume(fog);
         local yellow=rgClamp(1.0-t/0.85);

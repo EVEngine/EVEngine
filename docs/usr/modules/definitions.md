@@ -25,7 +25,7 @@ local stale = registry.resolveHandle("general", "tutorial-guard", old_generation
 assert(!stale.ok);
 ```
 
-不能把 resolve 的借用视图一直留在下一次 replace 之后。跨帧保存逻辑键和 generation，
+脚本 `resolve` 的值是读取时的快照。跨帧需要当前定义时，保存逻辑键和 generation，
 访问时重新 resolveHandle；明确选择“拒绝旧 generation”或“重新读取当前定义”。
 不能悄悄把旧战斗中的技能改成新定义，热替换行为由业务域决定。
 
@@ -42,7 +42,8 @@ assert(candidate.atType("general", 0).getJson() == "{\"rank\":3}");
 
 registry 的快照包含自身版本、generation 和事件，不等于整个游戏存档。
 失败恢复保留原状态；玩家存档只记录逻辑引用及匹配的 contentVersion，先加载定义再恢复。
-eventAt 用于观察 definition_registered/reloaded 等变化，消费后由一个拥有者清理。
+`at`、`atType` 和 `eventAt` 各复制一项。越界返回 `null`，有效副本在注册表替换、清空或回收后仍可读取。
+`eventAt` 可读取 `definition_reloaded` 和 `definition_removed` 事件，消费后由一个拥有者清理。
 有 UI/AI 多消费者时不要让任一消费者单独清空共享事件。
 
 定义是否符合某个游戏 schema，需要业务域或 SchemaRegistry 显式验证；“JSON 可解析”

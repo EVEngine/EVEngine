@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import uuid
 from pathlib import Path
 
@@ -27,6 +28,25 @@ def scratch_parent() -> Path:
 
 
 class ExampleLayoutTests(unittest.TestCase):
+    def test_config_reads_comments_and_literals_are_not_assignments(self):
+        for source in ('config.width == 1024;', 'config.width;',
+                       '/*\nconfig = {}\n*/', '# config = {}',
+                       'local text = @"\nconfig = {}\n";'):
+            with self.subTest(source=source):
+                self.assertFalse(check_examples.assigns_config_table(source))
+        self.assertTrue(check_examples.assigns_config_table('/* config = {} */\nconfig.width = 1024'))
+
+    def test_changed_paths_use_nul_delimiters_and_propagate_git_errors(self):
+        result = mock.Mock(stdout='examples/中文 示例/main.nut\0examples/basic/config.nut\0')
+        with mock.patch.object(check_examples.subprocess, 'run', return_value=result) as run:
+            self.assertEqual(check_examples.changed_example_dirs('base'), ['basic', '中文 示例'])
+        self.assertIn('-z', run.call_args.args[0])
+        self.assertTrue(run.call_args.kwargs['check'])
+        error = check_examples.subprocess.CalledProcessError(128, ['git'])
+        with mock.patch.object(check_examples.subprocess, 'run', side_effect=error):
+            with self.assertRaises(check_examples.subprocess.CalledProcessError):
+                check_examples.changed_example_dirs('missing')
+
     def setUp(self):
         self.root = scratch_parent() / f"check-examples-{uuid.uuid4().hex[:8]}"
         (self.root / "examples").mkdir(parents=True)

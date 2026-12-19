@@ -12,6 +12,7 @@
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <functional>
+#include <type_traits>
 #include <utility>
 
 namespace eve::hexmap {
@@ -74,13 +75,32 @@ Result<void> HexMapModule::adoptGrid(graphics::Graphics* gfx, HexMap&& restored,
                                      const std::vector<HexUnitState>& units) {
     if (!gfx) return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "adoptGrid requires a graphics device", "hexmap"));
     if (restored.empty()) return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "adoptGrid requires a non-empty grid", "hexmap"));
+
+    HexVisibility candidateVisibility;
+    candidateVisibility.reset(restored.cellCount());
+    HexSearchContext candidateScratch;
+    candidateScratch.resize(restored.cellCount());
+    HexUnitRegistry candidateUnits;
+    candidateUnits.setTuning(units_.tuning());
+    auto loaded = candidateUnits.restore(restored, candidateVisibility, candidateScratch, units);
+    if (!loaded) return loaded;
+
+    const auto                   slotCount = static_cast<std::size_t>(restored.chunkCount() * kHexSurfaceCount);
+    std::vector<graphics::Mesh*> candidateMeshes(slotCount, nullptr);
+    std::vector<std::uint8_t>    candidatePopulated(slotCount, 0u);
+    static_assert(std::is_nothrow_move_assignable_v<HexMap>);
+    static_assert(std::is_nothrow_move_assignable_v<HexVisibility>);
+    static_assert(std::is_nothrow_move_assignable_v<HexSearchContext>);
+    static_assert(std::is_nothrow_move_assignable_v<HexUnitRegistry>);
+
     if (!meshes_.empty()) releaseMeshes(gfx);
     map_ = std::move(restored);
-    visibility_.reset(map_.cellCount());
-    units_.removeAll(map_, visibility_);
-    syncScratch();
-    clearMeshSlots();
-    return units_.restore(map_, visibility_, scratch_, units);
+    visibility_    = std::move(candidateVisibility);
+    scratch_       = std::move(candidateScratch);
+    units_         = std::move(candidateUnits);
+    meshes_        = std::move(candidateMeshes);
+    meshPopulated_ = std::move(candidatePopulated);
+    return Result<void>::success();
 }
 
 void HexMapModule::releaseMeshes(graphics::Graphics* gfx) {

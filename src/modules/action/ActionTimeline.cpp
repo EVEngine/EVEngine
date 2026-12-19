@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <set>
 #include <tuple>
 #include <utility>
@@ -544,10 +545,14 @@ Result<ActionTimeline> ActionTimeline::fromValue(const Value& value) {
             if (!montageValue || !montageValue->isObject())
                 return Result<ActionTimeline>::failure(
                     Diagnostic::error(DiagnosticCode::InvalidArgument, "expected montage settings object", "montage"));
+            auto layer = intField(*montageValue, "animationLayer", "montage.animationLayer");
+            if (!layer) return Result<ActionTimeline>::failure(layer.status());
+            if (layer.value() < 0 ||
+                layer.value() > static_cast<std::int64_t>(std::numeric_limits<std::uint32_t>::max()))
+                return invalid<ActionTimeline>("animation layer is outside the uint32 range", "montage.animationLayer");
             const Value* basePlayRate   = field(*montageValue, "basePlayRate");
             auto         looping        = boolField(*montageValue, "looping", "montage.looping");
             auto         footIk         = boolField(*montageValue, "footIk", "montage.footIk");
-            auto         layer          = intField(*montageValue, "animationLayer", "montage.animationLayer");
             auto         blendIn        = intField(*montageValue, "defaultBlendInNs", "montage.defaultBlendInNs");
             auto         blendOut       = intField(*montageValue, "defaultBlendOutNs", "montage.defaultBlendOutNs");
             auto         blendOutOffset = intField(*montageValue, "blendOutOffsetNs", "montage.blendOutOffsetNs");
@@ -555,8 +560,7 @@ Result<ActionTimeline> ActionTimeline::fromValue(const Value& value) {
             auto rootVertical   = boolField(*montageValue, "rootMotionVertical", "montage.rootMotionVertical");
             auto rootRotation   = boolField(*montageValue, "rootMotionRotation", "montage.rootMotionRotation");
             if (!basePlayRate || (!basePlayRate->isDouble() && !basePlayRate->isInt64()) || !looping || !footIk ||
-                !layer || !blendIn || !blendOut || !blendOutOffset || !rootHorizontal || !rootVertical ||
-                !rootRotation || layer.value() < 0)
+                !blendIn || !blendOut || !blendOutOffset || !rootHorizontal || !rootVertical || !rootRotation)
                 return Result<ActionTimeline>::failure(
                     Diagnostic::error(DiagnosticCode::InvalidArgument, "montage settings are invalid", "montage"));
             candidate.montage.basePlayRate =

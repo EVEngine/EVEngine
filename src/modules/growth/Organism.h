@@ -3,6 +3,7 @@
 
 #include "common/ECS.h"
 #include "common/Result.h"
+#include "growth/GrowthEvents.h"
 #include "growth/Species.h"
 
 #include <cstdint>
@@ -13,6 +14,7 @@
 namespace eve::growth {
 
 class GrowthWorld;
+class Growth;
 
 /** @brief One harvested or produced item line (no inventory dependency). */
 struct YieldReceipt {
@@ -36,6 +38,7 @@ public:
     struct Growth {
         std::string  speciesId;
         std::string  kindId;
+        OrganismId   organismId        = OrganismId::Invalid;
         OrganismKind kind              = OrganismKind::Custom;
         int          stageIndex        = 0;
         double       stageProgressDays = 0.0;
@@ -61,7 +64,6 @@ public:
         bool          pregnant               = false;
         double        gestationProgressDays  = 0.0;
         double        daysSinceReproduce     = 0.0;
-        std::uint64_t partnerStableId        = 0;
     };
 
     /** @brief Periodic produce timer (milk, crystals, spores as yield — not offspring). */
@@ -82,8 +84,13 @@ public:
      */
     [[nodiscard]] static Result<Organism*> createOrganism(const std::string& speciesId);
 
-    /** @brief Live organisms currently visible to Growth views. */
-    [[nodiscard]] static const std::vector<Organism*>& liveOrganisms();
+    /**
+     * @brief Collects live organisms visible in the current ECS table.
+     * @return Owned snapshot of pointers borrowed from the ECS table until each organism is released.
+     * @note Call on the current ECS table's owner thread, without callbacks.
+     * @cost Linear in visible organisms and allocates the snapshot.
+     */
+    [[nodiscard]] static std::vector<Organism*> liveOrganisms();
 
     [[nodiscard]] const std::string& speciesId();
     [[nodiscard]] const std::string& kindId();
@@ -132,11 +139,25 @@ public:
      */
     [[nodiscard]] Result<std::vector<YieldReceipt>> harvest();
 
-    /** @brief Stable ECS id for event correlation. */
-    [[nodiscard]] std::uint64_t stableId() const noexcept;
+    /** @brief Logical birth ID for event correlation; valid through this Growth episode. */
+    [[nodiscard]] OrganismId stableId() const noexcept;
 
     /** @brief Script destroy entry (aliases release). */
     void destroy();
+
+private:
+    friend class GrowthWorld;
+    friend class eve::growth::Growth;
+    static Result<Organism*> createChecked(const std::string& speciesId, const char* kind, const char* path);
+    /**
+     * @brief Initialize the current ECS table's organism with the admitted birth identity.
+     * @param species Definition borrowed for construction.
+     * @param identity Admitted identity from the Growth world.
+     * @return The initialized entity.
+     * @ownership The current ECS table owns the entity and the caller borrows it.
+     * @lifetime The borrow ends on entity release or destruction of the table.
+     */
+    static Organism* createFromSpecies(const SpeciesDef& species, OrganismId identity);
 };
 
 }  // namespace eve::growth

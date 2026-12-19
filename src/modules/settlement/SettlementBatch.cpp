@@ -18,6 +18,17 @@ eve::Result<T> failure(eve::Status status) {
     return eve::Result<T>::failure(std::move(status));
 }
 
+struct RollbackPrepared {
+    std::vector<std::unique_ptr<SettlementContext>>& contexts;
+    bool                                             published = false;
+
+    ~RollbackPrepared() {
+        if (published) return;
+        for (auto it = contexts.rbegin(); it != contexts.rend(); ++it)
+            if (auto* pending = (*it)->pendingApply()) pending->rollback();
+    }
+};
+
 }  // namespace
 
 eve::Result<std::vector<SettlementResult>> SettlementPipeline::settleAtomic(std::span<const SettlementRequest> requests,
@@ -50,83 +61,49 @@ eve::Result<std::vector<SettlementResult>> SettlementPipeline::settleAtomic(std:
     std::vector<SettlementResult>                   results(requests.size());
     std::vector<std::unique_ptr<SettlementContext>> contexts;
     contexts.reserve(requests.size());
-    const auto rollbackAll = [&]() noexcept {
-        for (auto it = contexts.rbegin(); it != contexts.rend(); ++it)
-            if (auto* pending = (*it)->pendingApply()) pending->rollback();
-    };
+    RollbackPrepared rollback{contexts};
+    try {
+        std::vector<game_event::GameEvent> pendingEvents;
+        std::vector<std::size_t>           eventResultIndexes;
+        for (std::size_t index = 0; index < requests.size(); ++index) {
+            results[index].requested = requests[index].magnitude;
+            results[index].tick      = requests[index].tick;
+            contexts.push_back(std::unique_ptr<SettlementContext>(
+                new SettlementContext(requests[index], results[index], *policies[index])));
+            auto prepared = prepare(*contexts.back(), results[index]);
+            if (!prepared) return failure<std::vector<SettlementResult>>(prepared.status());
+            auto committed = contexts.back()->pendingApply()->commit();
+            if (!committed) return failure<std::vector<SettlementResult>>(committed.status());
 
-    for (std::size_t index = 0; index < requests.size(); ++index) {
-        results[index].requested = requests[index].magnitude;
-        results[index].tick      = requests[index].tick;
-        contexts.push_back(std::unique_ptr<SettlementContext>(
-            new SettlementContext(requests[index], results[index], *policies[index])));
-        auto prepared = prepare(*contexts.back(), results[index]);
-        if (!prepared) {
-            const auto status = prepared.status();
-            rollbackAll();
-            return failure<std::vector<SettlementResult>>(status);
-        }
-        auto committed = contexts.back()->pendingApply()->commit();
-        if (!committed) {
-            const auto status = committed.status();
-            rollbackAll();
-            return failure<std::vector<SettlementResult>>(status);
-        }
-    }
-
-    const std::string eventSnapshot = events == nullptr ? std::string{} : events->snapshotJson();
-    for (std::size_t index = 0; index < contexts.size(); ++index) {
-        const auto* preparedEvent = contexts[index]->pendingEvent();
-        if (preparedEvent == nullptr) continue;
-        game_event::GameEvent envelope = *preparedEvent;
-        results[index].event           = envelope;
-        if (events == nullptr) continue;
-        try {
-            auto appended = events->append(envelope);
-            if (!appended) {
-                const auto status   = appended.status();
-                auto       restored = events->restore(eventSnapshot);
-                if (!restored) {
-                    const auto restoreStatus = restored.status();
-                    rollbackAll();
-                    return failure<std::vector<SettlementResult>>(restoreStatus);
+            if (const auto* pendingEvent = contexts.back()->pendingEvent()) {
+                if (events) {
+                    pendingEvents.push_back(*pendingEvent);
+                    eventResultIndexes.push_back(index);
+                } else {
+                    results[index].event = *pendingEvent;
                 }
-                rollbackAll();
-                return failure<std::vector<SettlementResult>>(status);
             }
-            const auto sequence = std::move(appended).takeValue();
-            envelope.sequence   = sequence;
-            if (const auto* stored = events->find(sequence)) {
-                results[index].event = *stored;
-            } else {
-                results[index].event = envelope;
-            }
-        } catch (const std::exception& exception) {
-            auto restored = events->restore(eventSnapshot);
-            if (!restored) {
-                const auto status = restored.status();
-                rollbackAll();
-                return failure<std::vector<SettlementResult>>(status);
-            }
-            rollbackAll();
-            return failure<std::vector<SettlementResult>>(
-                eve::DiagnosticCode::Failed, std::string("atomic settlement event append threw: ") + exception.what(),
-                "events");
-        } catch (...) {
-            auto restored = events->restore(eventSnapshot);
-            if (!restored) {
-                const auto status = restored.status();
-                rollbackAll();
-                return failure<std::vector<SettlementResult>>(status);
-            }
-            rollbackAll();
-            return failure<std::vector<SettlementResult>>(
-                eve::DiagnosticCode::Failed, "atomic settlement event append threw an unknown exception", "events");
         }
+
+        if (!pendingEvents.empty()) {
+            auto appended = events->appendBatch(std::move(pendingEvents));
+            if (!appended) return failure<std::vector<SettlementResult>>(appended.status());
+            auto& published = appended.value();
+            for (std::size_t index = 0; index < published.size(); ++index)
+                results[eventResultIndexes[index]].event = std::move(published[index]);
+        }
+    } catch (const std::exception& exception) {
+        return failure<std::vector<SettlementResult>>(
+            eve::DiagnosticCode::Failed, std::string("atomic settlement publication threw: ") + exception.what(),
+            "events");
+    } catch (...) {
+        return failure<std::vector<SettlementResult>>(
+            eve::DiagnosticCode::Failed, "atomic settlement publication threw an unknown exception", "events");
     }
 
     const bool anyApplied =
         std::any_of(results.begin(), results.end(), [](const auto& result) { return result.applied != 0.0; });
+    rollback.published = true;
     return eve::Result<std::vector<SettlementResult>>::success(
         std::move(results), eve::Status::success(anyApplied ? eve::StatusCode::Applied : eve::StatusCode::NoOp));
 }

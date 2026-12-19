@@ -19,6 +19,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Sequence
 
+from glb_io import encode_glb, read_glb
+
 
 REQUEST_SCHEMA = "eve.unreal-asset-export-request/1"
 RESULT_SCHEMA = "eve.unreal-asset-export-result/1"
@@ -185,7 +187,7 @@ def normalize_glb_weights(path: Path) -> int:
     Operates only on unpublished staging artifacts. Preserves all influence sets
     and original buffer bytes; adds float streams before manifest hashing.
     """
-    document = _validate_glb(path)
+    document, raw = _read_glb(path)
     indices = {index for mesh in document.get("meshes", [])
                for primitive in mesh.get("primitives", [])
                for name, index in primitive.get("attributes", {}).items()
@@ -197,23 +199,18 @@ def normalize_glb_weights(path: Path) -> int:
                  if accessors[index].get("componentType") in (5121, 5123)]
     if not converted:
         return 0
-    raw = path.read_bytes()
     chunks = []
-    offset = 12
+    offset = 0
     while offset < len(raw):
-        if offset + 8 > len(raw):
-            raise ConversionError("truncated GLB chunk header")
         size, kind = struct.unpack_from("<I4s", raw, offset)
-        if size % 4 or offset + 8 + size > len(raw):
-            raise ConversionError("invalid GLB chunk length")
         chunks.append((kind, raw[offset + 8:offset + 8 + size]))
         offset += 8 + size
-    if len(chunks) != 2 or chunks[0][0] != b"JSON" or chunks[1][0] != b"BIN\0":
+    if len(chunks) != 1 or chunks[0][0] != b"BIN\0":
         raise ConversionError("weight expansion requires a single embedded GLB buffer")
     buffers = document.get("buffers", [])
     if len(buffers) != 1 or "uri" in buffers[0]:
         raise ConversionError("weight expansion requires an embedded buffer")
-    binary = bytearray(chunks[1][1])
+    binary = bytearray(chunks[0][1])
     views = document.get("bufferViews", [])
     for index in sorted(converted):
         accessor = accessors[index]
@@ -226,11 +223,17 @@ def normalize_glb_weights(path: Path) -> int:
         width = 1 if accessor["componentType"] == 5121 else 2
         count = accessor["count"]
         stride = view.get("byteStride", 4 * width)
-        start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        view_offset = view.get("byteOffset", 0)
+        accessor_offset = accessor.get("byteOffset", 0)
+        view_length = view.get("byteLength")
+        if any(type(value) is not int or value < 0
+               for value in (count, stride, view_offset, accessor_offset, view_length)):
+            raise ConversionError("weight layout fields must be nonnegative integers")
+        start = view_offset + accessor_offset
         end = start + (count - 1) * stride + 4 * width
         if (view.get("buffer", 0) != 0 or count < 1 or stride < 4 * width
-                or start < 0 or end > len(chunks[1][1])
-                or end > view.get("byteOffset", 0) + view["byteLength"]):
+                or end > len(chunks[0][1])
+                or end > view_offset + view_length):
             raise ConversionError("weight accessor exceeds its buffer view")
         expanded = bytearray()
         for vertex in range(count):
@@ -247,36 +250,21 @@ def normalize_glb_weights(path: Path) -> int:
         accessor.pop("min", None)
         accessor.pop("max", None)
     buffers[0]["byteLength"] = len(binary)
-    encoded = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    encoded += b" " * (-len(encoded) % 4)
-    payload = (struct.pack("<I4s", len(encoded), b"JSON") + encoded
-               + struct.pack("<I4s", len(binary), b"BIN\0") + binary)
-    path.write_bytes(b"glTF" + struct.pack("<II", 2, 12 + len(payload)) + payload)
+    binary.extend(b"\0" * (-len(binary) % 4))
+    tail = struct.pack("<I4s", len(binary), b"BIN\0") + binary
+    path.write_bytes(encode_glb(document, tail))
     return len(converted)
 
 
-def _validate_glb(path: Path) -> dict:
-    data = path.read_bytes()
-    if len(data) < 12 or data[:4] != b"glTF":
-        raise ConversionError(f"{path.name}: Unreal did not produce a valid GLB header")
-    version = int.from_bytes(data[4:8], "little")
-    declared_size = int.from_bytes(data[8:12], "little")
-    if version != 2 or declared_size != len(data):
-        raise ConversionError(
-            f"{path.name}: invalid GLB version/length (version={version}, declared={declared_size})"
-        )
-    if len(data) < 20:
-        raise ConversionError(f"{path.name}: GLB has no JSON chunk")
-    chunk_size = int.from_bytes(data[12:16], "little")
-    if data[16:20] != b"JSON" or 20 + chunk_size > len(data):
-        raise ConversionError(f"{path.name}: invalid GLB JSON chunk")
+def _read_glb(path: Path) -> tuple[dict, bytes]:
     try:
-        document = json.loads(data[20 : 20 + chunk_size].decode("utf-8").rstrip(" \t\r\n\x00"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        raise ConversionError(f"{path.name}: invalid GLB JSON document: {error}") from error
-    if not isinstance(document, dict):
-        raise ConversionError(f"{path.name}: GLB JSON root must be an object")
-    return document
+        return read_glb(path)
+    except (ValueError, UnicodeDecodeError) as error:
+        raise ConversionError(f"{path.name}: invalid GLB: {error}") from error
+
+
+def _validate_glb(path: Path) -> dict:
+    return _read_glb(path)[0]
 
 
 def _validate_gltf(path: Path, staging_output: Path) -> tuple[dict, list[Path]]:

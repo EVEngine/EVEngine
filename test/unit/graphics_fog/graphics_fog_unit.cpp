@@ -22,6 +22,7 @@
 #include "zeroerr/unittest.h"
 
 #include <cmath>
+#include <limits>
 
 using namespace eve::graphics;
 using namespace eve::graphics::fog;
@@ -114,6 +115,9 @@ TEST_CASE("graphics.fog.spec.simulationAndCache") {
             clipper.clipAdvection(glm::vec3(6.f, 2.f, 4.f), glm::vec3(-8.f, 0.f, 0.f), domain(), glm::vec3(1.f));
         REQUIRE(clipped.x < 6.f);
         REQUIRE(clipped.x > 3.f);
+        const auto oversized =
+            clipper.clipAdvection(glm::vec3(6.f, 2.f, 4.f), glm::vec3(-1e20f, 0.f, 0.f), domain(), glm::vec3(1.f));
+        REQUIRE_EQ(oversized.x, 6.f);
     };
     SUB_CASE("density advance invalidates enhanced Beer cache; physical quality skips it") {
         auto enhanced = seeded();
@@ -130,6 +134,35 @@ TEST_CASE("graphics.fog.spec.simulationAndCache") {
         REQUIRE(skipped.code() == eve::StatusCode::NoOp);
         REQUIRE(!physical.beerCache().valid());
     };
+}
+
+TEST_CASE("graphics.fog.spec.reconfiguresDomainWithoutPublishingRejectedCandidates") {
+    auto            system = seeded();
+    const glm::vec3 light(0.f, 1.f, 0.f);
+    REQUIRE(system.ensureBeerCache(light, glm::vec3(1.f), 1.f).ok());
+    REQUIRE(system.beerCache().valid());
+    const auto revision = system.densityField().revision();
+    const auto density  = system.densityField().densityAt(0, 0, 0);
+    REQUIRE(density > 0.f);
+
+    auto replacement = domain();
+    replacement.minimum.x -= 3.f;
+    REQUIRE(!system.configureDomain(10, 8, 9, replacement, 0.f).ok());
+    REQUIRE_EQ(system.densityField().revision(), revision);
+    REQUIRE_EQ(system.densityField().densityAt(0, 0, 0), density);
+    REQUIRE_EQ(system.densityField().bounds().minimum.x, domain().minimum.x);
+    REQUIRE_EQ(system.fluid().width(), 8);
+    REQUIRE(system.beerCache().valid());
+    REQUIRE(system.stepSimulation(1.f / 60.f).ok());
+
+    const auto previousRevision = system.densityField().revision();
+    REQUIRE(system.configureDomain(10, 8, 9, replacement).ok());
+    REQUIRE_EQ(system.densityField().width(), 10);
+    REQUIRE_EQ(system.fluid().width(), 10);
+    REQUIRE_EQ(system.densityField().bounds().minimum.x, replacement.minimum.x);
+    REQUIRE_EQ(system.densityField().revision(), previousRevision + 1);
+    REQUIRE_EQ(system.densityField().densityAt(0, 0, 0), 0.f);
+    REQUIRE(!system.beerCache().valid());
 }
 
 TEST_CASE("graphics.fog.spec.opticalAndArtOutputs") {
@@ -232,4 +265,86 @@ TEST_CASE("graphics.fog.spec.renderInjectionAndFactory") {
         REQUIRE(created.value() != nullptr);
         REQUIRE(created.value()->quality() == FogQuality::Enhanced);
     };
+}
+
+TEST_CASE("graphics.fog.spec.publishesConcentrationOnceAndKeysBeerByOptics") {
+    auto       system = seeded(FogQuality::Fast);
+    const auto before = system.densityField().revision();
+    REQUIRE(system.seedHeightFog(1.2f, 0.f, .4f, .25f, 11u).ok());
+    REQUIRE_EQ(system.densityField().revision(), before + 1);
+    const auto  seededRevision = system.densityField().revision();
+    const float nan            = std::numeric_limits<float>::quiet_NaN();
+    REQUIRE(!system.seedHeightFog(1.2f, nan, .4f, .25f, 11u).ok());
+    REQUIRE_EQ(system.densityField().revision(), seededRevision);
+
+    const glm::vec3 light(0.f, 1.f, 0.f);
+    REQUIRE(system.ensureBeerCache(light, glm::vec3(1.f), 1.f).ok());
+    const auto initialVersion = system.beerCache().version();
+    REQUIRE(system.stepSimulation(.001f).ok());
+    REQUIRE_EQ(system.fluid().stepCount(), 0u);
+    REQUIRE_EQ(system.densityField().revision(), seededRevision);
+    REQUIRE_EQ(system.beerCache().version(), initialVersion);
+    REQUIRE(system.ensureBeerCache(light, glm::vec3(.5f), 3.f).ok());
+    REQUIRE_EQ(system.beerCache().version(), initialVersion);
+    REQUIRE(!system.ensureBeerCache(glm::vec3(0.f), glm::vec3(1.f), 1.f).ok());
+    REQUIRE_EQ(system.beerCache().version(), initialVersion);
+
+    REQUIRE(system.profile().configure(.4f, glm::vec3(.9f), .1f, 1.f, .4f, .6f).ok());
+    auto reference = seeded(FogQuality::Fast);
+    REQUIRE(reference.profile().configure(.4f, glm::vec3(.9f), .1f, 1.f, .4f, .6f).ok());
+    FogVolumeBound layer;
+    layer.kind       = FogVolumeBound::Kind::HeightLayer;
+    layer.heightMin  = 0.f;
+    layer.heightMax  = 3.f;
+    const auto march = [&](const FogSystem& fog) {
+        return fog.marchRay(glm::vec3(0.f, 1.f, 6.f), glm::vec3(0.f, 0.f, -1.f), layer, light, glm::vec3(1.f), 1.f,
+                            glm::vec3(0.f), glm::vec3(0.f), 8.f);
+    };
+    auto withStaleCache = march(system);
+    auto uncached       = march(reference);
+    REQUIRE(withStaleCache.ok());
+    REQUIRE(uncached.ok());
+    REQUIRE(uncached.value().inScatter.x > 0.f);
+    REQUIRE_EQ(withStaleCache.value().inScatter.x, uncached.value().inScatter.x);
+    REQUIRE(system.ensureBeerCache(light, glm::vec3(1.f), 1.f).ok());
+    REQUIRE_EQ(system.beerCache().version(), initialVersion + 1);
+    REQUIRE(system.ensureBeerCache(glm::vec3(1.f, 0.f, 0.f), glm::vec3(1.f), 1.f).ok());
+    REQUIRE_EQ(system.beerCache().version(), initialVersion + 2);
+    REQUIRE(system.stepSimulation(.02f).ok());
+    REQUIRE_EQ(system.fluid().stepCount(), 1u);
+    REQUIRE_EQ(system.densityField().revision(), seededRevision + 1);
+    REQUIRE(!system.beerCache().valid());
+}
+
+TEST_CASE("graphics.fog.spec.rejectsNonprogressingFixedStepsAndSingularProjection") {
+    MacFluidGrid empty;
+    const int    high = std::numeric_limits<int>::max();
+    REQUIRE_EQ(empty.uAt(0, 0, 0), 0.f);
+    REQUIRE_EQ(empty.vAt(0, 0, 0), 0.f);
+    REQUIRE_EQ(empty.wAt(0, 0, 0), 0.f);
+    REQUIRE_EQ(empty.velocityAtCell(high, high, high).x, 0.f);
+
+    FogSystem system;
+    REQUIRE(system.configureDomain(8, 6, 8, domain(), 1e-20f).ok());
+    REQUIRE(system.seedHeightFog(1.f, 0.f, .2f, 0.f).ok());
+    const auto revision = system.densityField().revision();
+    REQUIRE(!system.stepSimulation(.1f).ok());
+    REQUIRE_EQ(system.simulationTime(), 0.f);
+    REQUIRE_EQ(system.fluid().stepCount(), 0u);
+    REQUIRE_EQ(system.densityField().revision(), revision);
+
+    const float nan = std::numeric_limits<float>::quiet_NaN();
+    REQUIRE_EQ(system.densityField().sampleDensity(glm::vec3(nan)), 0.f);
+    REQUIRE_EQ(system.densityField().sampleLightAssist(glm::vec3(nan)).x, 0.f);
+
+    AtmosphereVolume volume;
+    volume.resize(16, 9, 16);
+    volume.setDepthRange(.1f, 40.f);
+    volume.at(8, 4, 4).extinction = .7f;
+    const glm::vec3 light(0.f, 1.f, 0.f);
+    REQUIRE(!system.renderToFroxel(volume, glm::mat4(0.f), light, glm::vec3(1.f), 1.f).ok());
+    REQUIRE(!system.injectToFroxel(volume, glm::mat4(0.f)).ok());
+    REQUIRE(!system.renderToFroxel(volume, glm::mat4(1.f), light, glm::vec3(1.f), -1.f).ok());
+    REQUIRE_EQ(volume.getWidth(), 16);
+    REQUIRE_EQ(volume.at(8, 4, 4).extinction, .7f);
 }

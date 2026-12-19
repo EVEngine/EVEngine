@@ -31,7 +31,7 @@ make run/linux-debug GAME=examples/ik-spider-3d
 | Space | 暂停 / 继续 |
 | R | 按固定 seed 重建蜘蛛 |
 
-启动打印 `IK_SPIDER3D_READY …`；爬行约 2.8s 后写出 `ik-spider-3d.png`。
+启动打印 `IK_SPIDER3D_READY …`；爬行约 2.8s 后写出 `ik-spider-3d-capture.png`。
 
 ## 文件
 
@@ -48,6 +48,6 @@ python3 scripts/check_examples.py
 MIN_RUN_SECONDS=2 RUN_SECONDS=6 bash scripts/smoke_examples.sh ik-spider-3d
 ```
 
-引擎读回预览（约 2.8s 爬行后自动写出）：
+引擎读回参考画面：
 
 ![3D 自主爬行的 IK 蜘蛛](ik-spider-3d.png)

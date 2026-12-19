@@ -3,6 +3,7 @@
 #include <array>
 #include <cmath>
 #include <limits>
+#include <utility>
 #include "graphics/Canvas.h"
 #include "graphics/Graphics.h"
 #include "graphics/Mesh.h"
@@ -15,7 +16,8 @@ namespace eve::graphics {
 ReflectionProbeCapture::ReflectionProbeCapture(Graphics *gfx) : gfx_(gfx) {}
 
 ReflectionProbeCapture::~ReflectionProbeCapture() {
-    const auto registries = registries_;
+    lifetime_.reset();
+    const auto registries = std::exchange(registries_, {});
     for (ReflectionProbeRegistry *registry : registries)
         if (registry) registry->remove(this);
 }

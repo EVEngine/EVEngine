@@ -55,6 +55,29 @@ Heightmap slope(int size) {
 }
 }  // namespace
 
+TEST_CASE("procgen.mesh.appendTransformedPreservesOptionalColors") {
+    MeshBuild colored = crossingQuad();
+    REQUIRE(colored.setColor(0, 0.25f, 0.5f, 0.75f, 0.125f).ok());
+
+    MeshBuild destination;
+    REQUIRE(destination.appendTransformed(&colored, 0, 0, 0, 0, 1, 1, 1));
+    REQUIRE(destination.hasVertexColors());
+    for (int component = 0; component < 4; ++component)
+        REQUIRE(destination.getColor(0, component) == colored.getColor(0, component));
+
+    MeshBuild plain = crossingQuad();
+    REQUIRE(destination.appendTransformed(&plain, 0, 0, 0, 0, 1, 1, 1));
+    REQUIRE(destination.getColor(4, 3) == 1.0f);
+    REQUIRE(destination.getColor(0, 3) == 0.125f);
+
+    REQUIRE(plain.appendTransformed(&colored, 0, 0, 0, 0, -1, 1, 1));
+    REQUIRE(plain.getColor(0, 3) == 1.0f);
+    REQUIRE(plain.getColor(4, 3) == 0.125f);
+    REQUIRE(plain.getIndex(6) == 4);
+    REQUIRE(plain.getIndex(7) == 6);
+    REQUIRE(plain.getIndex(8) == 5);
+}
+
 TEST_CASE("GTS terrain base mesh documents resolution sampling and atomic failure") {
     SUB_CASE("all save resolutions preserve world bounds and normalized normals") {
         const int vertices[] = {289, 81, 25, 9, 4};

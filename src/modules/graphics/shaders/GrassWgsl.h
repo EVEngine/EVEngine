@@ -241,7 +241,7 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
         let packedDetail = max(p(17u), 0.0);
         let hardDistance = floor(packedDetail);
         let density = clamp(fract(packedDetail) * 2.0, 0.0, 1.0);
-        if (detailDistance > hardDistance || hash > density) { discard; }
+        if (detailDistance > hardDistance || random > density) { discard; }
         let fade = (1.0 - clamp((detailDistance - p(13u)) /
                                  max(p(14u), 0.0001), 0.0, 1.0)) * 2.0;
         mask.a *= fade;

@@ -101,17 +101,25 @@ EditorGizmoSnapshot EditorGizmoPreviewBuilder::joint(const PhysicsJointTarget& t
         !vector3(property(snapshot, "joint.axis"), axis))
         return failure(result.target, result.targetRevision, "editor.gizmo.invalid-joint",
                        "Joint gizmo requires body references, anchors, axis and a position resolver");
-    auto originA = bodies(*bodyA); auto originB = bodies(*bodyB);
-    if (!originA.ok() || !originB.ok())
+    auto       originA   = bodies(*bodyA);
+    auto       originB   = bodies(*bodyB);
+    const bool resolvedA = originA.ok();
+    const bool resolvedB = originB.ok();
+    if (!resolvedA || !resolvedB)
         return failure(result.target, result.targetRevision, "editor.gizmo.joint-body-not-found",
                        "Joint gizmo could not resolve both body positions");
+    const auto&           positionA = originA.value();
+    const auto&           positionB = originB.value();
     std::array<double, 3> anchorA, anchorB, line;
     for (std::size_t i = 0; i < 3; ++i) {
-        anchorA[i] = originA.value().at(i) + localA[i];
-        anchorB[i] = originB.value().at(i) + localB[i];
+        anchorA[i] = positionA[i] + localA[i];
+        anchorB[i] = positionB[i] + localB[i];
         line[i] = anchorB[i] - anchorA[i];
     }
-    const double length = std::sqrt(line[0] * line[0] + line[1] * line[1] + line[2] * line[2]);
+    const double length = std::hypot(line[0], line[1], line[2]);
+    if (!std::isfinite(length))
+        return failure(result.target, result.targetRevision, "editor.gizmo.invalid-joint-position",
+                       "Joint gizmo body positions must produce finite anchors and separation");
     if (length > 1e-12) for (double& component : line) component /= length;
     result.primitives.push_back({"anchor-a", "wire-sphere", anchorA, {}, {}, {1.0, 0.3, 0.2, 1.0}, 0.12, 0.0, false});
     result.primitives.push_back({"anchor-b", "wire-sphere", anchorB, {}, {}, {0.2, 0.6, 1.0, 1.0}, 0.12, 0.0, false});

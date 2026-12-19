@@ -11,33 +11,27 @@
 namespace eve::archspace {
 namespace {
 
-constexpr double kEps = 1e-8;
+constexpr double kMinimumCellSize  = 1e-8;
+constexpr double kMaximumGridCells = 16.0 * 1024 * 1024;
 
-bool pointInPolygon(Vec2 p, const std::vector<Vec2>& poly) {
-    if (poly.size() < 3) return false;
-    bool inside = false;
-    for (std::size_t i = 0, j = poly.size() - 1; i < poly.size(); j = i++) {
-        const Vec2& a         = poly[i];
-        const Vec2& b         = poly[j];
-        const bool  intersect = ((a.z > p.z) != (b.z > p.z)) &&
-                               (p.x < (b.x - a.x) * (p.z - a.z) / ((b.z - a.z) + (b.z == a.z ? kEps : 0.0)) + a.x);
-        if (intersect) inside = !inside;
-    }
-    return inside;
+std::size_t gridIndex(const GridProjection& grid, int x, int z) {
+    return static_cast<std::size_t>(z) * static_cast<std::size_t>(grid.width) + static_cast<std::size_t>(x);
 }
 
 void stampSegment(GridProjection& grid, Vec2 a, Vec2 b, GridCellKind kind) {
-    if (grid.width <= 0 || grid.height <= 0 || grid.cellSize <= kEps) return;
-    const double len   = std::sqrt((b.x - a.x) * (b.x - a.x) + (b.z - a.z) * (b.z - a.z));
-    const int    steps = std::max(1, static_cast<int>(std::ceil(len / (grid.cellSize * 0.5))));
+    // Every wall endpoint contributes to the bounded grid above. Measure in cells
+    // so large world coordinates never enter a squared-length calculation.
+    const double cellsX = (b.x - a.x) / grid.cellSize;
+    const double cellsZ = (b.z - a.z) / grid.cellSize;
+    const int    steps  = std::max(1, static_cast<int>(std::ceil(2.0 * std::hypot(cellsX, cellsZ))));
     for (int s = 0; s <= steps; ++s) {
         const double t  = static_cast<double>(s) / static_cast<double>(steps);
         const double x  = a.x + (b.x - a.x) * t;
         const double z  = a.z + (b.z - a.z) * t;
-        const int    cx = static_cast<int>(std::floor((x - grid.originX) / grid.cellSize));
-        const int    cz = static_cast<int>(std::floor((z - grid.originZ) / grid.cellSize));
-        if (cx < 0 || cz < 0 || cx >= grid.width || cz >= grid.height) continue;
-        const std::size_t idx = static_cast<std::size_t>(cz * grid.width + cx);
+        const double cx = (x - grid.originX) / grid.cellSize;
+        const double cz = (z - grid.originZ) / grid.cellSize;
+        if (!(cx >= 0.0 && cx < grid.width && cz >= 0.0 && cz < grid.height)) continue;
+        const std::size_t idx = gridIndex(grid, static_cast<int>(cx), static_cast<int>(cz));
         if (kind == GridCellKind::Wall || grid.cells[idx] == GridCellKind::Empty ||
             grid.cells[idx] == GridCellKind::Floor) {
             grid.cells[idx] = kind;
@@ -65,10 +59,10 @@ eve::Result<GridProjection> bakeGridProjection(const Document& document, const s
         return eve::Result<GridProjection>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::NotFound, "ArchSpace grid bake requires an existing level",
                                    "levelId", {}, "archspace.grid"));
-    if (!std::isfinite(cellSize) || cellSize <= kEps)
-        return eve::Result<GridProjection>::failure(
-            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
-                                   "ArchSpace grid cellSize must be finite and > 0", "cellSize", {}, "archspace.grid"));
+    if (!std::isfinite(cellSize) || cellSize <= kMinimumCellSize)
+        return eve::Result<GridProjection>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::InvalidArgument, "ArchSpace grid cellSize must be finite and greater than 1e-8",
+            "cellSize", {}, "archspace.grid"));
     if (orientation != "orthogonal" && orientation != "isometric")
         return eve::Result<GridProjection>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "ArchSpace grid orientation must be orthogonal or isometric",
@@ -110,10 +104,17 @@ eve::Result<GridProjection> bakeGridProjection(const Document& document, const s
     minZ -= cellSize;
     maxX += cellSize;
     maxZ += cellSize;
+    const double width  = std::ceil((maxX - minX) / cellSize);
+    const double height = std::ceil((maxZ - minZ) / cellSize);
+    if (!std::isfinite(width) || !std::isfinite(height) ||
+        std::max(1.0, width) * std::max(1.0, height) > kMaximumGridCells)
+        return eve::Result<GridProjection>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                           "ArchSpace grid exceeds the 16M-cell budget",
+                                                                           "size", {}, "archspace.grid"));
     grid.originX            = minX;
     grid.originZ            = minZ;
-    grid.width              = std::max(1, static_cast<int>(std::ceil((maxX - minX) / cellSize)));
-    grid.height             = std::max(1, static_cast<int>(std::ceil((maxZ - minZ) / cellSize)));
+    grid.width              = static_cast<int>(std::max(1.0, width));
+    grid.height             = static_cast<int>(std::max(1.0, height));
     const std::size_t count = static_cast<std::size_t>(grid.width) * static_cast<std::size_t>(grid.height);
     grid.cells.assign(count, GridCellKind::Empty);
     grid.regionIds.assign(count, {});
@@ -125,7 +126,7 @@ eve::Result<GridProjection> bakeGridProjection(const Document& document, const s
                               grid.originZ + (static_cast<double>(z) + 0.5) * cellSize};
             const auto region = query.regionAt(sample, levelId);
             if (!region) continue;
-            const std::size_t idx = static_cast<std::size_t>(z * grid.width + x);
+            const std::size_t idx = gridIndex(grid, x, z);
             grid.cells[idx]       = GridCellKind::Floor;
             grid.regionIds[idx]   = region->id;
         }

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <stdexcept>
 
 namespace eve::weather {
 
@@ -19,6 +20,10 @@ float cellNoise(int x, int y) {
     return v - std::floor(v);
 }
 
+int stampCell(double point, int dimension) {
+    return static_cast<int>(std::clamp(std::floor(point), 0.0, static_cast<double>(dimension - 1)));
+}
+
 }  // namespace
 
 SnowField::SnowField(int width, int height) {
@@ -26,9 +31,13 @@ SnowField::SnowField(int width, int height) {
 }
 
 void SnowField::resize(int width, int height) {
-    width_ = std::max(width, 0);
-    height_ = std::max(height, 0);
-    data_.assign(size_t(width_) * size_t(height_), 0.f);
+    width  = std::max(width, 0);
+    height = std::max(height, 0);
+    if (width != 0 && static_cast<size_t>(height) > data_.max_size() / static_cast<size_t>(width))
+        throw std::length_error("snow field exceeds representable grid size");
+    data_.assign(static_cast<size_t>(width) * static_cast<size_t>(height), 0.f);
+    width_  = width;
+    height_ = height;
     dirty_ = true;
 }
 
@@ -37,13 +46,14 @@ bool SnowField::inBounds(int x, int y) const {
 }
 
 void SnowField::fill(float v) {
+    if (!std::isfinite(v)) return;
     const float c = clamp01(v);
     std::fill(data_.begin(), data_.end(), c);
     dirty_ = true;
 }
 
 void SnowField::setHeight(int x, int y, float h) {
-    if (!inBounds(x, y)) return;
+    if (!inBounds(x, y) || !std::isfinite(h)) return;
     data_[size_t(y) * width_ + x] = clamp01(h);
     dirty_ = true;
 }
@@ -55,46 +65,46 @@ float SnowField::height(int x, int y) const {
 
 void SnowField::stampFootprint(float cx, float cz, float dirX, float dirZ, float radius,
                                float depth) {
-    if (width_ <= 0 || height_ <= 0) return;
+    if (width_ <= 0 || height_ <= 0 || !std::isfinite(cx) || !std::isfinite(cz) || !std::isfinite(dirX) ||
+        !std::isfinite(dirZ) || !std::isfinite(radius) || !std::isfinite(depth))
+        return;
 
-    float len = std::sqrt(dirX * dirX + dirZ * dirZ);
+    const double len = std::sqrt(static_cast<double>(dirX) * dirX + static_cast<double>(dirZ) * dirZ);
     if (len < 1e-5f) {
         dirX = 1.f;
         dirZ = 0.f;
     } else {
-        dirX /= len;
-        dirZ /= len;
+        dirX = static_cast<float>(dirX / len);
+        dirZ = static_cast<float>(dirZ / len);
     }
 
     const float r = std::max(radius, 0.25f);
     const float d = std::clamp(depth, 0.f, 1.f);
     const float across = r * 0.55f;  // footprints are longer than they are wide
-    const float margin = r * 1.25f;
-    const int x0 = int(std::floor(cx - margin));
-    const int x1 = int(std::floor(cx + margin));
-    const int z0 = int(std::floor(cz - margin));
-    const int z1 = int(std::floor(cz + margin));
+    const double margin = static_cast<double>(r) * 1.25;
+    const int    x0     = stampCell(cx - margin, width_);
+    const int    x1     = stampCell(cx + margin, width_);
+    const int    z0     = stampCell(cz - margin, height_);
+    const int    z1     = stampCell(cz + margin, height_);
 
     for (int z = z0; z <= z1; ++z) {
         for (int x = x0; x <= x1; ++x) {
-            if (!inBounds(x, z)) continue;
-            const float dx = float(x) - cx;
-            const float dz = float(z) - cz;
-            const float along = dx * dirX + dz * dirZ;
-            const float perp = -dx * dirZ + dz * dirX;
-            const float n = std::sqrt((along / r) * (along / r) +
-                                      (perp / across) * (perp / across));
+            const double dx    = static_cast<double>(x) - cx;
+            const double dz    = static_cast<double>(z) - cz;
+            const double along = (dx * dirX + dz * dirZ) / r;
+            const double perp  = (-dx * dirZ + dz * dirX) / across;
+            const double n     = std::sqrt(along * along + perp * perp);
             if (n > 1.2f) continue;
 
             // Flat-bottomed step profile: full depth out to ~72% of the
             // footprint, then steep walls rising to the surface. Reads much
             // clearer than a soft bowl once the mesh is smooth-shaded.
-            const float depression = d * (1.f - smoothstep(0.72f, 1.f, n));
+            const float normalized = static_cast<float>(n);
+            const float depression = d * (1.f - smoothstep(0.72f, 1.f, normalized));
             // Kicked-snow mounds ringing the footprint: a per-cell hash makes
             // the raised rim lumpy (snow thrown to the side while walking),
             // instead of a perfect smooth ring.
-            const float ring = smoothstep(0.72f, 1.f, n) *
-                               (1.f - smoothstep(1.f, 1.18f, n));
+            const float ring = smoothstep(0.72f, 1.f, normalized) * (1.f - smoothstep(1.f, 1.18f, normalized));
             const float rnd = 0.35f + 0.65f * cellNoise(x, z);
             const float rim = d * 0.5f * ring * rnd;
             float &cell = data_[size_t(z) * width_ + x];
@@ -105,24 +115,25 @@ void SnowField::stampFootprint(float cx, float cz, float dirX, float dirZ, float
 }
 
 void SnowField::stampImpact(float cx, float cz, float radius, float depth) {
-    if (width_ <= 0 || height_ <= 0) return;
+    if (width_ <= 0 || height_ <= 0 || !std::isfinite(cx) || !std::isfinite(cz) || !std::isfinite(radius) ||
+        !std::isfinite(depth))
+        return;
 
     const float r = std::max(radius, 0.25f);
     const float d = std::clamp(depth, 0.f, 1.f);
-    const float margin = r * 1.45f;
-    const int x0 = int(std::floor(cx - margin));
-    const int x1 = int(std::floor(cx + margin));
-    const int z0 = int(std::floor(cz - margin));
-    const int z1 = int(std::floor(cz + margin));
+    const double margin = static_cast<double>(r) * 1.45;
+    const int    x0     = stampCell(cx - margin, width_);
+    const int    x1     = stampCell(cx + margin, width_);
+    const int    z0     = stampCell(cz - margin, height_);
+    const int    z1     = stampCell(cz + margin, height_);
 
     for (int z = z0; z <= z1; ++z) {
         for (int x = x0; x <= x1; ++x) {
-            if (!inBounds(x, z)) continue;
-            const float dx = float(x) - cx;
-            const float dz = float(z) - cz;
-            const float dist = std::sqrt(dx * dx + dz * dz);
-            const float n = dist / r;
-            if (n > 1.45f) continue;
+            const double dx       = static_cast<double>(x) - cx;
+            const double dz       = static_cast<double>(z) - cz;
+            const double distance = std::sqrt(dx * dx + dz * dz) / r;
+            if (distance > 1.45f) continue;
+            const float n = static_cast<float>(distance);
 
             const float bowl = d * (1.f - n) * (1.f - n);
             // Random ejecta ring: snow thrown out of the crater piles up in
@@ -139,7 +150,7 @@ void SnowField::stampImpact(float cx, float cz, float radius, float depth) {
 }
 
 void SnowField::addSnowfall(float amount) {
-    if (amount <= 0.f || data_.empty()) return;
+    if (!std::isfinite(amount) || amount <= 0.f || data_.empty()) return;
     for (float &v : data_) {
         v = std::min(1.f, v + amount);
     }

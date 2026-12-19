@@ -5,7 +5,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <cstring>
 #include <utility>
 
 namespace eve::virtualgeometry_editing {
@@ -34,13 +33,19 @@ Result<VirtualGeometryBuildArtifact> VirtualGeometryBuildRuntime::build(
         if (d.severity() == DiagnosticSeverity::Error)
             return Result<VirtualGeometryBuildArtifact>::failure(
                 Status(EditorStatus::Rejected, diagnostics));
-    if (document.value().sourceAsset.empty())
+    const auto settings = document.value();
+    const auto revision = document.revision();
+    if (settings.sourceAsset.empty())
         return eve::editing::failed<VirtualGeometryBuildArtifact>(EditorStatus::Rejected,
                                                                   RuleId("editor.virtualgeometry.source"),
                                                                   "VirtualGeometry build requires a source asset");
-    auto resolved = resolver.resolve(document.value().sourceAsset);
+    auto resolved = resolver.resolve(settings.sourceAsset);
     if (!resolved.ok())
         return Result<VirtualGeometryBuildArtifact>::failure(resolved.status());
+    if (document.revision() != revision)
+        return eve::editing::failed<VirtualGeometryBuildArtifact>(
+            EditorStatus::Conflict, RuleId("editor.virtualgeometry.stale-source"),
+            "VirtualGeometry document changed while resolving its source");
     auto&      mesh           = resolved.value();
     const bool normalsInvalid = !mesh.normals.empty() && mesh.normals.size() != mesh.positions.size();
     if (mesh.positions.empty() || mesh.positions.size() % 3 != 0 || mesh.indices.empty() ||
@@ -55,6 +60,11 @@ Result<VirtualGeometryBuildArtifact> VirtualGeometryBuildRuntime::build(
             return eve::editing::failed<VirtualGeometryBuildArtifact>(EditorStatus::Rejected,
                                                                       RuleId("editor.virtualgeometry.position"),
                                                                       "VirtualGeometry positions must be finite");
+    for (float value : mesh.normals)
+        if (!std::isfinite(value))
+            return eve::editing::failed<VirtualGeometryBuildArtifact>(EditorStatus::Rejected,
+                                                                      RuleId("editor.virtualgeometry.normal"),
+                                                                      "VirtualGeometry normals must be finite");
     for (std::uint32_t index : mesh.indices)
         if (index >= vertices)
             return eve::editing::failed<VirtualGeometryBuildArtifact>(EditorStatus::Rejected,
@@ -68,12 +78,12 @@ Result<VirtualGeometryBuildArtifact> VirtualGeometryBuildRuntime::build(
     input.normals     = mesh.normals.empty() ? nullptr : mesh.normals.data();
     input.indices     = mesh.indices.data();
     input.indexCount  = static_cast<int>(mesh.indices.size());
-    if (!builder.build(input, document.value().builder, *candidate))
+    if (!builder.build(input, settings.builder, *candidate))
         return eve::editing::failed<VirtualGeometryBuildArtifact>(
             EditorStatus::Failed, RuleId("editor.virtualgeometry.build"),
             "VirtualGeometry builder rejected the candidate mesh");
     VirtualGeometryBuildArtifact artifact;
-    artifact.sourceRevision  = document.revision();
+    artifact.sourceRevision  = revision;
     artifact.vertices        = candidate->vertexCount;
     artifact.sourceTriangles = mesh.indices.size() / 3;
     artifact.storedTriangles = candidate->triangles.size() / 3;
@@ -92,7 +102,7 @@ Result<VirtualGeometryBuildArtifact> VirtualGeometryBuildRuntime::build(
                     EditorStatus::Failed, RuleId("editor.virtualgeometry.dag"),
                     "VirtualGeometry builder produced an invalid child reference");
     }
-    const auto&     v      = document.value();
+    const auto&     v          = settings;
     constexpr float pi     = 3.14159265358979323846f;
     const float projection = static_cast<float>(v.previewHeight) / (2.f * std::tan(v.previewFov * pi / 180.f * .5f));
     for (int sample = 0; sample < v.distanceSamples; ++sample) {
@@ -108,7 +118,7 @@ Result<VirtualGeometryBuildArtifact> VirtualGeometryBuildRuntime::build(
         artifact.lodCurve.push_back(std::move(point));
     }
     asset_             = std::move(candidate);
-    revision_          = document.revision();
+    revision_          = revision;
     return eve::editing::applied<VirtualGeometryBuildArtifact>(std::move(artifact), diagnostics);
 }
 }  // namespace eve::virtualgeometry_editing

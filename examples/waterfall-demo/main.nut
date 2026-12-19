@@ -1,13 +1,11 @@
 // Waterfall demo — flowing-water sheet shader.
 // A vertical waterfall plane with downward flow streaks, turbulence and
 // foam at the top lip + bottom splash pool. Press F to dump the current
-// frame to /tmp/waterfall_demo.png.
+// frame to waterfall_demo.png.
 
 persist fall = null
 persist fallEnt = null
 persist fallCam = null
-persist fallTime = 0.0
-persist fallSaved = false
 persist fallContext = []
 
 function fallProp(x,y,z,sx,sy,sz,r,g,b,rock=false) {
@@ -61,24 +59,15 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    fallTime += dt;
     if (fall != null) fall.update(dt);
     // 手动保存当前帧（头部注释约定）。
-    if (keyboard.isDown("F") || keyboard.isDown("f")) {
-        if (gfx.saveFramePng("/tmp/waterfall_demo.png"))
-            print("waterfall frame saved: /tmp/waterfall_demo.png\n");
+    if (key_just_pressed("f")) {
+        if (gfx.saveFramePng("waterfall_demo.png"))
+            print("waterfall frame saved: waterfall_demo.png\n");
     }
 };
 
 eve_render = function() {
-    // saveFramePng reads the frame presented at the end of the previous tick,
-    // so wait a couple of seconds for the swapchain to have a presented image.
-    if (!fallSaved && fallTime > 1.5) {
-        if (gfx.saveFramePng("/tmp/waterfall_demo.png")) {
-            print("waterfall frame saved: /tmp/waterfall_demo.png\n");
-        }
-        fallSaved = true;
-    }
     gfx.clear();
     gfx.render3D();
 };

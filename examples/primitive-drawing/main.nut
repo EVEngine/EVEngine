@@ -69,6 +69,7 @@ eve_init = function() {
     primitiveCamera.setTarget(0.0, 1.2, -3.0);
     primitiveCamera.setFov(52.0);
     primitiveCamera.setAmbient(0.24, 0.27, 0.34);
+    primitiveCamera.setActive(true);
 
     if (primitiveObjects.len() == 0) buildPrimitiveScene();
 };

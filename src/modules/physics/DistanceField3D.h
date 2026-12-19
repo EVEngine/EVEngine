@@ -1,9 +1,11 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include <algorithm>
 #include <cstddef>
+#include <optional>
 #include <vector>
 
 namespace eve::physics {
@@ -18,6 +20,9 @@ public:
     /** @brief Distance field 3 d. */
     DistanceField3D(int width, int height, int depth, float cellSize, float originX,
                     float originY, float originZ, float outsideDistance);
+
+    /** @brief Observe this instance on its owner thread. Copies have independent identities. */
+    [[nodiscard]] LifetimeWitness lifetimeWitness() const;
 
     /** @brief Replace every sample in x-fastest, then y, then z order. */
     void setDistances(const std::vector<float> &distances);
@@ -171,6 +176,11 @@ public:
     bool didMoverHitWall() const { return moverHitWall_; }
 
 private:
+    friend class DistanceField3DSdf;
+
+    [[nodiscard]] float sampleGrid(float x, float y, float z) const;
+    [[nodiscard]] bool  sampleUnitGradient(float x, float y, float z, float minChange, float &nx, float &ny,
+                                           float &nz) const;
     bool validIndex(int x, int y, int z) const;
     bool validRegion(int x, int y, int z, int width, int height, int depth) const;
     size_t index(int x, int y, int z) const;
@@ -204,6 +214,14 @@ private:
     bool moverHitWall_ = false;
     bool moverStepping_ = false;
     unsigned int revision_ = 0;
+
+    struct InstanceLifetime {
+        mutable std::optional<LifetimeOwner> owner;
+
+        InstanceLifetime() = default;
+        InstanceLifetime(const InstanceLifetime &) noexcept {}
+        InstanceLifetime &operator=(const InstanceLifetime &) noexcept { return *this; }
+    } lifetime_;
 };
 
 }  // namespace eve::physics

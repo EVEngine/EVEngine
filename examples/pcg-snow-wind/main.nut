@@ -14,7 +14,10 @@ eve_init=function(){
     snowWeather=eve.Weather();snowWeather.setPreset("snow");snowWeather.setIntensity(1.0);
     local result=snowWeather.setSnowWind(4.5,-2.8,1.5);if(!result.ok)throw result.status.summary;
     snowWeather.init(gfx);
-    print("PCG_SNOW_WIND_READY x="+snowWeather.getSnowWindX()+" y="+snowWeather.getSnowWindY()+" z="+snowWeather.getSnowWindZ()+" world=true");
+    local windX=snowWeather.getSnowWindX(),windY=snowWeather.getSnowWindY(),windZ=snowWeather.getSnowWindZ();
+    if(abs(windX-4.5)>0.001 || abs(windY+2.8)>0.001 || abs(windZ-1.5)>0.001)
+        throw "snow wind changed while initializing the weather system";
+    print("PCG_SNOW_WIND_READY x="+windX+" y="+windY+" z="+windZ+" world=true");
 };
 eve_update=function(dt){snowWeather.update(dt,gfx);};
 eve_render=function(){gfx.clear();gfx.render3D();};

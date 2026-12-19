@@ -39,7 +39,22 @@ public:
     int Run(std::string path, std::string root, bool debug = false, int dapPort = 0,
             int mcpPort = 0, std::string devServer = "");
 
-    /** @brief 构建项目：委托仓库 Makefile 的 build/<platform>[-debug] 目标。 */
+    /** @brief Assemble an Android project using the packaged SDK and run Gradle.
+     * @param path Game directory; the SDK root selects its bundled game shell.
+     * @param output Output directory, defaulting to cwd/build/eve-android. Must not
+     * contain/equal the game or overlap SDK/toolchain roots. A game child is excluded from copying.
+     * @param platform Target platform (android).
+     * @param sdkRoot Optional explicit EVEngine SDK directory.
+     * @param debug Select the debug Gradle task.
+     * @return CLI exit code: 0 for a nonempty APK, 2 for invalid inputs, 3 for I/O,
+     * or 4 for Gradle/artifact failure. Build failures preserve the previous output.
+     * Publication uses two same-volume renames; if rollback also fails, the diagnostic
+     * identifies the retained previous directory for recovery.
+     * @note Synchronous process-thread operation; changes process environment and invokes Gradle.
+     * A sibling .build-lock rejects concurrent builds. Callers must exclude other
+     * filesystem changes to source/output/toolchains; publication is not crash-atomic.
+     * @cost Expensive: copies the game and SDK template and invokes Gradle once per build.
+     */
     int Build(std::string path, std::string output, std::string platform,
               std::string sdkRoot = "", bool debug = false);
 

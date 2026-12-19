@@ -193,6 +193,21 @@ Result<int> integer(const Value::Object& object, std::string_view name, int fall
     return Result<int>::success(static_cast<int>(value));
 }
 
+Result<std::int64_t> resourceAmount(const Value::Object& object, std::string_view name) {
+    const auto* source = field(object, name);
+    if (!source) return Result<std::int64_t>::success(0);
+    if (const auto* exact = source->getIf<std::int64_t>(); exact && *exact >= 0)
+        return Result<std::int64_t>::success(*exact);
+    if (const auto* real = source->getIf<double>()) {
+        const double amount = std::ceil(*real);
+        // 2^63 is the first double at or above the int64_t upper bound.
+        if (*real >= 0.0 && amount < 0x1p63) return Result<std::int64_t>::success(static_cast<std::int64_t>(amount));
+    }
+    return Result<std::int64_t>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                           "RTS archetype resource amount exceeds its valid range",
+                                                           std::string(name), {}, "rts.archetype"));
+}
+
 Result<bool> boolean(const Value::Object& object, std::string_view name, bool fallback) {
     const Value* source = field(object, name);
     if (source == nullptr) return Result<bool>::success(fallback);
@@ -255,19 +270,13 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
     auto role       = text(object, "role");
     auto weaponType = text(object, "weaponType");
     auto targetTags = tags(object, "targetTags");
-    if (!health || !speed || !radius || !sight || !detection || !radar || !jamming || !range || !role || !weaponType ||
-        !targetTags)
+    if (!everyResultValid(health, speed, radius, sight, detection, radar, jamming, range, role, weaponType, targetTags))
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "RTS unit definition contains an invalid core field", "unit", {},
                                                        "rts.archetype"));
 
     auto capacity            = number(object, "cargoCapacity", role.value() == "worker" ? 10.0f : 0.0f, 0.0f);
     auto gatherResource      = text(object, "gatherResource", role.value() == "worker" ? "minerals" : "");
-    if (!gatherResource) return Result<void>::failure(gatherResource.status());
-    if (!gatherResource.value().empty()) {
-        auto validResource = resource::ResourceId::parse(gatherResource.value());
-        if (!validResource) return Result<void>::failure(validResource.status());
-    }
     auto gather              = number(object, "gatherRate", role.value() == "worker" ? 5.0f : 0.0f, 0.0f);
     auto buildRate           = number(object, "buildRate", 1.0f, 0.0f);
     auto repairRate          = number(object, "repairRate", 0.0f, 0.0f);
@@ -314,19 +323,24 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
     auto firingArc           = number(object, "firingArc", 0.01f, 0.0f);
     auto firingHeight        = number(object, "firingHeight", 1.0f, 0.000001f);
     auto targetHeight        = number(object, "targetHeight", 1.0f, 0.000001f);
-    if (!capacity || !gather || !buildRate || !repairRate || !captureRate || !shield || !shieldRegen || !shieldDelay ||
-        !transport || !airborne || !suppression || !suppressionRecovery || !suppressedSpeed || !suppressedDamage ||
-        !retreatEnabled || !retreatThreshold || !retreatDistance || !moraleRange || !moraleFactor || !moraleRecovery ||
-        !veteranThreshold || !eliteThreshold || !veteranDamage || !eliteDamage || !veteranHealth || !eliteHealth ||
-        !commandRange || !commandCapacity || !commandCost || !commandPriority || !commandJamming || !commandRequired ||
-        !relayUplink || !outOfCommandSpeed || !outOfCommandDamage || !ammoCapacity || !ammoRange || !ammoRate ||
-        !ammoRelay || !autoResupply || !autoThreshold || !reserveAmmo || !supplyPriority || !firingTurnRate ||
-        !firingArc || !firingHeight || !targetHeight)
+    if (!everyResultValid(capacity, gatherResource, gather, buildRate, repairRate, captureRate, shield, shieldRegen,
+                          shieldDelay, transport, airborne, suppression, suppressionRecovery, suppressedSpeed,
+                          suppressedDamage, retreatEnabled, retreatThreshold, retreatDistance, moraleRange,
+                          moraleFactor, moraleRecovery, veteranThreshold, eliteThreshold, veteranDamage, eliteDamage,
+                          veteranHealth, eliteHealth, commandRange, commandCapacity, commandCost, commandPriority,
+                          commandJamming, commandRequired, relayUplink, outOfCommandSpeed, outOfCommandDamage,
+                          ammoCapacity, ammoRange, ammoRate, ammoRelay, autoResupply, autoThreshold, reserveAmmo,
+                          supplyPriority, firingTurnRate, firingArc, firingHeight, targetHeight))
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "RTS unit definition contains an invalid capability field",
                                                        "unit", {}, "rts.archetype"));
 
-    weapon::WeaponEntity* weapon = nullptr;
+    if (!gatherResource.value().empty()) {
+        auto validResource = resource::ResourceId::parse(gatherResource.value());
+        if (!validResource) return Result<void>::failure(validResource.status());
+    }
+
+    WeaponLink weaponLink;
     if (!weaponType.value().empty()) {
         if (!weaponFactory)
             return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
@@ -334,7 +348,12 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
                                                            "unit.weaponType", {}, "rts.archetype"));
         auto created = weaponFactory(weaponType.value(), unit.identity()->subject.persistentId());
         if (!created) return Result<void>::failure(created.status());
-        weapon = std::move(created).takeValue();
+        auto* weapon = std::move(created).takeValue();
+        if (weapon != nullptr) {
+            auto link = WeaponLink::bind(ecs::handle_of(weapon));
+            if (!link) return Result<void>::failure(link.status());
+            weaponLink = std::move(link).takeValue();
+        }
     }
 
     unit.motion()->speed                     = speed.value();
@@ -401,11 +420,7 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
     unit.combat()->firingHeight              = firingHeight.value();
     unit.combat()->targetHeight              = targetHeight.value();
     unit.tags()->values                      = std::move(targetTags).takeValue();
-    if (weapon != nullptr) {
-        auto link = WeaponLink::bind(ecs::handle_of(weapon));
-        if (!link) return Result<void>::failure(link.status());
-        unit.weapon()->link = std::move(link).takeValue();
-    }
+    if (weaponLink.isBound()) unit.weapon()->link = std::move(weaponLink);
     return Result<void>::success(Status::success(StatusCode::Applied));
 }
 
@@ -428,12 +443,8 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
     auto       powerPriority   = integer(object, "powerPriority", 0);
     auto       influence       = number(object, "buildInfluenceRadius", 0.0f, 0.0f);
     auto       incomeResource  = text(object, "incomeResource");
+    auto       dropoff          = boolean(object, "dropoff", false);
     auto       dropoffResources = tags(object, "dropoffResources");
-    if (!dropoffResources) return Result<void>::failure(dropoffResources.status());
-    for (const auto& name : dropoffResources.value().values()) {
-        auto validResource = resource::ResourceId::parse(name);
-        if (!validResource) return Result<void>::failure(validResource.status());
-    }
     auto       incomeRate      = number(object, "incomeRate", 0.0f, 0.0f);
     auto       repairCost      = number(object, "repairCostPerHealth", 0.0f, 0.0f);
     auto       repairResource  = text(object, "repairResource", "minerals");
@@ -445,7 +456,7 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
     auto       ammoRange       = number(object, "ammoSupplyRange", 0.0f, 0.0f);
     auto       ammoRate        = number(object, "ammoSupplyRate", 0.0f, 0.0f);
     auto       ammoResource    = text(object, "ammoProductionResource");
-    auto       ammoCost        = number(object, "ammoProductionCost", 0.0f, 0.0f);
+    auto       ammoCost         = resourceAmount(object, "ammoProductionCost");
     auto       ammoProduction  = number(object, "ammoProductionRate", 0.0f, 0.0f);
     auto       commandRange    = number(object, "commandRange", 0.0f, 0.0f);
     auto       commandCapacity = integer(object, "commandCapacity", 0);
@@ -454,16 +465,27 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
     auto       firingArc       = number(object, "firingArc", 0.01f, 0.0f);
     auto       firingHeight    = number(object, "firingHeight", 2.0f, 0.000001f);
     auto       targetHeight    = number(object, "targetHeight", 1.5f, 0.000001f);
-    if (!health || !radius || !buildTime || !sight || !weaponType || !garrison || !capturable || !captureTime ||
-        !scorePerSecond || !powerProduced || !powerUsed || !powerPriority || !influence || !incomeResource ||
-        !incomeRate || !repairCost || !repairResource || !shield || !shieldRegen || !shieldDelay || !garrisonBonus ||
-        !ammoCapacity || !ammoRange || !ammoRate || !ammoResource || !ammoCost || !ammoProduction || !commandRange ||
-        !commandCapacity || !commandJamming || !turretTurn || !firingArc || !firingHeight || !targetHeight)
+    if (!everyResultValid(health, radius, buildTime, sight, weaponType, garrison, capturable, captureTime,
+                          scorePerSecond, powerProduced, powerUsed, powerPriority, influence, incomeResource, dropoff,
+                          dropoffResources, incomeRate, repairCost, repairResource, shield, shieldRegen, shieldDelay,
+                          garrisonBonus, ammoCapacity, ammoRange, ammoRate, ammoResource, ammoCost, ammoProduction,
+                          commandRange, commandCapacity, commandJamming, turretTurn, firingArc, firingHeight,
+                          targetHeight))
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "RTS building definition contains an invalid field", "building",
                                                        {}, "rts.archetype"));
 
-    weapon::WeaponEntity* weapon = nullptr;
+    for (const auto& name : dropoffResources.value().values()) {
+        auto validResource = resource::ResourceId::parse(name);
+        if (!validResource) return Result<void>::failure(validResource.status());
+    }
+    std::vector<std::string> acceptedResources;
+    if (dropoff.value()) {
+        acceptedResources = field(object, "dropoffResources") ? dropoffResources.value().values()
+                                                              : std::vector<std::string>{"minerals"};
+    }
+
+    WeaponLink weaponLink;
     if (!weaponType.value().empty()) {
         if (!weaponFactory)
             return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
@@ -471,7 +493,12 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
                                                            "building.weaponType", {}, "rts.archetype"));
         auto created = weaponFactory(weaponType.value(), building.identity()->subject.persistentId());
         if (!created) return Result<void>::failure(created.status());
-        weapon = std::move(created).takeValue();
+        auto* weapon = std::move(created).takeValue();
+        if (weapon != nullptr) {
+            auto link = WeaponLink::bind(ecs::handle_of(weapon));
+            if (!link) return Result<void>::failure(link.status());
+            weaponLink = std::move(link).takeValue();
+        }
     }
 
     building.placement()->placed                    = true;
@@ -503,7 +530,7 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
     building.supply()->range                        = ammoRange.value();
     building.supply()->transferRate                 = ammoRate.value();
     building.supply()->productionResource           = std::move(ammoResource).takeValue();
-    building.supply()->productionCostPerRound       = static_cast<std::int64_t>(std::ceil(ammoCost.value()));
+    building.supply()->productionCostPerRound       = ammoCost.value();
     building.supply()->productionRate               = ammoProduction.value();
     building.command()->range                       = commandRange.value();
     building.command()->capacity                    = commandCapacity.value();
@@ -512,14 +539,9 @@ Result<void> RTSArchetypeMaterializer::apply(definitions::DefinitionRegistry& re
     building.combat()->firingHeight                 = firingHeight.value();
     building.combat()->targetHeight                 = targetHeight.value();
     building.dropoff()->radius                      = radius.value();
-    if (const auto dropoff = boolean(object, "dropoff", false); dropoff && dropoff.value())
-        building.dropoff()->acceptedResources = field(object, "dropoffResources")
-                                                    ? dropoffResources.value().values()
-                                                    : std::vector<std::string>{"minerals"};
-    if (weapon != nullptr) {
-        auto link = WeaponLink::bind(ecs::handle_of(weapon));
-        if (!link) return Result<void>::failure(link.status());
-        building.weapon()->link                = std::move(link).takeValue();
+    if (dropoff.value()) building.dropoff()->acceptedResources = std::move(acceptedResources);
+    if (weaponLink.isBound()) {
+        building.weapon()->link                = std::move(weaponLink);
         building.combat()->acquisitionRange    = sight.value();
         building.combat()->engagementRange     = sight.value();
         building.combat()->turnRateDegrees     = turretTurn.value();

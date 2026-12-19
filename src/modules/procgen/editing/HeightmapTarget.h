@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include "editing/EditableTarget.h"
@@ -12,16 +13,16 @@ namespace eve::procgen { class Heightmap; }
 
 namespace eve::procgen_editing {
 
-/** @brief Non-owning scalar-field adapter for a live procedural heightmap. */
+/** @brief Owner-thread scalar-field adapter that observes a procedural heightmap without owning it. */
 class EVENGINE_API_ORCHESTRATION HeightmapTarget final : public editing::IEditableTarget,
                                                          public editing::IScalarFieldTarget {
 public:
-    /** @brief Bind a live heightmap which must outlive this adapter. */
+    /** @brief Observe a heightmap for editing. A null source creates an unbound adapter. */
     HeightmapTarget(std::string id, procgen::Heightmap* heightmap);
     /** @brief Target id. */
     editing::TargetId targetId() const override { return editing::TargetId(id_); }
     /** @brief Revision. */
-    std::uint64_t revision() const override { return revision_; }
+    std::uint64_t revision() const override { return heightmap() ? revision_ : 0; }
     /** @brief Dirty region. */
     editing::EditRegion dirtyRegion() const override { return dirty_; }
     /** @brief Clears dirty region. */
@@ -38,14 +39,15 @@ public:
     editing::FieldWriteStatus writeScalar(int x, int y, float value) override;
     /** @brief Sample scalar. */
     float sampleScalar(float x, float y) const override;
-    /** @brief Return the borrowed live heightmap.
-     * @return Borrowed pointer owned by the caller that constructed this adapter.
-     * @lifetime Valid only while the source heightmap outlives this adapter.
+    /** @brief Resolve the borrowed heightmap for immediate use on the owner thread.
+     * @return Borrowed pointer owned by the caller, or null if the source has been destroyed.
+     * @lifetime The returned pointer must not outlive the source heightmap.
      */
-    procgen::Heightmap* heightmap() const { return heightmap_; }
+    procgen::Heightmap* heightmap() const { return heightmapLifetime_.isAlive() ? heightmap_ : nullptr; }
 
 private:
     std::string id_;
+    LifetimeWitness     heightmapLifetime_;
     procgen::Heightmap* heightmap_ = nullptr;
     unsigned long long revision_ = 0;
     editing::EditRegion dirty_;
@@ -54,7 +56,8 @@ private:
 /**
  * @brief Create a heightmap adapter.
  * @param id Stable target identity.
- * @param heightmap Borrowed heightmap that must outlive the adapter.
+ * @param heightmap Borrowed source observed on its owner thread. Reads return zero and writes
+ *                  are rejected once the source is destroyed.
  * @return Independently owned adapter.
  */
 [[nodiscard]] EVENGINE_API_ORCHESTRATION std::unique_ptr<HeightmapTarget> createHeightmapTarget(

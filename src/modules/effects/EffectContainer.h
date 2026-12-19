@@ -154,11 +154,12 @@ public:
      * @param reason Owning lifecycle-event reason copied into every removal event.
      * @return Removed instance ids in descending priority and creation order.
      * @remarks Effects tagged `effect:undispellable` are never removed. The operation
-     *          stages through the existing snapshot/remove/restore path, so failure
-     *          leaves this container unchanged and invalidates handles only on commit.
+     *          stages removals and their events before publication. Failure leaves
+     *          the container unchanged; success invalidates earlier effect handles.
+     *          Native borrows of retained instances and historical events stay valid.
      * @thread Call on the container's owning simulation thread.
      * @reentrancy No callbacks are invoked.
-     * @cost Linear scan and sort plus one deep container snapshot and restore.
+     * @cost Linear scan plus sorting matching effects and appending one event per removal.
      */
     [[nodiscard]] eve::Result<std::vector<std::string>> dispel(const std::string& subject,
                                                                const std::string& categoryTag, int strength,
@@ -288,6 +289,7 @@ private:
     Store::iterator       findIterator(eve::EffectId id);
     Store::const_iterator findIterator(eve::EffectId id) const;
     void                  emit(EffectEventKind kind, const EffectInstance& effect, const std::string& reason = {});
+    void                             appendEvents(std::vector<EffectEvent> pending);
     std::string           effectiveKey(const EffectDefinition& definition) const;
     eve::Result<EffectUpdateSummary> advanceInstances(double dtSeconds, eve::SimulationTick tick);
 

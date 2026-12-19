@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <utility>
 
 namespace eve::spritestack_editing {
@@ -11,6 +12,18 @@ const EditorValue* field(const EditorValue& value, const char* key) {
     if (!object) return nullptr;
     const auto it = object->find(key);
     return it == object->end() ? nullptr : &it->second;
+}
+double number(const EditorValue& value) {
+    if (const auto* integer = value.getIf<int64_t>()) return static_cast<double>(*integer);
+    if (const auto* floating = value.getIf<double>()) return *floating;
+    return std::numeric_limits<double>::quiet_NaN();
+}
+bool readFloat(const EditorValue* value, float& output) {
+    if (!value) return false;
+    const double decoded = number(*value);
+    if (!std::isfinite(decoded) || std::abs(decoded) > std::numeric_limits<float>::max()) return false;
+    output = static_cast<float>(decoded);
+    return true;
 }
 PropertyDescriptor prop(std::string path, PropertyType type, EditorValue value, const char* category,
                         double minimum = -1e9, double maximum = 1e9) {
@@ -149,7 +162,8 @@ Result<DomainOperation> SpriteStackDocumentTarget::makeSet(const SelectionSnapsh
     if (!matches(s) || !d || mode != PropertySetMode::Absolute || !validatePropertyValue(*d, value).ok())
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.spritestack.set"),
                                                      "SpriteStack property edit is invalid");
-    auto  candidate = *this;
+    SpriteStackDocumentTarget candidate(id_);
+    candidate.value_ = value_;
     auto& v         = candidate.value_;
     if (p == PropertyPath("source.kind"))
         v.sourceKind = *value.getIf<std::string>();
@@ -164,28 +178,28 @@ Result<DomainOperation> SpriteStackDocumentTarget::makeSet(const SelectionSnapsh
     else if (p == PropertyPath("bake.axis"))
         v.bake.axis = *value.getIf<std::string>();
     else if (p == PropertyPath("bake.thickness"))
-        v.bake.thickness = static_cast<float>(*value.getIf<double>());
+        v.bake.thickness = static_cast<float>(number(value));
     else if (p == PropertyPath("bake.padding"))
-        v.bake.padding = static_cast<float>(*value.getIf<double>());
+        v.bake.padding = static_cast<float>(number(value));
     else if (p == PropertyPath("bake.shade"))
         v.bake.shade = *value.getIf<bool>();
     else if (p == PropertyPath("bake.tint")) {
         const auto& a = *value.getIf<EditorValue::Array>();
-        v.bake.tintR  = static_cast<float>(*a[0].getIf<double>());
-        v.bake.tintG  = static_cast<float>(*a[1].getIf<double>());
-        v.bake.tintB  = static_cast<float>(*a[2].getIf<double>());
+        v.bake.tintR  = static_cast<float>(number(a[0]));
+        v.bake.tintG  = static_cast<float>(number(a[1]));
+        v.bake.tintB  = static_cast<float>(number(a[2]));
     } else if (p == PropertyPath("display.size")) {
         const auto& a   = *value.getIf<EditorValue::Array>();
-        v.displayWidth  = static_cast<float>(*a[0].getIf<double>());
-        v.displayHeight = static_cast<float>(*a[1].getIf<double>());
+        v.displayWidth  = static_cast<float>(number(a[0]));
+        v.displayHeight = static_cast<float>(number(a[1]));
     } else if (p == PropertyPath("display.layerOffset"))
-        v.layerOffset = static_cast<float>(*value.getIf<double>());
+        v.layerOffset = static_cast<float>(number(value));
     else if (p == PropertyPath("display.shadow"))
         v.shadow = *value.getIf<bool>();
     else if (p == PropertyPath("display.shadowOpacity"))
-        v.shadowOpacity = static_cast<float>(*value.getIf<double>());
+        v.shadowOpacity = static_cast<float>(number(value));
     else
-        v.outlineWidth = static_cast<float>(*value.getIf<double>());
+        v.outlineWidth = static_cast<float>(number(value));
     if (errors(candidate.validate()))
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.spritestack.invalid"),
                                                      "SpriteStack edit violates bake budgets");
@@ -213,15 +227,21 @@ std::vector<EditorDiagnostic> SpriteStackDocumentTarget::validate() const {
         v.source != "cone")
         d.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument,
             RuleId("editor.spritestack.primitive"), DiagnosticSeverity::Error, "Unknown SpriteStack primitive"));
+    auto unitColor = [](float component) { return component >= 0.f && component <= 1.f; };
+    if (!unitColor(v.bake.tintR) || !unitColor(v.bake.tintG) || !unitColor(v.bake.tintB))
+        d.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument,
+                                                 RuleId("editor.spritestack.tint"), DiagnosticSeverity::Error,
+                                                 "SpriteStack tint channels must be in [0, 1]"));
     const bool axisInvalid = v.bake.axis != "x" && v.bake.axis != "y" && v.bake.axis != "z";
-    if (v.bake.layerCount < 1 || v.bake.layerCount > 512 || v.bake.imageW < 1 || v.bake.imageW > 4096 ||
-        v.bake.imageH < 1 || v.bake.imageH > 4096 || axisInvalid || !std::isfinite(v.bake.thickness) ||
-        v.bake.thickness < 0 || !std::isfinite(v.bake.padding) || v.bake.padding < 0 || v.bake.padding >= .5f)
+    const bool dimensionsValid = v.bake.layerCount >= 1 && v.bake.layerCount <= 512 && v.bake.imageW >= 1 &&
+                                 v.bake.imageW <= 4096 && v.bake.imageH >= 1 && v.bake.imageH <= 4096;
+    if (!dimensionsValid || axisInvalid || !std::isfinite(v.bake.thickness) || v.bake.thickness < 0 ||
+        !std::isfinite(v.bake.padding) || v.bake.padding < 0 || v.bake.padding >= .5f)
         d.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument,
             RuleId("editor.spritestack.bake-range"), DiagnosticSeverity::Error,
             "SpriteStack bake settings are invalid"));
-    const std::uint64_t bytes = static_cast<std::uint64_t>(std::max(0, v.bake.layerCount)) *
-                                std::max(0, v.bake.imageW) * std::max(0, v.bake.imageH) * 4ull;
+    const auto bytes =
+        dimensionsValid ? static_cast<std::uint64_t>(v.bake.layerCount) * v.bake.imageW * v.bake.imageH * 4ull : 0ull;
     if (bytes > 512ull * 1024 * 1024)
         d.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::PreconditionViolation,
             RuleId("editor.spritestack.memory"), DiagnosticSeverity::Error,
@@ -266,7 +286,7 @@ Result<void> SpriteStackDocumentTarget::applyDomainOperation(const DomainOperati
     for (int i = 0; i < 3; ++i) {
         const auto* x = field(op.payload, intFields[i]);
         const auto* n = x ? x->getIf<int64_t>() : nullptr;
-        if (!n)
+        if (!n || !std::in_range<int>(*n))
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.spritestack.integer"),
                                               "SpriteStack integer is invalid");
         *ints[i] = static_cast<int>(*n);
@@ -274,12 +294,9 @@ Result<void> SpriteStackDocumentTarget::applyDomainOperation(const DomainOperati
     float*      floats[]      = {&v.bake.thickness, &v.bake.padding, &v.layerOffset, &v.shadowOpacity, &v.outlineWidth};
     const char* floatFields[] = {"thickness", "padding", "layerOffset", "shadowOpacity", "outlineWidth"};
     for (int i = 0; i < 5; ++i) {
-        const auto* x = field(op.payload, floatFields[i]);
-        const auto* n = x ? x->getIf<double>() : nullptr;
-        if (!n || !std::isfinite(*n))
+        if (!readFloat(field(op.payload, floatFields[i]), *floats[i]))
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.spritestack.number"),
                                               "SpriteStack number is invalid");
-        *floats[i] = static_cast<float>(*n);
     }
     const auto *tintValue = field(op.payload, "tint"), *sizeValue = field(op.payload, "displaySize");
     const auto* tint = tintValue ? tintValue->getIf<EditorValue::Array>() : nullptr;
@@ -287,26 +304,21 @@ Result<void> SpriteStackDocumentTarget::applyDomainOperation(const DomainOperati
     if (!tint || tint->size() != 4 || !size || size->size() != 2)
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.spritestack.vector"),
                                           "SpriteStack vector is invalid");
-    float* tints[] = {&v.bake.tintR, &v.bake.tintG, &v.bake.tintB};
-    for (int i = 0; i < 3; ++i) {
-        const auto* n = (*tint)[i].getIf<double>();
-        if (!n || !std::isfinite(*n))
-            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.spritestack.tint"),
-                                              "SpriteStack tint is invalid");
-        *tints[i] = static_cast<float>(*n);
-    }
-    const auto *w = (*size)[0].getIf<double>(), *h = (*size)[1].getIf<double>();
-    if (!w || !h)
+    float tintAlpha;
+    if (!readFloat(&(*tint)[0], v.bake.tintR) || !readFloat(&(*tint)[1], v.bake.tintG) ||
+        !readFloat(&(*tint)[2], v.bake.tintB) || !readFloat(&(*tint)[3], tintAlpha) || tintAlpha < 0.f ||
+        tintAlpha > 1.f)
+        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.spritestack.tint"),
+                                          "SpriteStack tint is invalid");
+    if (!readFloat(&(*size)[0], v.displayWidth) || !readFloat(&(*size)[1], v.displayHeight))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.spritestack.size"),
                                           "SpriteStack display size is invalid");
-    v.displayWidth  = static_cast<float>(*w);
-    v.displayHeight = static_cast<float>(*h);
     SpriteStackDocumentTarget candidate(id_);
-    candidate.value_ = v;
+    candidate.value_ = std::move(v);
     if (errors(candidate.validate()))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.spritestack.invalid"),
                                           "SpriteStack document validation failed");
-    value_ = std::move(v);
+    value_ = std::move(candidate.value_);
     bumpRevision();
     widenDirty(0, 0);
     return eve::editing::applied<void>();
@@ -320,7 +332,9 @@ Result<void> SpriteStackDocumentTarget::commitDomainState(
     if (!typed || typed->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.spritestack.candidate"),
                                           "SpriteStack candidate mismatch");
-    *this = *typed;
+    value_ = std::move(typed->value_);
+    setRevision(typed->revisionValue());
+    setDirtyRegion(typed->dirtyRegion());
     return eve::editing::applied<void>();
 }
 EditorValue SpriteStackDocumentTarget::snapshotValue() const {

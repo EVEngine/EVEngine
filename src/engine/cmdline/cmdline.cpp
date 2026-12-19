@@ -46,11 +46,11 @@ int Cmdline::runArgs(unsigned argcIn, char** argvIn) {
     app.add_flag("-v,--version", version, "Print version string");
     auto formatter = std::make_shared<MyFormatter>();
 
-    std::vector<Handler*> handles;
-    for (auto cmd : handers()) {
-        auto* p = cmd();
-        handles.push_back(p);
-        p->setup(app, formatter);
+    std::vector<std::unique_ptr<Handler>> handles;
+    for (const auto& cmd : handers()) {
+        auto handler = std::unique_ptr<Handler>(cmd());
+        handler->setup(app, formatter);
+        handles.push_back(std::move(handler));
     }
 
     try {
@@ -58,13 +58,11 @@ int Cmdline::runArgs(unsigned argcIn, char** argvIn) {
         this->argv = argvIn;
         app.parse(argcIn, argvIn);
     } catch (const CLI::ParseError& e) {
-        for (auto* h : handles) delete h;
-        int res = app.exit(e);
-        return res;
+        return app.exit(e);
     }
 
     int res = 0;
-    for (auto* h : handles) {
+    for (const auto& h : handles) {
         if (int r = h->parse(app, *this); r != -1) {
             res = r;
             break;
@@ -72,7 +70,6 @@ int Cmdline::runArgs(unsigned argcIn, char** argvIn) {
     }
     if (version) cout << eve::buildInfo() << endl;
 
-    for (auto* h : handles) delete h;
     return res;
 }
 

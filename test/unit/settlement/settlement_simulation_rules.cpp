@@ -13,8 +13,12 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
+#include <clocale>
 #include <cstdint>
 #include <limits>
+#include <span>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -249,6 +253,98 @@ TEST_CASE("settlement replay record: request round trip and tampering is rejecte
     CHECK_EQ(differences.value()[1], std::string("result.payload.stages[0].details.rule"));
 }
 
+TEST_CASE("settlement replay wide event: preserves v1 and migrates legacy signed fields after digest verification") {
+    auto                                request = sampleRequest();
+    eve::settlement::SettlementPipeline pipeline;
+    double                              health = 100.0;
+    HealthPolicy                        policy(health);
+    auto                                ordinary = pipeline.settle(request, policy);
+    REQUIRE(ordinary.ok());
+    REQUIRE(ordinary.value().event.has_value());
+    REQUIRE_EQ(ordinary.value().event->schemaVersion.value(), 1u);
+    auto ordinaryPayload = eve::Value::fromJson(ordinary.value().event->payload);
+    REQUIRE(ordinaryPayload.ok());
+    REQUIRE_EQ(ordinaryPayload.value().find("tick")->asInt(), 42);
+    REQUIRE_EQ(ordinaryPayload.value().find("decisions")->getIf<eve::Value::Array>()->front().find("sequence")->asInt(),
+               4);
+
+    request.tick  = eve::SimulationTick(std::numeric_limits<std::uint64_t>::max());
+    auto wideTick = pipeline.settle(request, policy);
+    REQUIRE(wideTick.ok());
+    REQUIRE(wideTick.value().event.has_value());
+    REQUIRE_EQ(wideTick.value().event->schemaVersion.value(), 2u);
+    auto wideTickPayload = eve::Value::fromJson(wideTick.value().event->payload);
+    REQUIRE(wideTickPayload.ok());
+    REQUIRE_EQ(wideTickPayload.value().find("tick")->asString(), std::string("18446744073709551615"));
+
+    request.tick                       = eve::SimulationTick(42);
+    request.decisions.front().sequence = std::numeric_limits<std::uint64_t>::max() - 1;
+    auto wideSequence                  = pipeline.settle(request, policy);
+    REQUIRE(wideSequence.ok());
+    REQUIRE(wideSequence.value().event.has_value());
+    REQUIRE_EQ(wideSequence.value().event->schemaVersion.value(), 2u);
+
+    request.tick = eve::SimulationTick(std::numeric_limits<std::uint64_t>::max());
+    auto wide    = pipeline.settle(request, policy);
+    REQUIRE(wide.ok());
+    const auto& result = wide.value();
+    REQUIRE(result.event.has_value());
+    auto eventPayload = eve::Value::fromJson(result.event->payload);
+    REQUIRE(eventPayload.ok());
+    auto* tick     = eventPayload.value().find("tick");
+    auto* sequence = eventPayload.value().find("decisions")->getIf<eve::Value::Array>()->front().find("sequence");
+    REQUIRE_EQ(tick->asString(), std::string("18446744073709551615"));
+    REQUIRE_EQ(sequence->asString(), std::string("18446744073709551614"));
+
+    const auto digest        = contentId(7);
+    const auto hash          = testHashProvider();
+    auto       currentRecord = eve::settlement::createSettlementReplayRecord(request, digest, result, hash);
+    REQUIRE(currentRecord.ok());
+    auto currentVerification =
+        eve::settlement::verifySettlementReplayRecord(currentRecord.value(), digest, result, hash);
+    REQUIRE(currentVerification.ok());
+    REQUIRE(currentVerification.value().empty());
+
+    auto legacy                 = result;
+    legacy.event->schemaVersion = eve::SchemaVersion(1);
+    *tick                       = std::int64_t{-1};
+    *sequence                   = std::int64_t{-2};
+    auto legacyPayload          = eventPayload.value().toJson();
+    REQUIRE(legacyPayload.ok());
+    legacy.event->payload = legacyPayload.value();
+    auto oldRecord        = eve::settlement::createSettlementReplayRecord(request, digest, legacy, hash);
+    REQUIRE(oldRecord.ok());
+    auto migrated = eve::settlement::verifySettlementReplayRecord(oldRecord.value(), digest, result, hash);
+    REQUIRE(migrated.ok());
+    REQUIRE(migrated.value().empty());
+
+    auto       tampered       = oldRecord.value();
+    const auto storedSequence = tampered.find("\"sequence\":-2");
+    REQUIRE(storedSequence != std::string::npos);
+    tampered[storedSequence + std::string_view("\"sequence\":-").size()] = '3';
+    auto rejected = eve::settlement::verifySettlementReplayRecord(tampered, digest, result, hash);
+    REQUIRE(!rejected.ok());
+    REQUIRE(rejected.error() != nullptr);
+    REQUIRE_EQ(rejected.error()->path(), std::string("record.resultDigest"));
+
+    auto different = result;
+    different.applied += 1;
+    auto differences = eve::settlement::verifySettlementReplayRecord(oldRecord.value(), digest, different, hash);
+    REQUIRE(differences.ok());
+    REQUIRE_EQ(differences.value(), std::vector<std::string>{"result.payload.applied"});
+
+    *sequence               = std::int64_t{-3};
+    auto wrongLegacyPayload = eventPayload.value().toJson();
+    REQUIRE(wrongLegacyPayload.ok());
+    legacy.event->payload = wrongLegacyPayload.value();
+    auto mismatchedRecord = eve::settlement::createSettlementReplayRecord(request, digest, legacy, hash);
+    REQUIRE(mismatchedRecord.ok());
+    auto mismatch = eve::settlement::verifySettlementReplayRecord(mismatchedRecord.value(), digest, result, hash);
+    REQUIRE(mismatch.ok());
+    REQUIRE(std::find(mismatch.value().begin(), mismatch.value().end(),
+                      "result.payload.event.payload.decisions[0].sequence") != mismatch.value().end());
+}
+
 TEST_CASE("settlement replay decode: invalid version and fields have located errors") {
     auto record = eve::settlement::createSettlementReplayRecord(sampleRequest(), contentId(7), sampleResult(),
                                                                 testHashProvider());
@@ -283,6 +379,28 @@ TEST_CASE("settlement replay decode: invalid version and fields have located err
         REQUIRE(!rejected.ok());
         REQUIRE(rejected.error() != nullptr);
         CHECK_EQ(rejected.error()->path(), std::string("record.request.magnitude"));
+    };
+    SUB_CASE("wrong field types report the first malformed field") {
+        auto parsed = eve::Value::fromJson(serialized);
+        REQUIRE(parsed.ok());
+        auto value = std::move(parsed).takeValue();
+        value.find("request")->set("source", false);
+        value.find("request")->set("target", false);
+        auto json = value.toJson();
+        REQUIRE(json.ok());
+        auto badRequest = eve::settlement::settlementReplayRequest(json.value());
+        REQUIRE(!badRequest.ok());
+        REQUIRE(badRequest.error() != nullptr);
+        CHECK_EQ(badRequest.error()->path(), std::string("record.request.source"));
+
+        value.set("schema", false);
+        json = value.toJson();
+        REQUIRE(json.ok());
+        auto badSchema = eve::settlement::verifySettlementReplayRecord(json.value(), contentId(7), sampleResult(),
+                                                                       testHashProvider());
+        REQUIRE(!badSchema.ok());
+        REQUIRE(badSchema.error() != nullptr);
+        CHECK_EQ(badSchema.error()->path(), std::string("record.schema"));
     };
 }
 
@@ -347,9 +465,23 @@ TEST_CASE("settlement SettlementPipeline decision: immunity is terminal and inva
 TEST_CASE("settlement rule condition: typed expression gates rule and compile errors keep old rules") {
     auto conditional = rule("conditional", eve::settlement::StageKind::SourceModifiers,
                             eve::settlement::RuleOperation::Add, 5.0, {"damage"});
-    conditional.when = "kind == \"damage\" && magnitude + context.bonus * 2 >= 14 && has_tag(\"poison\")";
+    conditional.when =
+        "kind == \"damage\" && magnitude + context.bonus * 2 >= .875e1 + 0x1.5p2 && has_tag(\")\") && "
+        "context.punctuation == \"-\"";
     eve::settlement::SettlementRuleSet rules;
-    REQUIRE(rules.configure({conditional}).ok());
+    {
+        // CTest runs this case in its own process. Exercise a comma decimal locale when installed.
+        struct RestoreNumericLocale {
+            std::string previous = std::setlocale(LC_NUMERIC, nullptr);
+            ~RestoreNumericLocale() { std::setlocale(LC_NUMERIC, previous.c_str()); }
+        } restore;
+        for (const auto* name : {"fr-FR", "French_France.1252", "fr_FR.UTF-8"})
+            if (std::setlocale(LC_NUMERIC, name)) break;
+        REQUIRE(rules.configure({conditional}).ok());
+    }
+    auto outOfRange = conditional;
+    outOfRange.when = "magnitude > 1e999";
+    REQUIRE(!rules.configure({outOfRange}).ok());
     auto invalid  = conditional;
     invalid.id    = "invalid";
     invalid.when  = "kind && magnitude";
@@ -364,8 +496,8 @@ TEST_CASE("settlement rule condition: typed expression gates rule and compile er
     request.target    = subject(5);
     request.kind      = "damage";
     request.magnitude = 10.0;
-    request.tags      = {"poison"};
-    request.context   = eve::Value::Object{{"bonus", eve::Value(2.0)}};
+    request.tags      = {")"};
+    request.context   = eve::Value::Object{{"bonus", 2.0}, {"punctuation", "-"}};
     auto settled      = pipeline.settle(request, policy);
     REQUIRE(settled.ok());
     CHECK_EQ(settled.value().applied, 15.0);
@@ -422,6 +554,58 @@ TEST_CASE("settlement settleAtomic: distinct resources commit together and later
         eve::settlement::SettlementPipeline                pipeline;
         double                                             health = 100.0, mana = 40.0;
         ResourcePolicy                                     hp(health, 100.0), mp(mana, 40.0, false, true);
+        std::array<eve::settlement::ISettlementPolicy*, 2> policies{&hp, &mp};
+        auto                                               entries = requests();
+        CHECK(!pipeline.settleAtomic(entries, policies).ok());
+        CHECK_EQ(health, 100.0);
+        CHECK_EQ(mana, 40.0);
+    };
+    SUB_CASE("event publication failure preserves the earlier log and its readers") {
+        eve::game_event::GameEventLog log(
+            [](std::span<std::uint8_t> bytes) {
+                std::fill(bytes.begin(), bytes.end(), 42);
+                return true;
+            },
+            [] { return std::chrono::system_clock::time_point{std::chrono::seconds{1}}; });
+        auto retained          = *sampleResult().event;
+        retained.schemaId      = *eve::game_event::SchemaId::parse("settlement:result");
+        retained.schemaVersion = eve::game_event::SchemaVersion(1);
+        REQUIRE(log.append(std::move(retained)).ok());
+        auto* cursor = log.newConsumer(1);
+        REQUIRE_EQ(cursor->read(1), 1);
+        REQUIRE_EQ(log.queryType("settlement.damage"), 1);
+        const auto  before   = log.snapshotJson();
+        const auto* recorded = log.find(1);
+
+        eve::settlement::SettlementPipeline                pipeline;
+        double                                             health = 100.0, mana = 40.0;
+        ResourcePolicy                                     hp(health, 100.0), mp(mana, 40.0);
+        std::array<eve::settlement::ISettlementPolicy*, 2> policies{&hp, &mp};
+        auto                                               entries = requests();
+        auto                                               result  = pipeline.settleAtomic(entries, policies, &log);
+        REQUIRE(!result.ok());
+        REQUIRE(result.error() != nullptr);
+        CHECK(result.error()->code() == eve::DiagnosticCode::Conflict);
+        CHECK_EQ(health, 100.0);
+        CHECK_EQ(mana, 40.0);
+        CHECK_EQ(log.snapshotJson(), before);
+        CHECK_EQ(cursor->position().value(), 2u);
+        CHECK_EQ(cursor->batchCount(), 1);
+        CHECK(cursor->batchAt(0) == recorded);
+        CHECK(log.queryAt(0) == recorded);
+        CHECK(log.find(1) == recorded);
+    };
+    SUB_CASE("a throwing second stage restores the first channel") {
+        eve::settlement::SettlementPipeline pipeline;
+        REQUIRE(pipeline
+                    .addStage(eve::settlement::StageKind::SourceModifiers, "throw-on-mana", 0,
+                              [](eve::settlement::SettlementContext& context) {
+                                  if (context.request().resource == "mana") throw std::runtime_error("stage failure");
+                                  return eve::Result<void>::success();
+                              })
+                    .ok());
+        double                                             health = 100.0, mana = 40.0;
+        ResourcePolicy                                     hp(health, 100.0), mp(mana, 40.0);
         std::array<eve::settlement::ISettlementPolicy*, 2> policies{&hp, &mp};
         auto                                               entries = requests();
         CHECK(!pipeline.settleAtomic(entries, policies).ok());

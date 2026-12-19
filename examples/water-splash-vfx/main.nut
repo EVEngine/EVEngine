@@ -16,8 +16,6 @@ persist splashRings = 12
 persist splashCamera = null
 persist splashYaw = 0.35
 persist splashUiReady = false
-persist splashFrame = 0
-persist splashScreenshotSaved = false
 persist splashAge = 0.0
 persist splashAuto = true
 persist splashCycle = 1.85
@@ -26,20 +24,15 @@ persist splashGrid = null
 persist splashImpact = null
 persist splashLayersFx = null
 persist splashShader = null
-persist splashSpaceWasDown = false
 persist splashTime = 0.0
 
-function clamp(v, a, b) {
-    return v < a ? a : (v > b ? b : v);
-}
-
 function easeOutCubic(t) {
-    local u = 1.0 - clamp(t, 0.0, 1.0);
+    local u = 1.0 - clampf(t, 0.0, 1.0);
     return 1.0 - u * u * u;
 }
 
 function easeInCubic(t) {
-    local u = clamp(t, 0.0, 1.0);
+    local u = clampf(t, 0.0, 1.0);
     return u * u * u;
 }
 
@@ -138,9 +131,13 @@ function ensureLayerObject(index) {
 function rebuildSplash() {
     if (!ensureShader()) return;
     pushLookUniforms(0.0);
+    local meshes = [];
     for (local i = 0; i < splashLayers; ++i) {
         local mesh = uploadLayer(i);
         if (mesh == null) return;
+        meshes.push(mesh);
+    }
+    foreach (i, mesh in meshes) {
         local slot = ensureLayerObject(i);
         slot.mesh = mesh;
         slot.object.setMesh(mesh);
@@ -277,7 +274,7 @@ function handleSplashUi() {
         local id = slash == null ? changed : changed.slice(slash + 1);
         if (id == "height") { splashHeight = ui.getValue(id); needMesh = true; }
         else if (id == "width") { splashWidth = ui.getValue(id); needMesh = true; }
-        else if (id == "layers") { splashLayers = clamp(ui.getValue(id), 2.0, 4.0).tointeger(); needMesh = true; }
+        else if (id == "layers") { splashLayers = clampf(ui.getValue(id), 2.0, 4.0).tointeger(); needMesh = true; }
         else if (id == "flare") { splashFlare = ui.getValue(id); needMesh = true; }
         else if (id == "jagged") { splashJagged = ui.getValue(id); needLook = true; }
         else if (id == "foam") { splashFoam = ui.getValue(id); needLook = true; }
@@ -314,7 +311,7 @@ function layerTiming(index, age) {
 function animateSplash(dt) {
     splashAge += dt;
     splashTime += dt;
-    if (splashAuto && splashAge > splashCycle) splashAge = 0.0;
+    if (splashAuto && splashAge >= splashCycle) splashAge %= splashCycle;
     if (splashLayersFx == null) return;
     local scrollAvg = 0.0;
     local scrollN = 0;
@@ -335,8 +332,8 @@ function animateSplash(dt) {
     local scroll = scrollN > 0 ? scrollAvg / scrollN.tofloat() : 0.0;
     pushLookUniforms(scroll);
     if (splashImpact != null) {
-        local ring = clamp(splashAge / 0.35, 0.0, 1.0);
-        local fade = clamp(1.0 - (splashAge - 0.45) / 0.8, 0.0, 1.0);
+        local ring = clampf(splashAge / 0.35, 0.0, 1.0);
+        local fade = clampf(1.0 - (splashAge - 0.45) / 0.8, 0.0, 1.0);
         local r = 0.35 + 1.8 * easeOutCubic(ring);
         splashImpact.setScale(r, 0.02, r);
         splashImpact.setTint(0.05, 0.08, 0.10, 0.55 * fade);
@@ -362,9 +359,7 @@ eve_init = function() {
 
 eve_update = function(dt) {
     handleSplashUi();
-    local space = keyboard.isDown("space") || keyboard.isDown("Space");
-    if (space && !splashSpaceWasDown) splashAge = 0.0;
-    splashSpaceWasDown = space;
+    if (key_just_pressed("space")) splashAge = 0.0;
     splashYaw += dt * 0.18;
     animateSplash(dt);
 };
@@ -375,9 +370,5 @@ eve_render = function() {
     local canvas = ui.viewportCanvas("preview");
     if (canvas != null) gfx.renderScene3DToCanvas(canvas, splashCamera);
     ui.beginFrameAndRender();
-    splashFrame += 1;
-    if (!splashScreenshotSaved && splashFrame > 24 && gfx.saveFramePng("water-splash-vfx.png")) {
-        splashScreenshotSaved = true;
-        print("water-splash-vfx: saved water-splash-vfx.png\n");
-    }
+
 };

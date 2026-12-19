@@ -1,5 +1,8 @@
 #include "dnut_interpreter/SequenceRuntime.h"
 
+#include <algorithm>
+#include <cmath>
+#include <limits>
 #include <string>
 #include <utility>
 
@@ -139,10 +142,20 @@ void SequenceRuntime::stop() {
 }
 
 void SequenceRuntime::registerCommand(std::string name, SequenceCommandHandler handler) {
-    if (!name.empty() && handler) commandHandlers_[std::move(name)] = std::move(handler);
+    if (!name.empty() && handler)
+        commandHandlers_.insert_or_assign(std::move(name), CommandCallback(std::move(handler)));
 }
 
 void SequenceRuntime::unregisterCommand(std::string_view name) { commandHandlers_.erase(std::string(name)); }
+
+void SequenceRuntime::setCommandDispatcher(SequenceCommandHandler dispatcher) {
+    if (dispatcher)
+        commandDispatcher_ = CommandCallback(std::move(dispatcher));
+    else
+        clearCommandDispatcher();
+}
+
+void SequenceRuntime::clearCommandDispatcher() { commandDispatcher_ = {}; }
 
 eve::Result<void> SequenceRuntime::start(const SequenceAsset* asset, eve::Value bindings) {
     if (!asset) return fail(eve::DiagnosticCode::InvalidArgument, "sequence: null asset", "asset");
@@ -380,7 +393,9 @@ eve::Result<void> SequenceRuntime::runUntilBlockedImpl() {
                 return fail(eve::DiagnosticCode::InvariantViolation,
                             "sequence: command node '" + node->id + "' has no name", "command.name");
             const auto named = commandHandlers_.find(name->asString());
-            if (named == commandHandlers_.end() && !commandDispatcher_)
+            const auto callback =
+                named != commandHandlers_.end() ? named->second.callable : commandDispatcher_.callable;
+            if (!callback)
                 return fail(eve::DiagnosticCode::NotFound,
                             "sequence: command '" + name->asString() + "' is not registered", "command.name");
 
@@ -393,8 +408,7 @@ eve::Result<void> SequenceRuntime::runUntilBlockedImpl() {
             request.locals      = locals_;
             request.payload     = node->payload;
             lastCommandRequest_ = request;
-            SequenceCommandResponse response =
-                named != commandHandlers_.end() ? named->second(request) : commandDispatcher_(request);
+            SequenceCommandResponse response = (*callback)(request);
             if (response.status == SequenceCommandResponse::Status::Failed)
                 return fail(eve::DiagnosticCode::Failed,
                             response.error.empty() ? "sequence: command failed" : response.error,
@@ -620,9 +634,12 @@ eve::Result<void> SequenceRuntime::handleLoop(const SequenceNode& node) {
             if (!count || !count->isNumeric())
                 return fail(eve::DiagnosticCode::InvariantViolation, "sequence: loop times missing count",
                             "loop.count");
-            created.remaining = count->isInt64() ? static_cast<int>(count->asInt())
-                                                 : static_cast<int>(count->asDouble());
-            if (created.remaining < 0) created.remaining = 0;
+            const auto iterations = count->isInt64() ? static_cast<double>(count->asInt()) : count->asDouble();
+            if (!std::isfinite(iterations) || std::trunc(iterations) != iterations ||
+                iterations < (std::numeric_limits<int>::min)() || iterations > (std::numeric_limits<int>::max)())
+                return fail(eve::DiagnosticCode::InvalidArgument, "sequence: loop count must be a native integer",
+                            "loop.count");
+            created.remaining = (std::max)(0, static_cast<int>(iterations));
         }
         loopStack_.push_back(std::move(created));
         frame = &loopStack_.back();
@@ -930,112 +947,136 @@ eve::Result<void> SequenceRuntime::captureState(eve::Value& out) const {
 }
 
 eve::Result<void> SequenceRuntime::restoreState(const eve::Value& in) {
+    const auto reject = [](eve::DiagnosticCode code, std::string message, std::string path) {
+        return eve::Result<void>::failure(
+            eve::Diagnostic::error(code, std::move(message), std::move(path), {}, "dnut.runtime"));
+    };
     if (!in.isObject())
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state must be an object", "state");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state must be an object", "state");
     const eve::Value* schema        = in.find("schema");
     const eve::Value* schemaVersion = in.find("schemaVersion");
     if (!schema || !schema->isString() || schema->asString() != SaveSchema || !schemaVersion ||
         !schemaVersion->isInt64() || schemaVersion->asInt() < MinSaveVersion ||
         schemaVersion->asInt() > SaveVersion)
-        return fail(eve::DiagnosticCode::UnknownVersion, "sequence: unsupported runtime save schema or version",
-                    "state.schemaVersion");
+        return reject(eve::DiagnosticCode::UnknownVersion, "sequence: unsupported runtime save schema or version",
+                      "state.schemaVersion");
     const std::int64_t restoredVersion = schemaVersion->asInt();
     const eve::Value* active = in.find("active");
     if (!active || !active->isBool())
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state is missing 'active'", "state");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state is missing 'active'", "state");
     if (!active->asBool()) {
         stop();
+        failureText_.clear();
         return eve::Result<void>::success();
     }
     if (!assetResolver_)
-        return fail(eve::DiagnosticCode::PreconditionViolation,
-                    "sequence: restore requires an asset resolver", "state");
+        return reject(eve::DiagnosticCode::PreconditionViolation, "sequence: restore requires an asset resolver",
+                      "state");
 
     const eve::Value* current = in.find("current");
     if (!current || !current->isObject())
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state is missing 'current'", "state");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state is missing 'current'", "state");
     std::string assetId;
     std::string nodeId;
     if (!readString(*current, "asset", assetId) || !readString(*current, "node", nodeId))
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: saved frame is malformed", "state.current");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: saved frame is malformed", "state.current");
 
     const SequenceAsset* restoredAsset = assetResolver_(assetId);
     if (!restoredAsset)
-        return fail(eve::DiagnosticCode::NotFound, "sequence: saved asset '" + assetId + "' is missing", "state.asset");
+        return reject(eve::DiagnosticCode::NotFound, "sequence: saved asset '" + assetId + "' is missing",
+                      "state.asset");
     const eve::Value* version = current->find("version");
     if (!version || !version->isInt64() || version->asInt() != restoredAsset->version)
-        return fail(eve::DiagnosticCode::Conflict,
-                    "sequence: saved asset version does not match '" + assetId + "'", "state.version");
+        return reject(eve::DiagnosticCode::Conflict, "sequence: saved asset version does not match '" + assetId + "'",
+                      "state.version");
     const eve::Value* savedBindings = current->find("bindings");
     const eve::Value* savedLocals   = current->find("locals");
     if (!savedBindings || !savedBindings->isObject() || !savedLocals || !savedLocals->isObject())
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: saved values are malformed", "state.current");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: saved values are malformed", "state.current");
 
-    const auto readLoopStack = [&](const eve::Value* value, std::vector<LoopFrame>& outFrames) -> eve::Result<void> {
-        outFrames.clear();
+    const auto readLoopStack = [&](const SequenceAsset& asset, const eve::Value* value,
+                                   std::vector<LoopFrame>& outFrames) -> eve::Result<void> {
         if (!value) return eve::Result<void>::success();
         if (!value->isArray())
-            return fail(eve::DiagnosticCode::InvalidArgument, "sequence: loopStack is malformed", "state.loopStack");
+            return reject(eve::DiagnosticCode::InvalidArgument, "sequence: loopStack is malformed", "state.loopStack");
         outFrames.reserve(value->arraySize());
         for (std::size_t index = 0; index < value->arraySize(); ++index) {
             const eve::Value& item = value->at(index);
             LoopFrame         frame;
             if (!item.isObject() || !readString(item, "loopNodeId", frame.loopNodeId) ||
                 !readString(item, "afterNodeId", frame.afterNodeId) || !readString(item, "mode", frame.mode))
-                return fail(eve::DiagnosticCode::InvalidArgument, "sequence: loop frame is malformed",
-                            "state.loopStack");
+                return reject(eve::DiagnosticCode::InvalidArgument, "sequence: loop frame is malformed",
+                              "state.loopStack");
             const eve::Value* remaining = item.find("remaining");
             const eve::Value* entered   = item.find("entered");
-            if (!remaining || !remaining->isInt64() || !entered || !entered->isBool())
-                return fail(eve::DiagnosticCode::InvalidArgument, "sequence: loop frame counters are malformed",
-                            "state.loopStack");
+            if (!remaining || !remaining->isInt64() || remaining->asInt() < -1 ||
+                remaining->asInt() > (std::numeric_limits<int>::max)() || !entered || !entered->isBool())
+                return reject(eve::DiagnosticCode::InvalidArgument, "sequence: loop frame counters are malformed",
+                              "state.loopStack");
             frame.remaining = static_cast<int>(remaining->asInt());
             frame.entered   = entered->asBool();
+            const auto* loop = asset.findNode(frame.loopNodeId);
+            const auto* mode = loop ? loop->payload.find("mode") : nullptr;
+            if (!loop || loop->type != "loop" || loop->next != frame.afterNodeId || !mode || !mode->isString() ||
+                mode->asString() != frame.mode)
+                return reject(eve::DiagnosticCode::InvalidArgument, "sequence: loop frame does not match its asset",
+                              "state.loopStack");
             outFrames.push_back(std::move(frame));
         }
         return eve::Result<void>::success();
     };
-    const auto readParallelStack = [&](const eve::Value* value,
+    const auto readParallelStack = [&](const SequenceAsset& asset, const eve::Value* value,
                                        std::vector<ParallelFrame>& outFrames) -> eve::Result<void> {
-        outFrames.clear();
         if (!value) return eve::Result<void>::success();
         if (!value->isArray())
-            return fail(eve::DiagnosticCode::InvalidArgument, "sequence: parallelStack is malformed",
-                        "state.parallelStack");
+            return reject(eve::DiagnosticCode::InvalidArgument, "sequence: parallelStack is malformed",
+                          "state.parallelStack");
         outFrames.reserve(value->arraySize());
         for (std::size_t index = 0; index < value->arraySize(); ++index) {
             const eve::Value& item = value->at(index);
             ParallelFrame     frame;
             if (!item.isObject() || !readString(item, "parallelNodeId", frame.parallelNodeId) ||
                 !readString(item, "joinNext", frame.joinNext) || !readString(item, "joinNodeId", frame.joinNodeId))
-                return fail(eve::DiagnosticCode::InvalidArgument, "sequence: parallel frame is malformed",
-                            "state.parallelStack");
+                return reject(eve::DiagnosticCode::InvalidArgument, "sequence: parallel frame is malformed",
+                              "state.parallelStack");
             const eve::Value* activeLane  = item.find("activeLane");
             const eve::Value* hostBlocked = item.find("hostBlocked");
             const eve::Value* lanes       = item.find("lanes");
             if (!activeLane || !activeLane->isInt64() || !hostBlocked || !hostBlocked->isBool() || !lanes ||
-                !lanes->isArray())
-                return fail(eve::DiagnosticCode::InvalidArgument, "sequence: parallel frame lanes are malformed",
-                            "state.parallelStack");
+                !lanes->isArray() || activeLane->asInt() < 0 ||
+                static_cast<std::uint64_t>(activeLane->asInt()) >= lanes->arraySize())
+                return reject(eve::DiagnosticCode::InvalidArgument, "sequence: parallel frame lanes are malformed",
+                              "state.parallelStack");
+            const auto* parallel = asset.findNode(frame.parallelNodeId);
+            const auto* join     = parallel ? parallel->payload.find("join") : nullptr;
+            if (!parallel || parallel->type != "parallel" || parallel->next != frame.joinNext ||
+                parallel->routes.size() != lanes->arraySize() || !join || !join->isString() ||
+                join->asString() != frame.joinNodeId)
+                return reject(eve::DiagnosticCode::InvalidArgument, "sequence: parallel frame does not match its asset",
+                              "state.parallelStack");
             frame.activeLane  = static_cast<std::size_t>(activeLane->asInt());
             frame.hostBlocked = hostBlocked->asBool();
             for (std::size_t laneIndex = 0; laneIndex < lanes->arraySize(); ++laneIndex) {
                 const eve::Value& laneValue = lanes->at(laneIndex);
                 ParallelLane      lane;
                 if (!laneValue.isObject() || !readString(laneValue, "nodeId", lane.nodeId))
-                    return fail(eve::DiagnosticCode::InvalidArgument, "sequence: parallel lane is malformed",
-                                "state.parallelStack");
+                    return reject(eve::DiagnosticCode::InvalidArgument, "sequence: parallel lane is malformed",
+                                  "state.parallelStack");
                 const eve::Value* done        = laneValue.find("done");
                 const eve::Value* blocked     = laneValue.find("blocked");
                 const eve::Value* waitingStep = laneValue.find("waitingStep");
                 const eve::Value* lastResult  = laneValue.find("lastStepResult");
                 if (!done || !done->isBool() || !blocked || !blocked->isBool() || !waitingStep ||
                     !waitingStep->isBool())
-                    return fail(eve::DiagnosticCode::InvalidArgument, "sequence: parallel lane flags are malformed",
-                                "state.parallelStack");
+                    return reject(eve::DiagnosticCode::InvalidArgument, "sequence: parallel lane flags are malformed",
+                                  "state.parallelStack");
                 lane.done        = done->asBool();
                 lane.blocked     = blocked->asBool();
                 lane.waitingStep = waitingStep->asBool();
+                if ((lane.waitingStep && !lane.blocked) || (lane.done && lane.blocked) ||
+                    (!lane.done && lane.nodeId.empty()) || (!lane.nodeId.empty() && !asset.findNode(lane.nodeId)))
+                    return reject(eve::DiagnosticCode::InvalidArgument, "sequence: parallel lane state is inconsistent",
+                                  "state.parallelStack");
                 if (lastResult) lane.lastStepResult = *lastResult;
                 frame.lanes.push_back(std::move(lane));
             }
@@ -1046,7 +1087,7 @@ eve::Result<void> SequenceRuntime::restoreState(const eve::Value& in) {
 
     const eve::Value* stack = in.find("stack");
     if (!stack || !stack->isArray())
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state is missing 'stack'", "state");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state is missing 'stack'", "state");
     std::vector<Frame> restoredStack;
     restoredStack.reserve(stack->arraySize());
     for (std::size_t index = 0; index < stack->arraySize(); ++index) {
@@ -1055,8 +1096,8 @@ eve::Result<void> SequenceRuntime::restoreState(const eve::Value& in) {
         std::string       returnNode;
         if (!saved.isObject() || !readString(saved, "asset", savedAssetId) ||
             !readString(saved, "node", returnNode))
-            return fail(eve::DiagnosticCode::InvalidArgument, "sequence: saved call frame is malformed",
-                        "state.stack");
+            return reject(eve::DiagnosticCode::InvalidArgument, "sequence: saved call frame is malformed",
+                          "state.stack");
         const SequenceAsset* savedAsset     = assetResolver_(savedAssetId);
         const eve::Value*    savedVersion   = saved.find("version");
         const eve::Value*    frameBindings  = saved.find("bindings");
@@ -1064,11 +1105,14 @@ eve::Result<void> SequenceRuntime::restoreState(const eve::Value& in) {
         if (!savedAsset || !savedVersion || !savedVersion->isInt64() ||
             savedVersion->asInt() != savedAsset->version || !frameBindings || !frameBindings->isObject() ||
             !frameLocals || !frameLocals->isObject() || !savedAsset->findNode(returnNode))
-            return fail(eve::DiagnosticCode::Conflict, "sequence: saved call frame cannot be restored", "state.stack");
+            return reject(eve::DiagnosticCode::Conflict, "sequence: saved call frame cannot be restored",
+                          "state.stack");
         Frame frame{savedAsset, returnNode, *frameBindings, *frameLocals, {}, {}};
         if (restoredVersion >= 3) {
-            if (auto loops = readLoopStack(saved.find("loopStack"), frame.loopStack); !loops.ok()) return loops;
-            if (auto parallels = readParallelStack(saved.find("parallelStack"), frame.parallelStack); !parallels.ok())
+            if (auto loops = readLoopStack(*savedAsset, saved.find("loopStack"), frame.loopStack); !loops.ok())
+                return loops;
+            if (auto parallels = readParallelStack(*savedAsset, saved.find("parallelStack"), frame.parallelStack);
+                !parallels.ok())
                 return parallels;
         }
         restoredStack.push_back(std::move(frame));
@@ -1076,63 +1120,83 @@ eve::Result<void> SequenceRuntime::restoreState(const eve::Value& in) {
     std::vector<LoopFrame>     restoredLoops;
     std::vector<ParallelFrame> restoredParallels;
     if (restoredVersion >= 3) {
-        if (auto loops = readLoopStack(in.find("loopStack"), restoredLoops); !loops.ok()) return loops;
-        if (auto parallels = readParallelStack(in.find("parallelStack"), restoredParallels); !parallels.ok())
+        if (auto loops = readLoopStack(*restoredAsset, in.find("loopStack"), restoredLoops); !loops.ok()) return loops;
+        if (auto parallels = readParallelStack(*restoredAsset, in.find("parallelStack"), restoredParallels);
+            !parallels.ok())
             return parallels;
     }
     const eve::Value* blocked = in.find("blocked");
     if (!blocked || !blocked->isBool())
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state is missing 'blocked'", "state");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: runtime state is missing 'blocked'", "state");
     const eve::Value* waitingStep = in.find("waitingStep");
     if (waitingStep && !waitingStep->isBool())
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: waitingStep is malformed", "state");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: waitingStep is malformed", "state");
     const eve::Value* waitingCommand = in.find("waitingCommand");
     if (waitingCommand && !waitingCommand->isBool())
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: waitingCommand is malformed", "state");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: waitingCommand is malformed", "state");
     const eve::Value* pendingRequestId = in.find("pendingCommandRequestId");
     const eve::Value* commandSequence  = in.find("commandSequence");
     if (!pendingRequestId || !pendingRequestId->isString() || !commandSequence || !commandSequence->isInt64() ||
         commandSequence->asInt() < 1)
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: pending command state is malformed", "state");
-    const bool restoredWaitingCommand = waitingCommand && waitingCommand->asBool();
-    if (restoredWaitingCommand != !pendingRequestId->asString().empty())
-        return fail(eve::DiagnosticCode::InvalidArgument,
-                    "sequence: pending command identity does not match waiting state", "state");
-    if (!restoredAsset->findNode(nodeId))
-        return fail(eve::DiagnosticCode::NotFound, "sequence: saved node '" + nodeId + "' is missing", "state.node");
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: pending command state is malformed", "state");
     const SequenceNode* restoredNode = restoredAsset->findNode(nodeId);
-    if (restoredWaitingCommand && (!restoredNode || restoredNode->type != "command"))
-        return fail(eve::DiagnosticCode::InvalidArgument, "sequence: pending command cursor is not a command node",
-                    "state.node");
+    if (!restoredNode)
+        return reject(eve::DiagnosticCode::NotFound, "sequence: saved node '" + nodeId + "' is missing", "state.node");
 
-    asset_       = restoredAsset;
-    nodeId_      = std::move(nodeId);
-    bindings_    = *savedBindings;
-    locals_      = *savedLocals;
-    blocked_     = blocked->asBool();
-    waitingStep_ = waitingStep && waitingStep->asBool();
-    waitingCommand_          = restoredWaitingCommand;
-    pendingCommandRequestId_ = pendingRequestId->asString();
-    commandSequence_         = static_cast<std::uint64_t>(commandSequence->asInt());
-    callStack_     = std::move(restoredStack);
-    loopStack_     = std::move(restoredLoops);
-    parallelStack_ = std::move(restoredParallels);
-    failureText_.clear();
-    lastCommandRequest_.reset();
-    if (waitingCommand_) {
-        SequenceCommandRequest request;
-        request.requestId      = pendingCommandRequestId_;
-        const eve::Value* name = restoredNode->payload.find("name");
-        if (!name) name = restoredNode->payload.find("target");
-        request.name = name && name->isString() ? name->asString() : std::string{};
-        if (const eve::Value* arguments = restoredNode->payload.find("arguments"); arguments && arguments->isObject())
-            request.arguments = *arguments;
-        request.bindings    = bindings_;
-        request.locals      = locals_;
-        request.payload     = restoredNode->payload;
-        lastCommandRequest_ = std::move(request);
-        emit(EventKind::Blocked, restoredNode, "command");
+    ExecutionState candidate;
+    candidate.asset           = restoredAsset;
+    candidate.blocked         = blocked->asBool();
+    candidate.waitingStep     = waitingStep && waitingStep->asBool();
+    candidate.waitingCommand  = waitingCommand && waitingCommand->asBool();
+    candidate.commandSequence = static_cast<std::uint64_t>(commandSequence->asInt());
+    const auto& pendingId     = pendingRequestId->asString();
+    if (candidate.waitingCommand != !pendingId.empty() ||
+        ((candidate.waitingStep || candidate.waitingCommand) && !candidate.blocked) ||
+        (candidate.waitingCommand && (candidate.waitingStep || restoredNode->type != "command")) ||
+        (candidate.waitingStep && isCoreSequenceNodeType(restoredNode->type)) ||
+        (candidate.blocked && !candidate.waitingCommand && !candidate.waitingStep && restoredNode->type != "wait" &&
+         restoredNode->type != "choice"))
+        return reject(eve::DiagnosticCode::InvalidArgument, "sequence: cursor and waiting state are inconsistent",
+                      "state.node");
+    if (!restoredParallels.empty() && restoredParallels.back().hostBlocked) {
+        const auto& frame = restoredParallels.back();
+        const auto& lane  = frame.lanes[frame.activeLane];
+        if (!candidate.blocked || candidate.waitingCommand || !lane.blocked || lane.nodeId != nodeId ||
+            candidate.waitingStep != lane.waitingStep)
+            return reject(eve::DiagnosticCode::InvalidArgument, "sequence: active lane does not match the cursor",
+                          "state.parallelStack");
+        candidate.lastStepResult = lane.lastStepResult;
     }
+
+    candidate.nodeId        = std::move(nodeId);
+    candidate.bindings      = *savedBindings;
+    candidate.locals        = *savedLocals;
+    candidate.callStack     = std::move(restoredStack);
+    candidate.loopStack     = std::move(restoredLoops);
+    candidate.parallelStack = std::move(restoredParallels);
+    if (candidate.waitingCommand) {
+        const auto expectedId =
+            restoredAsset->id + ":" + restoredNode->id + ":" + std::to_string(candidate.commandSequence - 1);
+        const auto* name = restoredNode->payload.find("name");
+        if (!name) name = restoredNode->payload.find("target");
+        if (pendingId != expectedId || candidate.commandSequence < 2 || !name || !name->isString() ||
+            name->asString().empty())
+            return reject(eve::DiagnosticCode::InvalidArgument, "sequence: pending command does not match the cursor",
+                          "state.pendingCommandRequestId");
+        candidate.pendingCommandRequestId = pendingId;
+        SequenceCommandRequest request;
+        request.requestId = pendingId;
+        request.name      = name->asString();
+        if (const auto* arguments = restoredNode->payload.find("arguments"); arguments && arguments->isObject())
+            request.arguments = *arguments;
+        request.bindings             = candidate.bindings;
+        request.locals               = candidate.locals;
+        request.payload              = restoredNode->payload;
+        candidate.lastCommandRequest = std::move(request);
+    }
+    restoreExecutionState(std::move(candidate));
+    failureText_.clear();
+    if (waitingCommand_) emit(EventKind::Blocked, restoredNode, "command");
     return eve::Result<void>::success();
 }
 

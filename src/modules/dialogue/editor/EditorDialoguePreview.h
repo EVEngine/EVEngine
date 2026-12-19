@@ -9,7 +9,11 @@
 
 namespace eve::editor {
 
-/** @brief Immutable subtitle preview request for one localized dialogue line. */
+/**
+ * @brief Immutable subtitle preview request for one localized UTF-8 dialogue line.
+ * Character limits and reading speed count Unicode code points, not encoded bytes
+ * or rendered grapheme clusters. Input text must be valid UTF-8.
+ */
 struct DialogueSubtitleRequest {
     std::string lineId;
     std::string locale;

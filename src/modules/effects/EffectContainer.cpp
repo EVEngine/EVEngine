@@ -5,10 +5,13 @@
 #include <iomanip>
 #include <limits>
 #include <sstream>
+#include <unordered_set>
 #include <utility>
 
 namespace eve::effects {
 namespace {
+
+constexpr std::size_t kMaximumPeriodicTriggersPerStep = 65536;
 
 eve::Result<std::string> rejected(std::string message) {
     return eve::Result<std::string>::failure(
@@ -23,11 +26,6 @@ eve::Result<std::string> conflict(std::string message) {
 eve::Result<void> notFound(std::string message) {
     return eve::Result<void>::failure(
         eve::Status::failure(eve::Diagnostic::error(eve::DiagnosticCode::NotFound, std::move(message))));
-}
-
-eve::Result<EffectUpdateSummary> invalidDelta() {
-    return eve::Result<EffectUpdateSummary>::failure(eve::Diagnostic::error(
-        eve::DiagnosticCode::InvalidArgument, "effect update delta must be finite and non-negative"));
 }
 
 double normalisedRemaining(double duration) { return duration > 0.0 ? duration : -1.0; }
@@ -71,7 +69,8 @@ bool stackWouldOverflow(const EffectInstance& current, const EffectDefinition& d
     switch (definition.policy.stackCount) {
         case StackCountPolicy::Keep: return current.stackCount > definition.policy.maxStacks;
         case StackCountPolicy::Increment:
-            return definition.stackCount > definition.policy.maxStacks - current.stackCount;
+            return current.stackCount > definition.policy.maxStacks ||
+                   definition.stackCount > definition.policy.maxStacks - current.stackCount;
         case StackCountPolicy::Set: return definition.stackCount > definition.policy.maxStacks;
     }
     return true;
@@ -97,6 +96,20 @@ eve::Result<std::uint32_t> mergeStackCount(const EffectInstance& current, const 
                 eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "effect stack count exceeds its maximum"));
     }
     return eve::Result<std::uint32_t>::success(value);
+}
+
+EffectEvent makeEvent(EffectEventKind kind, const EffectInstance& effect, const std::string& reason,
+                      eve::SimulationTick tick) {
+    EffectEvent event;
+    event.kind           = kind;
+    event.effectId       = effect.id;
+    event.subject        = effect.subject;
+    event.type           = effect.type;
+    event.source         = effect.source;
+    event.reason         = reason;
+    event.effectIdentity = effect.identity;
+    event.tick           = tick;
+    return event;
 }
 
 }  // namespace
@@ -160,17 +173,25 @@ std::string EffectContainer::effectiveKey(const EffectDefinition& definition) co
 }
 
 void EffectContainer::emit(EffectEventKind kind, const EffectInstance& effect, const std::string& reason) {
-    EffectEvent event;
-    event.sequence       = nextSequence_++;
-    event.kind           = kind;
-    event.effectId       = effect.id;
-    event.subject        = effect.subject;
-    event.type           = effect.type;
-    event.source         = effect.source;
-    event.reason         = reason;
-    event.effectIdentity = effect.identity;
-    event.tick           = lastTick_;
+    auto event     = makeEvent(kind, effect, reason, lastTick_);
+    event.sequence = nextSequence_;
     events_.push_back(std::move(event));
+    ++nextSequence_;
+}
+
+void EffectContainer::appendEvents(std::vector<EffectEvent> pending) {
+    const auto first    = events_.size();
+    auto       sequence = nextSequence_;
+    try {
+        for (auto& event : pending) {
+            event.sequence = sequence++;
+            events_.push_back(std::move(event));
+        }
+    } catch (...) {
+        while (events_.size() > first) events_.pop_back();
+        throw;
+    }
+    nextSequence_ = sequence;
 }
 
 EffectContainer::Store::iterator EffectContainer::findIterator(const std::string& id) {
@@ -211,18 +232,18 @@ eve::Result<std::string> EffectContainer::apply(const EffectDefinition& definiti
     auto              matches = [&subject, &key](const auto& effect) {
         return effect->subject == subject && effect->stackKey == key;
     };
-    auto existing = std::find_if(effects_.begin(), effects_.end(), matches);
-
-    if (existing != effects_.end() && definition.policy.stackMode == StackMode::Reuse) {
+    const auto      existing     = std::find_if(effects_.begin(), effects_.end(), matches);
+    const bool      refreshing   = definition.policy.stackMode == StackMode::Reuse;
+    const bool      accumulating = definition.policy.stackMode == StackMode::Accumulate;
+    EffectInstance* overflowed   = nullptr;
+    if (existing != effects_.end() && (refreshing || accumulating)) {
         EffectInstance& current  = **existing;
         auto            duration = mergeDuration(current, definition);
         if (!duration) return eve::Result<std::string>::failure(duration.status());
         auto magnitude = mergeMagnitude(current, definition);
         if (!magnitude) return eve::Result<std::string>::failure(magnitude.status());
         if (stackWouldOverflow(current, definition) && definition.policy.overflow == OverflowPolicy::ReplaceOldest) {
-            emit(EffectEventKind::Removed, current, "overflow");
-            effects_.erase(existing);
-            existing = effects_.end();
+            overflowed = &current;
         } else {
             auto stacks = mergeStackCount(current, definition);
             if (!stacks) return eve::Result<std::string>::failure(stacks.status());
@@ -233,48 +254,9 @@ eve::Result<std::string> EffectContainer::apply(const EffectDefinition& definiti
             current.remaining     = std::move(duration).takeValue();
             current.magnitude     = std::move(magnitude).takeValue();
             current.stackCount    = std::move(stacks).takeValue();
-            emit(EffectEventKind::Refreshed, current);
+            current.policy        = definition.policy;
+            emit(refreshing ? EffectEventKind::Refreshed : EffectEventKind::Stacked, current);
             return eve::Result<std::string>::success(current.id, eve::Status::success(eve::StatusCode::Applied));
-        }
-    }
-
-    if (existing != effects_.end() && definition.policy.stackMode == StackMode::Accumulate) {
-        EffectInstance& current  = **existing;
-        auto            duration = mergeDuration(current, definition);
-        if (!duration) return eve::Result<std::string>::failure(duration.status());
-        auto magnitude = mergeMagnitude(current, definition);
-        if (!magnitude) return eve::Result<std::string>::failure(magnitude.status());
-        if (stackWouldOverflow(current, definition) && definition.policy.overflow == OverflowPolicy::ReplaceOldest) {
-            emit(EffectEventKind::Removed, current, "overflow");
-            effects_.erase(existing);
-            existing = effects_.end();
-        } else {
-            auto stacks = mergeStackCount(current, definition);
-            if (!stacks) {
-                if (stacks.code() == eve::StatusCode::Conflict)
-                    return conflict("effect stack count exceeds its maximum");
-                return eve::Result<std::string>::failure(stacks.status());
-            }
-            current.priority      = definition.priority;
-            current.duration      = definition.duration;
-            current.period        = definition.period;
-            current.periodElapsed = 0.0;
-            current.remaining     = std::move(duration).takeValue();
-            current.magnitude     = std::move(magnitude).takeValue();
-            current.stackCount    = std::move(stacks).takeValue();
-            emit(EffectEventKind::Stacked, current);
-            return eve::Result<std::string>::success(current.id, eve::Status::success(eve::StatusCode::Applied));
-        }
-    }
-
-    if (definition.policy.stackMode == StackMode::Replace) {
-        for (auto it = effects_.begin(); it != effects_.end();) {
-            if (matches(*it)) {
-                emit(EffectEventKind::Removed, **it, "replaced");
-                it = effects_.erase(it);
-            } else {
-                ++it;
-            }
         }
     }
 
@@ -305,12 +287,24 @@ eve::Result<std::string> EffectContainer::apply(const EffectDefinition& definiti
     effect->periodElapsed = 0.0;
     effect->magnitude     = definition.magnitude;
     effect->stackCount    = initialStacks;
+    effect->policy        = definition.policy;
     effect->payload       = definition.payload;
     effect->tags          = definition.tags;
     std::sort(effect->tags.begin(), effect->tags.end());
     effect->tags.erase(std::unique(effect->tags.begin(), effect->tags.end()), effect->tags.end());
 
     const std::string result = effect->id;
+    if (definition.policy.stackMode == StackMode::Replace || overflowed) {
+        for (auto it = effects_.begin(); it != effects_.end();) {
+            const bool replacing = definition.policy.stackMode == StackMode::Replace;
+            if ((replacing && matches(*it)) || it->get() == overflowed) {
+                emit(EffectEventKind::Removed, **it, replacing ? "replaced" : "overflow");
+                it = effects_.erase(it);
+            } else {
+                ++it;
+            }
+        }
+    }
     effects_.push_back(std::move(effect));
     emit(EffectEventKind::Applied, *effects_.back());
     return eve::Result<std::string>::success(result, eve::Status::success(eve::StatusCode::Applied));
@@ -407,61 +401,73 @@ eve::Result<std::vector<std::string>> EffectContainer::dispel(const std::string&
         return eve::Result<std::vector<std::string>>::success(
             {}, eve::Status::success(eve::StatusCode::NoOp));
 
-    struct Candidate {
-        std::string id;
-        int         priority = 0;
-        std::size_t order    = 0;
-    };
-    std::vector<Candidate> matches;
-    matches.reserve(effects_.size());
-    std::size_t order = 0;
+    std::vector<const EffectInstance*> matches;
     for (const auto& instance : effects_) {
         if (instance->subject == subject && instance->priority <= strength && instance->hasTag(categoryTag) &&
             !instance->hasTag("effect:undispellable"))
-            matches.push_back({instance->id, instance->priority, order});
-        ++order;
+            matches.push_back(instance.get());
     }
-    std::stable_sort(matches.begin(), matches.end(), [](const Candidate& left, const Candidate& right) {
-        if (left.priority != right.priority) return left.priority > right.priority;
-        return left.order < right.order;
-    });
-    if (matches.size() > maxCount) matches.resize(maxCount);
     if (matches.empty())
         return eve::Result<std::vector<std::string>>::success(
             {}, eve::Status::success(eve::StatusCode::NoOp));
+    if (generation_ == std::numeric_limits<std::uint64_t>::max())
+        return eve::Result<std::vector<std::string>>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvariantViolation, "effect container generation overflow"));
 
-    EffectContainer          candidate = snapshot();
+    std::stable_sort(matches.begin(), matches.end(), [](const EffectInstance* left, const EffectInstance* right) {
+        return left->priority > right->priority;
+    });
+    if (matches.size() > maxCount) matches.resize(maxCount);
+
+    const std::unordered_set<const EffectInstance*> selected(matches.begin(), matches.end());
     std::vector<std::string> removed;
+    std::vector<EffectEvent>                        pending;
     removed.reserve(matches.size());
-    for (const auto& match : matches) {
-        auto removal = candidate.remove(match.id, reason);
-        if (!removal) return eve::Result<std::vector<std::string>>::failure(removal.status());
-        removed.push_back(match.id);
+    pending.reserve(matches.size());
+    for (const auto* match : matches) {
+        pending.push_back(makeEvent(EffectEventKind::Removed, *match, reason, lastTick_));
+        removed.push_back(match->id);
     }
-    auto committed = restore(candidate);
-    if (!committed) return eve::Result<std::vector<std::string>>::failure(committed.status());
+    appendEvents(std::move(pending));
+    std::erase_if(effects_, [&](const auto& instance) { return selected.contains(instance.get()); });
+    ++generation_;
     return eve::Result<std::vector<std::string>>::success(
         std::move(removed), eve::Status::success(eve::StatusCode::Applied));
 }
 
 eve::Result<EffectUpdateSummary> EffectContainer::advanceInstances(double dtSeconds, eve::SimulationTick tick) {
-    if (!std::isfinite(dtSeconds) || dtSeconds < 0.0) return invalidDelta();
     EffectUpdateSummary summary;
+    summary.tick           = tick;
     summary.elapsedSeconds = dtSeconds;
     if (dtSeconds == 0.0)
         return eve::Result<EffectUpdateSummary>::success(summary, eve::Status::success(eve::StatusCode::NoOp));
 
-    for (auto it = effects_.begin(); it != effects_.end();) {
-        EffectInstance& effect      = **it;
-        const double    activeDelta = effect.remaining < 0.0 ? dtSeconds : std::min(dtSeconds, effect.remaining);
+    struct Timing {
+        EffectInstance* effect;
+        double          remaining;
+        double          periodElapsed;
+    };
+    std::vector<Timing>      timing;
+    std::vector<EffectEvent> pending;
+    timing.reserve(effects_.size());
+    for (const auto& entry : effects_) {
+        const auto&  effect        = *entry;
+        const double activeDelta   = effect.remaining < 0.0 ? dtSeconds : std::min(dtSeconds, effect.remaining);
+        double       periodElapsed = effect.periodElapsed;
         if (effect.period > 0.0 && activeDelta > 0.0) {
-            if (!std::isfinite(effect.periodElapsed) ||
-                effect.periodElapsed > std::numeric_limits<double>::max() - activeDelta)
+            if (!std::isfinite(periodElapsed) || periodElapsed > std::numeric_limits<double>::max() - activeDelta)
                 return eve::Result<EffectUpdateSummary>::failure(eve::Diagnostic::error(
                     eve::DiagnosticCode::InvalidArgument, "effect periodic accumulator overflow"));
-            effect.periodElapsed += activeDelta;
-            while (effect.periodElapsed >= effect.period) {
-                effect.periodElapsed -= effect.period;
+            periodElapsed += activeDelta;
+            const std::size_t budget = kMaximumPeriodicTriggersPerStep - summary.periodicTicks.size();
+            if (periodElapsed / effect.period >= static_cast<double>(budget + 1))
+                return eve::Result<EffectUpdateSummary>::failure(eve::Diagnostic::error(
+                    eve::DiagnosticCode::InvalidArgument, "effect step exceeds the periodic trigger budget"));
+            while (periodElapsed >= effect.period) {
+                if (summary.periodicTicks.size() == kMaximumPeriodicTriggersPerStep)
+                    return eve::Result<EffectUpdateSummary>::failure(eve::Diagnostic::error(
+                        eve::DiagnosticCode::InvalidArgument, "effect step exceeds the periodic trigger budget"));
+                periodElapsed -= effect.period;
                 EffectPeriodicTick periodic;
                 periodic.effectId       = effect.id;
                 periodic.subject        = effect.subject;
@@ -472,23 +478,27 @@ eve::Result<EffectUpdateSummary> EffectContainer::advanceInstances(double dtSeco
                 periodic.effectIdentity = effect.identity;
                 periodic.tick           = tick;
                 summary.periodicTicks.push_back(std::move(periodic));
-                emit(EffectEventKind::Periodic, effect, "periodic");
+                pending.push_back(makeEvent(EffectEventKind::Periodic, effect, "periodic", tick));
             }
         }
-        if (effect.remaining < 0.0) {
-            ++it;
-            continue;
-        }
-        effect.remaining = std::max(0.0, effect.remaining - dtSeconds);
-        if (effect.remaining == 0.0) {
-            emit(EffectEventKind::Expired, effect);
+        const double remaining =
+            effect.remaining < 0.0 ? effect.remaining : std::max(0.0, effect.remaining - dtSeconds);
+        if (remaining == 0.0) {
+            pending.push_back(makeEvent(EffectEventKind::Expired, effect, {}, tick));
             ++summary.expired;
-            it = effects_.erase(it);
-        } else {
-            ++it;
         }
+        if (remaining != effect.remaining || periodElapsed != effect.periodElapsed)
+            timing.push_back({entry.get(), remaining, periodElapsed});
     }
-    return eve::Result<EffectUpdateSummary>::success(summary, eve::Status::success(eve::StatusCode::Applied));
+
+    appendEvents(std::move(pending));
+    for (const auto& change : timing) {
+        change.effect->remaining     = change.remaining;
+        change.effect->periodElapsed = change.periodElapsed;
+    }
+    if (summary.expired != 0) std::erase_if(effects_, [](const auto& effect) { return effect->remaining == 0.0; });
+    return eve::Result<EffectUpdateSummary>::success(std::move(summary),
+                                                     eve::Status::success(eve::StatusCode::Applied));
 }
 
 eve::Result<EffectUpdateSummary> EffectContainer::update(double dtSeconds) {
@@ -511,19 +521,11 @@ eve::Result<EffectUpdateSummary> EffectContainer::advance(const eve::SimulationS
         return eve::Result<EffectUpdateSummary>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "effect simulation tick must advance monotonically"));
 
-    // Stage the lifecycle mutation so a failure does not publish partial state.
-    auto candidate         = clone();
-    candidate.lastTick_    = step.tick;
-    candidate.hasLastTick_ = true;
-    auto result            = candidate.advanceInstances(step.delta.seconds(), step.tick);
-    if (!result) return eve::Result<EffectUpdateSummary>::failure(result.status());
-    auto                status  = result.status();
-    EffectUpdateSummary summary = std::move(result).takeValue();
-    summary.tick                = step.tick;
-    candidate.lastTick_         = step.tick;
-    candidate.hasLastTick_      = true;
-    *this                       = std::move(candidate);
-    return eve::Result<EffectUpdateSummary>::success(std::move(summary), std::move(status));
+    auto result = advanceInstances(step.delta.seconds(), step.tick);
+    if (!result) return result;
+    lastTick_    = step.tick;
+    hasLastTick_ = true;
+    return result;
 }
 
 void EffectContainer::clear() {

@@ -568,8 +568,8 @@ public:
      * @param requests Owning request values in deterministic commit order.
      * @param policies Borrowed channel policies; count must match requests and
      *        pointers must be non-null.
-     * @param events Optional event log restored to its exact snapshot if any
-     *        append fails.
+     * @param events Optional event log receiving one atomic publication after
+     *        every policy commit succeeds.
      * @return One result per input channel, or a failure after every
      *         prepared/committed mutation is restored.
      * @remarks Channels targeting the same subject and resource must share one
@@ -579,8 +579,8 @@ public:
      * @thread Synchronous on every policy and event-log owner thread.
      *
      * @reentrancy Policies and the event log must not re-enter this pipeline.
-     * @cost Linear in request count plus one full pipeline execution per channel
-     *       and an event-log snapshot when used.
+     * @cost One pipeline execution per channel and one retained-event scan
+     *       when publishing a nonempty event batch.
      */
     [[nodiscard]] eve::Result<std::vector<SettlementResult>> settleAtomic(
         std::span<const SettlementRequest> requests, std::span<ISettlementPolicy*> policies,

@@ -540,8 +540,12 @@ int Cmdline::Package(std::string gamePath, std::string output, std::string sdk) 
 
     // 4. Compress the game directory into game.eve inside the package.
     path archive = outDir / "game.eve";
-    if (!cmdline::createGameArchive(snapshot, archive, {{".eve/script-modules.manifest", scripts.serialize()}})) {
+    auto archived =
+        cmdline::createGameArchive(snapshot, archive, {{".eve/script-modules.manifest", scripts.serialize()}});
+    if (!archived) {
         cerr << rang::fg::red << "Failed to package game archive." << rang::fg::reset << endl;
+        for (const auto& diagnostic : archived.status().diagnostics())
+            cerr << diagnostic.path() << ": " << diagnostic.message() << endl;
         return 4;
     }
 

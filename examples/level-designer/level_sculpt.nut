@@ -5,12 +5,13 @@ function terrainEncodeSurface(terrain) {
     if(!encoded.ok) throw encoded.status.summary;
     return encoded.value;
 }
-function terrainRefreshSurface() {
+function terrainRefreshSurface(source = null) {
     local terrain=level.terrain;
     if(terrain==null) return;
-    if(!level.heightmapTargets.updateSmoothMesh(terrain.mesh,gfx,terrain.heightmap,terrain.spacingX,terrain.heightScale))
-        throw "Terrain mesh update failed";
-    local bounds=terrainSampleBounds(terrain.heightmap);
+    if(source==null) source=terrain.heightmap;
+    local updated=level.heightmapTargets.updateSmoothMesh(terrain.mesh,gfx,source,terrain.spacingX,terrain.heightScale);
+    if(!updated.ok) throw updated.status.summary;
+    local bounds=terrainSampleBounds(source);
     terrain.minSample=bounds.minimum;terrain.maxSample=bounds.maximum;
     level.terrainDirty=false;
 }
@@ -73,9 +74,18 @@ function terrainHistory(redo) {
     local destination=redo ? level.terrainUndo : level.terrainRedo;
     if(source.len()==0) { levelStatus("No terrain strokes to " + (redo ? "redo" : "undo"));return; }
     local current=terrainEncodeSurface(level.terrain);
-    local decoded=level.heightmapTargets.decodeDocument(source.top(),level.terrain.heightmap);
+    local terrain=level.terrain;
+    local candidate=procgen.newHeightmap(2,2);
+    if(!levelChecked(candidate)) return;
+    local decoded=level.heightmapTargets.decodeDocument(source.top(),candidate.value);
     if(!levelChecked(decoded)) return;
-    source.pop();destination.push(current);terrainRefreshSurface();
+    if(decoded.value.spacingX!=terrain.spacingX || decoded.value.spacingZ!=terrain.spacingZ ||
+        candidate.value.getWidth()!=terrain.width || candidate.value.getHeight()!=terrain.height) {
+        levelStatus("Terrain history does not match the active grid");return;
+    }
+    terrainRefreshSurface(candidate.value);
+    terrain.heightmap=candidate.value;
+    source.pop();destination.push(current);
     levelStatus(redo ? "Terrain stroke redone" : "Terrain stroke undone");
 }
 function terrainSculptPointer(dt) {

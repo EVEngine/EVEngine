@@ -7,35 +7,35 @@
 
 ## PolicyDescriptor
 
-- `getDomain()` → `dynamic`；[绑定实现 L657](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L657)。
-- `getGeneration()` → `dynamic`；[绑定实现 L668](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L668)。
-- `getKind()` → `dynamic`；[绑定实现 L664](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L664)。
-- `getMetadataJson()` → `dynamic`；[绑定实现 L667](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L667)。
-- `getPriority()` → `dynamic`；[绑定实现 L662](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L662)。
-- `getSchemaId()` → `dynamic`；[绑定实现 L666](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L666)。
-- `getVersion()` → `dynamic`；[绑定实现 L659](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L659)。
-- `isEnabled()` → `dynamic`；[绑定实现 L663](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L663)。
+- `getDomain()` → `dynamic`；[绑定实现 L686](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L686)。
+- `getGeneration()` → `dynamic`；[绑定实现 L697](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L697)。
+- `getKind()` → `dynamic`；[绑定实现 L693](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L693)。
+- `getMetadataJson()` → `dynamic`；[绑定实现 L696](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L696)。
+- `getPriority()` → `dynamic`；[绑定实现 L691](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L691)。
+- `getSchemaId()` → `dynamic`；[绑定实现 L695](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L695)。
+- `getVersion()` → `dynamic`；[绑定实现 L688](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L688)。
+- `isEnabled()` → `dynamic`；[绑定实现 L692](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L692)。
 
 ## PolicyEvent
 
-- `getDomain()` → `dynamic`；[绑定实现 L677](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L677)。
-- `getGeneration()` → `dynamic`；[绑定实现 L681](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L681)。
-- `getPolicyName()` → `dynamic`；[绑定实现 L678](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L678)。
-- `getSequence()` → `dynamic`；[绑定实现 L674](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L674)。
-- `getVersion()` → `dynamic`；[绑定实现 L679](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L679)。
-- `isEnabled()` → `dynamic`；[绑定实现 L684](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L684)。
+- `getDomain()` → `dynamic`；[绑定实现 L709](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L709)。
+- `getGeneration()` → `dynamic`；[绑定实现 L713](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L713)。
+- `getPolicyName()` → `dynamic`；[绑定实现 L710](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L710)。
+- `getSequence()` → `dynamic`；[绑定实现 L706](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L706)。
+- `getVersion()` → `dynamic`；[绑定实现 L711](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L711)。
+- `isEnabled()` → `dynamic`；[绑定实现 L716](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L716)。
 
 ## PolicyRegistry
 
-- `atDomain(d: string, i: int)` → `PolicyDescriptor`；[绑定实现 L796](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L796)。
-- `clearEvents()` → `void`；[绑定实现 L803](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L803)。
-- `countDomain(domain: string)` → `int`；[绑定实现 L792](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L792)。
-- `enable(domain: string, policyName: string, enabled: bool)` → `dynamic`；[绑定实现 L727](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L727)。
-- `eventAt(i: int)` → `PolicyEvent`；[绑定实现 L800](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L800)。
-- `eventCount()` → `int`；[绑定实现 L799](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L799)。
-- `generationOf(domain: string, policyName: string)` → `dynamic`；[绑定实现 L813](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L813)。
-- `remove(domain: string, policyName: string)` → `dynamic`；[绑定实现 L716](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L716)。
-- `size()` → `int`；[绑定实现 L791](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L791)。
+- `atDomain(d: string, i: int)` → `dynamic`；[绑定实现 L829](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L829)。
+- `clearEvents()` → `void`；[绑定实现 L835](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L835)。
+- `countDomain(domain: string)` → `int`；[绑定实现 L827](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L827)。
+- `enable(domain: string, policyName: string, enabled: bool)` → `dynamic`；[绑定实现 L762](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L762)。
+- `eventAt(i: int)` → `dynamic`；[绑定实现 L833](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L833)。
+- `eventCount()` → `int`；[绑定实现 L832](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L832)。
+- `generationOf(domain: string, policyName: string)` → `dynamic`；[绑定实现 L845](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L845)。
+- `remove(domain: string, policyName: string)` → `dynamic`；[绑定实现 L751](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L751)。
+- `size()` → `int`；[绑定实现 L826](../../../../src/modules/policyregistry/PolicyRegistry.cpp#L826)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

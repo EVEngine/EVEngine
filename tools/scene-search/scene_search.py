@@ -14,20 +14,32 @@ MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 REVISION = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 
 
+class ToolError(RuntimeError):
+    """Native tool failure retaining its stable status code."""
+
+    def __init__(self, value):
+        super().__init__(value)
+        self.code = value.get("error")
+
+
 class Client:
     """Synchronous local MCP client. Explicit close releases the connection."""
 
     def __init__(self, port: int):
-        self.socket = socket.create_connection(("127.0.0.1", port), timeout=60)
-        self.stream = self.socket.makefile("r", encoding="utf-8")
-        self.sequence = 0
-        self.rpc("initialize", {"protocolVersion": "2025-06-18", "clientInfo": {
-            "name": "scene-search", "version": "1"}})
-        self.socket.sendall(b'{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
+        with contextlib.ExitStack() as cleanup:
+            self.socket = cleanup.enter_context(socket.create_connection(("127.0.0.1", port), timeout=60))
+            self.stream = cleanup.enter_context(self.socket.makefile("r", encoding="utf-8"))
+            self.sequence = 0
+            self.rpc("initialize", {"protocolVersion": "2025-06-18", "clientInfo": {
+                "name": "scene-search", "version": "1"}})
+            self.socket.sendall(b'{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
+            cleanup.pop_all()
 
     def close(self):
-        self.stream.close()
-        self.socket.close()
+        try:
+            self.stream.close()
+        finally:
+            self.socket.close()
 
     def rpc(self, method, params):
         self.sequence += 1
@@ -48,8 +60,10 @@ class Client:
             value = json.loads(text)
         except json.JSONDecodeError as error:
             raise RuntimeError(text) from error
+        if not isinstance(value, dict):
+            raise RuntimeError("Engine tool returned a non-object response")
         if result.get("isError") or value.get("ok") is False:
-            raise RuntimeError(value)
+            raise ToolError(value)
         return value
 
 
@@ -106,8 +120,9 @@ def ready(client: Client, encoder: Encoder, host: str):
         status = client.tool("eve_scene_search_status")
         if status["host"] == host and status["model"] == encoder.identity:
             return status
-    except RuntimeError:
-        pass
+    except ToolError as error:
+        if error.code not in {"not_found", "conflict"}:
+            raise
     build(client, encoder, host)
     return client.tool("eve_scene_search_status")
 

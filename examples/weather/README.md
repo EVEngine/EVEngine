@@ -11,11 +11,11 @@ eve run examples/weather
 
 ## Controls
 
-- Left panel buttons (or keys `1`..`6`) switch presets:
-  `Clear`, `Drizzle`, `Rain`, `Storm`, `Snow`, `Fog`.
+- Preset buttons or keys `1`–`8` select Clear, Drizzle, Rain, Storm, Snow, Fog,
+  Wind or Blizzard. Space toggles automatic cycling.
 - Sliders tune precipitation intensity, wind speed and wind direction live.
 - `S` / the *Strike lightning* button forces a bolt (also automatic in `Storm`).
-- Camera auto-orbits the diorama.
+- The camera uses a fixed composition.
 
 ## Scene
 

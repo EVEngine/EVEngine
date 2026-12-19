@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 from pathlib import Path
 
 from PIL import Image
@@ -10,6 +11,30 @@ from scene_qc_agent.reference import ReferenceRefiner, checked, image_metrics
 
 
 class TestReference(unittest.TestCase):
+    def test_report_replace_failure_preserves_previous_report(self):
+        from scene_qc_agent.report import write_report
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "report.json"
+            output.write_text("previous", encoding="utf-8")
+            with patch("scene_qc_agent.report.os.replace", side_effect=OSError("disk failure")):
+                with self.assertRaisesRegex(OSError, "disk failure"):
+                    write_report(output, {"value": "new"})
+            self.assertEqual(output.read_text(encoding="utf-8"), "previous")
+            self.assertEqual(list(output.parent.iterdir()), [output])
+
+    def test_failed_candidate_cannot_adopt_concurrent_writer_revision(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "ref.png"
+            Image.new("RGB", (8, 8), (255, 0, 0)).save(reference)
+            refiner = ReferenceRefiner(Mock(), reference, {"rgb": [255, 0, 0], "tolerance": 0}, root)
+            refiner.capture = Mock(side_effect=[(reference, {}), RuntimeError("concurrent capture")])
+            refiner.modify = Mock(side_effect=[{"revision": 1, "json": "saved"}, {"revision": 2}])
+            refiner.info = Mock(return_value={"revision": 3})
+            with self.assertRaisesRegex(RuntimeError, "Concurrent edit"):
+                refiner.run([[{"action": "move", "target": "hero"}]])
+            self.assertEqual(refiner.modify.call_count, 2)
+
     def test_mask_metrics_detect_shift_and_empty_image(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -1,8 +1,11 @@
 // eve-hot-path
 #include "sensing/Sensing.h"
+#include "common/Exception.h"
 #include "common/Identity.h"
 #include "common/Profile.h"
 #include "common/SquirrelBinding.h"
+#include "common/SquirrelOwnership.h"
+#include "sensing/SensingGeometry.h"
 #include "sensing/SensingQueryBinding.h"
 #include "sensing/SensingScriptCandidateSeam.h"
 #include "sensing/TargetingPipeline.h"
@@ -16,6 +19,7 @@
 #include <functional>
 #include <iomanip>
 #include <limits>
+#include <locale>
 #include <set>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <sstream>
@@ -82,14 +86,13 @@ bool csvMatches(std::string_view text, const std::set<std::string>& values) {
     }
     return true;
 }
-std::string quote(std::string_view s) {
-    std::ostringstream o;
-    o << '"';
-    for (char c : s) {
-        if (c == '"' || c == '\\') o << '\\';
-        o << c;
-    }
-    return o.str() + '"';
+std::string quote(std::string_view s) { return eve::json::quoteString(s, eve::json::StringEscapeStyle::Canonical); }
+
+std::optional<float> snapshotFloat(eve::json::Value field) {
+    if (!field.isNumber()) return std::nullopt;
+    const double value = field.asDouble();
+    if (!std::isfinite(value) || std::abs(value) > std::numeric_limits<float>::max()) return std::nullopt;
+    return static_cast<float>(value);
 }
 std::string join(const std::set<std::string>& s) {
     std::string o;
@@ -146,23 +149,6 @@ std::vector<std::string> toVector(const std::set<std::string>& values) {
     return std::vector<std::string>(values.begin(), values.end());
 }
 
-bool insideCone(float px, float py, const QueryCone& cone) {
-    const float dx     = px - cone.x;
-    const float dy     = py - cone.y;
-    const float distSq = dx * dx + dy * dy;
-    if (distSq > cone.range * cone.range) return false;
-    if (distSq == 0.f) return true;
-    const float facingLen = std::hypot(cone.dirX, cone.dirY);
-    if (!(facingLen > 0.f)) return false;
-    const float invDist = 1.f / std::sqrt(distSq);
-    const float nx      = dx * invDist;
-    const float ny      = dy * invDist;
-    const float fx      = cone.dirX / facingLen;
-    const float fy      = cone.dirY / facingLen;
-    const float dot     = std::clamp(nx * fx + ny * fy, -1.f, 1.f);
-    return std::acos(dot) <= cone.halfAngle;
-}
-
 std::pair<float, float> project(float x, float y, float z, QueryAxes axes) {
     if (axes == QueryAxes::XZ) return {x, z};
     if (axes == QueryAxes::YZ) return {y, z};
@@ -177,16 +163,15 @@ bool insideShape(const Subject& subject, const QueryShape& shape, QueryAxes axes
             if constexpr (std::is_same_v<T, std::monostate>) {
                 return true;
             } else if constexpr (std::is_same_v<T, QueryCircle>) {
-                const float dx = px - value.x;
-                const float dy = py - value.y;
-                return dx * dx + dy * dy <= value.radius * value.radius;
+                return detail::isWithinRadius(double(px) - value.x, double(py) - value.y, 0.0, value.radius);
             } else if constexpr (std::is_same_v<T, QueryBox>) {
                 return px >= value.minX && px <= value.maxX && py >= value.minY && py <= value.maxY;
             } else if constexpr (std::is_same_v<T, QuerySphere>) {
-                return std::hypot(double(subject.x) - value.x, double(subject.y) - value.y,
-                                  double(subject.z) - value.z) <= value.radius;
+                return detail::isWithinRadius(double(subject.x) - value.x, double(subject.y) - value.y,
+                                              double(subject.z) - value.z, value.radius);
             } else {
-                return insideCone(px, py, value);
+                return detail::isInsideCone2D(double(px) - value.x, double(py) - value.y, value.dirX, value.dirY,
+                                              value.halfAngle, value.range);
             }
         },
         shape);
@@ -312,7 +297,7 @@ eve::Result<void> QuerySpec::validate() const {
             } else if constexpr (std::is_same_v<T, QueryCone>) {
                 if (!finite(value.x) || !finite(value.y) || !finite(value.dirX) || !finite(value.dirY) ||
                     !finite(value.halfAngle) || !finite(value.range) || value.halfAngle < 0.f ||
-                    value.halfAngle > 3.14159265f || value.range < 0.f || !(std::hypot(value.dirX, value.dirY) > 0.f)) {
+                    value.halfAngle > 3.14159265f || value.range < 0.f || (value.dirX == 0.f && value.dirY == 0.f)) {
                     return eve::Result<void>::failure(eve::Diagnostic::error(
                         eve::DiagnosticCode::InvalidArgument,
                         "QueryCone requires finite apex/dir, halfAngle in [0,pi], non-negative range, non-zero dir",
@@ -374,13 +359,13 @@ Result<void> SensingWorld::upsertPosition(std::string_view id, float x, float y,
 }
 
 eve::Result<void> SensingWorld::remove(std::string_view id) {
-    results_.clear();
     const std::string key(id);
     if (!subjects_.contains(key))
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::NotFound, "subject is not registered", "subject.id", {}, "sensing"));
     unindexSubject(key);
     subjects_.erase(key);
+    results_.clear();
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
@@ -700,20 +685,25 @@ eve::Result<CandidateCollection> SensingWorld::collectCandidates(const QueryOrig
         if (!accepts(subject, spec)) continue;
         const auto [sx, sy]  = project(subject.x, subject.y, subject.z, spec.axes);
         const auto [ox, oy]  = project(origin.x, origin.y, origin.z, spec.axes);
-        const float distance = spec.axes == QueryAxes::XYZ
-                                   ? std::hypot(subject.x - origin.x, subject.y - origin.y, subject.z - origin.z)
-                                   : std::hypot(sx - ox, sy - oy);
+        const double distance =
+            spec.axes == QueryAxes::XYZ
+                ? std::hypot(double(subject.x) - origin.x, double(subject.y) - origin.y, double(subject.z) - origin.z)
+                : std::hypot(double(sx) - ox, double(sy) - oy);
         if (distance < spec.minRange || distance > spec.maxRange) continue;
+        if (distance > std::numeric_limits<float>::max())
+            return Result<CandidateCollection>::failure(
+                Diagnostic::error(DiagnosticCode::PreconditionViolation,
+                                  "candidate distance exceeds finite float range", "query.distance", {}, "sensing"));
         RankedCandidate candidate;
         candidate.id           = subject.id;
         candidate.x            = subject.x;
         candidate.y            = subject.y;
         candidate.z            = subject.z;
         candidate.space        = origin.space;
-        candidate.distance     = distance;
+        candidate.distance     = static_cast<float>(distance);
         candidate.pathProgress = subject.pathProgress;
         candidate.strength     = subject.strength;
-        candidate.score        = -distance;
+        candidate.score        = -candidate.distance;
         candidate.scoreReason  = "distance";
         ranked.push_back(std::move(candidate));
     }
@@ -928,6 +918,7 @@ eve::OptionalRef<const Candidate> SensingWorld::resultAt(int i) const {
 }
 std::string SensingWorld::debugLastQueryJson() const {
     std::ostringstream o;
+    o.imbue(std::locale::classic());
     o << std::setprecision(9);
     o << "{\"schema\":\"eve.sensing.lastQuery\",\"version\":1"
       << ",\"origin\":{\"x\":" << lastQuery_.originX << ",\"y\":" << lastQuery_.originY
@@ -951,50 +942,70 @@ std::string SensingWorld::debugLastQueryJson() const {
 
 std::string SensingWorld::snapshotJson() const {
     std::ostringstream o;
-    o << "{\"schema\":\"eve.sensing.world\",\"version\":2,\"subjects\":[";
+    o.imbue(std::locale::classic());
+    o << std::setprecision(std::numeric_limits<float>::max_digits10)
+      << "{\"schema\":\"eve.sensing.world\",\"version\":3,\"subjects\":[";
     bool first = true;
     for (auto& [id, s] : subjects_) {
         if (!first) o << ',';
         first = false;
-        o << "{\"id\":" << quote(id) << ",\"x\":" << std::setprecision(9) << s.x << ",\"y\":" << s.y << ",\"z\":" << s.z
+        o << "{\"id\":" << quote(id) << ",\"x\":" << s.x << ",\"y\":" << s.y << ",\"z\":" << s.z
           << ",\"faction\":" << quote(s.faction) << ",\"tags\":" << quote(join(s.tags))
-          << ",\"visibleTo\":" << quote(join(s.visibleTo)) << ",\"zones\":" << quote(join(s.zones)) << '}';
+          << ",\"visibleTo\":" << quote(join(s.visibleTo)) << ",\"zones\":" << quote(join(s.zones))
+          << ",\"pathProgress\":" << s.pathProgress << ",\"strength\":" << s.strength << '}';
     }
     return o.str() + "]}";
 }
 eve::Result<void> SensingWorld::restoreJson(const std::string& j) {
     std::string err;
     auto        d = eve::json::Document::parse(j, &err);
-    if (!d.valid() || !d.root().isObject() || d.root().getString("schema") != "eve.sensing.world" ||
-        (d.root().getInt("version") != 1 && d.root().getInt("version") != 2) || !d.root().get("subjects").isArray()) {
+    const auto  root     = d.root();
+    const auto  version  = root.get("version").asInt64();
+    const auto  subjects = root.get("subjects");
+    if (!d.valid() || !root.isObject() || root.getString("schema") != "eve.sensing.world" || version < 1 ||
+        version > 3 || !subjects.isArray()) {
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::ParseError, err.empty() ? "invalid snapshot" : err, {}, {}, "sensing.restore"));
     }
     SensingWorld next;
-    auto         a = d.root().get("subjects");
-    for (size_t n = 0; n < a.size(); ++n) {
-        auto v = a.at(n);
+    for (size_t n = 0; n < subjects.size(); ++n) {
+        const auto v = subjects.at(n);
         if (!v.isObject()) {
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::InvalidArgument, "invalid snapshot subject", {}, {}, "sensing.restore"));
         }
-        if (!v.get("x").isNumber() || !v.get("y").isNumber() ||
-            (d.root().getInt("version") == 2 && !v.get("z").isNumber()) || next.subjects_.contains(v.getString("id")))
+        const auto id = v.getString("id");
+        const auto x  = snapshotFloat(v.get("x"));
+        const auto y  = snapshotFloat(v.get("y"));
+        const auto z  = version == 1 ? std::optional<float>{0.f} : snapshotFloat(v.get("z"));
+        if (!x || !y || !z || next.subjects_.contains(id))
             return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                            "invalid or duplicate snapshot position", "subjects", {},
                                                            "sensing.restore"));
-        auto subject = next.upsertPosition(v.getString("id"), float(v.getDouble("x")), float(v.getDouble("y")),
-                                           d.root().getInt("version") == 1 ? 0.f : float(v.getDouble("z")),
-                                           v.getString("faction"), v.getString("tags"), v.getString("visibleTo"));
-        if (!subject.ok())
-            return eve::Result<void>::failure(eve::Diagnostic::error(
-                eve::DiagnosticCode::InvalidArgument, "invalid snapshot subject", {}, {}, "sensing.restore"));
+        if (version == 3) {
+            for (const auto field : {"id", "faction", "tags", "visibleTo", "zones"}) {
+                if (v.has(field) && !v.get(field).isString())
+                    return Result<void>::failure(Diagnostic::error(DiagnosticCode::TypeMismatch,
+                                                                   "expected snapshot subject string", field, {},
+                                                                   "sensing.restore"));
+            }
+        }
+        auto subject =
+            next.upsertPosition(id, *x, *y, *z, v.getString("faction"), v.getString("tags"), v.getString("visibleTo"));
+        if (!subject.ok()) return subject;
+        if (version == 3) {
+            const auto progress = snapshotFloat(v.get("pathProgress"));
+            const auto strength = snapshotFloat(v.get("strength"));
+            if (!progress || !strength)
+                return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                               "expected finite snapshot ranking metrics", "subjects",
+                                                               {}, "sensing.restore"));
+            auto metrics = next.setMetrics(id, *progress, *strength);
+            if (!metrics.ok()) return metrics;
+        }
         if (v.has("zones")) {
-            auto zones = next.setZones(v.getString("id"), v.getString("zones"));
-            if (!zones.ok())
-                return eve::Result<void>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::InvalidArgument, "invalid snapshot subject zones", {}, {},
-                    "sensing.restore"));
+            auto zones = next.setZones(id, v.getString("zones"));
+            if (!zones.ok()) return zones;
         }
     }
     const float size    = spatialIndex3D_ ? spatialIndex3D_->getCellSize()
@@ -1237,12 +1248,16 @@ void Sensing::expose(ssq::Table& t) {
             vm, world->queryPositions(originX, originY, targetX, targetY, radius, samples, limit, requireLineOfSight),
             [](Value data) { return data; });
     });
-    w.addFunc("resultAt", [](ScriptSensingWorld* value, int i) -> Candidate* {
-        if (!value) return nullptr;
+    w.addFunc("resultAt", [vm](ScriptSensingWorld* value, int i) -> ssq::Object {
+        if (!value) return ssq::Object(vm);
         auto world = Sensing::resolve(value->reference);
-        if (!world.isBound()) return nullptr;
+        if (!world.isBound()) return ssq::Object(vm);
         auto candidate = world->resultAt(i);
-        return candidate ? const_cast<Candidate*>(&candidate->get()) : nullptr;
+        if (!candidate) return ssq::Object(vm);
+        auto owned =
+            eve::script::makeOwnedSquirrelInstance<Candidate>(vm, std::make_unique<Candidate>(candidate->get()));
+        if (!owned) throw eve::Exception("%s", owned.status().describe().c_str());
+        return std::move(owned).takeValue();
     });
     w.addFunc("snapshotJson", [vm](ScriptSensingWorld* value) {
         if (!value)

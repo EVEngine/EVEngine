@@ -107,7 +107,8 @@ public:
     /** @brief Query and sort copied hotspot rows from the latest frame. */
     std::vector<EditorProfilerZone> query(const EditorProfilerQuery& query) const;
 
-    /** @brief Aggregate copied rows by module for the latest frame. */
+    /** @brief Aggregate copied rows by module for the latest frame, saturating time and count totals at their type
+     * limits. */
     std::vector<EditorProfilerModuleSummary> moduleSummary() const;
 
     /** @brief Produce CPU/GPU/zone budget diagnostics for the latest frame. */

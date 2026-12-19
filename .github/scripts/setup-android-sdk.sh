@@ -80,30 +80,34 @@ echo "Using sdkmanager: $SDKMANAGER"
 
 # Install requested packages if missing.
 need_install=0
+[ -d "$SDK_ROOT/platform-tools" ] || need_install=1
 [ -d "$SDK_ROOT/platforms/android-${ANDROID_API}" ] || need_install=1
 [ -d "$SDK_ROOT/build-tools/${ANDROID_API}.0.0" ] || need_install=1
 [ -d "$SDK_ROOT/ndk/${ANDROID_NDK_VERSION}" ] || need_install=1
 
 if [ "$need_install" -eq 1 ]; then
   echo "Installing Android packages via sdkmanager..."
-  yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
+  # yes normally receives SIGPIPE when sdkmanager closes stdin. Ignore only
+  # that producer status; pipefail must still preserve sdkmanager failures.
+  { yes || :; } | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
     "platform-tools" \
     "platforms;android-${ANDROID_API}" \
     "build-tools;${ANDROID_API}.0.0" \
-    "ndk;${ANDROID_NDK_VERSION}" || true
-  yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
+    "ndk;${ANDROID_NDK_VERSION}"
+  { yes || :; } | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
 fi
 
 NDK_DIR="$SDK_ROOT/ndk/${ANDROID_NDK_VERSION}"
 if [ ! -f "$NDK_DIR/build/cmake/android.toolchain.cmake" ]; then
-  # Fall back to any installed NDK.
-  NDK_DIR="$(ls -d "$SDK_ROOT"/ndk/* 2>/dev/null | sort -V | tail -1 || true)"
-fi
-if [ -z "${NDK_DIR:-}" ] || [ ! -f "$NDK_DIR/build/cmake/android.toolchain.cmake" ]; then
-  echo "Android NDK toolchain not found under $SDK_ROOT/ndk"
-  ls -la "$SDK_ROOT/ndk" 2>/dev/null || true
+  echo "Requested Android NDK toolchain not found: $NDK_DIR"
   exit 1
 fi
+for package in platform-tools "platforms/android-${ANDROID_API}" "build-tools/${ANDROID_API}.0.0"; do
+  if [ ! -d "$SDK_ROOT/$package" ]; then
+    echo "Requested Android SDK package not found: $SDK_ROOT/$package"
+    exit 1
+  fi
+done
 
 {
   echo "ANDROID_HOME=$SDK_ROOT"

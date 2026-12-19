@@ -129,8 +129,11 @@ void QuadTree::split(Node &node) {
 
 void QuadTree::collect(Node &node, const AABB2 *rect, float cx, float cy, float radius,
                        bool useCircle) {
-    if (rect && !node.bounds.intersectsAABB(*rect)) return;
-    if (useCircle && !node.bounds.intersectsCircle(cx, cy, radius)) return;
+    const bool intersects = rect        ? node.bounds.intersectsAABB(*rect)
+                            : useCircle ? node.bounds.intersectsCircle(cx, cy, radius)
+                                        : node.bounds.containsPoint(cx, cy);
+    // Root-held items may extend beyond the domain used to prune all children.
+    if (!intersects && node.depth != 0) return;
 
     for (int id : node.itemIds) {
         auto it = items_.find(id);
@@ -147,7 +150,7 @@ void QuadTree::collect(Node &node, const AABB2 *rect, float cx, float cy, float 
         if (hit) results_.addUnique(id);
     }
 
-    if (!node.isLeaf()) {
+    if (intersects && !node.isLeaf()) {
         for (int i = 0; i < 4; ++i) {
             if (node.children[i]) collect(*node.children[i], rect, cx, cy, radius, useCircle);
         }

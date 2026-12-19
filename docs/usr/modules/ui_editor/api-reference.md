@@ -7,21 +7,21 @@
 
 ## UiThemeEditor
 
-- `getColorA(path: string)` → `dynamic`；[绑定实现 L349](../../../../src/modules/ui/editor/UiEditorModule.cpp#L349)。
-- `getColorB(path: string)` → `dynamic`；[绑定实现 L346](../../../../src/modules/ui/editor/UiEditorModule.cpp#L346)。
-- `getColorG(path: string)` → `dynamic`；[绑定实现 L343](../../../../src/modules/ui/editor/UiEditorModule.cpp#L343)。
-- `getColorR(path: string)` → `dynamic`；[绑定实现 L340](../../../../src/modules/ui/editor/UiEditorModule.cpp#L340)。
-- `getFloat(path: string)` → `dynamic`；[绑定实现 L352](../../../../src/modules/ui/editor/UiEditorModule.cpp#L352)。
-- `getState()` → `dynamic`；[绑定实现 L356](../../../../src/modules/ui/editor/UiEditorModule.cpp#L356)。
-- `getThemeActive(index: int)` → `dynamic`；[绑定实现 L337](../../../../src/modules/ui/editor/UiEditorModule.cpp#L337)。
-- `getThemeId(index: int)` → `dynamic`；[绑定实现 L328](../../../../src/modules/ui/editor/UiEditorModule.cpp#L328)。
-- `getThemeName(index: int)` → `dynamic`；[绑定实现 L331](../../../../src/modules/ui/editor/UiEditorModule.cpp#L331)。
-- `getThemeSelected(index: int)` → `dynamic`；[绑定实现 L334](../../../../src/modules/ui/editor/UiEditorModule.cpp#L334)。
-- `resetSelectedToBase()` → `dynamic`；[绑定实现 L294](../../../../src/modules/ui/editor/UiEditorModule.cpp#L294)。
-- `selectTheme(id: string)` → `dynamic`；[绑定实现 L275](../../../../src/modules/ui/editor/UiEditorModule.cpp#L275)。
-- `setActiveSelected()` → `dynamic`；[绑定实现 L291](../../../../src/modules/ui/editor/UiEditorModule.cpp#L291)。
-- `setColor(path: string, r: float, g: float, b: float, a: float)` → `dynamic`；[绑定实现 L298](../../../../src/modules/ui/editor/UiEditorModule.cpp#L298)。
-- `setFloat(path: string, value: float)` → `dynamic`；[绑定实现 L306](../../../../src/modules/ui/editor/UiEditorModule.cpp#L306)。
+- `getColorA(path: string)` → `dynamic`；[绑定实现 L338](../../../../src/modules/ui/editor/UiEditorModule.cpp#L338)。
+- `getColorB(path: string)` → `dynamic`；[绑定实现 L335](../../../../src/modules/ui/editor/UiEditorModule.cpp#L335)。
+- `getColorG(path: string)` → `dynamic`；[绑定实现 L332](../../../../src/modules/ui/editor/UiEditorModule.cpp#L332)。
+- `getColorR(path: string)` → `dynamic`；[绑定实现 L329](../../../../src/modules/ui/editor/UiEditorModule.cpp#L329)。
+- `getFloat(path: string)` → `dynamic`；[绑定实现 L341](../../../../src/modules/ui/editor/UiEditorModule.cpp#L341)。
+- `getState()` → `dynamic`；[绑定实现 L345](../../../../src/modules/ui/editor/UiEditorModule.cpp#L345)。
+- `getThemeActive(index: int)` → `dynamic`；[绑定实现 L326](../../../../src/modules/ui/editor/UiEditorModule.cpp#L326)。
+- `getThemeId(index: int)` → `dynamic`；[绑定实现 L317](../../../../src/modules/ui/editor/UiEditorModule.cpp#L317)。
+- `getThemeName(index: int)` → `dynamic`；[绑定实现 L320](../../../../src/modules/ui/editor/UiEditorModule.cpp#L320)。
+- `getThemeSelected(index: int)` → `dynamic`；[绑定实现 L323](../../../../src/modules/ui/editor/UiEditorModule.cpp#L323)。
+- `resetSelectedToBase()` → `dynamic`；[绑定实现 L283](../../../../src/modules/ui/editor/UiEditorModule.cpp#L283)。
+- `selectTheme(id: string)` → `dynamic`；[绑定实现 L264](../../../../src/modules/ui/editor/UiEditorModule.cpp#L264)。
+- `setActiveSelected()` → `dynamic`；[绑定实现 L280](../../../../src/modules/ui/editor/UiEditorModule.cpp#L280)。
+- `setColor(path: string, r: float, g: float, b: float, a: float)` → `dynamic`；[绑定实现 L287](../../../../src/modules/ui/editor/UiEditorModule.cpp#L287)。
+- `setFloat(path: string, value: float)` → `dynamic`；[绑定实现 L295](../../../../src/modules/ui/editor/UiEditorModule.cpp#L295)。
 
 ## 接收者见绑定源码
 

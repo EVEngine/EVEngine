@@ -127,7 +127,7 @@ function resetArena() {
     arenaTargetStats=attributes.newSet(enemyId);
     arenaTargetStats.setBase("Attribute.DamageTaken",1.0);
     arenaHeavyVariant=false; arenaEffectEventCount=0; arenaLastExecution=0;
-    if(arenaEffects!=null) arenaEffects.release();
+    if(arenaEffects!=null) requireArena(arenaEffects.release(),"Release prior effects");
     arenaEffects=requireArena(eve.Effects().newContainer(),"Create effects");
     arenaSkills=[
         {key="j",label="VECTOR SLASH",definition="light-attack",cost=15.0,damage=1.0,cd=2.0,tag="Ability.Attack.Slash",grant=0,cooldown=0.0},
@@ -143,6 +143,8 @@ function resetArena() {
     arenaPending={}; arenaLog=[];
     tick=0; elapsed=0.0; arenaAuto=0; arenaPhase="ready";
     arenaFlash=0.0; arenaLastDamage=0.0; arenaHitCount=0; arenaStrike=0.0;
+    arenaPlayerState=requireArena(arena.state(playerId),"Read initialized player");
+    arenaEnemyState=requireArena(arena.state(enemyId),"Read initialized target");
     arenaNote("Granted 3 abilities / attributes initialized");
 }
 function arenaBuffRemaining() {
@@ -158,7 +160,7 @@ function activateArenaSkill(index) {
     local matching=requireArena(arenaAbilities.matchingAbilities("fighter:player",s.tag),"Match gameplay event");
     if(matching.len()!=1 || matching[0]!=s.grant) throw "Gameplay event must resolve one grant";
     local result=arenaAbilities.activateAbility(matching[0],tick);
-    if(!result.ok) {arenaNote("Blocked: cooldown or activation group");return false;}
+    if(!result.ok) {arenaNote("Blocked: "+result.status.summary);return false;}
     // The game adapter debits the native AttributeSet only after admission.
     // This demo does not claim a native transactional CostSpec binding.
     arenaStats.modifyBase("Attribute.Energy",-s.cost);
@@ -271,10 +273,11 @@ function dispelArenaEffects() {
 }
 function poseArenaRobot(parts,state,yaw,swing,target=false) {
     local bob=target?0.0:sin(elapsed*8.0)*0.025;
+    local c=cos(yaw),s=sin(yaw);
     foreach(i,p in parts) {
         local lx=p.x; local lz=p.z;
         if(i==13) {lx+=sin(swing)*0.55;lz+=cos(swing)*0.25;}
-        p.object.setPosition(state.position.x+lx*cos(yaw)+lz*sin(yaw),p.y+bob,state.position.z-lx*sin(yaw)+lz*cos(yaw));
+        p.object.setPosition(state.position.x+lx*c+lz*s,p.y+bob,state.position.z-lx*s+lz*c);
         p.object.setYaw(yaw+(i==13?swing:0.0));
         if(i==1 && target) p.object.setTint(arenaFlash>0.0?1.0:0.95,0.45,0.12,1.0);
         if(i==11 && target) p.object.setTint(arenaFlash>0.0?1.0:0.22,arenaFlash>0.0?0.8:0.28,arenaFlash>0.0?0.6:0.36,1.0);
@@ -304,7 +307,6 @@ eve_update=function(dt) {
     local x=0.0;local z=0.0;
     if(keyboard.isDown("a")) x-=1.0;if(keyboard.isDown("d")) x+=1.0;
     if(keyboard.isDown("w")) z-=1.0;if(keyboard.isDown("s")) z+=1.0;
-    arenaPlayerState=requireArena(arena.state(playerId),"Read player");
     // Soft movement limits are enforced through native movement intents.
     if(arenaPlayerState.position.x < -4.5 && x<0.0) x=0.0;
     if(arenaPlayerState.position.x>4.5 && x>0.0) x=0.0;

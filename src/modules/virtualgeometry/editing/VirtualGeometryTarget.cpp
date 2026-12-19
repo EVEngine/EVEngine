@@ -1,5 +1,7 @@
 #include "virtualgeometry/editing/VirtualGeometryTarget.h"
 
+#include "common/ValueRead.h"
+
 #include <algorithm>
 #include <cmath>
 #include <utility>
@@ -135,6 +137,12 @@ Result<DomainOperation> VirtualGeometryDocumentTarget::makeSet(const SelectionSn
     if (!matches(s) || !d || mode != PropertySetMode::Absolute || !validatePropertyValue(*d, value).ok())
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.virtualgeometry.set"),
                                                      "VirtualGeometry property is invalid");
+    float number = 0.f;
+    if (d->type == PropertyType::Float) {
+        auto parsed = eve::readFiniteFloatValue(eve::editing::toPresentationValue(value));
+        if (!parsed.ok()) return Result<DomainOperation>::failure(parsed.status());
+        number = parsed.value();
+    }
     auto  candidate = *this;
     auto& v         = candidate.value_;
     if (p == PropertyPath("source.asset"))
@@ -148,17 +156,17 @@ Result<DomainOperation> VirtualGeometryDocumentTarget::makeSet(const SelectionSn
     else if (p == PropertyPath("lod.mergeFactor"))
         v.builder.mergeFactor = static_cast<int>(*value.getIf<int64_t>());
     else if (p == PropertyPath("lod.targetRatio"))
-        v.builder.lodTargetRatio = static_cast<float>(*value.getIf<double>());
+        v.builder.lodTargetRatio = number;
     else if (p == PropertyPath("preview.fov"))
-        v.previewFov = static_cast<float>(*value.getIf<double>());
+        v.previewFov = number;
     else if (p == PropertyPath("preview.height"))
         v.previewHeight = static_cast<int>(*value.getIf<int64_t>());
     else if (p == PropertyPath("preview.errorPixels"))
-        v.errorPixels = static_cast<float>(*value.getIf<double>());
+        v.errorPixels = number;
     else if (p == PropertyPath("preview.nearDistance"))
-        v.nearDistance = static_cast<float>(*value.getIf<double>());
+        v.nearDistance = number;
     else if (p == PropertyPath("preview.farDistance"))
-        v.farDistance = static_cast<float>(*value.getIf<double>());
+        v.farDistance = number;
     else
         v.distanceSamples = static_cast<int>(*value.getIf<int64_t>());
     if (errors(candidate.validate()))
@@ -220,7 +228,7 @@ Result<void> VirtualGeometryDocumentTarget::applyDomainOperation(const DomainOpe
     for (int i = 0; i < 6; ++i) {
         const auto* x = field(op.payload, ifields[i]);
         const auto* n = x ? x->getIf<int64_t>() : nullptr;
-        if (!n)
+        if (!n || !std::in_range<int>(*n))
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.virtualgeometry.integer"),
                                               "VirtualGeometry integer is invalid");
         *ints[i] = static_cast<int>(*n);
@@ -229,11 +237,12 @@ Result<void> VirtualGeometryDocumentTarget::applyDomainOperation(const DomainOpe
     const char* ffields[] = {"targetRatio", "fov", "errorPixels", "nearDistance", "farDistance"};
     for (int i = 0; i < 5; ++i) {
         const auto* x = field(op.payload, ffields[i]);
-        const auto* n = x ? x->getIf<double>() : nullptr;
-        if (!n || !std::isfinite(*n))
+        if (!x)
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.virtualgeometry.number"),
                                               "VirtualGeometry number is invalid");
-        *floats[i] = static_cast<float>(*n);
+        auto parsed = eve::readFiniteFloatValue(eve::editing::toPresentationValue(*x));
+        if (!parsed.ok()) return Result<void>::failure(parsed.status());
+        *floats[i] = parsed.value();
     }
     VirtualGeometryDocumentTarget candidate(id_);
     candidate.value_ = v;

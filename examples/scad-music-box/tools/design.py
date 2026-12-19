@@ -13,10 +13,14 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
+sys.path.insert(0, str(ROOT.parents[1] / "scripts"))
+from scad_mesh import write_obj as write_flat_obj  # noqa: E402
+import utf8_stdio  # noqa: E402
 
 # Parent-relative OpenSCAD millimetres (Z-up). Each part mesh is authored in that
 # joint's local frame with its origin at the joint pivot.
@@ -457,26 +461,7 @@ def write_obj(path: Path, triangles):
     for tri in triangles:
         for vertex in tri:
             vertices.append(mm_to_m_yup(*vertex))
-    with path.open("w", encoding="utf-8") as out:
-        out.write("# Generated from design.py / musicbox.scad; metres, Y-up\ns off\n")
-        for v in vertices:
-            out.write("v %.7g %.7g %.7g\n" % v)
-        for i in range(0, len(vertices), 3):
-            a, b, c = vertices[i : i + 3]
-            u = [b[j] - a[j] for j in range(3)]
-            v = [c[j] - a[j] for j in range(3)]
-            normal = (
-                u[1] * v[2] - u[2] * v[1],
-                u[2] * v[0] - u[0] * v[2],
-                u[0] * v[1] - u[1] * v[0],
-            )
-            length = math.sqrt(sum(n * n for n in normal))
-            if length <= 1e-12:
-                raise ValueError(f"{path}: degenerate triangle {i // 3}")
-            out.write("vn %.9g %.9g %.9g\n" % tuple(n / length for n in normal))
-        for i in range(0, len(vertices), 3):
-            n = i // 3 + 1
-            out.write(f"f {i + 1}//{n} {i + 2}//{n} {i + 3}//{n}\n")
+    write_flat_obj(path, vertices, "design.py / musicbox.scad")
 
 
 def write_materials_nut(path: Path):
@@ -537,4 +522,5 @@ def main():
 
 
 if __name__ == "__main__":
+    utf8_stdio.enable_utf8_stdio()
     main()

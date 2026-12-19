@@ -7,34 +7,9 @@ import json
 from typing import Any, Dict, List, Optional
 
 from . import fusion as F
-from .models import OpenAIClient, parse_json_block, make_data_url
-from .report import FrameVerdict, GeometryInfo, Issue, LocalEval, SceneReport, VlmReview
+from .models import ModelError, OpenAIClient, parse_json_block, make_data_url
+from .report import FrameVerdict, GeometryInfo, LocalEval, SceneReport, VlmReview, parse_issues, quality_score
 from .tools import ToolRegistry
-
-
-def _clamp(x: float) -> float:
-    try:
-        return max(0.0, min(1.0, float(x)))
-    except (TypeError, ValueError):
-        return 1.0
-
-
-def _issues_from(raw_list: Any, source: str, default_sev: str = "medium") -> List[Issue]:
-    out: List[Issue] = []
-    if not isinstance(raw_list, list):
-        return out
-    for it in raw_list:
-        if not isinstance(it, dict):
-            continue
-        out.append(Issue(
-            code=str(it.get("code", "issue")),
-            message=str(it.get("message", "")),
-            severity=str(it.get("severity", default_sev)),
-            target=str(it.get("target", "")),
-            suggestion=str(it.get("suggestion", "")),
-            source=source,
-        ))
-    return out
 
 
 class QcPipeline:
@@ -51,10 +26,11 @@ class QcPipeline:
 
     # ---- 本地小模型筛查 ----
     def screen_frame(self, frame_id: str, camera: Dict[str, Any], image_b64: str,
-                     geometry: GeometryInfo) -> LocalEval:
-        if self.local is None or not image_b64:
-            # 无本地模型或无图：退化用几何真值当本地信号，避免阻塞。
-            return LocalEval(score=F.geometry_score(geometry), issues=list(geometry.issues), tags=["geometry-fallback"])
+                     geometry: GeometryInfo) -> Optional[LocalEval]:
+        if self.local is None:
+            return None
+        if not image_b64:
+            raise ModelError("local screening requires an image")
         prompt = (
             "你是本地轻量场景筛查模型。给定一帧游戏画面与3D几何信息，快速判断画面质量。\n"
             "只输出JSON：{\"score\":0~1,\"tags\":[\"...\"],\"issues\":[{\"code\":\"...\","
@@ -62,48 +38,47 @@ class QcPipeline:
             f"frame={frame_id} camera={json.dumps(camera)} geometry_issues={json.dumps(geometry.to_dict()['issues'])}"
         )
         data_url = make_data_url(base64.b64decode(image_b64)) if image_b64 else ""
-        try:
-            raw = self.local.complete([{"role": "user", "content": prompt}],
-                                      images=[data_url] if self.local.vision and data_url else None)
-        except Exception as e:  # 模型异常不应拖垮整轮
-            return LocalEval(score=F.geometry_score(geometry), issues=list(geometry.issues),
-                             tags=[f"local-error:{e}"], raw=str(e))
+        raw = self.local.complete([{"role": "user", "content": prompt}],
+                                  images=[data_url] if self.local.vision and data_url else None)
         parsed = parse_json_block(raw)
         if not isinstance(parsed, dict):
-            return LocalEval(score=F.geometry_score(geometry), issues=list(geometry.issues), raw=raw)
+            raise ModelError("local screening returned no JSON evaluation")
         return LocalEval(
-            score=_clamp(parsed.get("score")),
-            issues=_issues_from(parsed.get("issues"), "local"),
+            score=quality_score(parsed.get("score")),
+            issues=parse_issues(parsed.get("issues", []), "local"),
             tags=[str(t) for t in parsed.get("tags", []) if isinstance(t, str)],
             raw=raw,
         )
 
     # ---- 远端高精度 VLM 复核 ----
     def review_frame(self, frame_id: str, camera: Dict[str, Any], image_b64: str,
-                     geometry: GeometryInfo, local: LocalEval) -> VlmReview:
-        if self.vlm is None or not image_b64:
-            return VlmReview(score=local.score, passed=local.score >= self.fusion_cfg["pass_threshold"])
+                     geometry: GeometryInfo, local: Optional[LocalEval]) -> Optional[VlmReview]:
+        if self.vlm is None:
+            return None
+        if not image_b64:
+            raise ModelError("VLM review requires an image")
         prompt = (
             "你是高精度场景质检 VLM。请精细评审这一帧的画面与3D几何，识别视觉缺陷（遮挡、穿插、出框、"
             "构图、光照、材质、特效）。只输出JSON：{\"score\":0~1,\"passed\":true|false,"
             "\"issues\":[{\"code\":\"...\",\"severity\":\"low|medium|high|critical\","
             "\"message\":\"...\",\"suggestion\":\"...\"}],\"suggestions\":[\"...\"]}。\n"
-            f"frame={frame_id} local_score={local.score:.2f} "
+            f"frame={frame_id} local_score={local.score if local else 'disabled'} "
             f"geometry={json.dumps(geometry.to_dict())}"
         )
         data_url = make_data_url(base64.b64decode(image_b64)) if image_b64 else ""
-        try:
-            raw = self.vlm.complete([{"role": "user", "content": prompt}],
-                                    images=[data_url] if self.vlm.vision and data_url else None)
-        except Exception as e:
-            return VlmReview(score=local.score, passed=False, raw=str(e))
+        raw = self.vlm.complete([{"role": "user", "content": prompt}],
+                                images=[data_url] if self.vlm.vision and data_url else None)
         parsed = parse_json_block(raw)
         if not isinstance(parsed, dict):
-            return VlmReview(score=local.score, passed=False, raw=raw)
+            raise ModelError("VLM review returned no JSON evaluation")
+        score = quality_score(parsed.get("score"))
+        passed = parsed.get("passed", score >= self.fusion_cfg["pass_threshold"])
+        if not isinstance(passed, bool):
+            raise ModelError("review passed field must be a boolean")
         return VlmReview(
-            score=_clamp(parsed.get("score")),
-            passed=bool(parsed.get("passed", parsed.get("score", 0) >= self.fusion_cfg["pass_threshold"])),
-            issues=_issues_from(parsed.get("issues"), "vlm"),
+            score=score,
+            passed=passed,
+            issues=parse_issues(parsed.get("issues", []), "vlm"),
             suggestions=[str(s) for s in parsed.get("suggestions", []) if isinstance(s, str)],
             raw=raw,
         )
@@ -119,7 +94,7 @@ class QcPipeline:
 
         fw = self.fusion_cfg
         vlm: Optional[VlmReview] = None
-        if F.needs_escalation(geometry, local, float(fw["screen_escalate"])):
+        if local is None or F.needs_escalation(geometry, local, float(fw["screen_escalate"])):
             vlm = self.review_frame(frame_id, camera, image_b64, geometry, local)
 
         return F.fuse_frame(frame_id, camera, geometry, local, vlm,

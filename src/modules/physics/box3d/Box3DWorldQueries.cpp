@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
+#include <unordered_set>
 #include <utility>
 #include "physics/Joint3D.h"
 #include "physics/Mechanism3D.h"
@@ -415,27 +416,33 @@ eve::Result<CapsuleOverlap3D> WorldBackend::do_queryCapsuleOwned(float ax, float
         CapsuleOverlap3D result;
         result.world = owner_->runtimeHandle_;
         struct Collector {
-            WorldBackend        *world = nullptr;
-            std::array<int, 256> bodyIds{};
-            std::size_t          count = 0;
-            static bool          callback(b3ShapeId shapeId, void *context) {
+            WorldBackend           *world;
+            std::unordered_set<int> bodyIds;
+            bool                    failed = false;
+            static bool             callback(b3ShapeId shapeId, void *context) noexcept {
                 auto *self = static_cast<Collector *>(context);
                 if (self->world->do_shouldIgnoreQueryShape(shapeId)) return true;
                 Body3D *body = bodyFromShape(shapeId);
                 if (!body || !body->isValid()) return true;
-                const int bodyId = body->getId();
-                if (std::find(self->bodyIds.begin(), self->bodyIds.begin() + static_cast<std::ptrdiff_t>(self->count),
-                                       bodyId) != self->bodyIds.begin() + static_cast<std::ptrdiff_t>(self->count))
-                    return true;
-                if (self->count < self->bodyIds.size()) self->bodyIds[self->count++] = bodyId;
+                try {
+                    self->bodyIds.insert(body->getId());
+                } catch (...) {
+                    // Stop visiting and report collection failure after returning from native code.
+                    self->failed = true;
+                    return false;
+                }
                 return true;
             }
-        } collector{this};
+        } collector{this, {}};
         const b3Vec3       points[2] = {b3Vec3_zero, b3Vec3{bx - ax, by - ay, bz - az}};
         const b3ShapeProxy proxy{points, 2, radius};
         b3World_OverlapShape(worldId_, b3Pos{ax, ay, az}, &proxy, do_makeQueryFilter(), &Collector::callback,
                              &collector);
-        result.bodyCount = static_cast<int>(collector.count);
+        if (collector.failed) {
+            return ownedQueryFailure<CapsuleOverlap3D>(eve::DiagnosticCode::Failed,
+                                                       "could not collect all overlapping bodies", "capsule");
+        }
+        result.bodyCount = static_cast<int>(collector.bodyIds.size());
         return eve::Result<CapsuleOverlap3D>::success(std::move(result));
     } catch (const std::exception &error) {
         return ownedQueryFailure<CapsuleOverlap3D>(eve::DiagnosticCode::InvalidArgument, error.what(), "capsule");
