@@ -12,6 +12,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <memory>
 
 namespace eve::tensor {
 namespace {
@@ -349,6 +350,20 @@ Tensor *TF::matmul(Tensor *a, Tensor *b) {
     if (!a || !b) throw Exception("TF.matmul: null");
     if (Func *f = tracing()) return f->emitMatMul(a, b);
     return a->matmul(b);
+}
+
+Tensor* TF::gemm(Tensor* a, Tensor* b, Tensor* c, float alpha, float beta, bool transA, bool transB) {
+    if (!a) throw Exception("TF.gemm: null A");
+    Func* f = tracing();
+    if (!f) return a->gemm(b, c, alpha, beta, transA, transB);
+    a->checkGemm(b, c, transA, transB);
+    std::unique_ptr<Tensor> left(transA ? f->emitTranspose(a) : nullptr);
+    std::unique_ptr<Tensor> right(transB ? f->emitTranspose(b) : nullptr);
+    std::unique_ptr<Tensor> product(f->emitMatMul(left ? left.get() : a, right ? right.get() : b));
+    if (alpha != 1.f) product.reset(f->emitUnaryScalar(OpType::MulScalar, product.get(), alpha));
+    if (!c) return product.release();
+    std::unique_ptr<Tensor> bias(beta != 1.f ? f->emitUnaryScalar(OpType::MulScalar, c, beta) : nullptr);
+    return f->emitBinary(OpType::Add, product.get(), bias ? bias.get() : c);
 }
 
 Tensor *TF::transpose(Tensor *a) {
@@ -906,6 +921,9 @@ void TF::expose(ssq::Table &table) {
     ten.addFunc("dot", &Tensor::dot);
 
     ten.addFunc("matmul", &Tensor::matmul);
+    ten.addFunc("gemm", [](Tensor* a, Tensor* b, Tensor* c, float alpha, float beta, bool transA, bool transB) {
+        return a->gemm(b, c, alpha, beta, transA, transB);
+    });
     ten.addFunc("transpose", &Tensor::transpose);
     ten.addFunc("reshape1", &Tensor::reshape1);
     ten.addFunc("reshape2", &Tensor::reshape2);
@@ -1009,6 +1027,9 @@ void TF::expose(ssq::Class &cls) {
     cls.addFunc("maximumScalar", &TF::maximumScalar);
     cls.addFunc("minimumScalar", &TF::minimumScalar);
     cls.addFunc("matmul", &TF::matmul);
+    cls.addFunc("gemm", [](TF* tf, Tensor* a, Tensor* b, Tensor* c, float alpha, float beta, bool transA, bool transB) {
+        return tf->gemm(a, b, c, alpha, beta, transA, transB);
+    });
     cls.addFunc("transpose", &TF::transpose);
     cls.addFunc("permute2", &TF::permute2);
     cls.addFunc("permute3", &TF::permute3);

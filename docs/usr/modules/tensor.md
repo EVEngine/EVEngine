@@ -30,6 +30,23 @@ local compiled = fn.compile();                     // 融合 + 生成专用 kern
 local out = compiled.run1(state);                  // 每帧只做 feed + dispatch + 读回
 ```
 
+## 二维矩阵乘加 GEMM
+
+`tf.gemm(A, B, C, alpha, beta, transA, transB)` 支持即时执行和构图。
+即时执行也可以用 `A.gemm(B, C, alpha, beta, transA, transB)`。
+两个转置标志分别作用于 A、B，结果为 `alpha * op(A) @ op(B) + beta * C`。
+
+```squirrel
+local x = tf.ones2(2, 3);
+local w = tf.fill2(4, 3, 2.0);
+local bias = tf.ones1(4);
+local y = tf.gemm(x, w, bias, 0.5, 1.0, false, true);  // [2, 4]，每项为 4
+```
+
+转置后的矩阵形状应为 [M, K] 和 [K, N]。C 可以是标量、向量 [N] 或能广播到
+[M, N] 的非量化二维张量。脚本中显式传入所有参数，无偏置时可传 `tf.constantScalar(0.0)`。
+C++ 中 C 默认为空，两个系数默认为 1，两个转置标志默认为 false。
+
 ## 对象关系与调用时机
 
 `TF` 创建 eager Tensor 或 Func；Func 中的 Tensor 是 symbolic；`compile()` 返回
