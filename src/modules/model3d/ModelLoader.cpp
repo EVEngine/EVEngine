@@ -44,17 +44,6 @@ bool isModelPath(const std::string &path) {
            ext == ".ndo" || ext == ".evmodel";
 }
 
-// Mirror of the option mapping in Model3D.cpp.
-medialoader::LoadOptions toMedialoader(const ModelLoadOptions &opt) {
-    medialoader::LoadOptions m;
-    m.triangulate = opt.triangulate;
-    m.generateNormalsIfMissing = opt.generateNormalsIfMissing;
-    m.joinIdenticalVertices = opt.joinIdenticalVertices;
-    m.flipUVs = opt.flipUVs;
-    m.improveCacheLocality = opt.improveCacheLocality;
-    return m;
-}
-
 int queryInt(const std::string &key, const std::string &name, int fallback) {
     const auto q = key.find('?');
     if (q == std::string::npos) return fallback;
@@ -82,6 +71,7 @@ ModelLoadOptions parseOptions(const std::string &key) {
     ModelLoadOptions o;
     o.triangulate = queryBool(key, "triangulate", o.triangulate);
     o.generateNormalsIfMissing = queryBool(key, "normals", o.generateNormalsIfMissing);
+    o.autoSmooth = queryBool(key, "smooth", o.autoSmooth);
     o.joinIdenticalVertices = queryBool(key, "join", o.joinIdenticalVertices);
     o.flipUVs = queryBool(key, "flipuv", o.flipUVs);
     o.improveCacheLocality = queryBool(key, "cache", o.improveCacheLocality);
@@ -125,10 +115,10 @@ public:
         EveFileSystem eveFs(fs);
         medialoader::ModelLoader loader(&eveFs);
         try {
-            auto scene = loader.loadFromPath(path.c_str(), toMedialoader(options));
+            auto scene = loader.loadFromPath(path.c_str(), detail::toMedialoader(options));
             if (scene.empty())
                 throw eve::Exception("Could not load model: %s", path.c_str());
-            return new ModelData(std::move(scene), "file://" + path, options.flipUVs);
+            return new ModelData(std::move(scene), "file://" + path, options.flipUVs, options.autoSmooth);
         } catch (const medialoader::Exception &e) {
             throw eve::Exception("%s", e.what());
         }
@@ -151,6 +141,7 @@ std::string modelCacheKey(const std::string &path, const ModelLoadOptions &optio
     query += "&join=" + std::to_string(options.joinIdenticalVertices ? 1 : 0);
     query += "&flipuv=" + std::to_string(options.flipUVs ? 1 : 0);
     query += "&cache=" + std::to_string(options.improveCacheLocality ? 1 : 0);
+    if (options.autoSmooth) query += "&smooth=1";
     return eve::ResourceManager::makeKey(path, query);
 }
 

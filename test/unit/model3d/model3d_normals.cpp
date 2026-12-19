@@ -14,6 +14,7 @@
 #include "image/ImageData.h"
 #include "model3d/Model3D.h"
 #include "model3d/ModelData.h"
+#include "model3d/ModelLoader.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
@@ -44,10 +45,10 @@ constexpr char kNoUvQuad[] =
     "f 1 2 3\n"
     "f 1 3 4\n";
 
-std::unique_ptr<ModelData> loadObj(const char* source, bool flipUvs = false) {
-    auto*                          modelModule = eve::model3d::Model3D::create();
-    eve::data::ByteData            bytes(source, std::char_traits<char>::length(source));
-    eve::model3d::ModelLoadOptions options;
+std::unique_ptr<ModelData> loadObj(const char* source, bool flipUvs = false,
+                                   eve::model3d::ModelLoadOptions options = {}) {
+    auto*               modelModule = eve::model3d::Model3D::create();
+    eve::data::ByteData bytes(source, std::char_traits<char>::length(source));
     options.flipUVs = flipUvs;
     return std::unique_ptr<ModelData>(modelModule->newModelData(&bytes, ".obj", options));
 }
@@ -93,12 +94,75 @@ TEST_CASE("model3d.normals.spec.set_normal_and_invalid_indexes") {
     CHECK_EQ(model->getVertexNormal(0, 0, 1), 1.f);
 }
 
-// Generation contract: only radial normals are implemented; an unsupported
-// kind and invalid mesh index return structured failures.
+// Two quads meeting at 45 degrees with a UV split along x=1.
+constexpr char kBentQuads[] =
+    "v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nv 2 0 1\nv 2 1 1\n"
+    "vt 0 0\nvt 1 0\nvt 1 1\nvt 0 1\n"
+    "f 1/1 2/2 3/3 4/4\nf 2/1 5/2 6/3 3/4\n";
+
+TEST_CASE("model3d.normals.spec.smooth_quad_diagonal_and_uv_seam") {
+    for (bool triangulate : {false, true}) {
+        eve::model3d::ModelLoadOptions options;
+        options.triangulate = triangulate;
+        options.autoSmooth = true;
+        auto model = loadObj(kBentQuads, false, options);
+        REQUIRE(model != nullptr);
+        CHECK_EQ(model->getFaceCount(0), triangulate ? 4 : 2);
+        int seam = 0;
+        for (int i = 0; i < model->getVertexCount(0); ++i) {
+            if (model->getVertexPosition(0, i, 0) != 1.f) continue;
+            ++seam;
+            CHECK(std::fabs(model->getVertexNormal(0, i, 0) + 0.38268343f) < 1e-5f);
+            CHECK(std::fabs(model->getVertexNormal(0, i, 1)) < 1e-5f);
+            CHECK(std::fabs(model->getVertexNormal(0, i, 2) - 0.92387953f) < 1e-5f);
+        }
+        CHECK_EQ(seam, 4);
+    }
+}
+
+TEST_CASE("model3d.normals.spec.smooth_preserves_split_right_angle") {
+    eve::model3d::ModelLoadOptions options;
+    options.autoSmooth = true;
+    auto model = loadObj("v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nv 1 0 1\nv 1 1 1\n"
+                         "f 1 2 3 4\nf 2 5 6 3\n", false, options);
+    REQUIRE(model != nullptr);
+    REQUIRE(model->hasNormals(0));
+    int side = 0, top = 0;
+    for (int i = 0; i < model->getVertexCount(0); ++i) {
+        if (model->getVertexNormal(0, i, 0) < -0.999f) ++side;
+        if (model->getVertexNormal(0, i, 2) > 0.999f) ++top;
+    }
+    CHECK_EQ(side, 4);
+    CHECK_EQ(top, 4);
+}
+
+TEST_CASE("model3d.normals.spec.auto_smooth_opt_in_and_cache_key") {
+    const char *obj = "v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nvn 0 1 0\nf 1//1 2//1 3//1 4//1\n";
+    auto original = loadObj(obj);
+    CHECK_EQ(original->getVertexNormal(0, 0, 1), 1.f);
+    REQUIRE(original->applyVertexNormals(0, "smooth").ok());
+    CHECK_EQ(original->getVertexNormal(0, 0, 2), 1.f);
+    eve::model3d::ModelLoadOptions options;
+    const auto originalKey = eve::model3d::modelCacheKey("a.obj", options);
+    options.autoSmooth = true;
+    const auto key = eve::model3d::modelCacheKey("a.obj", options);
+    CHECK(key != originalKey);
+    CHECK(eve::model3d::modelOptionsFromKey(key).autoSmooth);
+    auto smoothed = loadObj(obj, false, options);
+    CHECK_EQ(smoothed->getVertexNormal(0, 0, 2), 1.f);
+}
+
+TEST_CASE("model3d.normals.spec.smooth_rejects_degenerate_surface_without_mutation") {
+    auto model = loadObj("v 0 0 0\nv 1 0 0\nv 2 0 0\nvn 0 1 0\nf 1//1 2//1 3//1\n");
+    REQUIRE(model != nullptr);
+    CHECK(!model->applyVertexNormals(0, "smooth").ok());
+    CHECK_EQ(model->getVertexNormal(0, 0, 1), 1.f);
+}
+
 TEST_CASE("model3d.normals.spec.rejects_unknown_generation") {
     auto model = loadObj(kUvQuad);
     REQUIRE(model != nullptr);
-    auto unknown = model->applyVertexNormals(0, "smooth");
+    auto unknown = model->applyVertexNormals(0, "unknown");
     CHECK(!unknown.ok());
     REQUIRE(unknown.status().primaryDiagnostic() != nullptr);
     CHECK_EQ(unknown.status().primaryDiagnostic()->code(), eve::DiagnosticCode::Unsupported);

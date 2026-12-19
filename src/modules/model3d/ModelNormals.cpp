@@ -1,4 +1,5 @@
 #include "model3d/ModelData.h"
+#include "model3d/SmoothNormals.h"
 
 #include "common/Diagnostic.h"
 #include "common/Result.h"
@@ -167,6 +168,7 @@ eve::Result<void> ModelData::applyVertexNormals(int meshIndex, std::string_view 
     if (!mesh)
         return eve::Result<void>::failure(
             invalidArg("invalid mesh index", "model3d.applyVertexNormals"));
+    if (kind == "smooth") return applyVertexNormalsFrom(meshIndex, kind, 0, 0, 0);
     aiVector3D origin;
     if (!meshAabbCenter(mesh, &origin))
         return eve::Result<void>::failure(
@@ -180,6 +182,12 @@ eve::Result<void> ModelData::applyVertexNormalsFrom(int meshIndex, std::string_v
     if (!mesh)
         return eve::Result<void>::failure(
             invalidArg("invalid mesh index", "model3d.applyVertexNormalsFrom"));
+    if (kind == "smooth") {
+        if (detail::smoothNormals(*mesh) != detail::SmoothStatus::Applied)
+            return eve::Result<void>::failure(
+                invalidArg("mesh has no valid surface", "model3d.applyVertexNormals"));
+        return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
+    }
     if (kind != "radial")
         return eve::Result<void>::failure(
             unsupported("unknown vertex-normal kind", "model3d.applyVertexNormalsFrom.kind"));
