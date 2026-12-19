@@ -1,0 +1,348 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/Math.h 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">Math.h 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;initializer_list&gt;</code><br />
+<code>#include &lt;numbers&gt;</code><br />
+<code>#include &lt;span&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="Export_8h_source.html">common/Export.h</a>&quot;</code><br />
+</div>
+<p><a href="modules_2stylize_2pixelfx_2Math_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">eve::stylize::pixelfx::Rng</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">eve::stylize::pixelfx::Point</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx_1_1ease" id="r_namespaceeve_1_1stylize_1_1pixelfx_1_1ease"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html">eve::stylize::pixelfx::ease</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a3ee6254f53c311191d113b7f4aa698ad" id="r_a3ee6254f53c311191d113b7f4aa698ad"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="Poof_8cpp.html#a38679ec7be54767d8559b4bdac308746">lo</a>=0, double <a class="el" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>=1)</td></tr>
+<tr class="separator:a3ee6254f53c311191d113b7f4aa698ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20b54e1b2d164fc11dd1a4348a2a0be3" id="r_a20b54e1b2d164fc11dd1a4348a2a0be3"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a20b54e1b2d164fc11dd1a4348a2a0be3">eve::stylize::pixelfx::lerp</a> (double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, double <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a20b54e1b2d164fc11dd1a4348a2a0be3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82654889e5088f0306a1274226e1dc35" id="r_a82654889e5088f0306a1274226e1dc35"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a82654889e5088f0306a1274226e1dc35">eve::stylize::pixelfx::invLerp</a> (double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, double <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="separator:a82654889e5088f0306a1274226e1dc35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad14bd3133dc4b64eee9b9d3abc1f12fc" id="r_ad14bd3133dc4b64eee9b9d3abc1f12fc"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad14bd3133dc4b64eee9b9d3abc1f12fc">eve::stylize::pixelfx::remap</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="SwordSlash_8cpp.html#ad95dcba445836b4ba94129111a4b888c">a0</a>, double <a class="el" href="SwordSlash_8cpp.html#a5d015a3751aec61f2442b957cb6f517a">a1</a>, double b0, double b1)</td></tr>
+<tr class="separator:ad14bd3133dc4b64eee9b9d3abc1f12fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba538eaee37ee2d520a0dcf8b55c2092" id="r_aba538eaee37ee2d520a0dcf8b55c2092"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aba538eaee37ee2d520a0dcf8b55c2092">eve::stylize::pixelfx::fract</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="separator:aba538eaee37ee2d520a0dcf8b55c2092"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21bba68ca15008eb59422ab6edeacc62" id="r_a21bba68ca15008eb59422ab6edeacc62"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a21bba68ca15008eb59422ab6edeacc62">eve::stylize::pixelfx::wrap</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>)</td></tr>
+<tr class="separator:a21bba68ca15008eb59422ab6edeacc62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac28a100d55460ffd772bf4aff7fe6913" id="r_ac28a100d55460ffd772bf4aff7fe6913"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac28a100d55460ffd772bf4aff7fe6913">eve::stylize::pixelfx::seg</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="AcidSplash_8cpp.html#a2a6d90c736b9e880fad815952157136f">t0</a>, double <a class="el" href="BlinkIn_8cpp.html#a59692051ca9586d10f35f14d574229da">t1</a>)</td></tr>
+<tr class="separator:ac28a100d55460ffd772bf4aff7fe6913"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bb124869113d5eac71374620af00932" id="r_a6bb124869113d5eac71374620af00932"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a6bb124869113d5eac71374620af00932">eve::stylize::pixelfx::smooth</a> (double e0, double e1, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="separator:a6bb124869113d5eac71374620af00932"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fd26709942533d7e12dfafb039d52ce" id="r_a7fd26709942533d7e12dfafb039d52ce"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a7fd26709942533d7e12dfafb039d52ce">eve::stylize::pixelfx::bump</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="AcidSplash_8cpp.html#a2a6d90c736b9e880fad815952157136f">t0</a>, double <a class="el" href="BlinkIn_8cpp.html#a59692051ca9586d10f35f14d574229da">t1</a>)</td></tr>
+<tr class="separator:a7fd26709942533d7e12dfafb039d52ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e1d3bbab126dbd1e75f5bde52143046" id="r_a2e1d3bbab126dbd1e75f5bde52143046"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a2e1d3bbab126dbd1e75f5bde52143046">eve::stylize::pixelfx::pingpong</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="separator:a2e1d3bbab126dbd1e75f5bde52143046"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52d960ff6da48c41a3e233875161637b" id="r_a52d960ff6da48c41a3e233875161637b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) noexcept</td></tr>
+<tr class="memdesc:a52d960ff6da48c41a3e233875161637b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Match source two-argument Math.hypot normalization and rescaling.  <br /></td></tr>
+<tr class="separator:a52d960ff6da48c41a3e233875161637b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9430a775ed69da366a785fb0d85206b2" id="r_a9430a775ed69da366a785fb0d85206b2"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a9430a775ed69da366a785fb0d85206b2">eve::stylize::pixelfx::jsHypot3</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>) noexcept</td></tr>
+<tr class="memdesc:a9430a775ed69da366a785fb0d85206b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Match source three-argument Math.hypot with compensated normalized squares.  <br /></td></tr>
+<tr class="separator:a9430a775ed69da366a785fb0d85206b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb749146a49f40f57c3a66f774892836" id="r_aeb749146a49f40f57c3a66f774892836"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="separator:aeb749146a49f40f57c3a66f774892836"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf40b6c32068818c40d27768eeb9f401" id="r_acf40b6c32068818c40d27768eeb9f401"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#acf40b6c32068818c40d27768eeb9f401">eve::stylize::pixelfx::jsUint</a> (double <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>)</td></tr>
+<tr class="separator:acf40b6c32068818c40d27768eeb9f401"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35faad132750f98a6244007d194a8116" id="r_a35faad132750f98a6244007d194a8116"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a35faad132750f98a6244007d194a8116">eve::stylize::pixelfx::hash</a> (std::initializer_list&lt; uint32_t &gt; ns)</td></tr>
+<tr class="separator:a35faad132750f98a6244007d194a8116"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05c23b5e52670b04f4b5421b69d179c1" id="r_a05c23b5e52670b04f4b5421b69d179c1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a05c23b5e52670b04f4b5421b69d179c1">eve::stylize::pixelfx::rand</a> (std::initializer_list&lt; uint32_t &gt; ns)</td></tr>
+<tr class="separator:a05c23b5e52670b04f4b5421b69d179c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f439295650446b1ed9e91358fdabd05" id="r_a6f439295650446b1ed9e91358fdabd05"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a6f439295650446b1ed9e91358fdabd05">eve::stylize::pixelfx::ease::linear</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a6f439295650446b1ed9e91358fdabd05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15adc21a346c8ca719a9c2efc7851502" id="r_a15adc21a346c8ca719a9c2efc7851502"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a15adc21a346c8ca719a9c2efc7851502">eve::stylize::pixelfx::ease::inQuad</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a15adc21a346c8ca719a9c2efc7851502"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f1cadf8934dc4f8dbf9551b991d0b73" id="r_a0f1cadf8934dc4f8dbf9551b991d0b73"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a0f1cadf8934dc4f8dbf9551b991d0b73">eve::stylize::pixelfx::ease::outQuad</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a0f1cadf8934dc4f8dbf9551b991d0b73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c3a03db24f5343ec9423263dcd77326" id="r_a1c3a03db24f5343ec9423263dcd77326"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a1c3a03db24f5343ec9423263dcd77326">eve::stylize::pixelfx::ease::inOutQuad</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a1c3a03db24f5343ec9423263dcd77326"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1540ac152e4485852f8727ff3be0fd3a" id="r_a1540ac152e4485852f8727ff3be0fd3a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a1540ac152e4485852f8727ff3be0fd3a">eve::stylize::pixelfx::ease::inCubic</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a1540ac152e4485852f8727ff3be0fd3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acafb42ddbbc1916a22580e23f64ee7fb" id="r_acafb42ddbbc1916a22580e23f64ee7fb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#acafb42ddbbc1916a22580e23f64ee7fb">eve::stylize::pixelfx::ease::outCubic</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:acafb42ddbbc1916a22580e23f64ee7fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a073a10a42e9a4d7fafcc0e49bb0eff7f" id="r_a073a10a42e9a4d7fafcc0e49bb0eff7f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a073a10a42e9a4d7fafcc0e49bb0eff7f">eve::stylize::pixelfx::ease::inOutCubic</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a073a10a42e9a4d7fafcc0e49bb0eff7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a957cd0e40ff2025d95e27c4638adb8c7" id="r_a957cd0e40ff2025d95e27c4638adb8c7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a957cd0e40ff2025d95e27c4638adb8c7">eve::stylize::pixelfx::ease::inQuart</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a957cd0e40ff2025d95e27c4638adb8c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03026c8182f067eddbba7c0563c2335e" id="r_a03026c8182f067eddbba7c0563c2335e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a03026c8182f067eddbba7c0563c2335e">eve::stylize::pixelfx::ease::outQuart</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a03026c8182f067eddbba7c0563c2335e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af661e9d7d7c2b7c003a8ab19ff7a7c1f" id="r_af661e9d7d7c2b7c003a8ab19ff7a7c1f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#af661e9d7d7c2b7c003a8ab19ff7a7c1f">eve::stylize::pixelfx::ease::inExpo</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:af661e9d7d7c2b7c003a8ab19ff7a7c1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a886811c531db3e7b5ccc8af882bac54b" id="r_a886811c531db3e7b5ccc8af882bac54b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a886811c531db3e7b5ccc8af882bac54b">eve::stylize::pixelfx::ease::outExpo</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a886811c531db3e7b5ccc8af882bac54b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51304ebe71064eb85b6e8ecacd6f9617" id="r_a51304ebe71064eb85b6e8ecacd6f9617"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a51304ebe71064eb85b6e8ecacd6f9617">eve::stylize::pixelfx::ease::inSine</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a51304ebe71064eb85b6e8ecacd6f9617"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2afcf1d15dd7c12c0320bc7c77c90ce1" id="r_a2afcf1d15dd7c12c0320bc7c77c90ce1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a2afcf1d15dd7c12c0320bc7c77c90ce1">eve::stylize::pixelfx::ease::outSine</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a2afcf1d15dd7c12c0320bc7c77c90ce1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf01014cde281abe5547c637801dbd23" id="r_acf01014cde281abe5547c637801dbd23"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#acf01014cde281abe5547c637801dbd23">eve::stylize::pixelfx::ease::inOutSine</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:acf01014cde281abe5547c637801dbd23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85c650f965c8bc19ed9387530c676fbb" id="r_a85c650f965c8bc19ed9387530c676fbb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a85c650f965c8bc19ed9387530c676fbb">eve::stylize::pixelfx::ease::inBack</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>=1.70158)</td></tr>
+<tr class="separator:a85c650f965c8bc19ed9387530c676fbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d04e47286a57c2b214272c83042dd33" id="r_a7d04e47286a57c2b214272c83042dd33"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a7d04e47286a57c2b214272c83042dd33">eve::stylize::pixelfx::ease::outBack</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>=1.70158)</td></tr>
+<tr class="separator:a7d04e47286a57c2b214272c83042dd33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36fbfc46d28c2472d12fe3dff096e6fc" id="r_a36fbfc46d28c2472d12fe3dff096e6fc"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a36fbfc46d28c2472d12fe3dff096e6fc">eve::stylize::pixelfx::ease::outElastic</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a36fbfc46d28c2472d12fe3dff096e6fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a4e31d5771d5e5e673a0c83f2a90776" id="r_a9a4e31d5771d5e5e673a0c83f2a90776"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a9a4e31d5771d5e5e673a0c83f2a90776">eve::stylize::pixelfx::ease::outBounce</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a9a4e31d5771d5e5e673a0c83f2a90776"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd141d89154838e995e4f53467de1d49" id="r_acd141d89154838e995e4f53467de1d49"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#acd141d89154838e995e4f53467de1d49">eve::stylize::pixelfx::noise</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>=0)</td></tr>
+<tr class="separator:acd141d89154838e995e4f53467de1d49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdaead827c28c8a33bbcb43fa25f04c9" id="r_abdaead827c28c8a33bbcb43fa25f04c9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#abdaead827c28c8a33bbcb43fa25f04c9">eve::stylize::pixelfx::tileNoise</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>=0, int <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>=0, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>=0)</td></tr>
+<tr class="separator:abdaead827c28c8a33bbcb43fa25f04c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0f9d4c6ebca1803666a33050c1f7863" id="r_ae0f9d4c6ebca1803666a33050c1f7863"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae0f9d4c6ebca1803666a33050c1f7863">eve::stylize::pixelfx::noise2</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>=0)</td></tr>
+<tr class="separator:ae0f9d4c6ebca1803666a33050c1f7863"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abcaa357988812ff15d0e3d80011fbfa1" id="r_abcaa357988812ff15d0e3d80011fbfa1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#abcaa357988812ff15d0e3d80011fbfa1">eve::stylize::pixelfx::fbm</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>=0, int octaves=3)</td></tr>
+<tr class="separator:abcaa357988812ff15d0e3d80011fbfa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8de0ac2375960169c9bbd1b3ad002ed5" id="r_a8de0ac2375960169c9bbd1b3ad002ed5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a8de0ac2375960169c9bbd1b3ad002ed5">eve::stylize::pixelfx::tileFbm</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>=0, int <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>=0, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>=0, int octaves=3)</td></tr>
+<tr class="separator:a8de0ac2375960169c9bbd1b3ad002ed5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a891268906a7c10c4e93ac97d222e2f0e" id="r_a891268906a7c10c4e93ac97d222e2f0e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a891268906a7c10c4e93ac97d222e2f0e">eve::stylize::pixelfx::loopNoise</a> (double <a class="el" href="AcidSplash_8cpp.html#a1c9de474c0c47316b53ae755957f90e2">phase</a>, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>=1, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>=0)</td></tr>
+<tr class="separator:a891268906a7c10c4e93ac97d222e2f0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d53921d70f038679008dc349c3e251c" id="r_a5d53921d70f038679008dc349c3e251c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5d53921d70f038679008dc349c3e251c">eve::stylize::pixelfx::rgb</a> (double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, double <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, double <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="separator:a5d53921d70f038679008dc349c3e251c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab51c89c943b79aeeb1c64be7f61b1690" id="r_ab51c89c943b79aeeb1c64be7f61b1690"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab51c89c943b79aeeb1c64be7f61b1690">eve::stylize::pixelfx::hex</a> (uint32_t <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="separator:ab51c89c943b79aeeb1c64be7f61b1690"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54a75220f1863b1d292aca24cddb9a97" id="r_a54a75220f1863b1d292aca24cddb9a97"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a54a75220f1863b1d292aca24cddb9a97">eve::stylize::pixelfx::red</a> (uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="separator:a54a75220f1863b1d292aca24cddb9a97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44348594ef972d8a331289cbb927df2a" id="r_a44348594ef972d8a331289cbb927df2a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a44348594ef972d8a331289cbb927df2a">eve::stylize::pixelfx::green</a> (uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="separator:a44348594ef972d8a331289cbb927df2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfd3d055f70cc6bb82c95f162dbf5590" id="r_acfd3d055f70cc6bb82c95f162dbf5590"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#acfd3d055f70cc6bb82c95f162dbf5590">eve::stylize::pixelfx::blue</a> (uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="separator:acfd3d055f70cc6bb82c95f162dbf5590"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4aee1da4a38ac67ca39aaac7b49610a" id="r_aa4aee1da4a38ac67ca39aaac7b49610a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aa4aee1da4a38ac67ca39aaac7b49610a">eve::stylize::pixelfx::mix</a> (uint32_t <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, uint32_t <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:aa4aee1da4a38ac67ca39aaac7b49610a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25dd6d6fc478776908cd59aff9bababe" id="r_a25dd6d6fc478776908cd59aff9bababe"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a25dd6d6fc478776908cd59aff9bababe">eve::stylize::pixelfx::scale</a> (uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>)</td></tr>
+<tr class="separator:a25dd6d6fc478776908cd59aff9bababe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20d2b784ee70efab5c4f73b1ca5c7d4b" id="r_a20d2b784ee70efab5c4f73b1ca5c7d4b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a20d2b784ee70efab5c4f73b1ca5c7d4b">eve::stylize::pixelfx::luma</a> (uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="separator:a20d2b784ee70efab5c4f73b1ca5c7d4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a769b18ae8f6d07a19c8ecabb28c05e8b" id="r_a769b18ae8f6d07a19c8ecabb28c05e8b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a769b18ae8f6d07a19c8ecabb28c05e8b">eve::stylize::pixelfx::fit</a> (std::span&lt; const uint32_t &gt; <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, int <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>)</td></tr>
+<tr class="memdesc:a769b18ae8f6d07a19c8ecabb28c05e8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build owned preparation data. @cost Allocates proportional to output elements per call; retain the result across frames.  <br /></td></tr>
+<tr class="separator:a769b18ae8f6d07a19c8ecabb28c05e8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78ee29f7fde2517c7b53b9b3b8732bb7" id="r_a78ee29f7fde2517c7b53b9b3b8732bb7"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a78ee29f7fde2517c7b53b9b3b8732bb7">eve::stylize::pixelfx::at</a> (std::span&lt; const uint32_t &gt; <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a78ee29f7fde2517c7b53b9b3b8732bb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab60becba22c43e293f6af422bd6c5089" id="r_ab60becba22c43e293f6af422bd6c5089"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab60becba22c43e293f6af422bd6c5089">eve::stylize::pixelfx::blend</a> (std::span&lt; const uint32_t &gt; <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:ab60becba22c43e293f6af422bd6c5089"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d52c8933772cc38c1fa23e55e5d2e57" id="r_a4d52c8933772cc38c1fa23e55e5d2e57"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4d52c8933772cc38c1fa23e55e5d2e57">eve::stylize::pixelfx::fly</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>=0, double <a class="el" href="Boulder_8cpp.html#ab7121e29c9d417a527d9d0e90e54c3be">drag</a>=0)</td></tr>
+<tr class="separator:a4d52c8933772cc38c1fa23e55e5d2e57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79bd9c6fefca21b33e9dfa6bd9421233" id="r_a79bd9c6fefca21b33e9dfa6bd9421233"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a79bd9c6fefca21b33e9dfa6bd9421233">eve::stylize::pixelfx::flyV</a> (double <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>=0, double <a class="el" href="Boulder_8cpp.html#ab7121e29c9d417a527d9d0e90e54c3be">drag</a>=0)</td></tr>
+<tr class="separator:a79bd9c6fefca21b33e9dfa6bd9421233"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab45f48cb96afa5d699d3b4854f6e40f4" id="r_ab45f48cb96afa5d699d3b4854f6e40f4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab45f48cb96afa5d699d3b4854f6e40f4">eve::stylize::pixelfx::star</a> (double <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, double <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, double <a class="el" href="BigExplosion_8cpp.html#a841f345f68027c3c53125c1d848ad1f8">r0</a>, double <a class="el" href="BigExplosion_8cpp.html#a636240abcfe01b37aedcf389075c0916">r1</a>, int <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>=5, double <a class="el" href="SlashWipe_8cpp.html#a72bba954cb4936aa22d1d6393aa05c6b">rot</a>=-<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">PI</a>/2)</td></tr>
+<tr class="memdesc:ab45f48cb96afa5d699d3b4854f6e40f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build owned preparation data. @cost Allocates proportional to output elements per call; retain the result across frames.  <br /></td></tr>
+<tr class="separator:ab45f48cb96afa5d699d3b4854f6e40f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00ec643a2d94d32ca0f563d131c591e6" id="r_a00ec643a2d94d32ca0f563d131c591e6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a00ec643a2d94d32ca0f563d131c591e6">eve::stylize::pixelfx::ngon</a> (double <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, double <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, int <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>=6, double <a class="el" href="SlashWipe_8cpp.html#a72bba954cb4936aa22d1d6393aa05c6b">rot</a>=0)</td></tr>
+<tr class="memdesc:a00ec643a2d94d32ca0f563d131c591e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build owned preparation data. @cost Allocates proportional to output elements per call; retain the result across frames.  <br /></td></tr>
+<tr class="separator:a00ec643a2d94d32ca0f563d131c591e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad28e15c3dac704937a397b270196c022" id="r_ad28e15c3dac704937a397b270196c022"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad28e15c3dac704937a397b270196c022">eve::stylize::pixelfx::bolt</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, double <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, double <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, double <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, double <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, double <a class="el" href="IceSpikes_8cpp.html#ae146cf1c6344ebec0f3a151722b29c2f">jag</a>=0.22, int <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>=5)</td></tr>
+<tr class="memdesc:ad28e15c3dac704937a397b270196c022"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build owned preparation data. @cost Allocates proportional to output elements per call; retain the result across frames.  <br /></td></tr>
+<tr class="separator:ad28e15c3dac704937a397b270196c022"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac44c4cdc7db585d80a7514ff7026f4ea" id="r_ac44c4cdc7db585d80a7514ff7026f4ea"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac44c4cdc7db585d80a7514ff7026f4ea">eve::stylize::pixelfx::forks</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>=3, double <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>=20, double <a class="el" href="IceSpikes_8cpp.html#ae146cf1c6344ebec0f3a151722b29c2f">jag</a>=0.3, double <a class="el" href="HolyPillar_8cpp.html#a4e0c523d03c74a5b1b1835f84074ea8f">spread</a>=0.9)</td></tr>
+<tr class="memdesc:ac44c4cdc7db585d80a7514ff7026f4ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build owned preparation data. @cost Allocates proportional to output elements per call; retain the result across frames.  <br /></td></tr>
+<tr class="separator:ac44c4cdc7db585d80a7514ff7026f4ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:adb223317c7f30bc6cd60b70657ecf13d" id="r_adb223317c7f30bc6cd60b70657ecf13d"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a> = std::numbers::pi</td></tr>
+<tr class="separator:adb223317c7f30bc6cd60b70657ecf13d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4bd21fca158321077491dc25c182fdd" id="r_aa4bd21fca158321077491dc25c182fdd"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aa4bd21fca158321077491dc25c182fdd">eve::stylize::pixelfx::TAU</a> = 2 * <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">PI</a></td></tr>
+<tr class="separator:aa4bd21fca158321077491dc25c182fdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a369bb2c02a1c8f416e6c8c3e1ffad855" id="r_a369bb2c02a1c8f416e6c8c3e1ffad855"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a> = 0xffffffffu</td></tr>
+<tr class="separator:a369bb2c02a1c8f416e6c8c3e1ffad855"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa19913ec60fe3ad2d7a2b17a86688738" id="r_aa19913ec60fe3ad2d7a2b17a86688738"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aa19913ec60fe3ad2d7a2b17a86688738">eve::stylize::pixelfx::BLACK</a> = 0xff000000u</td></tr>
+<tr class="separator:aa19913ec60fe3ad2d7a2b17a86688738"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af627b9ca58e4007ea07e806c7bf5080c" id="r_af627b9ca58e4007ea07e806c7bf5080c"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af627b9ca58e4007ea07e806c7bf5080c">eve::stylize::pixelfx::INK</a> = 0xff100a0bu</td></tr>
+<tr class="separator:af627b9ca58e4007ea07e806c7bf5080c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/camera/editing/CameraRuntime.cpp 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_513d8dba9fb00cb756773e62cc7e039b.html">camera</a></li><li class="navelem"><a class="el" href="dir_12e932709e56e4eb4cb4295cde6f3f30.html">editing</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">CameraRuntime.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="CameraRuntime_8cpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="CameraTarget_8h.html">camera/editing/CameraTarget.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="CameraController_8h.html">camera/CameraController.h</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="RenderSystem3D_8h.html">graphics/RenderSystem3D.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1camera__editing.html">eve::camera_editing</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#a2c3e84f6d739329c9aeed6ac6786a73e">CameraDocumentRuntime::CameraDocumentRuntime</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#a1f57b33a3c1fcf661bbefcd7b40b6cb3">CameraDocumentRuntime::~CameraDocumentRuntime</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="}">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#ac0d78fe6f0dee38c0556d26efb334727">   15</a></span><a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> <a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#ac0d78fe6f0dee38c0556d26efb334727">CameraDocumentRuntime::publish</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html">CameraDocumentTarget</a>&amp; document,</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>                                                  <a class="code hl_class" href="classeve_1_1graphics_1_1Camera3D.html">graphics::Camera3D</a>* camera) {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keyword">const</span> <span class="keyword">auto</span> diagnostics = document.<a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a49c8d93920ad404c320226f3d3ecd756">validate</a>();</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a> : diagnostics)</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>.severity() == DiagnosticSeverity::Error)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>            <span class="keywordflow">return</span> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;::failure</a>(<a class="code hl_class" href="classeve_1_1Status.html">eve::Status</a>(EditorStatus::Rejected, diagnostics));</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">auto</span> candidate = std::make_unique&lt;camera::CameraController&gt;();</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    candidate-&gt;setCamera(<a class="code hl_variable" href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; rig : document.<a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a3a9a599ae8582ab8f59a7385b6bf0d39">rigs</a>()) {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        candidate-&gt;setMode(rig.mode);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        candidate-&gt;setTarget(rig.target.x, rig.target.y, rig.target.z);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        candidate-&gt;setOffset(rig.offset.x, rig.offset.y, rig.offset.z);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        candidate-&gt;setLookAhead(rig.lookAhead.x, rig.lookAhead.y, rig.lookAhead.z);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        candidate-&gt;setComposition(rig.composition.x, rig.composition.y);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        candidate-&gt;setRadius(rig.radius);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        candidate-&gt;setAzimuth(rig.azimuth);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        candidate-&gt;setElevation(rig.elevation);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        candidate-&gt;setYaw(rig.yaw);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        candidate-&gt;setPitch(rig.pitch);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        candidate-&gt;setFov(rig.fov);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        candidate-&gt;setSmooth(rig.smooth);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        candidate-&gt;setMaxSpeed(rig.maxSpeed);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">if</span> (!candidate-&gt;addRig(rig.id.value(), rig.mode, rig.priority) ||</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            !candidate-&gt;saveRigState(rig.id.value()) ||</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            !candidate-&gt;setRigEnabled(rig.id.value(), rig.enabled))</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            <span class="keywordflow">return</span> eve::editing::failed&lt;void&gt;(EditorStatus::Failed, <a class="code hl_typedef" href="namespaceeve_1_1camera__editing.html#ae1ba0c78fd7d4d23ecc192a02c8560b5">RuleId</a>(<span class="stringliteral">&quot;editor.camera.runtime-rig&quot;</span>), <span class="stringliteral">&quot;Camera runtime rejected a validated rig&quot;</span>);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a> : document.<a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#acb7bcf67ce6e1f444ca927e8a742ee10">timeline</a>()) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordtype">bool</span> accepted = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.kind == <span class="stringliteral">&quot;cut&quot;</span>)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            accepted = candidate-&gt;addTimelineCutWithCurve(<a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.time, <a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.rig.value(), <a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.blend, <a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.curve).<a class="code hl_variable" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>();</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.kind == <span class="stringliteral">&quot;float&quot;</span>) accepted = candidate-&gt;addTimelineFloat(<a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.time, <a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.property, <a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.value);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.kind == <span class="stringliteral">&quot;event&quot;</span>) accepted = candidate-&gt;addTimelineEvent(<a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.time, <a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.name, <a class="code hl_variable" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.data);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordflow">if</span> (!accepted)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            <span class="keywordflow">return</span> eve::editing::failed&lt;void&gt;(EditorStatus::Failed, <a class="code hl_typedef" href="namespaceeve_1_1camera__editing.html#ae1ba0c78fd7d4d23ecc192a02c8560b5">RuleId</a>(<span class="stringliteral">&quot;editor.camera.runtime-key&quot;</span>), <span class="stringliteral">&quot;Camera runtime rejected a validated timeline key&quot;</span>);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    controller_ = std::move(candidate);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    revision_ = document.<a class="code hl_function" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">revision</a>();</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    target_     = document.<a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#ae2c8e8c22089b2d36357579fdca0cabf">targetId</a>().<a class="code hl_function" href="classeve_1_1UuidIdAdapter.html#a454c688b892e6145fcad80d0a26a9018">value</a>();</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">return</span> eve::editing::applied&lt;void&gt;(diagnostics);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
+</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#a2e38b56a384346389c5909b8225b528a">   57</a></span><a class="code hl_class" href="classeve_1_1Result.html">Result&lt;void&gt;</a> <a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#a2e38b56a384346389c5909b8225b528a">CameraDocumentRuntime::refresh</a>(<span class="keyword">const</span> <a class="code hl_class" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html">CameraDocumentTarget</a>&amp; document) {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">if</span> (!controller_) <span class="keywordflow">return</span> <a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#ac0d78fe6f0dee38c0556d26efb334727">publish</a>(document, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <a class="code hl_class" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html">CameraDocumentRuntime</a> candidate;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keyword">auto</span>                  <a class="code hl_variable" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a> = candidate.<a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#ac0d78fe6f0dee38c0556d26efb334727">publish</a>(document, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.ok()) <span class="keywordflow">return</span> <a class="code hl_variable" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    controller_-&gt;replaceAuthoredState(std::move(*candidate.controller_));</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    revision_ = candidate.revision_;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    target_   = std::move(candidate.target_);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
+</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#ad6ad10e69a630c31f09eb6aace9534fd">   69</a></span><a class="code hl_class" href="classeve_1_1Result.html">Result&lt;EditorGizmoSnapshot&gt;</a> <a class="code hl_function" href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#ad6ad10e69a630c31f09eb6aace9534fd">CameraDocumentRuntime::debugGizmo</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordflow">if</span> (!controller_)</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="keywordflow">return</span> eve::editing::failed&lt;EditorGizmoSnapshot&gt;(EditorStatus::NotFound, <a class="code hl_typedef" href="namespaceeve_1_1camera__editing.html#ae1ba0c78fd7d4d23ecc192a02c8560b5">RuleId</a>(<span class="stringliteral">&quot;editor.camera.runtime&quot;</span>),</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                                                         <span class="stringliteral">&quot;Camera runtime has no published document&quot;</span>);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keyword">const</span> <span class="keyword">auto</span>          <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a> = controller_-&gt;captureDebugState();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_struct" href="structeve_1_1editing_1_1GizmoSnapshot.html">EditorGizmoSnapshot</a> <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.status         = EditorStatus::Applied;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.target         = target_;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.targetRevision = revision_;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">const</span> <span class="keyword">auto</span> coordinates = [](glm::vec3 vector) -&gt; std::array&lt;double, 3&gt; { <span class="keywordflow">return</span> {vector.x, vector.y, vector.z}; };</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">const</span> glm::vec3      delta   = <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.look - <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.eye;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keyword">const</span> <span class="keywordtype">float</span>          <a class="code hl_variable" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>   = glm::length(delta);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keyword">const</span> glm::vec3      <a class="code hl_variable" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a> = <a class="code hl_variable" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a> &gt; 1e-5f ? delta / <a class="code hl_variable" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a> : glm::vec3(0.f, 0.f, -1.f);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <a class="code hl_struct" href="structeve_1_1editing_1_1GizmoPrimitive.html">EditorGizmoPrimitive</a> <a class="code hl_variable" href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_variable" href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a>.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#a6b439b69b1c3e23b1b34647d56046761">id</a>        = <span class="stringliteral">&quot;camera.frustum&quot;</span>;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <a class="code hl_variable" href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a>.kind      = <span class="stringliteral">&quot;frustum&quot;</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <a class="code hl_variable" href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a>.position  = coordinates(<a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.eye);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_variable" href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a>.direction = coordinates(<a class="code hl_variable" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_variable" href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a>.length    = 1.f;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_variable" href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a>.radius    = std::tan(glm::radians(<a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.fov * .5f));</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.primitives.push_back(<a class="code hl_variable" href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a>);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <a class="code hl_struct" href="structeve_1_1editing_1_1GizmoPrimitive.html">EditorGizmoPrimitive</a> rig;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    rig.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#a6b439b69b1c3e23b1b34647d56046761">id</a>        = <span class="stringliteral">&quot;camera.rig&quot;</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    rig.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#abb3e61e590a74ab23fc666ac1ffeccb2">kind</a>      = <span class="stringliteral">&quot;camera&quot;</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    rig.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#af9da175b7d583149eee1a48c21e6d042">position</a>  = coordinates(<a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.eye);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    rig.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#aa295e2c6e761f02212d14b2369ee69b1">direction</a> = coordinates(<a class="code hl_variable" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    rig.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#a12d2fe99670ce3989a14502121c24565">length</a>    = std::max(<a class="code hl_variable" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, .1f);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    rig.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#ae9c951a48eb06c1475d7ec704d94b513">text</a>      = <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.activeRig + <span class="stringliteral">&quot; &quot;</span> + std::to_string(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.blendWeight * 100.f)) + <span class="stringliteral">&quot;%&quot;</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.primitives.push_back(std::move(rig));</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">const</span> glm::vec3      worldUp = std::abs(<a class="code hl_variable" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>.y) &gt; .999f ? glm::vec3(0, 0, -1) : glm::vec3(0, 1, 0);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keyword">const</span> glm::vec3      <a class="code hl_variable" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>   = glm::normalize(glm::cross(<a class="code hl_variable" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, worldUp));</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keyword">const</span> glm::vec3      <a class="code hl_variable" href="HexSphereMesh_8cpp.html#a3ac73cb3882ce4d27f939ed60e19fdae">up</a>      = glm::cross(<a class="code hl_variable" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="code hl_variable" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <a class="code hl_struct" href="structeve_1_1editing_1_1GizmoPrimitive.html">EditorGizmoPrimitive</a> composition;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    composition.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#a6b439b69b1c3e23b1b34647d56046761">id</a>       = <span class="stringliteral">&quot;camera.composition&quot;</span>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    composition.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#abb3e61e590a74ab23fc666ac1ffeccb2">kind</a>     = <span class="stringliteral">&quot;point&quot;</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    composition.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#af9da175b7d583149eee1a48c21e6d042">position</a> = coordinates(<a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.eye + <a class="code hl_variable" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a> + <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.composition.x * <a class="code hl_variable" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a> + <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.composition.y * <a class="code hl_variable" href="HexSphereMesh_8cpp.html#a3ac73cb3882ce4d27f939ed60e19fdae">up</a>);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    composition.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#a8f6ecc0b9d828024772689f7a56729e6">radius</a>   = 5.f;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    composition.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#afc33598b54f33bd1596b2251b5358f22">color</a>    = {.2, .9, .8, 1.0};</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.primitives.push_back(composition);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.probeValid) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <a class="code hl_struct" href="structeve_1_1editing_1_1GizmoPrimitive.html">EditorGizmoPrimitive</a> probe;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keyword">const</span> glm::vec3      ray    = <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.probeEnd - <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.probeStart;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keyword">const</span> <span class="keywordtype">float</span>          <a class="code hl_variable" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a> = glm::length(ray);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        probe.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#a6b439b69b1c3e23b1b34647d56046761">id</a>                    = <span class="stringliteral">&quot;camera.probe&quot;</span>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        probe.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#abb3e61e590a74ab23fc666ac1ffeccb2">kind</a>                  = <a class="code hl_variable" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a> &gt; 1e-5f ? <span class="stringliteral">&quot;line&quot;</span> : <span class="stringliteral">&quot;point&quot;</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        probe.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#af9da175b7d583149eee1a48c21e6d042">position</a>              = coordinates(<a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.probeStart);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        probe.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#aa295e2c6e761f02212d14b2369ee69b1">direction</a>             = coordinates(<a class="code hl_variable" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a> &gt; 1e-5f ? ray / <a class="code hl_variable" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a> : <a class="code hl_variable" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        probe.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#a12d2fe99670ce3989a14502121c24565">length</a>                = <a class="code hl_variable" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        probe.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#afc33598b54f33bd1596b2251b5358f22">color</a>                 = {1.0, .65, .2, 1.0};</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.primitives.push_back(probe);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <a class="code hl_struct" href="structeve_1_1editing_1_1GizmoPrimitive.html">EditorGizmoPrimitive</a> <a class="code hl_variable" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <a class="code hl_variable" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>.<a class="code hl_variable" href="structeve_1_1editing_1_1GizmoPrimitive.html#a6b439b69b1c3e23b1b34647d56046761">id</a>       = <span class="stringliteral">&quot;camera.probe-limit&quot;</span>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <a class="code hl_variable" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>.kind     = <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.probeRadius &gt; 0.f ? <span class="stringliteral">&quot;sphere&quot;</span> : <span class="stringliteral">&quot;point&quot;</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <a class="code hl_variable" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>.position = coordinates(<a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.probeLimit);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <a class="code hl_variable" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>.radius   = <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.probeRadius;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <a class="code hl_variable" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>.color =</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            <a class="code hl_variable" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.obstructed ? std::array&lt;double, 4&gt;{1.0, .25, .2, 1.0} : std::array&lt;double, 4&gt;{.2, .85, .35, 1.0};</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.primitives.push_back(<a class="code hl_variable" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">return</span> eve::editing::applied&lt;EditorGizmoSnapshot&gt;(std::move(<a class="code hl_variable" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>));</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}</div>
+</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>} <span class="comment">// namespace eve::camera_editing</span></div>
+<div class="ttc" id="aActionTimelineWidget_8cpp_html_ab30ba07e2a0bd07a15e45a92c32db9c5"><div class="ttname"><a href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a></div><div class="ttdeci">bool state</div><div class="ttdef"><b>Definition</b> <a href="ActionTimelineWidget_8cpp_source.html#l00033">ActionTimelineWidget.cpp:33</a></div></div>
+<div class="ttc" id="aCameraController_8h_html"><div class="ttname"><a href="CameraController_8h.html">CameraController.h</a></div></div>
+<div class="ttc" id="aCameraTarget_8h_html"><div class="ttname"><a href="CameraTarget_8h.html">CameraTarget.h</a></div></div>
+<div class="ttc" id="aECS_8cpp_html_a1f53a56adfc8a8f39c5e553c97a7b2ff"><div class="ttname"><a href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a></div><div class="ttdeci">SQObjectPtr key</div><div class="ttdef"><b>Definition</b> <a href="ECS_8cpp_source.html#l00155">ECS.cpp:155</a></div></div>
+<div class="ttc" id="aGraphicsParticles_8cpp_html_a1468de14d9d902d332a919bb846dc8f2"><div class="ttname"><a href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a></div><div class="ttdeci">float camera[2]</div><div class="ttdef"><b>Definition</b> <a href="GraphicsParticles_8cpp_source.html#l00062">GraphicsParticles.cpp:62</a></div></div>
+<div class="ttc" id="aHexSphereMesh_8cpp_html_a3ac73cb3882ce4d27f939ed60e19fdae"><div class="ttname"><a href="HexSphereMesh_8cpp.html#a3ac73cb3882ce4d27f939ed60e19fdae">up</a></div><div class="ttdeci">HexVec3 up</div><div class="ttdef"><b>Definition</b> <a href="HexSphereMesh_8cpp_source.html#l00218">HexSphereMesh.cpp:218</a></div></div>
+<div class="ttc" id="aHexSphereMesh_8cpp_html_a693f5ccb2102b8c2a7eb23cbb1e337bc"><div class="ttname"><a href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a></div><div class="ttdeci">HexVec3 right</div><div class="ttdef"><b>Definition</b> <a href="HexSphereMesh_8cpp_source.html#l00220">HexSphereMesh.cpp:220</a></div></div>
+<div class="ttc" id="aJoint2DBindings_8cpp_html_a6150639f5295064e97e299a9206d16b1"><div class="ttname"><a href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a></div><div class="ttdeci">float length</div><div class="ttdef"><b>Definition</b> <a href="Joint2DBindings_8cpp_source.html#l00017">Joint2DBindings.cpp:17</a></div></div>
+<div class="ttc" id="aMcpInputTools_8cpp_html_a1b012debbb0243926fff95a55e397b44"><div class="ttname"><a href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a></div><div class="ttdeci">Poco::JSON::Object::Ptr result</div><div class="ttdef"><b>Definition</b> <a href="McpInputTools_8cpp_source.html#l00053">McpInputTools.cpp:53</a></div></div>
+<div class="ttc" id="aMcpProjectIndexTools_8cpp_html_ad48627cd289655d382112b727e253919"><div class="ttname"><a href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a></div><div class="ttdeci">Snapshot snapshot</div><div class="ttdef"><b>Definition</b> <a href="McpProjectIndexTools_8cpp_source.html#l00018">McpProjectIndexTools.cpp:18</a></div></div>
+<div class="ttc" id="aPluginProject_8cpp_html_a626fbf21737ffee7b3c1dbc7af729378"><div class="ttname"><a href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a></div><div class="ttdeci">Diagnostic diagnostic</div><div class="ttdef"><b>Definition</b> <a href="PluginProject_8cpp_source.html#l00029">PluginProject.cpp:29</a></div></div>
+<div class="ttc" id="aRenderSystem3D_8cpp_html_a51cfac5b6e1dfe719651340d9cf1243e"><div class="ttname"><a href="RenderSystem3D_8cpp.html#a51cfac5b6e1dfe719651340d9cf1243e">frustum</a></div><div class="ttdeci">FrustumPlanes frustum</div><div class="ttdef"><b>Definition</b> <a href="RenderSystem3D_8cpp_source.html#l00762">RenderSystem3D.cpp:762</a></div></div>
+<div class="ttc" id="aRenderSystem3D_8h_html"><div class="ttname"><a href="RenderSystem3D_8h.html">RenderSystem3D.h</a></div></div>
+<div class="ttc" id="aTreeMesh_8cpp_html_a093d9695bc7f56e2e457d8ccf15652c1"><div class="ttname"><a href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a></div><div class="ttdeci">int limit</div><div class="ttdef"><b>Definition</b> <a href="TreeMesh_8cpp_source.html#l00166">TreeMesh.cpp:166</a></div></div>
+<div class="ttc" id="aUdpLink_8cpp_html_a1d67bd6634a9002df97231d8c8dbc66c"><div class="ttname"><a href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a></div><div class="ttdeci">bool ok</div><div class="ttdef"><b>Definition</b> <a href="UdpLink_8cpp_source.html#l00059">UdpLink.cpp:59</a></div></div>
+<div class="ttc" id="aUnityVegetationPreset_8cpp_html_a3f756ed587723434bfe4adef4d8f3bfd"><div class="ttname"><a href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a></div><div class="ttdeci">std::uint32_t depth</div><div class="ttdef"><b>Definition</b> <a href="UnityVegetationPreset_8cpp_source.html#l00034">UnityVegetationPreset.cpp:34</a></div></div>
+<div class="ttc" id="aVehicleTires3D_8cpp_html_a41694d5f784f19074af5a03f8c929abd"><div class="ttname"><a href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a></div><div class="ttdeci">V forward</div><div class="ttdef"><b>Definition</b> <a href="VehicleTires3D_8cpp_source.html#l00103">VehicleTires3D.cpp:103</a></div></div>
+<div class="ttc" id="aclasseve_1_1Result_html"><div class="ttname"><a href="classeve_1_1Result.html">eve::Result</a></div><div class="ttdoc">Move-only operation result carrying either a value or Status.</div><div class="ttdef"><b>Definition</b> <a href="Result_8h_source.html#l00176">Result.h:176</a></div></div>
+<div class="ttc" id="aclasseve_1_1Status_html"><div class="ttname"><a href="classeve_1_1Status.html">eve::Status</a></div><div class="ttdoc">Structured status and zero or more diagnostics for an operation.</div><div class="ttdef"><b>Definition</b> <a href="Status_8h_source.html#l00070">Status.h:70</a></div></div>
+<div class="ttc" id="aclasseve_1_1UuidIdAdapter_html_a454c688b892e6145fcad80d0a26a9018"><div class="ttname"><a href="classeve_1_1UuidIdAdapter.html#a454c688b892e6145fcad80d0a26a9018">eve::UuidIdAdapter::value</a></div><div class="ttdeci">const std::string &amp; value() const noexcept</div><div class="ttdoc">Returns the exact legacy or canonical compatibility spelling.</div><div class="ttdef"><b>Definition</b> <a href="Identity_8h_source.html#l00365">Identity.h:365</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentRuntime_html"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html">eve::camera_editing::CameraDocumentRuntime</a></div><div class="ttdoc">Candidate-first bridge from camera assets to CameraController.</div><div class="ttdef"><b>Definition</b> <a href="CameraTarget_8h_source.html#l00148">CameraTarget.h:148</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentRuntime_html_a1f57b33a3c1fcf661bbefcd7b40b6cb3"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#a1f57b33a3c1fcf661bbefcd7b40b6cb3">eve::camera_editing::CameraDocumentRuntime::~CameraDocumentRuntime</a></div><div class="ttdeci">~CameraDocumentRuntime()</div><div class="ttdoc">Camera document runtime.</div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentRuntime_html_a2c3e84f6d739329c9aeed6ac6786a73e"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#a2c3e84f6d739329c9aeed6ac6786a73e">eve::camera_editing::CameraDocumentRuntime::CameraDocumentRuntime</a></div><div class="ttdeci">CameraDocumentRuntime()</div><div class="ttdoc">Camera document runtime.</div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentRuntime_html_a2e38b56a384346389c5909b8225b528a"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#a2e38b56a384346389c5909b8225b528a">eve::camera_editing::CameraDocumentRuntime::refresh</a></div><div class="ttdeci">Result&lt; void &gt; refresh(const CameraDocumentTarget &amp;document)</div><div class="ttdoc">Apply an authored edit in place and resample the playhead without replacing the live controller.</div><div class="ttdef"><b>Definition</b> <a href="CameraRuntime_8cpp_source.html#l00057">CameraRuntime.cpp:57</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentRuntime_html_ac0d78fe6f0dee38c0556d26efb334727"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#ac0d78fe6f0dee38c0556d26efb334727">eve::camera_editing::CameraDocumentRuntime::publish</a></div><div class="ttdeci">Result&lt; void &gt; publish(const CameraDocumentTarget &amp;document, graphics::Camera3D *camera)</div><div class="ttdoc">Build a complete controller before replacing the active generation.</div><div class="ttdef"><b>Definition</b> <a href="CameraRuntime_8cpp_source.html#l00015">CameraRuntime.cpp:15</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentRuntime_html_ad6ad10e69a630c31f09eb6aace9534fd"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentRuntime.html#ad6ad10e69a630c31f09eb6aace9534fd">eve::camera_editing::CameraDocumentRuntime::debugGizmo</a></div><div class="ttdeci">Result&lt; EditorGizmoSnapshot &gt; debugGizmo() const</div><div class="ttdoc">Build a live camera overlay from the most recent runtime evaluation.</div><div class="ttdef"><b>Definition</b> <a href="CameraRuntime_8cpp_source.html#l00069">CameraRuntime.cpp:69</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentTarget_html"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html">eve::camera_editing::CameraDocumentTarget</a></div><div class="ttdoc">Revisioned camera-rig and director-timeline editing document.</div><div class="ttdef"><b>Definition</b> <a href="CameraTarget_8h_source.html#l00066">CameraTarget.h:70</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentTarget_html_a3a9a599ae8582ab8f59a7385b6bf0d39"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a3a9a599ae8582ab8f59a7385b6bf0d39">eve::camera_editing::CameraDocumentTarget::rigs</a></div><div class="ttdeci">const std::vector&lt; CameraRigValue &gt; &amp; rigs() const</div><div class="ttdoc">Return authored rigs in stable document order.</div><div class="ttdef"><b>Definition</b> <a href="CameraTarget_8h_source.html#l00109">CameraTarget.h:109</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentTarget_html_a49c8d93920ad404c320226f3d3ecd756"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a49c8d93920ad404c320226f3d3ecd756">eve::camera_editing::CameraDocumentTarget::validate</a></div><div class="ttdeci">std::vector&lt; EditorDiagnostic &gt; validate() const</div><div class="ttdoc">Validate references, ranges, names and document budgets.</div><div class="ttdef"><b>Definition</b> <a href="CameraTarget_8cpp_source.html#l00109">CameraTarget.cpp:109</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentTarget_html_acb7bcf67ce6e1f444ca927e8a742ee10"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#acb7bcf67ce6e1f444ca927e8a742ee10">eve::camera_editing::CameraDocumentTarget::timeline</a></div><div class="ttdeci">std::vector&lt; CameraTimelineKeyValue &gt; timeline() const</div><div class="ttdoc">Return timeline keys sorted by time then stable identity.</div><div class="ttdef"><b>Definition</b> <a href="CameraTarget_8cpp_source.html#l00108">CameraTarget.cpp:108</a></div></div>
+<div class="ttc" id="aclasseve_1_1camera__editing_1_1CameraDocumentTarget_html_ae2c8e8c22089b2d36357579fdca0cabf"><div class="ttname"><a href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#ae2c8e8c22089b2d36357579fdca0cabf">eve::camera_editing::CameraDocumentTarget::targetId</a></div><div class="ttdeci">TargetId targetId() const override</div><div class="ttdoc">Target id.</div><div class="ttdef"><b>Definition</b> <a href="CameraTarget_8h_source.html#l00075">CameraTarget.h:75</a></div></div>
+<div class="ttc" id="aclasseve_1_1editing_1_1EditableTargetState_html_ac367ba5b7c9c3b66876251c418432c84"><div class="ttname"><a href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision</a></div><div class="ttdeci">std::uint64_t revision() const override</div><div class="ttdoc">Return the current revision.</div><div class="ttdef"><b>Definition</b> <a href="EditableTarget_8h_source.html#l00166">EditableTarget.h:166</a></div></div>
+<div class="ttc" id="aclasseve_1_1graphics_1_1Camera3D_html"><div class="ttname"><a href="classeve_1_1graphics_1_1Camera3D.html">eve::graphics::Camera3D</a></div><div class="ttdoc">EVENGINE_API_BACKENDS public API.</div><div class="ttdef"><b>Definition</b> <a href="RenderSystem3D_8h_source.html#l00030">RenderSystem3D.h:30</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1camera__editing_html"><div class="ttname"><a href="namespaceeve_1_1camera__editing.html">eve::camera_editing</a></div><div class="ttdef"><b>Definition</b> <a href="CameraController_8h_source.html#l00031">CameraController.h:31</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1camera__editing_html_ae1ba0c78fd7d4d23ecc192a02c8560b5"><div class="ttname"><a href="namespaceeve_1_1camera__editing.html#ae1ba0c78fd7d4d23ecc192a02c8560b5">eve::camera_editing::RuleId</a></div><div class="ttdeci">editing::RuleId RuleId</div><div class="ttdef"><b>Definition</b> <a href="CameraTarget_8h_source.html#l00026">CameraTarget.h:26</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html">eve::editing::GizmoPrimitive</a></div><div class="ttdoc">Renderer-neutral wire primitive for authoring viewport overlays.</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00012">EditingGizmo.h:12</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html_a12d2fe99670ce3989a14502121c24565"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html#a12d2fe99670ce3989a14502121c24565">eve::editing::GizmoPrimitive::length</a></div><div class="ttdeci">double length</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00020">EditingGizmo.h:20</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html_a6b439b69b1c3e23b1b34647d56046761"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html#a6b439b69b1c3e23b1b34647d56046761">eve::editing::GizmoPrimitive::id</a></div><div class="ttdeci">std::string id</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00013">EditingGizmo.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html_a8f6ecc0b9d828024772689f7a56729e6"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html#a8f6ecc0b9d828024772689f7a56729e6">eve::editing::GizmoPrimitive::radius</a></div><div class="ttdeci">double radius</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00019">EditingGizmo.h:19</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html_aa295e2c6e761f02212d14b2369ee69b1"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html#aa295e2c6e761f02212d14b2369ee69b1">eve::editing::GizmoPrimitive::direction</a></div><div class="ttdeci">std::array&lt; double, 3 &gt; direction</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00017">EditingGizmo.h:17</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html_abb3e61e590a74ab23fc666ac1ffeccb2"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html#abb3e61e590a74ab23fc666ac1ffeccb2">eve::editing::GizmoPrimitive::kind</a></div><div class="ttdeci">std::string kind</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00014">EditingGizmo.h:14</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html_ae9c951a48eb06c1475d7ec704d94b513"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html#ae9c951a48eb06c1475d7ec704d94b513">eve::editing::GizmoPrimitive::text</a></div><div class="ttdeci">std::string text</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00022">EditingGizmo.h:22</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html_af9da175b7d583149eee1a48c21e6d042"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html#af9da175b7d583149eee1a48c21e6d042">eve::editing::GizmoPrimitive::position</a></div><div class="ttdeci">std::array&lt; double, 3 &gt; position</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00015">EditingGizmo.h:15</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoPrimitive_html_afc33598b54f33bd1596b2251b5358f22"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoPrimitive.html#afc33598b54f33bd1596b2251b5358f22">eve::editing::GizmoPrimitive::color</a></div><div class="ttdeci">std::array&lt; double, 4 &gt; color</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00018">EditingGizmo.h:18</a></div></div>
+<div class="ttc" id="astructeve_1_1editing_1_1GizmoSnapshot_html"><div class="ttname"><a href="structeve_1_1editing_1_1GizmoSnapshot.html">eve::editing::GizmoSnapshot</a></div><div class="ttdoc">Immutable revision-tagged overlay snapshot consumed by any viewport renderer.</div><div class="ttdef"><b>Definition</b> <a href="EditingGizmo_8h_source.html#l00027">EditingGizmo.h:27</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

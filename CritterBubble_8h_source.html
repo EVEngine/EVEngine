@@ -1,0 +1,241 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/CritterBubble.h 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">CritterBubble.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="CritterBubble_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// Native adaptation of pixelfx critters/_lib.js bubble, MIT.</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Copyright (c) 2026 Patch and Hugo Duprez; see LICENSE.txt.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="Painter_8h.html">stylize/pixelfx/Painter.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html">eve::stylize::pixelfx::critter</a> {</div>
+<div class="foldopen" id="foldopen00007" data-start="{" data-end="}">
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html#a5e9aa9e09f121cf54433d3bf812c3354">    7</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html#a5e9aa9e09f121cf54433d3bf812c3354">bubbleLook</a>(<a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a>&amp; <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <span class="keyword">const</span> std::array&lt;uint32_t, 4&gt;&amp; <a class="code hl_variable" href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a>,</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>                       <span class="keywordtype">double</span> <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a> = 1, <span class="keywordtype">double</span> wobble = 0) {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [<a class="code hl_variable" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>, <a class="code hl_variable" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="code hl_variable" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>, <a class="code hl_variable" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a>] = <a class="code hl_variable" href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a>;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> &lt; .9) {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> &lt; .7 ? <a class="code hl_variable" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a> : <a class="code hl_variable" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    }</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> &lt; 1.5) {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> = std::floor(<a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>), <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> = std::floor(<a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="code hl_variable" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> + 1, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="code hl_variable" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> + 1, <a class="code hl_variable" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> + 1, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> + 1, <a class="code hl_variable" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.glow(<a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a> + .5, <a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a> + .5, 3, <a class="code hl_variable" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, .12 * <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    }</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a> = <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * (1 + wobble), <a class="code hl_variable" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a> = <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * (1 - wobble);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> = <span class="keywordtype">int</span>(std::floor(<a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a> - <a class="code hl_variable" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a> - 1)); <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> &lt;= int(std::ceil(<a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a> + <a class="code hl_variable" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a> + 1)); ++<a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> = <span class="keywordtype">int</span>(std::floor(<a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a> - <a class="code hl_variable" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a> - 1)); <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> &lt;= int(std::ceil(<a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a> + <a class="code hl_variable" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a> + 1)); ++<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a> = (<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> + .5 - <a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>) / <a class="code hl_variable" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a>, <a class="code hl_variable" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a> = (<a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> + .5 - <a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>) / <a class="code hl_variable" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, <a class="code hl_variable" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a> = std::sqrt(<a class="code hl_variable" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a> * <a class="code hl_variable" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a> + <a class="code hl_variable" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a> * <a class="code hl_variable" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>) * <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a> &gt; <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> + .5) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="Shadow_8cpp.html#a6d1763a0649bb8d1e7bb07e1f9f63a02">light</a> = (-<a class="code hl_variable" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a> - <a class="code hl_variable" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>) / std::sqrt(2.) / std::max(.01, <a class="code hl_variable" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a> / <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a> &gt; <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> - .6) <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="code hl_variable" href="Shadow_8cpp.html#a6d1763a0649bb8d1e7bb07e1f9f63a02">light</a> &gt; .45 ? <a class="code hl_variable" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a> : <a class="code hl_variable" href="Shadow_8cpp.html#a6d1763a0649bb8d1e7bb07e1f9f63a02">light</a> &lt; -.55 ? <a class="code hl_variable" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a> : <a class="code hl_variable" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="HitFlash_8cpp.html#ac6c3ae62d783ef3b570e42a9c0631643">hx</a> = <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">jsRound</a>(<a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a> - <a class="code hl_variable" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a> * .45), <a class="code hl_variable" href="HitFlash_8cpp.html#aa4a23117b111f690a1cd80f814d067f9">hy</a> = <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">jsRound</a>(<a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a> - <a class="code hl_variable" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a> * .45);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="HitFlash_8cpp.html#ac6c3ae62d783ef3b570e42a9c0631643">hx</a>, <a class="code hl_variable" href="HitFlash_8cpp.html#aa4a23117b111f690a1cd80f814d067f9">hy</a>, <a class="code hl_variable" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> &gt;= 2.5) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="HitFlash_8cpp.html#ac6c3ae62d783ef3b570e42a9c0631643">hx</a> + 1, <a class="code hl_variable" href="HitFlash_8cpp.html#aa4a23117b111f690a1cd80f814d067f9">hy</a>, <a class="code hl_variable" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_variable" href="HitFlash_8cpp.html#ac6c3ae62d783ef3b570e42a9c0631643">hx</a>, <a class="code hl_variable" href="HitFlash_8cpp.html#aa4a23117b111f690a1cd80f814d067f9">hy</a> + 1, <a class="code hl_variable" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> &gt;= 2) <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.dot(<a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">jsRound</a>(<a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a> + <a class="code hl_variable" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a> * .5), <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">jsRound</a>(<a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a> + <a class="code hl_variable" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a> * .5), <a class="code hl_variable" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.glow(<a class="code hl_variable" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="code hl_variable" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * 2.4 + 2, <a class="code hl_variable" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>, .14 * <a class="code hl_variable" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}  <span class="comment">// namespace eve::stylize::pixelfx::critter</span></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_ab927965981178aa1fba979a37168db2a"><div class="ttname"><a href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_af88b946fb90d5f08b5fb740c70e98c10"><div class="ttname"><a href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aBulletImpact_8cpp_html_ad6685ff98a121da79ebbea413e3b5b71"><div class="ttname"><a href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a></div><div class="ttdeci">std::vector&lt; Rim &gt; rim</div><div class="ttdef"><b>Definition</b> <a href="BulletImpact_8cpp_source.html#l00020">BulletImpact.cpp:20</a></div></div>
+<div class="ttc" id="aCardTypes_8cpp_html_a6067f2d853b5521ca0162bd2770da5cf"><div class="ttname"><a href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a></div><div class="ttdeci">float cx</div><div class="ttdef"><b>Definition</b> <a href="CardTypes_8cpp_source.html#l00036">CardTypes.cpp:36</a></div></div>
+<div class="ttc" id="aCardTypes_8cpp_html_a6ac0a8c09e91acc33bc9b451a3d4bcab"><div class="ttname"><a href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a></div><div class="ttdeci">float cy</div><div class="ttdef"><b>Definition</b> <a href="CardTypes_8cpp_source.html#l00037">CardTypes.cpp:37</a></div></div>
+<div class="ttc" id="aClouds_8cpp_html_a20f4c4490bc8ecbdd1ffcb79acce6035"><div class="ttname"><a href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a></div><div class="ttdeci">double alpha</div><div class="ttdef"><b>Definition</b> <a href="Clouds_8cpp_source.html#l00014">Clouds.cpp:14</a></div></div>
+<div class="ttc" id="aDecalManager_8cpp_html_a49041daec8c0b82aa2fd84c58d33f222"><div class="ttname"><a href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a></div><div class="ttdeci">glm::vec4 p[6]</div><div class="ttdef"><b>Definition</b> <a href="DecalManager_8cpp_source.html#l00021">DecalManager.cpp:21</a></div></div>
+<div class="ttc" id="aFlamePillar_8cpp_html_a754748a316e03414b75446a19e031fdd"><div class="ttname"><a href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a></div><div class="ttdeci">uint32_t shade</div><div class="ttdef"><b>Definition</b> <a href="FlamePillar_8cpp_source.html#l00012">FlamePillar.cpp:12</a></div></div>
+<div class="ttc" id="aFreeze_8cpp_html_a639ac857fceb50a9cc69a8c138943b6e"><div class="ttname"><a href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a></div><div class="ttdeci">double lit</div><div class="ttdef"><b>Definition</b> <a href="Freeze_8cpp_source.html#l00035">Freeze.cpp:35</a></div></div>
+<div class="ttc" id="aGtsMeshSimplifier_8cpp_html_a880a49112fedae68e714341a9a082fb6"><div class="ttname"><a href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a></div><div class="ttdeci">double r</div><div class="ttdef"><b>Definition</b> <a href="GtsMeshSimplifier_8cpp_source.html#l00012">GtsMeshSimplifier.cpp:12</a></div></div>
+<div class="ttc" id="aHitFlash_8cpp_html_aa4a23117b111f690a1cd80f814d067f9"><div class="ttname"><a href="HitFlash_8cpp.html#aa4a23117b111f690a1cd80f814d067f9">hy</a></div><div class="ttdeci">const double hy</div><div class="ttdef"><b>Definition</b> <a href="HitFlash_8cpp_source.html#l00015">HitFlash.cpp:15</a></div></div>
+<div class="ttc" id="aHitFlash_8cpp_html_ac6c3ae62d783ef3b570e42a9c0631643"><div class="ttname"><a href="HitFlash_8cpp.html#ac6c3ae62d783ef3b570e42a9c0631643">hx</a></div><div class="ttdeci">const double hx</div><div class="ttdef"><b>Definition</b> <a href="HitFlash_8cpp_source.html#l00015">HitFlash.cpp:15</a></div></div>
+<div class="ttc" id="aMotionScriptBindings_8cpp_html_a1a84225f3145cc3b31dc8cb04acb1d35"><div class="ttname"><a href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a></div><div class="ttdeci">ScriptMotionSinkStore&lt; ScriptMotionSink&lt; MotionColorTraits &gt; &gt; colors</div><div class="ttdef"><b>Definition</b> <a href="MotionScriptBindings_8cpp_source.html#l00218">MotionScriptBindings.cpp:218</a></div></div>
+<div class="ttc" id="aOceanSpectrumFrame_8cpp_html_a2641fce3670ebce2e79db7c95db36fea"><div class="ttname"><a href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a></div><div class="ttdeci">glm::dvec3 dx</div><div class="ttdef"><b>Definition</b> <a href="OceanSpectrumFrame_8cpp_source.html#l00025">OceanSpectrumFrame.cpp:25</a></div></div>
+<div class="ttc" id="aPainter_8h_html"><div class="ttname"><a href="Painter_8h.html">Painter.h</a></div></div>
+<div class="ttc" id="aPoof_8cpp_html_a9f80f83035c8874fd5277d4cbaf76552"><div class="ttname"><a href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a></div><div class="ttdeci">double hi</div><div class="ttdef"><b>Definition</b> <a href="Poof_8cpp_source.html#l00014">Poof.cpp:14</a></div></div>
+<div class="ttc" id="aPortal_8cpp_html_a03e8e5cd4bdc88ed7aac05700bb3aadd"><div class="ttname"><a href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a></div><div class="ttdeci">double ry</div><div class="ttdef"><b>Definition</b> <a href="Portal_8cpp_source.html#l00013">Portal.cpp:13</a></div></div>
+<div class="ttc" id="aPortal_8cpp_html_a7fcdc676efc52d3bc1359eb1490ebe81"><div class="ttname"><a href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a></div><div class="ttdeci">double rx</div><div class="ttdef"><b>Definition</b> <a href="Portal_8cpp_source.html#l00013">Portal.cpp:13</a></div></div>
+<div class="ttc" id="aPrototypeKit_8cpp_html_a3fbbd8a3959e76a2bc3455d3bade52dc"><div class="ttname"><a href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a></div><div class="ttdeci">float d</div><div class="ttdef"><b>Definition</b> <a href="PrototypeKit_8cpp_source.html#l00109">PrototypeKit.cpp:109</a></div></div>
+<div class="ttc" id="aShadow_8cpp_html_a6d1763a0649bb8d1e7bb07e1f9f63a02"><div class="ttname"><a href="Shadow_8cpp.html#a6d1763a0649bb8d1e7bb07e1f9f63a02">light</a></div><div class="ttdeci">Light3D::Data * light</div><div class="ttdef"><b>Definition</b> <a href="Shadow_8cpp_source.html#l00147">Shadow.cpp:147</a></div></div>
+<div class="ttc" id="aShadow_8cpp_html_a8f461b6142ce8725218813abb23b06a3"><div class="ttname"><a href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a></div><div class="ttdeci">float dy</div><div class="ttdef"><b>Definition</b> <a href="Shadow_8cpp_source.html#l00151">Shadow.cpp:151</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1critter_html"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html">eve::stylize::pixelfx::critter</a></div><div class="ttdef"><b>Definition</b> <a href="Critter_8h_source.html#l00005">Critter.h:5</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1critter_html_a5e9aa9e09f121cf54433d3bf812c3354"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html#a5e9aa9e09f121cf54433d3bf812c3354">eve::stylize::pixelfx::critter::bubbleLook</a></div><div class="ttdeci">void bubbleLook(Paint &amp;p, double cx, double cy, double r, const std::array&lt; uint32_t, 4 &gt; &amp;colors, double alpha=1, double wobble=0)</div><div class="ttdoc">Draw source tiny/rim bubbles through synchronous painter and four-color material borrows.</div><div class="ttdef"><b>Definition</b> <a href="CritterBubble_8h_source.html#l00007">CritterBubble.h:7</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_html_aeb749146a49f40f57c3a66f774892836"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound</a></div><div class="ttdeci">double jsRound(double x)</div><div class="ttdef"><b>Definition</b> <a href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00042">Math.h:42</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1Paint_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">eve::stylize::pixelfx::Paint</a></div><div class="ttdef"><b>Definition</b> <a href="Painter_8h_source.html#l00055">Painter.h:55</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

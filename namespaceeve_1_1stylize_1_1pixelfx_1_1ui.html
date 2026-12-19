@@ -1,0 +1,672 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::ui 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html">ui</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::ui 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1Letter.html">Letter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned source letter and its left edge in font pixels; zero-width glyph means source space.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1Letter.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1PanelColors.html">PanelColors</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned source plate colors, independent of actor or renderer lifetime.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1PanelColors.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1Word.html">Word</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepared owned glyph layout; no retained caller string or font pointer.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1Word.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1WordItem.html">WordItem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned per-draw source letter transform and finish; copied into bounded stack storage.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1WordItem.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1WordItems.html">WordItems</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounded stack letter list; callers add only prepared nonempty glyphs.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1WordItems.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1WordScratch.html">WordScratch</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instance-owned raster scratch; drawing touches scratch only, never simulation or RNG.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1WordScratch.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1WordStyle.html">WordStyle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed compiled word finish, valid only for one synchronous draw.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1WordStyle.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a238ddb8b5a42f68737082016833b0c60" id="r_a238ddb8b5a42f68737082016833b0c60"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a238ddb8b5a42f68737082016833b0c60">tintActor</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, double <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, std::span&lt; const uint32_t, 3 &gt; <a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>)</td></tr>
+<tr class="memdesc:a238ddb8b5a42f68737082016833b0c60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recolor a synchronously borrowed prepared actor by source luminance thresholds.  <br /></td></tr>
+<tr class="separator:a238ddb8b5a42f68737082016833b0c60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a381381ab5d9e9bdafad47e7d221cf4af" id="r_a381381ab5d9e9bdafad47e7d221cf4af"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a381381ab5d9e9bdafad47e7d221cf4af">lightActor</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, uint32_t <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, double <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, double <a class="el" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>=0, double <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>=0)</td></tr>
+<tr class="memdesc:a381381ab5d9e9bdafad47e7d221cf4af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply source additive body light and interior rim mixing to a prepared actor.  <br /></td></tr>
+<tr class="separator:a381381ab5d9e9bdafad47e7d221cf4af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a678332604d7fb6d9367098572ecc22" id="r_a0a678332604d7fb6d9367098572ecc22"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a0a678332604d7fb6d9367098572ecc22">haloActor</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, uint32_t <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, double <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, double <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>=0)</td></tr>
+<tr class="memdesc:a0a678332604d7fb6d9367098572ecc22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the source flickering one-cell outer aura around a prepared actor.  <br /></td></tr>
+<tr class="separator:a0a678332604d7fb6d9367098572ecc22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa11d7aeebbf70b71539dd9938b5b3c27" id="r_aa11d7aeebbf70b71539dd9938b5b3c27"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#aa11d7aeebbf70b71539dd9938b5b3c27">panel</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, double <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1PanelColors.html">PanelColors</a> &amp;<a class="el" href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>=3, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1, std::optional&lt; double &gt; shine=std::nullopt)</td></tr>
+<tr class="memdesc:aa11d7aeebbf70b71539dd9938b5b3c27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raster a compiled source rounded HUD plate synchronously. @cost Linear in clipped plate area per explicit draw; no allocation or retained data.  <br /></td></tr>
+<tr class="separator:aa11d7aeebbf70b71539dd9938b5b3c27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f25221122046a37bb8eed5b65317de9" id="r_a2f25221122046a37bb8eed5b65317de9"><td class="memItemLeft" align="right" valign="top">std::array&lt; uint32_t, 256 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a2f25221122046a37bb8eed5b65317de9">heartPalette</a> (std::span&lt; const uint32_t &gt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>)</td></tr>
+<tr class="memdesc:a2f25221122046a37bb8eed5b65317de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derive an owned source heart palette once from the prepared color ramp.  <br /></td></tr>
+<tr class="separator:a2f25221122046a37bb8eed5b65317de9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3558a4dd3190a67934ccca4f857cee98" id="r_a3558a4dd3190a67934ccca4f857cee98"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1Word.html">Word</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a3558a4dd3190a67934ccca4f857cee98">spell</a> (std::string_view <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4971c86a7961c7a0de0290314896cdcd">PixelFont</a> font=<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4971c86a7961c7a0de0290314896cdcdad491538da818a2ba11a3195ba035cfd3">PixelFont::Big</a>)</td></tr>
+<tr class="memdesc:a3558a4dd3190a67934ccca4f857cee98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lay out source glyphs once, preserving unknown-glyph spacing and case lookup. @cost Linear in bounded codepoint count per preparation; amortized over all draws.  <br /></td></tr>
+<tr class="separator:a3558a4dd3190a67934ccca4f857cee98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb6608ed0e96d058c60c377aa72f2e61" id="r_aeb6608ed0e96d058c60c377aa72f2e61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#aeb6608ed0e96d058c60c377aa72f2e61">shake</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="AcidSplash_8cpp.html#a18169e9f248b43386608618d6076ae24">amp</a>, double <a class="el" href="AcidSplash_8cpp.html#a2a6d90c736b9e880fad815952157136f">t0</a>=0, double <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>=.3, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>=1, double hz=32)</td></tr>
+<tr class="memdesc:aeb6608ed0e96d058c60c377aa72f2e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample the source whole-pixel shake from injected absolute time and seed.  <br /></td></tr>
+<tr class="separator:aeb6608ed0e96d058c60c377aa72f2e61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:a9fc8aef6a52358c0523543e07370df22" id="r_a9fc8aef6a52358c0523543e07370df22"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::string_view, 12 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a9fc8aef6a52358c0523543e07370df22">HEART</a></td></tr>
+<tr class="memdesc:a9fc8aef6a52358c0523543e07370df22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source HUD heart code rows; no external or baked animation asset is retained.  <br /></td></tr>
+<tr class="separator:a9fc8aef6a52358c0523543e07370df22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="a0a678332604d7fb6d9367098572ecc22" name="a0a678332604d7fb6d9367098572ecc22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a678332604d7fb6d9367098572ecc22">&#9670;&#160;</a></span>haloActor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::ui::haloActor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>k</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>time</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw the source flickering one-cell outer aura around a prepared actor. </p>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only; actor/painter borrows expire on return; no RNG or mutation. @cost Linear in prepared actor bounding cells per explicit draw; no allocation. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="UiActor_8h_source.html">UiActor.h</a> 第 <a class="el" href="UiActor_8h_source.html#l00048">48</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp_source.html#l00026">actor</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp_source.html#l00051">color</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00017">k</a>, <a class="el" href="Bleeding_8cpp_source.html#l00011">mx</a>, <a class="el" href="BlinkIn_8cpp_source.html#l00028">my</a>, <a class="el" href="VoidOrb_8cpp_source.html#l00029">noise</a>, <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23a6adf97f83acf6453d4a6a4b1070f3754">eve::stylize::None</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a> , 以及 <a class="el" href="ActionTimelinePayloadEditor_8cpp_source.html#l00018">time</a>.</p>
+
+</div>
+</div>
+<a id="a2f25221122046a37bb8eed5b65317de9" name="a2f25221122046a37bb8eed5b65317de9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f25221122046a37bb8eed5b65317de9">&#9670;&#160;</a></span>heartPalette()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt; uint32_t, 256 &gt; eve::stylize::pixelfx::ui::heartPalette </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>C</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Derive an owned source heart palette once from the prepared color ramp. </p>
+
+<p class="definition">在文件 <a class="el" href="UiHud_8h_source.html">UiHud.h</a> 第 <a class="el" href="UiHud_8h_source.html#l00054">54</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="AcidSplash_8cpp_source.html#l00039">C</a>, <a class="el" href="Assert_8h_source.html#l00037">EV_ASSERT</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00023">out</a> , 以及 <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00016">eve::stylize::pixelfx::WHITE</a>.</p>
+
+</div>
+</div>
+<a id="a381381ab5d9e9bdafad47e7d221cf4af" name="a381381ab5d9e9bdafad47e7d221cf4af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a381381ab5d9e9bdafad47e7d221cf4af">&#9670;&#160;</a></span>lightActor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::ui::lightActor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>k</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rim</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>time</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Apply source additive body light and interior rim mixing to a prepared actor. </p>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only; synchronous borrows, no RNG, allocation or retained state. @cost Linear in prepared mask cells per explicit draw, independent of display scaling. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="UiActor_8h_source.html">UiActor.h</a> 第 <a class="el" href="UiActor_8h_source.html#l00025">25</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp_source.html#l00026">actor</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp_source.html#l00051">color</a>, <a class="el" href="Pathfinder_8cpp_source.html#l00340">f</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="CartoonPow_8cpp_source.html#l00015">j</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00017">k</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00167">eve::stylize::pixelfx::mix()</a>, <a class="el" href="VoidOrb_8cpp_source.html#l00029">noise</a>, <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23a6adf97f83acf6453d4a6a4b1070f3754">eve::stylize::None</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="BulletImpact_8cpp_source.html#l00020">rim</a> , 以及 <a class="el" href="ActionTimelinePayloadEditor_8cpp_source.html#l00018">time</a>.</p>
+
+</div>
+</div>
+<a id="aa11d7aeebbf70b71539dd9938b5b3c27" name="aa11d7aeebbf70b71539dd9938b5b3c27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa11d7aeebbf70b71539dd9938b5b3c27">&#9670;&#160;</a></span>panel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::ui::panel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1PanelColors.html">PanelColors</a> &amp;&#160;</td>
+          <td class="paramname"><em>colors</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em> = <code>3</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>alpha</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; double &gt;&#160;</td>
+          <td class="paramname"><em>shine</em> = <code>std::nullopt</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Raster a compiled source rounded HUD plate synchronously. @cost Linear in clipped plate area per explicit draw; no allocation or retained data. </p>
+
+<p class="definition">在文件 <a class="el" href="UiHud_8h_source.html">UiHud.h</a> 第 <a class="el" href="UiHud_8h_source.html#l00014">14</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Clouds_8cpp_source.html#l00014">alpha</a>, <a class="el" href="MotionScriptBindings_8cpp_source.html#l00218">colors</a>, <a class="el" href="CardTypes_8cpp_source.html#l00036">cx</a>, <a class="el" href="CardTypes_8cpp_source.html#l00037">cy</a>, <a class="el" href="PrototypeKit_8cpp_source.html#l00109">d</a>, <a class="el" href="ForceField_8cpp_source.html#l00040">e</a>, <a class="el" href="ImageData_8cpp_source.html#l00690">h</a>, <a class="el" href="stylize_2pixelfx_2Math_8cpp_source.html#l00006">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00023">out</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="ImageData_8cpp_source.html#l00691">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp_source.html#l00150">py</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00012">r</a>, <a class="el" href="AnimClip_8cpp_source.html#l00805">w</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00016">eve::stylize::pixelfx::WHITE</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>, <a class="el" href="Rain_8cpp_source.html#l00024">x1</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a> , 以及 <a class="el" href="Clouds_8cpp_source.html#l00012">y1</a>.</p>
+
+</div>
+</div>
+<a id="aeb6608ed0e96d058c60c377aa72f2e61" name="aeb6608ed0e96d058c60c377aa72f2e61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb6608ed0e96d058c60c377aa72f2e61">&#9670;&#160;</a></span>shake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> eve::stylize::pixelfx::ui::shake </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>amp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t0</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>length</em> = <code>.3</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seed</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>hz</em> = <code>32</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sample the source whole-pixel shake from injected absolute time and seed. </p>
+
+<p class="definition">在文件 <a class="el" href="UiWord_8h_source.html">UiWord.h</a> 第 <a class="el" href="UiWord_8h_source.html#l00162">162</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="AcidSplash_8cpp_source.html#l00017">amp</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00042">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00017">k</a>, <a class="el" href="Joint2DBindings_8cpp_source.html#l00017">length</a>, <a class="el" href="VoidOrb_8cpp_source.html#l00029">noise</a>, <a class="el" href="TreeMesh_8cpp_source.html#l00276">seed</a>, <a class="el" href="PrototypeKit_8cpp_source.html#l00110">t</a> , 以及 <a class="el" href="AcidSplash_8cpp_source.html#l00014">t0</a>.</p>
+
+</div>
+</div>
+<a id="a3558a4dd3190a67934ccca4f857cee98" name="a3558a4dd3190a67934ccca4f857cee98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3558a4dd3190a67934ccca4f857cee98">&#9670;&#160;</a></span>spell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ui_1_1Word.html">Word</a> eve::stylize::pixelfx::ui::spell </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>text</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4971c86a7961c7a0de0290314896cdcd">PixelFont</a>&#160;</td>
+          <td class="paramname"><em>font</em> = <code><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4971c86a7961c7a0de0290314896cdcdad491538da818a2ba11a3195ba035cfd3">PixelFont::Big</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lay out source glyphs once, preserving unknown-glyph spacing and case lookup. @cost Linear in bounded codepoint count per preparation; amortized over all draws. </p>
+
+<p class="definition">在文件 <a class="el" href="UiWord_8h_source.html">UiWord.h</a> 第 <a class="el" href="UiWord_8h_source.html#l00021">21</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="GltfAnimation_8cpp_source.html#l00016">code</a>, <a class="el" href="stylize_2pixelfx_2Font_8h_source.html#l00029">eve::stylize::pixelfx::eachCodepoint()</a>, <a class="el" href="stylize_2pixelfx_2Font_8h_source.html#l00014">eve::stylize::pixelfx::fontGlyph()</a>, <a class="el" href="stylize_2pixelfx_2Font_8h_source.html#l00026">eve::stylize::pixelfx::fontHeight()</a>, <a class="el" href="stylize_2pixelfx_2Font_8h_source.html#l00027">eve::stylize::pixelfx::fontSpace()</a>, <a class="el" href="GpuGraph_8cpp_source.html#l00007">g</a>, <a class="el" href="UiWord_8h_source.html#l00017">eve::stylize::pixelfx::ui::Word::height</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00023">out</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00011">text</a>, <a class="el" href="AnimClip_8cpp_source.html#l00805">w</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>.</p>
+
+</div>
+</div>
+<a id="a238ddb8b5a42f68737082016833b0c60" name="a238ddb8b5a42f68737082016833b0c60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a238ddb8b5a42f68737082016833b0c60">&#9670;&#160;</a></span>tintActor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::ui::tintActor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>k</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t, 3 &gt;&#160;</td>
+          <td class="paramname"><em>ramp</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Recolor a synchronously borrowed prepared actor by source luminance thresholds. </p>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only; no retained actor/painter references or callbacks. @cost Linear in prepared mask cells per explicit draw; no allocation. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="UiActor_8h_source.html">UiActor.h</a> 第 <a class="el" href="UiActor_8h_source.html#l00010">10</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp_source.html#l00026">actor</a>, <a class="el" href="EarthSpike_8cpp_source.html#l00016">cut</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="CartoonPow_8cpp_source.html#l00015">j</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00017">k</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00174">eve::stylize::pixelfx::luma()</a>, <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23a6adf97f83acf6453d4a6a4b1070f3754">eve::stylize::None</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00014">q</a>, <a class="el" href="IceShatter_8cpp_source.html#l00033">ramp</a> , 以及 <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00016">eve::stylize::pixelfx::WHITE</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="a9fc8aef6a52358c0523543e07370df22" name="a9fc8aef6a52358c0523543e07370df22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fc8aef6a52358c0523543e07370df22">&#9670;&#160;</a></span>HEART</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::array&lt;std::string_view, 12&gt; eve::stylize::pixelfx::ui::HEART</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>初始值:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    {<span class="stringliteral">&quot;..kkk...kkk..&quot;</span>, <span class="stringliteral">&quot;.khhok.khook.&quot;</span>, <span class="stringliteral">&quot;khwhookoooomk&quot;</span>, <span class="stringliteral">&quot;khwoooooooomk&quot;</span>, <span class="stringliteral">&quot;khoooooooommk&quot;</span>, <span class="stringliteral">&quot;kooooooooomdk&quot;</span>,</div>
+<div class="line">     <span class="stringliteral">&quot;.kooooooomdk.&quot;</span>, <span class="stringliteral">&quot;..kooooomdk..&quot;</span>, <span class="stringliteral">&quot;...kooomdk...&quot;</span>, <span class="stringliteral">&quot;....komdk....&quot;</span>, <span class="stringliteral">&quot;.....kdk.....&quot;</span>, <span class="stringliteral">&quot;......k......&quot;</span>}}</div>
+</div><!-- fragment -->
+<p>Source HUD heart code rows; no external or baked animation asset is retained. </p>
+
+<p class="definition">在文件 <a class="el" href="UiHud_8h_source.html">UiHud.h</a> 第 <a class="el" href="UiHud_8h_source.html#l00050">50</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

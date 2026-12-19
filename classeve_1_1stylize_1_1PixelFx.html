@@ -1,0 +1,1253 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::PixelFx类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1stylize_1_1PixelFx-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::PixelFx类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Instance-owned procedural pixel buffers with explicit absolute-time playback.  
+ <a href="classeve_1_1stylize_1_1PixelFx.html#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="PixelFx_8h_source.html">PixelFx.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a0b8b2d1bff37f357dab155794eaf1275" id="r_a0b8b2d1bff37f357dab155794eaf1275"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a0b8b2d1bff37f357dab155794eaf1275">drawActor</a> (std::span&lt; uint32_t &gt; <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>) const</td></tr>
+<tr class="memdesc:a0b8b2d1bff37f357dab155794eaf1275"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the prepared actor's original pixels into an effect-sized caller-owned plane.  <br /></td></tr>
+<tr class="separator:a0b8b2d1bff37f357dab155794eaf1275"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a359cdf75a954ab64f04ccfe633171611" id="r_a359cdf75a954ab64f04ccfe633171611"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="namespaceeve_1_1stylize.html#a4b6cfc10e4341460422e934f1f9d099c">PixelFxActorVisibility</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a359cdf75a954ab64f04ccfe633171611">actorVisibility</a> () const</td></tr>
+<tr class="memdesc:a359cdf75a954ab64f04ccfe633171611"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query whether the source effect permits an external actor layer at its current playback time.  <br /></td></tr>
+<tr class="separator:a359cdf75a954ab64f04ccfe633171611"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e5ce95a8bdfcd9603905b5147552c78" id="r_a8e5ce95a8bdfcd9603905b5147552c78"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a8e5ce95a8bdfcd9603905b5147552c78">PixelFx</a> (<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>)</td></tr>
+<tr class="memdesc:a8e5ce95a8bdfcd9603905b5147552c78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate an owning effect builder and its fixed-size color/light buffers.  <br /></td></tr>
+<tr class="separator:a8e5ce95a8bdfcd9603905b5147552c78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5244a8d885ca02cd2ff0ec4ae9cead14" id="r_a5244a8d885ca02cd2ff0ec4ae9cead14"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a5244a8d885ca02cd2ff0ec4ae9cead14">~PixelFx</a> ()</td></tr>
+<tr class="memdesc:a5244a8d885ca02cd2ff0ec4ae9cead14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release owned buffers, immutable program reference and mutable playback state.  <br /></td></tr>
+<tr class="separator:a5244a8d885ca02cd2ff0ec4ae9cead14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d0aecff854f4d96d0b977bf60aa91f6" id="r_a7d0aecff854f4d96d0b977bf60aa91f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a7d0aecff854f4d96d0b977bf60aa91f6">PixelFx</a> (<a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a7d0aecff854f4d96d0b977bf60aa91f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer ownership; the source is valid only for destruction or assignment.  <br /></td></tr>
+<tr class="separator:a7d0aecff854f4d96d0b977bf60aa91f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5cde34a2de0a814107ed6b878393166" id="r_aa5cde34a2de0a814107ed6b878393166"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#aa5cde34a2de0a814107ed6b878393166">operator=</a> (<a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:aa5cde34a2de0a814107ed6b878393166"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release this state and transfer ownership from the source.  <br /></td></tr>
+<tr class="separator:aa5cde34a2de0a814107ed6b878393166"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b2b507453219dfe5436cbcd91736462" id="r_a8b2b507453219dfe5436cbcd91736462"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a8b2b507453219dfe5436cbcd91736462">PixelFx</a> (const <a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;)=delete</td></tr>
+<tr class="separator:a8b2b507453219dfe5436cbcd91736462"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a460d19ed67a16529813f05eb1f763caa" id="r_a460d19ed67a16529813f05eb1f763caa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a460d19ed67a16529813f05eb1f763caa">operator=</a> (const <a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;)=delete</td></tr>
+<tr class="separator:a460d19ed67a16529813f05eb1f763caa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a585763a32cf5ba9d99a0492bba66f95b" id="r_a585763a32cf5ba9d99a0492bba66f95b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a585763a32cf5ba9d99a0492bba66f95b">settings</a> () const</td></tr>
+<tr class="memdesc:a585763a32cf5ba9d99a0492bba66f95b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an independent owning settings copy. @cost Copies material ramps and actor entries once per introspection call; retain outside frame loops.  <br /></td></tr>
+<tr class="separator:a585763a32cf5ba9d99a0492bba66f95b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53dadb80b067f2e034d5c9b36ee68a4d" id="r_a53dadb80b067f2e034d5c9b36ee68a4d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a53dadb80b067f2e034d5c9b36ee68a4d">configurationValue</a> () const</td></tr>
+<tr class="memdesc:a53dadb80b067f2e034d5c9b36ee68a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode current active options as an independent versioned configuration <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>.  <br /></td></tr>
+<tr class="separator:a53dadb80b067f2e034d5c9b36ee68a4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a296fcdc81e662a00fd1e6577f4c30818" id="r_a296fcdc81e662a00fd1e6577f4c30818"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a296fcdc81e662a00fd1e6577f4c30818">commitConfiguration</a> (<a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedConfig.html">PixelFxPreparedConfig</a> &amp;&amp;prepared)</td></tr>
+<tr class="memdesc:a296fcdc81e662a00fd1e6577f4c30818"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically publish and consume a prepared candidate of this effect kind.  <br /></td></tr>
+<tr class="separator:a296fcdc81e662a00fd1e6577f4c30818"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a211cee4939d1a414d122c600362db4f1" id="r_a211cee4939d1a414d122c600362db4f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a211cee4939d1a414d122c600362db4f1">configure</a> (const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;<a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a585763a32cf5ba9d99a0492bba66f95b">settings</a>)</td></tr>
+<tr class="memdesc:a211cee4939d1a414d122c600362db4f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility facade over prepareConfiguration and commitConfiguration; rejected input throws std::invalid_argument. @cost Performs the same bounded copying/resampling as preparation, once per call. @ownership settings is synchronously borrowed; normalized values are instance-owned. @lifetime Input is required only during this call; no caller references are retained. Only source-declared active fields are validated. Input palettes are opaque and resampled to the declared ramp size; describeParameters(kind) supplies exact active bounds. Rejection preserves configuration, playback and the previous frame.  <br /></td></tr>
+<tr class="separator:a211cee4939d1a414d122c600362db4f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49250a0b4a79d6f733ce2c18fd02a237" id="r_a49250a0b4a79d6f733ce2c18fd02a237"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a49250a0b4a79d6f733ce2c18fd02a237">info</a> () const</td></tr>
+<tr class="memdesc:a49250a0b4a79d6f733ce2c18fd02a237"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return metadata by value; id refers to a static literal.  <br /></td></tr>
+<tr class="separator:a49250a0b4a79d6f733ce2c18fd02a237"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0f14bea3702abb973db6190bf02d147" id="r_aa0f14bea3702abb973db6190bf02d147"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#aa0f14bea3702abb973db6190bf02d147">isSimulated</a> () const</td></tr>
+<tr class="memdesc:aa0f14bea3702abb973db6190bf02d147"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this effect owns a fixed-tick simulation kernel.  <br /></td></tr>
+<tr class="separator:aa0f14bea3702abb973db6190bf02d147"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2945e34c6bfff1be392796dc591fac7f" id="r_a2945e34c6bfff1be392796dc591fac7f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a2945e34c6bfff1be392796dc591fac7f">advance</a> (double deltaSeconds)</td></tr>
+<tr class="memdesc:a2945e34c6bfff1be392796dc591fac7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance injected playback delta; retain sub-tick time and never silently drop elapsed time.  <br /></td></tr>
+<tr class="separator:a2945e34c6bfff1be392796dc591fac7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31c46d6509fdb7b147b83dd8c2fb6aee" id="r_a31c46d6509fdb7b147b83dd8c2fb6aee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedSeek.html">PixelFxPreparedSeek</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a31c46d6509fdb7b147b83dd8c2fb6aee">prepareSeek</a> (double effectSeconds) const</td></tr>
+<tr class="memdesc:a31c46d6509fdb7b147b83dd8c2fb6aee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconstruct an uninterrupted timeline in an independent owning candidate.  <br /></td></tr>
+<tr class="separator:a31c46d6509fdb7b147b83dd8c2fb6aee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7d8de7035caf9d34e5f2cf3e930fe2c" id="r_aa7d8de7035caf9d34e5f2cf3e930fe2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#aa7d8de7035caf9d34e5f2cf3e930fe2c">commitSeek</a> (<a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedSeek.html">PixelFxPreparedSeek</a> &amp;&amp;candidate)</td></tr>
+<tr class="memdesc:aa7d8de7035caf9d34e5f2cf3e930fe2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish a same-program seek once; stale/wrong-owner/consumed candidates reject atomically.  <br /></td></tr>
+<tr class="separator:aa7d8de7035caf9d34e5f2cf3e930fe2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f7f42ec826de121bb995a581c1ac7d7" id="r_a0f7f42ec826de121bb995a581c1ac7d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a0f7f42ec826de121bb995a581c1ac7d7">draw</a> ()</td></tr>
+<tr class="memdesc:a0f7f42ec826de121bb995a581c1ac7d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render the current owned timeline state; does not advance or seek. @cost Raster work scales with authored elements and logical area per draw; planes are retained. Volume effects may allocate frame-local Float32 scratch proportional to logical area.  <br /></td></tr>
+<tr class="separator:a0f7f42ec826de121bb995a581c1ac7d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6385f8c8ff3c28283f24231517602077" id="r_a6385f8c8ff3c28283f24231517602077"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a6385f8c8ff3c28283f24231517602077">drawLayer</a> (<a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384">PixelFxLayer</a> <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>)</td></tr>
+<tr class="memdesc:a6385f8c8ff3c28283f24231517602077"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace owned planes with the selected layer at the current playback time.  <br /></td></tr>
+<tr class="separator:a6385f8c8ff3c28283f24231517602077"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e6964d62504aa3e94aa00195990c00e" id="r_a7e6964d62504aa3e94aa00195990c00e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a7e6964d62504aa3e94aa00195990c00e">drawToCanvas</a> (<a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a> canvas, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384">PixelFxLayer</a> <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a> <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>) const</td></tr>
+<tr class="memdesc:a7e6964d62504aa3e94aa00195990c00e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw selected passes onto an existing caller-owned canvas without clearing it.  <br /></td></tr>
+<tr class="separator:a7e6964d62504aa3e94aa00195990c00e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae45a61db49edca1ab0b383a4ab53718c" id="r_ae45a61db49edca1ab0b383a4ab53718c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#ae45a61db49edca1ab0b383a4ab53718c">stop</a> ()</td></tr>
+<tr class="memdesc:ae45a61db49edca1ab0b383a4ab53718c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the upstream 0.3-second fade once; repeated calls do not restart it.  <br /></td></tr>
+<tr class="separator:ae45a61db49edca1ab0b383a4ab53718c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cdeeffa4848e2a4a3e182806702e999" id="r_a5cdeeffa4848e2a4a3e182806702e999"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a5cdeeffa4848e2a4a3e182806702e999">done</a> () const</td></tr>
+<tr class="memdesc:a5cdeeffa4848e2a4a3e182806702e999"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query one-shot duration expiry or completed stop fade; this advisory query never disables rendering.  <br /></td></tr>
+<tr class="separator:a5cdeeffa4848e2a4a3e182806702e999"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1995aabc15a0794e2a1efb1b82e00ee0" id="r_a1995aabc15a0794e2a1efb1b82e00ee0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a1995aabc15a0794e2a1efb1b82e00ee0">activeTickCount</a> () const</td></tr>
+<tr class="memdesc:a1995aabc15a0794e2a1efb1b82e00ee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query active kernel ticks actually executed; analytic effects return zero.  <br /></td></tr>
+<tr class="separator:a1995aabc15a0794e2a1efb1b82e00ee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8fe5a8f2667eb3c70cbf091592298514" id="r_a8fe5a8f2667eb3c70cbf091592298514"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a8fe5a8f2667eb3c70cbf091592298514">effectTime</a> () const</td></tr>
+<tr class="memdesc:a8fe5a8f2667eb3c70cbf091592298514"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query unwrapped effect time, including retained sub-tick elapsed time.  <br /></td></tr>
+<tr class="separator:a8fe5a8f2667eb3c70cbf091592298514"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae803417de490de4477255b6786f5a184" id="r_ae803417de490de4477255b6786f5a184"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#ae803417de490de4477255b6786f5a184">render</a> (double seconds)</td></tr>
+<tr class="memdesc:ae803417de490de4477255b6786f5a184"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace both planes with the frame at absolute seconds * playbackSpeed.  <br /></td></tr>
+<tr class="separator:ae803417de490de4477255b6786f5a184"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bf3d611d86b81497c6e23e0c67bf310" id="r_a0bf3d611d86b81497c6e23e0c67bf310"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::span&lt; const uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a0bf3d611d86b81497c6e23e0c67bf310">color</a> () const</td></tr>
+<tr class="memdesc:a0bf3d611d86b81497c6e23e0c67bf310"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the color plane until the next render/draw, move, assignment or destruction.  <br /></td></tr>
+<tr class="separator:a0bf3d611d86b81497c6e23e0c67bf310"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5a40bcdc3ba19c12ed92ec15dbb95d9" id="r_af5a40bcdc3ba19c12ed92ec15dbb95d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::span&lt; const uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#af5a40bcdc3ba19c12ed92ec15dbb95d9">light</a> () const</td></tr>
+<tr class="memdesc:af5a40bcdc3ba19c12ed92ec15dbb95d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow saturated additive RGB (alpha 255 on lit pixels), with the same lifetime as <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color()</a>.  <br /></td></tr>
+<tr class="separator:af5a40bcdc3ba19c12ed92ec15dbb95d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a3ebf2046c93d749d0982df9c61bc7773" id="r_a3ebf2046c93d749d0982df9c61bc7773"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a3ebf2046c93d749d0982df9c61bc7773">catalogue</a> ()</td></tr>
+<tr class="memdesc:a3ebf2046c93d749d0982df9c61bc7773"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a static immutable catalogue, valid for the process lifetime.  <br /></td></tr>
+<tr class="separator:a3ebf2046c93d749d0982df9c61bc7773"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a868e8cb59865f278be962e182858aae5" id="r_a868e8cb59865f278be962e182858aae5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a868e8cb59865f278be962e182858aae5">defaults</a> (<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>)</td></tr>
+<tr class="memdesc:a868e8cb59865f278be962e182858aae5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the built-in value settings for a known kind; throws on an invalid enum.  <br /></td></tr>
+<tr class="separator:a868e8cb59865f278be962e182858aae5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af02d13bb7f1eb756664a5efe4fafabdb" id="r_af02d13bb7f1eb756664a5efe4fafabdb"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedConfig.html">PixelFxPreparedConfig</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#af02d13bb7f1eb756664a5efe4fafabdb">prepareConfiguration</a> (<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;<a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a585763a32cf5ba9d99a0492bba66f95b">settings</a>)</td></tr>
+<tr class="memdesc:af02d13bb7f1eb756664a5efe4fafabdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy, validate and normalize an owning candidate without changing an instance.  <br /></td></tr>
+<tr class="separator:af02d13bb7f1eb756664a5efe4fafabdb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3bef98eb03636aca0768e294fa6e72dc" id="r_a3bef98eb03636aca0768e294fa6e72dc"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedConfig.html">PixelFxPreparedConfig</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a3bef98eb03636aca0768e294fa6e72dc">prepareConfigurationValue</a> (<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Plugin_8cpp.html#a7f03948177e89e94135a1bfc6dbaa932">configuration</a>)</td></tr>
+<tr class="memdesc:a3bef98eb03636aca0768e294fa6e72dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare a schema-versioned configuration <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> through the same typed validator.  <br /></td></tr>
+<tr class="separator:a3bef98eb03636aca0768e294fa6e72dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a925a0882ccd4fa586b10981d2dcbd52a" id="r_a925a0882ccd4fa586b10981d2dcbd52a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a925a0882ccd4fa586b10981d2dcbd52a">describeParameters</a> (<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>)</td></tr>
+<tr class="memdesc:a925a0882ccd4fa586b10981d2dcbd52a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describe supported parameters, bounds, ramp sizes and actual defaults from source declarations.  <br /></td></tr>
+<tr class="separator:a925a0882ccd4fa586b10981d2dcbd52a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Instance-owned procedural pixel buffers with explicit absolute-time playback. </p>
+<dl class="section note"><dt>注解</dt><dd>All calls are synchronous and affine to one owner thread; no callbacks, providers, ECS, wall clock or global RNG. The instance retains no external pointers. Reentrant calls on different instances are safe. Integer RNG matches upstream; floating-point raster boundaries have no bitwise cross-platform guarantee. This is an in-process API, not a persistent format. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8h_source.html">PixelFx.h</a> 第 <a class="el" href="PixelFx_8h_source.html#l00741">741</a> 行定义.</p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a8e5ce95a8bdfcd9603905b5147552c78" name="a8e5ce95a8bdfcd9603905b5147552c78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e5ce95a8bdfcd9603905b5147552c78">&#9670;&#160;</a></span>PixelFx() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::PixelFx::PixelFx </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Allocate an owning effect builder and its fixed-size color/light buffers. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>Known algorithm; invalid enums throw std::invalid_argument. @cost Allocates pixel planes and authored simulation/immutable geometry once per instance, amortized over frames; prepared noise scales with field area and octave count. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00307">307</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Coupling3DStep_8cpp_source.html#l00032">applied</a>, <a class="el" href="PixelFx_8cpp_source.html#l00337">commitConfiguration()</a>, <a class="el" href="ECS_8cpp_source.html#l00049">defaults</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00011">kind</a> , 以及 <a class="el" href="PixelFx_8cpp_source.html#l00322">prepareConfiguration()</a>.</p>
+
+</div>
+</div>
+<a id="a5244a8d885ca02cd2ff0ec4ae9cead14" name="a5244a8d885ca02cd2ff0ec4ae9cead14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5244a8d885ca02cd2ff0ec4ae9cead14">&#9670;&#160;</a></span>~PixelFx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::PixelFx::~PixelFx </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release owned buffers, immutable program reference and mutable playback state. </p>
+
+</div>
+</div>
+<a id="a7d0aecff854f4d96d0b977bf60aa91f6" name="a7d0aecff854f4d96d0b977bf60aa91f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d0aecff854f4d96d0b977bf60aa91f6">&#9670;&#160;</a></span>PixelFx() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::PixelFx::PixelFx </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer ownership; the source is valid only for destruction or assignment. </p>
+
+</div>
+</div>
+<a id="a8b2b507453219dfe5436cbcd91736462" name="a8b2b507453219dfe5436cbcd91736462"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b2b507453219dfe5436cbcd91736462">&#9670;&#160;</a></span>PixelFx() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::PixelFx::PixelFx </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a1995aabc15a0794e2a1efb1b82e00ee0" name="a1995aabc15a0794e2a1efb1b82e00ee0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1995aabc15a0794e2a1efb1b82e00ee0">&#9670;&#160;</a></span>activeTickCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::stylize::PixelFx::activeTickCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query active kernel ticks actually executed; analytic effects return zero. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00376">376</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a359cdf75a954ab64f04ccfe633171611" name="a359cdf75a954ab64f04ccfe633171611"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a359cdf75a954ab64f04ccfe633171611">&#9670;&#160;</a></span>actorVisibility()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize.html#a4b6cfc10e4341460422e934f1f9d099c">PixelFxActorVisibility</a> eve::stylize::PixelFx::actorVisibility </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query whether the source effect permits an external actor layer at its current playback time. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning visibility value; does not imply that the actor snapshot contains pixels. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only; synchronous, no callbacks, allocation, rebuild or timeline mutation. Manual drawActor always paints the original snapshot independently of this composition policy. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00368">368</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelFx_8h_source.html#l00275">eve::stylize::PixelFxInfo::duration</a>, <a class="el" href="PixelFx_8h_source.html#l00276">eve::stylize::PixelFxInfo::loop</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp_source.html#l00018">time</a> , 以及 <a class="el" href="namespaceeve_1_1stylize.html#a4b6cfc10e4341460422e934f1f9d099caec24d78ce33048dc73a2b6b1a0690192">eve::stylize::Visible</a>.</p>
+
+</div>
+</div>
+<a id="a2945e34c6bfff1be392796dc591fac7f" name="a2945e34c6bfff1be392796dc591fac7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2945e34c6bfff1be392796dc591fac7f">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::PixelFx::advance </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>deltaSeconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance injected playback delta; retain sub-tick time and never silently drop elapsed time. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">deltaSeconds</td><td>Finite wall-time delta in [0,60], scaled once by playbackSpeed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or invalid-time diagnostic before mutation; total effect time is at most 1e12. @cost Work scales with elapsed 1/120-second active ticks; normal frames amortize one or two ticks. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only. <a class="el" href="McpInputTools_8cpp.html#a1d39aac66e12dae50a24cd7a9100ef33">done()</a> is advisory; explicitly accepted advances keep updating the kernel after duration or stop. Kernel allocations may throw std::bad_alloc; no rollback is promised for process allocation failure. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00385">385</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="modules_2stylize_2pixelfx_2Runtime_8cpp_source.html#l00037">eve::stylize::pixelfx::advanceTo()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="BigExplosion_8cpp_source.html#l00069">next</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a3ebf2046c93d749d0982df9c61bc7773" name="a3ebf2046c93d749d0982df9c61bc7773"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ebf2046c93d749d0982df9c61bc7773">&#9670;&#160;</a></span>catalogue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &gt; eve::stylize::PixelFx::catalogue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a static immutable catalogue, valid for the process lifetime. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00294">294</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ProjectIndexAutomatic_8cpp_source.html#l00026">factories</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a> , 以及 <a class="el" href="McpInputTools_8cpp_source.html#l00053">result</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFxBindings_8cpp_source.html#l00147">eve::stylize::exposePixelFx()</a> , 以及 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00233">eve::stylize::exposePixelFxAct()</a>.</p>
+
+</div>
+</div>
+<a id="a0bf3d611d86b81497c6e23e0c67bf310" name="a0bf3d611d86b81497c6e23e0c67bf310"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bf3d611d86b81497c6e23e0c67bf310">&#9670;&#160;</a></span>color()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const uint32_t &gt; eve::stylize::PixelFx::color </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow the color plane until the next render/draw, move, assignment or destruction. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00457">457</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a296fcdc81e662a00fd1e6577f4c30818" name="a296fcdc81e662a00fd1e6577f4c30818"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a296fcdc81e662a00fd1e6577f4c30818">&#9670;&#160;</a></span>commitConfiguration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::PixelFx::commitConfiguration </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedConfig.html">PixelFxPreparedConfig</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>prepared</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically publish and consume a prepared candidate of this effect kind. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prepared</td><td>Owning candidate; mismatch/consumed failures preserve it and this instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or structured Rejected diagnostic. Existing pixels remain until <a class="el" href="classeve_1_1stylize_1_1PixelFx.html#ae803417de490de4477255b6786f5a184" title="Replace both planes with the frame at absolute seconds * playbackSpeed.">render()</a>. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Transfers validated ownership without allocation/resampling; releases old simulation storage. </dd>
+<dd>
+Owner-thread only; configuration publication resets playback and stop state. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00337">337</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PixelFx_8h_source.html#l00272">eve::stylize::PixelFxInfo::kind</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFx_8cpp_source.html#l00348">configure()</a> , 以及 <a class="el" href="PixelFx_8cpp_source.html#l00307">PixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="aa7d8de7035caf9d34e5f2cf3e930fe2c" name="aa7d8de7035caf9d34e5f2cf3e930fe2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7d8de7035caf9d34e5f2cf3e930fe2c">&#9670;&#160;</a></span>commitSeek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::PixelFx::commitSeek </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedSeek.html">PixelFxPreparedSeek</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>candidate</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish a same-program seek once; stale/wrong-owner/consumed candidates reject atomically. </p>
+<dl class="section return"><dt>返回</dt><dd>Checked outcome. Old pixels stay valid until <a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a0f7f42ec826de121bb995a581c1ac7d7" title="Render the current owned timeline state; does not advance or seek. @cost Raster work scales with auth...">draw()</a>. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only, no allocation or replay; releases old owned simulation storage. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00408">408</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7a902b0d55fddef6f8d651fe1035b7d4bd">eve::Error</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a> , 以及 <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a53dadb80b067f2e034d5c9b36ee68a4d" name="a53dadb80b067f2e034d5c9b36ee68a4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53dadb80b067f2e034d5c9b36ee68a4d">&#9670;&#160;</a></span>configurationValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::stylize::PixelFx::configurationValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode current active options as an independent versioned configuration <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning envelope; packed palette integers are opaque 0xAABBGGRR. @cost Copies bounded active options and palettes once per introspection call. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only, no callbacks; returned nodes do not borrow instance storage. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ConfigurationCodec_8cpp_source.html">ConfigurationCodec.cpp</a> 第 <a class="el" href="ConfigurationCodec_8cpp_source.html#l00036">36</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a211cee4939d1a414d122c600362db4f1" name="a211cee4939d1a414d122c600362db4f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a211cee4939d1a414d122c600362db4f1">&#9670;&#160;</a></span>configure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::PixelFx::configure </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility facade over prepareConfiguration and commitConfiguration; rejected input throws std::invalid_argument. @cost Performs the same bounded copying/resampling as preparation, once per call. @ownership settings is synchronously borrowed; normalized values are instance-owned. @lifetime Input is required only during this call; no caller references are retained. Only source-declared active fields are validated. Input palettes are opaque and resampled to the declared ramp size; describeParameters(kind) supplies exact active bounds. Rejection preserves configuration, playback and the previous frame. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00348">348</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelFx_8cpp_source.html#l00337">commitConfiguration()</a>, <a class="el" href="Coupling3DStep_8cpp_source.html#l00032">committed</a>, <a class="el" href="PixelFx_8h_source.html#l00272">eve::stylize::PixelFxInfo::kind</a>, <a class="el" href="PixelFx_8cpp_source.html#l00322">prepareConfiguration()</a> , 以及 <a class="el" href="PixelFx_8cpp_source.html#l00320">settings()</a>.</p>
+
+</div>
+</div>
+<a id="a868e8cb59865f278be962e182858aae5" name="a868e8cb59865f278be962e182858aae5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a868e8cb59865f278be962e182858aae5">&#9670;&#160;</a></span>defaults()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> eve::stylize::PixelFx::defaults </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the built-in value settings for a known kind; throws on an invalid enum. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00302">302</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ScriptStructure_8cpp_source.html#l00011">kind</a> , 以及 <a class="el" href="AnimClip_8cpp_source.html#l00932">settings</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ConfigurationCodec_8cpp_source.html#l00037">describeParameters()</a> , 以及 <a class="el" href="ConfigurationCodec_8cpp_source.html#l00097">prepareConfigurationValue()</a>.</p>
+
+</div>
+</div>
+<a id="a925a0882ccd4fa586b10981d2dcbd52a" name="a925a0882ccd4fa586b10981d2dcbd52a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a925a0882ccd4fa586b10981d2dcbd52a">&#9670;&#160;</a></span>describeParameters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::stylize::PixelFx::describeParameters </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Describe supported parameters, bounds, ramp sizes and actual defaults from source declarations. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning eve.pixelfx.parameters version 1 <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>, or NotFound for an unknown kind. @cost Copies parameter/default metadata once per introspection call; retain outside frame loops. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread affine; no callbacks or retained references. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ConfigurationCodec_8cpp_source.html">ConfigurationCodec.cpp</a> 第 <a class="el" href="ConfigurationCodec_8cpp_source.html#l00037">37</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Actor_8cpp_source.html#l00103">eve::stylize::pixelfx::actorConstraints()</a>, <a class="el" href="Value_8cpp_source.html#l00128">eve::Value::array()</a>, <a class="el" href="PhysicsBakeGraphics_8cpp_source.html#l00111">bindings</a>, <a class="el" href="Options_8cpp_source.html#l00096">eve::stylize::pixelfx::commonOptions()</a>, <a class="el" href="ECS_8cpp_source.html#l00049">defaults</a>, <a class="el" href="PixelFx_8cpp_source.html#l00302">defaults()</a>, <a class="el" href="AssetCommand_8cpp_source.html#l00171">descriptor</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp_source.html#l00331">found</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00011">kind</a>, <a class="el" href="Value_8cpp_source.html#l00129">eve::Value::object()</a>, <a class="el" href="RPGBalance_8cpp_source.html#l00119">parameter</a>, <a class="el" href="PathSceneCapture_8cpp_source.html#l00019">parameters</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp_source.html#l00304">point</a>, <a class="el" href="Options_8cpp_source.html#l00103">eve::stylize::pixelfx::readOption()</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp_source.html#l00016">type</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00016">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFxBindings_8cpp_source.html#l00147">eve::stylize::exposePixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="a5cdeeffa4848e2a4a3e182806702e999" name="a5cdeeffa4848e2a4a3e182806702e999"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cdeeffa4848e2a4a3e182806702e999">&#9670;&#160;</a></span>done()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::PixelFx::done </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query one-shot duration expiry or completed stop fade; this advisory query never disables rendering. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00378">378</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelFx_8h_source.html#l00275">eve::stylize::PixelFxInfo::duration</a> , 以及 <a class="el" href="PixelFx_8h_source.html#l00276">eve::stylize::PixelFxInfo::loop</a>.</p>
+
+</div>
+</div>
+<a id="a0f7f42ec826de121bb995a581c1ac7d7" name="a0f7f42ec826de121bb995a581c1ac7d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f7f42ec826de121bb995a581c1ac7d7">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::PixelFx::draw </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Render the current owned timeline state; does not advance or seek. @cost Raster work scales with authored elements and logical area per draw; planes are retained. Volume effects may allocate frame-local Float32 scratch proportional to logical area. </p>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only; no callbacks. A duration-complete effect may retain source tail pixels; only a completed stop fade forces transparency. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00436">436</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a130c5b3473c57faa76e2a1c54e26f88e">eve::stylize::Both</a> , 以及 <a class="el" href="PixelFx_8cpp_source.html#l00440">drawLayer()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFx_8cpp_source.html#l00447">render()</a>.</p>
+
+</div>
+</div>
+<a id="a0b8b2d1bff37f357dab155794eaf1275" name="a0b8b2d1bff37f357dab155794eaf1275"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b8b2d1bff37f357dab155794eaf1275">&#9670;&#160;</a></span>drawActor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::PixelFx::drawActor </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw the prepared actor's original pixels into an effect-sized caller-owned plane. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>Borrowed writable color pixels, exactly width*height; no reference is retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Failure leaves target unchanged; success clears and fills the plane without changing playback. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread affine; no callbacks. Body drawing is separate from the effect color/light planes. @cost Linear in the bounded actor and output pixel counts per explicit body refresh. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00354">354</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp_source.html#l00040">a</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::height</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="ImageData_8cpp_source.html#l00691">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp_source.html#l00150">py</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp_source.html#l00151">target</a>, <a class="el" href="Grass_8cpp_source.html#l00233">u</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::width</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="a6385f8c8ff3c28283f24231517602077" name="a6385f8c8ff3c28283f24231517602077"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6385f8c8ff3c28283f24231517602077">&#9670;&#160;</a></span>drawLayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::PixelFx::drawLayer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384">PixelFxLayer</a>&#160;</td>
+          <td class="paramname"><em>layer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace owned planes with the selected layer at the current playback time. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">layer</td><td>Back, Front or Both; invalid values preserve both planes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Checked layer validation and drawing status. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread affine; synchronous, with no retained painter or callbacks. Existing plane borrows remain valid until owner mutation/destruction, but their contents are replaced on success. @cost Runs selected authored raster passes per frame, reusing output planes; effect-local scratch costs follow <a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a0f7f42ec826de121bb995a581c1ac7d7" title="Render the current owned timeline state; does not advance or seek. @cost Raster work scales with auth...">draw()</a>. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00440">440</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a0557fa923dcee4d0f86b1409f5c2167f">eve::stylize::Back</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a130c5b3473c57faa76e2a1c54e26f88e">eve::stylize::Both</a>, <a class="el" href="PixelFx_8cpp_source.html#l00419">drawToCanvas()</a>, <a class="el" href="Result_8h_source.html#l00196">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a5835bab1ade0060909e31a06af2e2cde">eve::stylize::Front</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::height</a>, <a class="el" href="Pathfinder_8cpp_source.html#l00151">layer</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="Grass_8cpp_source.html#l00233">u</a> , 以及 <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::width</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFx_8cpp_source.html#l00436">draw()</a>.</p>
+
+</div>
+</div>
+<a id="a7e6964d62504aa3e94aa00195990c00e" name="a7e6964d62504aa3e94aa00195990c00e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e6964d62504aa3e94aa00195990c00e">&#9670;&#160;</a></span>drawToCanvas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::PixelFx::drawToCanvas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a>&#160;</td>
+          <td class="paramname"><em>canvas</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384">PixelFxLayer</a>&#160;</td>
+          <td class="paramname"><em>layer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a>&#160;</td>
+          <td class="paramname"><em>placement</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw selected passes onto an existing caller-owned canvas without clearing it. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">canvas</td><td>Borrowed, disjoint color/light planes of exactly width*height; dimensions 1..4096, origins within -4096..4096. No target references survive this synchronous call. </td></tr>
+    <tr><td class="paramname">layer</td><td>Explicit back/front/both selection; both uses source back-before-front order. </td></tr>
+    <tr><td class="paramname">placement</td><td>Finite x/y within -4096..4096 and angle within -64*pi..64*pi; no state is retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Invalid arguments leave canvas unchanged. Success does not advance time or replace retained planes. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Owner-thread only; no callbacks. A completed stop fade leaves the target unchanged; duration expiry alone does not suppress source pixels. @cost Runs authored raster passes and touches clipped logical pixels per explicit draw; uses prepared simulation state and may allocate authored temporary particle records. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00419">419</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a0557fa923dcee4d0f86b1409f5c2167f">eve::stylize::Back</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html#a7215155f3bdf76420fab9f204fd40154a0557fa923dcee4d0f86b1409f5c2167f">eve::stylize::pixelfx::Paint::Back</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00017">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="PixelFx_8h_source.html#l00286">eve::stylize::PixelFxCanvas::color</a>, <a class="el" href="modules_2stylize_2pixelfx_2Runtime_8cpp_source.html#l00073">eve::stylize::pixelfx::drawProgramLayer()</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a5835bab1ade0060909e31a06af2e2cde">eve::stylize::Front</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html#a7215155f3bdf76420fab9f204fd40154a5835bab1ade0060909e31a06af2e2cde">eve::stylize::pixelfx::Paint::Front</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::height</a>, <a class="el" href="PixelFx_8h_source.html#l00285">eve::stylize::PixelFxCanvas::height</a>, <a class="el" href="PixelFx_8cpp_source.html#l00374">info()</a>, <a class="el" href="Pathfinder_8cpp_source.html#l00151">layer</a>, <a class="el" href="PixelFx_8h_source.html#l00286">eve::stylize::PixelFxCanvas::light</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="PixelFx_8h_source.html#l00285">eve::stylize::PixelFxCanvas::originX</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="PixelFx_8h_source.html#l00285">eve::stylize::PixelFxCanvas::originY</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="OceanRenderBindings_8cpp_source.html#l00042">placement</a>, <a class="el" href="Result_8h_source.html#l00185">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="modules_2stylize_2pixelfx_2Runtime_8cpp_source.html#l00053">eve::stylize::pixelfx::validateCanvas()</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::width</a> , 以及 <a class="el" href="PixelFx_8h_source.html#l00285">eve::stylize::PixelFxCanvas::width</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFx_8cpp_source.html#l00440">drawLayer()</a>.</p>
+
+</div>
+</div>
+<a id="a8fe5a8f2667eb3c70cbf091592298514" name="a8fe5a8f2667eb3c70cbf091592298514"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fe5a8f2667eb3c70cbf091592298514">&#9670;&#160;</a></span>effectTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFx::effectTime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query unwrapped effect time, including retained sub-tick elapsed time. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00377">377</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a49250a0b4a79d6f733ce2c18fd02a237" name="a49250a0b4a79d6f733ce2c18fd02a237"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49250a0b4a79d6f733ce2c18fd02a237">&#9670;&#160;</a></span>info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> eve::stylize::PixelFx::info </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return metadata by value; id refers to a static literal. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00374">374</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFx_8cpp_source.html#l00419">drawToCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="aa0f14bea3702abb973db6190bf02d147" name="aa0f14bea3702abb973db6190bf02d147"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0f14bea3702abb973db6190bf02d147">&#9670;&#160;</a></span>isSimulated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::PixelFx::isSimulated </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether this effect owns a fixed-tick simulation kernel. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00375">375</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Descriptor_8h_source.html#l00085">eve::stylize::pixelfx::Descriptor::create</a> , 以及 <a class="el" href="Descriptor_8h_source.html#l00100">eve::stylize::pixelfx::Descriptor::prepareSimulation</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFx_8cpp_source.html#l00397">prepareSeek()</a> , 以及 <a class="el" href="PixelFx_8cpp_source.html#l00447">render()</a>.</p>
+
+</div>
+</div>
+<a id="af5a40bcdc3ba19c12ed92ec15dbb95d9" name="af5a40bcdc3ba19c12ed92ec15dbb95d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5a40bcdc3ba19c12ed92ec15dbb95d9">&#9670;&#160;</a></span>light()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const uint32_t &gt; eve::stylize::PixelFx::light </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow saturated additive RGB (alpha 255 on lit pixels), with the same lifetime as <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color()</a>. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00458">458</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a460d19ed67a16529813f05eb1f763caa" name="a460d19ed67a16529813f05eb1f763caa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a460d19ed67a16529813f05eb1f763caa">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp; eve::stylize::PixelFx::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa5cde34a2de0a814107ed6b878393166" name="aa5cde34a2de0a814107ed6b878393166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5cde34a2de0a814107ed6b878393166">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp; eve::stylize::PixelFx::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html">PixelFx</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release this state and transfer ownership from the source. </p>
+
+</div>
+</div>
+<a id="af02d13bb7f1eb756664a5efe4fafabdb" name="af02d13bb7f1eb756664a5efe4fafabdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af02d13bb7f1eb756664a5efe4fafabdb">&#9670;&#160;</a></span>prepareConfiguration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedConfig.html">PixelFxPreparedConfig</a> &gt; eve::stylize::PixelFx::prepareConfiguration </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy, validate and normalize an owning candidate without changing an instance. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>Known effect kind; unknown kinds return NotFound. </td></tr>
+    <tr><td class="paramname">settings</td><td>Synchronously borrowed input, copied before return. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Move-only candidate or structured field diagnostic; no partial mutation. @cost Copies/resamples bounded ramps and builds authored state and immutable geometry/maps once per preparation, amortized over frames and seeks; noise fields scale with area and octaves, while ranked layouts/fields additionally sort bounded keys. Screen-sized preparation can dominate a draw; reuse its immutable program across frames and seeks. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread affine; no callbacks. Allocation failure may throw std::bad_alloc. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00322">322</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="AssetCommand_8cpp_source.html#l00171">descriptor</a>, <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7a902b0d55fddef6f8d651fe1035b7d4bd">eve::Error</a>, <a class="el" href="ProjectIndexAutomatic_8cpp_source.html#l00026">factories</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00011">kind</a>, <a class="el" href="Options_8cpp_source.html#l00207">eve::stylize::pixelfx::normalizeOptions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a> , 以及 <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFx_8cpp_source.html#l00348">configure()</a>, <a class="el" href="PixelFx_8cpp_source.html#l00307">PixelFx()</a> , 以及 <a class="el" href="ConfigurationCodec_8cpp_source.html#l00097">prepareConfigurationValue()</a>.</p>
+
+</div>
+</div>
+<a id="a3bef98eb03636aca0768e294fa6e72dc" name="a3bef98eb03636aca0768e294fa6e72dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bef98eb03636aca0768e294fa6e72dc">&#9670;&#160;</a></span>prepareConfigurationValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedConfig.html">PixelFxPreparedConfig</a> &gt; eve::stylize::PixelFx::prepareConfigurationValue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>configuration</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare a schema-versioned configuration <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> through the same typed validator. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>Target kind; the envelope effect id must match. </td></tr>
+    <tr><td class="paramname">configuration</td><td>Borrowed owning <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>; no nodes are retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Validated owning candidate or path-aware diagnostic. Unknown fields/versions reject. @cost Decodes bounded fields, resamples ramps and prepares authored state/immutable maps once per preparation. Screen-sized maps can dominate a draw; reuse them outside frame loops across frames and seeks. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread affine; no callbacks. Schema eve.pixelfx.configuration version 1. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="ConfigurationCodec_8cpp_source.html">ConfigurationCodec.cpp</a> 第 <a class="el" href="ConfigurationCodec_8cpp_source.html#l00097">97</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ParticlesCapabilities_8cpp_source.html#l00171">binding</a>, <a class="el" href="Options_8cpp_source.html#l00096">eve::stylize::pixelfx::commonOptions()</a>, <a class="el" href="Plugin_8cpp_source.html#l00018">configuration</a>, <a class="el" href="PixelFx_8cpp_source.html#l00302">defaults()</a>, <a class="el" href="AssetCommand_8cpp_source.html#l00171">descriptor</a>, <a class="el" href="ParticlesAttackVfx_8cpp_source.html#l00142">effect</a>, <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7a902b0d55fddef6f8d651fe1035b7d4bd">eve::Error</a>, <a class="el" href="RpgDialect_8cpp_source.html#l00331">found</a>, <a class="el" href="ECS_8cpp_source.html#l00155">key</a>, <a class="el" href="ScriptStructure_8cpp_source.html#l00011">kind</a>, <a class="el" href="SquirrelBinding_8cpp_source.html#l00091">options</a>, <a class="el" href="PixelFx_8cpp_source.html#l00322">prepareConfiguration()</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00041">R</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00119">root</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00016">value</a>, <a class="el" href="PluginProject_8cpp_source.html#l00396">version</a> , 以及 <a class="el" href="Options_8cpp_source.html#l00126">eve::stylize::pixelfx::writeOption()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFxBindings_8cpp_source.html#l00147">eve::stylize::exposePixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="a31c46d6509fdb7b147b83dd8c2fb6aee" name="a31c46d6509fdb7b147b83dd8c2fb6aee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31c46d6509fdb7b147b83dd8c2fb6aee">&#9670;&#160;</a></span>prepareSeek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedSeek.html">PixelFxPreparedSeek</a> &gt; eve::stylize::PixelFx::prepareSeek </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>effectSeconds</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reconstruct an uninterrupted timeline in an independent owning candidate. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">effectSeconds</td><td>Absolute effect time in [0,1e12], independent of playbackSpeed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Candidate or diagnostic; active replay above one million ticks rejects before work. @cost Shares prepared immutable maps/patterns; analytic playback allocation is constant; simulations replay elapsed fixed ticks once per explicit seek preparation. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Does not mutate the owner or retain temporary data; clears previous stop state. Owner-thread affine; no callbacks. Allocation failure may throw std::bad_alloc. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00397">397</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="modules_2stylize_2pixelfx_2Runtime_8cpp_source.html#l00037">eve::stylize::pixelfx::advanceTo()</a>, <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7a902b0d55fddef6f8d651fe1035b7d4bd">eve::Error</a>, <a class="el" href="modules_2stylize_2pixelfx_2Runtime_8cpp_source.html#l00033">eve::stylize::pixelfx::fixedTicks()</a>, <a class="el" href="PixelFx_8cpp_source.html#l00375">isSimulated()</a>, <a class="el" href="modules_2stylize_2pixelfx_2Runtime_8cpp_source.html#l00024">eve::stylize::pixelfx::makePlayback()</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00041">R</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+</div>
+</div>
+<a id="ae803417de490de4477255b6786f5a184" name="ae803417de490de4477255b6786f5a184"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae803417de490de4477255b6786f5a184">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::PixelFx::render </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace both planes with the frame at absolute seconds * playbackSpeed. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">seconds</td><td>Finite seconds in [0,1e12], with scaled effect time also at most 1e12; invalid input throws before mutation. Analytic effects only; simulations reject this compatibility call before mutation. Loops wrap; analytic one-shots clamp evaluation to their declared duration. Simulations use advance/draw or prepared seek. @cost Raster work grows with logical pixel area and authored element count per frame; pixel buffers are retained; authored fire passes may allocate temporary particle records. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00447">447</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelFx_8cpp_source.html#l00436">draw()</a>, <a class="el" href="PixelFx_8cpp_source.html#l00375">isSimulated()</a> , 以及 <a class="el" href="ActionTimelinePayloadEditor_8cpp_source.html#l00018">time</a>.</p>
+
+</div>
+</div>
+<a id="a585763a32cf5ba9d99a0492bba66f95b" name="a585763a32cf5ba9d99a0492bba66f95b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a585763a32cf5ba9d99a0492bba66f95b">&#9670;&#160;</a></span>settings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> eve::stylize::PixelFx::settings </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return an independent owning settings copy. @cost Copies material ramps and actor entries once per introspection call; retain outside frame loops. </p>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00320">320</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="PixelFx_8cpp_source.html#l00320">settings()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PixelFx_8cpp_source.html#l00348">configure()</a> , 以及 <a class="el" href="PixelFx_8cpp_source.html#l00320">settings()</a>.</p>
+
+</div>
+</div>
+<a id="ae45a61db49edca1ab0b383a4ab53718c" name="ae45a61db49edca1ab0b383a4ab53718c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae45a61db49edca1ab0b383a4ab53718c">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::PixelFx::stop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start the upstream 0.3-second fade once; repeated calls do not restart it. </p>
+<dl class="section note"><dt>注解</dt><dd>Draw dispatch remains active: source chain children replace their own fade, and source unlight operations may clear existing light even after the parent fade completes. <a class="el" href="McpInputTools_8cpp.html#a1d39aac66e12dae50a24cd7a9100ef33">done()</a> is advisory. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a> 第 <a class="el" href="PixelFx_8cpp_source.html#l00382">382</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/stylize/<a class="el" href="PixelFx_8h_source.html">PixelFx.h</a></li>
+<li>src/modules/stylize/<a class="el" href="PixelFx_8cpp_source.html">PixelFx.cpp</a></li>
+<li>src/modules/stylize/pixelfx/<a class="el" href="ConfigurationCodec_8cpp_source.html">ConfigurationCodec.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

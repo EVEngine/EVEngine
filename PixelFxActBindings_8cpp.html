@@ -1,0 +1,421 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/PixelFxActBindings.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">PixelFxActBindings.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;functional&gt;</code><br />
+<code>#include &lt;simplesquirrel/simplesquirrel.hpp&gt;</code><br />
+<code>#include &quot;<a class="el" href="BorrowedRef_8h_source.html">common/BorrowedRef.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Exception_8h_source.html">common/Exception.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SquirrelBinding_8h_source.html">common/SquirrelBinding.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SquirrelOwnership_8h_source.html">common/SquirrelOwnership.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ImageData_8h_source.html">image/ImageData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ActRuntime_8h_source.html">stylize/pixelfx/ActRuntime.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PixelFxBindings_8h_source.html">stylize/pixelfx/PixelFxBindings.h</a>&quot;</code><br />
+</div>
+<p><a href="PixelFxActBindings_8cpp_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a3ac72df64c221c429f7ec2094ea4cc73" id="r_a3ac72df64c221c429f7ec2094ea4cc73"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html#a3ac72df64c221c429f7ec2094ea4cc73">eve::stylize::exposePixelFxAct</a> (ssq::Table &amp;table)</td></tr>
+<tr class="memdesc:a3ac72df64c221c429f7ec2094ea4cc73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register owned source Act/session/frame adapters in the caller-owned VM table.  <br /></td></tr>
+<tr class="separator:a3ac72df64c221c429f7ec2094ea4cc73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a29ca0ce6c86b4f1dd197540939cca0bc" name="a29ca0ce6c86b4f1dd197540939cca0bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29ca0ce6c86b4f1dd197540939cca0bc">&#9670;&#160;</a></span>color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; color</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00021">21</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a937a83391d5fc765754fe0ee9a16447b" name="a937a83391d5fc765754fe0ee9a16447b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a937a83391d5fc765754fe0ee9a16447b">&#9670;&#160;</a></span>frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ActPreparedFrame frame</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00019">19</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad12fc34ce789bce6c8a05d8a17138534" name="ad12fc34ce789bce6c8a05d8a17138534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad12fc34ce789bce6c8a05d8a17138534">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int height</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa5a8010e85ed953ea489237d8a4db3f0" name="aa5a8010e85ed953ea489237d8a4db3f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5a8010e85ed953ea489237d8a4db3f0">&#9670;&#160;</a></span>imageHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int imageHeight</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af878043badf8ef359eafecb1c1bd86de" name="af878043badf8ef359eafecb1c1bd86de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af878043badf8ef359eafecb1c1bd86de">&#9670;&#160;</a></span>imageWidth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int imageWidth</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab36d5e61930fa9082c6adc3580db5cf3" name="ab36d5e61930fa9082c6adc3580db5cf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab36d5e61930fa9082c6adc3580db5cf3">&#9670;&#160;</a></span>light</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; light</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00021">21</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa447eadf0dd03b572890e7574ceee6b5" name="aa447eadf0dd03b572890e7574ceee6b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa447eadf0dd03b572890e7574ceee6b5">&#9670;&#160;</a></span>originX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int originX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="TerrainMultiTile_8cpp_source.html#l00394">eve::procgen::TerrainMultiTileWorkspace::addTile()</a>, <a class="el" href="TerrainObjectPlacement_8cpp_source.html#l00641">eve::procgen::TerrainMultiObjectWorkspace::addTile()</a>, <a class="el" href="TerrainTreePlacement_8cpp_source.html#l00466">eve::procgen::TerrainMultiTreeWorkspace::addTile()</a>, <a class="el" href="TerrainDetailLayer_8cpp_source.html#l00271">eve::procgen::TerrainMultiDetailWorkspace::addTile()</a>, <a class="el" href="TerrainSplatmap_8cpp_source.html#l00387">eve::procgen::TerrainMultiSplatWorkspace::addTile()</a>, <a class="el" href="GpuAgentsDocument_8cpp_source.html#l00348">eve::gpuagents_editing::GpuAgentsRuntimeApplier::apply()</a>, <a class="el" href="ModelNormals_8cpp_source.html#l00179">eve::model3d::ModelData::applyVertexNormalsFrom()</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00457">eve::procgen::bakeGtsDetailSurface()</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00363">eve::procgen::bakeGtsMacroVariationAlbedo()</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00519">eve::procgen::bakeGtsWeatherAlbedo()</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00575">eve::procgen::bakeGtsWeatherPbr()</a>, <a class="el" href="Sensing_8cpp_source.html#l00891">eve::sensing::SensingWorld::box()</a>, <a class="el" href="BuildingFx_8cpp_source.html#l00169">eve::buildingfx::BuildingFx::buildEdgeCurveMesh()</a>, <a class="el" href="Procgen_8cpp_source.html#l01628">eve::procgen::Procgen::buildTerrainChunk()</a>, <a class="el" href="TerrainSurface_8cpp_source.html#l00720">eve::procgen::TerrainStreamingCache::buildWindow()</a>, <a class="el" href="GpuAgentSimulation_8cpp_source.html#l00279">eve::gpuagents::GpuAgents::captureSurface()</a>, <a class="el" href="Cloth3D_8cpp_source.html#l00219">eve::physics::Cloth3D::Cloth3D()</a>, <a class="el" href="Procgen_8cpp_source.html#l01316">eve::procgen::Procgen::configureGtsTerrainTileLods()</a>, <a class="el" href="RTS_8cpp_source.html#l02026">eve::rts::RTS::configureScriptWorld()</a>, <a class="el" href="SoftBody3D_8cpp_source.html#l00041">eve::physics::SoftBody3D::create()</a>, <a class="el" href="GeometryCollectionInstance_8cpp_source.html#l00040">eve::physics::GeometryCollectionInstance::create()</a>, <a class="el" href="Destruction_8cpp_source.html#l00038">eve::physics::Destruction::createInstance()</a>, <a class="el" href="Destruction_8cpp_source.html#l00076">eve::physics::Destruction::createInstanceScript()</a>, <a class="el" href="VoxelRectDecode_8h_source.html#l00023">eve::voxel::decodePackedRect()</a>, <a class="el" href="DistanceField3D_8cpp_source.html#l00023">eve::physics::DistanceField3D::DistanceField3D()</a>, <a class="el" href="Graphics3D_8cpp_source.html#l00548">eve::graphics::vulkan::Graphics::drawVoxelFaceInstances()</a>, <a class="el" href="GraphicsVoxel_8cpp_source.html#l00104">eve::graphics::webgpu::Graphics::drawVoxelFaceInstances()</a>, <a class="el" href="ProcgenPointSetApi_8cpp_source.html#l00326">eve::procgen::Procgen::excludeGridMaskHandle()</a>, <a class="el" href="PointSet_8cpp_source.html#l00686">eve::procgen::excludePointsByGridMask()</a>, <a class="el" href="PcgRuntimeStamper_8cpp_source.html#l00055">eve::procgen::PcgRuntimeStamper::execute()</a>, <a class="el" href="Sensing_8cpp_source.html#l00902">eve::sensing::SensingWorld::executePreset()</a>, <a class="el" href="PixelFxBindings_8cpp_source.html#l00147">eve::stylize::exposePixelFx()</a>, <a class="el" href="PixelWorldPhysics_8cpp_source.html#l00118">eve::pixelworld_physics::extractTerrainContours()</a>, <a class="el" href="RTSTerrainTraceInternal_8h_source.html#l00014">eve::rts::terrain_internal::firstTerrainImpact()</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00304">eve::procgen::generateGtsGlobalBlendDistance()</a>, <a class="el" href="Procgen_8cpp_source.html#l01723">eve::procgen::Procgen::generateTerrainLakeMesh()</a>, <a class="el" href="Procgen_8cpp_source.html#l01685">eve::procgen::Procgen::generateTerrainRiverMesh()</a>, <a class="el" href="Procgen_8cpp_source.html#l01693">eve::procgen::Procgen::generateTerrainRiverMeshAdvanced()</a>, <a class="el" href="ClothModel_8cpp_source.html#l00207">eve::physics::ClothModel::grid()</a>, <a class="el" href="SpatialData_8cpp_source.html#l00200">eve::procgen::SpatialData::heightfield()</a>, <a class="el" href="Procgen_8cpp_source.html#l00176">eve::procgen::Procgen::heightfieldDataHandle()</a>, <a class="el" href="Pathfinder_8cpp_source.html#l00625">eve::map::Pathfinder::keepsPathOpenFootprint()</a>, <a class="el" href="ArchSpaceTarget_8cpp_source.html#l00489">eve::archspace_editing::ArchSpaceDocumentTarget::makeCreateRectRoom()</a>, <a class="el" href="MeshDeformationSession_8cpp_source.html#l00698">eve::procgen::MeshDeformationSession::manipulateSelectedVerticesResult()</a>, <a class="el" href="ClothModule_8cpp_source.html#l00023">eve::cloth::Cloth::newCloth()</a>, <a class="el" href="ClothModule_8cpp_source.html#l00027">eve::cloth::Cloth::newCloth3D()</a>, <a class="el" href="ClothModule_8cpp_source.html#l00036">eve::cloth::Cloth::newClothGPU()</a>, <a class="el" href="Physics_8cpp_source.html#l00053">eve::physics::Physics::newDistanceField3D()</a>, <a class="el" href="Decision_8cpp_source.html#l00219">eve::npc_ai::DecisionContext::newGrid()</a>, <a class="el" href="PixelWorldGraphics_8cpp_source.html#l00214">eve::pixelworld_graphics::PixelWorldGraphics::newRenderer()</a>, <a class="el" href="Physics_8cpp_source.html#l00058">eve::physics::Physics::newSoftBody3D()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a90d0980a1d33103945d0ed83ae40c27d">eve::sensing::SensingWorld::operator=()</a>, <a class="el" href="MeshVertexAxisGizmo_8cpp_source.html#l00033">eve::procgen_editing::MeshVertexAxisGizmoBuilder::pickAxisResult()</a>, <a class="el" href="PointSetHeightmapAdapter_8cpp_source.html#l00008">eve::procgen::projectPointsToHeightmap()</a>, <a class="el" href="ProcgenPointSetApi_8cpp_source.html#l00145">eve::procgen::Procgen::projectToHeightmapHandle()</a>, <a class="el" href="Map_8cpp_source.html#l00127">eve::map::Map::publishCollision()</a>, <a class="el" href="SensingEnvironment_8cpp_source.html#l00049">eve::sensing::SensingWorld::queryPositions()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00695">eve::pixelworld::PixelWorld::rasterizeFragment()</a>, <a class="el" href="CrowdField_8cpp_source.html#l00033">eve::crowd::CrowdField::resize()</a>, <a class="el" href="Crowd_8cpp_source.html#l00048">eve::crowd::Crowd::resizeField()</a>, <a class="el" href="PlacementSystem_8cpp_source.html#l00187">eve::building::PlacementSystem::sampleSurfacePatch()</a>, <a class="el" href="Procgen_8cpp_source.html#l01653">eve::procgen::Procgen::selectTerrainLod()</a>, <a class="el" href="SpriteAnim_8cpp_source.html#l00478">eve::animation::SpriteSheet::setGrid()</a>, <a class="el" href="PixelWorldPhysics_8cpp_source.html#l00458">eve::pixelworld_physics::PixelFragmentBody::settleIfSleeping()</a>, <a class="el" href="SpatialData_8cpp_source.html#l00226">eve::procgen::SpatialData::textureMask()</a> , 以及 <a class="el" href="Procgen_8cpp_source.html#l00189">eve::procgen::Procgen::textureMaskDataHandle()</a>.</p>
+
+</div>
+</div>
+<a id="a503a8de08ba4029f70f68623d89f25db" name="a503a8de08ba4029f70f68623d89f25db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a503a8de08ba4029f70f68623d89f25db">&#9670;&#160;</a></span>originY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int originY</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ModelNormals_8cpp_source.html#l00179">eve::model3d::ModelData::applyVertexNormalsFrom()</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00393">eve::procgen::bakeGtsGeologicalSurface()</a>, <a class="el" href="Sensing_8cpp_source.html#l00891">eve::sensing::SensingWorld::box()</a>, <a class="el" href="BuildingFx_8cpp_source.html#l00169">eve::buildingfx::BuildingFx::buildEdgeCurveMesh()</a>, <a class="el" href="Procgen_8cpp_source.html#l01628">eve::procgen::Procgen::buildTerrainChunk()</a>, <a class="el" href="TerrainSurface_8cpp_source.html#l00720">eve::procgen::TerrainStreamingCache::buildWindow()</a>, <a class="el" href="GpuAgentSimulation_8cpp_source.html#l00279">eve::gpuagents::GpuAgents::captureSurface()</a>, <a class="el" href="Cloth3D_8cpp_source.html#l00219">eve::physics::Cloth3D::Cloth3D()</a>, <a class="el" href="Procgen_8cpp_source.html#l01316">eve::procgen::Procgen::configureGtsTerrainTileLods()</a>, <a class="el" href="RTS_8cpp_source.html#l02026">eve::rts::RTS::configureScriptWorld()</a>, <a class="el" href="SoftBody3D_8cpp_source.html#l00041">eve::physics::SoftBody3D::create()</a>, <a class="el" href="GeometryCollectionInstance_8cpp_source.html#l00040">eve::physics::GeometryCollectionInstance::create()</a>, <a class="el" href="Destruction_8cpp_source.html#l00038">eve::physics::Destruction::createInstance()</a>, <a class="el" href="Destruction_8cpp_source.html#l00076">eve::physics::Destruction::createInstanceScript()</a>, <a class="el" href="VoxelRectDecode_8h_source.html#l00023">eve::voxel::decodePackedRect()</a>, <a class="el" href="DistanceField3D_8cpp_source.html#l00023">eve::physics::DistanceField3D::DistanceField3D()</a>, <a class="el" href="Graphics3D_8cpp_source.html#l00548">eve::graphics::vulkan::Graphics::drawVoxelFaceInstances()</a>, <a class="el" href="GraphicsVoxel_8cpp_source.html#l00104">eve::graphics::webgpu::Graphics::drawVoxelFaceInstances()</a>, <a class="el" href="Sensing_8cpp_source.html#l00902">eve::sensing::SensingWorld::executePreset()</a>, <a class="el" href="PixelFxBindings_8cpp_source.html#l00147">eve::stylize::exposePixelFx()</a>, <a class="el" href="PixelWorldPhysics_8cpp_source.html#l00118">eve::pixelworld_physics::extractTerrainContours()</a>, <a class="el" href="RTSTerrainTraceInternal_8h_source.html#l00014">eve::rts::terrain_internal::firstTerrainImpact()</a>, <a class="el" href="PcgBiomeController_8cpp_source.html#l00066">eve::procgen::PcgBiomeController::fitToTerrain()</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00304">eve::procgen::generateGtsGlobalBlendDistance()</a>, <a class="el" href="Procgen_8cpp_source.html#l01723">eve::procgen::Procgen::generateTerrainLakeMesh()</a>, <a class="el" href="Procgen_8cpp_source.html#l01685">eve::procgen::Procgen::generateTerrainRiverMesh()</a>, <a class="el" href="Procgen_8cpp_source.html#l01693">eve::procgen::Procgen::generateTerrainRiverMeshAdvanced()</a>, <a class="el" href="ClothModel_8cpp_source.html#l00207">eve::physics::ClothModel::grid()</a>, <a class="el" href="Pathfinder_8cpp_source.html#l00625">eve::map::Pathfinder::keepsPathOpenFootprint()</a>, <a class="el" href="MeshDeformationSession_8cpp_source.html#l00698">eve::procgen::MeshDeformationSession::manipulateSelectedVerticesResult()</a>, <a class="el" href="ClothModule_8cpp_source.html#l00023">eve::cloth::Cloth::newCloth()</a>, <a class="el" href="ClothModule_8cpp_source.html#l00027">eve::cloth::Cloth::newCloth3D()</a>, <a class="el" href="ClothModule_8cpp_source.html#l00036">eve::cloth::Cloth::newClothGPU()</a>, <a class="el" href="Physics_8cpp_source.html#l00053">eve::physics::Physics::newDistanceField3D()</a>, <a class="el" href="Decision_8cpp_source.html#l00219">eve::npc_ai::DecisionContext::newGrid()</a>, <a class="el" href="PixelWorldGraphics_8cpp_source.html#l00214">eve::pixelworld_graphics::PixelWorldGraphics::newRenderer()</a>, <a class="el" href="Physics_8cpp_source.html#l00058">eve::physics::Physics::newSoftBody3D()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a90d0980a1d33103945d0ed83ae40c27d">eve::sensing::SensingWorld::operator=()</a>, <a class="el" href="MeshVertexAxisGizmo_8cpp_source.html#l00033">eve::procgen_editing::MeshVertexAxisGizmoBuilder::pickAxisResult()</a>, <a class="el" href="Map_8cpp_source.html#l00127">eve::map::Map::publishCollision()</a>, <a class="el" href="SensingEnvironment_8cpp_source.html#l00049">eve::sensing::SensingWorld::queryPositions()</a>, <a class="el" href="PixelWorld_8cpp_source.html#l00695">eve::pixelworld::PixelWorld::rasterizeFragment()</a>, <a class="el" href="CrowdField_8cpp_source.html#l00033">eve::crowd::CrowdField::resize()</a>, <a class="el" href="Crowd_8cpp_source.html#l00048">eve::crowd::Crowd::resizeField()</a>, <a class="el" href="PlacementSystem_8cpp_source.html#l00187">eve::building::PlacementSystem::sampleSurfacePatch()</a>, <a class="el" href="Procgen_8cpp_source.html#l01653">eve::procgen::Procgen::selectTerrainLod()</a>, <a class="el" href="SpriteAnim_8cpp_source.html#l00478">eve::animation::SpriteSheet::setGrid()</a> , 以及 <a class="el" href="PixelWorldPhysics_8cpp_source.html#l00458">eve::pixelworld_physics::PixelFragmentBody::settleIfSleeping()</a>.</p>
+
+</div>
+</div>
+<a id="a3913bdacdb94004a5d2f2f5bc3d64451" name="a3913bdacdb94004a5d2f2f5bc3d64451"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3913bdacdb94004a5d2f2f5bc3d64451">&#9670;&#160;</a></span>session</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;ActRenderSession&gt; session = std::make_shared&lt;ActRenderSession&gt;()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CardControl_8cpp_source.html#l00346">eve::card::CardControl::advanceGameplay()</a>, <a class="el" href="ClimbingControl_8cpp_source.html#l00220">eve::climbing::ClimbingControl::advanceGameplay()</a>, <a class="el" href="DialogueControl_8cpp_source.html#l00259">eve::dialogue::DialogueControl::advanceGameplay()</a>, <a class="el" href="EconomyControl_8cpp_source.html#l00329">eve::economy::EconomyControl::advanceGameplay()</a>, <a class="el" href="InventoryControl_8cpp_source.html#l00380">eve::inventory::InventoryControl::advanceGameplay()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00228">eve::rpg::BattleControl::advanceGameplay()</a>, <a class="el" href="ProductControl_8cpp_source.html#l00313">eve::rpg::ProductControl::advanceGameplay()</a>, <a class="el" href="RTS_8cpp_source.html#l00385">eve::rts::RTS::advanceGameplay()</a>, <a class="el" href="Tactics_8cpp_source.html#l00685">eve::tactics::Tactics::advanceGameplay()</a>, <a class="el" href="WeaponControl_8cpp_source.html#l00193">eve::weapon::WeaponControl::advanceGameplay()</a>, <a class="el" href="CardControl_8cpp_source.html#l00219">eve::card::CardControl::availableGameplayActions()</a>, <a class="el" href="ClimbingControl_8cpp_source.html#l00121">eve::climbing::ClimbingControl::availableGameplayActions()</a>, <a class="el" href="DialogueControl_8cpp_source.html#l00139">eve::dialogue::DialogueControl::availableGameplayActions()</a>, <a class="el" href="EconomyControl_8cpp_source.html#l00198">eve::economy::EconomyControl::availableGameplayActions()</a>, <a class="el" href="InventoryControl_8cpp_source.html#l00193">eve::inventory::InventoryControl::availableGameplayActions()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00147">eve::rpg::BattleControl::availableGameplayActions()</a>, <a class="el" href="ProductControl_8cpp_source.html#l00170">eve::rpg::ProductControl::availableGameplayActions()</a>, <a class="el" href="RTS_8cpp_source.html#l00296">eve::rts::RTS::availableGameplayActions()</a>, <a class="el" href="Tactics_8cpp_source.html#l00562">eve::tactics::Tactics::availableGameplayActions()</a>, <a class="el" href="WeaponControl_8cpp_source.html#l00110">eve::weapon::WeaponControl::availableGameplayActions()</a>, <a class="el" href="LevelEditorModule_8cpp_source.html#l00036">eve::level_editor::LevelEditorModule::bind()</a>, <a class="el" href="TileLayerTargetModule_8cpp_source.html#l00021">eve::tilelayer_target::TileLayerTargetModule::bind()</a>, <a class="el" href="HeightmapTargetModule_8cpp_source.html#l00026">eve::heightmap_target::HeightmapTargetModule::bind()</a>, <a class="el" href="VoxelWorldTargetModule_8cpp_source.html#l00021">eve::voxelworld_target::VoxelWorldTargetModule::bind()</a>, <a class="el" href="EditorTargetCoordinator_8cpp_source.html#l00219">eve::editor::EditorTargetCoordinator::bind()</a>, <a class="el" href="Editor_8cpp_source.html#l00337">eve::editor::Editor::bindEditingTarget()</a>, <a class="el" href="MeshVertexAxisGizmo_8cpp_source.html#l00010">eve::procgen_editing::MeshVertexAxisGizmoBuilder::build()</a>, <a class="el" href="ParticleBakeCapture_8cpp_source.html#l00098">eve::particles::buildParticleTrack()</a>, <a class="el" href="AgentDevelopmentMcp_8cpp_source.html#l00102">eve::dev::callAgentDevelopmentTool()</a>, <a class="el" href="EditorUndoCoordinator_8cpp_source.html#l00036">eve::editor::EditorUndoCoordinator::canRedo()</a>, <a class="el" href="EditorUndoCoordinator_8cpp_source.html#l00031">eve::editor::EditorUndoCoordinator::canUndo()</a>, <a class="el" href="NativePlugin_8cpp_source.html#l00163">eve::createNativePluginSession()</a>, <a class="el" href="PixelFxActBindings_8cpp_source.html#l00233">eve::stylize::exposePixelFxAct()</a>, <a class="el" href="CardControl_8cpp_source.html#l00361">eve::card::CardControl::gameplayEvents()</a>, <a class="el" href="ClimbingControl_8cpp_source.html#l00241">eve::climbing::ClimbingControl::gameplayEvents()</a>, <a class="el" href="DialogueControl_8cpp_source.html#l00273">eve::dialogue::DialogueControl::gameplayEvents()</a>, <a class="el" href="EconomyControl_8cpp_source.html#l00344">eve::economy::EconomyControl::gameplayEvents()</a>, <a class="el" href="InventoryControl_8cpp_source.html#l00395">eve::inventory::InventoryControl::gameplayEvents()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00268">eve::rpg::BattleControl::gameplayEvents()</a>, <a class="el" href="ProductControl_8cpp_source.html#l00326">eve::rpg::ProductControl::gameplayEvents()</a>, <a class="el" href="RTS_8cpp_source.html#l00405">eve::rts::RTS::gameplayEvents()</a>, <a class="el" href="Tactics_8cpp_source.html#l00697">eve::tactics::Tactics::gameplayEvents()</a>, <a class="el" href="WeaponControl_8cpp_source.html#l00206">eve::weapon::WeaponControl::gameplayEvents()</a>, <a class="el" href="AgentDevelopmentSession_8cpp_source.html#l00049">eve::dev::AgentDevelopmentSession::instance()</a>, <a class="el" href="Editor_8cpp_source.html#l00351">eve::editor::Editor::newSession()</a>, <a class="el" href="Tactics_8cpp_source.html#l01287">eve::tactics::Tactics::newSession()</a>, <a class="el" href="CardControl_8cpp_source.html#l00202">eve::card::CardControl::observeGameplay()</a>, <a class="el" href="ClimbingControl_8cpp_source.html#l00097">eve::climbing::ClimbingControl::observeGameplay()</a>, <a class="el" href="DialogueControl_8cpp_source.html#l00122">eve::dialogue::DialogueControl::observeGameplay()</a>, <a class="el" href="EconomyControl_8cpp_source.html#l00181">eve::economy::EconomyControl::observeGameplay()</a>, <a class="el" href="InventoryControl_8cpp_source.html#l00175">eve::inventory::InventoryControl::observeGameplay()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00107">eve::rpg::BattleControl::observeGameplay()</a>, <a class="el" href="ProductControl_8cpp_source.html#l00149">eve::rpg::ProductControl::observeGameplay()</a>, <a class="el" href="RTS_8cpp_source.html#l00260">eve::rts::RTS::observeGameplay()</a>, <a class="el" href="Tactics_8cpp_source.html#l00511">eve::tactics::Tactics::observeGameplay()</a>, <a class="el" href="WeaponControl_8cpp_source.html#l00079">eve::weapon::WeaponControl::observeGameplay()</a>, <a class="el" href="ActRuntime_8cpp_source.html#l00446">eve::stylize::pixelfx::ActRuntime::prepareInSession()</a>, <a class="el" href="McpActionGuideTools_8cpp_source.html#l00719">eve::dev::resetMcpActionGuide()</a>, <a class="el" href="ProjectPluginStart_8cpp_source.html#l00005">eve::cmd::plugin::startProjectPlugins()</a>, <a class="el" href="CardControl_8cpp_source.html#l00249">eve::card::CardControl::submitGameplay()</a>, <a class="el" href="ClimbingControl_8cpp_source.html#l00164">eve::climbing::ClimbingControl::submitGameplay()</a>, <a class="el" href="DialogueControl_8cpp_source.html#l00178">eve::dialogue::DialogueControl::submitGameplay()</a>, <a class="el" href="EconomyControl_8cpp_source.html#l00223">eve::economy::EconomyControl::submitGameplay()</a>, <a class="el" href="InventoryControl_8cpp_source.html#l00228">eve::inventory::InventoryControl::submitGameplay()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00171">eve::rpg::BattleControl::submitGameplay()</a>, <a class="el" href="ProductControl_8cpp_source.html#l00211">eve::rpg::ProductControl::submitGameplay()</a>, <a class="el" href="RTS_8cpp_source.html#l00324">eve::rts::RTS::submitGameplay()</a>, <a class="el" href="Tactics_8cpp_source.html#l00600">eve::tactics::Tactics::submitGameplay()</a>, <a class="el" href="WeaponControl_8cpp_source.html#l00128">eve::weapon::WeaponControl::submitGameplay()</a>, <a class="el" href="EditorTargetCoordinator_8cpp_source.html#l00205">eve::editor::EditorTargetCoordinator::unregisterTarget()</a>, <a class="el" href="BuildingFx_8cpp_source.html#l01390">eve::buildingfx::BuildingFx::updateAreaPreview()</a>, <a class="el" href="BuildingFx_8cpp_source.html#l00473">eve::buildingfx::BuildingFx::updateEdgeCurveSurfacePreview()</a>, <a class="el" href="BuildingFx_8cpp_source.html#l00516">eve::buildingfx::BuildingFx::updateEdgeCurveSurfacePreviewStatus()</a> , 以及 <a class="el" href="EditorTargetCoordinator_8cpp_source.html#l00113">eve::editor::EditorTargetCoordinator::~EditorTargetCoordinator()</a>.</p>
+
+</div>
+</div>
+<a id="ae29aa2d4ae440022daaed1107eb306b3" name="ae29aa2d4ae440022daaed1107eb306b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae29aa2d4ae440022daaed1107eb306b3">&#9670;&#160;</a></span>status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Status status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00028">28</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8f53a853d53616e68dce5e5688ea3311" name="a8f53a853d53616e68dce5e5688ea3311"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f53a853d53616e68dce5e5688ea3311">&#9670;&#160;</a></span>top</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SQInteger top</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00032">32</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a02347a3d911f31a15d03c50c85070bfe" name="a02347a3d911f31a15d03c50c85070bfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02347a3d911f31a15d03c50c85070bfe">&#9670;&#160;</a></span>vm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a> vm</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00031">31</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2474a5474cbff19523a51eb1de01cda4" name="a2474a5474cbff19523a51eb1de01cda4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2474a5474cbff19523a51eb1de01cda4">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int width</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PixelFxActBindings_8cpp_source.html">PixelFxActBindings.cpp</a> 第 <a class="el" href="PixelFxActBindings_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

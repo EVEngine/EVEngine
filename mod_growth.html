@@ -1,0 +1,279 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 生长模拟模块</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">生长模拟模块</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>生长模拟模块</h1>
+<p><b>脚本入口：</b> <code>eve.Growth()</code> / <code>eve.Organism</code></p>
+<p>Growth 是**数据驱动**的生命体仿真：物种 JSON 描述阶段、命名需求、产出、收获与繁殖策略。默认示例可以是地球农场（小麦 / 牛），同一套管线也能描述外星晶体裂变、黏菌出芽等完全不同的生育体系。</p>
+<p>模块**不**绑定 hex 地块，也**不**直接改库存——收获返回 <code>{itemId, count}</code> 数组，由游戏脚本写入 <code>inventory</code>。</p>
+<p>时间必须由调用方注入：<code>advanceDays</code> 或 <code>stepSeconds</code>（按 <code>secondsPerSimDay</code> 换成仿真日）。不要用墙钟推进。</p>
+<h2>配置原则</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">维度   </th><th class="markdownTableHeadNone">配置位置   </th><th class="markdownTableHeadNone">说明    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">生命体标签   </td><td class="markdownTableBodyNone"><code>kind</code>   </td><td class="markdownTableBodyNone">任意字符串（<code>plant</code> / <code>animal</code> / <code>xeno.crystal</code>…）；**不**再硬编码分支    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">需求   </td><td class="markdownTableBodyNone"><code>needs[]</code>   </td><td class="markdownTableBodyNone">命名计量（<code>water</code> / <code>radiation</code> / <code>ether</code>…），含 drain / 下限 / 是否致死    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">阶段   </td><td class="markdownTableBodyNone"><code>stages[]</code>   </td><td class="markdownTableBodyNone">任意阶段 id + <code>durationDays</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">季节倍率   </td><td class="markdownTableBodyNone"><code>seasonMul</code> 或 <code>seasonMulById</code>   </td><td class="markdownTableBodyNone">对齐日历季节顺序或季节 id    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">周期产出   </td><td class="markdownTableBodyNone"><code>produceIntervalDays</code> + <code>produceYield</code>   </td><td class="markdownTableBodyNone">任意生命体（奶、晶尘、孢子粉…）    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">收获   </td><td class="markdownTableBodyNone"><code>harvestYield</code>   </td><td class="markdownTableBodyNone">成熟后一次性收获（任意生命体）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">繁殖   </td><td class="markdownTableBodyNone"><code>reproduction.mode</code>   </td><td class="markdownTableBodyNone"><code>none</code> / <code>pair_gestation</code> / <code>self_bud</code> / <code>fission</code> / <code>spore_burst</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">日历   </td><td class="markdownTableBodyNone"><code>setSeasonLayoutFromJson</code>   </td><td class="markdownTableBodyNone">自定义季节名与天数（外星年周期）   </td></tr>
+</table>
+<p>旧的 <code>waterDrainPerDay</code> / <code>canBreed</code> / <code>gestationDays</code> 仍可解析，并归一进 <code>needs</code> / <code>reproduction</code>。</p>
+<h2>注册物种（地球农场）</h2>
+<div class="fragment"><div class="line">local growth = eve.Growth();</div>
+<div class="line">growth.resetWorld();</div>
+<div class="line">local reg = growth.registerSpeciesFromJson(@&quot;[</div>
+<div class="line">  {</div>
+<div class="line">    &quot;&quot;id&quot;&quot;: &quot;&quot;crop.wheat&quot;&quot;,</div>
+<div class="line">    &quot;&quot;kind&quot;&quot;: &quot;&quot;plant&quot;&quot;,</div>
+<div class="line">    &quot;&quot;stages&quot;&quot;: [</div>
+<div class="line">      {&quot;&quot;id&quot;&quot;: &quot;&quot;seed&quot;&quot;, &quot;&quot;durationDays&quot;&quot;: 1},</div>
+<div class="line">      {&quot;&quot;id&quot;&quot;: &quot;&quot;sprout&quot;&quot;, &quot;&quot;durationDays&quot;&quot;: 1},</div>
+<div class="line">      {&quot;&quot;id&quot;&quot;: &quot;&quot;ripe&quot;&quot;, &quot;&quot;durationDays&quot;&quot;: 1}</div>
+<div class="line">    ],</div>
+<div class="line">    &quot;&quot;waterDrainPerDay&quot;&quot;: 100,</div>
+<div class="line">    &quot;&quot;fertilityDrainPerDay&quot;&quot;: 10,</div>
+<div class="line">    &quot;&quot;seasonMul&quot;&quot;: [1.0, 1.2, 0.8, 0.2],</div>
+<div class="line">    &quot;&quot;harvestYield&quot;&quot;: [{&quot;&quot;itemId&quot;&quot;: &quot;&quot;item.wheat&quot;&quot;, &quot;&quot;minCount&quot;&quot;: 2, &quot;&quot;maxCount&quot;&quot;: 2}]</div>
+<div class="line">  },</div>
+<div class="line">  {</div>
+<div class="line">    &quot;&quot;id&quot;&quot;: &quot;&quot;animal.cow&quot;&quot;,</div>
+<div class="line">    &quot;&quot;kind&quot;&quot;: &quot;&quot;animal&quot;&quot;,</div>
+<div class="line">    &quot;&quot;stages&quot;&quot;: [</div>
+<div class="line">      {&quot;&quot;id&quot;&quot;: &quot;&quot;calf&quot;&quot;, &quot;&quot;durationDays&quot;&quot;: 2},</div>
+<div class="line">      {&quot;&quot;id&quot;&quot;: &quot;&quot;adult&quot;&quot;, &quot;&quot;durationDays&quot;&quot;: 1}</div>
+<div class="line">    ],</div>
+<div class="line">    &quot;&quot;waterDrainPerDay&quot;&quot;: 50,</div>
+<div class="line">    &quot;&quot;foodDrainPerDay&quot;&quot;: 50,</div>
+<div class="line">    &quot;&quot;produceIntervalDays&quot;&quot;: 2,</div>
+<div class="line">    &quot;&quot;produceYield&quot;&quot;: [{&quot;&quot;itemId&quot;&quot;: &quot;&quot;item.milk&quot;&quot;, &quot;&quot;minCount&quot;&quot;: 1, &quot;&quot;maxCount&quot;&quot;: 1}],</div>
+<div class="line">    &quot;&quot;canBreed&quot;&quot;: true,</div>
+<div class="line">    &quot;&quot;gestationDays&quot;&quot;: 3</div>
+<div class="line">  }</div>
+<div class="line">]&quot;);</div>
+<div class="line">if (!reg.ok) throw reg.status.summary;</div>
+</div><!-- fragment --><h2>注册物种（外星：命名需求 + 裂变）</h2>
+<div class="fragment"><div class="line">growth.registerSpeciesFromJson(@&quot;[{</div>
+<div class="line">  &quot;&quot;id&quot;&quot;: &quot;&quot;xeno.void_crystal&quot;&quot;,</div>
+<div class="line">  &quot;&quot;kind&quot;&quot;: &quot;&quot;xeno.crystal&quot;&quot;,</div>
+<div class="line">  &quot;&quot;stages&quot;&quot;: [</div>
+<div class="line">    {&quot;&quot;id&quot;&quot;: &quot;&quot;shard&quot;&quot;, &quot;&quot;durationDays&quot;&quot;: 1},</div>
+<div class="line">    {&quot;&quot;id&quot;&quot;: &quot;&quot;lattice&quot;&quot;, &quot;&quot;durationDays&quot;&quot;: 1}</div>
+<div class="line">  ],</div>
+<div class="line">  &quot;&quot;needs&quot;&quot;: [</div>
+<div class="line">    {&quot;&quot;id&quot;&quot;: &quot;&quot;radiation&quot;&quot;, &quot;&quot;drainPerDay&quot;&quot;: 40, &quot;&quot;minPermille&quot;&quot;: 100, &quot;&quot;lethalWhenEmpty&quot;&quot;: true},</div>
+<div class="line">    {&quot;&quot;id&quot;&quot;: &quot;&quot;ether&quot;&quot;, &quot;&quot;drainPerDay&quot;&quot;: 20, &quot;&quot;minPermille&quot;&quot;: 50}</div>
+<div class="line">  ],</div>
+<div class="line">  &quot;&quot;seasonMulById&quot;&quot;: {&quot;&quot;bloom&quot;&quot;: 1.5, &quot;&quot;void&quot;&quot;: 0.25},</div>
+<div class="line">  &quot;&quot;produceIntervalDays&quot;&quot;: 2,</div>
+<div class="line">  &quot;&quot;produceYield&quot;&quot;: [{&quot;&quot;itemId&quot;&quot;: &quot;&quot;item.crystal_dust&quot;&quot;, &quot;&quot;minCount&quot;&quot;: 1, &quot;&quot;maxCount&quot;&quot;: 1}],</div>
+<div class="line">  &quot;&quot;harvestYield&quot;&quot;: [{&quot;&quot;itemId&quot;&quot;: &quot;&quot;item.crystal_core&quot;&quot;, &quot;&quot;minCount&quot;&quot;: 1, &quot;&quot;maxCount&quot;&quot;: 1}],</div>
+<div class="line">  &quot;&quot;reproduction&quot;&quot;: {</div>
+<div class="line">    &quot;&quot;mode&quot;&quot;: &quot;&quot;fission&quot;&quot;,</div>
+<div class="line">    &quot;&quot;intervalDays&quot;&quot;: 2,</div>
+<div class="line">    &quot;&quot;parentResetsStagesOnBirth&quot;&quot;: true</div>
+<div class="line">  }</div>
+<div class="line">}]&quot;);</div>
+<div class="line">growth.setSeasonLayoutFromJson(@&quot;[</div>
+<div class="line">  {&quot;&quot;id&quot;&quot;: &quot;&quot;bloom&quot;&quot;, &quot;&quot;days&quot;&quot;: 10},</div>
+<div class="line">  {&quot;&quot;id&quot;&quot;: &quot;&quot;void&quot;&quot;, &quot;&quot;days&quot;&quot;: 10}</div>
+<div class="line">]&quot;);</div>
+<div class="line">local crystal = growth.spawn(&quot;xeno.void_crystal&quot;);</div>
+<div class="line">crystal.refillNeed(&quot;radiation&quot;, 1000.0);</div>
+<div class="line">crystal.refillNeed(&quot;ether&quot;, 1000.0);</div>
+</div><!-- fragment --><h2>生成与照料</h2>
+<div class="fragment"><div class="line">local crop = growth.plant(&quot;crop.wheat&quot;);       // kind == plant</div>
+<div class="line">local cow  = growth.spawnAnimal(&quot;animal.cow&quot;); // kind == animal</div>
+<div class="line">local any  = growth.spawn(&quot;xeno.slime&quot;);       // 任意 kind</div>
+<div class="line">crop.waterBy(1000.0);</div>
+<div class="line">any.refillNeed(&quot;moisture&quot;, 1000.0);</div>
+<div class="line">print(any.needPermille(&quot;moisture&quot;));</div>
+</div><!-- fragment --><h2>繁殖</h2>
+<ul>
+<li>**pair_gestation**（哺乳类式）：<code>tryBreed(a, b)</code> → 妊娠 → <code>offspring</code> 事件</li>
+<li>**self_bud / fission / spore_burst**：成熟后按 <code>intervalDays</code> 自动繁殖，或 <code>tryReproduce(org)</code> 强制一次</li>
+</ul>
+<div class="fragment"><div class="line">growth.tryBreed(cowA, cowB);</div>
+<div class="line">growth.tryReproduce(crystal); // fission / self_bud / spore_burst</div>
+</div><!-- fragment --><h2>季节</h2>
+<p>默认春夏秋冬。<code>setDaysPerSeason(n)</code> 仍可用；外星年用 <code>setSeasonLayoutFromJson</code>。<code>seasonName()</code> 返回当前季节 **id**。</p>
+<h2>事件</h2>
+<p><code>clearEvents</code> / <code>eventCount</code> / <code>eventKind</code> / <code>eventSpeciesId</code> / <code>eventDetail</code> 观察阶段变化、产出、疾病、繁殖等。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

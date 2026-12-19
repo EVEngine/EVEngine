@@ -1,0 +1,296 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/NatureGas.h 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">NatureGas.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="NatureGas_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// eve-hot-path</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Native adaptation of pixelfx nature/_lib.js Gas, MIT.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// Copyright (c) 2026 Patch and Hugo Duprez; see LICENSE.txt and NOTICE.txt.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="stylize_2pixelfx_2Simulation_8h.html">stylize/pixelfx/Simulation.h</a>&quot;</span></div>
+<div class="foldopen" id="foldopen00006" data-start="{" data-end="}">
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html">    6</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html">eve::stylize::pixelfx::nature</a> {</div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="};">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html">    8</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html">GasLaunch</a> {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a77a91255c76b1971b696d8fbb75eb1f2">    9</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a2fabe603b9f0ce3b4056d069cde922cc">x</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#aaacad7668d84f8a8a5eb5ff6dfde7e8a">y</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#aa0f3f143dcc269b61f7438c70946f127">vx</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#aa4bab030d2ac77f224e415dc8b9a27b9">vy</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a726c9c0600099749527cea7f3886d810">r0</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a26fa640fe26ed0d75d46e519352526b3">r1</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a9b0bcc7047cf48361bd0aec3fbcbc265">t0</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a77a91255c76b1971b696d8fbb75eb1f2">end</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#af290bce6e3ea827b44fb082beac5de8f">rise</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a81bad2157e152494fdf0abe78c38445d">seed</a>;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00012" data-start="{" data-end="};">
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html">   12</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html">GasSample</a> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#aa045fd2bdaf8fce01bd9ac739f44a5f5">   13</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#af3fa1653d6f1673b7508cb2ce9b564f7">x</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#aa24de48f990581f4805d384f8f9c7ab5">y</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#a60255d0fc82c3ced01efb0c22eb7b2f6">r</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#aa045fd2bdaf8fce01bd9ac739f44a5f5">a</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#a6234a56855555b27043f88fae4a26f66">u</a>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#afdb62c8d43c12ce66fe585672efce1b3">   17</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#afdb62c8d43c12ce66fe585672efce1b3">gasPuff</a>(<a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a>&amp; <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, uint32_t belly, uint32_t <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, uint32_t cap,</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>                    uint32_t <a class="code hl_variable" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a> = 0) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a> &lt; .02 || <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> &lt; .6) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.disc(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> + <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .06, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> + <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .28, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .9, belly, <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a> * .55);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.disc(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a> * .45);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.disc(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> + <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .03, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .02, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .76, <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a> * .5);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.disc(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .2, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .34, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .52, cap, <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a> * .45);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>) <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.disc(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .3, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .55, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> * .26, <a class="code hl_variable" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>, <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a> * .32);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html">   28</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html">Gas</a> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">   29</a></span>    std::vector&lt;GasLaunch&gt; <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">list</a>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#ab0577b46c93d967aad9abd563f9f3a21">   30</a></span>    uint64_t               <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#ab0577b46c93d967aad9abd563f9f3a21">n</a> = 0;</div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a0b283017b7a71ba7c9c5e3a1caf0ce13">   32</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a0b283017b7a71ba7c9c5e3a1caf0ce13">add</a>(<span class="keywordtype">double</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="BigExplosion_8cpp.html#a841f345f68027c3c53125c1d848ad1f8">r0</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="BigExplosion_8cpp.html#a636240abcfe01b37aedcf389075c0916">r1</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="AcidSplash_8cpp.html#a8624a89d2437166b5e0874cdec02ab6b">rise</a> = 0) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">list</a>.push_back({<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="code hl_variable" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, <a class="code hl_variable" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, <a class="code hl_variable" href="BigExplosion_8cpp.html#a841f345f68027c3c53125c1d848ad1f8">r0</a>, <a class="code hl_variable" href="BigExplosion_8cpp.html#a636240abcfe01b37aedcf389075c0916">r1</a>, <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="code hl_variable" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="code hl_variable" href="AcidSplash_8cpp.html#a8624a89d2437166b5e0874cdec02ab6b">rise</a>, std::fmod(<span class="keywordtype">double</span>(<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#ab0577b46c93d967aad9abd563f9f3a21">n</a>++) * 37.7, 100.)});</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    }</div>
+</div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a93a682dd01cf9d30495bf390f84cc74b">   36</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a93a682dd01cf9d30495bf390f84cc74b">prune</a>(<span class="keywordtype">double</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> <a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a> = <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">list</a>.size(); <a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>-- &gt; 0;)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a> &gt; <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">list</a>[<a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>].<a class="code hl_variable" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>) <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">list</a>.erase(<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">list</a>.begin() + std::ptrdiff_t(<a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>));</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    }</div>
+</div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#acb32f7ea12f80f8b7efe80afd1bc768e">   41</a></span>    [[nodiscard]] <span class="keyword">static</span> <a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html">GasSample</a> <a class="code hl_function" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#acb32f7ea12f80f8b7efe80afd1bc768e">at</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html">GasLaunch</a>&amp; <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a> = <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a> - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.t0, <a class="code hl_variable" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a> = 1 - std::exp(-<a class="code hl_variable" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a> * 2.2), <a class="code hl_variable" href="GodRays_8cpp.html#a01532e7129a85741abd6c93ef0e225d4">sw</a> = std::min(1., <a class="code hl_variable" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a>);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> = <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.x + (<a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.vx / 2.2) * <a class="code hl_variable" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a> + std::sin(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a> * 1.7 + <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.seed) * 2.5 * <a class="code hl_variable" href="GodRays_8cpp.html#a01532e7129a85741abd6c93ef0e225d4">sw</a>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> = <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.y + (<a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.vy / 2.2) * <a class="code hl_variable" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a> - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.rise * <a class="code hl_variable" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a> + std::sin(<a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a> * 1.3 + <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.seed * 2) * 1.5 * <a class="code hl_variable" href="GodRays_8cpp.html#a01532e7129a85741abd6c93ef0e225d4">sw</a>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a> = <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">clamp</a>(<a class="code hl_variable" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a> / std::max(.01, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.end - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.t0));</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a> = <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.r0 + (<a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.r1 - <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.r0) * (1 - std::pow(1 - std::min(1., <a class="code hl_variable" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a> / 1.2), 3));</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">return</span> {<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">clamp</a>(<a class="code hl_variable" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a> / .15) * (1 - <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">clamp</a>((<a class="code hl_variable" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a> - .4) / .6)), <a class="code hl_variable" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>};</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
+</div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a813dddb3e4e349b4e1a938693b4e7c4f">   50</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a813dddb3e4e349b4e1a938693b4e7c4f">draw</a>(<a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a>&amp; <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, uint32_t belly, uint32_t <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, uint32_t cap, uint32_t <a class="code hl_variable" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a> = 0, <span class="keywordtype">double</span> <a class="code hl_variable" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a> = 1,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>              uint32_t <a class="code hl_variable" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a> = 0)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a> : <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">list</a>) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a> = <a class="code hl_variable" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>(<a class="code hl_variable" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="code hl_variable" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.a &lt;= .02) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#afdb62c8d43c12ce66fe585672efce1b3">gasPuff</a>(<a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.x, <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.y, <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.r, <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.a * <a class="code hl_variable" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, belly, <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, cap, <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.u &lt; .5 ? <a class="code hl_variable" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a> : 0);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            <span class="keywordflow">if</span> (<a class="code hl_variable" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a> &amp;&amp; <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.r &gt; 4) <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.glow(<a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.x, <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.y, <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.r * 1.6, <a class="code hl_variable" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a>, .07 * <a class="code hl_variable" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.a * <a class="code hl_variable" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        }</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>};</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}  <span class="comment">// namespace eve::stylize::pixelfx::nature</span></div>
+</div>
+<div class="ttc" id="aAcidSplash_8cpp_html_a8624a89d2437166b5e0874cdec02ab6b"><div class="ttname"><a href="AcidSplash_8cpp.html#a8624a89d2437166b5e0874cdec02ab6b">rise</a></div><div class="ttdeci">double rise</div><div class="ttdef"><b>Definition</b> <a href="AcidSplash_8cpp_source.html#l00017">AcidSplash.cpp:17</a></div></div>
+<div class="ttc" id="aAcidSplash_8cpp_html_ac8a270bda1a0784095b5ec578129c28a"><div class="ttname"><a href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a></div><div class="ttdeci">double k</div><div class="ttdef"><b>Definition</b> <a href="AcidSplash_8cpp_source.html#l00017">AcidSplash.cpp:17</a></div></div>
+<div class="ttc" id="aActRuntime_8cpp_html_a1ee8d58aac49b258d938f5ec6a1a77f6"><div class="ttname"><a href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a></div><div class="ttdeci">double age</div><div class="ttdef"><b>Definition</b> <a href="ActRuntime_8cpp_source.html#l00092">ActRuntime.cpp:92</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_ab927965981178aa1fba979a37168db2a"><div class="ttname"><a href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_af88b946fb90d5f08b5fb740c70e98c10"><div class="ttname"><a href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aBigExplosion_8cpp_html_a636240abcfe01b37aedcf389075c0916"><div class="ttname"><a href="BigExplosion_8cpp.html#a636240abcfe01b37aedcf389075c0916">r1</a></div><div class="ttdeci">double r1</div><div class="ttdef"><b>Definition</b> <a href="BigExplosion_8cpp_source.html#l00020">BigExplosion.cpp:20</a></div></div>
+<div class="ttc" id="aBigExplosion_8cpp_html_a841f345f68027c3c53125c1d848ad1f8"><div class="ttname"><a href="BigExplosion_8cpp.html#a841f345f68027c3c53125c1d848ad1f8">r0</a></div><div class="ttdeci">double r0</div><div class="ttdef"><b>Definition</b> <a href="BigExplosion_8cpp_source.html#l00020">BigExplosion.cpp:20</a></div></div>
+<div class="ttc" id="aDecalManager_8cpp_html_a49041daec8c0b82aa2fd84c58d33f222"><div class="ttname"><a href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a></div><div class="ttdeci">glm::vec4 p[6]</div><div class="ttdef"><b>Definition</b> <a href="DecalManager_8cpp_source.html#l00021">DecalManager.cpp:21</a></div></div>
+<div class="ttc" id="aFireflies_8cpp_html_abc57782488524c8cbf1b075cc210d391"><div class="ttname"><a href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a></div><div class="ttdeci">double glow</div><div class="ttdef"><b>Definition</b> <a href="Fireflies_8cpp_source.html#l00014">Fireflies.cpp:14</a></div></div>
+<div class="ttc" id="aForceField_8cpp_html_ab17e17fb32b792781b807505e7f60c9c"><div class="ttname"><a href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a></div><div class="ttdeci">double e</div><div class="ttdef"><b>Definition</b> <a href="ForceField_8cpp_source.html#l00040">ForceField.cpp:40</a></div></div>
+<div class="ttc" id="aGlitchWipe_8cpp_html_a752abcfe7ce5874cd9e8012a0346a37b"><div class="ttname"><a href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a></div><div class="ttdeci">uint32_t i</div><div class="ttdef"><b>Definition</b> <a href="GlitchWipe_8cpp_source.html#l00010">GlitchWipe.cpp:10</a></div></div>
+<div class="ttc" id="aGodRays_8cpp_html_a01532e7129a85741abd6c93ef0e225d4"><div class="ttname"><a href="GodRays_8cpp.html#a01532e7129a85741abd6c93ef0e225d4">sw</a></div><div class="ttdeci">double sw</div><div class="ttdef"><b>Definition</b> <a href="GodRays_8cpp_source.html#l00012">GodRays.cpp:12</a></div></div>
+<div class="ttc" id="aGpuGraph_8cpp_html_aaae841ffb46b13fecc7328d10de4a9f6"><div class="ttname"><a href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a></div><div class="ttdeci">tensor::Graph g</div><div class="ttdef"><b>Definition</b> <a href="GpuGraph_8cpp_source.html#l00007">GpuGraph.cpp:7</a></div></div>
+<div class="ttc" id="aGrass_8cpp_html_a55831f7eab5ed2917a0191e858852f42"><div class="ttname"><a href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a></div><div class="ttdeci">float u</div><div class="ttdef"><b>Definition</b> <a href="Grass_8cpp_source.html#l00233">Grass.cpp:233</a></div></div>
+<div class="ttc" id="aGtsMeshSimplifier_8cpp_html_a0f8c585c1198bd8e07eba4b29cb3f745"><div class="ttname"><a href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a></div><div class="ttdeci">std::array&lt; double, 10 &gt; q</div><div class="ttdef"><b>Definition</b> <a href="GtsMeshSimplifier_8cpp_source.html#l00014">GtsMeshSimplifier.cpp:14</a></div></div>
+<div class="ttc" id="aGtsMeshSimplifier_8cpp_html_a880a49112fedae68e714341a9a082fb6"><div class="ttname"><a href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a></div><div class="ttdeci">double r</div><div class="ttdef"><b>Definition</b> <a href="GtsMeshSimplifier_8cpp_source.html#l00012">GtsMeshSimplifier.cpp:12</a></div></div>
+<div class="ttc" id="aMeleeHit_8cpp_html_a65cfd4d3d71b298048a6baf087fe6579"><div class="ttname"><a href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a></div><div class="ttdeci">MeleePoint3 a</div><div class="ttdef"><b>Definition</b> <a href="MeleeHit_8cpp_source.html#l00040">MeleeHit.cpp:40</a></div></div>
+<div class="ttc" id="aPoof_8cpp_html_a9f80f83035c8874fd5277d4cbaf76552"><div class="ttname"><a href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a></div><div class="ttdeci">double hi</div><div class="ttdef"><b>Definition</b> <a href="Poof_8cpp_source.html#l00014">Poof.cpp:14</a></div></div>
+<div class="ttc" id="aPortableWorldSnapshot_8cpp_html_a56ab444d63dfde57a24271cbe3097fdb"><div class="ttname"><a href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a></div><div class="ttdeci">float vy</div><div class="ttdef"><b>Definition</b> <a href="PortableWorldSnapshot_8cpp_source.html#l00167">PortableWorldSnapshot.cpp:167</a></div></div>
+<div class="ttc" id="aPortableWorldSnapshot_8cpp_html_a81574a53ca33ab2f60f6481c61e3da21"><div class="ttname"><a href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a></div><div class="ttdeci">float vx</div><div class="ttdef"><b>Definition</b> <a href="PortableWorldSnapshot_8cpp_source.html#l00167">PortableWorldSnapshot.cpp:167</a></div></div>
+<div class="ttc" id="aProjectIndexGraph_8cpp_html_a22ffc871c8cdced782372446356096a5"><div class="ttname"><a href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a></div><div class="ttdeci">std::string body</div><div class="ttdef"><b>Definition</b> <a href="ProjectIndexGraph_8cpp_source.html#l00017">ProjectIndexGraph.cpp:17</a></div></div>
+<div class="ttc" id="aPrototypeKit_8cpp_html_afea36502e9d227ff62c5fb2719a246f2"><div class="ttname"><a href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a></div><div class="ttdeci">float t</div><div class="ttdef"><b>Definition</b> <a href="PrototypeKit_8cpp_source.html#l00110">PrototypeKit.cpp:110</a></div></div>
+<div class="ttc" id="aScriptStructure_8cpp_html_aca05b1afbbe1c83cf087b49df03c441a"><div class="ttname"><a href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a></div><div class="ttdeci">size_t end</div><div class="ttdef"><b>Definition</b> <a href="ScriptStructure_8cpp_source.html#l00013">ScriptStructure.cpp:13</a></div></div>
+<div class="ttc" id="aUnityVegetationPreset_8cpp_html_af1f11291c39b6010d450a6cc8b755b99"><div class="ttname"><a href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a></div><div class="ttdeci">std::size_t at</div><div class="ttdef"><b>Definition</b> <a href="UnityVegetationPreset_8cpp_source.html#l00032">UnityVegetationPreset.cpp:32</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1nature_html"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html">eve::stylize::pixelfx::nature</a></div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00006">NatureGas.h:6</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1nature_html_afdb62c8d43c12ce66fe585672efce1b3"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#afdb62c8d43c12ce66fe585672efce1b3">eve::stylize::pixelfx::nature::gasPuff</a></div><div class="ttdeci">void gasPuff(Paint &amp;p, double x, double y, double r, double a, uint32_t belly, uint32_t body, uint32_t cap, uint32_t hi=0)</div><div class="ttdoc">Source layered gas puff; painter is borrowed only for this call. @cost Five bounded discs per visible...</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00017">NatureGas.h:17</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_html_a3ee6254f53c311191d113b7f4aa698ad"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp</a></div><div class="ttdeci">double clamp(double x, double lo=0, double hi=1)</div><div class="ttdef"><b>Definition</b> <a href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00017">Math.h:17</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1Paint_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">eve::stylize::pixelfx::Paint</a></div><div class="ttdef"><b>Definition</b> <a href="Painter_8h_source.html#l00055">Painter.h:55</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html">eve::stylize::pixelfx::nature::GasLaunch</a></div><div class="ttdoc">Owning gas launch sampled against the injected effect clock.</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00008">NatureGas.h:8</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_a26fa640fe26ed0d75d46e519352526b3"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a26fa640fe26ed0d75d46e519352526b3">eve::stylize::pixelfx::nature::GasLaunch::r1</a></div><div class="ttdeci">double r1</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_a2fabe603b9f0ce3b4056d069cde922cc"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a2fabe603b9f0ce3b4056d069cde922cc">eve::stylize::pixelfx::nature::GasLaunch::x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_a726c9c0600099749527cea7f3886d810"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a726c9c0600099749527cea7f3886d810">eve::stylize::pixelfx::nature::GasLaunch::r0</a></div><div class="ttdeci">double r0</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_a77a91255c76b1971b696d8fbb75eb1f2"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a77a91255c76b1971b696d8fbb75eb1f2">eve::stylize::pixelfx::nature::GasLaunch::end</a></div><div class="ttdeci">double end</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_a81bad2157e152494fdf0abe78c38445d"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a81bad2157e152494fdf0abe78c38445d">eve::stylize::pixelfx::nature::GasLaunch::seed</a></div><div class="ttdeci">double seed</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_a9b0bcc7047cf48361bd0aec3fbcbc265"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#a9b0bcc7047cf48361bd0aec3fbcbc265">eve::stylize::pixelfx::nature::GasLaunch::t0</a></div><div class="ttdeci">double t0</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_aa0f3f143dcc269b61f7438c70946f127"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#aa0f3f143dcc269b61f7438c70946f127">eve::stylize::pixelfx::nature::GasLaunch::vx</a></div><div class="ttdeci">double vx</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_aa4bab030d2ac77f224e415dc8b9a27b9"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#aa4bab030d2ac77f224e415dc8b9a27b9">eve::stylize::pixelfx::nature::GasLaunch::vy</a></div><div class="ttdeci">double vy</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_aaacad7668d84f8a8a5eb5ff6dfde7e8a"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#aaacad7668d84f8a8a5eb5ff6dfde7e8a">eve::stylize::pixelfx::nature::GasLaunch::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch_html_af290bce6e3ea827b44fb082beac5de8f"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#af290bce6e3ea827b44fb082beac5de8f">eve::stylize::pixelfx::nature::GasLaunch::rise</a></div><div class="ttdeci">double rise</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00009">NatureGas.h:9</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html">eve::stylize::pixelfx::nature::GasSample</a></div><div class="ttdoc">Immutable gas geometry evaluated for one draw time.</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00012">NatureGas.h:12</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample_html_a60255d0fc82c3ced01efb0c22eb7b2f6"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#a60255d0fc82c3ced01efb0c22eb7b2f6">eve::stylize::pixelfx::nature::GasSample::r</a></div><div class="ttdeci">double r</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00013">NatureGas.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample_html_a6234a56855555b27043f88fae4a26f66"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#a6234a56855555b27043f88fae4a26f66">eve::stylize::pixelfx::nature::GasSample::u</a></div><div class="ttdeci">double u</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00013">NatureGas.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample_html_aa045fd2bdaf8fce01bd9ac739f44a5f5"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#aa045fd2bdaf8fce01bd9ac739f44a5f5">eve::stylize::pixelfx::nature::GasSample::a</a></div><div class="ttdeci">double a</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00013">NatureGas.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample_html_aa24de48f990581f4805d384f8f9c7ab5"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#aa24de48f990581f4805d384f8f9c7ab5">eve::stylize::pixelfx::nature::GasSample::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00013">NatureGas.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample_html_af3fa1653d6f1673b7508cb2ce9b564f7"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#af3fa1653d6f1673b7508cb2ce9b564f7">eve::stylize::pixelfx::nature::GasSample::x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00013">NatureGas.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html">eve::stylize::pixelfx::nature::Gas</a></div><div class="ttdoc">Sole owner of source gas launches; caller-thread affine, no external references. @cost Storage and dr...</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00028">NatureGas.h:28</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas_html_a0b283017b7a71ba7c9c5e3a1caf0ce13"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a0b283017b7a71ba7c9c5e3a1caf0ce13">eve::stylize::pixelfx::nature::Gas::add</a></div><div class="ttdeci">void add(double t, double x, double y, double vx, double vy, double r0, double r1, double end, double rise=0)</div><div class="ttdoc">Append one launch with deterministic insertion phase.</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00032">NatureGas.h:32</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas_html_a6711dbd24603ce5169a29adabba55c9e"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a6711dbd24603ce5169a29adabba55c9e">eve::stylize::pixelfx::nature::Gas::list</a></div><div class="ttdeci">std::vector&lt; GasLaunch &gt; list</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00029">NatureGas.h:29</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas_html_a813dddb3e4e349b4e1a938693b4e7c4f"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a813dddb3e4e349b4e1a938693b4e7c4f">eve::stylize::pixelfx::nature::Gas::draw</a></div><div class="ttdeci">void draw(Paint &amp;p, double t, uint32_t belly, uint32_t body, uint32_t cap, uint32_t hi=0, double k=1, uint32_t glow=0) const</div><div class="ttdoc">Draw insertion-ordered layered puffs against the injected clock; retains no painter.</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00050">NatureGas.h:50</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas_html_a93a682dd01cf9d30495bf390f84cc74b"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#a93a682dd01cf9d30495bf390f84cc74b">eve::stylize::pixelfx::nature::Gas::prune</a></div><div class="ttdeci">void prune(double t)</div><div class="ttdoc">Remove strictly expired launches in source reverse order.</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00036">NatureGas.h:36</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas_html_ab0577b46c93d967aad9abd563f9f3a21"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#ab0577b46c93d967aad9abd563f9f3a21">eve::stylize::pixelfx::nature::Gas::n</a></div><div class="ttdeci">uint64_t n</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00030">NatureGas.h:30</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas_html_acb32f7ea12f80f8b7efe80afd1bc768e"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#acb32f7ea12f80f8b7efe80afd1bc768e">eve::stylize::pixelfx::nature::Gas::at</a></div><div class="ttdeci">static GasSample at(const GasLaunch &amp;q, double t)</div><div class="ttdoc">Evaluate a synchronously borrowed launch without mutating its state.</div><div class="ttdef"><b>Definition</b> <a href="NatureGas_8h_source.html#l00041">NatureGas.h:41</a></div></div>
+<div class="ttc" id="astylize_2pixelfx_2Simulation_8h_html"><div class="ttname"><a href="stylize_2pixelfx_2Simulation_8h.html">Simulation.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

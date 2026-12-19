@@ -1,0 +1,221 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 成员列表</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>pixelworld</b></li><li class="navelem"><b>PixelWorld</b></li><li class="navelem"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">pixelworld::PixelWorld::Impl 成员列表</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>成员的完整列表，这些成员属于 <a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a>,包括所有继承而来的类成员</p>
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a4f12bcfa914de6262c65461407225e71">addActivity</a>(Chunk &amp;chunk, const PixelCell &amp;cell) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a680c886624941610eae5bfaafdd9f914">canDisplace</a>(MaterialId source, MaterialId target) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#acc11d245e47a5562140734799acadee3">catalog</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a398cee64c5903a79d7c75d61c6a6afc1">chunks</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a637f40be7e05bc0e87281db40dff82fe">ensureChunk</a>(int x, int y)</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ae347412b41dd219e1a02cfad42e8b35b">epoch</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#af62af7c9e6358066722d5a25f53388e7">findChunk</a>(int x, int y) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a0546c5e9a156dbe7b9221fae422223ef">findChunk</a>(int x, int y) noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a30ac1c8e0a25f5db867c5c22b86ef89f">get</a>(int x, int y) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ac1c3d85b4138ccced36e7e2e9c61a240">heatCapacities</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ace71a9cc68cdce905a99f5a77583abbc">heatCapacity</a>(MaterialId material) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a3e01dcdddc28d3e8f7b40472037b3924">Impl</a>(MaterialCatalog ownedCatalog=MaterialCatalog::builtIn())</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a07a63b2a4c7e1e8c83b9d0d0b8e733e5">isMobile</a>(MaterialId material) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ae68ceacf438cedb77e410221dc076f31">lastEditSequence</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#aee795ebbaa62296e161ff18c39be8b05">materialDensities</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ab5b22b50cba72ead115d857bbd57c413">materialState</a>(MaterialId material) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a745328aa3375b50ce0d31ee668e50b17">materialStates</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ac31b8d9ebfd0056b0c200b5ec4d007ef">moveOrSwap</a>(int x, int y, int tx, int ty, std::uint64_t currentTick)</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a75c2d1a2415a5a20ab45afe81203eac7">moveOrSwapKnownSource</a>(int x, int y, PixelCell source, int tx, int ty, std::uint64_t currentTick)</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a61ef6cd4b8e137bea264fe9ac7d68a98">moveOrSwapWithinChunk</a>(ChunkCoord coord, Chunk &amp;chunk, int sourceX, int sourceY, PixelCell source, int targetX, int targetY, std::uint64_t currentTick)</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a00daf78829a6654a054cb0837a07b7b4">nextFragmentId</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ac8aec52d1fca0df2350fe6f473c10d6c">normalizeCell</a>(PixelCell cell) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a6d93b71bd4c0ce959fb157904c7c12a6">paused</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#aa720ad8cf679fd095a9b78a2fe62600b">pseudoBit</a>(int x, int y, std::uint64_t currentTick) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a73bca0407037bd2be1f90af4b7c28c8b">put</a>(int x, int y, PixelCell cell, std::uint64_t updatedTick, bool markUpdated=true)</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a1f0f1cf4609d9bb16d5123cc64fc3071">putNormalizedWithinChunk</a>(Chunk &amp;chunk, std::size_t index, const PixelCell &amp;cell, std::uint64_t updatedTick, bool markUpdated=true)</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a6340f438d2c4b853ca88f3f15ace51fe">putWithinChunk</a>(Chunk &amp;chunk, std::size_t index, PixelCell cell, std::uint64_t updatedTick, bool markUpdated=true)</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#acfd5574b5bdd4da38ae5b9ca8ba27715">reactionPairKey</a>(MaterialId first, MaterialId second) noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a4086a2f1ceccce080a72e8b3c6c8577b">reactionRules</a>(MaterialId source, MaterialId target) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a5495cfc24936a9581cb97779f7cfb5f6">reactionRulesByPair</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a136574977ec47ecb9cf0129d96c85f79">rebuildActivity</a>(Chunk &amp;chunk) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a49aec9d75576c398cdd54d14706d34f1">rebuildMaterialRuntimeTables</a>()</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a41f3e51117b1482011bf2e9487c0f813">refreshTemperatureBounds</a>(Chunk &amp;chunk) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#af7f67350eab6f781f5b15fcc572219a8">removeActivity</a>(Chunk &amp;chunk, const PixelCell &amp;cell) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a64b894e4683b0f29824f71f3cfcb29e6">removedChunks</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ad543e76e46f1f49baf84db4f3b95e830">revision</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a75a4c5639981d8554fee1b3faac0adf5">seed</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a3aaf10bfb55ab31ca2a6e4356382fe7f">thermalConductivities</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a7e5c4da8f04c97f3fa1d296c20751160">thermalConductivity</a>(MaterialId material) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a081dbb6a95c9cb64e97a1fc97f617097">tick</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a8d48bfa95a4708cc1df0e6a5c0c5cd82">updatedAt</a>(int x, int y) const noexcept</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a5c7bb36ce4a5c9da3f8c4039dbde90d3">wakeAround</a>(int x, int y)</td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#af891f3d386a4eb5649265127c135909e">worldId</a></td><td class="entry"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html">pixelworld::PixelWorld::Impl</a></td><td class="entry"></td></tr>
+</table></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

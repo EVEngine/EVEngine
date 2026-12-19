@@ -1,0 +1,842 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::nature 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html">nature</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::nature 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drop.html">Drop</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One owning source liquid trajectory, including delayed activation.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drop.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html">Drops</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own source liquid drops with injected floor/time and synchronous landing observation.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html">Gas</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sole owner of source gas launches; caller-thread affine, no external references. @cost Storage and drawing linear in live launches; append amortizes vector growth.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Gas.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html">GasLaunch</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning gas launch sampled against the injected effect clock.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasLaunch.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html">GasSample</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable gas geometry evaluated for one draw time.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1GasSample.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeDrawOptions.html">SpikeDrawOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronous borrowed draw options; cracks/ramp are never retained.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeDrawOptions.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeLook.html">SpikeLook</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning source strata/notches, retaining no RNG or renderer references.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeLook.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeNotch.html">SpikeNotch</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning edge notch sampled once with the effect RNG.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeNotch.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1StoneShape.html">StoneShape</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own the source stone's bounded angular corner sequence; no painter state is retained.  <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1StoneShape.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:afdb62c8d43c12ce66fe585672efce1b3" id="r_afdb62c8d43c12ce66fe585672efce1b3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#afdb62c8d43c12ce66fe585672efce1b3">gasPuff</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, uint32_t belly, uint32_t <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, uint32_t cap, uint32_t <a class="el" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>=0)</td></tr>
+<tr class="memdesc:afdb62c8d43c12ce66fe585672efce1b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source layered gas puff; painter is borrowed only for this call. @cost Five bounded discs per visible puff.  <br /></td></tr>
+<tr class="separator:afdb62c8d43c12ce66fe585672efce1b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2ffb77e89491175a7e77579f090606d" id="r_ac2ffb77e89491175a7e77579f090606d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1StoneShape.html">StoneShape</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#ac2ffb77e89491175a7e77579f090606d">stoneShape</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="Achievement_8cpp.html#a9aee8b16f4c2f21fdebf0ecb0b514b96">rng</a>, int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
+<tr class="memdesc:ac2ffb77e89491175a7e77579f090606d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare source corners with explicit injected RNG and a compiled 5..8-corner count. @cost Constant bounded trigonometry per emitted stone, amortized over its lifetime.  <br /></td></tr>
+<tr class="separator:ac2ffb77e89491175a7e77579f090606d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd5cce6501ca09caa75bae81e918237e" id="r_acd5cce6501ca09caa75bae81e918237e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1StoneShape.html">StoneShape</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#acd5cce6501ca09caa75bae81e918237e">randomStoneShape</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="Achievement_8cpp.html#a9aee8b16f4c2f21fdebf0ecb0b514b96">rng</a>)</td></tr>
+<tr class="memdesc:acd5cce6501ca09caa75bae81e918237e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare the source random-corner stone, consuming the corner-count sample first. @cost Same fixed bounded preparation as stoneShape, once per emission.  <br /></td></tr>
+<tr class="separator:acd5cce6501ca09caa75bae81e918237e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada0cd5b1537cd51c70ad164b2d43e6c9" id="r_ada0cd5b1537cd51c70ad164b2d43e6c9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#ada0cd5b1537cd51c70ad164b2d43e6c9">isInsideStone</a> (std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; <a class="el" href="TerrainImageAdapter_8cpp.html#af8c7bdaa05bbdddb5978b43f213555ef">vertices</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:ada0cd5b1537cd51c70ad164b2d43e6c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query the source polygon interior with its original edge crossing order.  <br /></td></tr>
+<tr class="separator:ada0cd5b1537cd51c70ad164b2d43e6c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdf8efd4134b53c7a840e02eb4d581e3" id="r_abdf8efd4134b53c7a840e02eb4d581e3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#abdf8efd4134b53c7a840e02eb4d581e3">drawRock</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1StoneShape.html">StoneShape</a> &amp;<a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, std::span&lt; const uint32_t &gt; <a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1, bool <a class="el" href="Freeze_8cpp.html#a8aec5562145c86aca40d583128ba2bea">white</a>=false)</td></tr>
+<tr class="memdesc:abdf8efd4134b53c7a840e02eb4d581e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw source 3..8-corner faceted stone, lit/shaded rim and optional white flash with local scratch ownership.  <br /></td></tr>
+<tr class="separator:abdf8efd4134b53c7a840e02eb4d581e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abec2c1ee0c7360212b98830b0424350a" id="r_abec2c1ee0c7360212b98830b0424350a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#abec2c1ee0c7360212b98830b0424350a">drawLeaf</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, double <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, double <a class="el" href="Confetti_8cpp.html#ada66c900584e48fc4139414d5738ba5c">flip</a>, std::span&lt; const uint32_t &gt; <a class="el" href="FloorTextures_8cpp.html#ac92a942e4a459af30d01ef0fc9c7f2ec">palette</a>, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1)</td></tr>
+<tr class="memdesc:abec2c1ee0c7360212b98830b0424350a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the source turning leaf, shaded underside, midrib, dark rim and trailing stem.  <br /></td></tr>
+<tr class="separator:abec2c1ee0c7360212b98830b0424350a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a414ad8edbde0a5200437d071fdac90f5" id="r_a414ad8edbde0a5200437d071fdac90f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeLook.html">SpikeLook</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#a414ad8edbde0a5200437d071fdac90f5">spikeLook</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>)</td></tr>
+<tr class="memdesc:a414ad8edbde0a5200437d071fdac90f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare the source spike's fixed look with injected RNG. @cost Bounded at five notches and four strata, once per spike lifetime.  <br /></td></tr>
+<tr class="separator:a414ad8edbde0a5200437d071fdac90f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6210cf7c1fb4cff97606c33aba24baae" id="r_a6210cf7c1fb4cff97606c33aba24baae"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#a6210cf7c1fb4cff97606c33aba24baae">spikeCrack</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, double <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, int <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>)</td></tr>
+<tr class="memdesc:a6210cf7c1fb4cff97606c33aba24baae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare a source crack in normalized height/width coordinates. @cost At most ten owning points, sampled once per prepared spike.  <br /></td></tr>
+<tr class="separator:a6210cf7c1fb4cff97606c33aba24baae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e861dc5d45d5d068d18c3aa34830404" id="r_a6e861dc5d45d5d068d18c3aa34830404"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#a6e861dc5d45d5d068d18c3aa34830404">floorCrack</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, int side, double <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>)</td></tr>
+<tr class="memdesc:a6e861dc5d45d5d068d18c3aa34830404"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare a source floor crack from injected RNG; side is -1 or +1. @cost Linear in crack length, amortized over the effect lifetime.  <br /></td></tr>
+<tr class="separator:a6e861dc5d45d5d068d18c3aa34830404"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a738c7133d099417f1ac31ce6485d9f95" id="r_a738c7133d099417f1ac31ce6485d9f95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#a738c7133d099417f1ac31ce6485d9f95">drawSpike</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="Fog_8cpp.html#abdc5c13e51b9f0e2350cb24b58ee1ac7">base</a>, double <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, double <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, double <a class="el" href="Grass_8cpp.html#ae8b4162664b18c72979e3dcf34858dac">lean</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeLook.html">SpikeLook</a> &amp;sp, std::span&lt; const uint32_t &gt; <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeDrawOptions.html">SpikeDrawOptions</a> &amp;o={})</td></tr>
+<tr class="memdesc:a738c7133d099417f1ac31ce6485d9f95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw source notched faceted spike, strata, clipping, half split and heated cracks.  <br /></td></tr>
+<tr class="separator:a738c7133d099417f1ac31ce6485d9f95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="abec2c1ee0c7360212b98830b0424350a" name="abec2c1ee0c7360212b98830b0424350a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abec2c1ee0c7360212b98830b0424350a">&#9670;&#160;</a></span>drawLeaf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::nature::drawLeaf </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>length</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>angle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>flip</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>palette</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>alpha</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw the source turning leaf, shaded underside, midrib, dark rim and trailing stem. </p>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread painter/palette borrows only; no state or callbacks retained. Palette has four stops. @cost Per draw visits the leaf's squared length bounding box; no allocation. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="NatureLeafGeometry_8h_source.html">NatureLeafGeometry.h</a> 第 <a class="el" href="NatureLeafGeometry_8h_source.html#l00011">11</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Clouds_8cpp_source.html#l00014">alpha</a>, <a class="el" href="PortableWorldSnapshot_8cpp_source.html#l00166">angle</a>, <a class="el" href="Fountain_8cpp_source.html#l00012">ca</a>, <a class="el" href="Assert_8h_source.html#l00037">EV_ASSERT</a>, <a class="el" href="Confetti_8cpp_source.html#l00015">flip</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="UrbanCrossField_8cpp_source.html#l00025">inside</a>, <a class="el" href="CartoonPow_8cpp_source.html#l00015">j</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00042">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="Joint2DBindings_8cpp_source.html#l00017">length</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="FloorTextures_8cpp_source.html#l00239">palette</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00015">eve::stylize::pixelfx::PI</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00012">r</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>, <a class="el" href="Fountain_8cpp_source.html#l00012">sa</a>, <a class="el" href="StormCloud_8cpp_source.html#l00013">sq</a>, <a class="el" href="Grass_8cpp_source.html#l00233">u</a>, <a class="el" href="HexRiverMesh_8cpp_source.html#l00019">v</a>, <a class="el" href="AnimClip_8cpp_source.html#l00805">w</a>, <a class="el" href="ImageImporter_8cpp_source.html#l00013">width</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>, <a class="el" href="ForceField_8cpp_source.html#l00057">X</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a> , 以及 <a class="el" href="BluntHit_8cpp_source.html#l00018">Y</a>.</p>
+
+</div>
+</div>
+<a id="abdf8efd4134b53c7a840e02eb4d581e3" name="abdf8efd4134b53c7a840e02eb4d581e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdf8efd4134b53c7a840e02eb4d581e3">&#9670;&#160;</a></span>drawRock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::nature::drawRock </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>angle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1StoneShape.html">StoneShape</a> &amp;&#160;</td>
+          <td class="paramname"><em>shape</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>ramp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>alpha</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>white</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw source 3..8-corner faceted stone, lit/shaded rim and optional white flash with local scratch ownership. </p>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread painter/ramp borrows only; no callbacks or references retained. Ramp has 7+ stops. @cost Visits at most 62x62 source mask cells times at most eight facets per draw; no geometry allocation. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="NatureGeometry_8h_source.html">NatureGeometry.h</a> 第 <a class="el" href="NatureGeometry_8h_source.html#l00044">44</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp_source.html#l00040">a</a>, <a class="el" href="SwordSlash_8cpp_source.html#l00009">a0</a>, <a class="el" href="SwordSlash_8cpp_source.html#l00009">a1</a>, <a class="el" href="Clouds_8cpp_source.html#l00014">alpha</a>, <a class="el" href="PortableWorldSnapshot_8cpp_source.html#l00166">angle</a>, <a class="el" href="ForceBindings_8cpp_source.html#l00256">angles</a>, <a class="el" href="UnityVegetationPreset_8cpp_source.html#l00032">at</a>, <a class="el" href="MeleeHit_8cpp_source.html#l00041">b</a>, <a class="el" href="HexSphereTopology_8cpp_source.html#l00076">c</a>, <a class="el" href="Fountain_8cpp_source.html#l00012">ca</a>, <a class="el" href="PrototypeKit_8cpp_source.html#l00109">d</a>, <a class="el" href="OceanSpectrumFrame_8cpp_source.html#l00025">dx</a>, <a class="el" href="Shadow_8cpp_source.html#l00151">dy</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp_source.html#l00013">edge</a>, <a class="el" href="Assert_8h_source.html#l00037">EV_ASSERT</a>, <a class="el" href="PlasmaBall_8cpp_source.html#l00010">ex</a>, <a class="el" href="PlasmaBall_8cpp_source.html#l00010">ey</a>, <a class="el" href="HexSphereTopology_8cpp_source.html#l00088">first</a>, <a class="el" href="GpuGraph_8cpp_source.html#l00007">g</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="NatureGeometry_8h_source.html#l00033">isInsideStone()</a>, <a class="el" href="CartoonPow_8cpp_source.html#l00015">j</a>, <a class="el" href="stylize_2pixelfx_2Math_8cpp_source.html#l00006">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00017">k</a>, <a class="el" href="Freeze_8cpp_source.html#l00066">L</a>, <a class="el" href="Joint2DBindings_8cpp_source.html#l00017">length</a>, <a class="el" href="Freeze_8cpp_source.html#l00035">lit</a>, <a class="el" href="BuildingFx_8cpp_source.html#l00064">mask</a>, <a class="el" href="Grass_8cpp_source.html#l00063">n</a>, <a class="el" href="CaveSurfaceReactivity_8cpp_source.html#l00151">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp_source.html#l00151">ny</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00014">q</a>, <a class="el" href="IceShatter_8cpp_source.html#l00033">ramp</a>, <a class="el" href="EnvironmentQuery_8cpp_source.html#l00169">raw</a>, <a class="el" href="Fountain_8cpp_source.html#l00012">sa</a>, <a class="el" href="GraphicsShaderResources_8cpp_source.html#l00017">shape</a>, <a class="el" href="TreeMesh_8cpp_source.html#l00158">size</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00015">eve::stylize::pixelfx::TAU</a>, <a class="el" href="devtools_2Snapshot_8cpp_source.html#l00116">top</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00082">vertices</a>, <a class="el" href="Freeze_8cpp_source.html#l00100">white</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00016">eve::stylize::pixelfx::WHITE</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>, <a class="el" href="ForceField_8cpp_source.html#l00057">X</a>, <a class="el" href="Confetti_8cpp_source.html#l00015">x0</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>, <a class="el" href="BluntHit_8cpp_source.html#l00018">Y</a> , 以及 <a class="el" href="Bleeding_8cpp_source.html#l00010">y0</a>.</p>
+
+</div>
+</div>
+<a id="a738c7133d099417f1ac31ce6485d9f95" name="a738c7133d099417f1ac31ce6485d9f95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a738c7133d099417f1ac31ce6485d9f95">&#9670;&#160;</a></span>drawSpike()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::nature::drawSpike </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>base</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>lean</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeLook.html">SpikeLook</a> &amp;&#160;</td>
+          <td class="paramname"><em>sp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>S</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeDrawOptions.html">SpikeDrawOptions</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw source notched faceted spike, strata, clipping, half split and heated cracks. </p>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread borrows only; local float row scratch preserves source Float32 quantization. @cost Per draw linear in the spike bounding rectangle and crack points, capped at400 rows. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="NatureSpikeGeometry_8h_source.html">NatureSpikeGeometry.h</a> 第 <a class="el" href="NatureSpikeGeometry_8h_source.html#l00068">68</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6e861dc5d45d5d068d18c3aa34830404" name="a6e861dc5d45d5d068d18c3aa34830404"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e861dc5d45d5d068d18c3aa34830404">&#9670;&#160;</a></span>floorCrack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; eve::stylize::pixelfx::nature::floorCrack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;&#160;</td>
+          <td class="paramname"><em>R</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>side</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare a source floor crack from injected RNG; side is -1 or +1. @cost Linear in crack length, amortized over the effect lifetime. </p>
+
+<p class="definition">在文件 <a class="el" href="NatureSpikeGeometry_8h_source.html">NatureSpikeGeometry.h</a> 第 <a class="el" href="NatureSpikeGeometry_8h_source.html#l00048">48</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Assert_8h_source.html#l00037">EV_ASSERT</a>, <a class="el" href="Joint2DBindings_8cpp_source.html#l00017">length</a>, <a class="el" href="PrimitiveDrawList_8cpp_source.html#l00076">points</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00041">R</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>.</p>
+
+</div>
+</div>
+<a id="afdb62c8d43c12ce66fe585672efce1b3" name="afdb62c8d43c12ce66fe585672efce1b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdb62c8d43c12ce66fe585672efce1b3">&#9670;&#160;</a></span>gasPuff()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::nature::gasPuff </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>belly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>cap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>hi</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Source layered gas puff; painter is borrowed only for this call. @cost Five bounded discs per visible puff. </p>
+
+<p class="definition">在文件 <a class="el" href="NatureGas_8h_source.html">NatureGas.h</a> 第 <a class="el" href="NatureGas_8h_source.html#l00017">17</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp_source.html#l00040">a</a>, <a class="el" href="ProjectIndexGraph_8cpp_source.html#l00017">body</a>, <a class="el" href="Poof_8cpp_source.html#l00014">hi</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00012">r</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="NatureGas_8h_source.html#l00050">eve::stylize::pixelfx::nature::Gas::draw()</a>.</p>
+
+</div>
+</div>
+<a id="ada0cd5b1537cd51c70ad164b2d43e6c9" name="ada0cd5b1537cd51c70ad164b2d43e6c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada0cd5b1537cd51c70ad164b2d43e6c9">&#9670;&#160;</a></span>isInsideStone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::pixelfx::nature::isInsideStone </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td>
+          <td class="paramname"><em>vertices</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query the source polygon interior with its original edge crossing order. </p>
+
+<p class="definition">在文件 <a class="el" href="NatureGeometry_8h_source.html">NatureGeometry.h</a> 第 <a class="el" href="NatureGeometry_8h_source.html#l00033">33</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp_source.html#l00040">a</a>, <a class="el" href="MeleeHit_8cpp_source.html#l00041">b</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="UrbanCrossField_8cpp_source.html#l00025">inside</a>, <a class="el" href="CartoonPow_8cpp_source.html#l00015">j</a>, <a class="el" href="TerrainImageAdapter_8cpp_source.html#l00082">vertices</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="NatureGeometry_8h_source.html#l00044">drawRock()</a>.</p>
+
+</div>
+</div>
+<a id="acd5cce6501ca09caa75bae81e918237e" name="acd5cce6501ca09caa75bae81e918237e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd5cce6501ca09caa75bae81e918237e">&#9670;&#160;</a></span>randomStoneShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1StoneShape.html">StoneShape</a> eve::stylize::pixelfx::nature::randomStoneShape </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;&#160;</td>
+          <td class="paramname"><em>rng</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare the source random-corner stone, consuming the corner-count sample first. @cost Same fixed bounded preparation as stoneShape, once per emission. </p>
+
+<p class="definition">在文件 <a class="el" href="NatureGeometry_8h_source.html">NatureGeometry.h</a> 第 <a class="el" href="NatureGeometry_8h_source.html#l00028">28</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="SquirrelBinding_8cpp_source.html#l00033">count</a>, <a class="el" href="Achievement_8cpp_source.html#l00014">rng</a> , 以及 <a class="el" href="NatureGeometry_8h_source.html#l00015">stoneShape()</a>.</p>
+
+</div>
+</div>
+<a id="a6210cf7c1fb4cff97606c33aba24baae" name="a6210cf7c1fb4cff97606c33aba24baae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6210cf7c1fb4cff97606c33aba24baae">&#9670;&#160;</a></span>spikeCrack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; eve::stylize::pixelfx::nature::spikeCrack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;&#160;</td>
+          <td class="paramname"><em>R</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>u</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>v</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>direction</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare a source crack in normalized height/width coordinates. @cost At most ten owning points, sampled once per prepared spike. </p>
+
+<p class="definition">在文件 <a class="el" href="NatureSpikeGeometry_8h_source.html">NatureSpikeGeometry.h</a> 第 <a class="el" href="NatureSpikeGeometry_8h_source.html#l00035">35</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp_source.html#l00040">a</a>, <a class="el" href="MeleeHit_8cpp_source.html#l00041">b</a>, <a class="el" href="RoadTraffic_8cpp_source.html#l00020">direction</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="PrimitiveDrawList_8cpp_source.html#l00076">points</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00041">R</a>, <a class="el" href="Grass_8cpp_source.html#l00233">u</a> , 以及 <a class="el" href="HexRiverMesh_8cpp_source.html#l00019">v</a>.</p>
+
+</div>
+</div>
+<a id="a414ad8edbde0a5200437d071fdac90f5" name="a414ad8edbde0a5200437d071fdac90f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a414ad8edbde0a5200437d071fdac90f5">&#9670;&#160;</a></span>spikeLook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1SpikeLook.html">SpikeLook</a> eve::stylize::pixelfx::nature::spikeLook </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;&#160;</td>
+          <td class="paramname"><em>R</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare the source spike's fixed look with injected RNG. @cost Bounded at five notches and four strata, once per spike lifetime. </p>
+
+<p class="definition">在文件 <a class="el" href="NatureSpikeGeometry_8h_source.html">NatureSpikeGeometry.h</a> 第 <a class="el" href="NatureSpikeGeometry_8h_source.html#l00023">23</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00391">m</a>, <a class="el" href="Grass_8cpp_source.html#l00063">n</a>, <a class="el" href="NatureSpikeGeometry_8h_source.html#l00016">eve::stylize::pixelfx::nature::SpikeLook::notches</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00041">R</a> , 以及 <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>.</p>
+
+</div>
+</div>
+<a id="ac2ffb77e89491175a7e77579f090606d" name="ac2ffb77e89491175a7e77579f090606d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2ffb77e89491175a7e77579f090606d">&#9670;&#160;</a></span>stoneShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1StoneShape.html">StoneShape</a> eve::stylize::pixelfx::nature::stoneShape </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;&#160;</td>
+          <td class="paramname"><em>rng</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare source corners with explicit injected RNG and a compiled 5..8-corner count. @cost Constant bounded trigonometry per emitted stone, amortized over its lifetime. </p>
+
+<p class="definition">在文件 <a class="el" href="NatureGeometry_8h_source.html">NatureGeometry.h</a> 第 <a class="el" href="NatureGeometry_8h_source.html#l00015">15</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp_source.html#l00040">a</a>, <a class="el" href="SwordSlash_8cpp_source.html#l00009">a0</a>, <a class="el" href="SquirrelBinding_8cpp_source.html#l00033">count</a>, <a class="el" href="NatureGeometry_8h_source.html#l00011">eve::stylize::pixelfx::nature::StoneShape::count</a>, <a class="el" href="Assert_8h_source.html#l00037">EV_ASSERT</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00012">r</a>, <a class="el" href="Achievement_8cpp_source.html#l00014">rng</a>, <a class="el" href="GraphicsShaderResources_8cpp_source.html#l00017">shape</a>, <a class="el" href="DamageNumber_8cpp_source.html#l00021">squash</a> , 以及 <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00015">eve::stylize::pixelfx::TAU</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="NatureGeometry_8h_source.html#l00028">randomStoneShape()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 水面与环境控制</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">水面与环境控制</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>水面与环境控制</h1>
+<p><a class="el" href="mod_graphics.html">返回图形渲染模块</a></p>
+<h3>Pcg 水面系统控制器</h3>
+<p><code>eve.WaterSystemSettings()</code> 配置 <code>refreshRate</code>、<code>infiniteMode</code>、<code>autoRefresh</code>、 <code>ignoreSceneConditions</code>，并通过 <code>setAutoUpdateMode(0|1)</code> 选择 Interval 或 SceneConditions。 <code>eve.WaterSceneConditions()</code> 提供 <code>sunIntensity</code>、<code>hour</code>、<code>minute</code>、<code>sunAvailable</code>、 <code>timeAvailable</code>，以及 <code>setSunColor(r,g,b)</code>、<code>setSunDirection(x,y,z)</code>。调用者提交快照， 因此控制器不会搜索全局场景，也不会持有相机、太阳或玩家指针。</p>
+<p><code>eve.WaterSystemState()</code> 暴露权威 <code>seaLevel</code>、<code>positionX</code>、<code>positionY</code>、<code>positionZ</code>、 <code>refreshRemaining</code>、<code>sceneCheckFrames</code>、<code>refreshRevision</code> 和 <code>initialized</code> 状态。 先调用 <code>initializeWaterSystem(state,settings,scene,initialFrames)</code>；随后每帧调用 <code>advanceWaterSystem(state,settings,scene,playerX,playerZ,dt,nextFrames)</code>。返回的 Result 值为 本帧是否应重新生成反射。无限模式把 X/Z 跟随输入位置并始终把 Y 锁定为 seaLevel。 Interval 模式保留 Pcg 的严格小于零触发和 refreshRate 重置；SceneConditions 比较太阳颜色、 强度、方向与可选时间，并使用调用者注入的 nextFrames 取代隐藏随机数。 <code>updateWaterSeaLevel(state,level,regenerate)</code> 原子更新高度，并在要求重建时递增 refreshRevision。 所有失败都保留原状态；dt、刷新间隔、场景值和延迟会完整验证。 </p><h3>Pcg WindManager 音量控制</h3>
+<p><code>eve.VegetationWindAudioState()</code> 与 <code>eve.advanceVegetationWindAudio(state,windStrength,transitionTime,dt,enabled,clipAvailable)</code> 移植 WindManager 的风声控制器。状态拥有 currentWindSpeed、anchorVolume、volume、processing 和 playing； 函数只计算确定性的音量状态，不跨模块持有 Audio Source。脚本应创建循环、listener-relative Source， 每帧把 state.volume 写入 Source。实现保留源码行为：currentWindSpeed 不更新，非零风速每帧重启处理； 上升在目标下方 0.05 内吸附，下降比较不对称而通常渐近目标。dt 与 transitionTime 均显式注入。</p>
+<h3>Pcg 程序化水面网格</h3>
+<p><code>eve.WaterMeshSettings()</code> 提供 <code>sizeX</code>、<code>sizeY</code>、<code>sizeZ</code>、<code>densityX</code>、<code>densityY</code>、<code>height</code>， 并通过 <code>setType(0|1)</code> 选择 Plane 或 Circle。<code>eve.calculateWaterMeshTriangles(settings)</code> 在分配前返回 Pcg 算法的三角形数量；<code>water.createProceduralMesh(settings)</code> 验证并上传网格，返回顶点数量。 Plane 按 <code>round(density/40*size)+1</code> 建立规则格点。Circle 使用同心六边环，环数取 <code>round(densityX/40*sizeX/2)</code>，并保留 Pcg 的环缝合索引、UV 缩放与非对称 X/Z 密度行为。 无效、过小或超过单轴 4096 点的输入返回诊断且保留 Water 当前网格。Custom 对应调用者直接提供 EVEngine Mesh，不复制 Unity MeshFilter 的资源引用模式。</p>
+<h3>PWS 水波方向</h3>
+<p><code>water.setWaveDirectionAngle(degrees)</code> 返回标准 Result，并设置 PWS_WaterSystem 的 <code>directionAngle</code>，并将任意有限角度归一化到 [0,360)；<code>water.getWaveDirectionAngle()</code> 返回当前角度。Vulkan GLSL 与 WebGPU WGSL 都按该角度旋转 顶点位移和片元细浪坐标。实现把角度编码在 128 字节水参数块的 ripple-count 小数部分；整数涟漪数量保持 不变，避免超过 Vulkan 保证支持的最小 push-constant 容量。</p>
+<h3>Pcg 水深色带</h3>
+<p><code>eve.WaterDepthGradient()</code> 分别拥有颜色键和透明度键。<code>addColorStop(time,r,g,b)</code> 与 <code>addAlphaStop(time,a)</code> 返回 Result；<code>clear()</code> 清空两组键。<code>water.setDepthGradient(gradient,resolution)</code> 生成 <code>resolution × resolution</code> 的 RGBA8 Clamp 色带，并严格按 Pcg 使用 <code>x/resolution</code> 采样， 返回像素数量。可通过 <code>getDepthGradientTexture()</code> 将同一纹理设置给使用 Water shader 的 Renderable3D normal slot；直接调用 Water.draw 时会自动绑定。<code>clearDepthGradient()</code> 恢复深浅双色模式。 无键、重复时间或 2..4096 外的分辨率失败并保留当前纹理。</p>
+<h3>Pcg 平面水反射规划</h3>
+<p><code>eve.WaterPlanarReflectionSettings()</code> 移植 <code>PcgPlanarReflections.PlanarReflectionSettings</code>：反射开关、 天空跳过、Full/Half/Third/Quarter 分辨率倍率、clip-plane 偏移、反射层、阴影、统一或逐层渲染距离和 基础纹理分辨率。<code>setResolutionMultiplier(0..3)</code> 选择倍率，<code>setLayerDistance(layer,distance)</code> 设置 32 层距离。 <code>eve.WaterPlanarReflectionInput()</code> 通过 <code>setCameraPosition</code>、<code>setCameraForward</code> 及 <code>waterPlaneY</code>、<code>renderScale</code>、 <code>orthographic</code>、<code>reflectionOrPreviewCamera</code> 提供不可变帧快照。</p>
+<p>调用 <code>buildWaterPlanarReflectionPlan(output,settings,input)</code> 后，output 包含镜像相机位置/方向、世界裁剪平面、 反射矩阵、排除水层 4 的 culling mask、32 层距离、捕获分辨率和 <code>shouldRender</code>。Third 精确保留 Pcg 的 0.33 倍率及整数截断。规划器纯计算且不持有相机、纹理或场景节点；调用者用结果配置现有离屏捕获，再将纹理 传给 <code>Water.drawWithPlanarReflection</code>。非法枚举、非有限值、负距离或无效分辨率返回 Result，保持 output 不变。</p>
+<p>设置字段为 <code>disableSkyboxReflections</code>、<code>clipPlaneOffset</code>、<code>reflectLayers</code>、<code>shadows</code>、 <code>enableRenderDistance</code>、<code>enablePerLayerDistances</code>、<code>customRenderDistance</code> 和 <code>textureResolution</code>。 结果字段为 <code>textureWidth</code>、<code>textureHeight</code>、<code>cullingMask</code>、<code>renderShadows</code>；读取镜像数据使用 <code>getCameraX()</code>、<code>getCameraY()</code>、<code>getCameraZ()</code>、<code>getForwardY()</code>、<code>getLayerDistance(layer)</code> 与 <code>getReflectionMatrix(column,row)</code>。</p>
+<h3>Pcg 水下效果状态机</h3>
+<p><code>UnderwaterColorGradient.addStop(time,r,g,b)</code> 建立深度或时段颜色渐变，<code>clear()</code> 清空键。 <code>WaterUnderwaterSettings</code> 提供 <code>enabled</code>、<code>supportFog</code>、<code>supportPostFx</code>、<code>enableTransitionFx</code>、 <code>useCaustics</code>、<code>hdrp</code>、<code>overrideFogColor</code>、<code>fogDepth</code>、<code>fogDistance</code>、<code>hdrpFogDistance</code>、 <code>nearFogDistance</code>、<code>fogDensity</code>、<code>playbackVolume</code>、<code>causticSize</code>、<code>framesPerSecond</code>、 <code>causticTextureCount</code>、<code>overrideFogCurve</code>、<code>anisotropyShallow</code>、<code>anisotropyDeep</code>，并用 <code>setFogColorMultiplier</code>、<code>setOverrideFogMultiplier</code> 写入颜色乘数。</p>
+<p><code>WaterUnderwaterInput</code> 的 <code>cameraY</code>、<code>seaLevel</code>、<code>timeOfDay</code>、<code>causticTicks</code>、<code>hasMainLight</code> 和 <code>setMainLightColor</code> 是不可变帧输入。调用 <code>advanceWaterUnderwaterEffects(state,output,settings,input,depthGradient,timeGradient,postExposureCurve,postColorGradient)</code> 后， <code>WaterUnderwaterState</code> 保存 <code>initialized</code>、<code>isUnderwater</code>、<code>causticFrame</code>；output 发布 <code>entered</code>、<code>exited</code>、<code>playSubmergeDown</code>、<code>playSubmergeUp</code>、<code>loopAudio</code>、<code>particles</code>、<code>horizon</code>、 <code>surfaceVfx</code>、<code>postFx</code>、<code>transitionFx</code>、<code>caustics</code>、<code>causticSize</code>、<code>depth01</code>、<code>fogStart</code>、 <code>fogEnd</code>、<code>hdrpBaseHeight</code>、<code>hdrpMeanFreePath</code>、<code>hdrpProbeDimmer</code>、<code>hdrpAnisotropy</code>、 <code>hdrpDepthExtent</code>，颜色由 <code>getFogR()</code>、<code>getFogG()</code>、<code>getFogB()</code> 读取。</p>
+<p>相机位于海面或以下视为水下。普通路径按深度渐变、主光颜色和非负分量偏移生成雾；override 路径按 timeOfDay 渐变和乘数生成雾。HDRP 输出精确保留 Pcg 的深度插值常量。音频、粒子、Volumetric、灯光 cookie 与后处理仍由各 provider 消费该快照；状态机不持有跨模块对象。所有输入先完整验证，失败时 state 与 output 均保持不变。</p>
+<p><code>WaterSurfaceFogSnapshot</code> 保存离水后恢复的 <code>density</code>、<code>start</code>、<code>end</code>、<code>height</code>、<code>heightFalloff</code>， 颜色通过 <code>setColor(r,g,b)</code> 设置。<code>applyWaterUnderwaterFog(volumetric,output,surface)</code> 在完整验证后，把水下 <code>fogColor</code>、<code>fogDensity</code>、<code>fogStart</code>、<code>fogEnd</code>、<code>fogHeight</code> 写入借用的 <code>Volumetric</code>；离水时恢复 surface。 EVEngine 的距离雾要求非负起点，因此 Pcg 默认 <code>nearFogDistance=-4</code> 在 provider 边界钳制到 0。 <code>Volumetric.projectDirectionalCookie(graphics,depth,cookie,worldSize,intensity)</code> 从硬件深度重建世界位置， 沿主光方向建立投影平面并重复采样 cookie；参数只在本次渲染调用中借用，不跨帧保存纹理指针。</p>
+<p><code>UnderwaterScalarCurve.addKey(time,value)</code> 与 <code>clear()</code> 定义时段曝光曲线。设置中的 <code>timeDrivenPostFx</code>、<code>constantPostExposure</code>、<code>setConstantPostColor(r,g,b)</code> 选择 Pcg 的天气时段模式或 固定模式。输出的 <code>postExposure</code> 和 <code>getPostR()</code>、<code>getPostG()</code>、<code>getPostB()</code> 是本帧后处理值； <code>WaterSurfacePostFxSnapshot</code> 用 <code>exposureEv</code> 和 <code>setColor(r,g,b)</code> 保存表面状态。 <code>applyWaterUnderwaterPostFx(graphics,camera,output,surface)</code> 将水下曝光写入借用的 Camera3D，并把 RGB 颜色过滤写入 Graphics 的最终 HDR 曝光阶段；离水时原子恢复 snapshot。Vulkan SPIR-V 与 WebGPU WGSL 使用相同的线性颜色乘法。 Pcg 内置 transition prefab 的 Y 尺寸 0.05 和 <code>blendDistance=0.025</code> 分别对应设置中的 <code>transitionHalfHeight=0.025</code> 与 <code>transitionBlendDistance=0.025</code>。水下距海面不超过半高时 <code>transitionWeight=1</code>，随后在 0.025 米内衰减到 0；<code>transitionVignette=0.25</code> 和 <code>transitionLensDistortion=0.252</code> 来自原始 Post Processing asset。输出发布同名 vignette/lens 值， <code>WaterSurfacePostFxSnapshot.vignette</code> 与 <code>lensDistortion</code> 保存表面状态；适配器将它们接入 Vulkan/WebGPU 最终 HDR 合成的径向暗角和 UV 畸变。该 profile 启用的 Lift/Gamma/Gain trackball 先按 Unity Post Processing v2 的 <code>ColorToLift</code>、<code>ColorToInverseGamma</code>、<code>ColorToGain</code> 转为 HDR 系数，再按 <code>transitionWeight</code> 从 中性值混合；<code>setTransitionLift</code>、<code>setTransitionInverseGamma</code>、<code>setTransitionGain</code> 可覆盖资源值， <code>WaterSurfacePostFxSnapshot.setLiftGammaGain(...)</code> 保存离水后的恢复状态。profile 的黑色 Color Filter 同样按 过渡权重从白色混合，并与既有水下时段颜色相乘；<code>setTransitionColorFilter(r,g,b)</code> 可覆盖该资源值。 脚本可用 <code>getTransitionLiftR()</code>、<code>getTransitionInverseGammaR()</code>、<code>getTransitionGainR()</code> 和 <code>getTransitionColorFilterR()</code> 读取代表性的红通道结果以诊断当前混合状态。 <code>transitionVignetteSmoothness=0.8</code>、<code>transitionLensScale=1.02</code>（surface snapshot 中对应 <code>vignetteSmoothness</code>、<code>lensScale</code>）保留 profile 的其余启用值；混合时分别从 Unity 的中性值 0.2 和 1.0 过渡。最终 pass 使用 Post Processing v2 的 classic vignette 幂函数以及正镜头 畸变的 theta/sigma/tangent 采样公式，而非简单二次 UV 偏移。 <code>WaterSurfaceMaterialSnapshot</code> 用 <code>setColor(r,g,b)</code> 和 <code>alpha</code> 保存水面 tint。 <code>applyWaterUnderwaterMaterial(renderable,output,surface)</code> 对应 Pcg <code>UpdateUnderwaterMaterial</code>：水下把 <code>getUnderwaterMaterialR()</code>、<code>getUnderwaterMaterialG()</code>、<code>getUnderwaterMaterialB()</code> 发布的颜色写入专用水面 Renderable3D，离水时恢复 snapshot。有主光时颜色来自 <code>mainLightColor</code>，没有主光时使用 Pcg 的 <code>#CFCFCF</code> 回退值；适配器同步借用对象且在验证完成前不修改 tint。 <code>applyWaterUnderwaterHorizon(horizon,output)</code> 同步借用 Renderable3D，并严格按状态机的 <code>horizon</code> 输出控制 可见性；HDRP 路径和离水状态都会隐藏该网格。<code>getVisible()</code> 可读取最终可见状态。</p>
+<p><code>WaterUnderwaterDisableTriggerState</code> 与 <code>WaterUnderwaterTriggerEvent</code> 对应 Pcg <code>DisableUnderwaterFXTrigger</code>。事件的 <code>sensorTag</code>、<code>visitorTag</code>、<code>entered</code>、<code>exited</code> 从 <code>World3D</code> 的 begin/end trigger 缓冲复制 Sensor/Visitor Shape Tag， 再调用 <code>advanceWaterUnderwaterDisableTrigger(state,event,expectedSensorTag,expectedVisitorTag)</code>；匹配的 enter 把 <code>effectsEnabled</code> 设为 false，匹配的 exit 恢复为 true，其他标签不改变状态。每个事件必须恰有一个方向， 非法标签或方向在发布前失败。将结果写入 <code>WaterUnderwaterSettings.enabled</code> 后再推进水下状态机。</p>
+<p>Pcg 自动景深跟焦计算使用 <code>DepthOfFieldFocusSettings/Input/State/Output</code> 和 <code>evaluateDepthOfFieldFocus(state, output, settings, input)</code>。应用层负责用 World3D 或其他权威场景查询提供 中心射线命中距离或目标距离；计算器复现 FollowScreen、FollowTarget、FixedOffset、玩家遮挡回退到最大距离 以及 <code>deltaSeconds * response</code> 平滑，并输出 focusDistance、aperture 和 focalLength。状态由调用者持有。 字段 <code>tracking</code>、<code>interactWithPlayer</code>、<code>focusOffset</code> 控制模式与偏移；输入字段 <code>hasRayHit</code>、 <code>hitPlayer</code>、<code>rayHitDistance</code>、<code>hasTarget</code>、<code>targetDistance</code> 描述查询结果。状态字段 <code>maximumExceeded</code> 记录玩家遮挡或最大距离回退，输出字段 <code>active</code> 表示效果是否启用。</p>
+<p><code>gfx.newDepthOfField()</code> 创建跨后端景深 compositor。<code>DepthOfField.apply(source, linearDepth,
+focusDistance, focusRange, maximumBlurPixels, nearPlane, farPlane)</code> 返回借用的内部 HDR 结果纹理； <code>applyTo</code> 写入调用者提供的 Canvas。<code>linearDepth</code> 使用 GBuffer <code>getDepthTexture()</code> 的归一化线性深度。 焦距附近保持清晰，离焦程度按世界距离差增长，并以 <code>maximumBlurPixels</code> 限制采样半径。 活动 Camera3D 可调用 <code>setDepthOfField(focusDistance, focusRange, maximumBlurPixels)</code>，把镜头状态接入 最终场景合成；<code>clearDepthOfField()</code> 关闭效果。启用时应同时在 RenderControl 开启 G-buffer。</p>
+<h3>Pcg 反射探针距离裁剪</h3>
+<p><code>ReflectionProbeRegistry.setDistanceCullingEnabled(true)</code> 启用 Pcg 风格的硬距离资格； <code>setMaxRenderDistance(distance)</code> 设置正且有限的相机到探针中心距离。每次 <code>updateCamera(camera)</code> 更新 所有探针的资格，<code>getLastDistanceCulledCount()</code> 返回被拒绝数量。距离外探针不会消耗 <code><a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick()</a></code> 的捕获和 过滤预算；重新进入范围会排队一次完整 recapture。距离判断使用严格的 <code>distance &gt;= maximum</code> 淘汰， 对应 Pcg 的 <code>distance &lt; maximum</code> 启用规则。注册表仍负责八槽稳定选择、优先级和滞回。</p>
+<p><code>getDistanceCullingEnabled()</code> 与 <code>getMaxRenderDistance()</code> 返回当前配置，便于运行时面板和存档系统读取。</p>
+<p>Camera3D 的物理镜头与裁剪读取接口为 setPhysicalLens、getAperture、getFocalLength、getNearClip 和 getFarClip。物理参数保存在相机权威组件中，供照片模式和后处理共同读取。</p>
+<h3>Pcg PhotoMode Water 权威配置</h3>
+<p>PcgWaterPhotoModeAuthority 通过 setAuthority 管理唯一 Water 字段租约。它接收反射开关、额外距离、分辨率、LOD bias、Underwater fog color、density 与 distance 七个字段。applyToPlanarSettings 将值写入 WaterPlanarReflectionSettings；其中 lodBias 同时缩放实际 capture layer culling distance。applyToUnderwaterSettings 将颜色和雾参数写入 WaterUnderwaterSettings，水下求值会直接使用照片模式颜色。</p>
+<h3>Pcg PhotoMode Grass 权威配置</h3>
+<p><code>GrassField.setPhotoModeAuthority(true)</code> 将当前 GPU 草地场注册为照片模式 Grass 域唯一所有者；关闭或销毁字段时撤销。<code>m_globalGrassDensity</code> 控制 shader 的确定性实例密度丢弃，<code>m_globalGrassDistance</code> 与 <code>m_cameraCellDistance</code> 缩放硬裁剪、淡出和渲染距离，<code>m_cameraCellSubdivision</code> 以二次幂调整 cell 覆盖范围。<code>getPhotoModeDensity</code>、<code>getPhotoModeDistance</code>、<code>getPhotoModeCellDistance</code> 和 <code>getPhotoModeCellSubdivision</code> 返回当前倍率。重新上传 foliage 或调用 <code>setTerrainDetailOverwrite</code> 后会再次应用这些倍率。</p>
+<h3>Pcg PhotoMode Graphics 权威配置</h3>
+<p><code>PcgGraphicsPhotoModeAuthority</code> 绑定 Graphics、RenderControl 与 Camera3D 后，以显式租约接收 LOD bias、anti-aliasing、shadow distance、shadow resolution 和 shadow cascades。LOD bias 直接缩放所有 Renderable3D 网格 LOD 的选择距离；AA 枚举切换真实 FXAA、SMAA、TAA 或关闭合成；阴影距离写入 Camera3D 每层 caster 裁剪，并投影到 <code>ShadowSchemeSettings::directionalMaxDistance</code>（钳制到 [8, 256] m）以扩展 CSM 覆盖。<code>m_shadowResolution</code>（0..3）映射为 atlas 边长 512/1024/2048/4096 并写入 scheme，触发动态阴影分辨率重建；级联数量目前仍为编译期 3 级（<code>m_shadowCascades</code> 保存在状态中供后续扩展）。</p>
+<p>状态读取方法为 getAuthority、getReflectionEnabled、getReflectionDistance、getReflectionResolution、getReflectionLodBias、getFogDensity、getFogDistance、getFogRed、getFogGreen 和 getFogBlue。WaterPlanarReflectionSettings 也公开 lodBias。</p>
+<h3>Pcg PhotoMode 全局阴影倍率</h3>
+<p><code>PcgGraphicsPhotoModeAuthority</code> 同时接受 Lighting 域的 <code>m_globalShadowDistanceMultiplier</code>。实际 32 层 shadow caster 裁剪距离为 <code>m_shadowDistance * multiplier</code>，基础距离与倍率分别保存，任一字段变化都会重新投影。 </p><h3>GPU skin influence limit</h3>
+<p>The native <code>Graphics::setMesh3DSkinInfluenceLimit</code> draw state selects the strongest 1, 2, or 4 vertex influences for subsequent skinned mesh draws. Retained weights are renormalized in the forward, G-buffer, and shadow vertex paths. <code>Renderable3D</code> applies Pcg LOD <code>SkinQuality</code> per selected level; <code>Auto</code> resolves to the engine default of four influences.</p>
+<h3>Pcg ReflectionMasker</h3>
+<p><code>eve.WaterReflectionMasker()</code> 根据玩家在当前地形中的归一化 X/Z 位置控制平面反射。 <code>configure(channel,min,max,enabled)</code> 的 channel 为 0 R、1 G、2 B、3 A、4 RGBA，阈值为闭区间； RGBA 模式任一通道命中即启用。<code>setMask(imageData)</code> 会复制像素，不跨帧保留图片指针，<code>clearMask()</code> 清除遮罩。<code>evaluate(playerX,playerZ,terrainX,terrainZ,width,depth,reflectionSettings)</code> 返回 0 Unchanged、 1 Enabled 或 2 Disabled，并在状态变化时同步 <code>WaterPlanarReflectionSettings.enabled</code>。 <code>getEnabled()</code>、<code>getHeightFeaturesEnabled()</code>、<code>getSampleX()</code> 和 <code>getSampleY()</code> 返回最近状态与采样坐标。</p>
+<p>独立天空的 <code>eve.sky-wisps/3</code> 资源增加 <code>sunDisk.color</code>（线性 HDR RGB）和 <code>sunDisk.shape</code>（弧度半径、正柔化指数、非负反射倍率）。旧版本禁用圆盘。 参数随资源准备复制，太阳方向复用独立帧快照；绘制不推进模拟时间。 主视图和反射复用同一材质，圆盘在薄云混合、父材质对比度和高度雾之前合成。 圆盘颜色目前是明确的配置常量，尚未接入昼夜颜色曲线或二维动态云遮罩。</p>
+<p><code>eve.sky-wisps/4</code> 进一步要求十二个 <code>sunDiskCurve</code> 键（RGB 各四个）： <code>[height,value,arriveTangent,leaveTangent]</code>，每通道高度严格递增，末键值为正。 按独立太阳方向计算高度，采用无权重三次 Hermite 插值及常量端点外推； 颜色相对于末键缩放。准备阶段验证并复制所有数据，绘制期间不读取文件或推进时钟。 版本 1—3 保留原有恒定圆盘颜色。该路径尚不包含日食、天气衰减或曲线 HSV 调整。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

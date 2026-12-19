@@ -1,0 +1,431 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::rig::Solved结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html">rig</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::rig::Solved结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning solved pose; all joints and frames are expressed in y-up local space.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="Rig_8h_source.html">Rig.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a414b6667ee3cc0287e5a9e4d44ee5368" id="r_a414b6667ee3cc0287e5a9e4d44ee5368"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#a414b6667ee3cc0287e5a9e4d44ee5368">pose</a></td></tr>
+<tr class="separator:a414b6667ee3cc0287e5a9e4d44ee5368"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8b4eaaf99b702ce52186e2a1f29206d" id="r_ab8b4eaaf99b702ce52186e2a1f29206d"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Frame.html">Frame</a>, size_t(<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ae93f994f01c537c4e2f7d8528c3eb5e9">Bone::Count</a>)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#ab8b4eaaf99b702ce52186e2a1f29206d">frames</a> {}</td></tr>
+<tr class="separator:ab8b4eaaf99b702ce52186e2a1f29206d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76d2700610b3988272c2c080a9445abb" id="r_a76d2700610b3988272c2c080a9445abb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#a76d2700610b3988272c2c080a9445abb">axis</a> {}</td></tr>
+<tr class="separator:a76d2700610b3988272c2c080a9445abb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabf3b17ae85ffa1ec7334823661029f1" id="r_aabf3b17ae85ffa1ec7334823661029f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#aabf3b17ae85ffa1ec7334823661029f1">side</a> {}</td></tr>
+<tr class="separator:aabf3b17ae85ffa1ec7334823661029f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64d6ad16f9c51d2ef2bdd268410b4409" id="r_a64d6ad16f9c51d2ef2bdd268410b4409"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#a64d6ad16f9c51d2ef2bdd268410b4409">shoulderN</a> {}</td></tr>
+<tr class="separator:a64d6ad16f9c51d2ef2bdd268410b4409"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa00b447336a3c79ef146eb0f38e7c087" id="r_aa00b447336a3c79ef146eb0f38e7c087"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#aa00b447336a3c79ef146eb0f38e7c087">shoulderF</a> {}</td></tr>
+<tr class="separator:aa00b447336a3c79ef146eb0f38e7c087"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a717734213a90730806e4e33b2b7e65da" id="r_a717734213a90730806e4e33b2b7e65da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#a717734213a90730806e4e33b2b7e65da">hipN</a> {}</td></tr>
+<tr class="separator:a717734213a90730806e4e33b2b7e65da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d0b701f4bc9183f6e3d4d93beeec121" id="r_a1d0b701f4bc9183f6e3d4d93beeec121"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#a1d0b701f4bc9183f6e3d4d93beeec121">hipF</a> {}</td></tr>
+<tr class="separator:a1d0b701f4bc9183f6e3d4d93beeec121"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2f18c1a9b3da93feca261e6ec2b81b4" id="r_ac2f18c1a9b3da93feca261e6ec2b81b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#ac2f18c1a9b3da93feca261e6ec2b81b4">armN</a> {}</td></tr>
+<tr class="separator:ac2f18c1a9b3da93feca261e6ec2b81b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0757029e43b7df6ad3a9a238c60de385" id="r_a0757029e43b7df6ad3a9a238c60de385"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#a0757029e43b7df6ad3a9a238c60de385">armF</a> {}</td></tr>
+<tr class="separator:a0757029e43b7df6ad3a9a238c60de385"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab626c3d8659a75a51ac779e9474bf68d" id="r_ab626c3d8659a75a51ac779e9474bf68d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#ab626c3d8659a75a51ac779e9474bf68d">legN</a> {}</td></tr>
+<tr class="separator:ab626c3d8659a75a51ac779e9474bf68d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4094110b744c2a0c826c047b5294ab27" id="r_a4094110b744c2a0c826c047b5294ab27"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#a4094110b744c2a0c826c047b5294ab27">legF</a> {}</td></tr>
+<tr class="separator:a4094110b744c2a0c826c047b5294ab27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea4c5d9cb96ecc8386a487594d4fefed" id="r_aea4c5d9cb96ecc8386a487594d4fefed"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#aea4c5d9cb96ecc8386a487594d4fefed">turn</a> = 0</td></tr>
+<tr class="separator:aea4c5d9cb96ecc8386a487594d4fefed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Owning solved pose; all joints and frames are expressed in y-up local space. </p>
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00165">165</a> 行定义.</p>
+</div><h2 class="groupheader">类成员变量说明</h2>
+<a id="a0757029e43b7df6ad3a9a238c60de385" name="a0757029e43b7df6ad3a9a238c60de385"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0757029e43b7df6ad3a9a238c60de385">&#9670;&#160;</a></span>armF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a> eve::stylize::pixelfx::rig::Solved::armF {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00169">169</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ac2f18c1a9b3da93feca261e6ec2b81b4" name="ac2f18c1a9b3da93feca261e6ec2b81b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2f18c1a9b3da93feca261e6ec2b81b4">&#9670;&#160;</a></span>armN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a> eve::stylize::pixelfx::rig::Solved::armN {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00169">169</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a76d2700610b3988272c2c080a9445abb" name="a76d2700610b3988272c2c080a9445abb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76d2700610b3988272c2c080a9445abb">&#9670;&#160;</a></span>axis</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> eve::stylize::pixelfx::rig::Solved::axis {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00168">168</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab8b4eaaf99b702ce52186e2a1f29206d" name="ab8b4eaaf99b702ce52186e2a1f29206d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8b4eaaf99b702ce52186e2a1f29206d">&#9670;&#160;</a></span>frames</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Frame.html">Frame</a>, size_t(<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ae93f994f01c537c4e2f7d8528c3eb5e9">Bone::Count</a>)&gt; eve::stylize::pixelfx::rig::Solved::frames {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00167">167</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1d0b701f4bc9183f6e3d4d93beeec121" name="a1d0b701f4bc9183f6e3d4d93beeec121"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d0b701f4bc9183f6e3d4d93beeec121">&#9670;&#160;</a></span>hipF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> eve::stylize::pixelfx::rig::Solved::hipF {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00168">168</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a717734213a90730806e4e33b2b7e65da" name="a717734213a90730806e4e33b2b7e65da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a717734213a90730806e4e33b2b7e65da">&#9670;&#160;</a></span>hipN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> eve::stylize::pixelfx::rig::Solved::hipN {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00168">168</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4094110b744c2a0c826c047b5294ab27" name="a4094110b744c2a0c826c047b5294ab27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4094110b744c2a0c826c047b5294ab27">&#9670;&#160;</a></span>legF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a> eve::stylize::pixelfx::rig::Solved::legF {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00169">169</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab626c3d8659a75a51ac779e9474bf68d" name="ab626c3d8659a75a51ac779e9474bf68d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab626c3d8659a75a51ac779e9474bf68d">&#9670;&#160;</a></span>legN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a> eve::stylize::pixelfx::rig::Solved::legN {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00169">169</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a414b6667ee3cc0287e5a9e4d44ee5368" name="a414b6667ee3cc0287e5a9e4d44ee5368"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a414b6667ee3cc0287e5a9e4d44ee5368">&#9670;&#160;</a></span>pose</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> eve::stylize::pixelfx::rig::Solved::pose</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00166">166</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Rig_8cpp_source.html#l00474">eve::stylize::pixelfx::rig::solve()</a>.</p>
+
+</div>
+</div>
+<a id="aa00b447336a3c79ef146eb0f38e7c087" name="aa00b447336a3c79ef146eb0f38e7c087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa00b447336a3c79ef146eb0f38e7c087">&#9670;&#160;</a></span>shoulderF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> eve::stylize::pixelfx::rig::Solved::shoulderF {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00168">168</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a64d6ad16f9c51d2ef2bdd268410b4409" name="a64d6ad16f9c51d2ef2bdd268410b4409"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64d6ad16f9c51d2ef2bdd268410b4409">&#9670;&#160;</a></span>shoulderN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> eve::stylize::pixelfx::rig::Solved::shoulderN {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00168">168</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aabf3b17ae85ffa1ec7334823661029f1" name="aabf3b17ae85ffa1ec7334823661029f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabf3b17ae85ffa1ec7334823661029f1">&#9670;&#160;</a></span>side</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> eve::stylize::pixelfx::rig::Solved::side {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00168">168</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aea4c5d9cb96ecc8386a487594d4fefed" name="aea4c5d9cb96ecc8386a487594d4fefed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea4c5d9cb96ecc8386a487594d4fefed">&#9670;&#160;</a></span>turn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::rig::Solved::turn = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Rig_8h_source.html">Rig.h</a> 第 <a class="el" href="Rig_8h_source.html#l00170">170</a> 行定义.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="Rig_8h_source.html">Rig.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

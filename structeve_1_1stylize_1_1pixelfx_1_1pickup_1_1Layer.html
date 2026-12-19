@@ -1,0 +1,603 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt; 模板结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1pickup.html">pickup</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">Layer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt; 模板结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Call-local owning scratch sprite; no external buffers or painter references survive a draw.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#details">更多...</a></p>
+
+<p><code>#include &lt;<a class="el" href="Pickup_8h_source.html">Pickup.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a09251a8261ca0bd89570ab65efe5fe8d" id="r_a09251a8261ca0bd89570ab65efe5fe8d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#a09251a8261ca0bd89570ab65efe5fe8d">begin</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a09251a8261ca0bd89570ab65efe5fe8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear sprite cells and select an integer local origin.  <br /></td></tr>
+<tr class="separator:a09251a8261ca0bd89570ab65efe5fe8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30bd5a52094218351a4321702099f604" id="r_a30bd5a52094218351a4321702099f604"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#a30bd5a52094218351a4321702099f604">get</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="memdesc:a30bd5a52094218351a4321702099f604"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a local cell; out-of-layer reads are empty.  <br /></td></tr>
+<tr class="separator:a30bd5a52094218351a4321702099f604"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1ac93077b4b318aa5cfd891b85117a4" id="r_af1ac93077b4b318aa5cfd891b85117a4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#af1ac93077b4b318aa5cfd891b85117a4">set</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="memdesc:af1ac93077b4b318aa5cfd891b85117a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a local cell; out-of-layer writes are clipped.  <br /></td></tr>
+<tr class="separator:af1ac93077b4b318aa5cfd891b85117a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a976eb67deb4696c9741c1df16cddfdbe" id="r_a976eb67deb4696c9741c1df16cddfdbe"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </td></tr>
+<tr class="memitem:a976eb67deb4696c9741c1df16cddfdbe"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#a976eb67deb4696c9741c1df16cddfdbe">fill</a> (double <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, double <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, double <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, double <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a976eb67deb4696c9741c1df16cddfdbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample a borrowed callback synchronously at source pixel centers.  <br /></td></tr>
+<tr class="separator:a976eb67deb4696c9741c1df16cddfdbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86e01dc67d12d781ebb35fec102a3a54" id="r_a86e01dc67d12d781ebb35fec102a3a54"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#a86e01dc67d12d781ebb35fec102a3a54">outline</a> (uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="memdesc:a86e01dc67d12d781ebb35fec102a3a54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the source four-neighbor one-cell outline without feeding newly written cells back.  <br /></td></tr>
+<tr class="separator:a86e01dc67d12d781ebb35fec102a3a54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3d242c739d71ef62b16d531e04b1c37" id="r_ad3d242c739d71ef62b16d531e04b1c37"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#ad3d242c739d71ef62b16d531e04b1c37">draw</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>=0, double <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>=0, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>=1) const</td></tr>
+<tr class="memdesc:ad3d242c739d71ef62b16d531e04b1c37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamp through the borrowed target's transform and fade, retaining no target reference.  <br /></td></tr>
+<tr class="separator:ad3d242c739d71ef62b16d531e04b1c37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a1f415c3985170151a74f8a183f6189eb" id="r_a1f415c3985170151a74f8a183f6189eb"><td class="memItemLeft" align="right" valign="top">std::array&lt; uint32_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) *<a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#a1f415c3985170151a74f8a183f6189eb">colors</a> {}</td></tr>
+<tr class="separator:a1f415c3985170151a74f8a183f6189eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84ab9f94c6ed7f99cff5291e6155aff5" id="r_a84ab9f94c6ed7f99cff5291e6155aff5"><td class="memItemLeft" align="right" valign="top">std::array&lt; uint32_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) *<a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#a84ab9f94c6ed7f99cff5291e6155aff5">lights</a> {}</td></tr>
+<tr class="separator:a84ab9f94c6ed7f99cff5291e6155aff5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fdddb15ef3c4abdd2c488119bfeb21e" id="r_a2fdddb15ef3c4abdd2c488119bfeb21e"><td class="memItemLeft" align="right" valign="top">std::array&lt; uint32_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) *<a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#a2fdddb15ef3c4abdd2c488119bfeb21e">tmp</a> {}</td></tr>
+<tr class="separator:a2fdddb15ef3c4abdd2c488119bfeb21e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae08f9df06181527926942c67a4fff5f" id="r_aae08f9df06181527926942c67a4fff5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html#aae08f9df06181527926942c67a4fff5f">info</a> {<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a674a5e8f5ba0e615210fb0d1d5790417">PixelFxKind::CoinSpin</a>, &quot;&quot;, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, 0, 0, 1, false}</td></tr>
+<tr class="separator:aae08f9df06181527926942c67a4fff5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;int W, int H&gt;<br />
+struct eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;</div><p>Call-local owning scratch sprite; no external buffers or painter references survive a draw. </p>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread affine; no callbacks retained. Storage is bounded by compile-time dimensions. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00010">10</a> 行定义.</p>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="a09251a8261ca0bd89570ab65efe5fe8d" name="a09251a8261ca0bd89570ab65efe5fe8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09251a8261ca0bd89570ab65efe5fe8d">&#9670;&#160;</a></span>begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::begin </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clear sprite cells and select an integer local origin. </p>
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00014">14</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Pickup_8h_source.html#l00011">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::colors</a>, <a class="el" href="Pickup_8h_source.html#l00012">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::info</a>, <a class="el" href="Pickup_8h_source.html#l00011">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::lights</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="ad3d242c739d71ef62b16d531e04b1c37" name="ad3d242c739d71ef62b16d531e04b1c37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3d242c739d71ef62b16d531e04b1c37">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dx</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dy</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stamp through the borrowed target's transform and fade, retaining no target reference. </p>
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00054">54</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp_source.html#l00040">a</a>, <a class="el" href="Pickup_8h_source.html#l00011">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::colors</a>, <a class="el" href="OceanSpectrumFrame_8cpp_source.html#l00025">dx</a>, <a class="el" href="Shadow_8cpp_source.html#l00151">dy</a>, <a class="el" href="Pickup_8h_source.html#l00012">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::info</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00017">k</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a> , 以及 <a class="el" href="ChestOpen_8cpp_source.html#l00191">W</a>.</p>
+
+</div>
+</div>
+<a id="a976eb67deb4696c9741c1df16cddfdbe" name="a976eb67deb4696c9741c1df16cddfdbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a976eb67deb4696c9741c1df16cddfdbe">&#9670;&#160;</a></span>fill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<div class="memtemplate">
+template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::fill </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sample a borrowed callback synchronously at source pixel centers. </p>
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00032">32</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="HexSphereTopology_8cpp_source.html#l00076">c</a>, <a class="el" href="rpg_2Settlement_8cpp_source.html#l00032">fn</a>, <a class="el" href="Pickup_8h_source.html#l00026">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::set()</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>, <a class="el" href="Confetti_8cpp_source.html#l00015">x0</a>, <a class="el" href="Rain_8cpp_source.html#l00024">x1</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>, <a class="el" href="Bleeding_8cpp_source.html#l00010">y0</a> , 以及 <a class="el" href="Clouds_8cpp_source.html#l00012">y1</a>.</p>
+
+</div>
+</div>
+<a id="a30bd5a52094218351a4321702099f604" name="a30bd5a52094218351a4321702099f604"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30bd5a52094218351a4321702099f604">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::get </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read a local cell; out-of-layer reads are empty. </p>
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00021">21</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Pickup_8h_source.html#l00011">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::colors</a>, <a class="el" href="EarthSpike_8cpp_source.html#l00043">H</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="Pickup_8h_source.html#l00012">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::info</a>, <a class="el" href="CartoonPow_8cpp_source.html#l00015">j</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="ChestOpen_8cpp_source.html#l00191">W</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="a86e01dc67d12d781ebb35fec102a3a54" name="a86e01dc67d12d781ebb35fec102a3a54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86e01dc67d12d781ebb35fec102a3a54">&#9670;&#160;</a></span>outline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::outline </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Add the source four-neighbor one-cell outline without feeding newly written cells back. </p>
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00040">40</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="HexSphereTopology_8cpp_source.html#l00076">c</a>, <a class="el" href="Pickup_8h_source.html#l00011">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::colors</a>, <a class="el" href="EarthSpike_8cpp_source.html#l00043">H</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="CartoonPow_8cpp_source.html#l00015">j</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00017">k</a>, <a class="el" href="Grass_8cpp_source.html#l00063">n</a>, <a class="el" href="Pickup_8h_source.html#l00011">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::tmp</a> , 以及 <a class="el" href="ChestOpen_8cpp_source.html#l00191">W</a>.</p>
+
+</div>
+</div>
+<a id="af1ac93077b4b318aa5cfd891b85117a4" name="af1ac93077b4b318aa5cfd891b85117a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1ac93077b4b318aa5cfd891b85117a4">&#9670;&#160;</a></span>set()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::set </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>c</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Write a local cell; out-of-layer writes are clipped. </p>
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00026">26</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="HexSphereTopology_8cpp_source.html#l00076">c</a>, <a class="el" href="Pickup_8h_source.html#l00011">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::colors</a>, <a class="el" href="EarthSpike_8cpp_source.html#l00043">H</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="Pickup_8h_source.html#l00012">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::info</a>, <a class="el" href="CartoonPow_8cpp_source.html#l00015">j</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="PixelFx_8h_source.html#l00274">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="ChestOpen_8cpp_source.html#l00191">W</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Pickup_8h_source.html#l00032">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::fill()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="a1f415c3985170151a74f8a183f6189eb" name="a1f415c3985170151a74f8a183f6189eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f415c3985170151a74f8a183f6189eb">&#9670;&#160;</a></span>colors</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;uint32_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) * <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>&gt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::colors {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00011">11</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Pickup_8h_source.html#l00014">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::begin()</a>, <a class="el" href="Pickup_8h_source.html#l00054">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::draw()</a>, <a class="el" href="Pickup_8h_source.html#l00021">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::get()</a>, <a class="el" href="Pickup_8h_source.html#l00040">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::outline()</a> , 以及 <a class="el" href="Pickup_8h_source.html#l00026">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::set()</a>.</p>
+
+</div>
+</div>
+<a id="aae08f9df06181527926942c67a4fff5f" name="aae08f9df06181527926942c67a4fff5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae08f9df06181527926942c67a4fff5f">&#9670;&#160;</a></span>info</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::info {<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a674a5e8f5ba0e615210fb0d1d5790417">PixelFxKind::CoinSpin</a>, &quot;&quot;, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, 0, 0, 1, false}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00012">12</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Pickup_8h_source.html#l00014">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::begin()</a>, <a class="el" href="Pickup_8h_source.html#l00054">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::draw()</a>, <a class="el" href="Pickup_8h_source.html#l00021">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::get()</a> , 以及 <a class="el" href="Pickup_8h_source.html#l00026">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::set()</a>.</p>
+
+</div>
+</div>
+<a id="a84ab9f94c6ed7f99cff5291e6155aff5" name="a84ab9f94c6ed7f99cff5291e6155aff5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84ab9f94c6ed7f99cff5291e6155aff5">&#9670;&#160;</a></span>lights</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;uint32_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) * <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>&gt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::lights {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00011">11</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Pickup_8h_source.html#l00014">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::begin()</a>.</p>
+
+</div>
+</div>
+<a id="a2fdddb15ef3c4abdd2c488119bfeb21e" name="a2fdddb15ef3c4abdd2c488119bfeb21e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fdddb15ef3c4abdd2c488119bfeb21e">&#9670;&#160;</a></span>tmp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;uint32_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) * <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>&gt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1pickup_1_1Layer.html">eve::stylize::pixelfx::pickup::Layer</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::tmp {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Pickup_8h_source.html">Pickup.h</a> 第 <a class="el" href="Pickup_8h_source.html#l00011">11</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Pickup_8h_source.html#l00040">eve::stylize::pixelfx::pickup::Layer&lt; W, H &gt;::outline()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="Pickup_8h_source.html">Pickup.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

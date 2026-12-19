@@ -1,0 +1,228 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/IceFractures.cpp 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">IceFractures.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="IceFractures_8cpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// eve-hot-path</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Native adaptation of pixelfx ice/_lib.js drawFractures, MIT.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// Copyright (c) 2026 Patch and Hugo Duprez; see LICENSE.txt.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="IceFractures_8h.html">stylize/pixelfx/IceFractures.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html">eve::stylize::pixelfx::ice</a> {</div>
+<div class="foldopen" id="foldopen00006" data-start="{" data-end="}">
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html#a895b87084b087bcd602a4237e1c2ebf1">    6</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html#a895b87084b087bcd602a4237e1c2ebf1">drawFractures</a>(<a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a>&amp; <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, std::span&lt;const Crack&gt; <a class="code hl_variable" href="BulletImpact_8cpp.html#a503268cdb2cdca1af61defe835ccfe1e">cracks</a>, <span class="keywordtype">double</span> <a class="code hl_variable" href="FireRing_8cpp.html#af1dde4c00684a95d916f399ec9b0178a">reach</a>, std::span&lt;const uint32_t&gt; <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>,</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>                   <span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html">FracturePaint</a>&amp; o) {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> pass = 0; pass &lt; 2; ++pass)</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; <a class="code hl_variable" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a> : <a class="code hl_variable" href="BulletImpact_8cpp.html#a503268cdb2cdca1af61defe835ccfe1e">cracks</a>)</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>            <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> <a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a> = 1; <a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a> &lt; <a class="code hl_variable" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>.size(); ++<a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>) {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>                <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a> = <a class="code hl_variable" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>[<a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a> - 1], <a class="code hl_variable" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a> = <a class="code hl_variable" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>[<a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>];</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>                <span class="keywordflow">if</span> (<a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.d &gt;= <a class="code hl_variable" href="FireRing_8cpp.html#af1dde4c00684a95d916f399ec9b0178a">reach</a>) <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>                <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a> = std::min(1., (<a class="code hl_variable" href="FireRing_8cpp.html#af1dde4c00684a95d916f399ec9b0178a">reach</a> - <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.d) / std::max(.01, <a class="code hl_variable" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>.d - <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.d)), <a class="code hl_variable" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a> = <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.x + o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#a3b6a54e284b126ed12428a0b055318e5">x</a>, <a class="code hl_variable" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a> = <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.y + o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#a9c22d0a2ad2dcdb6d7c0d48d365ab0dd">y</a>,</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>                             <a class="code hl_variable" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a> = <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.x + o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#a3b6a54e284b126ed12428a0b055318e5">x</a> + (<a class="code hl_variable" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>.x - <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.x) * <a class="code hl_variable" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="code hl_variable" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a> = <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.y + o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#a9c22d0a2ad2dcdb6d7c0d48d365ab0dd">y</a> + (<a class="code hl_variable" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>.y - <a class="code hl_variable" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>.y) * <a class="code hl_variable" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>                <span class="keywordflow">if</span> (pass == 0)</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>                    <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.line(<a class="code hl_variable" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="code hl_variable" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a> + 1, <a class="code hl_variable" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="code hl_variable" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a> + 1, <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>[std::min(<span class="keywordtype">size_t</span>(2), <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>.size() - 1)], o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#afcca43d5f40b300163bc63ffb9e0f783">alpha</a>);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>                <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>                    <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="AnimSmr_8cpp.html#a1c9d70cc647795cd9a3a01cca5005e15">tip</a> = o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#a608fdf00f66e6dd13a2b0fdc2cd8c5dc">hot</a> &amp;&amp; <a class="code hl_variable" href="FireRing_8cpp.html#af1dde4c00684a95d916f399ec9b0178a">reach</a> - <a class="code hl_variable" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>.d &lt; 3;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>                    <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.line(<a class="code hl_variable" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="code hl_variable" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, <a class="code hl_variable" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="code hl_variable" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, <a class="code hl_variable" href="AnimSmr_8cpp.html#a1c9d70cc647795cd9a3a01cca5005e15">tip</a> ? <a class="code hl_variable" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">WHITE</a> : <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>[<a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>.size() - 2], o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#afcca43d5f40b300163bc63ffb9e0f783">alpha</a>);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>                    <span class="keywordflow">if</span> (<a class="code hl_variable" href="AnimSmr_8cpp.html#a1c9d70cc647795cd9a3a01cca5005e15">tip</a>)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>                        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.glow(<a class="code hl_variable" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="code hl_variable" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, 5, <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>[<a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>.size() - 3], .5 * o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#afcca43d5f40b300163bc63ffb9e0f783">alpha</a>);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>                    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_variable" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a> % 2)</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>                        <a class="code hl_variable" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.glow(<a class="code hl_variable" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="code hl_variable" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, 3, <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>[<a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>.size() - 3], .18 * o.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#afcca43d5f40b300163bc63ffb9e0f783">alpha</a>);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>                }</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>            }</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>}  <span class="comment">// namespace eve::stylize::pixelfx::ice</span></div>
+<div class="ttc" id="aAcidSplash_8cpp_html_aeffd5d57b13164bf87c3d4ea857e6bef"><div class="ttname"><a href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a></div><div class="ttdeci">const std::vector&lt; uint32_t &gt; C</div><div class="ttdef"><b>Definition</b> <a href="AcidSplash_8cpp_source.html#l00039">AcidSplash.cpp:39</a></div></div>
+<div class="ttc" id="aAnimSmr_8cpp_html_a1c9d70cc647795cd9a3a01cca5005e15"><div class="ttname"><a href="AnimSmr_8cpp.html#a1c9d70cc647795cd9a3a01cca5005e15">tip</a></div><div class="ttdeci">int tip</div><div class="ttdef"><b>Definition</b> <a href="AnimSmr_8cpp_source.html#l00121">AnimSmr.cpp:121</a></div></div>
+<div class="ttc" id="aBird_8cpp_html_a8e8aefa572e2d3f47a265c26136036d9"><div class="ttname"><a href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a></div><div class="ttdeci">Pose pts</div><div class="ttdef"><b>Definition</b> <a href="Bird_8cpp_source.html#l00021">Bird.cpp:21</a></div></div>
+<div class="ttc" id="aBleeding_8cpp_html_ac38555452a014e6047413e7300a8deb5"><div class="ttname"><a href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a></div><div class="ttdeci">double y0</div><div class="ttdef"><b>Definition</b> <a href="Bleeding_8cpp_source.html#l00010">Bleeding.cpp:10</a></div></div>
+<div class="ttc" id="aBulletImpact_8cpp_html_a503268cdb2cdca1af61defe835ccfe1e"><div class="ttname"><a href="BulletImpact_8cpp.html#a503268cdb2cdca1af61defe835ccfe1e">cracks</a></div><div class="ttdeci">std::array&lt; std::array&lt; double, 4 &gt;, 3 &gt; cracks</div><div class="ttdef"><b>Definition</b> <a href="BulletImpact_8cpp_source.html#l00021">BulletImpact.cpp:21</a></div></div>
+<div class="ttc" id="aClouds_8cpp_html_ac3b72e5b77595ca2340ecf8ccfe5fd99"><div class="ttname"><a href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a></div><div class="ttdeci">double y1</div><div class="ttdef"><b>Definition</b> <a href="Clouds_8cpp_source.html#l00012">Clouds.cpp:12</a></div></div>
+<div class="ttc" id="aConfetti_8cpp_html_ae553c80321ef2d7c454cc4f62b42d0d1"><div class="ttname"><a href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a></div><div class="ttdeci">double x0</div><div class="ttdef"><b>Definition</b> <a href="Confetti_8cpp_source.html#l00015">Confetti.cpp:15</a></div></div>
+<div class="ttc" id="aDecalManager_8cpp_html_a49041daec8c0b82aa2fd84c58d33f222"><div class="ttname"><a href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a></div><div class="ttdeci">glm::vec4 p[6]</div><div class="ttdef"><b>Definition</b> <a href="DecalManager_8cpp_source.html#l00021">DecalManager.cpp:21</a></div></div>
+<div class="ttc" id="aFireRing_8cpp_html_af1dde4c00684a95d916f399ec9b0178a"><div class="ttname"><a href="FireRing_8cpp.html#af1dde4c00684a95d916f399ec9b0178a">reach</a></div><div class="ttdeci">double reach</div><div class="ttdef"><b>Definition</b> <a href="FireRing_8cpp_source.html#l00026">FireRing.cpp:26</a></div></div>
+<div class="ttc" id="aGlitchWipe_8cpp_html_a752abcfe7ce5874cd9e8012a0346a37b"><div class="ttname"><a href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a></div><div class="ttdeci">uint32_t i</div><div class="ttdef"><b>Definition</b> <a href="GlitchWipe_8cpp_source.html#l00010">GlitchWipe.cpp:10</a></div></div>
+<div class="ttc" id="aGrass_8cpp_html_a55831f7eab5ed2917a0191e858852f42"><div class="ttname"><a href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a></div><div class="ttdeci">float u</div><div class="ttdef"><b>Definition</b> <a href="Grass_8cpp_source.html#l00233">Grass.cpp:233</a></div></div>
+<div class="ttc" id="aIceFractures_8h_html"><div class="ttname"><a href="IceFractures_8h.html">IceFractures.h</a></div></div>
+<div class="ttc" id="aMeleeHit_8cpp_html_a234e391f8e3e00f064813b98fb8f3cdb"><div class="ttname"><a href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a></div><div class="ttdeci">MeleePoint3 b</div><div class="ttdef"><b>Definition</b> <a href="MeleeHit_8cpp_source.html#l00041">MeleeHit.cpp:41</a></div></div>
+<div class="ttc" id="aMeleeHit_8cpp_html_a65cfd4d3d71b298048a6baf087fe6579"><div class="ttname"><a href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a></div><div class="ttdeci">MeleePoint3 a</div><div class="ttdef"><b>Definition</b> <a href="MeleeHit_8cpp_source.html#l00040">MeleeHit.cpp:40</a></div></div>
+<div class="ttc" id="aRain_8cpp_html_ac75b803b570527306e1e744bfb7a604f"><div class="ttname"><a href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a></div><div class="ttdeci">double x1</div><div class="ttdef"><b>Definition</b> <a href="Rain_8cpp_source.html#l00024">Rain.cpp:24</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1ice_html"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html">eve::stylize::pixelfx::ice</a></div><div class="ttdef"><b>Definition</b> <a href="Ice_8h_source.html#l00006">Ice.h:6</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1ice_html_a895b87084b087bcd602a4237e1c2ebf1"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html#a895b87084b087bcd602a4237e1c2ebf1">eve::stylize::pixelfx::ice::drawFractures</a></div><div class="ttdeci">void drawFractures(Paint &amp;p, std::span&lt; const Crack &gt; cracks, double reach, std::span&lt; const uint32_t &gt; C, const FracturePaint &amp;o)</div><div class="ttdoc">Draw growing engraved cracks using synchronous path/ramp/target borrows. @cost Two passes over bounde...</div><div class="ttdef"><b>Definition</b> <a href="IceFractures_8cpp_source.html#l00006">IceFractures.cpp:6</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_html_a369bb2c02a1c8f416e6c8c3e1ffad855"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a></div><div class="ttdeci">constexpr uint32_t WHITE</div><div class="ttdef"><b>Definition</b> <a href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00016">Math.h:16</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1Paint_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">eve::stylize::pixelfx::Paint</a></div><div class="ttdef"><b>Definition</b> <a href="Painter_8h_source.html#l00055">Painter.h:55</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html">eve::stylize::pixelfx::ice::FracturePaint</a></div><div class="ttdoc">Owning draw controls for already-built cracks; no references.</div><div class="ttdef"><b>Definition</b> <a href="IceFractures_8h_source.html#l00053">IceFractures.h:53</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint_html_a3b6a54e284b126ed12428a0b055318e5"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#a3b6a54e284b126ed12428a0b055318e5">eve::stylize::pixelfx::ice::FracturePaint::x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="IceFractures_8h_source.html#l00054">IceFractures.h:54</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint_html_a608fdf00f66e6dd13a2b0fdc2cd8c5dc"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#a608fdf00f66e6dd13a2b0fdc2cd8c5dc">eve::stylize::pixelfx::ice::FracturePaint::hot</a></div><div class="ttdeci">bool hot</div><div class="ttdef"><b>Definition</b> <a href="IceFractures_8h_source.html#l00055">IceFractures.h:55</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint_html_a9c22d0a2ad2dcdb6d7c0d48d365ab0dd"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#a9c22d0a2ad2dcdb6d7c0d48d365ab0dd">eve::stylize::pixelfx::ice::FracturePaint::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="IceFractures_8h_source.html#l00054">IceFractures.h:54</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint_html_afcca43d5f40b300163bc63ffb9e0f783"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1FracturePaint.html#afcca43d5f40b300163bc63ffb9e0f783">eve::stylize::pixelfx::ice::FracturePaint::alpha</a></div><div class="ttdeci">double alpha</div><div class="ttdef"><b>Definition</b> <a href="IceFractures_8h_source.html#l00056">IceFractures.h:56</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

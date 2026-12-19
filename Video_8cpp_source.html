@@ -1,0 +1,357 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/video/Video.cpp 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_ebfc552e1915b40dc7dccdb4f5ac7982.html">video</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">Video.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Video_8cpp.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="Video_8h.html">video/Video.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &quot;<a class="code" href="VideoPlayer_8h.html">video/VideoPlayer.h</a>&quot;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="SquirrelBinding_8h.html">common/SquirrelBinding.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="SquirrelOwnership_8h.html">common/SquirrelOwnership.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="FileData_8h.html">filesystem/FileData.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="Filesystem_8h.html">filesystem/Filesystem.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="Image_8h.html">image/Image.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="ImageData_8h.html">image/ImageData.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;exception&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;simplesquirrel/simplesquirrel.hpp&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="}">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="namespaceeve_1_1video.html">   15</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1video.html">eve::video</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="namespaceeve_1_1video.html#a0726921d59c28f429c0a0aebbef6de05">   16</a></span><a class="code hl_define" href="Module_8h.html#a91ade12cb7684447c2302317e2203fc4">Module_IMPL</a>(<a class="code hl_class" href="classeve_1_1video_1_1Video.html">Video</a>, <span class="keyword">new</span> <a class="code hl_class" href="classeve_1_1video_1_1Video.html">Video</a>());</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classeve_1_1video_1_1Video.html#a958b75f4f5e74b763f9fcf690492fdcd">   18</a></span><a class="code hl_class" href="classeve_1_1Result.html">Result&lt;std::unique_ptr&lt;VideoPlayer&gt;</a>&gt; <a class="code hl_function" href="classeve_1_1video_1_1Video.html#a958b75f4f5e74b763f9fcf690492fdcd">Video::openFile</a>(<a class="code hl_class" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a>&amp; filesystem, std::string_view <a class="code hl_variable" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>.empty() || <a class="code hl_variable" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>.find(<span class="charliteral">&#39;\0&#39;</span>) != std::string_view::npos)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="keywordflow">return</span> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;std::unique_ptr&lt;VideoPlayer&gt;</a>&gt;::failure(<a class="code hl_function" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">Diagnostic::error</a>(</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>            <a class="code hl_enumvalue" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">DiagnosticCode::InvalidArgument</a>, <span class="stringliteral">&quot;Expected a nonempty VFS path without NUL&quot;</span>, <span class="stringliteral">&quot;video.path&quot;</span>));</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        std::unique_ptr&lt;filesystem::FileData&gt; <a class="code hl_variable" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>(filesystem.<a class="code hl_function" href="classeve_1_1filesystem_1_1Filesystem.html#aea137da607d7ec5e64ce6f01ee488bbb">read</a>(std::string(<a class="code hl_variable" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)));</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a> || !<a class="code hl_variable" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>-&gt;getData())</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>            <span class="keywordflow">return</span> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;std::unique_ptr&lt;VideoPlayer&gt;</a>&gt;::failure(</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>                <a class="code hl_function" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">Diagnostic::error</a>(<a class="code hl_enumvalue" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">DiagnosticCode::NotFound</a>, <span class="stringliteral">&quot;Video file could not be read&quot;</span>, std::string(<a class="code hl_variable" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)));</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>-&gt;getSize() &gt; 256u * 1024u * 1024u)</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>            <span class="keywordflow">return</span> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;std::unique_ptr&lt;VideoPlayer&gt;</a>&gt;::failure(</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                <a class="code hl_function" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">Diagnostic::error</a>(<a class="code hl_enumvalue" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">DiagnosticCode::InvalidArgument</a>, <span class="stringliteral">&quot;Video exceeds 256 MiB&quot;</span>, std::string(<a class="code hl_variable" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)));</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keyword">const</span> <span class="keyword">auto</span>* <a class="code hl_variable" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>  = <span class="keyword">static_cast&lt;</span><span class="keyword">const </span>uint8_t*<span class="keyword">&gt;</span>(<a class="code hl_variable" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>-&gt;getData());</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keyword">auto</span>        <a class="code hl_variable" href="ChestOpen_8cpp.html#ae4fc1742a358d497af869e3a39eb55d3">opened</a> = <a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#a69c99bf0baab91c21daedd060e7e7ee8">VideoPlayer::open</a>(std::vector&lt;uint8_t&gt;(<a class="code hl_variable" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="code hl_variable" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a> + <a class="code hl_variable" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>-&gt;getSize()));</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="ChestOpen_8cpp.html#ae4fc1742a358d497af869e3a39eb55d3">opened</a>.ok()) <span class="keywordflow">return</span> <a class="code hl_variable" href="ChestOpen_8cpp.html#ae4fc1742a358d497af869e3a39eb55d3">opened</a>;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keyword">auto</span> <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a> = std::move(<a class="code hl_variable" href="ChestOpen_8cpp.html#ae4fc1742a358d497af869e3a39eb55d3">opened</a>).takeValue();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keyword">auto</span> <a class="code hl_variable" href="AudioCapabilities_8cpp.html#a3315585853afa81631e65b8f6dc49129">audio</a>  = <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>-&gt;enableAudio();</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="AudioCapabilities_8cpp.html#a3315585853afa81631e65b8f6dc49129">audio</a>.ok()) <span class="keywordflow">return</span> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;std::unique_ptr&lt;VideoPlayer&gt;</a>&gt;::failure(<a class="code hl_variable" href="AudioCapabilities_8cpp.html#a3315585853afa81631e65b8f6dc49129">audio</a>.status());</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">return</span> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;std::unique_ptr&lt;VideoPlayer&gt;</a>&gt;::success(std::move(<a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>));</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; <a class="code hl_variable" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">return</span> <a class="code hl_class" href="classeve_1_1Result.html">Result&lt;std::unique_ptr&lt;VideoPlayer&gt;</a>&gt;::failure(</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            <a class="code hl_function" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">Diagnostic::error</a>(<a class="code hl_enumvalue" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">DiagnosticCode::Failed</a>, <a class="code hl_variable" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>.what(), std::string(<a class="code hl_variable" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)));</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>}</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keywordtype">void</span> Video::expose(ssq::Table&amp; table) {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">// Activate the dependency&#39;s canonical lazy exposer once at composition.</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="comment">// ImageData must be registered before an owned frame can cross into script.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">const</span> <span class="keyword">auto</span> imageBinding = table.find(image::Image::name);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">if</span> (imageBinding.isEmpty()) <span class="keywordflow">throw</span> ssq::RuntimeException(<span class="stringliteral">&quot;Video requires the Image binding&quot;</span>);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a> = table.addClass(<a class="code hl_variable" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, Video::create, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    expose(<a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a> =</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        table.addClass&lt;<a class="code hl_class" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a>&gt;(<span class="stringliteral">&quot;VideoPlayer&quot;</span>, std::function&lt;VideoPlayer*()&gt;([] { <span class="keywordflow">return</span> <span class="keyword">nullptr</span>; }), <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;play&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#ac3677f8995fb8b7ae6607f97686b3b50">VideoPlayer::play</a>);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;pause&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#afa927bf8df482ce4632ad1511c81aa02">VideoPlayer::pause</a>);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;stop&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#ad457cb17f6ec79d4d736ecc8e8a88474">VideoPlayer::stop</a>);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;setLooping&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#a2578275141919a6c20c08714893c3bb2">VideoPlayer::setLooping</a>);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;isLooping&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#af4896df5ca5dbdc13f4d7edb6d5f0651">VideoPlayer::isLooping</a>);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="comment">// The default Squirrel VM uses SQFloat=float; its double binding is disabled.</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;getPosition&quot;</span>, [](VideoPlayer* self) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(self-&gt;position()); });</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;getDuration&quot;</span>, [](VideoPlayer* self) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(self-&gt;duration()); });</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;getFrameRate&quot;</span>, [](VideoPlayer* self) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(self-&gt;frameRate()); });</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;getRevision&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#a6241bc7c9fcaa01b205474964f861b4b">VideoPlayer::revision</a>);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;hasAudio&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#a6c00eb0909b970d010a96cc670aa4f5f">VideoPlayer::hasAudio</a>);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;isAudioEnabled&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#a74b176bea5ca29cd82786c136d68ef68">VideoPlayer::isAudioEnabled</a>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;getAudioPosition&quot;</span>, [](VideoPlayer* self) { <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(self-&gt;audioPosition()); });</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;getVolume&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1video_1_1VideoPlayer.html#ab555a092e00fc9380e8a1cccfc2a1929">VideoPlayer::volume</a>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;setVolume&quot;</span>, [<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a> = <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.getHandle()](VideoPlayer* self, <span class="keywordtype">float</span> <a class="code hl_variable" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">script::projectResult</a>(<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, self-&gt;setVolume(<a class="code hl_variable" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>));</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    });</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;getState&quot;</span>, [](VideoPlayer* self) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">switch</span> (self-&gt;state()) {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dac9dbb2b7c84159b632d71e512eba8428">PlaybackState::Playing</a>: <span class="keywordflow">return</span> std::string(<span class="stringliteral">&quot;playing&quot;</span>);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dae99180abf47a8b3a856e0bcb2656990a">PlaybackState::Paused</a>: <span class="keywordflow">return</span> std::string(<span class="stringliteral">&quot;paused&quot;</span>);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79da0157fbb99be9622bdaa6e544270c0622">PlaybackState::Ended</a>: <span class="keywordflow">return</span> std::string(<span class="stringliteral">&quot;ended&quot;</span>);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            <span class="keywordflow">default</span>: <span class="keywordflow">return</span> std::string(<span class="stringliteral">&quot;stopped&quot;</span>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    });</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;seek&quot;</span>, [<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a> = <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.getHandle()](VideoPlayer* self, <span class="keywordtype">float</span> seconds) {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">script::projectResult</a>(<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, self-&gt;seek(seconds));</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    });</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;update&quot;</span>, [<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a> = <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.getHandle()](VideoPlayer* self, <span class="keywordtype">float</span> <a class="code hl_variable" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">script::projectResult</a>(<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, self-&gt;update(<a class="code hl_variable" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>), [](<a class="code hl_enumeration" href="namespaceeve_1_1video.html#a35d0501bd8a15a53c7893a0d3b2fe23f">FrameUpdate</a> outcome) {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            return Value(outcome == FrameUpdate::Ended     ? <span class="stringliteral">&quot;ended&quot;</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                         : outcome == FrameUpdate::Changed ? <span class="stringliteral">&quot;changed&quot;</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                                                           : <span class="stringliteral">&quot;unchanged&quot;</span>);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        });</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    });</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;newFrameImage&quot;</span>, [<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a> = <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.getHandle()](VideoPlayer* self) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>  = self-&gt;frame();</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keyword">auto</span>       <a class="code hl_variable" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a> = std::make_unique&lt;image::ImageData&gt;(<a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>.width, <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>.height, <span class="stringliteral">&quot;RGBA8&quot;</span>);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        std::memcpy(<a class="code hl_variable" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>-&gt;getData(), <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>.rgba.data(), <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>.rgba.size());</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keyword">auto</span> <a class="code hl_variable" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a> = script::makeOwnedSquirrelInstance&lt;image::ImageData&gt;(<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, std::move(<a class="code hl_variable" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>));</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>.ok()) <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceeve_1_1script.html#a94bfd12a7e62327a32df4333b09d7a2a">script::projectStatusResult</a>(<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="code hl_variable" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>.status());</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceeve_1_1script.html#a94bfd12a7e62327a32df4333b09d7a2a">script::projectStatusResult</a>(<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="code hl_function" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">Status::success</a>(), std::move(<a class="code hl_variable" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>).takeValue());</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    });</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.addFunc(<span class="stringliteral">&quot;copyFrameTo&quot;</span>, [<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a> = <a class="code hl_variable" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>.getHandle()](VideoPlayer* self, image::ImageData* destination) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a> = self-&gt;frame();</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">if</span> (!destination || destination-&gt;getWidth() != <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>.width || destination-&gt;getHeight() != <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>.height ||</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            destination-&gt;getFormat() != <span class="stringliteral">&quot;RGBA8&quot;</span>)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">script::projectResult</a>(</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>                <a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="code hl_function" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">Result&lt;void&gt;::failure</a>(<a class="code hl_function" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">Diagnostic::error</a>(<a class="code hl_enumvalue" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">DiagnosticCode::InvalidArgument</a>,</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>                                                            <span class="stringliteral">&quot;Destination must be same-size RGBA8 ImageData&quot;</span>,</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                                                            <span class="stringliteral">&quot;video.copyFrameTo&quot;</span>)));</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        std::memcpy(destination-&gt;getData(), <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>.rgba.data(), <a class="code hl_variable" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>.rgba.size());</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">script::projectResult</a>(<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="code hl_function" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">Result&lt;void&gt;::success</a>());</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    });</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>}</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keywordtype">void</span> Video::expose(ssq::Class&amp; <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;getName&quot;</span>, &amp;<a class="code hl_function" href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">Video::getName</a>);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.addFunc(<span class="stringliteral">&quot;openFile&quot;</span>, [<a class="code hl_variable" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a> = <a class="code hl_variable" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>.getHandle()](Video* self, filesystem::Filesystem* <a class="code hl_variable" href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a>, <span class="keyword">const</span> std::string&amp; <a class="code hl_variable" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>) {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        if (!fs)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            return script::projectResult(</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                vm, Result&lt;void&gt;::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, <span class="stringliteral">&quot;Filesystem is required&quot;</span>,</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>                                                            <span class="stringliteral">&quot;video.openFile&quot;</span>)));</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        auto opened = self-&gt;openFile(*fs, path);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        if (!opened.ok()) return script::projectStatusResult(vm, opened.status());</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        auto owned = script::makeOwnedSquirrelInstance&lt;VideoPlayer&gt;(vm, std::move(opened).takeValue());</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        if (!owned.ok()) return script::projectStatusResult(vm, owned.status());</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        return script::projectStatusResult(vm, Status::success(), std::move(owned).takeValue());</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    });</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>}</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}  <span class="comment">// namespace eve::video</span></div>
+</div>
+<div class="ttc" id="aAudioCapabilities_8cpp_html_a05a294a178cedc46b5ac0fa2f7914ce8"><div class="ttname"><a href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a></div><div class="ttdeci">eve::ResourcePin data</div><div class="ttdef"><b>Definition</b> <a href="AudioCapabilities_8cpp_source.html#l00411">AudioCapabilities.cpp:411</a></div></div>
+<div class="ttc" id="aAudioCapabilities_8cpp_html_a3315585853afa81631e65b8f6dc49129"><div class="ttname"><a href="AudioCapabilities_8cpp.html#a3315585853afa81631e65b8f6dc49129">audio</a></div><div class="ttdeci">Audio * audio</div><div class="ttdef"><b>Definition</b> <a href="AudioCapabilities_8cpp_source.html#l00070">AudioCapabilities.cpp:70</a></div></div>
+<div class="ttc" id="aAudioCapabilities_8cpp_html_a374e8573581fe9b64dadaf512dc7ddda"><div class="ttname"><a href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a></div><div class="ttdeci">ActiveSource owned</div><div class="ttdef"><b>Definition</b> <a href="AudioCapabilities_8cpp_source.html#l00422">AudioCapabilities.cpp:422</a></div></div>
+<div class="ttc" id="aChestOpen_8cpp_html_ae4fc1742a358d497af869e3a39eb55d3"><div class="ttname"><a href="ChestOpen_8cpp.html#ae4fc1742a358d497af869e3a39eb55d3">opened</a></div><div class="ttdeci">bool opened</div><div class="ttdef"><b>Definition</b> <a href="ChestOpen_8cpp_source.html#l00201">ChestOpen.cpp:201</a></div></div>
+<div class="ttc" id="aConfetti_8cpp_html_ac0c69854be0f25918d8cfaaa932feda9"><div class="ttname"><a href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a></div><div class="ttdeci">double fs</div><div class="ttdef"><b>Definition</b> <a href="Confetti_8cpp_source.html#l00015">Confetti.cpp:15</a></div></div>
+<div class="ttc" id="aECS_8cpp_html_a02347a3d911f31a15d03c50c85070bfe"><div class="ttname"><a href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a></div><div class="ttdeci">HSQUIRRELVM vm</div><div class="ttdef"><b>Definition</b> <a href="ECS_8cpp_source.html#l00038">ECS.cpp:38</a></div></div>
+<div class="ttc" id="aECS_8cpp_html_a091d9c8332bbc20675859af3713a8283"><div class="ttname"><a href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a></div><div class="ttdeci">HSQOBJECT cls</div><div class="ttdef"><b>Definition</b> <a href="ECS_8cpp_source.html#l00039">ECS.cpp:39</a></div></div>
+<div class="ttc" id="aECS_8cpp_html_a9b45b3e13bd9167aab02e17e08916231"><div class="ttname"><a href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a></div><div class="ttdeci">std::string name</div><div class="ttdef"><b>Definition</b> <a href="ECS_8cpp_source.html#l00154">ECS.cpp:154</a></div></div>
+<div class="ttc" id="aFileData_8h_html"><div class="ttname"><a href="FileData_8h.html">FileData.h</a></div></div>
+<div class="ttc" id="aFilesystem_8h_html"><div class="ttname"><a href="Filesystem_8h.html">Filesystem.h</a></div></div>
+<div class="ttc" id="aForceField_8cpp_html_ab17e17fb32b792781b807505e7f60c9c"><div class="ttname"><a href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a></div><div class="ttdeci">double e</div><div class="ttdef"><b>Definition</b> <a href="ForceField_8cpp_source.html#l00040">ForceField.cpp:40</a></div></div>
+<div class="ttc" id="aImageData_8h_html"><div class="ttname"><a href="ImageData_8h.html">ImageData.h</a></div></div>
+<div class="ttc" id="aImage_8h_html"><div class="ttname"><a href="Image_8h.html">Image.h</a></div></div>
+<div class="ttc" id="aMcpRuntimeTools_8cpp_html_a3a00ca04c0ed87681f126e891122e276"><div class="ttname"><a href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a></div><div class="ttdeci">std::uint64_t bytes</div><div class="ttdef"><b>Definition</b> <a href="McpRuntimeTools_8cpp_source.html#l00157">McpRuntimeTools.cpp:157</a></div></div>
+<div class="ttc" id="aModule_8h_html_a91ade12cb7684447c2302317e2203fc4"><div class="ttname"><a href="Module_8h.html#a91ade12cb7684447c2302317e2203fc4">Module_IMPL</a></div><div class="ttdeci">#define Module_IMPL(ModuleName, newExpr)</div><div class="ttdef"><b>Definition</b> <a href="Module_8h_source.html#l00027">Module.h:27</a></div></div>
+<div class="ttc" id="aOceanRenderBindings_8cpp_html_ae29508736a722b546230738c4e54294d"><div class="ttname"><a href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a></div><div class="ttdeci">ssq::Object frame</div><div class="ttdef"><b>Definition</b> <a href="OceanRenderBindings_8cpp_source.html#l00041">OceanRenderBindings.cpp:41</a></div></div>
+<div class="ttc" id="aOceanSprayBindings_8cpp_html_a03e28be41881b703c836edbfe9b51b17"><div class="ttname"><a href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a></div><div class="ttdeci">double dt</div><div class="ttdef"><b>Definition</b> <a href="OceanSprayBindings_8cpp_source.html#l00020">OceanSprayBindings.cpp:20</a></div></div>
+<div class="ttc" id="aPeerRoom_8cpp_html_abcbbbc1bc378447b6f93e54b8bbd4abd"><div class="ttname"><a href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a></div><div class="ttdeci">uint32_t player</div><div class="ttdef"><b>Definition</b> <a href="PeerRoom_8cpp_source.html#l00030">PeerRoom.cpp:30</a></div></div>
+<div class="ttc" id="aPlayHost_8cpp_html_a4d455efceee21e97d8e21ee40e9b4a20"><div class="ttname"><a href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a></div><div class="ttdeci">std::string path</div><div class="ttdef"><b>Definition</b> <a href="PlayHost_8cpp_source.html#l00111">PlayHost.cpp:111</a></div></div>
+<div class="ttc" id="aPrototypeTextures_8cpp_html_a5e97f2110c1b66c571902dda9b85ab54"><div class="ttname"><a href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a></div><div class="ttdeci">uint8_t * pixels</div><div class="ttdef"><b>Definition</b> <a href="PrototypeTextures_8cpp_source.html#l00043">PrototypeTextures.cpp:43</a></div></div>
+<div class="ttc" id="aSquirrelBinding_8h_html"><div class="ttname"><a href="SquirrelBinding_8h.html">SquirrelBinding.h</a></div><div class="ttdoc">The single Squirrel projection for common Result, Status and Value.</div></div>
+<div class="ttc" id="aSquirrelOwnership_8h_html"><div class="ttname"><a href="SquirrelOwnership_8h.html">SquirrelOwnership.h</a></div><div class="ttdoc">Explicit Value/Owned/Borrowed semantics at the Squirrel boundary.</div></div>
+<div class="ttc" id="aVehicleTires3D_8cpp_html_ac7b389a0254ed87600f959a5f6d58ab0"><div class="ttname"><a href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a></div><div class="ttdeci">double gain</div><div class="ttdef"><b>Definition</b> <a href="VehicleTires3D_8cpp_source.html#l00106">VehicleTires3D.cpp:106</a></div></div>
+<div class="ttc" id="aVideoPlayer_8h_html"><div class="ttname"><a href="VideoPlayer_8h.html">VideoPlayer.h</a></div></div>
+<div class="ttc" id="aVideo_8h_html"><div class="ttname"><a href="Video_8h.html">Video.h</a></div></div>
+<div class="ttc" id="aclasseve_1_1Diagnostic_html_a416c54d38b93dae0b4006c561c71bbb7"><div class="ttname"><a href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error</a></div><div class="ttdeci">static Diagnostic error(DiagnosticCode code, std::string message, std::string path={})</div><div class="ttdoc">Construct an error diagnostic with the standard error severity.</div><div class="ttdef"><b>Definition</b> <a href="Diagnostic_8cpp_source.html#l00021">Diagnostic.cpp:21</a></div></div>
+<div class="ttc" id="aclasseve_1_1Module_html_ae00d561f21eef86f21d032b53ca84da0"><div class="ttname"><a href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">eve::Module::getName</a></div><div class="ttdeci">virtual std::string getName() const =0</div><div class="ttdoc">Returns the name.</div></div>
+<div class="ttc" id="aclasseve_1_1Result_html"><div class="ttname"><a href="classeve_1_1Result.html">eve::Result</a></div><div class="ttdoc">Move-only operation result carrying either a value or Status.</div><div class="ttdef"><b>Definition</b> <a href="Result_8h_source.html#l00176">Result.h:176</a></div></div>
+<div class="ttc" id="aclasseve_1_1Result_html_a10668d27f9f97c9808e0099e0248816b"><div class="ttname"><a href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result::success</a></div><div class="ttdeci">static Result success(T value)</div><div class="ttdoc">Construct a successful result owning value.</div><div class="ttdef"><b>Definition</b> <a href="Result_8h_source.html#l00185">Result.h:185</a></div></div>
+<div class="ttc" id="aclasseve_1_1Result_html_af1a297022e9a6a615433003fe6466358"><div class="ttname"><a href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result::failure</a></div><div class="ttdeci">static Result failure(Status status)</div><div class="ttdoc">Construct a failed result from a structured status.</div><div class="ttdef"><b>Definition</b> <a href="Result_8h_source.html#l00196">Result.h:196</a></div></div>
+<div class="ttc" id="aclasseve_1_1Status_html_a1ac047776b44c594af4da63d122f7054"><div class="ttname"><a href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success</a></div><div class="ttdeci">static Status success(StatusCode code=StatusCode::Ok)</div><div class="ttdoc">Construct a successful status with an explicit non-error outcome.</div><div class="ttdef"><b>Definition</b> <a href="Status_8cpp_source.html#l00019">Status.cpp:19</a></div></div>
+<div class="ttc" id="aclasseve_1_1filesystem_1_1Filesystem_html"><div class="ttname"><a href="classeve_1_1filesystem_1_1Filesystem.html">eve::filesystem::Filesystem</a></div><div class="ttdoc">EVENGINE_API_FOUNDATION public API.</div><div class="ttdef"><b>Definition</b> <a href="Filesystem_8h_source.html#l00043">Filesystem.h:43</a></div></div>
+<div class="ttc" id="aclasseve_1_1filesystem_1_1Filesystem_html_aea137da607d7ec5e64ce6f01ee488bbb"><div class="ttname"><a href="classeve_1_1filesystem_1_1Filesystem.html#aea137da607d7ec5e64ce6f01ee488bbb">eve::filesystem::Filesystem::read</a></div><div class="ttdeci">virtual FileData * read(std::string filename, int64_t size=File::ALL) const =0</div><div class="ttdoc">Reads data from a file.</div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html">eve::video::VideoPlayer</a></div><div class="ttdoc">Native FFmpeg video/audio transport with optional owned SDL audio output. @thread All methods and des...</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8h_source.html#l00044">VideoPlayer.h:44</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_a2578275141919a6c20c08714893c3bb2"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#a2578275141919a6c20c08714893c3bb2">eve::video::VideoPlayer::setLooping</a></div><div class="ttdeci">void setLooping(bool enabled)</div><div class="ttdoc">Set looping without touching the decoder or publishing pixels.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00096">VideoPlayer.cpp:96</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_a6241bc7c9fcaa01b205474964f861b4b"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#a6241bc7c9fcaa01b205474964f861b4b">eve::video::VideoPlayer::revision</a></div><div class="ttdeci">uint64_t revision() const</div><div class="ttdoc">Publication counter for avoiding redundant texture uploads.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00105">VideoPlayer.cpp:105</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_a69c99bf0baab91c21daedd060e7e7ee8"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#a69c99bf0baab91c21daedd060e7e7ee8">eve::video::VideoPlayer::open</a></div><div class="ttdeci">static Result&lt; std::unique_ptr&lt; VideoPlayer &gt; &gt; open(std::vector&lt; uint8_t &gt; encoded)</div><div class="ttdoc">Decode clip metadata, complete audio PCM and first video frame without starting playback.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00048">VideoPlayer.cpp:48</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_a6c00eb0909b970d010a96cc670aa4f5f"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#a6c00eb0909b970d010a96cc670aa4f5f">eve::video::VideoPlayer::hasAudio</a></div><div class="ttdeci">bool hasAudio() const</div><div class="ttdoc">Whether the input contains a selected, successfully decoded audio track.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00107">VideoPlayer.cpp:107</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_a74b176bea5ca29cd82786c136d68ef68"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#a74b176bea5ca29cd82786c136d68ef68">eve::video::VideoPlayer::isAudioEnabled</a></div><div class="ttdeci">bool isAudioEnabled() const</div><div class="ttdoc">Whether the player owns a live audio output device.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00108">VideoPlayer.cpp:108</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_ab555a092e00fc9380e8a1cccfc2a1929"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#ab555a092e00fc9380e8a1cccfc2a1929">eve::video::VideoPlayer::volume</a></div><div class="ttdeci">float volume() const</div><div class="ttdoc">Current normalized volume.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00113">VideoPlayer.cpp:113</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_ac3677f8995fb8b7ae6607f97686b3b50"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#ac3677f8995fb8b7ae6607f97686b3b50">eve::video::VideoPlayer::play</a></div><div class="ttdeci">void play()</div><div class="ttdoc">Start/resume; after Ended, queue a rewind for the next update.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00074">VideoPlayer.cpp:74</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_ad457cb17f6ec79d4d736ecc8e8a88474"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#ad457cb17f6ec79d4d736ecc8e8a88474">eve::video::VideoPlayer::stop</a></div><div class="ttdeci">void stop()</div><div class="ttdoc">Stop and queue rewind; first-frame pixels are published by the next update.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00087">VideoPlayer.cpp:87</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_af4896df5ca5dbdc13f4d7edb6d5f0651"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#af4896df5ca5dbdc13f4d7edb6d5f0651">eve::video::VideoPlayer::isLooping</a></div><div class="ttdeci">bool isLooping() const</div><div class="ttdoc">Query the looping policy.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00100">VideoPlayer.cpp:100</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1VideoPlayer_html_afa927bf8df482ce4632ad1511c81aa02"><div class="ttname"><a href="classeve_1_1video_1_1VideoPlayer.html#afa927bf8df482ce4632ad1511c81aa02">eve::video::VideoPlayer::pause</a></div><div class="ttdeci">void pause()</div><div class="ttdoc">Pause only a playing transport; queued seeks still prepare during update.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8cpp_source.html#l00080">VideoPlayer.cpp:80</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1Video_html"><div class="ttname"><a href="classeve_1_1video_1_1Video.html">eve::video::Video</a></div><div class="ttdoc">Script factory for independently owned video players; no per-frame module state.</div><div class="ttdef"><b>Definition</b> <a href="Video_8h_source.html#l00015">Video.h:15</a></div></div>
+<div class="ttc" id="aclasseve_1_1video_1_1Video_html_a958b75f4f5e74b763f9fcf690492fdcd"><div class="ttname"><a href="classeve_1_1video_1_1Video.html#a958b75f4f5e74b763f9fcf690492fdcd">eve::video::Video::openFile</a></div><div class="ttdeci">Result&lt; std::unique_ptr&lt; VideoPlayer &gt; &gt; openFile(filesystem::Filesystem &amp;filesystem, std::string_view path)</div><div class="ttdoc">Read a VFS clip and admit an independently owned CPU player.</div><div class="ttdef"><b>Definition</b> <a href="Video_8cpp_source.html#l00018">Video.cpp:18</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1script_html_a94bfd12a7e62327a32df4333b09d7a2a"><div class="ttname"><a href="namespaceeve_1_1script.html#a94bfd12a7e62327a32df4333b09d7a2a">eve::script::projectStatusResult</a></div><div class="ttdeci">ssq::Table projectStatusResult(HSQUIRRELVM vm, const Status &amp;status)</div><div class="ttdoc">Project a checked native status that carries no payload.</div><div class="ttdef"><b>Definition</b> <a href="SquirrelBinding_8cpp_source.html#l00524">SquirrelBinding.cpp:524</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1script_html_ac3b6f94120aaac0606b048042b94ec36"><div class="ttname"><a href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">eve::script::projectResult</a></div><div class="ttdeci">ssq::Table projectResult(HSQUIRRELVM vm, Result&lt; void &gt; &amp;&amp;result)</div><div class="ttdoc">Consume and project a void native Result using the common schema.</div><div class="ttdef"><b>Definition</b> <a href="SquirrelBinding_8cpp_source.html#l00540">SquirrelBinding.cpp:540</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1video_html"><div class="ttname"><a href="namespaceeve_1_1video.html">eve::video</a></div><div class="ttdef"><b>Definition</b> <a href="Video_8cpp_source.html#l00015">Video.cpp:15</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1video_html_a35d0501bd8a15a53c7893a0d3b2fe23f"><div class="ttname"><a href="namespaceeve_1_1video.html#a35d0501bd8a15a53c7893a0d3b2fe23f">eve::video::FrameUpdate</a></div><div class="ttdeci">FrameUpdate</div><div class="ttdoc">Publication outcome of a playback preparation step.</div><div class="ttdef"><b>Definition</b> <a href="VideoPlayer_8h_source.html#l00017">VideoPlayer.h:17</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1video_html_a81405e0b8bdaed5cb18fb98a687ef79da0157fbb99be9622bdaa6e544270c0622"><div class="ttname"><a href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79da0157fbb99be9622bdaa6e544270c0622">eve::video::PlaybackState::Ended</a></div><div class="ttdeci">@ Ended</div></div>
+<div class="ttc" id="anamespaceeve_1_1video_html_a81405e0b8bdaed5cb18fb98a687ef79dac9dbb2b7c84159b632d71e512eba8428"><div class="ttname"><a href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dac9dbb2b7c84159b632d71e512eba8428">eve::video::PlaybackState::Playing</a></div><div class="ttdeci">@ Playing</div></div>
+<div class="ttc" id="anamespaceeve_1_1video_html_a81405e0b8bdaed5cb18fb98a687ef79dae99180abf47a8b3a856e0bcb2656990a"><div class="ttname"><a href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dae99180abf47a8b3a856e0bcb2656990a">eve::video::PlaybackState::Paused</a></div><div class="ttdeci">@ Paused</div></div>
+<div class="ttc" id="anamespaceeve_html_a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b"><div class="ttname"><a href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::DiagnosticCode::InvalidArgument</a></div><div class="ttdeci">@ InvalidArgument</div></div>
+<div class="ttc" id="anamespaceeve_html_a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8"><div class="ttname"><a href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::DiagnosticCode::NotFound</a></div><div class="ttdeci">@ NotFound</div></div>
+<div class="ttc" id="anamespaceeve_html_a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca"><div class="ttname"><a href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::DiagnosticCode::Failed</a></div><div class="ttdeci">@ Failed</div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

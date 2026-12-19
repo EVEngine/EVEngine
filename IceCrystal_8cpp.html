@@ -1,0 +1,330 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/IceCrystal.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">IceCrystal.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="Descriptor_8h_source.html">stylize/pixelfx/Descriptor.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PixelFxInternal_8h_source.html">stylize/pixelfx/PixelFxInternal.h</a>&quot;</code><br />
+</div>
+<p><a href="IceCrystal_8cpp_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a3986619c4a887510465e1ac0ff1708c4" id="r_a3986619c4a887510465e1ac0ff1708c4"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html">Descriptor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3986619c4a887510465e1ac0ff1708c4">eve::stylize::pixelfx::iceCrystalDescriptor</a> ()</td></tr>
+<tr class="memdesc:a3986619c4a887510465e1ac0ff1708c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the process-lifetime rotating ice crystal definition.  <br /></td></tr>
+<tr class="separator:a3986619c4a887510465e1ac0ff1708c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="ac176cb816ac192bd8ec2f73c40b43309" name="ac176cb816ac192bd8ec2f73c40b43309"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac176cb816ac192bd8ec2f73c40b43309">&#9670;&#160;</a></span>cx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double cx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="IceCrystal_8cpp_source.html">IceCrystal.cpp</a> 第 <a class="el" href="IceCrystal_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2d6a093e4a6fe06658d3d01563d028c9" name="a2d6a093e4a6fe06658d3d01563d028c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d6a093e4a6fe06658d3d01563d028c9">&#9670;&#160;</a></span>cy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double cy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="IceCrystal_8cpp_source.html">IceCrystal.cpp</a> 第 <a class="el" href="IceCrystal_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a639ac857fceb50a9cc69a8c138943b6e" name="a639ac857fceb50a9cc69a8c138943b6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a639ac857fceb50a9cc69a8c138943b6e">&#9670;&#160;</a></span>lit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lit</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="IceCrystal_8cpp_source.html">IceCrystal.cpp</a> 第 <a class="el" href="IceCrystal_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae4eabd3b66f289ec464128454470397d" name="ae4eabd3b66f289ec464128454470397d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4eabd3b66f289ec464128454470397d">&#9670;&#160;</a></span>pts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Point&gt; pts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="IceCrystal_8cpp_source.html">IceCrystal.cpp</a> 第 <a class="el" href="IceCrystal_8cpp_source.html#l00019">19</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4d48f9b2a526f065ca4cea6a69e2135c" name="a4d48f9b2a526f065ca4cea6a69e2135c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d48f9b2a526f065ca4cea6a69e2135c">&#9670;&#160;</a></span>spec</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double spec</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="IceCrystal_8cpp_source.html">IceCrystal.cpp</a> 第 <a class="el" href="IceCrystal_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l01412">eve::procgen::MeshModifierGraph::addNode()</a>, <a class="el" href="Trait_8cpp_source.html#l00096">eve::rpg::TraitSystem::apply()</a>, <a class="el" href="Sensing_8cpp_source.html#l00891">eve::sensing::SensingWorld::box()</a>, <a class="el" href="RTSSystems_8cpp_source.html#l02543">eve::rts::AbilitySystem::cast()</a>, <a class="el" href="RTSScriptActions_8cpp_source.html#l00348">eve::rts::RTS::castScriptAbility()</a>, <a class="el" href="Sensing_8cpp_source.html#l00868">eve::sensing::SensingWorld::circle()</a>, <a class="el" href="Sensing_8cpp_source.html#l00877">eve::sensing::SensingWorld::circleSorted()</a>, <a class="el" href="Sensing_8cpp_source.html#l00671">eve::sensing::SensingWorld::collectCandidates()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00217">eve::procgen::PointGraph::connect()</a>, <a class="el" href="AbilityAsset_8cpp_source.html#l00385">eve::action::decodeAbilityAsset()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00787">eve::avatar::AvatarInstance::defineExpression()</a>, <a class="el" href="SensingEnvironment_8cpp_source.html#l00008">eve::sensing::SensingWorld::environmentInput()</a>, <a class="el" href="McpScriptTools_8cpp_source.html#l00336">eve::dev::exposeMcpScriptApi()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00471">eve::procgen::PointGraph::exposeParameter()</a>, <a class="el" href="WaterSplashMesh_8cpp_source.html#l00095">eve::procgen::generateWaterSplashMesh()</a>, <a class="el" href="Trait_8cpp_source.html#l00257">eve::rpg::TraitSystem::getAttackElements()</a>, <a class="el" href="Trait_8cpp_source.html#l00287">eve::rpg::TraitSystem::getAttackSpeed()</a>, <a class="el" href="Trait_8cpp_source.html#l00272">eve::rpg::TraitSystem::getAttackStates()</a>, <a class="el" href="Trait_8cpp_source.html#l00300">eve::rpg::TraitSystem::getAttackTimesAdd()</a>, <a class="el" href="Trait_8cpp_source.html#l00206">eve::rpg::TraitSystem::getElementRate()</a>, <a class="el" href="Trait_8cpp_source.html#l00244">eve::rpg::TraitSystem::getExParam()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00735">eve::procgen::PointGraph::getOperationInputCount()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00739">eve::procgen::PointGraph::getOperationParamCount()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00755">eve::procgen::PointGraph::getOperationParamDefault()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00743">eve::procgen::PointGraph::getOperationParamKey()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00749">eve::procgen::PointGraph::getOperationParamKind()</a>, <a class="el" href="Trait_8cpp_source.html#l00193">eve::rpg::TraitSystem::getParamRate()</a>, <a class="el" href="Trait_8cpp_source.html#l00219">eve::rpg::TraitSystem::getStateRate()</a>, <a class="el" href="Trait_8cpp_source.html#l00232">eve::rpg::TraitSystem::isStateResist()</a>, <a class="el" href="Trait_8cpp_source.html#l00046">eve::rpg::TraitRegistry::loadFromJson()</a>, <a class="el" href="ProcgenScriptEditor_8cpp_source.html#l00097">eve::procgen_editor::ProcgenScriptEditor::loadModule()</a>, <a class="el" href="RoadNetworkRecipes_8cpp_source.html#l00263">eve::procgen::road::RoadNetwork::makeFan()</a>, <a class="el" href="ProcgenScriptTarget_8cpp_source.html#l00354">eve::procgen_editing::ProcgenScriptDocumentTarget::makeLoadModule()</a>, <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l02019">eve::procgen::MeshModifierGraph::operationInputCount()</a>, <a class="el" href="GridGraph_8cpp_source.html#l00539">eve::procgen::GridGraph::operationOutputType()</a>, <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l02023">eve::procgen::MeshModifierGraph::operationParamCount()</a>, <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l02039">eve::procgen::MeshModifierGraph::operationParamDefault()</a>, <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l02027">eve::procgen::MeshModifierGraph::operationParamKey()</a>, <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l02033">eve::procgen::MeshModifierGraph::operationParamKind()</a>, <a class="el" href="ProcgenScriptTarget_8cpp_source.html#l00249">eve::procgen_editing::ProcgenScriptDocumentTarget::parseSpec()</a>, <a class="el" href="RTSFormation_8cpp_source.html#l00033">eve::rts::FormationPlanner::plan()</a>, <a class="el" href="RTSScriptActions_8cpp_source.html#l00418">eve::rts::RTS::prepareScriptAbility()</a>, <a class="el" href="AvatarRuntime_8cpp_source.html#l00013">eve::avatar_editing::AvatarDocumentRuntime::publish()</a>, <a class="el" href="Sensing_8cpp_source.html#l00725">eve::sensing::SensingWorld::query()</a>, <a class="el" href="Sensing_8cpp_source.html#l00729">eve::sensing::SensingWorld::query()</a>, <a class="el" href="Targeting_8cpp_source.html#l00397">eve::sensing::SensingWorldCandidateProvider::query()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00309">eve::rpg::BattleSystem::registerSkillDamage()</a>, <a class="el" href="RPG_8cpp_source.html#l00388">eve::rpg::RPG::registerSkillDamage()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00297">eve::rpg::BattleSystem::registerSkillDamageChecked()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00473">eve::rpg::BattleSystem::resolveHit()</a>, <a class="el" href="NpcAi_8cpp_source.html#l00554">eve::npc_ai::NpcAiWorld::restoreAgent()</a>, <a class="el" href="Presentation_8cpp_source.html#l00115">eve::tactics::PresentationProjector::revert()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00438">eve::procgen::PointGraph::setNodeFloat()</a>, <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l01546">eve::procgen::MeshModifierGraph::setNodeFloat()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00448">eve::procgen::PointGraph::setNodeInt()</a>, <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l01563">eve::procgen::MeshModifierGraph::setNodeInt()</a>, <a class="el" href="PointGraph_8cpp_source.html#l00460">eve::procgen::PointGraph::setNodeString()</a>, <a class="el" href="mesh_2MeshModifierGraph_8cpp_source.html#l01577">eve::procgen::MeshModifierGraph::setNodeString()</a>, <a class="el" href="MaterialEditor_8cpp_source.html#l00057">eve::material_editor::MaterialEditor::setProperties()</a>, <a class="el" href="AudioSourceEditor_8cpp_source.html#l00256">eve::audio_editor::AudioSourceEditor::setProperty()</a>, <a class="el" href="KernelGenResize_8cpp_source.html#l00655">eve::tensor::wgsl_detail::specializeInputBindings()</a>, <a class="el" href="RTSAbilityAdmission_8cpp_source.html#l00152">eve::rts::script_internal::stageAbility()</a>, <a class="el" href="StandardAbilities_8cpp_source.html#l00083">eve::combat::standardCombatAbilities()</a>, <a class="el" href="Navigation_8cpp_source.html#l00038">eve::npc_ai::NavigationTaskService::start()</a>, <a class="el" href="Navigation_8cpp_source.html#l00105">eve::npc_ai::NavigationTaskService::stop()</a>, <a class="el" href="RTS_8cpp_source.html#l00324">eve::rts::RTS::submitGameplay()</a>, <a class="el" href="Navigation_8cpp_source.html#l00066">eve::npc_ai::NavigationTaskService::tick()</a>, <a class="el" href="tensor_2GpuBackend_8cpp_source.html#l00232">eve::tensor::GpuProgram::tryBuild()</a>, <a class="el" href="GridGraph_8cpp_source.html#l00485">eve::procgen::GridGraph::validate()</a> , 以及 <a class="el" href="RTSAbilityAdmission_8cpp_source.html#l00010">eve::rts::AbilitySystem::validateCast()</a>.</p>
+
+</div>
+</div>
+<a id="af88b946fb90d5f08b5fb740c70e98c10" name="af88b946fb90d5f08b5fb740c70e98c10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af88b946fb90d5f08b5fb740c70e98c10">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="IceCrystal_8cpp_source.html">IceCrystal.cpp</a> 第 <a class="el" href="IceCrystal_8cpp_source.html#l00011">11</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab927965981178aa1fba979a37168db2a" name="ab927965981178aa1fba979a37168db2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab927965981178aa1fba979a37168db2a">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="IceCrystal_8cpp_source.html">IceCrystal.cpp</a> 第 <a class="el" href="IceCrystal_8cpp_source.html#l00011">11</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab3e6ed577a7c669c19de1f9c1b46c872" name="ab3e6ed577a7c669c19de1f9c1b46c872"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3e6ed577a7c669c19de1f9c1b46c872">&#9670;&#160;</a></span>z</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double z</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="IceCrystal_8cpp_source.html">IceCrystal.cpp</a> 第 <a class="el" href="IceCrystal_8cpp_source.html#l00011">11</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/BluntHit.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">BluntHit.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="Impact_8h_source.html">stylize/pixelfx/Impact.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="modules_2stylize_2pixelfx_2Runtime_8h_source.html">stylize/pixelfx/Runtime.h</a>&quot;</code><br />
+</div>
+<p><a href="BluntHit_8cpp_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a82dfbd1526332f2052e6b5d8f0976d84" id="r_a82dfbd1526332f2052e6b5d8f0976d84"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html">Descriptor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a82dfbd1526332f2052e6b5d8f0976d84">eve::stylize::pixelfx::bluntHitDescriptor</a> ()</td></tr>
+<tr class="memdesc:a82dfbd1526332f2052e6b5d8f0976d84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the immutable native blunt-hit descriptor for the process lifetime.  <br /></td></tr>
+<tr class="separator:a82dfbd1526332f2052e6b5d8f0976d84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a79dea7ed146af26ff4a0ba4bf5c83eee" name="a79dea7ed146af26ff4a0ba4bf5c83eee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79dea7ed146af26ff4a0ba4bf5c83eee">&#9670;&#160;</a></span>angle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double angle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00009">9</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa8bbbd283efb54effa8595a2dcbd37ef" name="aa8bbbd283efb54effa8595a2dcbd37ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8bbbd283efb54effa8595a2dcbd37ef">&#9670;&#160;</a></span>back</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double back</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00009">9</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="HexSphereMap_8cpp_source.html#l00593">eve::hexmap::HexSphereMap::addRoad()</a>, <a class="el" href="RoadBake_8cpp_source.html#l00652">eve::procgen::road::detail::appendArrow()</a>, <a class="el" href="BlizzardVortex_8cpp_source.html#l00125">eve::stylize::pixelfx::blizzardVortexDescriptor()</a>, <a class="el" href="Bubbles_8cpp_source.html#l00137">eve::stylize::pixelfx::bubblesDescriptor()</a>, <a class="el" href="TerrainPipeline_8cpp_source.html#l00671">eve::procgen::TerrainPipeline::buildHydrology()</a>, <a class="el" href="Fire_8h_source.html#l00234">eve::stylize::pixelfx::fire::burn()</a>, <a class="el" href="CoinSpin_8cpp_source.html#l00080">eve::stylize::pixelfx::coinSpinDescriptor()</a>, <a class="el" href="ActRuntime_8cpp_source.html#l00584">eve::stylize::pixelfx::ActRuntime::drawEffectLayers()</a>, <a class="el" href="Explosion_8h_source.html#l00248">eve::stylize::pixelfx::explosion::drawPs()</a>, <a class="el" href="ActRuntime_8cpp_source.html#l00608">eve::stylize::pixelfx::ActRuntime::drawWithoutBody()</a>, <a class="el" href="Drip_8cpp_source.html#l00112">eve::stylize::pixelfx::dripDescriptor()</a>, <a class="el" href="Chain_8h_source.html#l00050">eve::stylize::pixelfx::ChainKernel::each()</a>, <a class="el" href="Fountain_8cpp_source.html#l00171">eve::stylize::pixelfx::fountainDescriptor()</a>, <a class="el" href="Frog_8cpp_source.html#l00182">eve::stylize::pixelfx::frogDescriptor()</a>, <a class="el" href="FrostBreath_8cpp_source.html#l00110">eve::stylize::pixelfx::frostBreathDescriptor()</a>, <a class="el" href="stylize_2pixelfx_2Ghost_8cpp_source.html#l00121">eve::stylize::pixelfx::ghostDescriptor()</a>, <a class="el" href="GodRays_8cpp_source.html#l00120">eve::stylize::pixelfx::godRaysDescriptor()</a>, <a class="el" href="HeartPickup_8cpp_source.html#l00062">eve::stylize::pixelfx::heartPickupDescriptor()</a>, <a class="el" href="IceCrystal_8cpp_source.html#l00159">eve::stylize::pixelfx::iceCrystalDescriptor()</a>, <a class="el" href="KeyGlint_8cpp_source.html#l00087">eve::stylize::pixelfx::keyGlintDescriptor()</a>, <a class="el" href="Explosion_8h_source.html#l00007">eve::stylize::pixelfx::explosion::lobe()</a>, <a class="el" href="LootBeam_8cpp_source.html#l00165">eve::stylize::pixelfx::lootBeamDescriptor()</a>, <a class="el" href="Potion_8cpp_source.html#l00112">eve::stylize::pixelfx::potionDescriptor()</a>, <a class="el" href="PowerStar_8cpp_source.html#l00102">eve::stylize::pixelfx::powerStarDescriptor()</a>, <a class="el" href="ActRuntime_8cpp_source.html#l00651">eve::stylize::pixelfx::ActRuntime::prepareFrame()</a>, <a class="el" href="OceanGpuRenderFrame_8cpp_source.html#l00017">eve::fluids::OceanGpuRenderFrameBuilder::publish()</a>, <a class="el" href="OceanHullMaskPublication_8cpp_source.html#l00010">eve::fluids::OceanHullMaskPublication::publish()</a>, <a class="el" href="RainSplash_8cpp_source.html#l00175">eve::stylize::pixelfx::rainSplashDescriptor()</a>, <a class="el" href="HexSphereMap_8cpp_source.html#l00570">eve::hexmap::HexSphereMap::removeRiver()</a>, <a class="el" href="HexSphereMap_8cpp_source.html#l00628">eve::hexmap::HexSphereMap::removeRoads()</a>, <a class="el" href="CardTypes_8cpp_source.html#l00268">eve::card::renderCard()</a>, <a class="el" href="Ripples_8cpp_source.html#l00098">eve::stylize::pixelfx::ripplesDescriptor()</a>, <a class="el" href="HexSphereMap_8cpp_source.html#l00511">eve::hexmap::HexSphereMap::setOutgoingRiver()</a>, <a class="el" href="Fire_8h_source.html#l00136">eve::stylize::pixelfx::fire::simDraw()</a>, <a class="el" href="Snake_8cpp_source.html#l00098">eve::stylize::pixelfx::snakeDescriptor()</a>, <a class="el" href="PixelSnow_8cpp_source.html#l00130">eve::stylize::pixelfx::snowDescriptor()</a>, <a class="el" href="CombatCamera_8cpp_source.html#l00032">eve::combat::CombatCameraFraming::solve()</a>, <a class="el" href="Stunned_8cpp_source.html#l00096">eve::stylize::pixelfx::stunnedDescriptor()</a>, <a class="el" href="WaterOrb_8cpp_source.html#l00113">eve::stylize::pixelfx::waterOrbDescriptor()</a>, <a class="el" href="Wisp_8cpp_source.html#l00094">eve::stylize::pixelfx::wispDescriptor()</a> , 以及 <a class="el" href="XpOrb_8cpp_source.html#l00062">eve::stylize::pixelfx::xpOrbDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a78b2f62302e8a3040fdb795f0bacaed2" name="a78b2f62302e8a3040fdb795f0bacaed2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78b2f62302e8a3040fdb795f0bacaed2">&#9670;&#160;</a></span>bits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">BasicBits&lt;impact::Rock&gt; bits</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00023">23</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aeffd5d57b13164bf87c3d4ea857e6bef" name="aeffd5d57b13164bf87c3d4ea857e6bef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeffd5d57b13164bf87c3d4ea857e6bef">&#9670;&#160;</a></span>C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt;uint32_t&gt; C</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00015">15</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae87290053b34845339b34277381401eb" name="ae87290053b34845339b34277381401eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87290053b34845339b34277381401eb">&#9670;&#160;</a></span>dust</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const uint32_t dust</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a10e23f70d8903583152c1d71f9bac168" name="a10e23f70d8903583152c1d71f9bac168"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10e23f70d8903583152c1d71f9bac168">&#9670;&#160;</a></span>kicks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Puff&gt; kicks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00022">22</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a928b11f5716331f0b89abe7d8d4124b4" name="a928b11f5716331f0b89abe7d8d4124b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a928b11f5716331f0b89abe7d8d4124b4">&#9670;&#160;</a></span>length</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double length</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00009">9</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a80d455e15ddc17ccfb9c284a947ac183" name="a80d455e15ddc17ccfb9c284a947ac183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80d455e15ddc17ccfb9c284a947ac183">&#9670;&#160;</a></span>life</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double life</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a0135de314be8f4ce4d84b72957d4582c" name="a0135de314be8f4ce4d84b72957d4582c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0135de314be8f4ce4d84b72957d4582c">&#9670;&#160;</a></span>lift</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lift = 6</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6b44ae492363cf1900f1409f9c2e7935" name="a6b44ae492363cf1900f1409f9c2e7935"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b44ae492363cf1900f1409f9c2e7935">&#9670;&#160;</a></span>lights</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Lights lights</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00024">24</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a26e8b97fa5003d22d7463f38699c669a" name="a26e8b97fa5003d22d7463f38699c669a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26e8b97fa5003d22d7463f38699c669a">&#9670;&#160;</a></span>maximum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double maximum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af6f4cafc00cee94f00e07fce79a1e1d9" name="af6f4cafc00cee94f00e07fce79a1e1d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f4cafc00cee94f00e07fce79a1e1d9">&#9670;&#160;</a></span>out</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double out</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00009">9</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1c9de474c0c47316b53ae755957f90e2" name="a1c9de474c0c47316b53ae755957f90e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c9de474c0c47316b53ae755957f90e2">&#9670;&#160;</a></span>phase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double phase = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="abcfd05b4c175884fe761206a1d0b16d9" name="abcfd05b4c175884fe761206a1d0b16d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcfd05b4c175884fe761206a1d0b16d9">&#9670;&#160;</a></span>puffs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Puff&gt; puffs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00022">22</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Fire_8h_source.html#l00234">eve::stylize::pixelfx::fire::burn()</a>, <a class="el" href="MapFog_8cpp_source.html#l00363">eve::graphics::MapFog::makeCloudTexture()</a> , 以及 <a class="el" href="Fire_8h_source.html#l00136">eve::stylize::pixelfx::fire::simDraw()</a>.</p>
+
+</div>
+</div>
+<a id="a3f67c53b80389c5f53961936edba04c9" name="a3f67c53b80389c5f53961936edba04c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f67c53b80389c5f53961936edba04c9">&#9670;&#160;</a></span>radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double radius</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00009">9</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9aee8b16f4c2f21fdebf0ecb0b514b96" name="a9aee8b16f4c2f21fdebf0ecb0b514b96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9aee8b16f4c2f21fdebf0ecb0b514b96">&#9670;&#160;</a></span>rng</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Rng rng</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00019">19</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a45314566a84a31f43e6435d1eb24d4ec" name="a45314566a84a31f43e6435d1eb24d4ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45314566a84a31f43e6435d1eb24d4ec">&#9670;&#160;</a></span>start</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double start</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00009">9</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a05b770323286e182f6c8c333d1dc5c6a" name="a05b770323286e182f6c8c333d1dc5c6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05b770323286e182f6c8c333d1dc5c6a">&#9670;&#160;</a></span>stone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const impact::Stone stone</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00017">17</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a87accd1af8e0aff4b818d891374f7cec" name="a87accd1af8e0aff4b818d891374f7cec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87accd1af8e0aff4b818d891374f7cec">&#9670;&#160;</a></span>t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double t = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2d31cc80a747457c212675a58c68b2b1" name="a2d31cc80a747457c212675a58c68b2b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d31cc80a747457c212675a58c68b2b1">&#9670;&#160;</a></span>vx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double vx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a42e75115788e629a258d041808d822a0" name="a42e75115788e629a258d041808d822a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42e75115788e629a258d041808d822a0">&#9670;&#160;</a></span>vy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double vy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2986f962fb3dad51f0477763584c3e8c" name="a2986f962fb3dad51f0477763584c3e8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2986f962fb3dad51f0477763584c3e8c">&#9670;&#160;</a></span>warm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const uint32_t warm</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Projectile_8cpp_source.html#l00140">eve::stylize::pixelfx::projectile::flash()</a>, <a class="el" href="UrbanOutput_8cpp_source.html#l00278">eve::procgen::urban::generateUrbanMesh()</a>, <a class="el" href="SceneLoader_8cpp_source.html#l00971">eve::sceneloader::SceneLoader::load()</a> , 以及 <a class="el" href="StatusFire_8h_source.html#l00043">eve::stylize::pixelfx::status::smoke()</a>.</p>
+
+</div>
+</div>
+<a id="a68c6f9abe9d5dfde7b02c33c34a423b7" name="a68c6f9abe9d5dfde7b02c33c34a423b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68c6f9abe9d5dfde7b02c33c34a423b7">&#9670;&#160;</a></span>wedges</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;Wedge, 9&gt; wedges</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00021">21</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9df23e056f5d1a0388cd8190431c0e03" name="a9df23e056f5d1a0388cd8190431c0e03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9df23e056f5d1a0388cd8190431c0e03">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double width</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00009">9</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af88b946fb90d5f08b5fb740c70e98c10" name="af88b946fb90d5f08b5fb740c70e98c10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af88b946fb90d5f08b5fb740c70e98c10">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab927965981178aa1fba979a37168db2a" name="ab927965981178aa1fba979a37168db2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab927965981178aa1fba979a37168db2a">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2dfcbcba4702a95f8214ef08153a9707" name="a2dfcbcba4702a95f8214ef08153a9707"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dfcbcba4702a95f8214ef08153a9707">&#9670;&#160;</a></span>Y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const double Y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="BluntHit_8cpp_source.html">BluntHit.cpp</a> 第 <a class="el" href="BluntHit_8cpp_source.html#l00018">18</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="stylize_2pixelfx_2Water_8h_source.html#l00062">eve::stylize::pixelfx::water::bead()</a>, <a class="el" href="Fire_8h_source.html#l00234">eve::stylize::pixelfx::fire::burn()</a>, <a class="el" href="PickupLoot_8h_source.html#l00008">eve::stylize::pixelfx::pickup::coin()</a>, <a class="el" href="Critter_8h_source.html#l00203">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::draw()</a>, <a class="el" href="ActTarget_8cpp_source.html#l00120">eve::stylize::pixelfx::drawActTargets()</a>, <a class="el" href="NatureLeafGeometry_8h_source.html#l00011">eve::stylize::pixelfx::nature::drawLeaf()</a>, <a class="el" href="NatureGeometry_8h_source.html#l00044">eve::stylize::pixelfx::nature::drawRock()</a>, <a class="el" href="Fire_8h_source.html#l00183">eve::stylize::pixelfx::fire::drift()</a>, <a class="el" href="Fire_8h_source.html#l00036">eve::stylize::pixelfx::fire::flameTongue()</a>, <a class="el" href="PickupLoot_8h_source.html#l00036">eve::stylize::pixelfx::pickup::gemlet()</a>, <a class="el" href="Pickup_8h_source.html#l00071">eve::stylize::pixelfx::pickup::glint()</a>, <a class="el" href="Arcane_8h_source.html#l00080">eve::stylize::pixelfx::arcane::glyph()</a>, <a class="el" href="Pickup_8h_source.html#l00122">eve::stylize::pixelfx::pickup::heartSdf()</a>, <a class="el" href="StatusVisual_8h_source.html#l00028">eve::stylize::pixelfx::status::icon()</a>, <a class="el" href="ImpactFrame_8cpp_source.html#l00014">eve::stylize::pixelfx::impactFrame()</a>, <a class="el" href="stylize_2pixelfx_2Lightning_8h_source.html#l00067">eve::stylize::pixelfx::lightning::Ink::mark()</a>, <a class="el" href="ActRuntime_8cpp_source.html#l00651">eve::stylize::pixelfx::ActRuntime::prepareFrame()</a>, <a class="el" href="Arcane_8h_source.html#l00112">eve::stylize::pixelfx::arcane::sigil()</a> , 以及 <a class="el" href="Painter_8h_source.html#l00364">eve::stylize::pixelfx::Paint::sparkle()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: fluids：补充绑定参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">fluids：补充绑定参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>fluids：补充绑定参考</h1>
+<p>本页由当前源码的绑定目录生成，补充主章尚未逐项解释的入口。先读主章的任务流程、 初始化条件和生命周期，再查本页；本页不代表每个设备或平台都已执行这些 API。 <code>dynamic</code> 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。</p>
+<h2>FluidSim</h2>
+<ul>
+<li><code>getMaxParticles()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L467">绑定实现 L467</a>。</li>
+<li><code>getParticleCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L466">绑定实现 L466</a>。</li>
+<li><code>setAdhesion(adhesion: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L459">绑定实现 L459</a>。</li>
+<li><code>setCohesion(cohesion: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L458">绑定实现 L458</a>。</li>
+<li><code>setDamping(damping: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L461">绑定实现 L461</a>。</li>
+<li><code>setGravity(x: float, y: float, z: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L456">绑定实现 L456</a>。</li>
+<li><code>setParticleRadius(radius: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L462">绑定实现 L462</a>。</li>
+<li><code>setPbfIterations(passes: int)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L460">绑定实现 L460</a>。</li>
+<li><code>setSdfSphere(cx: float, cy: float, cz: float, radius: float, res: int)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L455">绑定实现 L455</a>。</li>
+<li><code>setSupportRadius(h: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L463">绑定实现 L463</a>。</li>
+<li><code>setViscosity(viscosity: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L457">绑定实现 L457</a>。</li>
+<li><code>spawnDrop(center: vec3, radius: float, count: int)</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L464">绑定实现 L464</a>。</li>
+<li><code>usingGpu()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L468">绑定实现 L468</a>。</li>
+</ul>
+<h2>FluidSurface</h2>
+<ul>
+<li><code>compositeConfiguredSceneRefraction(scene: ImageData)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L560">绑定实现 L560</a>。</li>
+<li><code>compositeConfiguredSurfaceBlend(scene: ImageData)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L579">绑定实现 L579</a>。</li>
+<li><code>compositeDiffuse(pool: VolumeFluidDiffuse, radius: float, opacity: float, fadeSeconds: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L526">绑定实现 L526</a>。</li>
+<li><code>compositeSceneRefraction(scene: ImageData, distortion: float, absorption: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L538">绑定实现 L538</a>。</li>
+<li><code>configureAnisotropy(enabled: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L629">绑定实现 L629</a>。</li>
+<li><code>configureColors(br: float, bg: float, bb: float, rr: float, rg: float, rb: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L625">绑定实现 L625</a>。</li>
+<li><code>configureFoam(enabled: bool, downsample: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L534">绑定实现 L534</a>。</li>
+<li><code>configureMaterial(lighting: bool, smoothness: float, metalness: float, ambientMultiplier: float, reflection: float, opacity: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L616">绑定实现 L616</a>。</li>
+<li><code>configureParticleBlend(source: int, destination: int, depthWrite: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L575">绑定实现 L575</a>。</li>
+<li><code>configureProjection(orthographic: bool, verticalHalfSize: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L638">绑定实现 L638</a>。</li>
+<li><code>configureReflection(enabled: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L622">绑定实现 L622</a>。</li>
+<li><code>configureRefraction(transparency: float, absorption: float, coefficient: float, downsample: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L552">绑定实现 L552</a>。</li>
+<li><code>configureRefractionEnabled(enabled: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L557">绑定实现 L557</a>。</li>
+<li><code>configureRendererSettings(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L600">绑定实现 L600</a>。</li>
+<li><code>configureSurface(thicknessScale: float, thicknessCutoff: float, depthFalloff: float, smoothIterations: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L591">绑定实现 L591</a>。</li>
+<li><code>configureSurfaceBlend(source: int, destination: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L571">绑定实现 L571</a>。</li>
+<li><code>configureSurfaceBlurRadius(radius: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L613">绑定实现 L613</a>。</li>
+<li><code>configureSurfaceDownsample(factor: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L632">绑定实现 L632</a>。</li>
+<li><code>configureSurfaceEnabled(enabled: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L597">绑定实现 L597</a>。</li>
+<li><code>configureThicknessDownsample(factor: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L635">绑定实现 L635</a>。</li>
+<li><code>copyToImage(image: ImageData)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L650">绑定实现 L650</a>。</li>
+<li><code>copyToTexture(graphics: Graphics, texture: Texture)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L513">绑定实现 L513</a>。</li>
+<li><code>getHeight()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L647">绑定实现 L647</a>。</li>
+<li><code>getWidth()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L646">绑定实现 L646</a>。</li>
+<li><code>prepare()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L510">绑定实现 L510</a>。</li>
+<li><code>renderConfiguredVolume(solver: VolumeFluid)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L502">绑定实现 L502</a>。</li>
+<li><code>renderGasVolume(solver: VolumeFluid, absorption: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L486">绑定实现 L486</a>。</li>
+<li><code>renderVolume(solver: VolumeFluid)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L474">绑定实现 L474</a>。</li>
+<li><code>renderVolumeColorOnly(solver: VolumeFluid)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L484">绑定实现 L484</a>。</li>
+<li><code>renderVolumeColorToTexture(solver: VolumeFluid, graphics: Graphics, texture: Texture)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L517">绑定实现 L517</a>。</li>
+<li><code>renderVolumeInterpolated(solver: VolumeFluid, alpha: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L476">绑定实现 L476</a>。</li>
+<li><code>renderVolumeWithoutSurface(solver: VolumeFluid, absorption: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L494">绑定实现 L494</a>。</li>
+<li><code>rendererSettings()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L609">绑定实现 L609</a>。</li>
+<li><code>setCamera(eye: vec3, target: vec3, up: vec3, fovYDeg: float)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L642">绑定实现 L642</a>。</li>
+<li><code>setCameraXYZ(ex: float, ey: float, ez: float, tx: float, ty: float, tz: float, fov: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L643">绑定实现 L643</a>。</li>
+<li><code>setMode(mode: int)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L590">绑定实现 L590</a>。</li>
+<li><code>usingGpu()</code> → <code>bool</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L648">绑定实现 L648</a>。</li>
+<li><code>writePpm(path: string)</code> → <code>void</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L649">绑定实现 L649</a>。</li>
+</ul>
+<h2>OceanBoat</h2>
+<ul>
+<li><code>apply(frame: OceanSpectrumFrame, wakeObject: dynamic, rate: int, throttle: float, rudder: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L85">绑定实现 L85</a>。</li>
+</ul>
+<h2>OceanBoatBuilder</h2>
+<ul>
+<li><code>configure(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L72">绑定实现 L72</a>。</li>
+<li><code><a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L69">绑定实现 L69</a>。</li>
+</ul>
+<h2>OceanBoatReceipt</h2>
+<ul>
+<li><code>summary()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L96">绑定实现 L96</a>。</li>
+</ul>
+<h2>OceanGpuFrameBuilder</h2>
+<ul>
+<li><code>submit()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L159">绑定实现 L159</a>。</li>
+</ul>
+<h2>OceanGpuFrameToken</h2>
+<ul>
+<li><code><a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L164">绑定实现 L164</a>。</li>
+</ul>
+<h2>OceanGpuSpectrum</h2>
+<ul>
+<li><code>frameBuilder(tick: int, rate: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L152">绑定实现 L152</a>。</li>
+</ul>
+<h2>OceanHullMaskPublication</h2>
+<ul>
+<li><code>publish()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L196">绑定实现 L196</a>。</li>
+</ul>
+<h2>OceanRenderFrameBuilder</h2>
+<ul>
+<li><code>publish()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L223">绑定实现 L223</a>。</li>
+</ul>
+<h2>OceanRenderer</h2>
+<ul>
+<li><code><a class="el" href="MeshVfxRenderBatch_8cpp.html#a90ba9e50cca44205ade0c723c61f20ad">draw()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L203">绑定实现 L203</a>。</li>
+<li><code>frameBuilder(frame: dynamic, wake: dynamic, placement: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L204">绑定实现 L204</a>。</li>
+<li><code>gpuFrameBuilder(source: OceanGpuSpectrum, token: OceanGpuFrameToken, wake: dynamic, placement: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L212">绑定实现 L212</a>。</li>
+<li><code>hullMaskBuilder(config: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L189">绑定实现 L189</a>。</li>
+</ul>
+<h2>OceanRendererBuilder</h2>
+<ul>
+<li><code>configure(settings: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L170">绑定实现 L170</a>。</li>
+<li><code><a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanRenderBindings.cpp#L167">绑定实现 L167</a>。</li>
+</ul>
+<h2>OceanSpectrum</h2>
+<ul>
+<li><code>frameBuilder(tick: int, rate: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanBindings.cpp#L33">绑定实现 L33</a>。</li>
+<li><code>variance()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanBindings.cpp#L32">绑定实现 L32</a>。</li>
+</ul>
+<h2>OceanSpectrumBuilder</h2>
+<ul>
+<li><code>configure(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanBindings.cpp#L20">绑定实现 L20</a>。</li>
+<li><code><a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanBindings.cpp#L17">绑定实现 L17</a>。</li>
+</ul>
+<h2>OceanSpectrumFrame</h2>
+<ul>
+<li><code>sample(x: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanBindings.cpp#L44">绑定实现 L44</a>。</li>
+<li><code><a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanBindings.cpp#L43">绑定实现 L43</a>。</li>
+</ul>
+<h2>OceanSprayBuilder</h2>
+<ul>
+<li><code>configure(value: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanSprayBindings.cpp#L92">绑定实现 L92</a>。</li>
+<li><code><a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanSprayBindings.cpp#L89">绑定实现 L89</a>。</li>
+</ul>
+<h2>OceanSprayFrame</h2>
+<ul>
+<li><code>stepBuilder(water: dynamic, wake: dynamic, rate: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanSprayBindings.cpp#L102">绑定实现 L102</a>。</li>
+<li><code>summary()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanSprayBindings.cpp#L108">绑定实现 L108</a>。</li>
+</ul>
+<h2>OceanSprayPublication</h2>
+<ul>
+<li><code>publish()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanSprayBindings.cpp#L160">绑定实现 L160</a>。</li>
+</ul>
+<h2>OceanSprayRenderer</h2>
+<ul>
+<li><code><a class="el" href="MeshVfxRenderBatch_8cpp.html#a90ba9e50cca44205ade0c723c61f20ad">draw()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanSprayBindings.cpp#L157">绑定实现 L157</a>。</li>
+<li><code>frameBuilder(frame: OceanSprayFrame, view: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanSprayBindings.cpp#L150">绑定实现 L150</a>。</li>
+</ul>
+<h2>OceanSprayStepBuilder</h2>
+<ul>
+<li><code>addReceipt(id: int, receipt: OceanBoatReceipt)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanSprayBindings.cpp#L121">绑定实现 L121</a>。</li>
+</ul>
+<h2>OceanWake</h2>
+<ul>
+<li><code>commitStep(step: OceanWakeStep)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L42">绑定实现 L42</a>。</li>
+<li><code>injectReceipt(receipt: OceanBoatReceipt, rate: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L60">绑定实现 L60</a>。</li>
+<li><code>prepareStep(frame: OceanSpectrumFrame, endTick: int, rate: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L36">绑定实现 L36</a>。</li>
+<li><code>recenter(x: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L46">绑定实现 L46</a>。</li>
+<li><code>sample(x: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L52">绑定实现 L52</a>。</li>
+<li><code>sampleSurface(frame: OceanSpectrumFrame, x: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L48">绑定实现 L48</a>。</li>
+</ul>
+<h2>OceanWakeBuilder</h2>
+<ul>
+<li><code>configure(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L24">绑定实现 L24</a>。</li>
+<li><code><a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings()</a></code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/OceanInteractionBindings.cpp#L21">绑定实现 L21</a>。</li>
+</ul>
+<h2>ShallowWater</h2>
+<ul>
+<li><code>clearColliders()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L724">绑定实现 L724</a>。</li>
+<li><code>depthAt(x: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L731">绑定实现 L731</a>。</li>
+<li><code>disturbAt(x: float, z: float, radius: float, heightDelta: float, radialSpeed: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L682">绑定实现 L682</a>。</li>
+<li><code>setColliderSphere(label: int, cx: float, cy: float, cz: float, radius: float, vx: float, vy: float, vz: float, displacementScale: float, dragScale: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L706">绑定实现 L706</a>。</li>
+<li><code>surfaceHeightAt(x: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L729">绑定实现 L729</a>。</li>
+<li><code>usedBackendFallback()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L738">绑定实现 L738</a>。</li>
+<li><code>usingGpu()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L737">绑定实现 L737</a>。</li>
+<li><code>velocityXAt(x: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L732">绑定实现 L732</a>。</li>
+<li><code>velocityZAt(x: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L733">绑定实现 L733</a>。</li>
+</ul>
+<h2>VolumeFluid</h2>
+<ul>
+<li><code>accumulateExternalForceZones(object: dynamic, fixedTimeSeconds: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L267">绑定实现 L267</a>。</li>
+<li><code>accumulateWindZones(object: dynamic, fixedTimeSeconds: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L260">绑定实现 L260</a>。</li>
+<li><code>actorMassProperties(actorGroup: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L515">绑定实现 L515</a>。</li>
+<li><code>addRandomVelocity(intensity: float, seed: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L496">绑定实现 L496</a>。</li>
+<li><code>applyActorGroupColors()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L472">绑定实现 L472</a>。</li>
+<li><code>applyDataColors(channel: int, object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L474">绑定实现 L474</a>。</li>
+<li><code>applyMaterialChannels()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L612">绑定实现 L612</a>。</li>
+<li><code>applyMaterialChannelsWithColors(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L614">绑定实现 L614</a>。</li>
+<li><code>applyParticleDrag(particleIndex: int, x: float, y: float, z: float, stiffness: float, damping: float, seconds: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L572">绑定实现 L572</a>。</li>
+<li><code>applyQueryColors(queryObject: dynamic, colorObject: dynamic, r: float, g: float, b: float, a: float, maxHitsPerQuery: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L670">绑定实现 L670</a>。</li>
+<li><code>applyQueryColorsPreservingOutside(queryObject: dynamic, colorObject: dynamic, maxHitsPerQuery: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L687">绑定实现 L687</a>。</li>
+<li><code>applyRandomColors(object: dynamic, seed: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L485">绑定实现 L485</a>。</li>
+<li><code>applySolidColor(r: float, g: float, b: float, a: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L466">绑定实现 L466</a>。</li>
+<li><code>applyVelocityColors(sensibility: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L469">绑定实现 L469</a>。</li>
+<li><code>bindDynamicParticles(object: dynamic, colliderLabel: int, compliance: float, breakThreshold: float, constrainOrientation: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L330">绑定实现 L330</a>。</li>
+<li><code>bindStaticParticles(object: dynamic, colliderLabel: int, constrainOrientation: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L317">绑定实现 L317</a>。</li>
+<li><code>clear()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L308">绑定实现 L308</a>。</li>
+<li><code>configureParticleEvents(capacity: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L296">绑定实现 L296</a>。</li>
+<li><code>contacts()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L749">绑定实现 L749</a>。</li>
+<li><code>debugParticleFrames(actorGroup: int, size: float, maxParticles: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L382">绑定实现 L382</a>。</li>
+<li><code>debugParticleGrid(maxCells: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L366">绑定实现 L366</a>。</li>
+<li><code>debugSdfSlice(colliderLabel: int, axis: int, slice: float, maxDistance: float, maxSamples: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L443">绑定实现 L443</a>。</li>
+<li><code>drainParticleEvents()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L304">绑定实现 L304</a>。</li>
+<li><code>emitBurst(object: dynamic, count: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L752">绑定实现 L752</a>。</li>
+<li><code>getParticleCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L761">绑定实现 L761</a>。</li>
+<li><code>grabContactParticles(colliderLabel: int, x: float, y: float, z: float, qx: float, qy: float, qz: float, qw: float, distanceThreshold: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L581">绑定实现 L581</a>。</li>
+<li><code>killActorParticles(actorGroup: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L564">绑定实现 L564</a>。</li>
+<li><code>killParticle(particleIndex: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L309">绑定实现 L309</a>。</li>
+<li><code>overlapBox(x: float, y: float, z: float, hx: float, hy: float, hz: float, qx: float, qy: float, qz: float, qw: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L633">绑定实现 L633</a>。</li>
+<li><code>overlapSphere(x: float, y: float, z: float, radius: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L621">绑定实现 L621</a>。</li>
+<li><code>paintSphere(x: float, y: float, z: float, radius: float, material: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L626">绑定实现 L626</a>。</li>
+<li><code>particleImpostors(actorGroup: int, radiusScale: float, r: float, g: float, b: float, a: float, alpha: float, maxInstances: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L421">绑定实现 L421</a>。</li>
+<li><code>particleInstances(actorGroup: int, sx: float, sy: float, sz: float, alpha: float, maxInstances: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L400">绑定实现 L400</a>。</li>
+<li><code>queryBatch(object: dynamic, maxHitsPerQuery: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L661">绑定实现 L661</a>。</li>
+<li><code>queryBox(x: float, y: float, z: float, hx: float, hy: float, hz: float, qx: float, qy: float, qz: float, qw: float, contactOffset: float, maxDistance: float, maxHits: int, phaseMask: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L652">绑定实现 L652</a>。</li>
+<li><code>querySimplexes(object: dynamic, maxHitsPerQuery: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L712">绑定实现 L712</a>。</li>
+<li><code>querySphere(x: float, y: float, z: float, radius: float, contactOffset: float, maxDistance: float, maxHits: int, phaseMask: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L645">绑定实现 L645</a>。</li>
+<li><code>raycast(ox: float, oy: float, oz: float, dx: float, dy: float, dz: float, maxDistance: float, maxHits: int, phaseMask: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L639">绑定实现 L639</a>。</li>
+<li><code>releaseGrabbedParticles(colliderLabel: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L603">绑定实现 L603</a>。</li>
+<li><code>restore(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L284">绑定实现 L284</a>。</li>
+<li><code>sampleField(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L357">绑定实现 L357</a>。</li>
+<li><code>setActorCollisionFilter(actorGroup: int, collisionFilter: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L537">绑定实现 L537</a>。</li>
+<li><code>setActorFilterCategory(actorGroup: int, category: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L529">绑定实现 L529</a>。</li>
+<li><code>setActorSelfCollisions(actorGroup: int, enabled: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L557">绑定实现 L557</a>。</li>
+<li><code>setColliders(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L721">绑定实现 L721</a>。</li>
+<li><code>setGravity(x: float, y: float, z: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L243">绑定实现 L243</a>。</li>
+<li><code>setHeightFieldColliders(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L735">绑定实现 L735</a>。</li>
+<li><code>setParticleExternalForces(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L253">绑定实现 L253</a>。</li>
+<li><code>setParticleWinds(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L246">绑定实现 L246</a>。</li>
+<li><code>setSdfColliders(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L728">绑定实现 L728</a>。</li>
+<li><code>setSimplexes(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L705">绑定实现 L705</a>。</li>
+<li><code>setStitches(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L350">绑定实现 L350</a>。</li>
+<li><code>snapshot()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L281">绑定实现 L281</a>。</li>
+<li><code>stepWithThermalContacts(dt: float, substeps: int, object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L274">绑定实现 L274</a>。</li>
+<li><code>teleportActor(currentObject: dynamic, targetObject: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L503">绑定实现 L503</a>。</li>
+<li><code>unbindStaticParticles(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L344">绑定实现 L344</a>。</li>
+<li><code>updateActorMaterial(actorGroup: int, emissionObject: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L546">绑定实现 L546</a>。</li>
+<li><code>updateGrabbedParticles(colliderLabel: int, x: float, y: float, z: float, qx: float, qy: float, qz: float, qw: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L592">绑定实现 L592</a>。</li>
+<li><code>updateSdfColliderPoses(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L742">绑定实现 L742</a>。</li>
+</ul>
+<h2>VolumeFluidContactTracker</h2>
+<ul>
+<li><code>reset()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L18">绑定实现 L18</a>。</li>
+</ul>
+<h2>VolumeFluidCoupling</h2>
+<ul>
+<li><code>attach(body: Body3D, object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L95">绑定实现 L95</a>。</li>
+<li><code>attachSdf(body: Body3D, object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L108">绑定实现 L108</a>。</li>
+<li><code>detach(label: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L121">绑定实现 L121</a>。</li>
+<li><code>lastClampedBodyCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L125">绑定实现 L125</a>。</li>
+<li><code>setImpulseLimits(linear: float, angular: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L122">绑定实现 L122</a>。</li>
+<li><code>stepWithThermalContacts(world: World3D, fluid: VolumeFluid, dt: float, substeps: int, object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L136">绑定实现 L136</a>。</li>
+</ul>
+<h2>VolumeFluidDiffuse</h2>
+<ul>
+<li><code>clear()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L92">绑定实现 L92</a>。</li>
+<li><code>getAvailableCapacity()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L91">绑定实现 L91</a>。</li>
+<li><code>getParticleCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L90">绑定实现 L90</a>。</li>
+<li><code>restore(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L69">绑定实现 L69</a>。</li>
+<li><code>snapshot()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L66">绑定实现 L66</a>。</li>
+</ul>
+<h2>VolumeFluidEmitter</h2>
+<ul>
+<li><code>advanceBurst(solver: VolumeFluid, object: dynamic, count: int, threshold: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L223">绑定实现 L223</a>。</li>
+<li><code>emitParticle(solver: VolumeFluid, object: dynamic, offset: float, dt: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L195">绑定实现 L195</a>。</li>
+</ul>
+<h2>VolumeFluidFoam</h2>
+<ul>
+<li><code>advanceFromActor(fluid: VolumeFluid, pool: VolumeFluidDiffuse, dt: float, actorGroup: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L40">绑定实现 L40</a>。</li>
+<li><code>advanceFromActorInterpolated(fluid: VolumeFluid, pool: VolumeFluidDiffuse, dt: float, actorGroup: int, alpha: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L52">绑定实现 L52</a>。</li>
+<li><code>restore(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L24">绑定实现 L24</a>。</li>
+<li><code>snapshot()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L21">绑定实现 L21</a>。</li>
+</ul>
+<h2>VolumeFluidJetEmitter</h2>
+<ul>
+<li><code>advanceMoving(solver: VolumeFluid, object: dynamic, begin: dynamic, end: dynamic, dt: float, limit: int, threshold: float, inheritVelocity: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidBindings.cpp#L154">绑定实现 L154</a>。</li>
+</ul>
+<h2>接收者见绑定源码</h2>
+<ul>
+<li><code>composeVolumeEmitterShapes(baseObject: dynamic, shapesObject: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L221">绑定实现 L221</a>。</li>
+<li><code>fluidRendererSettingsDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L446">绑定实现 L446</a>。</li>
+<li><code>getName()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L815">绑定实现 L815</a>。</li>
+<li><code>getRendererCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L819">绑定实现 L819</a>。</li>
+<li><code>getShallowWaterCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L821">绑定实现 L821</a>。</li>
+<li><code>getSimulatorCount()</code> → <code>int</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L817">绑定实现 L817</a>。</li>
+<li><code>newSimulator(maxParticles: int)</code> → <code>FluidSim</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L816">绑定实现 L816</a>。</li>
+<li><code>newSurfaceRenderer(width: int, height: int)</code> → <code>FluidSurface</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/Fluids.cpp#L818">绑定实现 L818</a>。</li>
+<li><code>prepareVolumeFluidEmitterBlueprint3D(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L248">绑定实现 L248</a>。</li>
+<li><code>prepareVolumeGranularEmitterBlueprint3D(object: dynamic)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L262">绑定实现 L262</a>。</li>
+<li><code>sdfField3DBlobFromModel(model: ModelData, meshIndex: int, sx: float, sy: float, sz: float, resolution: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L75">绑定实现 L75</a>。</li>
+<li><code>volumeColliderDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L16">绑定实现 L16</a>。</li>
+<li><code>volumeEmissionFromCube(sx: float, sy: float, sz: float, spacing: float, surface: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L194">绑定实现 L194</a>。</li>
+<li><code>volumeEmissionFromDisk(radius: float, spacing: float, edgeEmission: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L210">绑定实现 L210</a>。</li>
+<li><code>volumeEmissionFromEdge(length: float, spacing: float, radialVelocityDegrees: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L202">绑定实现 L202</a>。</li>
+<li><code>volumeEmissionFromImage(image: ImageData, pixelScale: float, maximumSize: float, spacing: float, threshold: float, srgb: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L153">绑定实现 L153</a>。</li>
+<li><code>volumeEmissionFromModel(model: ModelData, meshIndex: int, sx: float, sy: float, sz: float, spacing: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L119">绑定实现 L119</a>。</li>
+<li><code>volumeEmissionFromSphere(radius: float, spacing: float, surface: bool)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L186">绑定实现 L186</a>。</li>
+<li><code>volumeEmitterBlueprintMetrics(resolution: float, restDensity: float, smoothing: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L272">绑定实现 L272</a>。</li>
+<li><code>volumeFluidEmitterBlueprintDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L244">绑定实现 L244</a>。</li>
+<li><code>volumeGranularEmitterBlueprintDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L258">绑定实现 L258</a>。</li>
+<li><code>volumeHeightFieldColliderDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L24">绑定实现 L24</a>。</li>
+<li><code>volumeSdfColliderDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L19">绑定实现 L19</a>。</li>
+<li><code>volumeSdfColliderFromModel(model: ModelData, meshIndex: int, sx: float, sy: float, sz: float, resolution: int)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L33">绑定实现 L33</a>。</li>
+<li><code>volumeSdfPoseDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L29">绑定实现 L29</a>。</li>
+<li><code>volumeThermalRuleDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L9">绑定实现 L9</a>。</li>
+<li><code>volumeWindZoneDefaults()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/fluids/VolumeFluidFactoryBindings.cpp#L13">绑定实现 L13</a>。</li>
+</ul>
+<p>重建：<code>python3 scripts/generate_binding_contracts.py --json-output eve-api.json</code>， 再运行 <code>python3 scripts/generate_user_api_reference.py --catalogue eve-api.json</code>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

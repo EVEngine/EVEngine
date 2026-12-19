@@ -1,0 +1,382 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/PoisonCloud.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">PoisonCloud.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="PixelFxInternal_8h_source.html">stylize/pixelfx/PixelFxInternal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="modules_2stylize_2pixelfx_2Runtime_8h_source.html">stylize/pixelfx/Runtime.h</a>&quot;</code><br />
+</div>
+<p><a href="PoisonCloud_8cpp_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ae05a9ae59e104c7ae56a9940495538a1" id="r_ae05a9ae59e104c7ae56a9940495538a1"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html">Descriptor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae05a9ae59e104c7ae56a9940495538a1">eve::stylize::pixelfx::poisonCloudDescriptor</a> ()</td></tr>
+<tr class="memdesc:ae05a9ae59e104c7ae56a9940495538a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the immutable native poison-cloud descriptor for the process lifetime.  <br /></td></tr>
+<tr class="separator:ae05a9ae59e104c7ae56a9940495538a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a20f4c4490bc8ecbdd1ffcb79acce6035" name="a20f4c4490bc8ecbdd1ffcb79acce6035"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20f4c4490bc8ecbdd1ffcb79acce6035">&#9670;&#160;</a></span>alpha</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double alpha</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00010">10</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad0e6b6213a172f1d71e8738bb156e7ea" name="ad0e6b6213a172f1d71e8738bb156e7ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0e6b6213a172f1d71e8738bb156e7ea">&#9670;&#160;</a></span>back</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool back</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a76d971a3c552bc58ba9f0d5fceae9806" name="a76d971a3c552bc58ba9f0d5fceae9806"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76d971a3c552bc58ba9f0d5fceae9806">&#9670;&#160;</a></span>count</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t count = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00011">11</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a70b5e28b5bc3d1b63a7435c5fe50b837" name="a70b5e28b5bc3d1b63a7435c5fe50b837"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70b5e28b5bc3d1b63a7435c5fe50b837">&#9670;&#160;</a></span>dim</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int dim</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00011">11</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PickupLoot_8h_source.html#l00008">eve::stylize::pixelfx::pickup::coin()</a>, <a class="el" href="CpuKernels_8cpp_source.html#l00325">eve::tensor::kernels::embedding()</a>, <a class="el" href="KernelGen_8cpp_source.html#l00199">eve::tensor::glsl_detail::emitInputIndexExprs()</a>, <a class="el" href="KernelGenResize_8cpp_source.html#l00239">eve::tensor::wgsl_detail::emitInputIndexExprs()</a>, <a class="el" href="Rig_8cpp_source.html#l00938">eve::stylize::pixelfx::rig::Rasterizer::State::finish()</a>, <a class="el" href="KernelGenResize_8cpp_source.html#l00669">eve::tensor::wgsl_detail::genEmbedding()</a>, <a class="el" href="KernelGen_8cpp_source.html#l00712">eve::tensor::glsl_detail::genEmbedding()</a> , 以及 <a class="el" href="BindGroupLayoutBuilder_8h_source.html#l00034">eve::graphics::webgpu::BindGroupLayoutBuilder::texture()</a>.</p>
+
+</div>
+</div>
+<a id="a1a8824054e488441c39a48434d2c45d1" name="a1a8824054e488441c39a48434d2c45d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a8824054e488441c39a48434d2c45d1">&#9670;&#160;</a></span>extent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double extent</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00010">10</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="VegetationField_8cpp_source.html#l00138">eve::graphics::VegetationField::bake()</a>, <a class="el" href="GraphicsReadback_8cpp_source.html#l00347">eve::graphics::webgpu::Graphics::beginFrameReadback()</a>, <a class="el" href="OceanMesh_8cpp_source.html#l00006">eve::fluids::OceanMeshBuilder::build()</a>, <a class="el" href="VirtualTextureBlend_8cpp_source.html#l00271">eve::graphics::VirtualTextureBlend::buildResidentSet()</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp_source.html#l00149">eve::fluids::buildVolumeFluidMeshDistribution()</a>, <a class="el" href="AffineQuant_8cpp_source.html#l00159">eve::tensor::affine::conv()</a>, <a class="el" href="GraphicsTextures_8cpp_source.html#l00372">eve::graphics::webgpu::Graphics::copyHDRCanvasesToCubemap()</a>, <a class="el" href="GraphicsTextures_8cpp_source.html#l00345">eve::graphics::webgpu::Graphics::copyHDRCanvasToCubemapFace()</a>, <a class="el" href="VolumeFluid_8cpp_source.html#l00007">eve::fluids::VolumeFluid::create()</a>, <a class="el" href="SkyProfile_8cpp_source.html#l00082">eve::daynight::SkyProfile::decode()</a>, <a class="el" href="SparseVolumeTexture_8cpp_source.html#l00226">eve::graphics::VolumeDensityGraph::evaluate()</a>, <a class="el" href="OnnxQuant_8cpp_source.html#l00034">eve::tensor::onnx_detail::executeQuant()</a>, <a class="el" href="ShaderResourceScriptBindings_8cpp_source.html#l00656">eve::graphics::exposeShaderScriptBindings()</a>, <a class="el" href="PbrMaterial_8cpp_source.html#l00141">eve::procgen::generatePbrSet()</a>, <a class="el" href="StatusVisual_8h_source.html#l00028">eve::stylize::pixelfx::status::icon()</a>, <a class="el" href="StatusVisual_8h_source.html#l00055">eve::stylize::pixelfx::status::icon()</a>, <a class="el" href="SkyWispsAsset_8cpp_source.html#l00071">eve::graphics::SkyWispsAsset::load()</a>, <a class="el" href="FluidSdf_8cpp_source.html#l00250">eve::fluids::SimGrid::make()</a>, <a class="el" href="FluidSdf_8cpp_source.html#l00173">eve::fluids::MeshSdf::makeFromTriangles()</a>, <a class="el" href="FluidSdf_8cpp_source.html#l00137">eve::fluids::MeshSdf::makeSphere()</a>, <a class="el" href="MeshInstanceRange_8cpp_source.html#l00026">eve::graphics::meshInstanceRangeVisible()</a>, <a class="el" href="GraphicsTextures_8cpp_source.html#l00223">eve::graphics::webgpu::Graphics::newCubemap()</a>, <a class="el" href="GraphicsTextureMips_8cpp_source.html#l00243">eve::graphics::webgpu::Graphics::newTexture3DRgba8()</a>, <a class="el" href="GraphicsTextureMips_8cpp_source.html#l00180">eve::graphics::webgpu::Graphics::newTextureArrayRgba16f()</a>, <a class="el" href="GraphicsTextureMips_8cpp_source.html#l00100">eve::graphics::webgpu::Graphics::newTextureMipChain()</a>, <a class="el" href="ImageData_8cpp_source.html#l00499">eve::image::ImageData::paintCircleUv()</a>, <a class="el" href="InspectionPlan_8cpp_source.html#l00022">eve::graphics::planInspectionViews()</a>, <a class="el" href="VoxelCatalogEditor_8cpp_source.html#l00272">eve::voxel_editor::VoxelCatalogEditor::pointerDown()</a>, <a class="el" href="webgpu_2Graphics_8cpp_source.html#l00462">eve::graphics::webgpu::Graphics::present()</a>, <a class="el" href="FrameReadback_8h_source.html#l00012">eve::graphics::vulkan::detail::recordFrameReadback()</a>, <a class="el" href="DiffuseLightProbeRegistry_8cpp_source.html#l00077">eve::graphics::DiffuseLightProbeRegistry::sample()</a>, <a class="el" href="CloudField_8cpp_source.html#l00079">eve::procgen::CloudField::sample()</a>, <a class="el" href="SpatialData_8cpp_source.html#l00425">eve::procgen::SpatialData::sample()</a>, <a class="el" href="Procgen_8cpp_source.html#l01127">eve::procgen::Procgen::sampleCloud()</a>, <a class="el" href="Procgen_8cpp_source.html#l01141">eve::procgen::Procgen::sampleCloudShadow()</a>, <a class="el" href="CloudField_8cpp_source.html#l00126">eve::procgen::CloudShadow::sampleCoverage()</a>, <a class="el" href="CloudField_8cpp_source.html#l00138">eve::procgen::CloudShadow::sampleFactor()</a>, <a class="el" href="PointSet_8cpp_source.html#l00484">eve::procgen::sampleGridPoints()</a>, <a class="el" href="DiffuseLightProbeRegistry_8cpp_source.html#l00124">eve::graphics::DiffuseLightProbeRegistry::selectVolume()</a>, <a class="el" href="Graphics3D_8cpp_source.html#l00734">eve::graphics::vulkan::Graphics::setMesh3DEnvProbe()</a>, <a class="el" href="GraphicsDraw_8cpp_source.html#l00875">eve::graphics::webgpu::Graphics::setMesh3DEnvProbe()</a>, <a class="el" href="ReflectionProbeCapture_8cpp_source.html#l00542">eve::graphics::ReflectionProbeRegistry::updateCamera()</a>, <a class="el" href="GraphicsTextures_8cpp_source.html#l00660">eve::graphics::webgpu::Graphics::updateTextureRegions()</a>, <a class="el" href="VegetationFieldGpu_8cpp_source.html#l00054">eve::graphics::uploadAtlas()</a>, <a class="el" href="VegetationFieldGpu_8cpp_source.html#l00118">eve::graphics::uploadVegetationColorsAtlas()</a>, <a class="el" href="VegetationFieldGpu_8cpp_source.html#l00112">eve::graphics::uploadVegetationExtrasAtlas()</a>, <a class="el" href="VegetationFieldGpu_8cpp_source.html#l00152">eve::graphics::uploadVegetationGpuFieldSet()</a>, <a class="el" href="VegetationFieldGpu_8cpp_source.html#l00124">eve::graphics::uploadVegetationMotionAtlas()</a> , 以及 <a class="el" href="VegetationFieldGpu_8cpp_source.html#l00130">eve::graphics::uploadVegetationVertexAtlas()</a>.</p>
+
+</div>
+</div>
+<a id="a3a44e2579abfd2c9e9cd570a78b01282" name="a3a44e2579abfd2c9e9cd570a78b01282"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a44e2579abfd2c9e9cd570a78b01282">&#9670;&#160;</a></span>flow</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int flow</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00011">11</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="TerrainLegacyHydraulic_8cpp_source.html#l00007">eve::procgen::applyTerrainLegacyHydraulic()</a>, <a class="el" href="TerrainSurface_8cpp_source.html#l00253">eve::procgen::TerrainRiverMeshBuilder::build()</a>, <a class="el" href="CaveHydrology_8cpp_source.html#l00023">eve::procgen::buildCaveHydrology()</a>, <a class="el" href="CrowdUpdatePlan_8cpp_source.html#l00043">eve::crowd::Crowd::commitAgentUpdates()</a>, <a class="el" href="TerrainPipeline_8cpp_source.html#l00223">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, <a class="el" href="CaveReactivePatchiness_8cpp_source.html#l00084">eve::procgen::evolveCaveSurfaceByCorrelatedReactivity()</a>, <a class="el" href="Flamethrower_8cpp_source.html#l00014">eve::stylize::pixelfx::flamethrower()</a>, <a class="el" href="TerrainWaterField_8cpp_source.html#l00077">eve::procgen::generateTerrainVelocityFlowMap()</a>, <a class="el" href="TerrainWaterField_8cpp_source.html#l00008">eve::procgen::generateTerrainWaterFlowMap()</a>, <a class="el" href="CrowdPreferred_8cpp_source.html#l00065">eve::crowd::Crowd::Impl::preparePreferredVelocities()</a>, <a class="el" href="CaveConstrictionScour_8cpp_source.html#l00072">eve::procgen::sampleCaveConstrictionScour()</a>, <a class="el" href="CaveRoughnessTransfer_8cpp_source.html#l00007">eve::procgen::sampleCaveRoughnessTransfer()</a>, <a class="el" href="EverydayPatterns_8cpp_source.html#l00046">eve::procgen::detail::sampleEveryday()</a>, <a class="el" href="OceanGpuSpectrum_8cpp_source.html#l00143">eve::fluids::OceanGpuFrameBuilder::submit()</a> , 以及 <a class="el" href="Aerodynamics_8cpp_source.html#l00040">eve::physics::ForceModels::wing()</a>.</p>
+
+</div>
+</div>
+<a id="a89f6abd564014faeff7cd20c340a9c7d" name="a89f6abd564014faeff7cd20c340a9c7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89f6abd564014faeff7cd20c340a9c7d">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double height</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00010">10</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1c9de474c0c47316b53ae755957f90e2" name="a1c9de474c0c47316b53ae755957f90e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c9de474c0c47316b53ae755957f90e2">&#9670;&#160;</a></span>phase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double phase</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00018">18</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2d7431eddd5ca6d1ac206533ee0bad0e" name="a2d7431eddd5ca6d1ac206533ee0bad0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d7431eddd5ca6d1ac206533ee0bad0e">&#9670;&#160;</a></span>side</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int side</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00017">17</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a3828d0147cb6073dbeba7d0d58cc10b6" name="a3828d0147cb6073dbeba7d0d58cc10b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3828d0147cb6073dbeba7d0d58cc10b6">&#9670;&#160;</a></span>values</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;Tongue, 6&gt; values</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00021">21</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af88b946fb90d5f08b5fb740c70e98c10" name="af88b946fb90d5f08b5fb740c70e98c10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af88b946fb90d5f08b5fb740c70e98c10">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="PoisonCloud_8cpp_source.html">PoisonCloud.cpp</a> 第 <a class="el" href="PoisonCloud_8cpp_source.html#l00018">18</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

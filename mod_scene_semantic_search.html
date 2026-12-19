@@ -1,0 +1,272 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 场景语义搜索：从建索引到 MCP 空间查询</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">场景语义搜索：从建索引到 MCP 空间查询</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>场景语义搜索：从建索引到 MCP 空间查询</h1>
+<h2>这篇解决什么</h2>
+<p>本教程帮助开发者让 LLM 根据“装金币的箱子”“宝箱左边的木门”寻找真实场景对象。 优先入口是 Python stdio MCP 工具 <code>eve_scene_semantic_query</code>；已有 embedding 服务的集成方 可以使用原生 prepare / publish / query 协议。查询不会修改权威场景。</p>
+<p>适用范围是已构建的 SceneHost，不包含仓库代码搜索、知识图谱遍历或图像识别。 名字与作者标签提供对象含义；引擎坐标提供空间关系；检索命中本身不赋予操作权限。 给 LLM 的简明操作手册是 <a href="https://github.com/EVEngine/EVEngine/blob/dev/.cursor/skills/eve-scene-search/SKILL.md">eve-scene-search skill</a>。</p>
+<h2>1. 理解三个职责</h2>
+<ol type="1">
+<li>**embedding 模型**把对象名称、标签和查询文本转成同一向量空间的向量。 默认是 <code>sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2</code>，384 维，支持中英文； 固定权重 revision、CPU FP32、attention-mask mean pooling、L2 归一化，最长 128 tokens，超长明确拒绝。</li>
+<li>**C++ hnswlib**在 publish 阶段构建一个包含该 host 各对象的 HNSW 索引，后续查询复用。 每个对象是一条向量，不是每个对象分别建一张图。</li>
+<li>**Scene 查询**读取实时几何，精确过滤标签、可见性、距离和方向，再在允许集合中执行向量检索。 空间方位不由 embedding 分数推断。</li>
+</ol>
+<p>当前需要包含新功能的引擎构建，以及本仓库 <code>tools/scene-search/</code>。不要假定旧 SDK 或 SDK 中的 普通 <code>eve-mcp</code> 桥已经带有 Python 模型客户端。裁剪构建必须包含 Scene 与 DevTools。 模型下载和推理位于独立 Python 进程，不在游戏帧循环内。</p>
+<h2>2. 运行真实场景</h2>
+<p>在仓库根目录打开终端。已有本次功能构建时直接运行；需要源码编译时按根目录构建指南配置依赖：</p>
+<div class="fragment"><div class="line">make build/win32-debug</div>
+<div class="line">make run/win32-debug GAME=examples/semantic-scene-search RUN_ARGS=&quot;--mcp-port=7547&quot;</div>
+</div><!-- fragment --><p>Linux 对应 <code>build/linux-debug</code> 和 <code>run/linux-debug</code>；无桌面的运行环境还需按根 AGENTS.md 配置 Vulkan、显示和音频。终端出现 <code>Semantic scene search ready: semantic-demo</code> 后再启动客户端。</p>
+<p>示例 host 为 <code>semantic-demo</code>，含根节点、两处矿门、石门、装饰门、宝箱、古树与观察者。 接入自己的游戏时，先通过正式建树/mount 路径建立 SceneHost，为对象写有含义的名称和标签。 例如名称“废弃矿井入口的木门”，标签 <code>door</code>、<code>interactable</code>；标签表达作者意图，不是权限证明。 不要把频繁变化的坐标拼进描述，也不要每帧重建语义索引。</p>
+<h2>3. 安装模型客户端并预热索引</h2>
+<p>另开终端，在仓库根目录使用独立 Python 环境。Windows PowerShell 示例：</p>
+<div class="fragment"><div class="line">python -m venv build/scene-search-venv</div>
+<div class="line">$ScenePython = (Resolve-Path build/scene-search-venv/Scripts/python.exe).Path</div>
+<div class="line">&amp; $ScenePython -m pip install -r tools/scene-search/requirements.txt</div>
+<div class="line">&amp; $ScenePython tools/scene-search/scene_search.py --build --host semantic-demo --port 7547</div>
+<div class="line">&amp; $ScenePython tools/scene-search/scene_search.py &quot;装有金币的箱子&quot; --host semantic-demo --port 7547</div>
+</div><!-- fragment --><p>Linux/macOS 使用该环境的 <code>build/scene-search-venv/bin/python</code>。首次运行下载固定模型到 <code>build/model-cache</code>；缓存完整后可追加 <code>--offline</code>。首次下载、模型加载和索引构建可能较慢。 缺少依赖或模型时会失败，不会使用随机向量或关键词结果冒充语义检索。 <code>--build</code> 显式准备并发布索引；普通查询会复用匹配的索引，语义源失效时客户端才重新构建。</p>
+<p>示例查询应以 <code>chest</code> 为首命中；检查返回的 <code>backend</code> 为 <code>hnswlib-0.8.0</code>， <code>model</code> 为固定模型身份，<code>hits</code> 包含实际对象 ID、名称、位置与分数。分数是相似度，不是正确概率。</p>
+<h2>4. 给 LLM 接入自然文本 MCP 工具</h2>
+<p>模型客户端提供 stdio MCP 服务：</p>
+<div class="fragment"><div class="line">&amp; $ScenePython tools/scene-search/scene_search.py --serve --host semantic-demo --port 7547 --offline</div>
+</div><!-- fragment --><p>该命令供 MCP 客户端启动，不是交互式聊天程序。配置中的 command 使用所选 Python 的绝对路径， args 使用脚本绝对路径，host 与 port 对应正在运行的引擎。以下是使用 <code>mcpServers</code> 格式的配置示意， 需将 <code>C:/work/EVEngine</code> 换成本机仓库绝对路径；其他客户端按其配置格式填写相同 command/args：</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;mcpServers&quot;: {</div>
+<div class="line">    &quot;eve-scene-semantic&quot;: {</div>
+<div class="line">      &quot;command&quot;: &quot;C:/work/EVEngine/build/scene-search-venv/Scripts/python.exe&quot;,</div>
+<div class="line">      &quot;args&quot;: [</div>
+<div class="line">        &quot;C:/work/EVEngine/tools/scene-search/scene_search.py&quot;,</div>
+<div class="line">        &quot;--serve&quot;, &quot;--host&quot;, &quot;semantic-demo&quot;, &quot;--port&quot;, &quot;7547&quot;,</div>
+<div class="line">        &quot;--model-cache&quot;, &quot;C:/work/EVEngine/build/model-cache&quot;, &quot;--offline&quot;</div>
+<div class="line">      ]</div>
+<div class="line">    }</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>连接后通过 <code>tools/list</code> 确认存在 <code>eve_scene_semantic_query</code>。LLM 提交 query 文本及结构化过滤， 桥接负责模型推理、索引就绪与原生调用；不要传入自造的 embedding、model 或 snapshot。</p>
+<p><b>原生 TCP MCP 当前只接受一个活动客户端。</b> stdio 模型桥接会持有这个连接；不要同时启动另一个 直连该端口的 MCP 客户端。需要执行原生工具或验证脚本时，先停止桥接并释放连接； 多 Agent 应串行协调，或使用各自独立的引擎实例和端口。</p>
+<h2>5. 实战：寻找宝箱左边 5 单位内的可交互入口</h2>
+<p>下列 JSON 是 MCP <code>tools/call</code> 的 <code>arguments</code>，工具名均为 <code>eve_scene_semantic_query</code>。</p>
+<p>第一步先解析“宝箱”，不能猜一个 ID 当作参照：</p>
+<div class="fragment"><div class="line">{&quot;query&quot;:&quot;装金币的宝箱&quot;,&quot;limit&quot;:3}</div>
+</div><!-- fragment --><p>阅读候选的名字、标签和位置。示例应返回 <code>chest</code>；如果有多个符合描述的宝箱，先利用上下文消歧， 必要时询问用户。<code>limit:1</code> 只缩小返回页，不证明对象唯一。</p>
+<p>第二步把对象含义与几何条件分开。这里明确采用世界坐标的左侧：</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;query&quot;: &quot;入口木门&quot;,</div>
+<div class="line">  &quot;tags&quot;: [&quot;door&quot;, &quot;interactable&quot;],</div>
+<div class="line">  &quot;spatial&quot;: [</div>
+<div class="line">    {&quot;relation&quot;:&quot;left-of&quot;,&quot;reference&quot;:&quot;chest&quot;,&quot;frame&quot;:&quot;world&quot;},</div>
+<div class="line">    {&quot;relation&quot;:&quot;near&quot;,&quot;reference&quot;:&quot;chest&quot;,&quot;distance&quot;:5}</div>
+<div class="line">  ],</div>
+<div class="line">  &quot;limit&quot;: 5</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>示例应返回 <code>mine-door</code>。其 <code>spatialEvidence</code> 中相对坐标约为 <code>[-2,0,-3]</code>，距离约 <code>3.606</code>： 第一个分量为负，满足世界左侧；距离不超过 5。其他游戏必须使用第一步实际返回的参照 ID。 回答应引用这些数值依据，不能仅因为名称像“门”就声称空间条件成立。</p>
+<h3>世界、参照对象与观察者三种方向</h3>
+<ul>
+<li><code>frame:"world"</code>：3D 世界 +X 右、+Y 上、+Z 前。</li>
+<li><code>frame:"reference"</code>：使用参照对象方向基底，适合“这栋建筑自身右侧”。</li>
+<li><code>frame:"observer"</code>：额外传实际 <code>observer</code> ID，按观察者方向描述参照对象与候选的相对偏移。 观察者只提供方向基底；距离与偏移的原点仍是 <code>reference</code>。</li>
+</ul>
+<p>例如已解析观察者 ID 为 <code>observer</code>，寻找按其朝向位于宝箱前方附近的门：</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;query&quot;:&quot;门&quot;,</div>
+<div class="line">  &quot;tags&quot;:[&quot;door&quot;,&quot;interactable&quot;],</div>
+<div class="line">  &quot;spatial&quot;:[</div>
+<div class="line">    {&quot;relation&quot;:&quot;in-front-of&quot;,&quot;reference&quot;:&quot;chest&quot;,&quot;frame&quot;:&quot;observer&quot;,&quot;observer&quot;:&quot;observer&quot;},</div>
+<div class="line">    {&quot;relation&quot;:&quot;near&quot;,&quot;reference&quot;:&quot;chest&quot;,&quot;distance&quot;:5}</div>
+<div class="line">  ]</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>示例返回 <code>stone-gate</code>，相对观察者基底的前向偏移约 <code>+1</code>。这是“按观察者朝向，宝箱前方”， 不是“在观察者位置前方”；后者应将 reference 也设为观察者 ID。</p>
+<p>对象基底采用 local +Z 为前，不自动等同于 Camera3D 的 -Z 视线，更不等同于屏幕左侧。 2D 场景 +Y 向下，而证据中的 up 分量统一表示向上。用户说“左边”但上下文无法确定参考系时， 先澄清参考系，不默认为相机视角。</p>
+<p>支持 <code>left-of</code>、<code>right-of</code>、<code>above</code>、<code>below</code>、<code>in-front-of</code>、<code>behind</code>、<code>near</code>、<code>inside</code>。 所有 spatial 条件和其他过滤为 AND。方向用原点偏移与 margin 比较；near 使用原点欧氏距离； inside 表示候选原点落入参照对象作者包围盒的世界 AABB，缺盒明确失败。 这些条件不能证明物体整体包含、碰撞、无遮挡、可见或可达。</p>
+<h2>6. 读取结果、分页和处理变化</h2>
+<ul>
+<li><code>matched</code> 是通过精确过滤的对象数，不代表全部对象都与文本语义相符。</li>
+<li><code>approximate</code> 表示 HNSW 近似检索；<code>candidates</code> 控制候选窗口，默认 128。 <code>candidateTruncated:true</code> 表示窗口未容纳全部允许对象，可在预算内扩大 candidates 后从第一页重查， 但更大窗口仍不构成全局精确 top-k 保证。</li>
+<li><code>truncated</code> 与 <code>pageToken</code> 表示当前窗口内还有后续页。继续分页时原样重发 query、过滤和预算， 只更新 pageToken；不要插入另一条成功查询。一个进程只有一个搜索会话和活动游标。</li>
+<li>坐标、旋转、可见性、layer 或 bounds 变化会读取实时值，复用语义索引，但使旧几何分页失效。 遇到 stale page 时放弃旧页，从第一页重新查询。</li>
+<li>名称、标签、节点集合、层级、空间类型或宿主代际改变要求重新 prepare/publish。 Python 桥接下一次查询自动检查；原生调用方显式重建，不能重用旧向量顺序或旧 token。</li>
+<li><code>isError</code> 是失败，不是空结果。未知参照重新解析，缺 observer 补正确 ID； 缺 bounds 不改成猜测的 inside；预算不足明确说明，没有返回“完整子集”。</li>
+</ul>
+<p>结果 ID 需结合当前 host 与搜索会话使用；snapshot 是进程内不透明令牌，不是持久 UUID 或全世界版本。 查询只读，后续移动、删除或交互必须使用正式操作接口并重新验证对象，不用 eval 绕过。</p>
+<h2>7. 原生集成与验收</h2>
+<p>已有 embedding producer 的系统可以直连原生 MCP，先从 <code>tools/list</code> 读取实际 schema：</p>
+<ol type="1">
+<li><code>eve_scene_search_prepare({"host":"semantic-demo"})</code> 获取 token 和 records。</li>
+<li>对每个 <code>record.text</code> 编码，按 records 原顺序提交 <code>eve_scene_search_publish({snapshot,model,vectors})</code>。model 标识必须包含固定权重及推理策略。</li>
+<li>由相同模型编码查询，调用 <code>eve_scene_search({snapshot,model,embedding,...})</code>。 这里用的是 embedding，不能向原生工具传 <code>query</code> 文本。</li>
+<li>用 <code>eve_scene_search_status({})</code> 获取模型身份、token 和实时几何，不重建索引。 无 embedding 的结构化 query 不依赖模型；失败 publish 保留旧索引。</li>
+</ol>
+<p>启动桥接前或停止桥接后，在独占引擎连接的终端运行真实模型验收：</p>
+<div class="fragment"><div class="line">&amp; $ScenePython examples/semantic-scene-search/verify.py --port 7547 --offline</div>
+</div><!-- fragment --><p>脚本覆盖检索、空间关系、分页、失败输入及 stdio 工具，并通过正式命令临时移动对象再恢复。 输出保存在 <code>build/scene-search-verification.json</code>，不要对他人正在使用的会话运行这段验证。 “能连接”“模型成功 import”不等于语义闭环成功，应核对实际 hit ID、位置和 spatialEvidence。</p>
+<p>当前每个会话最多 4096 节点、1024 维、每页 256 命中、16 个空间谓词。空间与源校验仍线性扫描， 只面向低频工具调用；小场景通过不构成大规模性能或泛化召回率证据。 更多协议边界见<a href="https://github.com/EVEngine/EVEngine/blob/dev/tools/scene-search/README.md">客户端说明</a>， 所有权、生命周期和 module-interface 见<a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/2026-11-11-scene-semantic-search.md">设计文档</a>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::weather 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html">weather</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#enum-members">枚举</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::weather 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1CrownColors.html">CrownColors</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packed opaque material colors for one synchronously borrowed crown draw.  <a href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1CrownColors.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1Field.html">Field</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable tiling Float32 noise, built at configuration preparation; no global cache or RNG retained.  <a href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1Field.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1Output.html">Output</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1RecordedRaster.html">RecordedRaster</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning seed/material-derived local pixels, preserving source overlap order without a global cache.  <a href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1RecordedRaster.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1RowPixel.html">RowPixel</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a2690e8fd44c794cdbb7a9e4d6aaf7557" id="r_a2690e8fd44c794cdbb7a9e4d6aaf7557"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557">CrownState</a> { <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557a24fe48030f7d3097d5882535b04c3fa8">Expired</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557aec24d78ce33048dc73a2b6b1a0690192">Visible</a>
+ }</td></tr>
+<tr class="memdesc:a2690e8fd44c794cdbb7a9e4d6aaf7557"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rendering lifetime state of one source crown.  <a href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557">更多...</a><br /></td></tr>
+<tr class="separator:a2690e8fd44c794cdbb7a9e4d6aaf7557"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a3743c015d3647f229b6adb7b4f8e28bc" id="r_a3743c015d3647f229b6adb7b4f8e28bc"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint_1_1ClipRect.html">Paint::ClipRect</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a3743c015d3647f229b6adb7b4f8e28bc">box</a> (const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a3743c015d3647f229b6adb7b4f8e28bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derive immutable local source bounds from effect-owned metadata.  <br /></td></tr>
+<tr class="separator:a3743c015d3647f229b6adb7b4f8e28bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0714f4136de920aa79032d8b7131abe" id="r_aa0714f4136de920aa79032d8b7131abe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#aa0714f4136de920aa79032d8b7131abe">clip</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:aa0714f4136de920aa79032d8b7131abe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a synchronous borrowed painter with source-canvas write bounds; no ownership escapes.  <br /></td></tr>
+<tr class="separator:aa0714f4136de920aa79032d8b7131abe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a108f4486d22e5660e8154938697c4a14" id="r_a108f4486d22e5660e8154938697c4a14"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </td></tr>
+<tr class="memitem:a108f4486d22e5660e8154938697c4a14"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a108f4486d22e5660e8154938697c4a14">pass</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, double <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, double <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a108f4486d22e5660e8154938697c4a14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow sampler/target only for this canvas-local raster pass. @cost Linear in visited source rows and columns per draw.  <br /></td></tr>
+<tr class="separator:a108f4486d22e5660e8154938697c4a14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45fd14beca3da626d5244a676bc60f4f" id="r_a45fd14beca3da626d5244a676bc60f4f"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </td></tr>
+<tr class="memitem:a45fd14beca3da626d5244a676bc60f4f"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a45fd14beca3da626d5244a676bc60f4f">trips</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double D, int <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, int <a class="el" href="Blizzard_8cpp.html#a9cf53ea969f7eb15888a94dcdb8e6d2d">m0</a>, int <a class="el" href="Blizzard_8cpp.html#a86428d3a194fd8d6a819f27a65d0a0d3">m1</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a45fd14beca3da626d5244a676bc60f4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample whole-number falls on an injected loop clock/seed; the callable is borrowed synchronously.  <br /></td></tr>
+<tr class="separator:a45fd14beca3da626d5244a676bc60f4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92b4f53664967a951af69a24eaadc101" id="r_a92b4f53664967a951af69a24eaadc101"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </td></tr>
+<tr class="memitem:a92b4f53664967a951af69a24eaadc101"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a92b4f53664967a951af69a24eaadc101">rows</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, double <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, double <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a92b4f53664967a951af69a24eaadc101"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample source rows using Float32 alpha/light storage, borrowing the sampler and target synchronously. @cost Linear source-canvas traversal plus one row allocation per call.  <br /></td></tr>
+<tr class="separator:a92b4f53664967a951af69a24eaadc101"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1563f94dfcfcdce97e0ed783adb24731" id="r_a1563f94dfcfcdce97e0ed783adb24731"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a1563f94dfcfcdce97e0ed783adb24731">bayer</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a1563f94dfcfcdce97e0ed783adb24731"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordered dither at local integer cell coordinates.  <br /></td></tr>
+<tr class="separator:a1563f94dfcfcdce97e0ed783adb24731"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c4bafe3b529b46c3fee2861decfcd94" id="r_a6c4bafe3b529b46c3fee2861decfcd94"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557">CrownState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a6c4bafe3b529b46c3fee2861decfcd94">crown</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, double <a class="el" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a>, double <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1CrownColors.html">CrownColors</a> <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>)</td></tr>
+<tr class="memdesc:a6c4bafe3b529b46c3fee2861decfcd94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw one timed floor crown using synchronously borrowed target/colors and a stable drop hash.  <br /></td></tr>
+<tr class="separator:a6c4bafe3b529b46c3fee2861decfcd94"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:a41848c104fddb1a92589bf9d02c48448" id="r_a41848c104fddb1a92589bf9d02c48448"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; int, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a41848c104fddb1a92589bf9d02c48448">OCTAVES</a> {{4, 8, 16, 32}}</td></tr>
+<tr class="separator:a41848c104fddb1a92589bf9d02c48448"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeae0f55c8a6df1a560fdab58faf8070c" id="r_aeae0f55c8a6df1a560fdab58faf8070c"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; int, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#aeae0f55c8a6df1a560fdab58faf8070c">LOW_OCTAVES</a> {{4, 8, 16}}</td></tr>
+<tr class="separator:aeae0f55c8a6df1a560fdab58faf8070c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">枚举类型说明</h2>
+<a id="a2690e8fd44c794cdbb7a9e4d6aaf7557" name="a2690e8fd44c794cdbb7a9e4d6aaf7557"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2690e8fd44c794cdbb7a9e4d6aaf7557">&#9670;&#160;</a></span>CrownState</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557">eve::stylize::pixelfx::weather::CrownState</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rendering lifetime state of one source crown. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a2690e8fd44c794cdbb7a9e4d6aaf7557a24fe48030f7d3097d5882535b04c3fa8" name="a2690e8fd44c794cdbb7a9e4d6aaf7557a24fe48030f7d3097d5882535b04c3fa8"></a>Expired&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2690e8fd44c794cdbb7a9e4d6aaf7557aec24d78ce33048dc73a2b6b1a0690192" name="a2690e8fd44c794cdbb7a9e4d6aaf7557aec24d78ce33048dc73a2b6b1a0690192"></a>Visible&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00143">143</a> 行定义.</p>
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="a1563f94dfcfcdce97e0ed783adb24731" name="a1563f94dfcfcdce97e0ed783adb24731"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1563f94dfcfcdce97e0ed783adb24731">&#9670;&#160;</a></span>bayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::weather::bayer </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ordered dither at local integer cell coordinates. </p>
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00134">134</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Achievement_8cpp_source.html#l00013">B</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>.</p>
+
+</div>
+</div>
+<a id="a3743c015d3647f229b6adb7b4f8e28bc" name="a3743c015d3647f229b6adb7b4f8e28bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3743c015d3647f229b6adb7b4f8e28bc">&#9670;&#160;</a></span>box()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint_1_1ClipRect.html">Paint::ClipRect</a> eve::stylize::pixelfx::weather::box </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Derive immutable local source bounds from effect-owned metadata. </p>
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00008">8</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="Plugin_8cpp_source.html#l00016">source</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00013">clip()</a>, <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00028">pass()</a> , 以及 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00063">rows()</a>.</p>
+
+</div>
+</div>
+<a id="aa0714f4136de920aa79032d8b7131abe" name="aa0714f4136de920aa79032d8b7131abe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0714f4136de920aa79032d8b7131abe">&#9670;&#160;</a></span>clip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> eve::stylize::pixelfx::weather::clip </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy a synchronous borrowed painter with source-canvas write bounds; no ownership escapes. </p>
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00013">13</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00008">box()</a>, <a class="el" href="Painter_8h_source.html#l00067">eve::stylize::pixelfx::Paint::clipRect</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00014">q</a> , 以及 <a class="el" href="Plugin_8cpp_source.html#l00016">source</a>.</p>
+
+</div>
+</div>
+<a id="a6c4bafe3b529b46c3fee2861decfcd94" name="a6c4bafe3b529b46c3fee2861decfcd94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c4bafe3b529b46c3fee2861decfcd94">&#9670;&#160;</a></span>crown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557">CrownState</a> eve::stylize::pixelfx::weather::crown </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>q</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>age</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1weather_1_1CrownColors.html">CrownColors</a>&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>h</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw one timed floor crown using synchronously borrowed target/colors and a stable drop hash. </p>
+<dl class="section return"><dt>返回</dt><dd>Visible before the crown lifetime ends, Expired afterwards; no callback or target is retained. </dd></dl>
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00146">146</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="ActRuntime_8cpp_source.html#l00092">age</a>, <a class="el" href="HexSphereTopology_8cpp_source.html#l00076">c</a>, <a class="el" href="PrototypeKit_8cpp_source.html#l00109">d</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557a24fe48030f7d3097d5882535b04c3fa8">Expired</a>, <a class="el" href="CableTextures_8cpp_source.html#l00149">gap</a>, <a class="el" href="ImageData_8cpp_source.html#l00690">h</a>, <a class="el" href="PluginProject_8cpp_source.html#l00394">hash</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00042">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00043">eve::stylize::pixelfx::jsUint()</a>, <a class="el" href="Freeze_8cpp_source.html#l00066">L</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00014">q</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00057">eve::stylize::pixelfx::rand()</a>, <a class="el" href="TreeMesh_8cpp_source.html#l00158">size</a>, <a class="el" href="Grass_8cpp_source.html#l00233">u</a>, <a class="el" href="HexSphereMesh_8cpp_source.html#l00218">up</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a2690e8fd44c794cdbb7a9e4d6aaf7557aec24d78ce33048dc73a2b6b1a0690192">Visible</a>, <a class="el" href="PortableWorldSnapshot_8cpp_source.html#l00167">vx</a>, <a class="el" href="PortableWorldSnapshot_8cpp_source.html#l00167">vy</a>, <a class="el" href="AnimClip_8cpp_source.html#l00805">w</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>, <a class="el" href="ForceField_8cpp_source.html#l00057">X</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">z</a> , 以及 <a class="el" href="ForceField_8cpp_source.html#l00057">Z</a>.</p>
+
+</div>
+</div>
+<a id="a108f4486d22e5660e8154938697c4a14" name="a108f4486d22e5660e8154938697c4a14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a108f4486d22e5660e8154938697c4a14">&#9670;&#160;</a></span>pass()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::weather::pass </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow sampler/target only for this canvas-local raster pass. @cost Linear in visited source rows and columns per draw. </p>
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00028">28</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00020">eve::stylize::pixelfx::weather::Output::a</a>, <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00021">eve::stylize::pixelfx::weather::Output::blend</a>, <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00008">box()</a>, <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00019">eve::stylize::pixelfx::weather::Output::c</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp_source.html#l00045">clip</a>, <a class="el" href="rpg_2Settlement_8cpp_source.html#l00032">fn</a>, <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00023">eve::stylize::pixelfx::weather::Output::k</a>, <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00022">eve::stylize::pixelfx::weather::Output::l</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00014">q</a>, <a class="el" href="Plugin_8cpp_source.html#l00016">source</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>, <a class="el" href="Bleeding_8cpp_source.html#l00010">y0</a> , 以及 <a class="el" href="Clouds_8cpp_source.html#l00012">y1</a>.</p>
+
+</div>
+</div>
+<a id="a92b4f53664967a951af69a24eaadc101" name="a92b4f53664967a951af69a24eaadc101"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92b4f53664967a951af69a24eaadc101">&#9670;&#160;</a></span>rows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::weather::rows </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample source rows using Float32 alpha/light storage, borrowing the sampler and target synchronously. @cost Linear source-canvas traversal plus one row allocation per call. </p>
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00063">63</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp_source.html#l00041">b</a>, <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00008">box()</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp_source.html#l00045">clip</a>, <a class="el" href="rpg_2Settlement_8cpp_source.html#l00032">fn</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="DecalManager_8cpp_source.html#l00021">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp_source.html#l00014">q</a>, <a class="el" href="ChestOpen_8cpp_source.html#l00023">row</a>, <a class="el" href="Plugin_8cpp_source.html#l00016">source</a>, <a class="el" href="HexRiverMesh_8cpp_source.html#l00019">v</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">x</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00377">y</a>, <a class="el" href="Bleeding_8cpp_source.html#l00010">y0</a> , 以及 <a class="el" href="Clouds_8cpp_source.html#l00012">y1</a>.</p>
+
+</div>
+</div>
+<a id="a45fd14beca3da626d5244a676bc60f4f" name="a45fd14beca3da626d5244a676bc60f4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45fd14beca3da626d5244a676bc60f4f">&#9670;&#160;</a></span>trips()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::weather::trips </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>D</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>m0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>m1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample whole-number falls on an injected loop clock/seed; the callable is borrowed synchronously. </p>
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00048">48</a> 行定义.</p>
+
+<p class="reference">引用了 <a class="el" href="rpg_2Settlement_8cpp_source.html#l00032">fn</a>, <a class="el" href="GlitchWipe_8cpp_source.html#l00010">i</a>, <a class="el" href="AcidSplash_8cpp_source.html#l00017">k</a>, <a class="el" href="ActionGuidePack_8cpp_source.html#l00391">m</a>, <a class="el" href="Blizzard_8cpp_source.html#l00013">m0</a>, <a class="el" href="Blizzard_8cpp_source.html#l00013">m1</a>, <a class="el" href="Grass_8cpp_source.html#l00063">n</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00057">eve::stylize::pixelfx::rand()</a>, <a class="el" href="BattleControl_8cpp_source.html#l00325">s</a>, <a class="el" href="TreeMesh_8cpp_source.html#l00276">seed</a> , 以及 <a class="el" href="PrototypeKit_8cpp_source.html#l00110">t</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="aeae0f55c8a6df1a560fdab58faf8070c" name="aeae0f55c8a6df1a560fdab58faf8070c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeae0f55c8a6df1a560fdab58faf8070c">&#9670;&#160;</a></span>LOW_OCTAVES</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::array&lt;int, 3&gt; eve::stylize::pixelfx::weather::LOW_OCTAVES {{4, 8, 16}}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00132">132</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a41848c104fddb1a92589bf9d02c48448" name="a41848c104fddb1a92589bf9d02c48448"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41848c104fddb1a92589bf9d02c48448">&#9670;&#160;</a></span>OCTAVES</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::array&lt;int, 4&gt; eve::stylize::pixelfx::weather::OCTAVES {{4, 8, 16, 32}}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html">Weather.h</a> 第 <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00131">131</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

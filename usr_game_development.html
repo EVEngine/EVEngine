@@ -1,0 +1,262 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 完整游戏开发教程</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">完整游戏开发教程</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>用 EveScript 完成一个游戏：从规则到交付</h1>
+<p>本教程面向 SDK 用户。语言基础见 <a class="el" href="usr_evescript.html">EveScript</a>，接口专题见 <a class="el" href="usr_modules.html">模块手册</a>。普通游戏开发不需要编译 C++；本教程的参考工程是 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/game-tutorial/">examples/game-tutorial</a>，完整源码包含配置、主入口和规则 模块。它用方向键收集目标，提供 HUD、重新开始、分数存档和热重载。</p>
+<p>Agent 短入口（Cursor skill）：<a href="https://github.com/EVEngine/EVEngine/blob/dev/.cursor/skills/eve-game-loop/SKILL.md"><code>.cursor/skills/eve-game-loop/SKILL.md</code></a>； 其它成熟玩法范式见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/.cursor/skills/README.md"><code>.cursor/skills/README.md</code></a>。</p>
+<h2>1. 先建立可运行工程</h2>
+<p>确认 <code>eve -v</code>，使用与运行时同源的 <code>share/eve/ai/eve-api.json</code> 查接口。可以 <code>eve create my-game</code>，或复制参考工程到自己的目录再改标题和保存目录身份。 仓库用户运行 <code>eve run examples/game-tutorial</code>；SDK 用户运行复制后的目录。</p>
+<p>工程结构：</p>
+<div class="fragment"><div class="line">game-tutorial/</div>
+<div class="line">  config.nut</div>
+<div class="line">  main.nut</div>
+<div class="line">  scripts/rules.nut</div>
+<div class="line">  game.agent.json</div>
+<div class="line">  README.md</div>
+</div><!-- fragment --><p><a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/game-tutorial/config.nut">config.nut</a> 设置 960×540 窗口、hotReload，声明 gfx/keyboard/ui；Image 没有默认槽位，由 main.nut 显式构造 eve.Image()；文件系统和计时器是引擎启动依赖。配置中的字符串是脚本槽位， 不是 CMake 模块名。导入脚本不能把缺少的原生模块加入当前 SDK。</p>
+<p>先验证冷启动能进帧循环，再逐步加入内容。不要把初始化报错藏在 catch 后继续运行一个 不完整世界；必需服务缺失就明确失败，可选音效才选择无声降级。</p>
+<h2>2. 把权威状态与表现分开</h2>
+<p>规则模块的 new_state 返回普通表：schema、version、x、y、score。 main 中只有 <code>persist tutorial_state</code> 是玩法权威状态。纹理、HUD 文字与目标位置都是 投影：纹理由图像数据创建；HUD 读 score；目标由 score 推导，没有第二份可变目标计数器。</p>
+<div class="fragment"><div class="line">import { new_state, update_state } from &quot;./scripts/rules.nut&quot;</div>
+<div class="line">persist tutorial_state = new_state()</div>
+</div><!-- fragment --><p>import 路径相对当前脚本，必须是字面量。规则 module 显式 export 函数，不把内部变量 写进全局表。与正式项目一样，main 只做编排；输入、资源和文件系统不进入纯规则函数。</p>
+<p>规则函数接收 dt 和窗口范围，方便用同样输入做断言。它不是每次都重新从 wall clock 读取时间，也不调用未知的全局随机函数。正式 replay/联机项目还需固定模拟 tick、稳定 事件顺序、命名 RNG 和 backend 容差；本例的可变 dt 移动不作联机确定性承诺。</p>
+<h2>3. 在 update 处理输入与规则</h2>
+<p>keyboard.isDown 表示持续按下，适合移动；key_just_pressed 表示刚按下，适合保存和重开。 每个边沿键每帧由一个输入层查询一次，再分发给多个系统，不反复查询同一边沿函数。</p>
+<div class="fragment"><div class="line">local dx = 0.0, dy = 0.0</div>
+<div class="line">if (keyboard.isDown(&quot;Left&quot;)) dx -= 1.0</div>
+<div class="line">if (keyboard.isDown(&quot;Right&quot;)) dx += 1.0</div>
+<div class="line">if (keyboard.isDown(&quot;Up&quot;)) dy -= 1.0</div>
+<div class="line">if (keyboard.isDown(&quot;Down&quot;)) dy += 1.0</div>
+<div class="line">update_state(tutorial_state, dx, dy, dt, config.width, config.height)</div>
+</div><!-- fragment --><p>二维坐标原点左上，Y 向下，220 是像素/秒，乘 dt 才是一帧位移。规则函数归一化斜向 输入以免加速，限制玩家位置在窗口内，再做两个矩形的重叠判断。命中后 score 增加， 目标切到另一处，不会持续重叠而每帧重复加分。生产项目多实体时，将检测、事件和 延迟销毁分阶段，见 <a class="el" href="mod_entity.html">ECS</a>。</p>
+<p>用 Physic World 时遵守该模块的步进规则，位置由物理拥有。不要同时每帧直接改 renderable 位置与刚体位置来得到两个互相漂移的角色。单位、碰撞体、传感器和接触回调见 <a class="el" href="mod_physics.html">Physics</a>。</p>
+<h2>4. 初始化资源，render 只绘制</h2>
+<p>参考工程在 build_view 创建 8×8 RGBA8 像素，再上传纹理：</p>
+<div class="fragment"><div class="line">local image = eve.Image()</div>
+<div class="line">local pixels = image.newEmptyImageData(8, 8, &quot;RGBA8&quot;)</div>
+<div class="line">pixels.setPixel(0, 0, 0.2, 0.7, 1.0, 1.0)</div>
+<div class="line">local texture = gfx.newTexture(pixels, false, false)</div>
+</div><!-- fragment --><p>newTexture 的两个 repeat 参数在脚本中显式传入，不能从 C++ 默认实参推断可以省略。 程序生成图像让工程无需下载资源。换成实际精灵时，在 init/关卡加载阶段用 image.newImageDataFromFile("textures/hero.png")，再上传。CPU ImageData 与 GPU Texture 是不同对象，借用/缓存/释放规则见 <a class="el" href="mod_image.html">Image</a>和<a class="el" href="mod_graphics.html">Graphics</a>。</p>
+<p>同一 Graphics owner 存活的普通脚本重载中，工程保留 hero_texture 并调用 updateTextureFromImageData 原位上传；这个脚本投影返回 void，失败抛异常。Texture 属于 Graphics，当前没有脚本 releaseTexture；只清脚本变量不会释放 GPU 纹理。设备重建必须 重建资源缓存，不能跨新设备复用旧句柄。退出停止绘制，Graphics owner 负责销毁纹理。</p>
+<p>加载失败保留旧资源或阻止进入关卡，并报告具体路径。每帧从磁盘加载、创建纹理或编译 shader 会制造卡顿；render 只提交背景、世界、角色、效果和 UI，正常循环的 present 由引擎负责，不再手动重绘第二次。</p>
+<div class="fragment"><div class="line">gfx.clear()</div>
+<div class="line">gfx.drawTexturedRect(hero_texture, tutorial_state.x, tutorial_state.y,</div>
+<div class="line">                    32.0, 32.0, 1.0, 1.0, 1.0, 1.0)</div>
+<div class="line">ui.beginFrameAndRender()</div>
+</div><!-- fragment --><p>world/screen/canvas 坐标必须明确。引入 camera 后使用其坐标换算接口，不把鼠标像素 直接当世界坐标。3D 模型还需要 ModelData、网格/材质与 Renderable 的连接；实际资源 加载、动画与表现专题见模块章节，不能凭 Unity/Godot API 名猜接口。</p>
+<h2>5. 构建 HUD 并消费动作</h2>
+<p>示例将 HUD 固定到右上角（setHostPos 四参数、setHostSize 两参数），避免初始角色和 第一目标被窗口遮住；布局与绘制要用真实截图核对。</p>
+<p>build_view 只在 init/reload 构建树，稳定 ID 为 score/status/restart/save/load，host 名为 tutorial。update 调用 consumeClick，完整事件路径为 <code>tutorial/save</code> 等；setText 更新 当前 host 的显示，不重新每帧构建整棵树。</p>
+<div class="fragment"><div class="line">ui.beginBuild()</div>
+<div class="line">ui.beginWindow(&quot;Collect Squares&quot;, &quot;root&quot;)</div>
+<div class="line">ui.text(&quot;Score: 0&quot;, &quot;score&quot;)</div>
+<div class="line">ui.button(&quot;Save&quot;, &quot;save&quot;)</div>
+<div class="line">ui.end()</div>
+<div class="line">ui.mountBuildAs(&quot;tutorial&quot;)</div>
+</div><!-- fragment --><p>在多 host 项目中明确当前 selected host 和事件归属；多个消费者不要各自把同一个 click 队列耗尽。按钮和 S 键调用同一个 save_game，避免两个行为分支各自实现规则。 复用组件、MVVM、列表稳定 key、卸载监听和主题详见 <a class="el" href="mod_ui.html">UI</a>。 UI 不能绕过购买或生产事务直接修改库存；真正命令返回成功后才更新结果提示。</p>
+<h2>6. 保存数据而不是运行时对象</h2>
+<p>参考例子的教学存档格式为 <code>tutorial.collect|1|score</code>，只保存分数；读档后位置回到起点。 schema id 是 tutorial.collect，version 是 1，未知版本/额外字段/非规范整数/负数或 大于 1,000,000 的分数均拒绝。它是严格的游戏自有格式，不是 JSON，也不冒充 RPG 快照。 新增字段时需升级版本并显式迁移。</p>
+<p>encode_save/decode_save 在规则模块；解码先构造候选，成功后才替换 tutorial_state。 decode 失败时当前游戏保持不变，不逐个字段边读边写。load_game 先试主档，再试备份， 两个都坏时显示失败并保留当前状态。</p>
+<p>fs.setIdentity 与 setupWriteDirectory 选择本游戏的用户写目录，检查返回值；不能写进 只读 APK 或 <code>.eve</code> 包。writeTextAtomic 在脚本中返回整数 1/0。保存前只将通过校验的 旧主档轮换到备份，备份写失败就取消本次保存，再原子提交新主档并显示结果。 Web 的原子替换目前明确失败，提示失败不能被普通缓存写入悄悄替代。</p>
+<p>原子文件提交不等于跨多个文件或多个领域的事务。RPGParty、背包、装备和战棋快照 请按<a class="el" href="usr_save.html">跨模块存档</a>使用既有域接口，不把 C++ Result 和脚本的 1/0 混为一谈。 设备掉电、文件截断、版本不兼容、缺失定义都要测试，而不只是“生成了一个文件”。</p>
+<h2>7. 热重载不是冷启动，也不是存档</h2>
+<p>persist 保留当前进程的普通玩法表；hero_texture 是独立的借用资源缓存，不是玩法权威。 init 创建表现资源，reload 验证 schema/version 后 原位更新纹理与重建 HUD。关闭再启动会丢掉 persist，只有显式 load 才读回已保存分数。 本例不保留旧 class 实例，不声称所有原生 handle 都能跨 Runtime generation 存活。</p>
+<p>正式关卡拥有订阅、任务、原生世界与实体，在退出/切换时停止更新、取消订阅、解除 Link 并按所有权释放资源。异步 continuation 可能被重载取消；长期流程保存进度并重新启动， 不要让旧闭包在新世界继续修改数据。大型场景资源迁移先验证完整候选再发布。</p>
+<h2>8. 将玩法继续扩展</h2>
+<ul>
+<li>需要物品与购买：Inventory 定义/Bag → 业务事务 → Economy/商店入口 → HUD 投影。</li>
+<li>需要技能与受击：Attributes/Definitions → Action grant/activation → Combat 命中/结算。</li>
+<li>需要策略经营：RTS/Building + Economy/Production/Orders；数据只由对应域拥有。</li>
+<li>需要剧情：Dialogue 的 .dnut 内容和进度，不把 .dnut 当第二套通用脚本语言。</li>
+<li>需要生成地图：Procgen 输出 → Graphics 表现；要碰撞再接 procgen_physics，不强迫 纯地图生成依赖 Physics。</li>
+</ul>
+<p>先做一个完整产品回路，再扩展内容。测试输入、规则、错误返回、恢复和实际画面，让 每条新路径都有可重复的任务证据；不是只出现几个新的 API 名。</p>
+<h2>9. 调试、验证与发布</h2>
+<p>编辑器用 <code>eve language-server --root &lt;目录&gt;</code>，运行时用 <code>eve run --debug --dap-port=4711 &lt;目录&gt;</code>。LSP/编译检查消除语法与参数错误；日志和 堆栈定位实际绑定失败。当前源码的 <code>eve test</code> 命令仍是空实现，不能作为游戏测试已通过 的证据。仓库测试使用 Make/CTest，独立游戏自己建立明确的测试 runner。</p>
+<p>按以下顺序检查参考工程：</p>
+<ol type="1">
+<li>冷启动，向四个方向和斜向移动，碰撞一次只增加一次分数，窗口边界不越出。</li>
+<li>R 与 Restart 按钮产生同样重开状态，键盘边沿不重复触发。</li>
+<li>保存 → 重开 → 读档恢复分数；确认位置回起点是格式规定，而不是缺失字段错误。</li>
+<li>截断主档验证备份恢复；未知 schema/version 和额外字段都拒绝，两个档坏时保留旧状态。</li>
+<li>保存脚本验证重载保留位置/分数且 HUD/纹理可用，再冷启动验证初始化。</li>
+<li><code>eve zip &lt;目录&gt;</code> 后运行 <code>.eve</code>，检查静态 import 与资源路径。</li>
+<li><code>eve package &lt;目录&gt; -o &lt;输出目录&gt; --sdk &lt;SDK根&gt;</code> 后在目标机器运行，移动端使用 SDK 平台模板并验证真机日志、输入和保存路径。</li>
+</ol>
+<p>仓库烟测使用 <code>MIN_RUN_SECONDS=2 RUN_SECONDS=6 bash scripts/smoke_examples.sh game-tutorial</code>。 它证明进帧循环且无已知错误标记，不证明所有交互或画面。截图通过引擎拥有的 MCP 截图， 有 game.agent.json 时通过 eve_play 的真实动作/观察验证；不要把 eval 改分数当通关证据。</p>
+<h3>通过正式游戏动作验证</h3>
+<p>工程的 <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/game-tutorial/game.agent.json">game.agent.json</a> 声明 collect-state 观察和 restart/save/load 动作。三个动作都调用键盘和 HUD 使用的同一个游戏函数； 不会通过 eve_eval 写分数。以 <code>eve run --debug --mcp-port=7529 &lt;目录&gt;</code> 启动后，向 MCP 工具 eve_play 传 request，例如：</p>
+<div class="fragment"><div class="line">{&quot;schemaId&quot;:&quot;evengine.play-request&quot;,&quot;schemaVersion&quot;:1,&quot;op&quot;:&quot;observe&quot;,&quot;observation&quot;:&quot;collect-state&quot;}</div>
+</div><!-- fragment --><div class="fragment"><div class="line">{&quot;schemaId&quot;:&quot;evengine.play-request&quot;,&quot;schemaVersion&quot;:1,&quot;op&quot;:&quot;act&quot;,&quot;action&quot;:&quot;save&quot;}</div>
+</div><!-- fragment --><p>再 observe 验证状态，capture 取得引擎帧。op=act 结果成功只证明函数执行完成， 磁盘失败还要检查 HUD 状态和文件结果；save_game 会显示失败，不抛弃诊断。 当前 eve_play 在 .eve 归档路径下不能发现 game.agent.json，正式动作验证先运行目录工程。 manifest 本身不是测试通过报告；真实移动仍需键盘交互，规则断言不能代替输入验收。</p>
+<p>本教程源码与脚本断言见 <a href="https://github.com/EVEngine/EVEngine/blob/dev/test/integration/script-api/script_api_graphics_scene_tests.cpp">script_user_doc_examples.cpp</a>； 更新教程时同步核对实际文件，完整验证记录在 <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/usr/REVIEW.md">Review</a>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

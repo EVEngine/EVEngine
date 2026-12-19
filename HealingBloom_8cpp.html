@@ -1,0 +1,735 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/HealingBloom.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">HealingBloom.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="NatureLeafGeometry_8h_source.html">stylize/pixelfx/NatureLeafGeometry.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="modules_2stylize_2pixelfx_2Runtime_8h_source.html">stylize/pixelfx/Runtime.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="stylize_2pixelfx_2Simulation_8h_source.html">stylize/pixelfx/Simulation.h</a>&quot;</code><br />
+</div>
+<p><a href="HealingBloom_8cpp_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a8b29b33d6ac637b78f56a7240de6ed59" id="r_a8b29b33d6ac637b78f56a7240de6ed59"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html">Descriptor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a8b29b33d6ac637b78f56a7240de6ed59">eve::stylize::pixelfx::healingBloomDescriptor</a> ()</td></tr>
+<tr class="memdesc:a8b29b33d6ac637b78f56a7240de6ed59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the immutable native healing-bloom descriptor for the process lifetime.  <br /></td></tr>
+<tr class="separator:a8b29b33d6ac637b78f56a7240de6ed59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a79dea7ed146af26ff4a0ba4bf5c83eee" name="a79dea7ed146af26ff4a0ba4bf5c83eee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79dea7ed146af26ff4a0ba4bf5c83eee">&#9670;&#160;</a></span>angle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double angle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a40e09d25a7c58d525ba8bda1b4df43d8" name="a40e09d25a7c58d525ba8bda1b4df43d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40e09d25a7c58d525ba8bda1b4df43d8">&#9670;&#160;</a></span>angularVelocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double angularVelocity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a37fcc8784e453736049a02704e1da2e2" name="a37fcc8784e453736049a02704e1da2e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37fcc8784e453736049a02704e1da2e2">&#9670;&#160;</a></span>at</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double at</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00013">13</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9d8d973bb53fc6f8b61c92a7d1178080" name="a9d8d973bb53fc6f8b61c92a7d1178080"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d8d973bb53fc6f8b61c92a7d1178080">&#9670;&#160;</a></span>az</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double az</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00011">11</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="AnimMath_8h_source.html#l00114">eve::animation::applyAdditiveTRS()</a>, <a class="el" href="TerrainMeshStamp_8cpp_source.html#l00031">eve::procgen::TerrainMeshStampBuilder::bake()</a>, <a class="el" href="SmrFeatures_8cpp_source.html#l00137">eve::animation::buildSmrFeatures()</a>, <a class="el" href="JoltQueryInternal_8cpp_source.html#l00009">eve::physics::jolt::capsuleVolume()</a>, <a class="el" href="DistanceField3D_8cpp_source.html#l00314">eve::physics::DistanceField3D::castCapsule()</a>, <a class="el" href="World3DQueries_8cpp_source.html#l00084">eve::physics::World3D::castCapsule()</a>, <a class="el" href="World3DQueries_8cpp_source.html#l00090">eve::physics::World3D::castCapsuleAll()</a>, <a class="el" href="Box3DWorldQueries_8cpp_source.html#l00576">eve::physics::box3d::WorldBackend::castCapsuleAll()</a>, <a class="el" href="JoltWorldVolumes_8cpp_source.html#l00106">eve::physics::jolt::WorldBackend::castCapsuleAll()</a>, <a class="el" href="DistanceField3D_8cpp_source.html#l00211">eve::physics::DistanceField3D::checkCapsule()</a>, <a class="el" href="math_2Math_8cpp_source.html#l00627">eve::math::Math::closestPointOnSegment3X()</a>, <a class="el" href="math_2Math_8cpp_source.html#l00632">eve::math::Math::closestPointOnSegment3Y()</a>, <a class="el" href="math_2Math_8cpp_source.html#l00637">eve::math::Math::closestPointOnSegment3Z()</a>, <a class="el" href="RoadTerrain_8cpp_source.html#l00024">eve::procgen::road::conformHeightmapToRoadWithReceipt()</a>, <a class="el" href="PlacementGeometry_8cpp_source.html#l00210">eve::building::placement_detail::cross3()</a>, <a class="el" href="LightningBindings_8cpp_source.html#l00009">eve::weather::exposeLightning()</a>, <a class="el" href="PrimitivePath_8cpp_source.html#l00572">eve::graphics::exposePrimitiveScriptBindings()</a>, <a class="el" href="RoadNetworkEditTarget_8cpp_source.html#l00020">eve::procgen_editing::detail::findUniqueInteriorIntersection()</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00228">eve::animation::AnimSmrSensorCloud::fromSkeletonDense()</a>, <a class="el" href="RockMesh_8cpp_source.html#l00167">eve::procgen::generateRockMesh()</a>, <a class="el" href="OnnxExecute_8cpp_source.html#l00421">eve::tensor::onnx_detail::gpuMatmul()</a>, <a class="el" href="OnnxExecute_8cpp_source.html#l00445">eve::tensor::onnx_detail::gpuMatmulResident()</a>, <a class="el" href="SplineCircularArc_8cpp_source.html#l00023">eve::procgen::detail::makeCircularArcXZ()</a>, <a class="el" href="SplineCircularArc_8cpp_source.html#l00059">eve::procgen::detail::makeCircularLeadArcXZ()</a>, <a class="el" href="MarchingCubes_8cpp_source.html#l00253">eve::procgen::marchingCubes()</a>, <a class="el" href="DistanceField3D_8cpp_source.html#l00408">eve::physics::DistanceField3D::moveCapsule()</a>, <a class="el" href="World3DMover_8cpp_source.html#l00020">eve::physics::World3D::moveCapsule()</a>, <a class="el" href="Box3DWorldMover_8cpp_source.html#l00161">eve::physics::box3d::WorldBackend::moveCapsule()</a>, <a class="el" href="JoltWorldMover_8cpp_source.html#l00104">eve::physics::jolt::WorldBackend::moveCapsule()</a>, <a class="el" href="Box3DWorldMover_8cpp_source.html#l00209">eve::physics::box3d::WorldBackend::moveCapsuleOwned()</a>, <a class="el" href="JoltWorldMover_8cpp_source.html#l00018">eve::physics::jolt::WorldBackend::moveCapsuleOwned()</a>, <a class="el" href="World3DMover_8cpp_source.html#l00026">eve::physics::World3D::moveCapsuleOwned()</a>, <a class="el" href="AnimMath_8h_source.html#l00094">eve::animation::multiplyQuat()</a>, <a class="el" href="JoltWorldJoints_8cpp_source.html#l00130">eve::physics::jolt::WorldBackend::newDistanceJoint()</a>, <a class="el" href="World3DQueries_8cpp_source.html#l00057">eve::physics::World3D::queryCapsule()</a>, <a class="el" href="Box3DWorldQueries_8cpp_source.html#l00399">eve::physics::box3d::WorldBackend::queryCapsule()</a>, <a class="el" href="JoltWorldVolumes_8cpp_source.html#l00053">eve::physics::jolt::WorldBackend::queryCapsule()</a>, <a class="el" href="Box3DWorldQueries_8cpp_source.html#l00445">eve::physics::box3d::WorldBackend::queryCapsuleOwned()</a>, <a class="el" href="JoltWorldVolumes_8cpp_source.html#l00045">eve::physics::jolt::WorldBackend::queryCapsuleOwned()</a>, <a class="el" href="World3DQueries_8cpp_source.html#l00062">eve::physics::World3D::queryCapsuleOwned()</a>, <a class="el" href="ArrowGenerator_8cpp_source.html#l00403">eve::procgen::ArrowGenerator::setEndpoints()</a>, <a class="el" href="Lightning_8cpp_source.html#l00108">eve::weather::Lightning::setEndpoints()</a>, <a class="el" href="AnimMath_8h_source.html#l00043">eve::animation::slerpQuat()</a>, <a class="el" href="RTSSystems_8cpp_source.html#l03161">eve::rts::RTSProjectileSystem::step()</a> , 以及 <a class="el" href="CinemaDirector_8cpp_source.html#l00227">eve::camera::CinemaDirector::update()</a>.</p>
+
+</div>
+</div>
+<a id="aeffd5d57b13164bf87c3d4ea857e6bef" name="aeffd5d57b13164bf87c3d4ea857e6bef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeffd5d57b13164bf87c3d4ea857e6bef">&#9670;&#160;</a></span>C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt;uint32_t&gt; C</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00045">45</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a66b2ef8398a8bbb0f5816f22a7b138da" name="a66b2ef8398a8bbb0f5816f22a7b138da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66b2ef8398a8bbb0f5816f22a7b138da">&#9670;&#160;</a></span>color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t color = WHITE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00026">26</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a0bf98c9ae4eac6da250cb1e2fac20365" name="a0bf98c9ae4eac6da250cb1e2fac20365"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bf98c9ae4eac6da250cb1e2fac20365">&#9670;&#160;</a></span>delay</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double delay = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00027">27</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ada66c900584e48fc4139414d5738ba5c" name="ada66c900584e48fc4139414d5738ba5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada66c900584e48fc4139414d5738ba5c">&#9670;&#160;</a></span>flip</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double flip</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="afa9af5a9c0ae586d587cfbc4dbc9296a" name="afa9af5a9c0ae586d587cfbc4dbc9296a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa9af5a9c0ae586d587cfbc4dbc9296a">&#9670;&#160;</a></span>flipVelocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double flipVelocity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4fde034940c160f5c3e3b95063029410" name="a4fde034940c160f5c3e3b95063029410"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fde034940c160f5c3e3b95063029410">&#9670;&#160;</a></span>flying</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Flying&gt; flying</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00049">49</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab747cc8096cf7f8ba12871da2c1556bb" name="ab747cc8096cf7f8ba12871da2c1556bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab747cc8096cf7f8ba12871da2c1556bb">&#9670;&#160;</a></span>glyphs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Glyph&gt; glyphs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00050">50</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="stylize_2pixelfx_2Font_8h_source.html#l00014">eve::stylize::pixelfx::fontGlyph()</a>.</p>
+
+</div>
+</div>
+<a id="a3e2ce0a125e48c83e96c6ec4ca2c8565" name="a3e2ce0a125e48c83e96c6ec4ca2c8565"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e2ce0a125e48c83e96c6ec4ca2c8565">&#9670;&#160;</a></span>gone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gone</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00012">12</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a626e31fc8c0a9015236b18cc0247f7a6" name="a626e31fc8c0a9015236b18cc0247f7a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a626e31fc8c0a9015236b18cc0247f7a6">&#9670;&#160;</a></span>Ht</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt;uint32_t&gt; Ht</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00045">45</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af76216f3948322f38ab6f12f21c906a9" name="af76216f3948322f38ab6f12f21c906a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af76216f3948322f38ab6f12f21c906a9">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ParticleKind kind</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00024">24</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9f59b34b1f25fe00023291b678246bcc" name="a9f59b34b1f25fe00023291b678246bcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f59b34b1f25fe00023291b678246bcc">&#9670;&#160;</a></span>length</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int length</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00020">20</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a80d455e15ddc17ccfb9c284a947ac183" name="a80d455e15ddc17ccfb9c284a947ac183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80d455e15ddc17ccfb9c284a947ac183">&#9670;&#160;</a></span>life</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double life</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6b44ae492363cf1900f1409f9c2e7935" name="a6b44ae492363cf1900f1409f9c2e7935"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b44ae492363cf1900f1409f9c2e7935">&#9670;&#160;</a></span>lights</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Lights lights</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00048">48</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a0b0ede69e8156eb97acc579b88e883de" name="a0b0ede69e8156eb97acc579b88e883de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b0ede69e8156eb97acc579b88e883de">&#9670;&#160;</a></span>max</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double max</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a129303e4bd38a8cdba722b6238ed56e9" name="a129303e4bd38a8cdba722b6238ed56e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a129303e4bd38a8cdba722b6238ed56e9">&#9670;&#160;</a></span>offset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double offset</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00011">11</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a0c63271edfb5cda651649b136ae51365" name="a0c63271edfb5cda651649b136ae51365"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c63271edfb5cda651649b136ae51365">&#9670;&#160;</a></span>petals</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;Petal, 6&gt; petals</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00051">51</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a3f3e644d8d42df7150d93ebcd174cd21" name="a3f3e644d8d42df7150d93ebcd174cd21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f3e644d8d42df7150d93ebcd174cd21">&#9670;&#160;</a></span>popped</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool popped = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00053">53</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad106bb14db3f6052702ba7436619fb94" name="ad106bb14db3f6052702ba7436619fb94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad106bb14db3f6052702ba7436619fb94">&#9670;&#160;</a></span>ps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Particles ps</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00047">47</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8a8e02d809e950f490284f1348116ebd" name="a8a8e02d809e950f490284f1348116ebd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a8e02d809e950f490284f1348116ebd">&#9670;&#160;</a></span>Pt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt;uint32_t&gt; Pt</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00045">45</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="LightningGeometry_8cpp_source.html#l00023">eve::weather::buildLightningGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="a711d2370bad0aaeef35ce98b3f2a8c28" name="a711d2370bad0aaeef35ce98b3f2a8c28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a711d2370bad0aaeef35ce98b3f2a8c28">&#9670;&#160;</a></span>R</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Rng R</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00046">46</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aad8e1b1f75b7e05ddeb5619d952273d6" name="aad8e1b1f75b7e05ddeb5619d952273d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad8e1b1f75b7e05ddeb5619d952273d6">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double seed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00021">21</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aba3c5d750d5dbd6e86c11ecaca62885e" name="aba3c5d750d5dbd6e86c11ecaca62885e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba3c5d750d5dbd6e86c11ecaca62885e">&#9670;&#160;</a></span>size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double size = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00027">27</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a87f009e8f855141f82d87b74d0d11e59" name="a87f009e8f855141f82d87b74d0d11e59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87f009e8f855141f82d87b74d0d11e59">&#9670;&#160;</a></span>sprouted</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sprouted = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00053">53</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a87accd1af8e0aff4b818d891374f7cec" name="a87accd1af8e0aff4b818d891374f7cec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87accd1af8e0aff4b818d891374f7cec">&#9670;&#160;</a></span>t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double t = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00052">52</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2a6d90c736b9e880fad815952157136f" name="a2a6d90c736b9e880fad815952157136f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a6d90c736b9e880fad815952157136f">&#9670;&#160;</a></span>t0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double t0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00019">19</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2d31cc80a747457c212675a58c68b2b1" name="a2d31cc80a747457c212675a58c68b2b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d31cc80a747457c212675a58c68b2b1">&#9670;&#160;</a></span>vx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double vx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a42e75115788e629a258d041808d822a0" name="a42e75115788e629a258d041808d822a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42e75115788e629a258d041808d822a0">&#9670;&#160;</a></span>vy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double vy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af88b946fb90d5f08b5fb740c70e98c10" name="af88b946fb90d5f08b5fb740c70e98c10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af88b946fb90d5f08b5fb740c70e98c10">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab927965981178aa1fba979a37168db2a" name="ab927965981178aa1fba979a37168db2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab927965981178aa1fba979a37168db2a">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="HealingBloom_8cpp_source.html">HealingBloom.cpp</a> 第 <a class="el" href="HealingBloom_8cpp_source.html#l00016">16</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

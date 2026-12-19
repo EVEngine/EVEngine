@@ -1,0 +1,1101 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/Freeze.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">Freeze.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="IceFractures_8h_source.html">stylize/pixelfx/IceFractures.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="IcePanes_8h_source.html">stylize/pixelfx/IcePanes.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="modules_2stylize_2pixelfx_2Runtime_8h_source.html">stylize/pixelfx/Runtime.h</a>&quot;</code><br />
+</div>
+<p><a href="Freeze_8cpp_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a1a9a2d4492cc603f02f06724b5564439" id="r_a1a9a2d4492cc603f02f06724b5564439"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html">Descriptor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a1a9a2d4492cc603f02f06724b5564439">eve::stylize::pixelfx::freezeDescriptor</a> ()</td></tr>
+<tr class="memdesc:a1a9a2d4492cc603f02f06724b5564439"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the process-lifetime actor-freeze definition.  <br /></td></tr>
+<tr class="separator:a1a9a2d4492cc603f02f06724b5564439"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a1031d0e0a97a340abfe0a6ab9e831045" name="a1031d0e0a97a340abfe0a6ab9e831045"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1031d0e0a97a340abfe0a6ab9e831045">&#9670;&#160;</a></span>a</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double a</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00059">59</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a35b2b8c47d7e440f78010fac322743eb" name="a35b2b8c47d7e440f78010fac322743eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35b2b8c47d7e440f78010fac322743eb">&#9670;&#160;</a></span>A</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">PixelFxActor A</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00082">82</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a20f4c4490bc8ecbdd1ffcb79acce6035" name="a20f4c4490bc8ecbdd1ffcb79acce6035"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20f4c4490bc8ecbdd1ffcb79acce6035">&#9670;&#160;</a></span>alpha</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double alpha</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00056">56</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a37fcc8784e453736049a02704e1da2e2" name="a37fcc8784e453736049a02704e1da2e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37fcc8784e453736049a02704e1da2e2">&#9670;&#160;</a></span>at</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double at = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00053">53</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a148e3876077787926724625411d6e7a9" name="a148e3876077787926724625411d6e7a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a148e3876077787926724625411d6e7a9">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int b</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00059">59</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a28b2920d24eebe345cc220ca5d3083e2" name="a28b2920d24eebe345cc220ca5d3083e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28b2920d24eebe345cc220ca5d3083e2">&#9670;&#160;</a></span>bits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Bits bits</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00086">86</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ac8d8e6d59ab51b132417b48c8f778d58" name="ac8d8e6d59ab51b132417b48c8f778d58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8d8e6d59ab51b132417b48c8f778d58">&#9670;&#160;</a></span>bounce</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double bounce</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00077">77</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8071b94b03b693ea74233e60f30f708f" name="a8071b94b03b693ea74233e60f30f708f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8071b94b03b693ea74233e60f30f708f">&#9670;&#160;</a></span>burst</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool burst = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00100">100</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aaf5d342e977c5857e99310eea0e72e4b" name="aaf5d342e977c5857e99310eea0e72e4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf5d342e977c5857e99310eea0e72e4b">&#9670;&#160;</a></span>c</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t c</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00054">54</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a1319177b29bd5289ca8793e1ae4b5a1f" name="a1319177b29bd5289ca8793e1ae4b5a1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1319177b29bd5289ca8793e1ae4b5a1f">&#9670;&#160;</a></span>C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; C</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00081">81</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a66b2ef8398a8bbb0f5816f22a7b138da" name="a66b2ef8398a8bbb0f5816f22a7b138da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66b2ef8398a8bbb0f5816f22a7b138da">&#9670;&#160;</a></span>color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t color = WHITE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00072">72</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a9ce4957fb9af41ca8bf1115257aad508" name="a9ce4957fb9af41ca8bf1115257aad508"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ce4957fb9af41ca8bf1115257aad508">&#9670;&#160;</a></span>cracks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;ice::Crack&gt; cracks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00096">96</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae66a88824700e5b673dd767b7c6b10a5" name="ae66a88824700e5b673dd767b7c6b10a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66a88824700e5b673dd767b7c6b10a5">&#9670;&#160;</a></span>cracks2</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;ice::Crack&gt; cracks2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00096">96</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a873684cefeb665f3d5e6b495de57fc0d" name="a873684cefeb665f3d5e6b495de57fc0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a873684cefeb665f3d5e6b495de57fc0d">&#9670;&#160;</a></span>d</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double d</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00056">56</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a0bf98c9ae4eac6da250cb1e2fac20365" name="a0bf98c9ae4eac6da250cb1e2fac20365"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bf98c9ae4eac6da250cb1e2fac20365">&#9670;&#160;</a></span>delay</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double delay = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00035">35</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab7121e29c9d417a527d9d0e90e54c3be" name="ab7121e29c9d417a527d9d0e90e54c3be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7121e29c9d417a527d9d0e90e54c3be">&#9670;&#160;</a></span>drag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double drag</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00077">77</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6a0d40b2ed6d9e674f93396212f0028f" name="a6a0d40b2ed6d9e674f93396212f0028f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a0d40b2ed6d9e674f93396212f0028f">&#9670;&#160;</a></span>dx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int dx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00066">66</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4817151aee120cc100c400d3076f4b93" name="a4817151aee120cc100c400d3076f4b93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4817151aee120cc100c400d3076f4b93">&#9670;&#160;</a></span>dy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int dy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00066">66</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6e1a666aaa9b44fde4499dd9e35b493f" name="a6e1a666aaa9b44fde4499dd9e35b493f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e1a666aaa9b44fde4499dd9e35b493f">&#9670;&#160;</a></span>edges</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Edge&gt; edges</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00095">95</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a4e87d1f61cbb64ecf06dda84d26edec1" name="a4e87d1f61cbb64ecf06dda84d26edec1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e87d1f61cbb64ecf06dda84d26edec1">&#9670;&#160;</a></span>faces</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;size_t&gt; faces</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00060">60</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="RoadBake_8cpp_source.html#l00402">eve::procgen::road::detail::appendBox()</a>, <a class="el" href="BuildingFx_8cpp_source.html#l00169">eve::buildingfx::BuildingFx::buildEdgeCurveMesh()</a>, <a class="el" href="BuildingFx_8cpp_source.html#l00323">eve::buildingfx::BuildingFx::buildSurfaceCurveMesh()</a>, <a class="el" href="PrimitiveDrawList_8cpp_source.html#l00815">eve::graphics::PrimitiveSceneCanvas3D::drawFrustum()</a>, <a class="el" href="HouseGenerationFloor_8cpp_source.html#l00005">eve::housegen::house_detail::State::floor()</a>, <a class="el" href="MarchingCubes_8cpp_source.html#l00163">eve::procgen::generateHexPlanetMesh()</a>, <a class="el" href="Image_8cpp_source.html#l00091">eve::image::Image::newCubeFaces()</a>, <a class="el" href="VoxelPaletteTarget_8cpp_source.html#l00107">eve::voxel_editing::VoxelPaletteTarget::read()</a>, <a class="el" href="CubemapPrefilter_8h_source.html#l00069">eve::graphics::cubemap_prefilter_detail::sampleBase()</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp_source.html#l00241">eve::fluids::VolumeFluidShadowCaster::update()</a> , 以及 <a class="el" href="DayNight_8cpp_source.html#l00754">eve::daynight::DayNight::update()</a>.</p>
+
+</div>
+</div>
+<a id="ae0266d346ef00486379188e25ce1b698" name="ae0266d346ef00486379188e25ce1b698"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0266d346ef00486379188e25ce1b698">&#9670;&#160;</a></span>facets</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;Facet, 13&gt; facets</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00093">93</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CaveGenerationSample_8cpp_source.html#l00005">eve::procgen::cave_detail::State::sample()</a>.</p>
+
+</div>
+</div>
+<a id="a460c6d5be8b2916f0039a0feb4e06fbf" name="a460c6d5be8b2916f0039a0feb4e06fbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a460c6d5be8b2916f0039a0feb4e06fbf">&#9670;&#160;</a></span>feathers</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Feather&gt; feathers</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00092">92</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a97294c1fd10d98b3e24d1116e21b5c25" name="a97294c1fd10d98b3e24d1116e21b5c25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97294c1fd10d98b3e24d1116e21b5c25">&#9670;&#160;</a></span>fid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;int8_t, <a class="el" href="RespawnBeam_8cpp.html#aa306c37950020437810fec6def33d28b">BW</a>*(Y1 - <a class="el" href="ShatterDeath_8cpp.html#ab0ccfed804380a0c30575237c47b38a2">Y0</a>)&gt; fid {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00094">94</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CallGraph_8cpp_source.html#l00216">eve::dev::CallGraph::currentStack()</a>, <a class="el" href="Quest_8cpp_source.html#l00678">eve::rpg::QuestSystem::notify()</a> , 以及 <a class="el" href="CallGraph_8cpp_source.html#l00144">eve::dev::CallGraph::onDef()</a>.</p>
+
+</div>
+</div>
+<a id="af65dfb764f1f675c93f027fa5fb27f3d" name="af65dfb764f1f675c93f027fa5fb27f3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af65dfb764f1f675c93f027fa5fb27f3d">&#9670;&#160;</a></span>floor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool floor = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00061">61</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="Projectile_8cpp_source.html#l00167">eve::stylize::pixelfx::projectile::casing()</a>, <a class="el" href="AtomicBatch_8cpp_source.html#l00144">eve::transaction::AtomicBatch::commit()</a>, <a class="el" href="HouseGenerationConfigure_8cpp_source.html#l00010">eve::housegen::house_detail::State::configure()</a>, <a class="el" href="CaveGenerationDeposit_8cpp_source.html#l00005">eve::procgen::cave_detail::State::deposit()</a>, <a class="el" href="TerrainPipeline_8cpp_source.html#l00223">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, <a class="el" href="RTSStageBindings_8cpp_source.html#l00041">eve::rts::script_internal::exposeStageBindings()</a>, <a class="el" href="stylize_2pixelfx_2Lightning_8h_source.html#l00180">eve::stylize::pixelfx::lightning::flight()</a>, <a class="el" href="HouseGenerationFloor_8cpp_source.html#l00005">eve::housegen::house_detail::State::floor()</a>, <a class="el" href="HouseGenerator_8cpp_source.html#l00006">eve::housegen::HouseGenerator::generate()</a>, <a class="el" href="UrbanOutput_8cpp_source.html#l00278">eve::procgen::urban::generateUrbanMesh()</a>, <a class="el" href="CritterFire_8h_source.html#l00058">eve::stylize::pixelfx::critter::groundBounce()</a>, <a class="el" href="AtomicBatch_8cpp_source.html#l00075">eve::transaction::AtomicBatch::protect()</a>, <a class="el" href="Fire_8h_source.html#l00188">eve::stylize::pixelfx::fire::sparkAt()</a>, <a class="el" href="CritterMotion_8h_source.html#l00013">eve::stylize::pixelfx::critter::tossSample()</a>, <a class="el" href="NatureSimulation_8h_source.html#l00028">eve::stylize::pixelfx::nature::Drops::update()</a>, <a class="el" href="ShadowSimulation_8h_source.html#l00025">eve::stylize::pixelfx::shadow::Drops::update()</a>, <a class="el" href="stylize_2pixelfx_2Simulation_8h_source.html#l00338">eve::stylize::pixelfx::BasicBits&lt; Body &gt;::update()</a>, <a class="el" href="IcePanes_8h_source.html#l00062">eve::stylize::pixelfx::ice::Panes::update()</a> , 以及 <a class="el" href="ShadowSimulation_8h_source.html#l00076">eve::stylize::pixelfx::shadow::Puffs::update()</a>.</p>
+
+</div>
+</div>
+<a id="ac313ccc89bad9902244c898279610dc3" name="ac313ccc89bad9902244c898279610dc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac313ccc89bad9902244c898279610dc3">&#9670;&#160;</a></span>formed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t formed = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00098">98</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab30c765b9be1b7776c97c899a12a66bb" name="ab30c765b9be1b7776c97c899a12a66bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab30c765b9be1b7776c97c899a12a66bb">&#9670;&#160;</a></span>g</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double g</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00077">77</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab6b29af35ef275cbbfc9891301d90ea3" name="ab6b29af35ef275cbbfc9891301d90ea3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6b29af35ef275cbbfc9891301d90ea3">&#9670;&#160;</a></span>iceColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; iceColor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00090">90</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a09e33f6108e7c812ccbf1485edef6f7e" name="a09e33f6108e7c812ccbf1485edef6f7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09e33f6108e7c812ccbf1485edef6f7e">&#9670;&#160;</a></span>ids</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;int, 5&gt; ids</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00033">33</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae58a27739d76b385aa6e22d6853862c1" name="ae58a27739d76b385aa6e22d6853862c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae58a27739d76b385aa6e22d6853862c1">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">DebrisKind kind</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00070">70</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a61b43f3326e96036caf1c76875b794cc" name="a61b43f3326e96036caf1c76875b794cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61b43f3326e96036caf1c76875b794cc">&#9670;&#160;</a></span>L</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int L</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00066">66</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="AvatarInstance_8cpp_source.html#l00704">eve::avatar::AvatarInstance::addLayer()</a>, <a class="el" href="ResurrectionWings_8h_source.html#l00010">eve::stylize::pixelfx::holy::along()</a>, <a class="el" href="Arcane_8h_source.html#l00145">eve::stylize::pixelfx::arcane::arc()</a>, <a class="el" href="Rig_8cpp_source.html#l00754">eve::stylize::pixelfx::rig::Rasterizer::State::body()</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00230">eve::stylize::pixelfx::bolt()</a>, <a class="el" href="stylize_2pixelfx_2Lightning_8h_source.html#l00167">eve::stylize::pixelfx::lightning::bowed()</a>, <a class="el" href="ClusteredLight_8cpp_source.html#l00012">eve::graphics::buildClusteredLighting()</a>, <a class="el" href="Projectile_8cpp_source.html#l00027">eve::stylize::pixelfx::projectile::cloud()</a>, <a class="el" href="PickupLoot_8h_source.html#l00008">eve::stylize::pixelfx::pickup::coin()</a>, <a class="el" href="CpuKernels_8cpp_source.html#l00230">eve::tensor::kernels::conv1d()</a>, <a class="el" href="MeleeSwing_8h_source.html#l00223">eve::stylize::pixelfx::melee::cracks()</a>, <a class="el" href="stylize_2pixelfx_2Weather_8h_source.html#l00146">eve::stylize::pixelfx::weather::crown()</a>, <a class="el" href="Explosion_8h_source.html#l00203">eve::stylize::pixelfx::explosion::Column::draw()</a>, <a class="el" href="stylize_2pixelfx_2Simulation_8h_source.html#l00159">eve::stylize::pixelfx::Particles::draw()</a>, <a class="el" href="Explosion_8h_source.html#l00408">eve::stylize::pixelfx::explosion::drawDirt()</a>, <a class="el" href="NatureGeometry_8h_source.html#l00044">eve::stylize::pixelfx::nature::drawRock()</a>, <a class="el" href="ScreenField_8h_source.html#l00030">eve::stylize::pixelfx::screen::field()</a>, <a class="el" href="Fireball_8cpp_source.html#l00034">eve::stylize::pixelfx::fireball()</a>, <a class="el" href="FireBreath_8cpp_source.html#l00008">eve::stylize::pixelfx::fireBreath()</a>, <a class="el" href="FireTornado_8cpp_source.html#l00008">eve::stylize::pixelfx::fireTornado()</a>, <a class="el" href="Fire_8h_source.html#l00060">eve::stylize::pixelfx::fire::flameBlade()</a>, <a class="el" href="Flamethrower_8cpp_source.html#l00014">eve::stylize::pixelfx::flamethrower()</a>, <a class="el" href="Fire_8h_source.html#l00036">eve::stylize::pixelfx::fire::flameTongue()</a>, <a class="el" href="stylize_2pixelfx_2Simulation_8h_source.html#l00434">eve::stylize::pixelfx::flare()</a>, <a class="el" href="Projectile_8cpp_source.html#l00140">eve::stylize::pixelfx::projectile::flash()</a>, <a class="el" href="Projectile_8cpp_source.html#l00118">eve::stylize::pixelfx::projectile::flashShape()</a>, <a class="el" href="PickupLoot_8h_source.html#l00036">eve::stylize::pixelfx::pickup::gemlet()</a>, <a class="el" href="KernelGen_8cpp_source.html#l00387">eve::tensor::glsl_detail::genConv()</a>, <a class="el" href="KernelGenResize_8cpp_source.html#l00432">eve::tensor::wgsl_detail::genConv()</a>, <a class="el" href="CableChainRope_8cpp_source.html#l00225">eve::procgen::generateCableChainRope()</a>, <a class="el" href="LinearStructure_8cpp_source.html#l00223">eve::procgen::generateLinearStructure()</a>, <a class="el" href="physfs_2Filesystem_8cpp_source.html#l00490">eve::filesystem::physfs::Filesystem::getAppdataDirectory()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00782">eve::avatar::AvatarInstance::getLayerRenderable()</a>, <a class="el" href="CardTypes_8cpp_source.html#l00146">eve::card::CardData::hit()</a>, <a class="el" href="FogRayMarch_8cpp_source.html#l00084">eve::graphics::fog::FogRayMarch::integrate()</a>, <a class="el" href="LaserBolt_8cpp_source.html#l00008">eve::stylize::pixelfx::laserBolt()</a>, <a class="el" href="GroundImpact_8h_source.html#l00038">eve::stylize::pixelfx::impact::makeCracks()</a>, <a class="el" href="CardTypes_8cpp_source.html#l00268">eve::card::renderCard()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00751">eve::avatar::AvatarInstance::setLayerColor()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00743">eve::avatar::AvatarInstance::setLayerOffset()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00765">eve::avatar::AvatarInstance::setLayerSize()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00723">eve::avatar::AvatarInstance::setLayerTexture()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00735">eve::avatar::AvatarInstance::setLayerVisible()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00758">eve::avatar::AvatarInstance::setLayerZ()</a>, <a class="el" href="AvatarInstance_8cpp_source.html#l00488">eve::avatar::AvatarInstance::setParameter()</a>, <a class="el" href="ShadowGeometry_8h_source.html#l00081">eve::stylize::pixelfx::shadow::shard()</a>, <a class="el" href="Impact_8h_source.html#l00040">eve::stylize::pixelfx::impact::spikes()</a>, <a class="el" href="IcePanes_8cpp_source.html#l00035">eve::stylize::pixelfx::ice::splitPoly()</a>, <a class="el" href="Impact_8h_source.html#l00055">eve::stylize::pixelfx::impact::star()</a>, <a class="el" href="MeleeSwing_8h_source.html#l00194">eve::stylize::pixelfx::melee::star()</a>, <a class="el" href="ScifiGhosts_8h_source.html#l00034">eve::stylize::pixelfx::scifi::Ghosts::state()</a>, <a class="el" href="Arcane_8h_source.html#l00127">eve::stylize::pixelfx::arcane::streak()</a>, <a class="el" href="ScifiArcs_8h_source.html#l00008">eve::stylize::pixelfx::scifi::strokeArc()</a>, <a class="el" href="Holy_8cpp_source.html#l00055">eve::stylize::pixelfx::sunburst()</a>, <a class="el" href="Explosion_8h_source.html#l00186">eve::stylize::pixelfx::explosion::Column::update()</a>, <a class="el" href="Filesystem_8cpp_source.html#l00082">eve::filesystem::Filesystem::writeTextAtomic()</a> , 以及 <a class="el" href="stylize_2pixelfx_2Lightning_8h_source.html#l00017">eve::stylize::pixelfx::lightning::zigzag()</a>.</p>
+
+</div>
+</div>
+<a id="ad4bd51cdbe6ba41894905207ed94974f" name="ad4bd51cdbe6ba41894905207ed94974f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4bd51cdbe6ba41894905207ed94974f">&#9670;&#160;</a></span>len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00056">56</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="ArchSpaceCatalog_8cpp_source.html#l00135">eve::archspace::appendWallWithOpenings()</a>, <a class="el" href="GeometryCollectionInstance_8cpp_source.html#l00193">eve::physics::GeometryCollectionInstance::applyField()</a>, <a class="el" href="Arcane_8h_source.html#l00145">eve::stylize::pixelfx::arcane::arc()</a>, <a class="el" href="engine_2common_2Runtime_8cpp_source.html#l00851">eve::Runtime::arraySize()</a>, <a class="el" href="b64_8cpp_source.html#l00102">eve::b64_decode()</a>, <a class="el" href="b64_8cpp_source.html#l00028">eve::b64_encode()</a>, <a class="el" href="RoadBakeJunctions_8cpp_source.html#l00020">eve::procgen::road::detail::bakeJunction()</a>, <a class="el" href="HairCards_8cpp_source.html#l00100">eve::graphics::hair::buildCardsFromRoots()</a>, <a class="el" href="NetHost_8cpp_source.html#l00395">eve::network::NetReader::bytes()</a>, <a class="el" href="PcgFreeCamera_8cpp_source.html#l00010">eve::camera::PcgFreeCamera::capture()</a>, <a class="el" href="FogDensityField_8cpp_source.html#l00467">eve::graphics::fog::FogInteractor::clipAdvection()</a>, <a class="el" href="VoronoiCook_8cpp_source.html#l00186">eve::physics::destruction_cook::cookVoronoi()</a>, <a class="el" href="AnimLattice_8cpp_source.html#l00232">eve::animation::AnimLattice::deformNormals()</a>, <a class="el" href="Cloth_8cpp_source.html#l00608">eve::physics::Cloth::draw()</a>, <a class="el" href="Cloth3D_8cpp_source.html#l01270">eve::physics::Cloth3D::draw()</a>, <a class="el" href="ClothGPU_8cpp_source.html#l00664">eve::physics::ClothGPU::draw()</a>, <a class="el" href="stylize_2pixelfx_2Simulation_8h_source.html#l00159">eve::stylize::pixelfx::Particles::draw()</a>, <a class="el" href="NatureSimulation_8h_source.html#l00054">eve::stylize::pixelfx::nature::Drops::draw()</a>, <a class="el" href="ParticleAppearance_8cpp_source.html#l00059">eve::particles::evaluateParticleAppearance()</a>, <a class="el" href="OnnxExecute_8cpp_source.html#l00734">eve::tensor::onnx_detail::executeQuantLstm()</a>, <a class="el" href="Guides_8cpp_source.html#l00052">eve::graphics::hair::extractGuides()</a>, <a class="el" href="MarchingCubes_8cpp_source.html#l00345">eve::procgen::fillDensityField()</a>, <a class="el" href="ClusterGrid_8cpp_source.html#l00188">eve::graphics::hair::filterStrandsByCurves()</a>, <a class="el" href="HexCoordinates_8cpp_source.html#l00235">eve::hexmap::HexMeshData::finalize()</a>, <a class="el" href="Fire_8h_source.html#l00060">eve::stylize::pixelfx::fire::flameBlade()</a>, <a class="el" href="stylize_2pixelfx_2Simulation_8h_source.html#l00434">eve::stylize::pixelfx::flare()</a>, <a class="el" href="Projectile_8cpp_source.html#l00118">eve::stylize::pixelfx::projectile::flashShape()</a>, <a class="el" href="CrowdField_8cpp_source.html#l00335">eve::crowd::CrowdField::flowAtWorld()</a>, <a class="el" href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00248">eve::stylize::pixelfx::forks()</a>, <a class="el" href="AnimSmr_8cpp_source.html#l00228">eve::animation::AnimSmrSensorCloud::fromSkeletonDense()</a>, <a class="el" href="Frustum_8h_source.html#l00015">eve::voxel::Frustum::fromViewProjColumnMajor()</a>, <a class="el" href="FlowerMesh_8cpp_source.html#l00135">eve::procgen::generateFlowerMesh()</a>, <a class="el" href="Procedural_8cpp_source.html#l00099">eve::graphics::hair::generateOnMesh()</a>, <a class="el" href="EggGeometry_8h_source.html#l00024">eve::stylize::pixelfx::egg::Geometry::Geometry()</a>, <a class="el" href="Filesystem_8cpp_source.html#l00287">eve::filesystem::Filesystem::getExecutablePath()</a>, <a class="el" href="ScreenTransition_8h_source.html#l00033">eve::stylize::pixelfx::screen::glint()</a>, <a class="el" href="MeshSdfField_8cpp_source.html#l00045">eve::fluids::MeshSdfField::gradient()</a>, <a class="el" href="TextureRecipe_8cpp_source.html#l00148">eve::procgen::heightToNormalImage()</a>, <a class="el" href="FogDensityField_8cpp_source.html#l00270">eve::graphics::fog::FogFroxelBridge::integrate()</a>, <a class="el" href="FogRayMarch_8cpp_source.html#l00041">eve::graphics::fog::FogRayMarch::intersectBound()</a>, <a class="el" href="BoidsCommon_8h_source.html#l00023">eve::gpuagents::detail::isInFieldOfView()</a>, <a class="el" href="LaserBolt_8cpp_source.html#l00008">eve::stylize::pixelfx::laserBolt()</a>, <a class="el" href="Arcane_8h_source.html#l00094">eve::stylize::pixelfx::arcane::mote()</a>, <a class="el" href="Vec2_8cpp_source.html#l00009">eve::math::Vec2::normalize()</a>, <a class="el" href="Vec2_8cpp_source.html#l00066">eve::math::Vec3::normalize()</a>, <a class="el" href="math_2Math_8cpp_source.html#l00394">eve::math::Math::normalize2X()</a>, <a class="el" href="math_2Math_8cpp_source.html#l00398">eve::math::Math::normalize2Y()</a>, <a class="el" href="math_2Math_8cpp_source.html#l00402">eve::math::Math::normalize3X()</a>, <a class="el" href="math_2Math_8cpp_source.html#l00406">eve::math::Math::normalize3Y()</a>, <a class="el" href="math_2Math_8cpp_source.html#l00410">eve::math::Math::normalize3Z()</a>, <a class="el" href="AnimMath_8h_source.html#l00018">eve::animation::TransformTRS::normalizeRotation()</a>, <a class="el" href="AnalyticalVolLight_8cpp_source.html#l00127">eve::graphics::fog::BeerLightCache::rebuild()</a>, <a class="el" href="SurfaceCapture_8cpp_source.html#l00028">eve::gpuagents::SurfaceCapture::rebuildNormals()</a>, <a class="el" href="Guides_8cpp_source.html#l00221">eve::graphics::hair::GuideSimulator::reset()</a>, <a class="el" href="RenderSystem3D_8cpp_source.html#l00530">eve::graphics::Camera3D::screenToRay()</a>, <a class="el" href="UdpLink_8cpp_source.html#l00165">eve::network::UdpLink::send()</a>, <a class="el" href="ContactShadow_8cpp_source.html#l00126">eve::graphics::ContactShadow::setLightDirection()</a>, <a class="el" href="CloudField_8cpp_source.html#l00097">eve::procgen::CloudShadow::setSunDirection()</a>, <a class="el" href="Rig_8cpp_source.html#l00641">eve::stylize::pixelfx::rig::shortfall()</a>, <a class="el" href="MotionTypes_8cpp_source.html#l00209">eve::animation::slerpMotionQuat()</a>, <a class="el" href="AnimMath_8h_source.html#l00043">eve::animation::slerpQuat()</a>, <a class="el" href="Guides_8cpp_source.html#l00399">eve::graphics::hair::GuideSimulator::snapshot()</a>, <a class="el" href="Rig_8cpp_source.html#l00474">eve::stylize::pixelfx::rig::solve()</a>, <a class="el" href="stylize_2pixelfx_2Lightning_8h_source.html#l00199">eve::stylize::pixelfx::lightning::spark()</a>, <a class="el" href="Fire_8h_source.html#l00167">eve::stylize::pixelfx::fire::spark()</a>, <a class="el" href="Projectile_8h_source.html#l00013">eve::stylize::pixelfx::projectile::spark()</a>, <a class="el" href="ParallaxMap_8h_source.html#l00104">eve::graphics::ssdmScreenOffset()</a>, <a class="el" href="SnowField_8cpp_source.html#l00056">eve::weather::SnowField::stampFootprint()</a>, <a class="el" href="BirdSolver_8cpp_source.html#l00012">eve::gpuagents::BirdSolver::step()</a>, <a class="el" href="FishSolver_8cpp_source.html#l00009">eve::gpuagents::FishSolver::step()</a>, <a class="el" href="Rig_8cpp_source.html#l00722">eve::stylize::pixelfx::rig::Rasterizer::State::sweep()</a>, <a class="el" href="ArchSpaceTypes_8h_source.html#l00161">eve::archspace::toMeshArrays()</a>, <a class="el" href="SnowField_8cpp_source.html#l00189">eve::weather::SnowField::toNormalRGBA()</a>, <a class="el" href="AnimSkin_8cpp_source.html#l00287">eve::animation::AnimSkin::updateSkinnedNormals()</a>, <a class="el" href="HexMetrics_8h_source.html#l00255">eve::hexmap::HexMetrics::wallThicknessOffset()</a>, <a class="el" href="Rig_8cpp_source.html#l00822">eve::stylize::pixelfx::rig::Rasterizer::State::weapon()</a> , 以及 <a class="el" href="stylize_2pixelfx_2Lightning_8h_source.html#l00017">eve::stylize::pixelfx::lightning::zigzag()</a>.</p>
+
+</div>
+</div>
+<a id="a80d455e15ddc17ccfb9c284a947ac183" name="a80d455e15ddc17ccfb9c284a947ac183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80d455e15ddc17ccfb9c284a947ac183">&#9670;&#160;</a></span>life</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double life</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00071">71</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6b44ae492363cf1900f1409f9c2e7935" name="a6b44ae492363cf1900f1409f9c2e7935"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b44ae492363cf1900f1409f9c2e7935">&#9670;&#160;</a></span>lights</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Lights lights</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00087">87</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a639ac857fceb50a9cc69a8c138943b6e" name="a639ac857fceb50a9cc69a8c138943b6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a639ac857fceb50a9cc69a8c138943b6e">&#9670;&#160;</a></span>lit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lit = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00035">35</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="CritterBubble_8h_source.html#l00007">eve::stylize::pixelfx::critter::bubbleLook()</a>, <a class="el" href="PickupLoot_8h_source.html#l00008">eve::stylize::pixelfx::pickup::coin()</a>, <a class="el" href="Fov_8cpp_source.html#l00771">eve::map::Fov::Impl::computeRectangle()</a>, <a class="el" href="ShadowSimulation_8h_source.html#l00118">eve::stylize::pixelfx::shadow::Puffs::draw()</a>, <a class="el" href="IcePanes_8cpp_source.html#l00086">eve::stylize::pixelfx::ice::Panes::draw()</a>, <a class="el" href="NatureGeometry_8h_source.html#l00044">eve::stylize::pixelfx::nature::drawRock()</a>, <a class="el" href="GroundImpact_8h_source.html#l00118">eve::stylize::pixelfx::impact::dustRing()</a>, <a class="el" href="UrbanOutput_8cpp_source.html#l00278">eve::procgen::urban::generateUrbanMesh()</a>, <a class="el" href="MapFog_8cpp_source.html#l00363">eve::graphics::MapFog::makeCloudTexture()</a>, <a class="el" href="WaterSimulation_8h_source.html#l00163">eve::stylize::pixelfx::water::pebble()</a>, <a class="el" href="Network_8cpp_source.html#l00427">eve::network::Network::pump()</a>, <a class="el" href="RenderSystem3D_8cpp_source.html#l00842">eve::graphics::RenderSystem3D::render()</a> , 以及 <a class="el" href="Explosion_8h_source.html#l00303">eve::stylize::pixelfx::explosion::rock()</a>.</p>
+
+</div>
+</div>
+<a id="a76f11d9a0a47b94f72c2d0e77fb32240" name="a76f11d9a0a47b94f72c2d0e77fb32240"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76f11d9a0a47b94f72c2d0e77fb32240">&#9670;&#160;</a></span>n</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int n</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00034">34</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a92063cc475b6b01c4a12d8bc97755c6e" name="a92063cc475b6b01c4a12d8bc97755c6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92063cc475b6b01c4a12d8bc97755c6e">&#9670;&#160;</a></span>order</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;size_t&gt; order</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00091">91</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aa24205aa801c3be2aa601d73ce9906dc" name="aa24205aa801c3be2aa601d73ce9906dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa24205aa801c3be2aa601d73ce9906dc">&#9670;&#160;</a></span>outer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool outer = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00061">61</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="AvatarInstance_8cpp_source.html#l00296">eve::avatar::AvatarInstance::addEquipmentLayerOcclusion()</a>, <a class="el" href="CpuKernels_8cpp_source.html#l00428">eve::tensor::kernels::argmax()</a>, <a class="el" href="Impact_8h_source.html#l00014">eve::stylize::pixelfx::impact::brokenRing()</a>, <a class="el" href="OceanMesh_8cpp_source.html#l00006">eve::fluids::OceanMeshBuilder::build()</a>, <a class="el" href="CpuKernels_8cpp_source.html#l00336">eve::tensor::kernels::concat()</a>, <a class="el" href="PrimitiveDrawList_8cpp_source.html#l00282">eve::graphics::PrimitiveCanvas2D::drawPath()</a>, <a class="el" href="OnnxExecute_8cpp_source.html#l00212">eve::tensor::onnx_detail::execute()</a>, <a class="el" href="OnnxExecute_8cpp_source.html#l00487">eve::tensor::onnx_detail::executeIndex()</a>, <a class="el" href="OnnxMisc_8cpp_source.html#l00011">eve::tensor::onnx_detail::executeMisc()</a>, <a class="el" href="OnnxMisc_8cpp_source.html#l00445">eve::tensor::onnx_detail::executeNumeric()</a>, <a class="el" href="OnnxQuant_8cpp_source.html#l01013">eve::tensor::onnx_detail::executeShape()</a>, <a class="el" href="VrmMotion_8cpp_source.html#l00032">eve::avatar::VrmRuntime::gaze()</a>, <a class="el" href="KernelGenWgslReduction_8cpp_source.html#l00155">eve::tensor::wgsl_detail::genReduceOrArgmax()</a>, <a class="el" href="KernelGen_8cpp_source.html#l00653">eve::tensor::glsl_detail::genReduceOrArgmax()</a>, <a class="el" href="KernelGenWgslReduction_8cpp_source.html#l00009">eve::tensor::wgsl_detail::genSoftmax()</a>, <a class="el" href="KernelGen_8cpp_source.html#l00512">eve::tensor::glsl_detail::genSoftmax()</a>, <a class="el" href="RoadNetworkRecipes_8cpp_source.html#l00335">eve::procgen::road::RoadNetwork::makeRoundabout()</a>, <a class="el" href="CaveScallops_8cpp_source.html#l00064">eve::procgen::nearestCavePassageFrame()</a>, <a class="el" href="OnnxQuant_8cpp_source.html#l00525">eve::tensor::onnx_detail::parse()</a>, <a class="el" href="CpuKernels_8cpp_source.html#l00401">eve::tensor::kernels::reduceAxis()</a>, <a class="el" href="CpuKernels_8cpp_source.html#l00365">eve::tensor::kernels::sliceOp()</a> , 以及 <a class="el" href="CpuKernels_8cpp_source.html#l00163">eve::tensor::kernels::softmax()</a>.</p>
+
+</div>
+</div>
+<a id="ae021dba15b1afe99cc9608848ef17dab" name="ae021dba15b1afe99cc9608848ef17dab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae021dba15b1afe99cc9608848ef17dab">&#9670;&#160;</a></span>panes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ice::Panes panes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00088">88</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad106bb14db3f6052702ba7436619fb94" name="ad106bb14db3f6052702ba7436619fb94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad106bb14db3f6052702ba7436619fb94">&#9670;&#160;</a></span>ps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Particles ps</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00085">85</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ae4eabd3b66f289ec464128454470397d" name="ae4eabd3b66f289ec464128454470397d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4eabd3b66f289ec464128454470397d">&#9670;&#160;</a></span>pts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Point&gt; pts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00052">52</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a711d2370bad0aaeef35ce98b3f2a8c28" name="a711d2370bad0aaeef35ce98b3f2a8c28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a711d2370bad0aaeef35ce98b3f2a8c28">&#9670;&#160;</a></span>R</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Rng R</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00084">84</a> 行定义.</p>
+
+</div>
+</div>
+<a id="abdeeac40f462e4182a383314c683d89f" name="abdeeac40f462e4182a383314c683d89f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdeeac40f462e4182a383314c683d89f">&#9670;&#160;</a></span>reach</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; reach</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00089">89</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ad62e712560f6344b96d4c080a2ba9c92" name="ad62e712560f6344b96d4c080a2ba9c92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad62e712560f6344b96d4c080a2ba9c92">&#9670;&#160;</a></span>s</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double s</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00077">77</a> 行定义.</p>
+
+</div>
+</div>
+<a id="afc4201e3327a27220311b799ff2b9e55" name="afc4201e3327a27220311b799ff2b9e55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc4201e3327a27220311b799ff2b9e55">&#9670;&#160;</a></span>sealed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sealed = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00100">100</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="RoadBake_8cpp_source.html#l00729">eve::procgen::road::bakeRoadNetwork()</a> , 以及 <a class="el" href="Tactics_8cpp_source.html#l01118">eve::tactics::Tactics::snapshotJson()</a>.</p>
+
+</div>
+</div>
+<a id="a7a3a89c2bc797e681ec9d4867aa39a5f" name="a7a3a89c2bc797e681ec9d4867aa39a5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a3a89c2bc797e681ec9d4867aa39a5f">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t seed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00083">83</a> 行定义.</p>
+
+</div>
+</div>
+<a id="aba3c5d750d5dbd6e86c11ecaca62885e" name="aba3c5d750d5dbd6e86c11ecaca62885e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba3c5d750d5dbd6e86c11ecaca62885e">&#9670;&#160;</a></span>size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double size = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00073">73</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a940b8b618b7656708f1f0c7840f27c6f" name="a940b8b618b7656708f1f0c7840f27c6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a940b8b618b7656708f1f0c7840f27c6f">&#9670;&#160;</a></span>struck</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int struck = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00099">99</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a87accd1af8e0aff4b818d891374f7cec" name="a87accd1af8e0aff4b818d891374f7cec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87accd1af8e0aff4b818d891374f7cec">&#9670;&#160;</a></span>t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double t = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00097">97</a> 行定义.</p>
+
+</div>
+</div>
+<a id="af774268da63a656277ae54ccd33ce882" name="af774268da63a656277ae54ccd33ce882"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af774268da63a656277ae54ccd33ce882">&#9670;&#160;</a></span>tint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t tint</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00055">55</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a6c8c3f88b6942a49368d33acf7bd81bb" name="a6c8c3f88b6942a49368d33acf7bd81bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c8c3f88b6942a49368d33acf7bd81bb">&#9670;&#160;</a></span>va</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double va</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00077">77</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a2d31cc80a747457c212675a58c68b2b1" name="a2d31cc80a747457c212675a58c68b2b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d31cc80a747457c212675a58c68b2b1">&#9670;&#160;</a></span>vx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double vx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00071">71</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a42e75115788e629a258d041808d822a0" name="a42e75115788e629a258d041808d822a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42e75115788e629a258d041808d822a0">&#9670;&#160;</a></span>vy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double vy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00071">71</a> 行定义.</p>
+
+</div>
+</div>
+<a id="a8aec5562145c86aca40d583128ba2bea" name="a8aec5562145c86aca40d583128ba2bea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aec5562145c86aca40d583128ba2bea">&#9670;&#160;</a></span>white</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool white = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00100">100</a> 行定义.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="PickupLoot_8h_source.html#l00008">eve::stylize::pixelfx::pickup::coin()</a>, <a class="el" href="NatureGeometry_8h_source.html#l00044">eve::stylize::pixelfx::nature::drawRock()</a> , 以及 <a class="el" href="PickupLoot_8h_source.html#l00036">eve::stylize::pixelfx::pickup::gemlet()</a>.</p>
+
+</div>
+</div>
+<a id="af88b946fb90d5f08b5fb740c70e98c10" name="af88b946fb90d5f08b5fb740c70e98c10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af88b946fb90d5f08b5fb740c70e98c10">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00065">65</a> 行定义.</p>
+
+</div>
+</div>
+<a id="ab927965981178aa1fba979a37168db2a" name="ab927965981178aa1fba979a37168db2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab927965981178aa1fba979a37168db2a">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">在文件 <a class="el" href="Freeze_8cpp_source.html">Freeze.cpp</a> 第 <a class="el" href="Freeze_8cpp_source.html#l00065">65</a> 行定义.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

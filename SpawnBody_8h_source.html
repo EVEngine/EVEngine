@@ -1,0 +1,298 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/SpawnBody.h 源文件</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">SpawnBody.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="SpawnBody_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// eve-hot-path</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Native adaptation of pixelfx spawn/_lib.js bodyOf/rimOf, MIT.</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// Copyright (c) 2026 Patch; see LICENSE.txt and NOTICE.txt.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="Assert_8h.html">common/Assert.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="PixelFx_8h.html">stylize/PixelFx.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="modules_2stylize_2pixelfx_2Math_8h.html">stylize/pixelfx/Math.h</a>&quot;</span></div>
+<div class="foldopen" id="foldopen00009" data-start="{" data-end="}">
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html">    9</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html">eve::stylize::pixelfx::spawn</a> {</div>
+<div class="foldopen" id="foldopen00011" data-start="{" data-end="};">
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html">   11</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html">BodyPixel</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a91d1f54fe8f655c08e96a5b16115e7bf">   12</a></span>    <span class="keywordtype">double</span>   <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a91d1f54fe8f655c08e96a5b16115e7bf">x</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#abb73eb7f23576d442eb1e271087a1b49">y</a>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#af44c91d5af336b99478449d013c1cb4a">   13</a></span>    <span class="keywordtype">int</span>      <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#af44c91d5af336b99478449d013c1cb4a">mx</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#ab8633da6638003936a5c3533bc018b13">my</a>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a455184007305cfb62bf9aa3344dc8e6c">   14</a></span>    uint32_t <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a455184007305cfb62bf9aa3344dc8e6c">color</a>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a7ac65c7eb487f9ef091809ac83eb8ff5">   15</a></span>    <span class="keywordtype">bool</span>     <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a7ac65c7eb487f9ef091809ac83eb8ff5">edge</a>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html">   18</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html">RimPixel</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#afbc6fa2c7d1e71942989742a56dd235d">   19</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#afbc6fa2c7d1e71942989742a56dd235d">x</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#a29da74872552bf317dbda9edd1c21bc5">y</a>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#a3cc1fb51603b675f31862fe28c7e9dcc">   20</a></span>    <span class="keywordtype">int</span>    <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#a3cc1fb51603b675f31862fe28c7e9dcc">mx</a>, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#a6c09916b1bbb16d076ee3961060692cc">my</a>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="};">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html">   26</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html">Body</a> {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a7d059f33d1b5dc9ab6c7257f6e9f0e0a">   27</a></span>    <span class="keywordtype">int</span>                    <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a51e8becf2b9359ef4b870278b8e8bfa9">width</a> = 0, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a7d059f33d1b5dc9ab6c7257f6e9f0e0a">height</a> = 0;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a715aace322a89580a587bffaafdd104a">   28</a></span>    <span class="keywordtype">double</span>                 <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a715aace322a89580a587bffaafdd104a">x</a> = 0, <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a86888bee8b2ed54d1ffe79c276b3d363">y</a> = 0;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a538ebe2afd4cba16838f92952f9f86a1">   29</a></span>    std::vector&lt;BodyPixel&gt; <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a538ebe2afd4cba16838f92952f9f86a1">list</a>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a9aeac7c73f39916eb8676351b6833a92">   30</a></span>    std::vector&lt;int&gt;       <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a9aeac7c73f39916eb8676351b6833a92">cells</a>;</div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#ac247665deb894f2c705826258d418c50">   32</a></span>    [[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#ac247665deb894f2c705826258d418c50">isOccupied</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <span class="keywordtype">int</span> <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> &gt;= 0 &amp;&amp; <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> &gt;= 0 &amp;&amp; <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> &lt; <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a51e8becf2b9359ef4b870278b8e8bfa9">width</a> &amp;&amp; <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> &lt; <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a7d059f33d1b5dc9ab6c7257f6e9f0e0a">height</a> &amp;&amp; <a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a9aeac7c73f39916eb8676351b6833a92">cells</a>[size_t(<a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) * size_t(<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a51e8becf2b9359ef4b870278b8e8bfa9">width</a>) + size_t(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>)] &gt;= 0;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    }</div>
+</div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#aefa7f60fbc960da02da000fb12de7efe">   36</a></span>    [[nodiscard]] std::optional&lt;size_t&gt; <a class="code hl_function" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#aefa7f60fbc960da02da000fb12de7efe">cellIndex</a>(<span class="keywordtype">int</span> <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <span class="keywordtype">int</span> <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">if</span> (!<a class="code hl_function" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#ac247665deb894f2c705826258d418c50">isOccupied</a>(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>)) <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">return</span> size_t(<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a9aeac7c73f39916eb8676351b6833a92">cells</a>[<span class="keywordtype">size_t</span>(<a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) * <span class="keywordtype">size_t</span>(<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a51e8becf2b9359ef4b870278b8e8bfa9">width</a>) + <span class="keywordtype">size_t</span>(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>)]);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    }</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html#a18288882ca01373f06b5f5c48615100d">   44</a></span>[[nodiscard]] <span class="keyword">inline</span> <a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html">Body</a> <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html#a18288882ca01373f06b5f5c48615100d">bodyOf</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a>&amp; <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, std::span&lt;const uint32_t&gt; <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>) {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_define" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>((<a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.width &gt; 0 &amp;&amp; <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.height &gt; 0 &amp;&amp; <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>.size() &gt;= 3));</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html">Body</a>       <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>{<a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.<a class="code hl_variable" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a51e8becf2b9359ef4b870278b8e8bfa9">width</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.height, <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.x,</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                    <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.y,     {},           std::vector&lt;int&gt;(<span class="keywordtype">size_t</span>(<a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.width) * <span class="keywordtype">size_t</span>(<a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.height), -1)};</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">const</span> <span class="keyword">auto</span> <a class="code hl_variable" href="ArcaneMissiles_8cpp.html#aaa928c9a62449f7946da1e32f66c70d2">on</a> = [&amp;](<span class="keywordtype">int</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <span class="keywordtype">int</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> &gt;= 0 &amp;&amp; <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> &gt;= 0 &amp;&amp; <a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> &lt; <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.width &amp;&amp; <a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> &lt; <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.height &amp;&amp;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>               <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.mask[size_t(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) * size_t(<a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.width) + size_t(<a class="code hl_variable" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)] != 0;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    };</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> = 0; <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> &lt; <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.height; ++<a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> = 0; <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> &lt; <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.width; ++<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>) {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            <span class="keywordflow">if</span> (!<a class="code hl_variable" href="ArcaneMissiles_8cpp.html#aaa928c9a62449f7946da1e32f66c70d2">on</a>(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>)) <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keyword">const</span> <span class="keywordtype">size_t</span>   <a class="code hl_variable" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>  = size_t(<a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) * size_t(<a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.width) + size_t(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            <span class="keyword">const</span> uint32_t <a class="code hl_variable" href="Disintegrate_8cpp.html#a5cb59bc07e3f750bea48a3769c0f00bd">own</a> = <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.pixels[<a class="code hl_variable" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>];</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            <span class="keyword">const</span> <span class="keyword">auto</span>     <a class="code hl_variable" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a> =</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                size_t(std::max(1., std::min(<span class="keywordtype">double</span>(<a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>.size() - 2), <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">jsRound</a>(<span class="keywordtype">double</span>(<a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>.size() - 2) *</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                                                                           (.85 - (<span class="keywordtype">double</span>(<a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) / <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.height) * .5)))));</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a> = !<a class="code hl_variable" href="ArcaneMissiles_8cpp.html#aaa928c9a62449f7946da1e32f66c70d2">on</a>(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> - 1, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) || !<a class="code hl_variable" href="ArcaneMissiles_8cpp.html#aaa928c9a62449f7946da1e32f66c70d2">on</a>(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> + 1, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) || !<a class="code hl_variable" href="ArcaneMissiles_8cpp.html#aaa928c9a62449f7946da1e32f66c70d2">on</a>(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> - 1) || !<a class="code hl_variable" href="ArcaneMissiles_8cpp.html#aaa928c9a62449f7946da1e32f66c70d2">on</a>(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> + 1);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.cells[<a class="code hl_variable" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>]  = int(<a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.list.size());</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.list.push_back({<a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.x + <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.y + <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>, <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>, <a class="code hl_variable" href="Disintegrate_8cpp.html#a5cb59bc07e3f750bea48a3769c0f00bd">own</a> ? <a class="code hl_variable" href="Disintegrate_8cpp.html#a5cb59bc07e3f750bea48a3769c0f00bd">own</a> : <a class="code hl_variable" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>[<a class="code hl_variable" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a>], <a class="code hl_variable" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>});</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>}</div>
+</div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html#a4adca673ff346b06c8b0885ea70b7525">   69</a></span>[[nodiscard]] <span class="keyword">inline</span> std::vector&lt;RimPixel&gt; <a class="code hl_function" href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html#a4adca673ff346b06c8b0885ea70b7525">rimOf</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html">Body</a>&amp; <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>) {</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    std::vector&lt;RimPixel&gt; <a class="code hl_variable" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> = -1; <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> &lt;= <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.height; ++<a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>)</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> = -1; <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> &lt;= <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.width; ++<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keywordflow">if</span> (!<a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.isOccupied(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) &amp;&amp; (<a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.isOccupied(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> - 1, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) || <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.isOccupied(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a> + 1, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>) ||</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                                             <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.isOccupied(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> - 1) || <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.isOccupied(<a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a> + 1)))</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                <a class="code hl_variable" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>.push_back({<a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.x + <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.y + <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>, <a class="code hl_variable" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="code hl_variable" href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a>});</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>}  <span class="comment">// namespace eve::stylize::pixelfx::spawn</span></div>
+</div>
+<div class="ttc" id="aAcidSplash_8cpp_html_aeffd5d57b13164bf87c3d4ea857e6bef"><div class="ttname"><a href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a></div><div class="ttdeci">const std::vector&lt; uint32_t &gt; C</div><div class="ttdef"><b>Definition</b> <a href="AcidSplash_8cpp_source.html#l00039">AcidSplash.cpp:39</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_ab927965981178aa1fba979a37168db2a"><div class="ttname"><a href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aActionGuidePack_8cpp_html_af88b946fb90d5f08b5fb740c70e98c10"><div class="ttname"><a href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="ActionGuidePack_8cpp_source.html#l00377">ActionGuidePack.cpp:377</a></div></div>
+<div class="ttc" id="aArcaneMissiles_8cpp_html_aaa928c9a62449f7946da1e32f66c70d2"><div class="ttname"><a href="ArcaneMissiles_8cpp.html#aaa928c9a62449f7946da1e32f66c70d2">on</a></div><div class="ttdeci">bool on</div><div class="ttdef"><b>Definition</b> <a href="ArcaneMissiles_8cpp_source.html#l00013">ArcaneMissiles.cpp:13</a></div></div>
+<div class="ttc" id="aAssert_8h_html"><div class="ttname"><a href="Assert_8h.html">Assert.h</a></div><div class="ttdoc">EVEngine assertion entry point, backed by zeroerr.</div></div>
+<div class="ttc" id="aAssert_8h_html_a0ad3d396c22796bba9b1656ce191b860"><div class="ttname"><a href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a></div><div class="ttdeci">#define EV_ASSERT(cond,...)</div><div class="ttdoc">Assert an internal engine invariant (state that must always hold).</div><div class="ttdef"><b>Definition</b> <a href="Assert_8h_source.html#l00037">Assert.h:37</a></div></div>
+<div class="ttc" id="aBleeding_8cpp_html_abf52ae79935a94d7d84708dec73c0013"><div class="ttname"><a href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a></div><div class="ttdeci">int mx</div><div class="ttdef"><b>Definition</b> <a href="Bleeding_8cpp_source.html#l00011">Bleeding.cpp:11</a></div></div>
+<div class="ttc" id="aBlinkIn_8cpp_html_a63a25d286ed005bef742021f1f69efb1"><div class="ttname"><a href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a></div><div class="ttdeci">const PixelFxActor actor</div><div class="ttdef"><b>Definition</b> <a href="BlinkIn_8cpp_source.html#l00026">BlinkIn.cpp:26</a></div></div>
+<div class="ttc" id="aBlinkIn_8cpp_html_a96e853d304bfa71a2c32f0ab9bde5ec3"><div class="ttname"><a href="BlinkIn_8cpp.html#a96e853d304bfa71a2c32f0ab9bde5ec3">my</a></div><div class="ttdeci">const double my</div><div class="ttdef"><b>Definition</b> <a href="BlinkIn_8cpp_source.html#l00028">BlinkIn.cpp:28</a></div></div>
+<div class="ttc" id="aBulletImpact_8cpp_html_ad6685ff98a121da79ebbea413e3b5b71"><div class="ttname"><a href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a></div><div class="ttdeci">std::vector&lt; Rim &gt; rim</div><div class="ttdef"><b>Definition</b> <a href="BulletImpact_8cpp_source.html#l00020">BulletImpact.cpp:20</a></div></div>
+<div class="ttc" id="aDisintegrate_8cpp_html_a5cb59bc07e3f750bea48a3769c0f00bd"><div class="ttname"><a href="Disintegrate_8cpp.html#a5cb59bc07e3f750bea48a3769c0f00bd">own</a></div><div class="ttdeci">bool own</div><div class="ttdef"><b>Definition</b> <a href="Disintegrate_8cpp_source.html#l00020">Disintegrate.cpp:20</a></div></div>
+<div class="ttc" id="aFlamePillar_8cpp_html_a754748a316e03414b75446a19e031fdd"><div class="ttname"><a href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a></div><div class="ttdeci">uint32_t shade</div><div class="ttdef"><b>Definition</b> <a href="FlamePillar_8cpp_source.html#l00012">FlamePillar.cpp:12</a></div></div>
+<div class="ttc" id="aPixelFx_8h_html"><div class="ttname"><a href="PixelFx_8h.html">PixelFx.h</a></div></div>
+<div class="ttc" id="aProjectIndexGraph_8cpp_html_a22ffc871c8cdced782372446356096a5"><div class="ttname"><a href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a></div><div class="ttdeci">std::string body</div><div class="ttdef"><b>Definition</b> <a href="ProjectIndexGraph_8cpp_source.html#l00017">ProjectIndexGraph.cpp:17</a></div></div>
+<div class="ttc" id="aRoadBakeFacilityLinks_8cpp_html_adda0ba751e9c4d6c1129871ea6259f54"><div class="ttname"><a href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a></div><div class="ttdeci">const RoadEdge * edge</div><div class="ttdef"><b>Definition</b> <a href="RoadBakeFacilityLinks_8cpp_source.html#l00013">RoadBakeFacilityLinks.cpp:13</a></div></div>
+<div class="ttc" id="aUnityVegetationPreset_8cpp_html_af1f11291c39b6010d450a6cc8b755b99"><div class="ttname"><a href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a></div><div class="ttdeci">std::size_t at</div><div class="ttdef"><b>Definition</b> <a href="UnityVegetationPreset_8cpp_source.html#l00032">UnityVegetationPreset.cpp:32</a></div></div>
+<div class="ttc" id="amodules_2stylize_2pixelfx_2Math_8h_html"><div class="ttname"><a href="modules_2stylize_2pixelfx_2Math_8h.html">Math.h</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1spawn_html"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html">eve::stylize::pixelfx::spawn</a></div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00009">SpawnBody.h:9</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1spawn_html_a18288882ca01373f06b5f5c48615100d"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html#a18288882ca01373f06b5f5c48615100d">eve::stylize::pixelfx::spawn::bodyOf</a></div><div class="ttdeci">Body bodyOf(const PixelFxActor &amp;actor, std::span&lt; const uint32_t &gt; C)</div><div class="ttdoc">Prepare source bodyOf from a validated owning actor snapshot and normalized color ramp.</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00044">SpawnBody.h:44</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_1_1spawn_html_a4adca673ff346b06c8b0885ea70b7525"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html#a4adca673ff346b06c8b0885ea70b7525">eve::stylize::pixelfx::spawn::rimOf</a></div><div class="ttdeci">std::vector&lt; RimPixel &gt; rimOf(const Body &amp;body)</div><div class="ttdoc">Prepare source rimOf cells immediately outside the four-neighbor silhouette.</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00069">SpawnBody.h:69</a></div></div>
+<div class="ttc" id="anamespaceeve_1_1stylize_1_1pixelfx_html_aeb749146a49f40f57c3a66f774892836"><div class="ttname"><a href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound</a></div><div class="ttdeci">double jsRound(double x)</div><div class="ttdef"><b>Definition</b> <a href="modules_2stylize_2pixelfx_2Math_8h_source.html#l00042">Math.h:42</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1PixelFxActor_html"><div class="ttname"><a href="structeve_1_1stylize_1_1PixelFxActor.html">eve::stylize::PixelFxActor</a></div><div class="ttdoc">Owning local-space actor snapshot; no engine object, image or VM references are retained.</div><div class="ttdef"><b>Definition</b> <a href="PixelFx_8h_source.html#l00383">PixelFx.h:383</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html">eve::stylize::pixelfx::spawn::BodyPixel</a></div><div class="ttdoc">One source body pixel with owning local position, mask coordinates and source/fallback color.</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00011">SpawnBody.h:11</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel_html_a455184007305cfb62bf9aa3344dc8e6c"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a455184007305cfb62bf9aa3344dc8e6c">eve::stylize::pixelfx::spawn::BodyPixel::color</a></div><div class="ttdeci">uint32_t color</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00014">SpawnBody.h:14</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel_html_a7ac65c7eb487f9ef091809ac83eb8ff5"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a7ac65c7eb487f9ef091809ac83eb8ff5">eve::stylize::pixelfx::spawn::BodyPixel::edge</a></div><div class="ttdeci">bool edge</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00015">SpawnBody.h:15</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel_html_a91d1f54fe8f655c08e96a5b16115e7bf"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#a91d1f54fe8f655c08e96a5b16115e7bf">eve::stylize::pixelfx::spawn::BodyPixel::x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00012">SpawnBody.h:12</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel_html_ab8633da6638003936a5c3533bc018b13"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#ab8633da6638003936a5c3533bc018b13">eve::stylize::pixelfx::spawn::BodyPixel::my</a></div><div class="ttdeci">int my</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00013">SpawnBody.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel_html_abb73eb7f23576d442eb1e271087a1b49"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#abb73eb7f23576d442eb1e271087a1b49">eve::stylize::pixelfx::spawn::BodyPixel::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00012">SpawnBody.h:12</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel_html_af44c91d5af336b99478449d013c1cb4a"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1BodyPixel.html#af44c91d5af336b99478449d013c1cb4a">eve::stylize::pixelfx::spawn::BodyPixel::mx</a></div><div class="ttdeci">int mx</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00013">SpawnBody.h:13</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html">eve::stylize::pixelfx::spawn::Body</a></div><div class="ttdoc">Owning prepared body geometry; per-effect mutable peel/burn state belongs to its kernel.</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00026">SpawnBody.h:26</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html_a51e8becf2b9359ef4b870278b8e8bfa9"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a51e8becf2b9359ef4b870278b8e8bfa9">eve::stylize::pixelfx::spawn::Body::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00027">SpawnBody.h:27</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html_a538ebe2afd4cba16838f92952f9f86a1"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a538ebe2afd4cba16838f92952f9f86a1">eve::stylize::pixelfx::spawn::Body::list</a></div><div class="ttdeci">std::vector&lt; BodyPixel &gt; list</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00029">SpawnBody.h:29</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html_a715aace322a89580a587bffaafdd104a"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a715aace322a89580a587bffaafdd104a">eve::stylize::pixelfx::spawn::Body::x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00028">SpawnBody.h:28</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html_a7d059f33d1b5dc9ab6c7257f6e9f0e0a"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a7d059f33d1b5dc9ab6c7257f6e9f0e0a">eve::stylize::pixelfx::spawn::Body::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00027">SpawnBody.h:27</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html_a86888bee8b2ed54d1ffe79c276b3d363"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a86888bee8b2ed54d1ffe79c276b3d363">eve::stylize::pixelfx::spawn::Body::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00028">SpawnBody.h:28</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html_a9aeac7c73f39916eb8676351b6833a92"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#a9aeac7c73f39916eb8676351b6833a92">eve::stylize::pixelfx::spawn::Body::cells</a></div><div class="ttdeci">std::vector&lt; int &gt; cells</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00030">SpawnBody.h:30</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html_ac247665deb894f2c705826258d418c50"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#ac247665deb894f2c705826258d418c50">eve::stylize::pixelfx::spawn::Body::isOccupied</a></div><div class="ttdeci">bool isOccupied(int mx, int my) const</div><div class="ttdoc">Query occupied mask coordinates; gone/peel state does not change occupancy.</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00032">SpawnBody.h:32</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body_html_aefa7f60fbc960da02da000fb12de7efe"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1Body.html#aefa7f60fbc960da02da000fb12de7efe">eve::stylize::pixelfx::spawn::Body::cellIndex</a></div><div class="ttdeci">std::optional&lt; size_t &gt; cellIndex(int mx, int my) const</div><div class="ttdoc">Query the stable list index of an occupied cell, or explicit absence outside the silhouette.</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00036">SpawnBody.h:36</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel_html"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html">eve::stylize::pixelfx::spawn::RimPixel</a></div><div class="ttdoc">One four-neighbor outside cell, in source row-major order.</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00018">SpawnBody.h:18</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel_html_a29da74872552bf317dbda9edd1c21bc5"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#a29da74872552bf317dbda9edd1c21bc5">eve::stylize::pixelfx::spawn::RimPixel::y</a></div><div class="ttdeci">double y</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00019">SpawnBody.h:19</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel_html_a3cc1fb51603b675f31862fe28c7e9dcc"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#a3cc1fb51603b675f31862fe28c7e9dcc">eve::stylize::pixelfx::spawn::RimPixel::mx</a></div><div class="ttdeci">int mx</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00020">SpawnBody.h:20</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel_html_a6c09916b1bbb16d076ee3961060692cc"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#a6c09916b1bbb16d076ee3961060692cc">eve::stylize::pixelfx::spawn::RimPixel::my</a></div><div class="ttdeci">int my</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00020">SpawnBody.h:20</a></div></div>
+<div class="ttc" id="astructeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel_html_afbc6fa2c7d1e71942989742a56dd235d"><div class="ttname"><a href="structeve_1_1stylize_1_1pixelfx_1_1spawn_1_1RimPixel.html#afbc6fa2c7d1e71942989742a56dd235d">eve::stylize::pixelfx::spawn::RimPixel::x</a></div><div class="ttdeci">double x</div><div class="ttdef"><b>Definition</b> <a href="SpawnBody_8h_source.html#l00019">SpawnBody.h:19</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

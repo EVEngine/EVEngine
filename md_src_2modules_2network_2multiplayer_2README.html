@@ -1,0 +1,196 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+  The EV_SIDEBAR placeholder comment inside the <nav> element below is
+  replaced with the generated navigation (do NOT repeat that placeholder text
+  in other comments).
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 房主 P2P 联机</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<a href="usr_guide_en.html">English user guide</a>
+<a href="dev_guide_en.html">English developer guide</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note">由 Doxygen 生成 · 在线版：<a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">房主 P2P 联机</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><code>PeerRoom</code> 是网络模块内的房间协议，<code>UdpRoom</code> 用现有 <code>NetHost</code> / <code>UdpLink</code> 接入真实 UDP。脚本入口是 <code>eve.PeerRoom()</code>。目录由 <code>network</code> 的递归源码扫描编译， 不注册第二个模块，也不引入独立 boot list。</p>
+<p>支持 2–16 人（包括房主），加入、准备、开局、可靠有序消息广播、离开和房主断线。 房主本身也是玩家，其他玩家通过房主交换消息。房间满员或已经开局会明确拒绝加入。 这是可直连的房主拓扑，不包含全连接 mesh、NAT 穿透、中继、匹配、房主迁移或自动重连。 地址身份来自传输层，不是账号认证；UDP 层不提供加密。</p>
+<h1>module-interface: network.multiplayer</h1>
+<ul>
+<li>**权威 owner**：房主 <code>PeerRoom</code> 独占成员列表、准备状态和开局决定；客户端持有只读投影。 游戏拥有世界状态、实体和输入验证；本模块不复制 ECS，也不建立统一玩家实体根。</li>
+<li>**能力输入/输出**：无新增 capability。<code>UdpRoom</code> 显式借用已有 <code>Network&amp;</code>，没有可选 provider 或静默 fallback。会话协议与传输通过 owning <code>RoomPacket</code> 组合，1:1 显式调用，无热路径查找。</li>
+<li>**数据/Link 面**：<code>PlayerId{room,value}</code> 是跨进程逻辑身份，不是 ECS 或内存句柄。 房间 nonce 和加入 nonce 由调用者的命名 RNG 流提供，必须非零且跨会话唯一。 成员编号单调分配且不复用；<code>PeerId</code> 是传输分配的连接身份，调用者不得在同一房间复用。</li>
+<li>**事件面**：有界 owning <code>RoomEvent</code> 队列，单消费者轮询，无外部回调；成员变化发布完整名单。 <code>Message</code> 附发送者、模拟 tick 和原始二进制 payload。房主检查发送者与连接一致后再转发。 游戏必须自行验证输入内容、权限和 tick 窗口；收到消息不等于批准游戏操作。</li>
+<li>**脚本面**：<code><a class="el" href="PeerRoomBindings_8cpp.html">PeerRoomBindings.cpp</a></code> 注册 <code>eve.PeerRoom</code>。可失败操作使用公共 <code>script::projectResult</code>，不使用 bool/lastError。uint64 身份和接收 tick 投影为十进制字符串， 避免 Squirrel 有符号整数截断；脚本提交 nonce/tick 限定为正数/非负 int64。</li>
+<li>**工具协议面**：无新增 MCP 工具。wire schema 是 <code>EVMP</code> v1，使用 little-endian： magic(4)、version(u8)、opcode(u8)、room(u64)、nonce(u64)、player(u32)、tick(u64)、 payloadSize(u32)、payload。固定头 38 字节。未知版本/类型、尾随字节、非法名单均拒绝。 v1 不做跨版本迁移；新版本只能通过新握手建立新房间。</li>
+<li>**成本/热路径**：<code><a class="el" href="PeerRoom_8cpp.html">PeerRoom.cpp</a></code>、<code><a class="el" href="UdpRoom_8cpp.html">UdpRoom.cpp</a></code> 标记 <code>eve-hot-path</code>。 单条游戏消息最多 4096 字节；输入/输出事件各 256 项；适配器输入 256 项； 每条可靠 UDP 链路最多提交 64 条未确认消息。房间队列满返回 Conflict，且不部分修改状态。 适配器溢出明确 Failed，需关闭并重建，不能静默丢失后继续游戏。</li>
+<li>**生命周期/时间**：所有调用在 Network owner 线程，无锁内脚本调用。 先销毁 UdpRoom，再销毁 Network；Pimpl 按 link→socket 顺序释放。 UdpLink 析构按实例身份注销注册，旧实例不能注销同 socket 上的新实例。 房主失联关闭客户端；没有选主。销毁不隐式提交离开操作；显式 close 后继续 pump， 直到 pendingSends 为零或调用者的截止时间到达。零表示传输工作排空，不保证对端游戏已处理。 房间不读取 wall clock，tick 原样转发；底层 UDP 重传/心跳使用已有 Network 时钟。 相同 nonce 和相同有序输入产生 bit-exact 协议输出，实际网络到达顺序不保证确定性。</li>
+<li>**恢复/热重载**：没有持久化或中途恢复接口。结束旧房间并生成新 nonce 后重新握手； 不保留跨重载引用或借用 payload。旧房间数据不允许进入新房间。</li>
+<li>**裁剪/依赖**：属于现有 L1 <code>network</code>，复用其 common/data/platform_event/Poco 依赖； 不依赖 scene、graphics、physics 或具体玩法模块。本改动不宣称已验证 L2/L3/L4 裁剪。</li>
+</ul>
+<h1>接入</h1>
+<p>C++ 在 Network 生命周期内构造 <code>UdpRoom <a class="el" href="PeerRoom_8cpp.html#adbb6ddbc5abb2b3c7b9da46d86e0f418">room(network)</a></code>，调用 <code><a class="el" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host(port, nonce, capacity)</a></code> 或 <code>join(address, port, nonce)</code>，检查每个 Result。每个网络帧调用 <code>pump()</code> 并排空 <code><a class="el" href="PeerRoom_8cpp.html#adbb6ddbc5abb2b3c7b9da46d86e0f418">room()</a>.pollEvent()</code>；在 lobby 调用 <code>setReady</code>，所有人准备后由房主调用 <code>start</code>。 playing 状态可 <code>send(tick, bytes)</code>，广播会回送给原发送者以便所有玩家走相同处理路径。</p>
+<p>脚本示例及事件格式见 网络手册。</p>
+<h1>验证入口</h1>
+<ul>
+<li><code>test/unit/network/multiplayer_tests.cpp</code>：三人组合、身份伪造、截断/旧协议、 nonce 关联、容量拒绝、准备开局、广播、断线、关闭、队列背压。</li>
+<li><code>test/integration/network/network_udp_lifetime_tests.cpp</code>：真实 loopback UDP 三人路径， 以及 link 销毁后继续 pump 的生命周期回归。</li>
+<li><code>make check</code>；<code>make build/win32-debug</code>；按需 <code>make test/win32-debug DOMAIN=network</code>。 不在本机运行全引擎测试套件。 </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>
