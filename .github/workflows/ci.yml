@@ -483,6 +483,10 @@ jobs:
         shell: pwsh
         run: choco install make ninja -y --no-progress
 
+      - name: Install Android OpenSSL POSIX tools
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-android-openssl
+
       - name: Seed verified compilation cache tool
         timeout-minutes: 10
         run: python .github/scripts/seed-sccache.py
