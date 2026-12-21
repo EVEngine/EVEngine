@@ -866,8 +866,8 @@ jobs:
 
       - name: Build linux debug
         # PR compilation caches are read-only. Keep the budget for a full engine
-        # rebuild; dependency libraries are downloaded from their own release.
-        timeout-minutes: 60
+        # and test rebuild, including the final graphics test executable link.
+        timeout-minutes: 75
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
