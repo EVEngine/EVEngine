@@ -118,6 +118,18 @@ via `eve_agent_session_start` (`taskKind` / `profile`; default `verify` /
 | `EVE_MCP_GAME` | `.` | Game directory argument for `eve run` |
 | `EVE_MCP_EVE_ARGS` | empty | Extra args inserted before the game path |
 | `EVE_MCP_SPAWN_WAIT_MS` | `60000` | How long to wait for MCP after spawn |
+| `EVE_MCP_SIDECAR` | unset | Optional stdio MCP executable whose tools are merged into the bridge |
+| `EVE_MCP_SIDECAR_ARGS` | empty | Sidecar arguments: a JSON array of strings, or a whitespace-separated list |
+
+`EVE_MCP_SIDECAR` speaks the same newline-delimited JSON-RPC as the engine. The
+TCP session stays a transparent bridge. `tools/list` appends sidecar tools whose
+names do not collide with engine tools, and `tools/call` for those names is
+answered by the sidecar. Calls made before that `tools/list` result are forwarded
+to the engine.
+
+Sidecar tools are not covered by the engine filters. If `EVE_MCP_TOOLSET`,
+`EVE_MCP_READONLY`, `EVE_MCP_EXCLUDE`, or `EVE_MCP_PROFILE` is set, the sidecar
+is not started. Arguments that contain spaces need the JSON-array form.
 
 ## Headless host (`eve mcp`)
 

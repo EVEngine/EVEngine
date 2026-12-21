@@ -26,6 +26,9 @@
  * Env filters forwarded to the engine process when auto-starting:
  *   EVE_MCP_TOOLSET, EVE_MCP_READONLY, EVE_MCP_EXCLUDE, EVE_MCP_PROFILE
  *
+ * Optional stdio sidecar (EVE_MCP_SIDECAR, EVE_MCP_SIDECAR_ARGS) merges its
+ * tools into tools/list. Any engine tool filter disables the sidecar.
+ *
  * CLI: --profile=verify.play (or --profile verify.play) sets EVE_MCP_PROFILE
  * and, when EVE_MCP_TOOLSET is unset, the matching tag list.
  */
@@ -177,7 +180,108 @@ function startEngine() {
   });
 }
 
+function parseSidecarArgs(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return [];
+  if (text.startsWith('[')) {
+    const parsed = JSON.parse(text);
+    if (!Array.isArray(parsed) || parsed.some((item) => typeof item !== 'string')) {
+      throw new Error('EVE_MCP_SIDECAR_ARGS must be a JSON array of strings');
+    }
+    return parsed;
+  }
+  return text.split(/\s+/).filter(Boolean);
+}
+
+function toolFiltersActive() {
+  return ['READONLY', 'EXCLUDE', 'PROFILE', 'TOOLSET'].some((key) => process.env['EVE_MCP_' + key]);
+}
+
+// Optional local MCP server. The TCP path stays a transparent bridge.
+// Sidecar tools are outside the engine filters, so any filter skips the sidecar
+// instead of publishing an unfiltered helper next to a filtered session.
+let sidecar = null;
+async function startSidecar() {
+  const bin = process.env.EVE_MCP_SIDECAR;
+  if (!bin) return null;
+  if (toolFiltersActive()) {
+    log('eve-mcp: sidecar disabled by tool filters');
+    return null;
+  }
+  let args;
+  try {
+    args = parseSidecarArgs(process.env.EVE_MCP_SIDECAR_ARGS);
+  } catch (err) {
+    log('eve-mcp: sidecar unavailable:', err.message);
+    return null;
+  }
+  const proc = spawn(bin, args, { windowsHide: true, stdio: ['pipe', 'pipe', 'inherit'] });
+  const pending = new Map();
+  let next = 0;
+  let stopped = false;
+  function fail(err) {
+    stopped = true;
+    for (const waiter of pending.values()) waiter.reject(err);
+    pending.clear();
+  }
+  proc.on('error', fail);
+  proc.stdin.on('error', fail);
+  proc.on('exit', () => fail(new Error('sidecar process exited')));
+  readline.createInterface({ input: proc.stdout }).on('line', (line) => {
+    try {
+      const response = JSON.parse(line);
+      const waiter = pending.get(response.id);
+      if (!waiter) return;
+      pending.delete(response.id);
+      if (response.error) waiter.reject(new Error(response.error.message || 'sidecar error'));
+      else waiter.resolve(response.result);
+    } catch (err) {
+      fail(err);
+    }
+  });
+  function request(method, params) {
+    if (stopped) return Promise.reject(new Error('sidecar unavailable'));
+    return new Promise((resolve, reject) => {
+      const id = ++next;
+      pending.set(id, { resolve, reject });
+      proc.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
+    });
+  }
+  const startupTimer = setTimeout(() => fail(new Error('sidecar handshake timed out')), 10000);
+  try {
+    await request('initialize', {
+      protocolVersion: '2025-06-18',
+      capabilities: {},
+      clientInfo: { name: 'eve-mcp', version: '1' },
+    });
+    proc.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
+    const tools = [];
+    const seen = new Set();
+    let cursor;
+    for (let page = 0; page < 8; ++page) {
+      const result = await request('tools/list', cursor ? { cursor } : {});
+      for (const tool of result?.tools || []) {
+        if (!tool || !tool.name || seen.has(tool.name)) continue;
+        seen.add(tool.name);
+        tools.push(tool);
+      }
+      if (!result?.nextCursor) break;
+      cursor = result.nextCursor;
+      if (page === 7) throw new Error('sidecar tools/list did not finish');
+    }
+    if (!tools.length) throw new Error('sidecar exposes no tools');
+    return { tools, exposed: new Set(), proc, request };
+  } catch (err) {
+    proc.kill();
+    log('eve-mcp: sidecar unavailable:', err.message);
+    return null;
+  } finally {
+    clearTimeout(startupTimer);
+  }
+}
+
 function bridge(sock) {
+  const pendingLists = new Set();
   let engineBuf = '';
   sock.on('data', (chunk) => {
     engineBuf += chunk;
@@ -186,6 +290,26 @@ function bridge(sock) {
       const line = engineBuf.slice(0, nl);
       engineBuf = engineBuf.slice(nl + 1);
       if (!line.trim()) continue;
+      if (sidecar && pendingLists.size) {
+        try {
+          const msg = JSON.parse(line);
+          if (pendingLists.has(msg.id)) {
+            pendingLists.delete(msg.id);
+            if (Array.isArray(msg.result?.tools) && !msg.result.nextCursor) {
+              const present = new Set(msg.result.tools.map((tool) => tool && tool.name));
+              const extra = sidecar.tools.filter((tool) => !present.has(tool.name));
+              sidecar.exposed = new Set(extra.map((tool) => tool.name));
+              if (extra.length) {
+                msg.result.tools.push(...extra);
+                process.stdout.write(JSON.stringify(msg) + '\n');
+                continue;
+              }
+            }
+          }
+        } catch {
+          /* Pass through engine diagnostics unchanged. */
+        }
+      }
       process.stdout.write(line + '\n');
     }
   });
@@ -198,21 +322,52 @@ function bridge(sock) {
   const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
   rl.on('line', (line) => {
     if (!line.trim()) return;
+    if (sidecar) {
+      let msg;
+      try {
+        msg = JSON.parse(line);
+      } catch {
+        /* Engine handles invalid requests. */
+      }
+      if (msg?.jsonrpc === '2.0' && msg.id !== undefined) {
+        if (msg.method === 'tools/list') pendingLists.add(msg.id);
+        if (msg.method === 'tools/call' && sidecar.exposed.has(msg.params?.name)) {
+          const respond = (result) =>
+            process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, result }) + '\n');
+          sidecar
+            .request(msg.method, msg.params)
+            .then(respond, (err) => respond({ isError: true, content: [{ type: 'text', text: err.message }] }));
+          return;
+        }
+      }
+    }
     sock.write(line + '\n');
   });
   rl.on('close', () => {
-    sock.end();
-    shutdown(0);
+    if (sidecar) {
+      sock.end(() => shutdown(0));
+      setTimeout(() => shutdown(0), 1000).unref();
+    } else {
+      sock.end();
+      shutdown(0);
+    }
   });
 
   const profileNote = process.env.EVE_MCP_PROFILE ? ` profile=${process.env.EVE_MCP_PROFILE}` : '';
-  log(`eve-mcp: bridged stdio ↔ ${HOST}:${PORT}` + (child ? ' (auto-started)' : '') + profileNote);
+  const sidecarNote = sidecar ? ` sidecar=${sidecar.tools.map((tool) => tool.name).join(',')}` : '';
+  log(`eve-mcp: bridged stdio ↔ ${HOST}:${PORT}` + (child ? ' (auto-started)' : '') + profileNote + sidecarNote);
 }
 
 function shutdown(code) {
   if (shuttingDown) return;
   shuttingDown = true;
   stopChild();
+  if (sidecar && sidecar.proc.exitCode === null && sidecar.proc.signalCode === null) {
+    sidecar.proc.once('exit', () => process.exit(code));
+    sidecar.proc.stdin.end();
+    setTimeout(() => sidecar.proc.kill(), 5000).unref();
+    return;
+  }
   process.exit(code);
 }
 
@@ -253,6 +408,7 @@ async function main() {
     }
   }
 
+  sidecar = await startSidecar();
   bridge(sock);
 }
 

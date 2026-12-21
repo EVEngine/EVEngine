@@ -639,6 +639,7 @@ Agent 上下文塞满 130+ schema 会伤命中率。引擎在 `tools/list` 与 `
 `tools/eve-mcp/server.js` 仍是 stdio↔TCP 转发器；另支持：
 
 - `EVE_MCP_AUTO_START=1`：端口未开时自动 `spawn(EVE_MCP_EVE_BIN run --debug --mcp-port=… EVE_MCP_GAME)`
+- `EVE_MCP_SIDECAR`：可选的 stdio MCP 程序。`tools/list` 追加不与引擎重名的工具，对应的 `tools/call` 由该程序回答。`EVE_MCP_TOOLSET` / `READONLY` / `EXCLUDE` / `PROFILE` 任一非空时不启动，避免未过滤的工具绕过引擎工具面
 - 断开 / SIGTERM 时结束子进程
 
 详见 [`tools/eve-mcp/README.md`](../../tools/eve-mcp/README.md)。
