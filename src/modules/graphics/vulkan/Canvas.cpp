@@ -80,6 +80,7 @@ OffscreenCanvas::~OffscreenCanvas() {
 bool OffscreenCanvas::takePendingClear() {
     bool v = hasPendingClear;
     hasPendingClear = false;
+    clearColor.reset();
     return v;
 }
 
@@ -113,8 +114,10 @@ std::vector<uint8_t> OffscreenCanvas::readColorPixels() {
     vkb::executeImmediately(device.instance, owner->getUploadPool(), device.getQueue(vkb::QueueType::graphics),
                             [&](vk::CommandBuffer cb) {
                                 // An inactive target can be cleared without submitting another target's draw queue.
-                                if (hasPendingClear)
-                                    color.clear(cb, {clearColor.r, clearColor.g, clearColor.b, clearColor.a});
+                                if (hasPendingClear) {
+                                    const Color pending = pendingClearColor();
+                                    color.clear(cb, {pending.r, pending.g, pending.b, pending.a});
+                                }
                                 color.setLayout(cb, vk::ImageLayout::eTransferSrcOptimal);
                                 vk::BufferImageCopy region{};
                                 region.imageSubresource = {vk::ImageAspectFlagBits::eColor, 0, 0, 1};
@@ -124,7 +127,7 @@ std::vector<uint8_t> OffscreenCanvas::readColorPixels() {
                                 color.setLayout(cb, vk::ImageLayout::eShaderReadOnlyOptimal);
                             });
 
-    hasPendingClear = false;
+    takePendingClear();
     void *mapped = staging.map();
     // Vulkan FB row 0 is NDC -Y (top). Batcher maps logical y=0 → NDC -1, so
     // logical top-left matches FB top-left — copy as-is into Y-down buffer.

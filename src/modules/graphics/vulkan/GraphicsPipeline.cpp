@@ -1760,6 +1760,7 @@ void Graphics::queueSceneColorResolve() {
                          region);
             slot->color.setLayout(cb, vk::ImageLayout::eShaderReadOnlyOptimal);
             snapshot->colorImage().setLayout(cb, vk::ImageLayout::eShaderReadOnlyOptimal);
+            snapshot->takePendingClear();
             src = snapshot->getTexture();
         }
     }

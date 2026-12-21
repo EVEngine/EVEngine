@@ -325,8 +325,7 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
             offscreen3DCommand().resetQueryPool(work.timestamps, 0, 2);
             offscreen3DCommand().writeTimestamp(vk::PipelineStageFlagBits::eTopOfPipe, work.timestamps, 0);
         }
-        const Color canvasClear =
-            oc->isClearPending() ? oc->pendingClearColor() : Color(clearColor.r, clearColor.g, clearColor.b, 1.f);
+        const Color canvasClear = oc->pendingClearColor(Color(clearColor.r, clearColor.g, clearColor.b, 1.f));
         std::array<vk::ClearValue, 2> clears{};
         clears[0].color = vk::ClearColorValue(std::array<float, 4>{canvasClear.r, canvasClear.g, canvasClear.b, canvasClear.a});
         clears[1].depthStencil = vk::ClearDepthStencilValue{1.0f, 0};
