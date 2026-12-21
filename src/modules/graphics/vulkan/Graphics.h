@@ -1060,6 +1060,12 @@ public:
 
     /** @brief Returns the device. */
     vkb::Device &getDevice() { return device; }
+    /**
+     * @brief Subgroup size for the enabled 16x16x16 FP16-to-FP32 cooperative-matrix mode.
+     * @return Device subgroup size, or 0 when that mode was not enabled.
+     * @details Fixed at logical-device creation. Safe to read from any thread afterward.
+     */
+    uint32_t cooperativeMatrixSubgroupSize() const { return matrixSubgroupSize_; }
     /** @brief Returns the upload pool. */
     vk::CommandPool getUploadPool() const { return uploadPool; }
     /**
@@ -1663,8 +1669,10 @@ private:
     static constexpr uint32_t kAsyncResourceCopies = 2;
 
     // ---- GPU-driven (stage 0): bindless set + per-frame arena + tables ----
-    GpuDrivenCaps gpuDrivenCaps_{};
-    RayTracingCaps          rayTracingCaps_{};
+    GpuDrivenCaps  gpuDrivenCaps_{};
+    RayTracingCaps rayTracingCaps_{};
+    // Nonzero only after device creation enabled the 16x16x16 FP16-to-FP32 mode.
+    uint32_t                matrixSubgroupSize_ = 0;
     std::vector<FrameArena> frameArenas_;
 
     vk::UniqueDescriptorSetLayout bindlessSetLayoutUnique_{};
