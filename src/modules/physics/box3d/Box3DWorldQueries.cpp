@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
+#include <optional>
 #include <unordered_set>
 #include <utility>
 #include "physics/Joint3D.h"
@@ -416,17 +417,18 @@ eve::Result<CapsuleOverlap3D> WorldBackend::do_queryCapsuleOwned(float ax, float
         CapsuleOverlap3D result;
         result.world = owner_->runtimeHandle_;
         struct Collector {
-            WorldBackend           *world;
-            std::array<int, 256>    inlineIds{};
-            std::size_t             inlineCount = 0;
-            std::unordered_set<int> overflowIds;
-            bool                    failed = false;
-            static bool             callback(b3ShapeId shapeId, void *context) noexcept {
+            WorldBackend        *world;
+            std::array<int, 256> inlineIds{};
+            std::size_t          inlineCount = 0;
+            // MSVC Debug allocates storage even for an empty unordered_set.
+            std::optional<std::unordered_set<int>> overflowIds;
+            bool                                   failed = false;
+            static bool                            callback(b3ShapeId shapeId, void *context) noexcept {
                 auto *self = static_cast<Collector *>(context);
                 if (self->world->do_shouldIgnoreQueryShape(shapeId)) return true;
                 Body3D *body = bodyFromShape(shapeId);
                 if (!body || !body->isValid()) return true;
-                const int  id  = body->getId();
+                const int  id = body->getId();
                 const auto end = self->inlineIds.begin() + static_cast<std::ptrdiff_t>(self->inlineCount);
                 if (std::find(self->inlineIds.begin(), end, id) != end) return true;
                 if (self->inlineCount < self->inlineIds.size()) {
@@ -434,7 +436,8 @@ eve::Result<CapsuleOverlap3D> WorldBackend::do_queryCapsuleOwned(float ax, float
                     return true;
                 }
                 try {
-                    self->overflowIds.insert(id);
+                    if (!self->overflowIds) self->overflowIds.emplace();
+                    self->overflowIds->insert(id);
                 } catch (...) {
                     // Stop visiting and report collection failure after returning from native code.
                     self->failed = true;
@@ -451,7 +454,8 @@ eve::Result<CapsuleOverlap3D> WorldBackend::do_queryCapsuleOwned(float ax, float
             return ownedQueryFailure<CapsuleOverlap3D>(eve::DiagnosticCode::Failed,
                                                        "could not collect all overlapping bodies", "capsule");
         }
-        result.bodyCount = static_cast<int>(collector.inlineCount + collector.overflowIds.size());
+        result.bodyCount =
+            static_cast<int>(collector.inlineCount + (collector.overflowIds ? collector.overflowIds->size() : 0));
         return eve::Result<CapsuleOverlap3D>::success(std::move(result));
     } catch (const std::exception &error) {
         return ownedQueryFailure<CapsuleOverlap3D>(eve::DiagnosticCode::InvalidArgument, error.what(), "capsule");
