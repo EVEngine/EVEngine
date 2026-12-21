@@ -57,7 +57,7 @@ public:
     /** @brief True when the color clear has not been recorded yet. */
     bool isClearPending() const { return hasPendingClear; }
     /** @brief Take pending clear. */
-    bool takePendingClear();
+    EVENGINE_API_BACKENDS bool takePendingClear();
     /** @brief True when hdr. */
     bool isHDR() const { return hdr; }
     /** @brief Borrow the creating Graphics; valid only while this canvas is alive. */

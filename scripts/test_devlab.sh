@@ -33,6 +33,12 @@ pid=""
 cleanup() {
   if [[ -n "$pid" ]]; then
     kill "$pid" 2>/dev/null || true
+    # Bound fixture cleanup even if the game does not exit after SIGTERM.
+    for ((attempt = 0; attempt < 50; ++attempt)); do
+      kill -0 "$pid" 2>/dev/null || break
+      sleep 0.1
+    done
+    kill -KILL "$pid" 2>/dev/null || true
     wait "$pid" 2>/dev/null || true
   fi
   rm -rf "$WORK"
