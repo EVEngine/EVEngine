@@ -256,14 +256,19 @@ TEST_CASE("graphics.vegetation.runtime.presentedCaptureKeepsSceneOrientation") {
     auto* control = gfx->getRenderControl();
     REQUIRE(control->setLightingMode(LightingMode::ForwardPlus).ok());
     REQUIRE(control->requestFeature("ao", true).ok());
+    gfx->setScreenReadbackEnabled(true);
     draw();
     std::unique_ptr<eve::image::ImageData> scene(gfx->newImageData());
-    gfx->setScreenReadbackEnabled(true);
+    REQUIRE(scene != nullptr);
+    // With identity projection, clip (-0.5, -0.5) is inside the triangle, its Y mirror outside.
+    const auto* upper = parity_test::pixel(*scene, scene->getWidth() / 4, scene->getHeight() / 4);
+    const auto* lower = parity_test::pixel(*scene, scene->getWidth() / 4, 3 * scene->getHeight() / 4);
+    REQUIRE(int(upper[1]) > int(upper[0]) + 8);
+    REQUIRE(int(lower[1]) <= int(lower[0]) + 8);
     for (int frame = 0; frame < 3; ++frame) {
         REQUIRE(control->requestFeature("ao", frame == 0).ok());
         draw();
         std::unique_ptr<eve::image::ImageData> presented(gfx->newImageData());
-        REQUIRE(scene != nullptr);
         REQUIRE(presented != nullptr);
         REQUIRE(scene->getWidth() == presented->getWidth());
         REQUIRE(scene->getHeight() == presented->getHeight());
