@@ -11,10 +11,10 @@
 #
 # Called from release.yml after strict tests, or via workflow_dispatch + tag.
 #
-# iOS signing (optional repo secrets):
+# iOS development signing (required by the formal consumer gate):
 #   IOS_CERTIFICATE_P12_BASE64, IOS_CERTIFICATE_PASSWORD, IOS_DEVELOPMENT_TEAM
-#   IOS_PROVISIONING_PROFILE_BASE64 (optional)
-# Without them, iOS SDK builds unsigned (consumers re-sign locally).
+#   IOS_PROVISIONING_PROFILE_BASE64
+# PR previews can build unsigned shells; formal promotion requires consumer signing.
 
 name: SDK Release
 
@@ -90,6 +90,10 @@ jobs:
           # Prefer VS 2022 on GitHub-hosted runners (local Makefile default is VS 2026).
           echo "VS_GENERATOR=Visual Studio 17 2022" >> $env:GITHUB_ENV
 
+      - name: Verify GNU Make to NMake environment isolation
+        timeout-minutes: 5
+        run: python3 scripts/test_msvc_make_environment.py
+
       - name: Install Vulkan SDK
         timeout-minutes: 20
         uses: ./.github/actions/install-vulkan-sdk
@@ -155,6 +159,10 @@ jobs:
         timeout-minutes: 15
         shell: pwsh
         run: choco install make ninja -y --no-progress
+
+      - name: Install Android OpenSSL POSIX tools
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-android-openssl
 
       - name: Setup Java
         timeout-minutes: 10
@@ -256,7 +264,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@7fe84289ddbf750f7eff9f8e4588e600e1dd06c8 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           # Keep full macOS tree so MoltenVK remains available.
@@ -282,6 +290,10 @@ jobs:
           TAG: ${{ inputs.tag }}
           EVENGINE_VULKAN_VALIDATION: ${{ matrix.architecture == 'x86_64' && '1' || '0' }}
         run: bash .github/scripts/test-sdk.sh "dist/eve-sdk/$SDK_TARGET" macosx "${TAG#v}" "$SDK_ARCHITECTURE"
+
+      - name: Build and run signed macOS app from the installed SDK
+        timeout-minutes: 5
+        run: python3 scripts/test_apple_sdk.py "dist/eve-sdk/$SDK_TARGET" "dist/eve-sdk/$SDK_TARGET"
 
       - name: Package SDK zip
         timeout-minutes: 10
@@ -321,7 +333,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK + iOS)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@7fe84289ddbf750f7eff9f8e4588e600e1dd06c8 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           # Keep full macOS tree so MoltenVK / iOS xcframework remain available.
@@ -425,7 +437,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@7fe84289ddbf750f7eff9f8e4588e600e1dd06c8 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -745,7 +757,7 @@ jobs:
           ref: ${{ inputs.ref || inputs.tag }}
 
       - name: Setup Android consumer JDK
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -883,6 +895,42 @@ jobs:
       - name: Run consumer test (get android -> build android -> package -> run + cross win32/linux)
         timeout-minutes: 90
         run: bash .github/scripts/consumer-test.sh "$HOST" "$TAG" "$RUNNER_TEMP/consumer"
+
+      - name: Download iOS SDK through the consumer CLI
+        if: matrix.architecture == 'arm64'
+        timeout-minutes: 10
+        run: '"$RUNNER_TEMP/consumer/eve-sdk/macosx-arm64/bin/eve" get ios'
+
+      - name: Verify unsigned iOS consumer assembly
+        if: matrix.architecture == 'arm64'
+        timeout-minutes: 5
+        run: |
+          python3 scripts/test_apple_sdk.py "$RUNNER_TEMP/consumer/eve-sdk/macosx-arm64" \
+            "$EVE_SDK_INSTALL_ROOT/ios" --platform ios --unsigned
+
+      # Formal release may not claim signed consumer support without exercising it.
+      # Preview PRs still run unsigned assembly plus the simulator consumer below.
+      - name: Set up required iOS consumer signing for formal release
+        if: matrix.architecture == 'arm64' && inputs.publish != false
+        timeout-minutes: 5
+        env:
+          IOS_CERTIFICATE_P12_BASE64: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_DEVELOPMENT_TEAM: ${{ secrets.IOS_DEVELOPMENT_TEAM }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          test -n "$IOS_CERTIFICATE_P12_BASE64" && test -n "$IOS_PROVISIONING_PROFILE_BASE64" || {
+            echo "ERROR: formal release requires iOS development certificate and provisioning profile secrets"
+            exit 1
+          }
+          bash .github/scripts/setup-ios-signing.sh
+
+      - name: Verify signed iOS consumer app and IPA
+        if: matrix.architecture == 'arm64' && inputs.publish != false
+        timeout-minutes: 5
+        run: |
+          python3 scripts/test_apple_sdk.py "$RUNNER_TEMP/consumer/eve-sdk/macosx-arm64" \
+            "$EVE_SDK_INSTALL_ROOT/ios" --platform ios
 
       - name: Upload android APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -1149,7 +1197,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK for the simulator build)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@7fe84289ddbf750f7eff9f8e4588e600e1dd06c8 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -1176,31 +1224,76 @@ jobs:
         timeout-minutes: 80
         run: make build/ios-sim-debug IOS_GAME="$RUNNER_TEMP/ci-game" JOBS="$(sysctl -n hw.ncpu)"
 
-      - name: Boot simulator, install, launch, look for the startup marker
+      - name: Install simulator SDK for consumer verification
+        timeout-minutes: 5
+        run: cmake --install build/ios-sim-debug --config Debug --prefix "$RUNNER_TEMP/simulator-sdk"
+
+      - name: Download candidate macOS host SDK
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sdk-macosx-arm64
+          path: host-sdk-archive
+
+      - name: Prepare host SDK and boot iOS simulator
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          APP="$(find build/ios-sim-debug -name 'eve.app' -type d | head -1)"
-          [ -n "$APP" ] || { echo "WARN: eve.app not found"; exit 1; }
-          SIM="$(xcrun simctl list devices available | sed -n 's/.*(\([0-9A-Fa-f-]\{36\}\)).*/\1/p' | head -1)"
-          [ -n "$SIM" ] || { echo "WARN: no simulator available"; exit 1; }
-          xcrun simctl boot "$SIM" 2>/dev/null || true
-          xcrun simctl bootstatus "$SIM" -b >/dev/null 2>&1 || true
-          xcrun simctl install "$SIM" "$APP"
-          xcrun simctl launch "$SIM" com.evengine.example
-          ok=0
-          for i in $(seq 1 90); do
-            if xcrun simctl spawn "$SIM" log show --last 2s --predicate 'eventMessage CONTAINS "EVE_CI_GAME_OK"' 2>/dev/null \
-               | grep -q EVE_CI_GAME_OK; then ok=1; break; fi
-            sleep 1
+          mkdir -p "$RUNNER_TEMP/ios-diagnostics"
+          exec > >(tee "$RUNNER_TEMP/ios-diagnostics/boot.log") 2>&1
+          set -x
+          xcodebuild -version
+          xcrun simctl list devices available
+          unzip -q host-sdk-archive/*.zip -d "$RUNNER_TEMP/host-sdk"
+          chmod +x "$RUNNER_TEMP/host-sdk/eve-sdk/macosx-arm64/bin/eve"
+          SIM="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          prefix = "com.apple.CoreSimulator.SimRuntime.iOS-"
+          devices = json.load(sys.stdin)["devices"]
+          runtimes = sorted((r for r in devices if r.startswith(prefix)),
+                            key=lambda r: tuple(map(int, r[len(prefix):].split("-"))), reverse=True)
+          print(next((d["udid"] for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")), ""))
+          ')"
+          [ -n "$SIM" ] || { echo "ERROR: no simulator available"; exit 1; }
+          if ! xcrun simctl list devices booted | grep -q "$SIM"; then xcrun simctl boot "$SIM"; fi
+          xcrun simctl bootstatus "$SIM" -b
+          echo "SIM=$SIM" >> "$GITHUB_ENV"
+
+      - name: Package, install and launch the iOS consumer
+        timeout-minutes: 20
+        env:
+          # The hosted simulator's AppleParavirtArgumentEncoder aborts in setTexture:atIndex:.
+          # Use MoltenVK discrete bindings in the simulator game, as on paravirtual macOS.
+          SIMCTL_CHILD_MVK_CONFIG_USE_METAL_ARGUMENT_BUFFERS: '0'
+        run: |
+          set -euo pipefail
+          EVE_APPLE_RUNTIME_LOG="$RUNNER_TEMP/ios-diagnostics/runtime.log" python3 -u scripts/test_apple_sdk.py "$RUNNER_TEMP/host-sdk/eve-sdk/macosx-arm64" \
+            "$RUNNER_TEMP/simulator-sdk" --platform ios --simulator "$SIM" 2>&1 | tee "$RUNNER_TEMP/ios-diagnostics/consumer.log"
+
+      - name: Collect simulator termination evidence
+        if: failure() && env.SIM != ''
+        timeout-minutes: 2
+        run: |
+          dest="$RUNNER_TEMP/ios-diagnostics"
+          for reports in "/Library/Logs/DiagnosticReports" "$HOME/Library/Logs/DiagnosticReports" "$HOME/Library/Developer/CoreSimulator/Devices/$SIM/data/Library/Logs/CrashReporter"; do
+            if [ -d "$reports" ]; then
+              find "$reports" -type f \( -name 'eve*.ips' -o -iname '*SimMetalHost*.ips' \) -mmin -20 -exec cp {} "$dest/" \;
+            fi
           done
-          if [ "$ok" -eq 1 ]; then
-            echo "OK: iOS game printed EVE_CI_GAME_OK on the simulator"
-          else
-            echo "WARN: iOS game marker not seen on the simulator"
-            xcrun simctl spawn "$SIM" log show --last 60s --predicate 'process == "eve"' 2>/dev/null | tail -n 40 || true
-            exit 1
-          fi
+          xcrun simctl spawn "$SIM" log show --last 10m --info --style compact \
+            --predicate 'eventMessage CONTAINS[c] "com.evengine.consumer" OR process == "eve"' \
+            > "$dest/termination.log"
+          /usr/bin/log show --last 10m --info --style compact \
+            --predicate 'process CONTAINS[c] "SimMetalHost" OR eventMessage CONTAINS[c] "SimMetalHost"' \
+            > "$dest/metal-host.log"
+
+      - name: Upload iOS simulator failure logs
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ios-simulator-failure
+          path: ${{ runner.temp }}/ios-diagnostics
+          retention-days: 7
+          if-no-files-found: ignore
 
   consumer-webgpu:
     name: Downloaded WebGPU SDK browser consumer

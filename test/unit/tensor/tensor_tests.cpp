@@ -344,6 +344,43 @@ TEST_CASE("tensor.neural.oneDimensionalConvolutionAndWeightedNorm") {
 }
 
 // Graph compilation must follow eager results, respect dependencies and reject symbolic reads.
+TEST_CASE("tensor.graph.gemmTransposeScaleAndBroadcast") {
+    auto* tf = TF::create();
+    auto  a  = filled(3, 2, 0.f);
+    auto  b  = filled(4, 3, 0.f);
+    for (int i = 0; i < 6; ++i) a->set(i, float(i));
+    for (int i = 0; i < 12; ++i) b->set(i, float(i));
+    auto c = filled(2, 1, 1.f);
+    c->set(1, 2.f);
+    std::unique_ptr<Tensor> eager(a->gemm(b.get(), c.get(), .5f, -2.f, true, true));
+    REQUIRE_EQ(eager->getDim0(), 2);
+    REQUIRE_EQ(eager->getDim1(), 4);
+    CHECK(near(eager->get2(0, 0), 3.f));
+    CHECK(near(eager->get2(1, 3), 43.f));
+    std::unique_ptr<Func>   function(tf->func());
+    std::unique_ptr<Tensor> input(function->input2(3, 2));
+    std::unique_ptr<Tensor> output(tf->gemm(input.get(), b.get(), c.get(), .5f, -2.f, true, true));
+    function->setOutput(output.get());
+    std::unique_ptr<CompiledFunction> compiled(function->compile());
+    std::unique_ptr<Tensor>           actual(compiled->run1(a.get()));
+    CHECK(maxDifference(*actual, *eager) < 1e-5f);
+}
+
+TEST_CASE("tensor.gemm.optionalBiasAndInvalidBroadcast") {
+    auto                    a = filled(1, 3, 2.f);
+    auto                    b = filled(3, 2, 1.f);
+    std::unique_ptr<Tensor> product(TF::create()->gemm(a.get(), b.get()));
+    CHECK(near(product->get2(0, 1), 6.f));
+    auto c     = filled(2, 2, 1.f);
+    bool threw = false;
+    try {
+        std::unique_ptr<Tensor> rejected(a->gemm(b.get(), c.get()));
+    } catch (const eve::Exception&) {
+        threw = true;
+    }
+    REQUIRE(threw);
+}
+
 TEST_CASE("tensor.graph.compiledMatmulMatchesEager") {
     auto*                   tf     = TF::create();
     auto                    input  = filled(2, 3, 2.f);
@@ -519,6 +556,11 @@ TEST_CASE("tensor.onnx.importedConstantSurvivesModelAndBufferRelease") {
     number(encoded, 1, 7);
     field(encoded, 8, opset);
     field(encoded, 7, graph);
+    CHECK_EQ(OnnxLoadOptions{}.maxModelBytes, 512u * 1024u * 1024u);
+    auto tooSmall = OnnxModel::load(encoded, {.maxModelBytes = encoded.size() - 1});
+    CHECK(!tooSmall.ok());
+    auto exact = OnnxModel::load(encoded, {.maxModelBytes = encoded.size()});
+    REQUIRE(exact.ok());
     auto model = OnnxModel::load(encoded);
     REQUIRE(model.ok());
     encoded.clear();

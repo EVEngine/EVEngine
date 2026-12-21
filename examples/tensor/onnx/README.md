@@ -4,6 +4,14 @@ Direct ONNX execution in EVEngine's tensor module, without ONNX Runtime, protobu
 or Python at runtime. Original INT8 weights remain packed. The existing block
 quantization format is separate from ONNX affine quantization.
 
+## Model import size
+
+The default limit is 512 MiB per serialized model. Set a different inclusive limit
+for one load with `OnnxModel::load(bytes, {.maxModelBytes = 1024ull * 1024 * 1024})`
+or run `onnx_probe --max-model-mib 1024 model.onnx`. The probe checks the file
+size before allocating its input buffer. Allow room for both that buffer and
+the imported weights during loading. Tensor, execution and GPU budgets stay unchanged.
+
 ## Engine GPU path
 
 After configuring the engine with tensor enabled:
@@ -27,7 +35,7 @@ C++ callers check Results from `OnnxModel::load`, `createOnnxGpuCompute` and
 reports successful `dispatches` plus transfer, submission and allocation/reuse counters. `run(feeds, requestedNames)` selects CPU for
 reference execution. Empty requestedNames selects all graph outputs.
 
-GPU kernels cover integer MatMul/Conv and LSTM projections, FP32 MatMul/ConvTranspose,
+GPU kernels cover integer MatMul/Conv and LSTM projections, FP32 MatMul/Gemm/ConvTranspose,
 broadcast arithmetic, activations, Softmax, sum/mean reductions, InstanceNormalization,
 Resize and CumSum. Dynamic quantization reduces range on GPU and reads only three
 validation scalars; packed activation generation stays on GPU. Shape/index/sequence/control
@@ -123,7 +131,7 @@ phonemizer or dialogue playback integration.
   Conv is 1D/2D NOTSET padding; ConvTranspose is 1D; nearest Resize uses
   asymmetric/floor coordinates; linear Resize interpolates the final axis; Loop
   supports carried tensors/sequences without scan outputs. Other variants fail.
-- Limits: 512 MiB model, 100000 recursive nodes, depth 16, rank 6, 128M elements per
+- Limits: 512 MiB model by default, 100000 recursive nodes, depth 16, rank 6, 128M elements per
   tensor, 10000 loop iterations, 1M execution steps. Live owned intermediates and
   copied outputs are bounded to 512 MiB; model/feed data and temporary workspaces
   are additional. GPU work is bounded to 65535 groups of 64.

@@ -118,10 +118,11 @@ struct OnnxModel::Impl {
 OnnxModel::OnnxModel(std::unique_ptr<Impl> impl) : impl_(std::move(impl)) {}
 OnnxModel::~OnnxModel() = default;
 OnnxModelInfo                      OnnxModel::info() const { return impl_->model.info; }
-Result<std::unique_ptr<OnnxModel>> OnnxModel::load(std::span<const uint8_t> bytes) {
+Result<std::unique_ptr<OnnxModel>> OnnxModel::load(std::span<const uint8_t> bytes) { return load(bytes, {}); }
+Result<std::unique_ptr<OnnxModel>> OnnxModel::load(std::span<const uint8_t> bytes, OnnxLoadOptions options) {
     try {
         auto impl   = std::make_unique<Impl>();
-        impl->model = onnx_detail::parse(bytes);
+        impl->model = onnx_detail::parse(bytes, options);
         return Result<std::unique_ptr<OnnxModel>>::success(std::unique_ptr<OnnxModel>(new OnnxModel(std::move(impl))));
     } catch (const onnx_detail::Failure& e) {
         return Result<std::unique_ptr<OnnxModel>>::failure(
@@ -445,6 +446,53 @@ std::optional<RuntimeTensor> executeNumeric(const Node& n, const std::vector<con
                                             OnnxCompute* compute) {
     const auto& x = required(in, 0);
     if (x.element != OnnxElement::Float32) return std::nullopt;
+    if (n.op == "Gemm") {
+        const auto& b    = required(in, 1);
+        const auto* bias = in.size() > 2 ? in[2] : nullptr;
+        if (x.shape.size() != 2 || b.shape.size() != 2 || b.element != x.element)
+            throw Failure("Gemm requires two FP32 matrices");
+        const bool  ta = attr(n, "transA", 0) != 0, tb = attr(n, "transB", 0) != 0;
+        const float alpha = n.attrs.contains("alpha") ? n.attrs.at("alpha").real : 1.f;
+        const float beta  = n.attrs.contains("beta") ? n.attrs.at("beta").real : 1.f;
+        const auto  rows = x.shape[ta], k = x.shape[!ta], cols = b.shape[!tb];
+        if (k != b.shape[tb]) throw Failure("Gemm inner dimension mismatch");
+        const std::vector<int64_t> shape{rows, cols};
+        const auto                 size = count(shape);
+        if (bias && (bias->element != x.element || broadcast(bias->shape, shape) != shape))
+            throw Failure("Gemm bias must broadcast to the matrix product");
+        if (!size) return RuntimeTensor{x.element, shape, {}};
+        // Strides address the original matrices without allocating transposed copies.
+        const auto ar = ta ? 1 : k, aj = ta ? rows : 1, bj = tb ? 1 : cols, bc = tb ? k : 1;
+        if (compute) {
+            std::vector<const RuntimeTensor*> inputs{&x, &b};
+            std::ostringstream                s;
+            s << "uint r=i/" << cols << "u,c=i%" << cols << "u;precise float v=0.0;";
+            if (k) {
+                s << "for(uint j=0u;j<" << k << "u;++j)v+=x0[r*" << ar << "u+j*" << aj << "u]*x1[j*" << bj << "u+c*"
+                  << bc << "u];";
+            } else {
+                inputs.clear();
+            }
+            s << "y[i]=(" << literal(alpha) << ")*v";
+            if (bias) {
+                s << "+(" << literal(beta) << ")*x" << inputs.size() << "[" << indexCode(bias->shape, shape, "i")
+                  << "]";
+                inputs.push_back(bias);
+            }
+            return dispatchFloat(*compute, inputs, shape, s.str() + ";");
+        }
+        std::vector<float> out(size);
+        for (int64_t r = 0; r < rows; ++r)
+            for (int64_t c = 0; c < cols; ++c) {
+                float sum = 0;
+                for (int64_t j = 0; j < k; ++j)
+                    sum += read<float>(x, r * ar + j * aj) * read<float>(b, j * bj + c * bc);
+                const auto i = r * cols + c;
+                out[i]       = alpha * sum;
+                if (bias) out[i] += beta * read<float>(*bias, broadcastIndex(i, bias->shape, shape));
+            }
+        return make(x.element, shape, out);
+    }
     if (n.op == "MatMul") {
         const auto& b = required(in, 1);
         if (b.element != x.element || x.shape.empty() || b.shape.empty()) throw Failure("MatMul type/rank mismatch");

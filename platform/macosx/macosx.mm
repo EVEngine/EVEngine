@@ -114,15 +114,14 @@ std::string bootstrapBundledVulkan() {
     if (dir.empty())
         return {};
 
-    // Make the bundled loader discover the bundled MoltenVK. The manifest's
-    // library_path is relative to the manifest directory, so pointing
-    // VK_ICD_FILENAMES at <dir>/MoltenVK_icd.json is enough. Respect an
-    // explicit user override.
-    const std::string icd = dir + "/MoltenVK_icd.json";
-    if (::access(icd.c_str(), R_OK) == 0 && ::getenv("VK_ICD_FILENAMES") == nullptr) {
-        // The installed manifest uses ./libMoltenVK.dylib, resolved relative
-        // to the manifest. Never mutate an installed or signed app bundle.
-        if (::setenv("VK_ICD_FILENAMES", icd.c_str(), 0) != 0)
+    // Bundle resources are sealed by codesign. Never rewrite a manifest at startup.
+    // Vulkan resolves a relative pathname (containing '/') against the manifest.
+    // Flat SDKs use ./libMoltenVK.dylib; app resources use ../Frameworks/....
+    std::string icd = dir + "/MoltenVK_icd.json";
+    if (::access(icd.c_str(), R_OK) != 0) icd = exeDir + "/../Resources/MoltenVK_icd.json";
+    if (::access(icd.c_str(), R_OK) == 0 && ::getenv("VK_ICD_FILENAMES") == nullptr &&
+        ::getenv("VK_DRIVER_FILES") == nullptr) {
+        if (::setenv("VK_ICD_FILENAMES", icd.c_str(), 1) != 0)
             throw std::runtime_error("Cannot configure bundled Vulkan manifest");
     }
 

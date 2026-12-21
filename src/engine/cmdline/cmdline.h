@@ -39,21 +39,19 @@ public:
     int Run(std::string path, std::string root, bool debug = false, int dapPort = 0,
             int mcpPort = 0, std::string devServer = "");
 
-    /** @brief Assemble an Android project using the packaged SDK and run Gradle.
-     * @param path Game directory; the SDK root selects its bundled game shell.
-     * @param output Output directory, defaulting to cwd/build/eve-android. Must not
-     * contain/equal the game or overlap SDK/toolchain roots. A game child is excluded from copying.
-     * @param platform Target platform (android).
-     * @param sdkRoot Optional explicit EVEngine SDK directory.
-     * @param debug Select the debug Gradle task.
-     * @return CLI exit code: 0 for a nonempty APK, 2 for invalid inputs, 3 for I/O,
-     * or 4 for Gradle/artifact failure. Build failures preserve the previous output.
-     * Publication uses two same-volume renames; if rollback also fails, the diagnostic
-     * identifies the retained previous directory for recovery.
-     * @note Synchronous process-thread operation; changes process environment and invokes Gradle.
-     * A sibling .build-lock rejects concurrent builds. Callers must exclude other
-     * filesystem changes to source/output/toolchains; publication is not crash-atomic.
-     * @cost Expensive: copies the game and SDK template and invokes Gradle once per build.
+    /**
+     * @brief Assemble a game using installed Android or Apple SDK tooling.
+     * @param path Owning game-directory path; requires config.nut and main.nut.
+     * @param output Owning output path; Apple output must be new and outside both inputs.
+     * @param platform Target platform name (android, macos or ios).
+     * @param sdkRoot Owning SDK path; empty selects the host/installed target SDK.
+     * @param debug Android build variant; Apple configuration comes from its SDK.
+     * @return CLI exit status: zero on success, nonzero with a diagnostic on failure.
+     * @ownership Inputs are passed by value and retained only during this synchronous call.
+     * @thread Caller thread; external packaging processes finish before this call returns.
+     * @cost Disk work scales with game and SDK runtime size; amortize per packaged build.
+     * @note Apple signing options are supplied through the build subcommand's CLI handler.
+     * @note Android stages output before publication and preserves the previous output on build failure.
      */
     int Build(std::string path, std::string output, std::string platform,
               std::string sdkRoot = "", bool debug = false);
