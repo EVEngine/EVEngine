@@ -1,4 +1,46 @@
-# High-poly render benchmark and profiling
+# Render benchmarks and profiling
+
+[EVEngine 渲染基准设计草案（中文）](benchmark-plan.zh.md)
+
+## Q01–Q08 rendering quality suite
+
+[运行与指标说明](quality.zh.md#q01q08-全套测试) · Add `--quality-suite` to `run_cornell.py` and open `evengine/suite.html`. Exit code 2 with a complete report indicates a response check needs review.
+
+## Classic scene image comparisons
+
+[EVEngine 与 Godot 配对校准](quality.zh.md#evengine-与-godot-配对校准)
+
+[SSIM、FLIP、HTML 报告与 Cornell 跨引擎校准](quality.zh.md)
+
+[run_classic.py](run_classic.py) reuses the 17 [ClassicScenes fixtures](../../test/integration/render-presentation/render_presentation_graphics_ClassicScenes_tests.cpp)
+and their lighting assertions. Use Python 3.11+ with Pillow and a desktop test build
+including Model3D and the graphics integration tests. Rebuild `unit_test_graphics`
+after updating the capture hook. Set `GRAPHICS_TEST` to that executable's path.
+On headless Linux run under Xvfb with Vulkan and null audio as for the tests.
+
+```sh
+python3 benchmarks/render/run_classic.py "$GRAPHICS_TEST" --output artifacts/stills-a
+# After rebuilding, use a fresh output directory
+python3 benchmarks/render/run_classic.py "$GRAPHICS_TEST" --baseline artifacts/stills-a --output artifacts/stills-b
+# Optional downloaded scenes
+bash scripts/download_classic_scenes.sh
+python3 benchmarks/render/run_classic.py "$GRAPHICS_TEST" --scenes sponza damagedHelmet metalRoughSpheres --output artifacts/products
+```
+
+Cornell Box and the procedural PBR chart run by default without downloads.
+Use `--all` for the complete set. Keep the executable and runner in the same checkout
+so [asset hashes](../../test/assets/classic/ATTRIBUTION.md) describe the files in use.
+Each scene runs in a separate process with manual preview disabled. The benchmark
+captures only the five path-start views (ambient, directional, directional with
+shadows, point lights, IBL). The original tests retain their regular dumps and audits.
+
+Inspect `results.json` and each scene's PNGs and `run.log`. Missing assets, native
+failures, absent or uniform frames and incompatible baselines produce a nonzero exit.
+A complete comparison records absolute RGB difference images, RMSE and peak channel
+error in 8-bit code values, ignoring alpha. Completion does not certify visual parity.
+Keep hardware, drivers and settings fixed. These are within-engine still comparisons,
+with readback enabled during capture. Do not use preview FPS for performance claims
+or treat a previous capture as a physically accurate reference.
 
 ## General 3D gameplay workloads
 
