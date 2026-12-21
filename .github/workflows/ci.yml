@@ -965,7 +965,8 @@ jobs:
 
       - name: Smoke changed examples
         if: needs.change-scope.outputs.examples == 'true'
-        timeout-minutes: 30
+        # Full-profile changes can launch every runnable example sequentially.
+        timeout-minutes: 50
         env:
           ALSOFT_DRIVERS: "null"
           MIN_RUN_SECONDS: "2"
