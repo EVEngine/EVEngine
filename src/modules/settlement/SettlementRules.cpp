@@ -13,6 +13,10 @@
 #include <string_view>
 #include <utility>
 
+#if defined(__APPLE__) || defined(__linux__)
+#include <locale.h>
+#endif
+
 namespace eve::settlement {
 namespace {
 
@@ -143,10 +147,26 @@ eve::Result<std::vector<Token>> tokenize(const std::string& source, const std::s
             // Keep strtod's input bounded by the condition's source limit.
             const std::string remaining(source.substr(offset));
             char*             end = nullptr;
-            errno                 = 0;
-            token.number          = std::strtod(remaining.c_str(), &end);
-            const auto length     = static_cast<std::size_t>(end - remaining.c_str());
-            const bool invalid    = length == 0 || (errno == ERANGE && token.number == 0.0);
+#if defined(__APPLE__) || defined(__linux__)
+            struct NumericLocale {
+                locale_t value = newlocale(LC_NUMERIC_MASK, "C", nullptr);
+                ~NumericLocale() {
+                    if (value) freelocale(value);
+                }
+            };
+            static const NumericLocale numericLocale;
+            if (!numericLocale.value)
+                return eve::Result<std::vector<Token>>::failure(
+                    expressionDiagnostic(eve::DiagnosticCode::Failed, "cannot initialize the condition numeric locale",
+                                         path, token, "C numeric locale"));
+            errno        = 0;
+            token.number = strtod_l(remaining.c_str(), &end, numericLocale.value);
+#else
+            errno        = 0;
+            token.number = std::strtod(remaining.c_str(), &end);
+#endif
+            const auto length  = static_cast<std::size_t>(end - remaining.c_str());
+            const bool invalid = length == 0 || (errno == ERANGE && token.number == 0.0);
 #endif
             if (invalid || !std::isfinite(token.number))
                 return eve::Result<std::vector<Token>>::failure(
