@@ -612,6 +612,7 @@ TEST_CASE("aa.msaaSamplesApi") {
 
 #include "common/config.h"
 #include "graphics/Bloom.h"
+#include "graphics/DepthPyramid.h"
 #include "graphics/shaders/PostProcessWgsl.h"
 #include "image/Image.h"
 #include "image/ImageData.h"
@@ -621,6 +622,37 @@ namespace test_BloomPyramid {
 #include "graphics/shaders/textured_frag_spv.inc"
 #endif
 
+
+TEST_CASE("graphics.depth pyramid preserves both depth bounds across batched levels") {
+    using namespace eve::graphics;
+    REQUIRE(eve::image::Image::create() != nullptr);
+    GfxFixture fixture(64, 32, true);
+    auto      *gfx   = fixture.gfx;
+    auto      *input = gfx->newHDRCanvas(32, 16);
+    REQUIRE(input != nullptr);
+    // Only R contains depth. Reading G before level zero replicates R yields zero.
+    gfx->setCanvas(input);
+    gfx->clear(Color(.5f, 0.f, 0.f, 1.f), std::nullopt, std::nullopt);
+    gfx->drawSolidRect(0, 0, 32, 16, Color(.5f, 0.f, 0.f, 1.f));
+    gfx->setCanvas();
+    auto *pyramid = gfx->pipelineDepthPyramid();
+    REQUIRE(pyramid != nullptr);
+    auto *atlas = pyramid->build(input->getTexture(), 3);
+    REQUIRE(atlas != nullptr);
+    auto *output = gfx->newHDRCanvas(64, 16);
+    REQUIRE(output != nullptr);
+    gfx->setCanvas(output);
+    gfx->drawTexturedRectShaderUV(atlas, nullptr, 0, 0, 64, 16, 0, 0, 1, 1, Color(1.f, 1.f, 1.f, 1.f), false,
+                                  BlendMode::Opaque);
+    gfx->setCanvas();
+    std::unique_ptr<eve::image::ImageData> pixels(output->newHDRImageData());
+    REQUIRE(pixels != nullptr);
+    for (int x : {16, 40, 52}) {
+        const auto sample = pixels->getPixel(x, 2);
+        CHECK(std::abs(sample.r - .5f) < .002f);
+        CHECK(std::abs(sample.g - .5f) < .002f);
+    }
+}
 
 TEST_CASE("graphics.bloom photographic pyramid preserves weighted DC and threshold suppression") {
     using namespace eve::graphics;
