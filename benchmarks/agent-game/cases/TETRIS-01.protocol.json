@@ -1,0 +1,17 @@
+{
+  "schema": "evengine.agent-game.case-plan",
+  "version": 1,
+  "case_id": "TETRIS-01",
+  "order": [
+    "evengine",
+    "godot"
+  ],
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "wall_seconds": 3600,
+  "token_budget": 8000000,
+  "token_enforcement": "post-turn only",
+  "prompt_sha256": "1962f574007cbc5eaf754add7790b221c0b2672f9b08ea5834440f1b901e42af",
+  "graphics": "software, different APIs; not a GPU performance comparison",
+  "frozen_before_runs": true
+}

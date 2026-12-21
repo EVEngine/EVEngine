@@ -1,0 +1,21 @@
+[
+  "codex",
+  "exec",
+  "--ephemeral",
+  "--ignore-user-config",
+  "--skip-git-repo-check",
+  "--sandbox",
+  "read-only",
+  "--model",
+  "gpt-6.1-sol",
+  "-c",
+  "model_reasoning_effort=\"low\"",
+  "-C",
+  "/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-tetris/grading/source-b42",
+  "--json",
+  "--output-schema",
+  "/home/sunxiaofan/Workspace/EVEngine/benchmarks/agent-game/grader/grade.schema.json",
+  "-o",
+  "/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-tetris/grading/source-b42-grade-1/raw-grade.json",
+  "-"
+]

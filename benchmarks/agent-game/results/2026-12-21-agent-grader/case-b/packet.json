@@ -1,0 +1,57 @@
+{
+  "schema": "evengine.agent-game.quality-packet",
+  "version": 1,
+  "case_id": "case-b",
+  "task": "A small 960x640 top-down arcade game: move with WASD/arrows, avoid walls and a chasing enemy, collect ten fixed coins, maintain 3 HP with a damage cooldown, show victory/defeat and allow full restart. Procedural shapes and an intentional coherent style are allowed. Prioritize clear controls, readable HUD, distinguishable actors, useful feedback and clear end states. Do not require photorealism.",
+  "evidence": [
+    {
+      "id": "S1",
+      "kind": "image",
+      "path": "initial.png",
+      "sha256": "712eae221fd20972d1743e885afeaf9a03219c3ea8947796942780ca99d653dc",
+      "description": "Native rendered initial state at 960x640."
+    },
+    {
+      "id": "S2",
+      "kind": "image",
+      "path": "wall.png",
+      "sha256": "2ef5bdbedceb7c1464be7a14b882a933e9c5a9295f1afaf13075ae8684356ef4",
+      "description": "Native rendered wall state at 960x640."
+    },
+    {
+      "id": "S3",
+      "kind": "image",
+      "path": "damage.png",
+      "sha256": "b035246cc6c17f5a935cfa0511459fa89f1435e1a139d7af528d43ea996ff5e6",
+      "description": "Native rendered damage state at 960x640."
+    },
+    {
+      "id": "S4",
+      "kind": "image",
+      "path": "victory.png",
+      "sha256": "fcadea71d98f1aeaa605e6f78acbff3405c5cf3addccaa2c39227c488ec7f3cd",
+      "description": "Native rendered victory state at 960x640."
+    },
+    {
+      "id": "S5",
+      "kind": "image",
+      "path": "defeat.png",
+      "sha256": "a5573e4d5d2df1c61631f93f2533e7ca8c7c800a2cd269ffba7888354a97ad25",
+      "description": "Native rendered defeat state at 960x640."
+    },
+    {
+      "id": "S6",
+      "kind": "image",
+      "path": "restart.png",
+      "sha256": "4c4b9840be852787de5c636eba0746ac4957d9e01ac5c86346753aa83c44b5e9",
+      "description": "Native rendered restart state at 960x640."
+    },
+    {
+      "id": "F0",
+      "kind": "test_report",
+      "path": "test-facts.json",
+      "sha256": "23cdaa98376fca92d0d21be86d99e61c10e0c61d71ac09f22784b5fd8b388d98",
+      "description": "Normalized external functional check facts. No source paths, engine identity or efficiency metrics."
+    }
+  ]
+}

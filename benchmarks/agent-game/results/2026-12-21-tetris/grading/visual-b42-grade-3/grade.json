@@ -1,0 +1,93 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "visual-b42",
+  "dimensions": {
+    "visual_composition": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S3",
+        "S6"
+      ],
+      "reason": "中央棋盘突出，两侧信息分组、留白和对齐清晰；青色与金色有效区分常态和奖励。冲击环偶尔越出棋盘，稍微侵入侧栏空间。"
+    },
+    "visual_consistency": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S3",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "reason": "方块描边、细线面板、字体和配色在开局、连击、暂停、失败及重启状态中保持统一。暂停与失败遮罩层级明确；证据只覆盖这些已展示状态。"
+    },
+    "ui_readability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "reason": "实际分辨率下分数、等级、行数和结束提示清楚，无明显裁切；幽灵块通过空心轮廓区别于实体。辅助说明和控制释义字号偏小、对比偏低，消行亮带短暂降低局部格子辨识度。"
+    },
+    "interaction_guidance": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "reason": "常驻控制表覆盖移动、旋转、下落、暂存和暂停，暂停恢复、失败重启及静音与减震状态均有提示。消满行目标和堆顶失败条件主要依赖玩家已有知识，旋转双向按键的对应关系也较紧凑。"
+    },
+    "feedback_clarity": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "F0"
+      ],
+      "reason": "下落轨迹、落点冲击、消行亮带以及连击文字构成清楚的反馈层级，分数、行数和等级同步体现进展。F0验证硬降匹配幽灵、暂停、堆顶与重启，并报告规则测试14通过、0失败。强光会暂时覆盖局部方块；未展示实战四行消除或背靠背反馈。"
+    },
+    "motion_stability": {
+      "score": 4,
+      "confidence": "medium",
+      "evidence_ids": [
+        "V0"
+      ],
+      "reason": "有序样本显示落地轨迹、扩散环和粒子逐步消退，消行后堆叠更新，棋盘冲击位移后回稳；侧栏保持稳定，节拍指示与柱条可见变化。仅有三个两秒窗口、6 Hz共36帧，不能确认全帧率流畅度或排除采样间闪烁。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少所需的体验性游玩记录。功能检查和脚本输入演示不能建立实际响应手感、挑战节奏或趣味性。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供源代码，无法评价状态所有权、结构、重复或错误处理；测试通过不能替代代码审查。"
+    }
+  },
+  "limitations": [
+    "未提供音频，无法评价音乐、音效或音画同步。",
+    "运动判断仅限V0的三个选定窗口及6 Hz采样，不代表完整视频或实测输入延迟。",
+    "截图含身份线索，本次视觉评价并非完全盲评。",
+    "本结果为单模型独立暂定评价，不等同于多名人工盲评。"
+  ],
+  "summary": "视觉语言统一、布局清晰，落地与消行反馈有层次，暂停和失败状态完整。辅助文字与新手目标说明仍可改善；现有证据不足以评价游玩手感和代码维护性。"
+}

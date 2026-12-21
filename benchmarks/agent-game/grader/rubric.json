@@ -1,0 +1,53 @@
+{
+  "schema": "evengine.agent-game.quality-rubric",
+  "version": 1,
+  "scale": {
+    "0": "Unusable or a directly evidenced blocking defect.",
+    "1": "Severe problems obscure essential information or presentation.",
+    "2": "Works in parts but has obvious, recurring weaknesses.",
+    "3": "Adequate and coherent for the specified small game.",
+    "4": "Clear and well executed, with only minor weaknesses.",
+    "5": "Exceptionally polished relative to the same task, supported by strong evidence."
+  },
+  "dimensions": {
+    "visual_composition": {
+      "description": "Layout, hierarchy, spacing, balance, color and depth appropriate to the task. Do not reward photorealism over a coherent stylized game.",
+      "requires": ["image"]
+    },
+    "visual_consistency": {
+      "description": "Consistency of shape language, palette, typography and finish across initial, damage, victory and defeat states.",
+      "requires": ["image"]
+    },
+    "ui_readability": {
+      "description": "Actual-size legibility, contrast, clipping, overlap and clarity of HUD numbers, labels, controls and end states. Inspect glyphs and counts, not just overall attractiveness.",
+      "requires": ["image"]
+    },
+    "interaction_guidance": {
+      "description": "Visible explanation of objective, controls, hazards, victory/defeat and how to restart. This rates discoverability, not unobserved input feel.",
+      "requires": ["image"]
+    },
+    "feedback_clarity": {
+      "description": "Whether the provided state captures and verified transitions communicate pickup, damage, progression and outcomes. Do not claim animation timing, sound or responsiveness from still images.",
+      "requires": ["image", "test_report"]
+    },
+    "motion_stability": {
+      "description": "Flicker, temporal artifacts, camera behavior and animation stability. Still frames cannot support this score.",
+      "requires": ["video"]
+    },
+    "gameplay_feel": {
+      "description": "Responsiveness, pacing and challenge as actually experienced in a documented play session. Functional checks and attractive screenshots do not prove fun.",
+      "requires": ["play_session"]
+    },
+    "code_maintainability": {
+      "description": "Authoritative state ownership, structure, duplication, error handling and ease of change from code and relevant test evidence. This track reveals engine/language identity and must be disclosed as unblinded.",
+      "requires": ["source"]
+    }
+  },
+  "rules": [
+    "No overall weighted score or engine winner in this rubric.",
+    "Missing required evidence forces score=null and confidence=insufficient.",
+    "Every scored dimension must cite known evidence ids and explain both strengths and weaknesses.",
+    "Functional correctness, time, tokens, money and intervention counts are measured by the harness, never invented by the grader.",
+    "A single independent model evaluation is provisional, not three human blind ratings."
+  ]
+}

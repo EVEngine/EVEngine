@@ -1,0 +1,81 @@
+{
+  "independent_play_checks": [
+    {
+      "name": "cold_start_board",
+      "passed": true
+    },
+    {
+      "name": "real_held_key_movement",
+      "passed": true
+    },
+    {
+      "name": "real_rotation",
+      "passed": true
+    },
+    {
+      "name": "hold_lockout",
+      "passed": true
+    },
+    {
+      "name": "pause_freezes_state",
+      "passed": true
+    },
+    {
+      "name": "resume",
+      "passed": true
+    },
+    {
+      "name": "mute",
+      "passed": true
+    },
+    {
+      "name": "reduced_shake",
+      "passed": true
+    },
+    {
+      "name": "soft_drop_bonus",
+      "passed": true
+    },
+    {
+      "name": "hard_drop_matches_ghost",
+      "passed": true
+    },
+    {
+      "name": "hard_drop_unlocks_hold",
+      "passed": true
+    },
+    {
+      "name": "hard_drop_increases_score",
+      "passed": true
+    },
+    {
+      "name": "natural_topout",
+      "passed": true
+    },
+    {
+      "name": "restart_resets",
+      "passed": true
+    },
+    {
+      "name": "normal_input_demo_clears",
+      "passed": true
+    }
+  ],
+  "external_rules_log": "EXTERNAL PASS | seven-bag permutations across 32 seeds and 3200 bags\nEXTERNAL PASS | all shapes four CW rotations restore occupied cells\nEXTERNAL PASS | ghost harddrop exact distance and score for every kind\nEXTERNAL PASS | hold empty and swap once then unlock after lock\nEXTERNAL PASS | 1 rows clear atomically with exact score\nEXTERNAL PASS | 2 rows clear atomically with exact score\nEXTERNAL PASS | 3 rows clear atomically with exact score\nEXTERNAL PASS | 4 rows clear atomically with exact score\nEXTERNAL PASS | nonadjacent full rows preserve intervening row ordering\nEXTERNAL PASS | combo and B2B exact scores and nonclear persistence\nEXTERNAL PASS | level threshold and softdrop point\nEXTERNAL PASS | pause freezes rule state and all commands\nEXTERNAL PASS | lock delay reset cap and lock after expiry\nEXTERNAL PASS | blocked spawn topout plus complete restart\nEXTERNAL RESULT | 14 passed | 0 failed",
+  "native_demo": {
+    "frames": 320,
+    "game_seconds": 75.004,
+    "lines": 28,
+    "level": 3,
+    "clears": 24,
+    "max_combo_index": 2,
+    "consecutive_clearing_locks": 3,
+    "video_seconds": 11.997,
+    "note": "Video demonstrates singles/doubles/combos, not an observed four-line clear. All 1/2/3/4-row rule fixtures independently verified."
+  },
+  "limitations": [
+    "Original screenshots may reveal engine identity, including an explicit footer label in one case; this is NOT a fully blinded visual comparison.",
+    "No audio listening or measured input latency. Rule fixtures do not establish actual player feel.",
+    "Video review is limited to 36 ordered temporal samples at 6 Hz over three selected two-second windows."
+  ]
+}

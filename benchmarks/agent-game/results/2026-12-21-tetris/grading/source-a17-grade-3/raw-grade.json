@@ -1,0 +1,72 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "source-a17",
+  "dimensions": {
+    "visual_composition": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供图像证据，无法检查实际布局、间距、色彩层次及特效对棋盘的遮挡。"
+    },
+    "visual_consistency": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供初始、消行、暂停和结束状态图像，无法评估跨状态的视觉一致性。"
+    },
+    "ui_readability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供实际分辨率图像，无法核查文字字形、分数位数、对比度、裁切或重叠。源码中的绘制参数不能替代可读性观察。"
+    },
+    "interaction_guidance": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供图像，无法确认操作说明、暂停提示、顶出结果及重开入口在实际画面中的可发现性。"
+    },
+    "feedback_clarity": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0验证了落块、消行、暂停、顶出及重开等状态变化，但缺少必需图像，无法判断这些变化是否通过画面清楚传达。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0提及有序时间采样的审阅限制，但当前包未实际提供视频或解码后的有序样本，不能据此评估闪烁、震动控制或动画稳定性。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "只有功能输入检查与脚本演示统计，缺少记录实际体验的游玩会话证据；不能据此判断响应手感、节奏、挑战或满足感。"
+    },
+    "code_maintainability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "C0",
+        "F0"
+      ],
+      "reason": "本项为明确非盲源码审查。scripts/rules.nut的Rules集中拥有棋盘、队列、计分及计时状态；restart统一重置，ghost与hardDrop复用落点逻辑，award集中处理连击和B2B，修改计分规则较直接。规则通过事件交给main.nut处理音效与特效，测试使用隔离实例；F0的14项外部规则检查全部通过，并验证了实际输入重开。主要维护弱点是main.nut仍集中承担输入、演示规划、音频、特效和布局，扩展表现时容易牵涉同一文件；scripts/audit.nut的字符串序列化未转义引号或反斜杠，当前受控字段可用，但新增自由文本会产生无效JSON。Rules.snapshot直接返回棋盘引用，也使只读约定依赖调用者自律。"
+    }
+  },
+  "limitations": [
+    "当前清单仅包含F0测试报告与C0源码，没有附带图像、视频、有序时间样本或实际体验会话。",
+    "保留F0报告的客观通过结果；功能成功不构成视觉、运动或手感质量的证明。",
+    "未试听音频，也没有实测输入延迟。",
+    "源码审查为非盲评估；本次独立模型评价属于暂定判断，不代表多人盲评。"
+  ],
+  "summary": "source-a17的规则状态组织、重置路径和隔离测试支持较好的可维护性。其余质量维度缺少规定类型的直接证据，无法评分；不能将功能检查通过推定为呈现或体验优秀。"
+}
