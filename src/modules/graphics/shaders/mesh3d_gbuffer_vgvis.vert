@@ -47,8 +47,25 @@ layout(set = 1, binding = 24, std430) readonly buffer VgClusters {
 layout(set = 1, binding = 25, std430) readonly buffer VgClusterAssets {
     uint vgClusterAssets[];
 };
-layout(set = 1, binding = 29, std430) readonly buffer VgAssetModels {
-    mat4 vgAssetModels[];
+struct VgInstance {
+    mat4 model;
+    uint materialId;
+    uint assetId;
+    uint clusterBase;
+    uint clusterCount;
+};
+layout(set = 1, binding = 26, std430) readonly buffer VgVisible {
+    uint vgCounter;
+    uint vgVis[];
+};
+layout(set = 1, binding = 29, std430) readonly buffer VgInstances {
+    VgInstance vgInstances[];
+};
+layout(set = 1, binding = 31, std430) readonly buffer VgNormals {
+    float vgNrm[];
+};
+layout(set = 1, binding = 32, std430) readonly buffer VgUvs {
+    float vgUv[];
 };
 
 layout(location = 0) out vec3 vWorldNormal;
@@ -60,9 +77,11 @@ layout(location = 5) out flat uint vClusterId;
 layout(location = 6) out flat uint vTriBase;
 
 void main() {
-    uint cid = gl_InstanceIndex;
-    uint asset = vgClusterAssets[cid];
-    mat4 model = vgAssetModels[asset];
+    uint slot = gl_InstanceIndex;
+    uint packed = vgVis[slot];
+    uint cid = packed & 0xffffu;
+    uint instId = packed >> 16;
+    mat4 model = vgInstances[instId].model;
     uvec4 rng = vgCl[cid * 4u + 1u];
     uint triStart = rng.x;
     uint tri = gl_VertexIndex / 3u;
@@ -84,10 +103,18 @@ void main() {
     vWorldPos = world.xyz;
     gl_Position = ubo.mvp * world;
     // Face normal from world edges; identical for all three corners.
-    vWorldNormal = normalize(cross(w1.xyz - w0.xyz, w2.xyz - w0.xyz));
+    vec3 n0 = vec3(vgNrm[3u * i0], vgNrm[3u * i0 + 1u], vgNrm[3u * i0 + 2u]);
+    vec3 n1 = vec3(vgNrm[3u * i1], vgNrm[3u * i1 + 1u], vgNrm[3u * i1 + 2u]);
+    vec3 n2 = vec3(vgNrm[3u * i2], vgNrm[3u * i2 + 1u], vgNrm[3u * i2 + 2u]);
+    vec3 objN = corner == 0u ? n0 : (corner == 1u ? n1 : n2);
+    mat3 normalMat = transpose(inverse(mat3(model)));
+    vec3 faceN = normalize(cross(w1.xyz - w0.xyz, w2.xyz - w0.xyz));
+    vWorldNormal = length(objN) > 1e-5 ? normalize(normalMat * objN) : faceN;
     vNdcZ = gl_Position.z / max(gl_Position.w, 1e-6);
-    vUV = vec2(0.0);
+    vUV = corner == 0u ? vec2(vgUv[2u * i0], vgUv[2u * i0 + 1u])
+                       : (corner == 1u ? vec2(vgUv[2u * i1], vgUv[2u * i1 + 1u])
+                                       : vec2(vgUv[2u * i2], vgUv[2u * i2 + 1u]));
     vBary = vec3(corner == 0u ? 1.0 : 0.0, corner == 1u ? 1.0 : 0.0, corner == 2u ? 1.0 : 0.0);
-    vClusterId = cid;
+    vClusterId = packed;
     vTriBase = base;
 }

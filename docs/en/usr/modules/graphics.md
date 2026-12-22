@@ -65,4 +65,4 @@ Keep coordinate spaces consistent after window resizing or when drawing to a Can
 - Scene tone mapping accepts `none`, `aces` and `filmic`, with `aces` the default. Unsupported switching preserves the old mode. Final display mapping does not pre-map linear HDR reflections/captures to SDR.
 - Photographic vignette accepts intensity `[0,1]`, default `0`. Invalid/unsupported choices preserve the current setting; unsupported backends accept only `0`. It is separate from transition vignette.
 
-Check Result returns before using the value. Exact signatures belong in [API conventions](../API-CONVENTIONS.md), [Doxygen](https://evengine.github.io/EVEngine/) and your SDK's binding catalog. Advanced effects remain in the [Chinese rendering guide](../../../usr/modules/graphics/rendering-effects.md).
+Check Result returns before using the value. Exact signatures belong in [API conventions](../API-CONVENTIONS.md), [Doxygen](https://evengine.github.io/EVEngine/en/) and your SDK's binding catalog. Advanced effects remain in the [Chinese rendering guide](../../../usr/modules/graphics/rendering-effects.md).

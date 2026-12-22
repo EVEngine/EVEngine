@@ -1,0 +1,740 @@
+
+FILE README.md
+1: # PULSE / STACK
+2: 
+3: A complete 960×720 rhythm Tetris cabinet for **EVEngine SDK 0.7.2**. Original procedural graphics, a hand-drawn 5×7 pixel typeface, and synthesized sound. No downloaded assets, templates, or generated images.
+4: 
+5: ## Launch
+6: 
+7: ```bash
+8: ./launch.sh
+9: ```
+10: 
+11: The script uses the benchmark SDK location, falling back to `eve` on PATH. Override with `EVE_BIN=/path/to/eve ./launch.sh`. Run from a graphical Linux session; the benchmark's Xvfb/Lavapipe environment is supported. All gameplay runs through `main.nut` → `eve_init`, `eve_update`, and `eve_render`.
+12: 
+13: For native MCP inspection:
+14: 
+15: ```bash
+16: ./launch.sh --mcp-port 9010
+17: python3 tools/audit.py snapshot
+18: ```
+19: 
+20: The MCP client uses local newline JSON-RPC, with no third-party Python packages. Port 9010 is its default. `EVE_BIN` also applies to tests.
+21: 
+22: ## Controls
+23: 
+24: | Action | Keys |
+25: |---|---|
+26: | Move | A/D or Left/Right |
+27: | Clockwise / counterclockwise | Up or X / Z |
+28: | Soft drop / hard drop | Down / Space |
+29: | Hold | C or either Shift |
+30: | Pause / resume | P or Escape |
+31: | Restart after game over | R |
+32: | Mute all audio | M |
+33: | Toggle reduced shake (zero displacement) | V |
+34: | Start/exit ordinary-input demo, resetting session | B |
+35: | Rerun isolated rule tests, print results | F9 |
+36: 
+37: Horizontal movement repeats after 160 ms, then every 45 ms. Opposite held directions cancel repeating movement. Soft drop repeats every 35 ms. Rotation/hold/hard drop trigger on press, with OS repeat disabled.
+38: 
+39: ## Rules and scoring
+40: 
+41: * 10×20 visible cells, seven tetrominoes, Fisher–Yates shuffled 7-bag. The reproducible default seed is 72391. Queue displays the next three pieces; the audit snapshot includes the entire queued sequence.
+42: * **SRS**: standard JLSTZ and I 90-degree transition kick tables, tried in their prescribed order. Rotation centers are the 3×3 center for JLSTZ and 4×4 center for I. O preserves its footprint. Positive board y points downward. No 180-degree rotation or T-spin scoring.
+43: * Spawn origin is `(3,-1)`. Cells above the visible board are permitted during play, down to y = -4. A blocked spawn or a lock containing any cell above the visible board ends the game. Top-out locks write no partial piece.
+44: * Ghost and hard drop use the same collision/landing function. Hold is available once until the current piece locks; swapped pieces reset orientation and spawn position.
+45: * Ground contact gives **0.5 seconds** to lock. Successful grounded horizontal moves/rotations reset that timer at most **15 times per piece**. Actual downward movement resets the contact timer. Hard drop locks immediately.
+46: * Filled rows disappear **simultaneously**, with the remaining rows compacted in order.
+47: * Single/double/triple/Tetris: **100 / 300 / 500 / 800 × current level**. Soft drop adds **1/cell**; hard drop adds **2/cell**. Gravity movement earns no drop bonus.
+48: * Combo starts at -1. First clear sets it to 0; each consecutive clearing lock increments it and adds **50 × combo × level**. A non-clearing lock resets combo to -1.
+49: * A Tetris arms back-to-back. Each subsequent Tetris without an intervening non-Tetris clear adds **400 × level**. Non-clearing locks preserve back-to-back; a single/double/triple breaks it. Bonuses stack with combo. UI shows armed status and current combo.
+50: * Level = `1 + floor(total lines / 10)`. Clear bonuses use the level before that clear. Gravity interval is `max(0.045, 0.8 × 0.8^(level−1))` seconds/cell.
+51: * Pause freezes game time, gravity, lock delay, and presentation animation. Movement/drop/hold are ignored while paused. Restart resets board, active piece, bag/queue, hold, scores, levels, chains and game/presentation timers. Mute/reduced-shake preferences persist within the process.
+52: 
+53: ## Rhythm and audio
+54: 
+55: The original 120 BPM, eight-bar / 16-second loop layers synthesized kick, snare, hats, bass, and arpeggio. A shared beat clock drives the cabinet rails, meter, and four-step sequencer. Drops create colored vertical afterimages, expanding elliptical pixel shockwaves, sparks and controlled board displacement. Clears add bright row flashes, outward streaks, larger bursts, score callouts, and rising combo sound pitch. Ghost outlines and opaque locked-cell faces remain readable.
+56: 
+57: `assets/*.wav` are ordinary mono 22,050 Hz PCM files and play through the engine's Audio/Source APIs. Move, rotation, hold, lock, hard drop, clear and game over each have distinct sounds. Regenerate all eight WAVs with:
+58: 
+59: ```bash
+60: python3 tools/synth.py
+61: ```
+62: 
+63: The benchmark has an OpenAL null output device. Native source playback and the audio files are auditable; physical speaker output could not be checked here. The evidence video uses a clearly identified offline reconstruction from the **actual recorded sound-event journal**, using the same WAVs, gains, pitches, loop timing and source retriggers.
+64: 
+65: ## Read-only audit snapshot
+66: 
+67: With the native debug port running:
+68: 
+69: ```bash
+70: python3 tools/audit.py snapshot > evidence/requested-snapshot.json
+71: ```
+72: 
+73: This calls the pure `snapshot_json()` expression through `eve_eval`; evaluation is used **only for inspection**, never to run official gameplay. The result contains:
+74: 
+75: `board[20][10]` (0 empty; 1–7 = I/O/T/S/Z/J/L), `active {kind,rotation,x,y,cells}`, `ghost {y,cells}`, `next`, `hold`, `hold_used`, `score`, `lines`, `level`, `combo`, `back_to_back`, `paused`, `game_over`, `elapsed`, `lock_timer`, `lock_resets`.
+76: 
+77: No snapshot files are written by the frame loop. Serialization occurs only on request, and the external client writes the file. Native MCP clients may request `eve_eval {"expression":"snapshot_json()"}` directly; `game_snapshot()` also returns the table for a debugger. `demo_log_json()`, `event_log_json()`, and `sound_log_json()` expose bounded input/presentation journals. Logs reset with each session.
+78: 
+79: ## Tests and verification
+80: 
+81: ```bash
+82: ./test.sh
+83: ```
+84: 
+85: Runs production `scripts/rules.nut` functions on **isolated fixtures** through the native SDK's script-only runner. It exits unsuccessfully if the expected passing summary is absent or any test fails. Raw results: [evidence/rule-tests.log](evidence/rule-tests.log). Fixtures never alter the live game and do not claim to prove visual gameplay.
+86: 
+87: The 16 deterministic RULE cases cover 100 complete bags and seeded repeatability; walls/floor/occupied collision; four rotations; T floor and I wall kicks; blocked rotations; ghost/hard drop and cell bonuses; hold lockout; 1/2/3/4 simultaneous clears and compaction; combo/B2B/level scoring; pause; bounded lock delay; spawn and lock top-out; full restart.
+88: 
+89: With a freshly launched MCP game, run:
+90: 
+91: ```bash
+92: python3 tools/verify_play.py
+93: ```
+94: 
+95: This checks ordinary **real X11** held movement and native MCP press/release inputs. It verifies rotation, hold/Shift lockout, pause/resume, audio mute, reduced shake, drop scoring and ghost placement, natural top-out from repeated drops, and restart. No board/score/piece/timer mutation occurs. Raw results and genuine actions: [play-tests.log](evidence/play-tests.log), [play-inputs.json](evidence/play-inputs.json), [play-results.json](evidence/play-results.json).
+96: 
+97: Press **B** for the playable attract demonstration. The deterministic placement heuristic evaluates isolated hypothetical placements, then sends left/right/rotate/hard-drop through the same `command()` controller as manual play. It never writes the live board. The screen labels this **DEMO / SCRIPTED INPUTS**. Press B to start a fresh manual session. To reproduce the 1,200-frame sampling budget (60-second target at 20 Hz; native readback took about 92 seconds here):
+98: 
+99: ```bash
+100: python3 tools/capture_demo.py 60
+101: python3 tools/build_video.py
+102: ```
+103: 
+104: All PNGs come from native `eve_screenshot`, the engine-owned presented render target; there is no desktop/Xvfb framebuffer capture. [capture-manifest.json](evidence/capture-manifest.json) records frame times and native receipts. [demo-inputs.json](evidence/demo-inputs.json), [demo-events.json](evidence/demo-events.json), [demo-sounds.json](evidence/demo-sounds.json), and [demo-final-snapshot.json](evidence/demo-final-snapshot.json) record the actual run. See [evidence/VERIFICATION.md](evidence/VERIFICATION.md) for inspected frames and measured results.
+105: 
+106: ## Limitations
+107: 
+108: Single-player endless mode; no persistent high-score file, multiplayer, T-spins, or 180-degree rotation. Music is one original looping track. The demo is a simple placement heuristic, can eventually top out, and restarts after three seconds. The renderer clamps a long update to 50 ms for input/physics stability, so unusually long stalls can temporarily desynchronize the audio clock. This SDK's debug `eve_restart` with script reload lost bootstrap globals during development; verification used fresh `./launch.sh` processes. In-game R/B resets work and are independently input-tested. The engine and benchmark were not modified.
+
+FILE config.nut
+1: config = {
+2:  width = 960
+3:  height = 720
+4:  title = "PULSE / STACK — Rhythm Tetris"
+5:  debug = false
+6:  hotReload = false
+7:  modules = ["keyboard", "audio", "sound", "timer"]
+8: };
+
+FILE launch.sh
+1: #!/usr/bin/env bash
+2: set -euo pipefail
+3: cd "$(dirname "$0")"
+4: EVE_BIN="${EVE_BIN:-/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-pilot/tools/eve-sdk/eve-sdk/linux/bin/eve}"
+5: if [[ ! -x "$EVE_BIN" ]]; then EVE_BIN="$(command -v eve)"; fi
+6: exec "$EVE_BIN" run "$@" .
+
+FILE main.nut
+1: dofile("scripts/rules.nut");
+2: dofile("scripts/font.nut");
+3: function hi(a,b){return a>b?a:b;}
+4: function lo(a,b){return a<b?a:b;}
+5: // Engine-independent helpers used by production rules as well.
+6: max <- hi; min <- lo;
+7: COLORS <- [[0.20,0.85,0.94],[0.98,0.79,0.27],[0.69,0.46,0.98],[0.40,0.88,0.57],[0.98,0.36,0.47],[0.32,0.53,0.98],[1.0,0.57,0.24]];
+8: ORANGE <- [1.0,0.48,0.20]; WHITE <- [0.88,0.94,0.97]; DIM <- [0.39,0.49,0.58];
+9: game <- null; sounds <- {}; music <- null; muted <- false; reduced <- false;
+10: clockTime <- 0.0; pulse <- 0.0; shake <- 0.0; impact <- 0.0; effects <- []; trails <- []; clearFlash <- [];
+11: notice <- "FIND YOUR RHYTHM"; subnotice <- "BUILD / DROP / REPEAT"; noticeTime <- 3.0;
+12: keyState <- {}; repeatDir <- 0; repeatTime <- 0.0; softTime <- 0.0;
+13: demo <- false; demoTime <- 0.0; demoPlan <- null; demoSerial <- -1; demoAction <- 0.0; demoLog <- [];
+14: soundJournal <- []; eventJournal <- []; shockwaves <- [];
+15: function rect(x,y,w,h,c,a=1.0){if(w>0&&h>0&&a>0)gfx.drawSolidRect(x.tofloat(),y.tofloat(),w.tofloat(),h.tofloat(),c[0].tofloat(),c[1].tofloat(),c[2].tofloat(),a.tofloat());}
+16: function outline(x,y,w,h,c,a=1.0,t=1){rect(x,y,w,t,c,a);rect(x,y+h-t,w,t,c,a);rect(x,y,t,h,c,a);rect(x+w-t,y,t,h,c,a);}
+17: function playSound(name){
+18:  local pitch=name=="clear"?1.0+lo(game.combo,6)*0.055:1.0;
+19:  soundJournal.append({t=clockTime,name=name,pitch=pitch,muted=muted});if(soundJournal.len()>4096)soundJournal.remove(0);
+20:  if(!muted&&name in sounds){sounds[name].setPitch(pitch.tofloat());sounds[name].stop();sounds[name].play();}
+21: }
+22: function announce(a,b){notice=a;subnotice=b;noticeTime=2.2;}
+23: function resetGame(seed=72391){game=Rules(seed);effects=[];trails=[];clearFlash=[];shake=0.0;impact=0.0;repeatDir=0;repeatTime=0.0;softTime=0.0;demoSerial=-1;demoTime=0.0;demoLog=[];soundJournal=[];eventJournal=[];shockwaves=[];announce(demo?"DEMO / LIVE INPUTS":"FIND YOUR RHYTHM",demo?"B TO TAKE CONTROL":"BUILD / DROP / REPEAT");if(music!=null){music.stop();music.play();}clockTime=0.0;}
+24: function burst(x,y,c,n=16,power=1.0){for(local i=0;i<n;i++){local angle=i*6.283185/n+clockTime;local speed=(70+(i*37)%170)*power;effects.append({x=x,y=y,vx=cos(angle)*speed,vy=sin(angle)*speed-30,life=0.45+(i%5)*0.07,total=0.75,c=c,size=2+(i%3)});}}
+25: function processEvents(){foreach(e in game.events){
+26:  if(e.type=="drop"||e.type=="clear"||e.type=="over"){eventJournal.append(e);if(eventJournal.len()>2048)eventJournal.remove(0);}
+27: 
+28:  if(e.type=="move"||e.type=="rotate"||e.type=="hold")playSound(e.type);
+29:  if(e.type=="over"){playSound("over");shake=8;announce("SIGNAL LOST","R TO RESTART");}
+30:  if(e.type=="drop"){
+31:   local cx=0.0,cy=0.0;foreach(c in e.data.cells){cx+=345+c[0]*30;cy+=93+c[1]*30;}shockwaves.append({x=cx/4,y=cy/4,life=0.42,total=0.42,c=COLORS[e.data.kind]});
+32:   playSound("drop");shake=lo(10,3+(e.data.to-e.data.from)*0.25);impact=0.3;
+33:   foreach(c in e.data.cells){trails.append({x=c[0],from=e.data.from,to=c[1],life=0.28,c=COLORS[e.data.kind]});burst(345+c[0]*30,93+c[1]*30,COLORS[e.data.kind],10,0.8);}
+34:  }
+35:  if(e.type=="lock"){
+36:   playSound("lock");shake=hi(shake,3.5);impact=0.23;
+37:   foreach(c in e.data.cells)burst(345+c[0]*30,93+c[1]*30,COLORS[e.data.kind],5,0.45);
+38:  }
+39:  if(e.type=="clear"){
+40:   playSound("clear");shake=6+e.data.count*1.4;impact=0.48;
+41:   foreach(y in e.data.rows){clearFlash.append({y=y,life=0.48});for(local x=0;x<10;x++)burst(345+x*30,93+y*30,ORANGE,7,1.5);}
+42:   local names=["","SINGLE","DOUBLE","TRIPLE","TETRIS"];
+43:   announce(names[e.data.count]+(game.combo>0?" / COMBO "+game.combo:""),"+"+e.data.points+"  "+(game.back_to_back?"BACK-TO-BACK READY":"LINES IN SYNC"));
+44:  }
+45: }game.events.clear();}
+46: function command(action,origin="KEY"){
+47:  if(demo&&origin=="DEMO"){demoLog.append({t=game.elapsed,action=action});if(demoLog.len()>8192)demoLog.remove(0);}
+48:  if(action=="left")return game.tryMove(-1);
+49:  if(action=="right")return game.tryMove(1);
+50:  if(action=="cw")return game.tryRotate(1);
+51:  if(action=="ccw")return game.tryRotate(-1);
+52:  if(action=="drop"){game.hardDrop();return true;}
+53:  if(action=="hold")return game.doHold();
+54:  if(action=="soft")return game.tryMove(0,1,true);
+55:  return false;
+56: }
+57: function keyPress(k){
+58:  if(k=="m"){muted=!muted;audio.setVolume(muted?0.0:0.8);return;}
+59:  if(k=="v"){reduced=!reduced;return;}
+60:  if(k=="p"||k=="escape"){game.togglePause();if(music!=null){if(game.paused)music.pause();else music.play();}return;}
+61:  if(k=="r"&&game.game_over){resetGame();return;}
+62:  if(k=="b"){demo=!demo;resetGame();return;}
+63:  if(k=="f9"){runRuleTests();return;}
+64:  if(demo)return;
+65:  if(k=="left"||k=="a")command("left");
+66:  if(k=="right"||k=="d")command("right");
+67:  if(k=="up"||k=="x")command("cw");
+68:  if(k=="z")command("ccw");
+69:  if(k=="space")command("drop");
+70:  if(k=="c"||k=="lshift"||k=="rshift"||k=="left shift"||k=="right shift")command("hold");
+71:  if(k=="down")command("soft");
+72: }
+73: // Listen to platform events through the documented async event entry. SDL polling
+74: // remains the physical-held-key source; native MCP events use the same transitions.
+75: eventKeys <- {};
+76: function listenPress(){asyncOnEvent("keypressed").then(function(k){eventKeys[k.tolower()]<-true;listenPress();});}
+77: function listenRelease(){asyncOnEvent("keyreleased").then(function(k){eventKeys[k.tolower()]<-false;listenRelease();});}
+78: function down(k){return keyboard.isDown(k)||(k in eventKeys&&eventKeys[k]);}
+79: function pollKeys(){foreach(k in ["left","right","a","d","up","x","z","down","space","c","lshift","rshift","left shift","right shift","p","escape","r","m","v","b","f9"]){local d=down(k);local prev=(k in keyState)?keyState[k]:false;if(d&&!prev)keyPress(k);keyState[k]<-d;}}
+80: // Search reachable poses through production moves/rotations. Evaluation reads hypothetical
+81: // isolated boards; the live board is changed ONLY by ordinary command() inputs.
+82: function chooseDemo(){
+83:  local a=game.active,best=null,bestCost=1e20;
+84:  for(local rot=0;rot<4;rot++)for(local xx=-2;xx<10;xx++){
+85:   if(!game.valid(a.kind,rot,xx,a.y))continue;
+86:   local yy=a.y;while(game.valid(a.kind,rot,xx,yy+1))yy++;
+87:   local cells=pieceCells(a.kind,rot,xx,yy),bad=false,copy=[];
+88:   foreach(row in game.board)copy.append(clone row);
+89:   foreach(c in cells){if(c[1]<0){bad=true;break;}copy[c[1]][c[0]]=a.kind+1;}if(bad)continue;
+90:   local cleared=0,kept=[];foreach(row in copy){local full=true;foreach(v in row)if(v==0)full=false;if(full)cleared++;else kept.append(row);}while(kept.len()<20)kept.insert(0,array(10,0));
+91:   local heights=[],holes=0,total=0,bump=0,high=0;
+92:   for(local x=0;x<10;x++){local h=0,seen=false;for(local y=0;y<20;y++){if(kept[y][x]!=0){if(!seen)h=20-y;seen=true;}else if(seen)holes++;}heights.append(h);total+=h;high=hi(high,h);if(x>0)bump+=abs(h-heights[x-1]);}
+93:   local cost=holes*9.0+total*0.52+bump*0.8+high*0.3-cleared*5.5;
+94:   if(cost<bestCost){bestCost=cost;best={rotation=rot,x=xx};}
+95:  }
+96:  return best;
+97: }
+98: function updateDemo(dt){
+99:  if(game.game_over){demoTime+=dt;if(demoTime>3)resetGame();return;}
+100:  if(game.serial!=demoSerial){demoSerial=game.serial;demoPlan=chooseDemo();demoAction=0.30;}
+101:  demoAction-=dt;if(demoAction>0||demoPlan==null)return;demoAction=0.085;
+102:  if(game.active.rotation!=demoPlan.rotation){if(!command("cw","DEMO"))command("drop","DEMO");return;}
+103:  if(game.active.x<demoPlan.x){if(!command("right","DEMO"))command("drop","DEMO");return;}
+104:  if(game.active.x>demoPlan.x){if(!command("left","DEMO"))command("drop","DEMO");return;}
+105:  command("drop","DEMO");
+106: }
+107: function game_snapshot(){return game.snapshot();}
+108: function demo_input_log(){return demoLog;}
+109: eve_init <- function(){
+110:  gfx.setBackgroundColor(0.025,0.035,0.055,1.0);keyboard.setKeyRepeat(false);
+111:  sounds={};foreach(n in ["move","rotate","hold","lock","drop","clear","over"]){local data=sound.newSoundDataFromFile("assets/"+n+".wav");sounds[n]<-audio.newSource(data);sounds[n].setVolume(n=="move"?0.18:0.48);}
+112:  music=audio.newSource(sound.newSoundDataFromFile("assets/pulse_120.wav"));music.setLooping(true);music.setVolume(0.48);audio.setVolume(0.8);
+113:  resetGame();listenPress();listenRelease();runRuleTests();print("PULSE / STACK ready. B: ordinary-input demo. F9: isolated production RULE tests.\n");
+114: };
+115: eve_update <- function(dt){
+116:  dt=lo(dt,0.05);pollKeys();if(!game.paused){clockTime+=dt;pulse=pow(1.0-(clockTime%0.5)/0.5,3);}
+117:  if(!game.paused&&!game.game_over){if(demo)updateDemo(dt);else{
+118:   local dir=(down("left")||down("a")?-1:0)+(down("right")||down("d")?1:0);
+119:   if(dir!=repeatDir){repeatDir=dir;repeatTime=0.16;}else if(dir!=0){repeatTime-=dt;while(repeatTime<=0){command(dir<0?"left":"right");repeatTime+=0.045;}}
+120:   if(down("down")){softTime-=dt;while(softTime<=0){command("soft");softTime+=0.035;}}else softTime=0;
+121:  }}else if(demo&&game.game_over&&!game.paused)updateDemo(dt);
+122:  game.tick(dt);processEvents();
+123:  if(game.paused)return;
+124:  shake=hi(0,shake-dt*28);impact=hi(0,impact-dt);noticeTime=hi(0,noticeTime-dt);
+125:  for(local i=shockwaves.len()-1;i>=0;i--){shockwaves[i].life-=dt;if(shockwaves[i].life<=0)shockwaves.remove(i);}
+126:  for(local i=effects.len()-1;i>=0;i--){local p=effects[i];p.life-=dt;if(p.life<=0){effects.remove(i);continue;}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt;p.vx*=0.985;}
+127:  for(local i=trails.len()-1;i>=0;i--){trails[i].life-=dt;if(trails[i].life<=0)trails.remove(i);}
+128:  for(local i=clearFlash.len()-1;i>=0;i--){clearFlash[i].life-=dt;if(clearFlash[i].life<=0)clearFlash.remove(i);}
+129: };
+130: function block(px,py,size,k,alpha=1.0,ghost=false){local c=COLORS[k];if(ghost){outline(px+3,py+3,size-6,size-6,c,alpha,2);rect(px+7,py+size-8,size-14,2,c,alpha*0.6);return;}
+131:  rect(px+1,py+1,size-2,size-2,c,alpha*0.90);rect(px+4,py+4,size-8,size-8,[c[0]*0.7,c[1]*0.7,c[2]*0.7],alpha);
+132:  rect(px+2,py+2,size-4,2,WHITE,alpha*0.55);rect(px+2,py+4,2,size-7,WHITE,alpha*0.16);rect(px+size-4,py+5,2,size-7,[0.02,0.03,0.05],alpha*0.35);
+133:  rect(px+size-8,py+size-8,3,3,WHITE,alpha*0.55);
+134: }
+135: function mini(kind,x,y,size=20){if(kind==null)return;foreach(c in pieceCells(kind,0))block(x+c[0]*size,y+c[1]*size,size,kind);}
+136: function panel(x,y,w,h){rect(x,y,w,h,[0.045,0.065,0.09]);outline(x,y,w,h,[0.13,0.19,0.24]);rect(x,y,3,16,ORANGE);}
+137: eve_render <- function(){
+138:  gfx.clear();
+139:  // Rhythmic architecture: beat rails, sequenced meter and travelling scan accents.
+140:  for(local i=0;i<12;i++){local x=20+i*84;rect(x,0,1,720,[0.12,0.19,0.24],0.18);}
+141:  for(local i=0;i<5;i++)rect(0,95+i*140,960,1,[0.12,0.19,0.24],0.2);
+142:  rect(0,0,960,4,ORANGE,0.3+pulse*0.7);rect(0,716,960,4,ORANGE,0.2+pulse*0.5);
+143:  drawLabel("PULSE",40,34,5,WHITE);drawLabel("/ STACK",41,78,3,ORANGE);
+144:  drawLabel("RHYTHM TETRIS",42,111,1,DIM);
+145:  drawLabel("120 BPM",42,143,2,WHITE);drawLabel("01 / INDUSTRIAL",42,165,1,DIM);
+146:  for(local i=0;i<28;i++){local h=4+((i*13)%15)+pulse*(5+(i%4)*6);rect(42+i*8,207-h,5,h,i%4==0?ORANGE:[0.18,0.39,0.45],0.85);}
+147:  panel(40,233,250,129);drawLabel("HOLD",57,249,2,DIM);drawLabel(game.hold_used?"LOCKED":"C / SHIFT",175,252,1,game.hold_used?ORANGE:DIM);mini(game.hold,110,283,23);
+148:  panel(40,379,250,103);drawLabel("RESONANCE",57,395,1,DIM);
+149:  drawLabel(game.combo>0?"COMBO "+game.combo:"STAY IN FLOW",57,419,2,game.combo>0?ORANGE:WHITE);
+150:  drawLabel(game.back_to_back?"B2B / ARMED":"CHAIN TETRIS CLEARS",57,454,1,game.back_to_back?ORANGE:DIM);
+151:  drawLabel("MOVE     A D / ARROWS",42,516,1.25,DIM);drawLabel("ROTATE   UP X / Z",42,537,1.25,DIM);drawLabel("DROP     SPACE / DOWN",42,558,1.25,DIM);drawLabel("HOLD     C / SHIFT",42,579,1.25,DIM);
+152:  drawLabel("P / ESC  PAUSE",42,614,1,WHITE);drawLabel("B        DEMO / RESET",42,635,1,WHITE);
+153:  drawLabel("M  "+(muted?"MUTED":"AUDIO ON"),42,667,1,muted?ORANGE:DIM);drawLabel("V  "+(reduced?"SHAKE LOW":"SHAKE ON"),166,667,1,DIM);
+154:  local sx=reduced?0:sin(clockTime*89)*shake,sy=reduced?0:cos(clockTime*73)*shake*0.55;
+155:  local bx=330+sx,by=78+sy;
+156:  rect(bx-9,by-9,318,618,[0.04,0.07,0.10]);outline(bx-6,by-6,312,612,[0.20,0.34,0.40],0.6+pulse*0.3,2);
+157:  rect(bx,by,300,600,[0.025,0.045,0.065]);
+158:  for(local y=0;y<20;y++)for(local x=0;x<10;x++){rect(bx+x*30+1,by+y*30+1,28,28,[(x+y)%2==0?0.04:0.035,0.064,0.084]);if(game.board[y][x]>0)block(bx+x*30,by+y*30,30,game.board[y][x]-1);}
+159:  // Ghost is outlined; effects remain translucent and never obscure grid occupancy.
+160:  if(!game.game_over){local a=game.active;foreach(c in pieceCells(a.kind,a.rotation,a.x,game.ghost()))if(c[1]>=0)block(bx+c[0]*30,by+c[1]*30,30,a.kind,0.48,true);
+161:  foreach(t in trails){local top=hi(0,t.from);rect(bx+t.x*30+5,by+top*30,20,(t.to-top+1)*30,t.c,t.life*0.6);}
+162:  foreach(c in pieceCells(a.kind,a.rotation,a.x,a.y))if(c[1]>=0)block(bx+c[0]*30,by+c[1]*30,30,a.kind);
+163:  if(game.grounded()){local frac=lo(1,game.lock_timer/0.5);rect(bx,by+601,300*frac,3,ORANGE);}}
+164:  foreach(f in clearFlash){local a=f.life/0.48;rect(bx,by+f.y*30,300,30,WHITE,a*0.75);rect(bx-18*(1-a),by+f.y*30+14,336*(1+(1-a)*0.15),2,ORANGE,a);}
+165:  foreach(ring in shockwaves){local age=1-ring.life/ring.total;local radius=12+age*130;for(local i=0;i<64;i++){local a=i*6.283185/64;local xx=ring.x+cos(a)*radius,yy=ring.y+sin(a)*radius*0.36;if(xx>bx-24&&xx<bx+324&&yy>by-8&&yy<by+610)rect(xx+sx,yy+sy,3,2,ring.c,(1-age)*0.8);}}
+166:  foreach(p in effects)rect(p.x+sx,p.y+sy,p.size,p.size,p.c,lo(1,p.life*2));
+167:  if(impact>0){local t=1-impact/0.48;outline(bx-4-t*18,by-4-t*12,308+t*36,608+t*24,ORANGE,impact*0.9,2);rect(bx,by+597,300,3,WHITE,impact*1.8);}
+168:  drawLabel("10 / 20",332,44,1,DIM);drawLabel(demo?"DEMO / SCRIPTED INPUTS":"LIVE / MANUAL",468,44,1,demo?ORANGE:DIM);
+169:  panel(672,78,248,123);drawLabel("SCORE",690,96,2,DIM);drawLabel(format("%07d",game.score),690,128,4,WHITE);drawLabel("EVERY DROP COUNTS",690,178,1,DIM);
+170:  panel(672,217,117,79);drawLabel("LEVEL",688,231,1,DIM);drawLabel(format("%02d",game.level),688,253,3,ORANGE);
+171:  panel(803,217,117,79);drawLabel("LINES",819,231,1,DIM);drawLabel(format("%03d",game.lines),819,253,3,WHITE);
+172:  rect(672,308,248,3,[0.13,0.2,0.25]);rect(672,308,248*(game.lines%10)/10.0,3,ORANGE);
+173:  panel(672,330,248,236);drawLabel("NEXT / 7-BAG",690,346,1,DIM);
+174:  for(local i=0;i<3;i++){drawLabel("0"+(i+1),690,383+i*58,1,DIM);mini(game.queue[i],747,370+i*58,20);}
+175:  if(noticeTime>0){drawLabel(notice,674,596,notice.len()>19?1:2,ORANGE);drawLabel(subnotice,674,627,1,DIM);}
+176:  else {drawLabel("DROP WITH INTENT",674,596,2,WHITE);drawLabel("STACK TO THE BEAT",674,627,1,DIM);}
+177:  local beats=(clockTime*2).tointeger()%4;for(local i=0;i<4;i++)rect(674+i*62,659,51,8,i==beats?ORANGE:[0.12,0.19,0.23],i==beats?0.5+0.5*pulse:1);
+178:  drawLabel(format("%02d:%02d",game.elapsed.tointeger()/60,game.elapsed.tointeger()%60),852,690,1,DIM);
+179:  if(game.paused||game.game_over){rect(bx,by+206,300,176,[0.02,0.035,0.05],0.96);outline(bx,by+206,300,176,ORANGE,0.8,2);drawLabel(game.paused?"PAUSED":"SIGNAL LOST",bx+24,by+235,game.paused?4:3,WHITE);drawLabel(game.paused?"P / ESC TO RESUME":"R TO RESTART",bx+27,by+297,2,ORANGE);drawLabel(game.paused?"TAKE A BREATH":"ONE MORE SESSION",bx+33,by+342,1,DIM);}
+180: };
+181: dofile("tests/rules_test.nut");
+182: 
+183: dofile("scripts/audit.nut");
+
+FILE scripts/audit.nut
+1: // Read-only on-demand JSON, no disk work on the render path.
+2: function auditJson(v){
+3:  local t=typeof v;
+4:  if(t=="null")return "null";
+5:  if(t=="bool")return v?"true":"false";
+6:  if(t=="integer"||t=="float")return v.tostring();
+7:  if(t=="string")return "\""+v+"\"";
+8:  local out=t=="array"?"[":"{",first=true;
+9:  foreach(k,value in v){if(!first)out+=",";first=false;if(t!="array")out+="\""+k+"\":";out+=auditJson(value);}
+10:  return out+(t=="array"?"]":"}");
+11: }
+12: function snapshot_json(){return auditJson(game_snapshot());}
+13: function demo_log_json(){return auditJson(demo_input_log());}
+14: 
+15: function sound_log_json(){return auditJson(soundJournal);}
+16: function event_log_json(){return auditJson(eventJournal);}
+
+FILE scripts/font.nut
+1: // Original procedural 5x7 cabinet type. Each integer is one glyph row.
+2: GLYPHS <- {
+3:  A=[14,17,17,31,17,17,17],B=[30,17,17,30,17,17,30],C=[15,16,16,16,16,16,15],D=[30,17,17,17,17,17,30],E=[31,16,16,30,16,16,31],F=[31,16,16,30,16,16,16],G=[15,16,16,23,17,17,15],H=[17,17,17,31,17,17,17],I=[31,4,4,4,4,4,31],J=[7,2,2,2,18,18,12],K=[17,18,20,24,20,18,17],L=[16,16,16,16,16,16,31],M=[17,27,21,21,17,17,17],N=[17,25,21,19,17,17,17],O=[14,17,17,17,17,17,14],P=[30,17,17,30,16,16,16],Q=[14,17,17,17,21,18,13],R=[30,17,17,30,20,18,17],S=[15,16,16,14,1,1,30],T=[31,4,4,4,4,4,4],U=[17,17,17,17,17,17,14],V=[17,17,17,17,17,10,4],W=[17,17,17,21,21,21,10],X=[17,17,10,4,10,17,17],Y=[17,17,10,4,4,4,4],Z=[31,1,2,4,8,16,31],
+4:  ["0"]=[14,17,19,21,25,17,14],["1"]=[4,12,4,4,4,4,14],["2"]=[14,17,1,2,4,8,31],["3"]=[30,1,1,14,1,1,30],["4"]=[2,6,10,18,31,2,2],["5"]=[31,16,16,30,1,1,30],["6"]=[14,16,16,30,17,17,14],["7"]=[31,1,2,4,8,8,8],["8"]=[14,17,17,14,17,17,14],["9"]=[14,17,17,15,1,1,14],
+5:  ["/"]=[1,2,2,4,8,8,16],["-"]=[0,0,0,31,0,0,0],["+"]=[0,4,4,31,4,4,0],[":"]=[0,4,4,0,4,4,0],["."]=[0,0,0,0,0,6,6],[">"]=[16,8,4,2,4,8,16],["["]=[14,8,8,8,8,8,14],["]"]=[14,2,2,2,2,2,14],["!"]=[4,4,4,4,4,0,4]
+6: };
+7: function drawLabel(s,x,y,scale=2,c=null,a=1.0){
+8:  if(c==null)c=[0.84,0.9,0.94];s=s.toupper();
+9:  for(local i=0;i<s.len();i++){local ch=s.slice(i,i+1);if(ch in GLYPHS){local rows=GLYPHS[ch];for(local yy=0;yy<7;yy++)for(local xx=0;xx<5;xx++)if((rows[yy]&(1<<(4-xx)))!=0)gfx.drawSolidRect((x+i*6*scale+xx*scale).tofloat(),(y+yy*scale).tofloat(),scale.tofloat(),scale.tofloat(),c[0].tofloat(),c[1].tofloat(),c[2].tofloat(),a.tofloat());}}
+10: }
+
+FILE scripts/rules.nut
+1: // Production game rules. No renderer, input device, or native engine dependencies.
+2: SHAPES <- [
+3:  [[0,1],[1,1],[2,1],[3,1]],
+4:  [[1,0],[2,0],[1,1],[2,1]],
+5:  [[1,0],[0,1],[1,1],[2,1]],
+6:  [[1,0],[2,0],[0,1],[1,1]],
+7:  [[0,0],[1,0],[1,1],[2,1]],
+8:  [[0,0],[0,1],[1,1],[2,1]],
+9:  [[2,0],[0,1],[1,1],[2,1]]
+10: ];
+11: KINDS <- ["I","O","T","S","Z","J","L"];
+12: // Official SRS kick tables in screen coordinates (positive y down).
+13: JKICKS <- {
+14:  ["0>1"]=[[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],
+15:  ["1>0"]=[[0,0],[1,0],[1,1],[0,-2],[1,-2]],
+16:  ["1>2"]=[[0,0],[1,0],[1,1],[0,-2],[1,-2]],
+17:  ["2>1"]=[[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],
+18:  ["2>3"]=[[0,0],[1,0],[1,-1],[0,2],[1,2]],
+19:  ["3>2"]=[[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]],
+20:  ["3>0"]=[[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]],
+21:  ["0>3"]=[[0,0],[1,0],[1,-1],[0,2],[1,2]]
+22: };
+23: IKICKS <- {
+24:  ["0>1"]=[[0,0],[-2,0],[1,0],[-2,1],[1,-2]],
+25:  ["1>0"]=[[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
+26:  ["1>2"]=[[0,0],[-1,0],[2,0],[-1,-2],[2,1]],
+27:  ["2>1"]=[[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
+28:  ["2>3"]=[[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
+29:  ["3>2"]=[[0,0],[-2,0],[1,0],[-2,1],[1,-2]],
+30:  ["3>0"]=[[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
+31:  ["0>3"]=[[0,0],[-1,0],[2,0],[-1,-2],[2,1]]
+32: };
+33: function pieceCells(kind, rot, x=0, y=0) {
+34:  local out=[];
+35:  foreach(p in SHAPES[kind]) {
+36:   local a=p[0], b=p[1];
+37:   if(kind!=1) for(local r=0;r<rot;r++){local t=a;a=(kind==0?3:2)-b;b=t;}
+38:   out.append([a+x,b+y]);
+39:  }
+40:  return out;
+41: }
+42: class Rules {
+43:  board=null; queue=null; bag=null; active=null; hold=null; hold_used=false;
+44:  score=0; lines=0; level=1; combo=-1; back_to_back=false;
+45:  paused=false; game_over=false; elapsed=0.0; gravity=0.0; lock_timer=0.0; resets=0;
+46:  seed=1; events=null; serial=0;
+47:  constructor(s=1){restart(s);}
+48:  function random(n){seed=(seed*16807)%2147483647;return seed%n;}
+49:  function refill(){while(queue.len()<7){local b=[0,1,2,3,4,5,6];for(local i=6;i>0;i--){local j=random(i+1),t=b[i];b[i]=b[j];b[j]=t;}foreach(k in b)queue.append(k);}}
+50:  function restart(s=1){
+51:   seed=s; board=[];for(local y=0;y<20;y++)board.append(array(10,0));
+52:   queue=[];bag=[];events=[];score=0;lines=0;level=1;combo=-1;back_to_back=false;
+53:   hold=null;hold_used=false;paused=false;game_over=false;elapsed=0.0;gravity=0.0;lock_timer=0.0;resets=0;serial=0;
+54:   refill();spawn();
+55:  }
+56:  function emit(type, data=null){events.append({type=type,data=data,time=elapsed});}
+57:  function valid(kind,rot,x,y){foreach(c in pieceCells(kind,rot,x,y)){if(c[0]<0||c[0]>=10||c[1]>=20||c[1]< -4)return false;if(c[1]>=0&&board[c[1]][c[0]]!=0)return false;}return true;}
+58:  function spawn(kind=null){
+59:   if(kind==null){kind=queue.remove(0);refill();}
+60:   active={kind=kind,rotation=0,x=3,y=-1};gravity=0.0;lock_timer=0.0;resets=0;serial++;
+61:   if(!valid(kind,0,3,-1)){game_over=true;emit("over");}
+62:  }
+63:  function grounded(){return !valid(active.kind,active.rotation,active.x,active.y+1);}
+64:  function ghost(){local y=active.y;while(valid(active.kind,active.rotation,active.x,y+1))y++;return y;}
+65:  function resetLock(was){if(was&&resets<15){lock_timer=0.0;resets++;}}
+66:  function tryMove(dx,dy=0,soft=false){
+67:   if(paused||game_over)return false;
+68:   local a=active,was=grounded();
+69:   if(!valid(a.kind,a.rotation,a.x+dx,a.y+dy))return false;
+70:   a.x+=dx;a.y+=dy;if(dy>0){if(soft)score+=dy;lock_timer=0.0;}else resetLock(was);
+71:   if(dx!=0)emit("move");return true;
+72:  }
+73:  function tryRotate(dir){
+74:   if(paused||game_over)return false;
+75:   local a=active,n=(a.rotation+dir+4)%4,was=grounded();
+76:   local kicks=a.kind==1?[[0,0]]:(a.kind==0?IKICKS:JKICKS)[a.rotation+">"+n];
+77:   foreach(k in kicks)if(valid(a.kind,n,a.x+k[0],a.y+k[1])){a.x+=k[0];a.y+=k[1];a.rotation=n;resetLock(was);emit("rotate");return true;}
+78:   return false;
+79:  }
+80:  function doHold(){if(paused||game_over||hold_used)return false;local k=active.kind;if(hold==null)spawn();else spawn(hold);hold=k;hold_used=true;emit("hold");return true;}
+81:  function clearRows(){
+82:   local kept=[],rows=[];
+83:   for(local y=0;y<20;y++){local full=true;foreach(v in board[y])if(v==0)full=false;if(full)rows.append(y);else kept.append(board[y]);}
+84:   while(kept.len()<20)kept.insert(0,array(10,0));board=kept;return rows;
+85:  }
+86:  function award(n){
+87:   if(n==0){combo=-1;return 0;}
+88:   combo++;local pointsBase=[0,100,300,500,800][n]*level;
+89:   if(n==4&&back_to_back)pointsBase+=(800*level)/2;
+90:   pointsBase+=50*combo*level;score+=pointsBase;back_to_back=(n==4);lines+=n;level=1+lines/10;
+91:   return pointsBase;
+92:  }
+93:  function lock(){
+94:   local cells=pieceCells(active.kind,active.rotation,active.x,active.y),k=active.kind;
+95:   foreach(c in cells)if(c[1]<0){game_over=true;emit("over");return;}
+96:   foreach(c in cells)board[c[1]][c[0]]=k+1;
+97:   emit("lock",{cells=cells,kind=k});local rows=clearRows(),points=award(rows.len());
+98:   if(rows.len()>0)emit("clear",{rows=rows,count=rows.len(),points=points,combo=combo,b2b=back_to_back});
+99:   hold_used=false;spawn();
+100:  }
+101:  function hardDrop(){if(paused||game_over)return 0;local from=active.y,to=ghost(),cells=pieceCells(active.kind,active.rotation,active.x,to);active.y=to;score+=2*(to-from);emit("drop",{from=from,to=to,cells=cells,kind=active.kind});lock();return to-from;}
+102:  function togglePause(){if(!game_over){paused=!paused;emit("pause");}}
+103:  function tick(dt){if(paused||game_over)return;elapsed+=dt;gravity+=dt;
+104:   local interval=0.8*pow(0.8,level-1);if(interval<0.045)interval=0.045;
+105:   while(gravity>=interval){gravity-=interval;if(!tryMove(0,1))break;}
+106:   if(grounded()){lock_timer+=dt;if(lock_timer>=0.5)lock();}else lock_timer=0.0;
+107:  }
+108:  function snapshot(){
+109:   return {board=board,active={kind=KINDS[active.kind],rotation=active.rotation,x=active.x,y=active.y,cells=pieceCells(active.kind,active.rotation,active.x,active.y)},ghost={y=ghost(),cells=pieceCells(active.kind,active.rotation,active.x,ghost())},next=queue.map(function(k){return KINDS[k];}),hold=hold==null?null:KINDS[hold],hold_used=hold_used,score=score,lines=lines,level=level,combo=combo,back_to_back=back_to_back,paused=paused,game_over=game_over,elapsed=elapsed,lock_timer=lock_timer,lock_resets=resets};
+110:  }
+111: }
+
+FILE test.sh
+1: #!/usr/bin/env bash
+2: set -euo pipefail
+3: cd "$(dirname "$0")"
+4: EVE_BIN="${EVE_BIN:-/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-pilot/tools/eve-sdk/eve-sdk/linux/bin/eve}"
+5: if [[ ! -x "$EVE_BIN" ]]; then EVE_BIN="$(command -v eve)"; fi
+6: mkdir -p evidence
+7: "$EVE_BIN" run --no-window --root tests/runner.nut . > evidence/rule-tests.log 2>&1
+8: cat evidence/rule-tests.log
+9: grep -q 'RULE RESULT | 16 passed | 0 failed' evidence/rule-tests.log
+10: ! grep -q 'RULE FAIL' evidence/rule-tests.log
+
+FILE tests/rules_test.nut
+1: // All fixtures are isolated Rules objects. No live game state is mutated here.
+2: function runRuleTests(){
+3:  local passed=0,failed=0;
+4:  local check=function(name,fn){try{fn();passed++;print("RULE PASS | "+name+"\n");}catch(e){failed++;print("RULE FAIL | "+name+" | "+e+"\n");}};
+5:  local expect=function(v,msg="assertion"){if(!v)throw msg;};
+6:  check("7-bag: 100 consecutive bags are permutations / seeded repeat",function(){local a=Rules(17),b=Rules(17);for(local bag=0;bag<100;bag++){local seen=array(7,0);for(local i=0;i<7;i++){a.refill();b.refill();local k=a.queue.remove(0);expect(k==b.queue.remove(0),"seed mismatch");seen[k]++;} // initial spawn consumed one; prepend its kind for first bag alignment tested below
+7:  }local r=Rules(91),all=[r.active.kind];for(local i=0;i<699;i++){r.refill();all.append(r.queue.remove(0));}for(local n=0;n<100;n++){local seen=array(7,0);for(local i=0;i<7;i++)seen[all[n*7+i]]++;foreach(v in seen)expect(v==1,"bag permutation");}});
+8:  check("moves/collision: walls floor occupancy preserve active",function(){local r=Rules();r.active={kind=1,rotation=0,x=-1,y=18};expect(r.valid(1,0,-1,18));expect(!r.tryMove(-1));expect(!r.tryMove(0,1));r.board[18][2]=6;expect(!r.tryMove(1));expect(r.active.x==-1);});
+9:  check("SRS: four rotations restore cells / O invariant",function(){for(local k=0;k<7;k++){local r=Rules();r.active={kind=k,rotation=0,x=3,y=5};for(local i=0;i<4;i++)expect(r.tryRotate(1));expect(r.active.rotation==0&&r.active.x==3&&r.active.y==5);}});
+10:  check("SRS: T floor kick uses upward offset",function(){local r=Rules();r.active={kind=2,rotation=0,x=3,y=18};expect(r.tryRotate(1));expect(r.active.rotation==1&&r.active.x==2&&r.active.y==17);expect(r.valid(2,1,2,17));});
+11:  check("SRS: I left-wall kick / blocked rotation unchanged",function(){local r=Rules();r.active={kind=0,rotation=1,x=-2,y=5};expect(r.valid(0,1,-2,5));expect(r.tryRotate(-1));expect(r.active.x==0&&r.active.rotation==0);local t=Rules();t.active={kind=2,rotation=0,x=3,y=8};for(local y=5;y<14;y++)for(local x=0;x<10;x++)t.board[y][x]=1;foreach(c in pieceCells(2,0,3,8))t.board[c[1]][c[0]]=0;expect(!t.tryRotate(1));expect(t.active.rotation==0&&t.active.x==3&&t.active.y==8);});
+12:  check("ghost equals hard-drop landing / +2 per cell",function(){local r=Rules();r.active={kind=2,rotation=0,x=3,y=0};r.board[19][3]=1;local y=r.ghost(),dist=y;local cells=pieceCells(2,0,3,y);expect(r.hardDrop()==dist);expect(r.score==2*dist);foreach(c in cells)expect(r.board[c[1]][c[0]]==3);});
+13:  check("hold once until lock / swap resets pose",function(){local r=Rules();local k=r.active.kind;expect(r.doHold());expect(r.hold==k&&r.hold_used);expect(!r.doHold());r.hardDrop();expect(!r.hold_used);expect(r.doHold());expect(r.active.kind==k&&r.active.rotation==0&&r.active.x==3);});
+14:  for(local count=1;count<=4;count++){local n=count;check(n+" simultaneous rows / production lock and score",function(){local r=Rules();r.active={kind=0,rotation=1,x=2,y=16};for(local y=20-n;y<20;y++)for(local x=0;x<10;x++)if(x!=4)r.board[y][x]=6;r.lock();expect(r.lines==n,"line count");expect(r.score==[0,100,300,500,800][n],"pointsBase score");expect(r.combo==0);for(local y=0;y<20;y++){local full=true;foreach(v in r.board[y])if(v==0)full=false;expect(!full,"uncleared row");}local occupied=0;foreach(row in r.board)foreach(v in row)if(v!=0)occupied++;expect(occupied==4-n,"simultaneous compaction");});}
+15:  check("score: combo B2B level and drops",function(){local r=Rules();r.score=0;r.level=2;r.lines=10;expect(r.award(4)==1600);expect(r.award(4)==2500);expect(r.score==4100&&r.combo==1&&r.back_to_back);r.award(0);expect(r.combo==-1&&r.back_to_back);expect(r.award(1)==200&&!r.back_to_back);local t=Rules();expect(t.tryMove(0,1,true));expect(t.score==1);expect(t.tryMove(0,1,false));expect(t.score==1);local l=Rules();l.lines=9;l.award(1);expect(l.level==2);});
+16:  check("pause freezes moves rotate hold drop gravity elapsed",function(){local r=Rules();local x=r.active.x,y=r.active.y,k=r.active.kind;r.togglePause();expect(!r.tryMove(1)&&!r.tryRotate(1)&&!r.doHold());r.hardDrop();r.tick(5);expect(r.elapsed==0&&r.active.x==x&&r.active.y==y&&r.score==0);r.togglePause();r.tick(0.1);expect(r.elapsed>0.09);});
+17:  check("lock delay 0.5s / 15 bounded grounded resets",function(){local r=Rules();r.active={kind=1,rotation=0,x=3,y=18};local s=r.serial;r.tick(0.49);expect(r.serial==s);expect(r.tryMove(-1));expect(r.lock_timer==0);for(local i=0;i<20;i++)r.tryMove(i%2==0?1:-1);expect(r.resets==15);r.tick(0.49);expect(r.serial==s);r.tick(0.02);expect(r.serial==s+1);});
+18:  check("spawn collision and above-board lock top out",function(){local r=Rules();for(local x=0;x<10;x++)r.board[0][x]=1;r.spawn(2);expect(r.game_over);local t=Rules();t.active={kind=1,rotation=0,x=3,y=-1};t.lock();expect(t.game_over);expect(t.board[0][4]==0,"partial top-out write");});
+19:  check("restart resets every state and deterministic queue",function(){local r=Rules(9);r.hardDrop();r.doHold();r.paused=true;r.combo=4;r.back_to_back=true;r.lines=44;r.level=5;r.elapsed=200;r.game_over=true;r.restart(9);local fresh=Rules(9);expect(!r.paused&&!r.game_over&&!r.hold_used&&r.hold==null);expect(r.score==0&&r.lines==0&&r.level==1&&r.combo==-1&&!r.back_to_back&&r.elapsed==0&&r.gravity==0&&r.lock_timer==0&&r.resets==0);expect(r.active.kind==fresh.active.kind);for(local i=0;i<7;i++)expect(r.queue[i]==fresh.queue[i]);foreach(row in r.board)foreach(v in row)expect(v==0);});
+20:  print("RULE RESULT | "+passed+" passed | "+failed+" failed\n");return {passed=passed,failed=failed};
+21: }
+
+FILE tests/runner.nut
+1: dofile("scripts/rules.nut");
+2: dofile("tests/rules_test.nut");
+3: local result=runRuleTests();
+4: if(result.failed>0)throw "Production RULE suite failed";
+
+FILE tools/audit.py
+1: #!/usr/bin/env python3
+2: """Read-only native audit client: python3 tools/audit.py [snapshot|demo-log|console|render|audio]."""
+3: import json,sys
+4: from mcp import call
+5: 
+6: def payload(reply):
+7:  if 'error' in reply:raise RuntimeError(reply['error'])
+8:  r=reply['result']
+9:  if r.get('isError'):raise RuntimeError(r)
+10:  for c in r.get('content',[]):
+11:   if c.get('type')=='text':
+12:    try:return json.loads(c['text'])
+13:    except ValueError:return c['text']
+14:  return r
+15: 
+16: def evaluate(expression):
+17:  p=payload(call('eve_eval',{'expression':expression}))
+18:  if not p.get('ok'):raise RuntimeError(p)
+19:  v=p['value']
+20:  if p.get('type')=='string' and v.startswith('"'):v=v[1:-1]
+21:  return json.loads(v)
+22: if __name__=='__main__':
+23:  mode=sys.argv[1] if len(sys.argv)>1 else 'snapshot'
+24:  if mode=='snapshot':out=evaluate('snapshot_json()')
+25:  elif mode=='demo-log':out=evaluate('demo_log_json()')
+26:  else:out=payload(call({'console':'eve_console_read','render':'eve_render_status','audio':'eve_audio_status'}[mode],{'limit':200} if mode=='console' else {}))
+27:  print(json.dumps(out,indent=2))
+
+FILE tools/build_video.py
+1: #!/usr/bin/env python3
+2: """Preserve native frame times; reconstruct audio from actual sound-event timestamps.
+3: Requires ffmpeg. Python processing is stdlib-only. No illustration or synthetic frames.
+4: """
+5: import json,pathlib,subprocess,wave,array,math,shutil
+6: ROOT=pathlib.Path(__file__).resolve().parents[1];E=ROOT/'evidence'
+7: m=json.loads((E/'capture-manifest.json').read_text());frames=m['frames'];start=frames[0]['t'];end=frames[-1]['t']+.075;duration=end-start
+8: concat=[]
+9: for i,f in enumerate(frames):
+10:  p=ROOT/'evidence'/'demo-frames'/f'{f["index"]:05d}.png'
+11:  concat.append("file '"+str(p)+"'")
+12:  dt=(frames[i+1]['t']-f['t']) if i+1<len(frames) else .075
+13:  concat.append('duration '+str(max(.001,dt)))
+14: concat.append("file '"+str(ROOT/'evidence'/'demo-frames'/f'{frames[-1]["index"]:05d}.png')+"'")
+15: (E/'native-frames.concat').write_text('\n'.join(concat)+'\n')
+16: SR=22050
+17: cache={}
+18: for p in (ROOT/'assets').glob('*.wav'):
+19:  with wave.open(str(p),'rb') as w:
+20:   assert w.getnchannels()==1 and w.getsampwidth()==2 and w.getframerate()==SR
+21:   a=array.array('h');a.frombytes(w.readframes(w.getnframes()));cache[p.stem]=a
+22: music=cache['pulse_120'];count=math.ceil(duration*SR);buf=array.array('f',(music[(int(start*SR)+i)%len(music)]/32768*.48*.8 for i in range(count)))
+23: events=json.loads((E/'demo-sounds.json').read_text())
+24: for j,event in enumerate(events):
+25:  if event['muted']:continue
+26:  name=event['name'];a=cache[name];pitch=event.get('pitch',1);t=event['t'];stop=t+len(a)/SR/pitch
+27:  # Each native Source is stopped/retriggered on its next event of the same kind.
+28:  for nxt in events[j+1:]:
+29:   if nxt['name']==name and not nxt['muted']:stop=min(stop,nxt['t']);break
+30:  begin=max(0,math.ceil((t-start)*SR));finish=min(count,math.ceil((stop-start)*SR));gain=(.18 if name=='move' else .48)*.8
+31:  for i in range(begin,finish):
+32:   k=int((i/SR+start-t)*SR*pitch)
+33:   if 0<=k<len(a):buf[i]+=a[k]/32768*gain
+34: pcm=array.array('h',(int(max(-1,min(1,v))*32767) for v in buf))
+35: with wave.open(str(E/'demo-audio-reconstruction.wav'),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes(pcm.tobytes())
+36: subprocess.run(['ffmpeg','-y','-loglevel','warning','-f','concat','-safe','0','-i',str(E/'native-frames.concat'),'-i',str(E/'demo-audio-reconstruction.wav'),'-t',str(duration),'-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-r','30','-fps_mode','cfr','-c:a','aac','-b:a','128k','-movflags','+faststart',str(E/'pulse-stack-demo.mp4')],check=True)
+37: clears=[e for e in json.loads((E/'demo-events.json').read_text()) if e['type']=='clear']
+38: chosen={
+39:  'clear-single':next(e for e in clears if e['data']['count']==1),
+40:  'clear-double':next(e for e in clears if e['data']['count']==2),
+41:  'clear-triple':next(e for e in clears if e['data']['count']==3),
+42:  'clear-tetris':next(e for e in clears if e['data']['count']==4),
+43:  'clear-combo':max(clears,key=lambda e:e['data']['combo'])
+44: }
+45: selection={}
+46: for name,event in chosen.items():
+47:  f=min(frames,key=lambda f:abs(f['t']-event['time']-.07));src=E/'demo-frames'/f'{f["index"]:05d}.png';shutil.copyfile(src,E/(name+'.png'))
+48:  selection[name]={'event':event,'frame':f,'note':'Byte-identical copy of a native screenshot; no image editing.'}
+49: (E/'selected-frames.json').write_text(json.dumps(selection,indent=2))
+50: print(json.dumps({'frames':len(frames),'native_game_seconds':duration,'wall_seconds':frames[-1]['wall_monotonic']-frames[0]['wall_monotonic'],'video':'evidence/pulse-stack-demo.mp4','audio':'offline reconstruction from actual event journal','selected':list(selection)},indent=2))
+
+FILE tools/capture_demo.py
+1: #!/usr/bin/env python3
+2: """Capture engine-owned frames from the ordinary-input demo. No state mutation."""
+3: import json,time,pathlib,sys
+4: from mcp import call
+5: from audit import payload,evaluate
+6: ROOT=pathlib.Path(__file__).resolve().parents[1];OUT=ROOT/'evidence'/'demo-frames';OUT.mkdir(exist_ok=True)
+7: def evalscalar(e):return payload(call('eve_eval',{'expression':e}))['value']
+8: def tap(k):
+9:  for down in [True,False]:
+10:   payload(call('eve_input_batch',{'actions':[{'op':'key','key':k,'down':down}]}));time.sleep(.06)
+11: if evalscalar('demo')=='true':tap('b')
+12: tap('b')
+13: payload(call('eve_screenshot',{'path':str(OUT/'warmup.png')}));time.sleep(.06)
+14: frames=[];fps=20;seconds=int(sys.argv[1]) if len(sys.argv)>1 else 60;start=time.monotonic()
+15: for i in range(fps*seconds):
+16:  target=start+i/fps;time.sleep(max(0,target-time.monotonic()))
+17:  t=float(evalscalar('clockTime'));path=OUT/f'{i:05d}.png'
+18:  result=payload(call('eve_screenshot',{'path':str(path)}))
+19:  if not result.get('ok'):raise RuntimeError(result)
+20:  frames.append({'index':i,'t':t,'wall_monotonic':time.monotonic(),'native_result':result})
+21:  if i%100==0:print('CAPTURE',i,'t',t,flush=True)
+22:  if i%10==0:
+23:   s=evaluate('snapshot_json()')
+24:   assert not any(len(r)!=10 for r in s['board'])
+25:   assert all(0<=v<=7 for r in s['board'] for v in r)
+26:   if s['game_over']:print('Natural demo top-out at',s['elapsed'],flush=True)
+27: for name,expr in [('demo-inputs','demo_log_json()'),('demo-events','event_log_json()'),('demo-sounds','sound_log_json()'),('demo-final-snapshot','snapshot_json()')]:
+28:  (ROOT/'evidence'/f'{name}.json').write_text(json.dumps(evaluate(expr),indent=2))
+29: (ROOT/'evidence'/'capture-manifest.json').write_text(json.dumps({'fps':fps,'frames':frames,'note':'Every image is eve_screenshot from the engine-owned presented render target. Input actions are scripted ordinary commands; no live fixtures.'},indent=2))
+30: print('CAPTURE RESULT |',len(frames),'native frames | first',frames[0]['t'],'last',frames[-1]['t'],flush=True)
+
+FILE tools/mcp.py
+1: #!/usr/bin/env python3
+2: """Native EVEngine newline JSON-RPC client (local debug port only)."""
+3: import json,socket,sys,pathlib,time
+4: 
+5: def call(name,args=None):
+6:  with socket.create_connection(('127.0.0.1',9010),timeout=30) as s:
+7:   f=s.makefile('rwb');f.write((json.dumps({'jsonrpc':'2.0','id':1,'method':'tools/call','params':{'name':name,'arguments':args or {}}})+'\n').encode());f.flush()
+8:   while True:
+9:    line=f.readline()
+10:    if not line:raise RuntimeError('MCP disconnected')
+11:    reply=json.loads(line)
+12:    if reply.get('id')==1:return reply
+13: if __name__=='__main__':
+14:  reply=call(sys.argv[1],json.loads(sys.argv[2]) if len(sys.argv)>2 else {})
+15:  print(json.dumps(reply,indent=2))
+
+FILE tools/synth.py
+1: #!/usr/bin/env python3
+2: """Original deterministic procedural score and sound design. No assets required."""
+3: import math, random, wave, struct, pathlib
+4: ROOT=pathlib.Path(__file__).resolve().parents[1]/'assets';ROOT.mkdir(exist_ok=True)
+5: SR=22050
+6: random.seed(120)
+7: def save(name, buf):
+8:  peak=max(1,max(abs(x) for x in buf));pcm=b''.join(struct.pack('<h',int(max(-1,min(1,x/peak*.92))*32767)) for x in buf)
+9:  with wave.open(str(ROOT/(name+'.wav')),'wb') as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(SR);f.writeframes(pcm)
+10: def tone(buf,start,dur,freq,amp=.2,decay=8,shape='sin',slide=0):
+11:  pos=int(start*SR)
+12:  for i in range(int(dur*SR)):
+13:   if pos+i>=len(buf):break
+14:   t=i/SR;phase=2*math.pi*(freq*t+slide*t*t/2)
+15:   s=math.sin(phase)
+16:   if shape=='saw':s=2*((phase/(2*math.pi))%1)-1
+17:   if shape=='noise':s=random.uniform(-1,1)
+18:   env=min(1,t/.003)*math.exp(-decay*t)*min(1,(dur-t)/.018)
+19:   buf[pos+i]+=s*amp*env
+20: music=[0.]*(SR*16)
+21: notes=[55,55,65.406,49,55,82.407,65.406,49]
+22: for b in range(32):
+23:  t=b*.5
+24:  tone(music,t,.35,112,.75,14,slide=-230)
+25:  if b%2:tone(music,t,.18,180,.25,18);tone(music,t,.15,0,.21,22,'noise')
+26:  for h in range(2):tone(music,t+h*.25,.065,0,.075 if h==0 else .045,45,'noise')
+27:  root=notes[b//4]
+28:  tone(music,t,.38,root,.20,5,'saw');tone(music,t,.40,root,.18,6)
+29:  arp=[2,3,4,3][b%4]*root
+30:  tone(music,t+.125,.19,arp,.08,12);tone(music,t+.375,.12,arp*1.5,.05,18)
+31: save('pulse_120',music)
+32: for name,dur in [('move',.07),('rotate',.13),('hold',.22),('lock',.24),('drop',.4),('clear',.65),('over',1.3)]:
+33:  a=[0.]*(int(SR*dur))
+34:  if name=='move':tone(a,0,dur,240,.3,50,slide=900)
+35:  if name=='rotate':tone(a,0,dur,440,.3,22,slide=2200)
+36:  if name=='hold':tone(a,0,dur,330,.28,14);tone(a,.07,.15,660,.22,18)
+37:  if name=='lock':tone(a,0,.2,95,.7,24,slide=-180);tone(a,0,.07,0,.3,40,'noise')
+38:  if name=='drop':tone(a,0,.36,140,.8,15,slide=-300);tone(a,0,.13,0,.42,25,'noise');tone(a,.02,.15,800,.1,30)
+39:  if name=='clear':
+40:   for j,f in enumerate([261.63,329.63,392,523.25]):tone(a,j*.055,.4,f,.3,8)
+41:   tone(a,0,.2,0,.18,20,'noise')
+42:  if name=='over':
+43:   for j,f in enumerate([330,261.63,196,130.81]):tone(a,j*.19,.55,f,.3,5,'saw')
+44:  save(name,a)
+45: print('Synthesized 8 mono 22050Hz PCM WAVs; music = 16s / 8 bars / 120 BPM')
+
+FILE tools/verify_play.py
+1: #!/usr/bin/env python3
+2: """Black-box native input checks. Never writes a board, active piece, score, or timer."""
+3: import time,json,pathlib,ctypes,ctypes.util
+4: from mcp import call
+5: from audit import payload,evaluate
+6: ROOT=pathlib.Path(__file__).resolve().parents[1];LOG=[]
+7: def state():return evaluate('snapshot_json()')
+8: def expr(e):return payload(call('eve_eval',{'expression':e}))['value']
+9: def key(k,down):
+10:  r=payload(call('eve_input_batch',{'actions':[{'op':'key','key':k,'down':down}]}))
+11:  LOG.append({'wall_monotonic':time.monotonic(),'key':k,'down':down,'result':r})
+12: def tap(k):key(k,True);time.sleep(.055);key(k,False);time.sleep(.055)
+13: def shot(name):
+14:  p=str(ROOT/'evidence'/name);r=payload(call('eve_screenshot',{'path':p}))
+15:  if not r.get('ok'):time.sleep(.08);r=payload(call('eve_screenshot',{'path':p}))
+16:  assert r.get('ok'),r
+17:  return r
+18: checks=[]
+19: def check(name,condition):
+20:  assert condition,name
+21:  checks.append(name);print('PLAY PASS | '+name,flush=True)
+22: # Starting through B resets is ordinary gameplay; no fixtures in this script.
+23: if expr('demo')=='true':tap('b')
+24: else:tap('b');tap('b')
+25: s=state();check('B returns to clean manual game',s['score']==0 and s['lines']==0 and not any(map(any,s['board'])))
+26: shot('initial.png')
+27: # Real X11 key injection (no desktop capture). The single game window owns focus.
+28: x=ctypes.CDLL(ctypes.util.find_library('X11'));xt=ctypes.CDLL(ctypes.util.find_library('Xtst'))
+29: x.XOpenDisplay.argtypes=[ctypes.c_char_p];x.XOpenDisplay.restype=ctypes.c_void_p
+30: x.XStringToKeysym.argtypes=[ctypes.c_char_p];x.XStringToKeysym.restype=ctypes.c_ulong
+31: x.XKeysymToKeycode.argtypes=[ctypes.c_void_p,ctypes.c_ulong];x.XKeysymToKeycode.restype=ctypes.c_uint
+32: x.XFlush.argtypes=[ctypes.c_void_p];xt.XTestFakeKeyEvent.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_int,ctypes.c_ulong]
+33: d=x.XOpenDisplay(None);assert d,'X11 display'
+34: code=x.XKeysymToKeycode(d,x.XStringToKeysym(b'Right'));before=state()['active']['x']
+35: xt.XTestFakeKeyEvent(d,code,1,0);x.XFlush(d);time.sleep(.31);xt.XTestFakeKeyEvent(d,code,0,0);x.XFlush(d);time.sleep(.08)
+36: after=state()['active']['x'];LOG.append({'source':'real X11 XTest','key':'Right','held_seconds':.31,'before_x':before,'after_x':after})
+37: check('real X11 held Right repeats predictably to wall',after>before and after<=8)
+38: # Native semantic event inputs exercise the same key transition controller.
+39: before=state();tap('up');after=state();check('native Up rotates CW',after['active']['rotation']==(before['active']['rotation']+1)%4)
+40: tap('z');check('native Z rotates CCW',state()['active']['rotation']==before['active']['rotation'])
+41: tap('c');s=state();check('C hold stores piece and locks out',s['hold'] is not None and s['hold_used'])
+42: tap('c');t=state();check('second hold has no effect',s['hold']==t['hold'] and s['active']['kind']==t['active']['kind'])
+43: # Pause with an ordinary key. Allow transition before measuring; wall clock keeps running.
+44: tap('p');s=state();time.sleep(.2);tap('space');tap('left');t=state()
+45: check('pause freezes board score elapsed and piece',s['paused'] and s==t)
+46: shot('paused.png');tap('escape');check('Escape resumes',not state()['paused'])
+47: tap('m');check('mute M reaches audio master',expr('muted')=='true' and float(expr('audio.getVolume()'))==0)
+48: tap('m');tap('v');check('V reduces shake',expr('reduced')=='true');tap('v')
+49: s=state();key('down',True);time.sleep(.16);key('down',False);time.sleep(.04);t=state()
+50: check('soft drop awards positive cell bonus',t['score']>s['score'] and t['active']['y']>s['active']['y'])
+51: s=state();expected=[tuple(c) for c in s['ghost']['cells']];tap('space');t=state()
+52: check('hard drop locks at ghost cells',all(t['board'][y][x]>0 for x,y in expected))
+53: check('hard drop scores and unlocks hold',t['score']>s['score'] and not t['hold_used'])
+54: shot('hard-drop.png');tap('left shift');check('SDL Left Shift holds',state()['hold_used'])
+55: # Deliberately stack ordinary hard drops until natural top-out.
+56: for _ in range(30):
+57:  if state()['game_over']:break
+58:  tap('space')
+59: s=state();check('ordinary repeated drops cause real top-out',s['game_over']);shot('game-over.png')
+60: tap('r');s=state();check('R fully restarts after game over',s['score']==0 and s['lines']==0 and s['level']==1 and s['hold'] is None and not s['hold_used'] and not s['paused'] and not s['game_over'] and s['combo']==-1 and not s['back_to_back'] and not any(map(any,s['board'])) and s['elapsed']<1)
+61: shot('restarted.png')
+62: (ROOT/'evidence'/'play-inputs.json').write_text(json.dumps(LOG,indent=2))
+63: (ROOT/'evidence'/'play-results.json').write_text(json.dumps({'checks':checks,'result':'PASS','snapshot':s},indent=2))
+64: print('PLAY RESULT | '+str(len(checks))+' passed | 0 failed',flush=True)

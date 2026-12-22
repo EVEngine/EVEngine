@@ -1,0 +1,13 @@
+{
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "logical_cpus": 16,
+  "display": ":104",
+  "model": "gpt-6.1-sol",
+  "codex_cli": "0.163.0-alpha.11.1",
+  "font": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "tools": "/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-pilot/tools",
+  "engine_versions": {
+    "evengine": "v0.7.2 b7f3d904a1e4",
+    "godot": "4.8.stable.official.6b1d9928d"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "visual-b42",
+  "dimensions": {
+    "visual_composition": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S3", "S6"],
+      "reason": "中央棋盘突出，左右信息栏均衡，间距、细线边框和青黄强调色形成清楚层级。消行光带和冲击环增强重点；强效果时棋盘下部略显拥挤，尚未达到 exceptional 的精炼程度。"
+    },
+    "visual_consistency": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S4", "S5", "S6", "S7"],
+      "reason": "方块、预览、幽灵和面板沿用统一的矩形描边、字体及低饱和配色，暂停与失败浮层也保持相同设计语言。状态覆盖较完整，但截图不能证明所有过渡阶段均一致。"
+    },
+    "ui_readability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S3", "S5", "S6"],
+      "reason": "960×720 下分数、等级、行数和暂停／失败标题清晰，无明显裁切；实心方块与空心幽灵易区分。部分辅助说明、页脚及旋转标签字号偏小、对比偏低，消行亮带暂时削弱局部格子辨识。"
+    },
+    "interaction_guidance": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S5", "S6", "S7"],
+      "reason": "常驻控制表覆盖移动、双向旋转、落下、暂存和暂停；浮层明确提示恢复与重新开始，静音及减震状态可见，自动演示有标注。新手目标主要依赖对俄罗斯方块的既有理解，未直接解释填满整行与堆顶失败。"
+    },
+    "feedback_clarity": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S2", "S3", "S4", "S5", "S6", "S7", "F0"],
+      "reason": "落点轨迹、消行高亮、加分／行数／连击文字及等级变化明确传达结果，暂停、失败和重开状态易懂。F0 验证落点匹配、计分、暂停、自然堆顶与重置；高亮期间局部棋盘信息被覆盖，且未提供实战四行消除反馈证据。"
+    },
+    "motion_stability": {
+      "score": 4,
+      "confidence": "medium",
+      "evidence_ids": ["V0"],
+      "reason": "三个采样窗口中，落下轨迹、扩散冲击环和粒子逐步消退，消行后棋盘恢复清楚；冲击时棋盘位移可辨，侧栏保持稳定。仅有6 Hz的36帧采样，无法确认全帧率平滑度、短暂闪烁或震动舒适度。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少记录实际体验、响应感、节奏和挑战的 play_session 证据。功能检查与脚本输入演示不能确立操作手感或乐趣。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供源码证据，无法评价状态所有权、结构、重复、错误处理或修改成本。"
+    }
+  },
+  "limitations": [
+    "仅依据所供证据评分；这是单次模型评估，属于暂定结论。",
+    "图像包含可能透露实现身份的文字，因此并非完全盲评。",
+    "时序判断限于三个两秒窗口、6 Hz共36个有序样本，不能推出全程无闪烁或测得输入延迟。",
+    "未提供音频试听、实际手感体验记录或源码。",
+    "F0报告独立规则测试14通过、0失败；演示展示单行、双行和连击，未展示实战四行消除。"
+  ],
+  "summary": "视觉布局完整且统一，数值、控制和主要状态清楚，落下与消行反馈具有明确冲击感。辅助文字偏小，强效果略遮挡棋盘；有限时序证据支持良好表现，但不足以判断完整流畅度、音频、实际手感或代码质量。"
+}

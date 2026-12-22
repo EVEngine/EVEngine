@@ -1,0 +1,64 @@
+{
+  "mode": "combat",
+  "wall_seconds": 26.56638791318983,
+  "checks": [
+    {
+      "name": "canonical_schema",
+      "passed": true,
+      "detail": {
+        "state": "title",
+        "tick": 0
+      }
+    },
+    {
+      "name": "common_policy_reached_victory",
+      "passed": false,
+      "detail": {
+        "final_state": "defeat",
+        "world": {
+          "boss_dead": false,
+          "boss_gate_open": false,
+          "checkpoint": "shrine",
+          "entry_gate_open": true,
+          "exit_available": false,
+          "kills": [
+            "W1-M1"
+          ],
+          "shrine_active": true,
+          "wave": 1,
+          "wave_spawn_remaining": 0.0
+        },
+        "player": {
+          "action": "dead",
+          "action_phase": "none",
+          "action_start_tick": 318,
+          "combo": 0,
+          "dodge_cooldown": 0.0,
+          "dodge_invulnerability_remaining": 0.0,
+          "heal_charges": 2,
+          "hp": 0.0,
+          "hp_max": 120.0,
+          "hurt_invulnerability_remaining": 0.6,
+          "level": 1,
+          "mana": 100.0,
+          "phase_remaining": 0.0,
+          "position": [
+            -3.12370371818542,
+            0.0,
+            7.85660219192505
+          ],
+          "stamina": 100.0,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xp": 15,
+          "yaw": -44.3249824272699
+        }
+      }
+    }
+  ],
+  "passed": 1,
+  "total": 2
+}

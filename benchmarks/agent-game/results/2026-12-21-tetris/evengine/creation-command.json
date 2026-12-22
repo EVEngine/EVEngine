@@ -1,0 +1,20 @@
+[
+  "codex",
+  "exec",
+  "--ephemeral",
+  "--ignore-user-config",
+  "--skip-git-repo-check",
+  "--approve-for-me",
+  "--model",
+  "gpt-6.1-sol",
+  "-c",
+  "model_reasoning_effort=\"low\"",
+  "-c",
+  "mcp_servers.evengine={command = \"/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-pilot/tools/eve-sdk/eve-sdk/linux/bin/eve\", args = [\"mcp\", \"--root\", \"/tmp/evengine-tetris-20261221/evengine\"], env = {}, required = true, startup_timeout_sec = 60, tool_timeout_sec = 60, env_vars = [\"DISPLAY\", \"XAUTHORITY\", \"SDL_VIDEODRIVER\", \"VK_ICD_FILENAMES\", \"ALSOFT_DRIVERS\", \"LIBGL_ALWAYS_SOFTWARE\", \"XDG_RUNTIME_DIR\"]}",
+  "-C",
+  "/tmp/evengine-tetris-20261221/evengine",
+  "--json",
+  "-o",
+  "/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-tetris/runs/evengine/final.md",
+  "-"
+]

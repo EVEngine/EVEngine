@@ -20,7 +20,7 @@ The startup environment creates common global instances. Explicit project module
 
 The handbook explains workflows, examples, ownership and failure handling. Method lists are not copied into it.
 
-- **C++ declarations and contracts:** the [generated Doxygen reference](https://evengine.github.io/EVEngine/), especially `@param`, `@return` and `@throws`.
+- **C++ declarations and contracts:** the [generated Doxygen reference](https://evengine.github.io/EVEngine/en/), especially `@param`, `@return` and `@throws`.
 - **Callable EveScript methods:** your SDK's `share/eve/ai/eve-api.json`, editor completion/hover, or MCP `eve_api_search` / `eve_api_get`.
 - **Source checkout:** bindings in `expose(...)` / `addFunc` / `addVar`, script-injected classes, and the module's tests. To generate the script catalog locally, use `python3 scripts/generate_binding_contracts.py --json-output eve-api.json`.
 

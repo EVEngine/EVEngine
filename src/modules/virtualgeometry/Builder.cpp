@@ -46,8 +46,8 @@ void addTriangle(Meshlet &m, const std::uint32_t corner[3]) {
     for (int k = 0; k < 3; ++k) m.triangles.push_back(corner[k]);
 }
 
-void meshletize(const std::vector<std::uint32_t> &indices, int vertexCount,
-                const VirtualGeometryBuilder::Options &opt, std::vector<Meshlet> &out) {
+void meshletize(const std::vector<std::uint32_t> &indices, int vertexCount, const VirtualGeometryBuilder::Options &opt,
+                std::vector<Meshlet> &out) {
     const int triCount = static_cast<int>(indices.size() / 3);
     if (triCount <= 0) return;
 
@@ -63,16 +63,14 @@ void meshletize(const std::vector<std::uint32_t> &indices, int vertexCount,
         Meshlet m;
         std::queue<int> frontier;
         frontier.push(seed);
-        const std::uint32_t seedCorner[3] = {indices[3 * seed], indices[3 * seed + 1],
-                                             indices[3 * seed + 2]};
+        const std::uint32_t seedCorner[3] = {indices[3 * seed], indices[3 * seed + 1], indices[3 * seed + 2]};
         addTriangle(m, seedCorner);
         assigned[seed] = 1;
         for (int k = 0; k < 3; ++k)
             for (int nb : vtxTris[seedCorner[k]])
                 if (!assigned[nb]) frontier.push(nb);
 
-        while (!frontier.empty() &&
-               static_cast<int>(m.triangles.size() / 3) < opt.maxTrianglesPerCluster) {
+        while (!frontier.empty() && static_cast<int>(m.triangles.size() / 3) < opt.maxTrianglesPerCluster) {
             int t = frontier.front();
             frontier.pop();
             if (assigned[t]) continue;  // already added to this cluster (frontier dupes)
@@ -88,8 +86,8 @@ void meshletize(const std::vector<std::uint32_t> &indices, int vertexCount,
     }
 }
 
-void computeSphere(const std::vector<float> &positions, const std::vector<std::uint32_t> &verts,
-                   float &cx, float &cy, float &cz, float &r) {
+void computeSphere(const std::vector<float> &positions, const std::vector<std::uint32_t> &verts, float &cx, float &cy,
+                   float &cz, float &r) {
     if (verts.empty()) {
         cx = cy = cz = r = 0.f;
         return;
@@ -118,15 +116,15 @@ void computeSphere(const std::vector<float> &positions, const std::vector<std::u
 // ---------------------------------------------------------------------------
 class QuadricSimplifier {
 public:
-    QuadricSimplifier(const std::vector<float> &positions,
-                      const std::vector<std::uint32_t> &inTris,
-                      const std::vector<std::uint32_t> &verts,
-                      std::vector<std::uint32_t> &outTris, float &outError)
+    QuadricSimplifier(const std::vector<float> &positions, const std::vector<std::uint32_t> &inTris,
+                      const std::vector<std::uint32_t> &verts, std::vector<std::uint32_t> &outTris, float &outError)
         : srcPos_(positions), verts_(verts), outTris_(outTris), outError_(outError) {
         tris_ = inTris;
         pos_ = positions;      // mutable working copy for flip tests
         initPos_ = positions;  // original positions for the error metric
     }
+
+    const std::vector<float> &positions() const { return pos_; }
 
     void run(std::size_t targetTriangles) {
         build();
@@ -195,9 +193,8 @@ private:
     double evalQuadricAtInit(std::uint32_t v) const {
         const double *Q = &quadric_[static_cast<std::size_t>(v) * 10];
         double x = initPos_[3 * v], y = initPos_[3 * v + 1], z = initPos_[3 * v + 2];
-        return Q[0] * x * x + 2 * Q[1] * x * y + 2 * Q[2] * x * z + 2 * Q[6] * x +
-               Q[3] * y * y + 2 * Q[4] * y * z + 2 * Q[7] * y +
-               Q[5] * z * z + 2 * Q[8] * z + Q[9];
+        return Q[0] * x * x + 2 * Q[1] * x * y + 2 * Q[2] * x * z + 2 * Q[6] * x + Q[3] * y * y + 2 * Q[4] * y * z +
+               2 * Q[7] * y + Q[5] * z * z + 2 * Q[8] * z + Q[9];
     }
 
     void build() {
@@ -218,12 +215,13 @@ private:
                    (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)};
             float nl = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);
             if (nl < 1e-12f) continue;
-            n.x /= nl; n.y /= nl; n.z /= nl;
+            n.x /= nl;
+            n.y /= nl;
+            n.z /= nl;
             float d = -(n.x * a.x + n.y * a.y + n.z * a.z);
-            double q[10] = {double(n.x) * n.x, double(n.x) * n.y, double(n.x) * n.z,
-                            double(n.y) * n.y, double(n.y) * n.z, double(n.z) * n.z,
-                            double(n.x) * d,   double(n.y) * d,   double(n.z) * d,
-                            double(d) * d};
+            double q[10] = {double(n.x) * n.x, double(n.x) * n.y, double(n.x) * n.z, double(n.y) * n.y,
+                            double(n.y) * n.z, double(n.z) * n.z, double(n.x) * d,   double(n.y) * d,
+                            double(n.z) * d,   double(d) * d};
             for (int k = 0; k < 3; ++k) {
                 double *qv = &quadric_[static_cast<std::size_t>(t[k]) * 10];
                 for (int j = 0; j < 10; ++j) qv[j] += q[j];
@@ -245,30 +243,26 @@ private:
         for (int j = 0; j < 10; ++j) Q[j] = qa[j] + qb[j];
         double A[9] = {Q[0], Q[1], Q[2], Q[1], Q[3], Q[4], Q[2], Q[4], Q[5]};
         double g[3] = {Q[6], Q[7], Q[8]};
-        double det = A[0] * (A[4] * A[8] - A[5] * A[7]) -
-                     A[1] * (A[3] * A[8] - A[5] * A[6]) +
+        double det  = A[0] * (A[4] * A[8] - A[5] * A[7]) - A[1] * (A[3] * A[8] - A[5] * A[6]) +
                      A[2] * (A[3] * A[7] - A[4] * A[6]);
         double x[3];
         if (std::fabs(det) > 1e-12) {
             double inv = 1.0 / det;
             double b1[3] = {-g[0], -g[1], -g[2]};
-            x[0] = inv * ((A[4] * A[8] - A[5] * A[7]) * b1[0] +
-                          (A[2] * A[7] - A[1] * A[8]) * b1[1] +
+            x[0]         = inv * ((A[4] * A[8] - A[5] * A[7]) * b1[0] + (A[2] * A[7] - A[1] * A[8]) * b1[1] +
                           (A[1] * A[5] - A[2] * A[4]) * b1[2]);
-            x[1] = inv * ((A[5] * A[6] - A[3] * A[8]) * b1[0] +
-                          (A[0] * A[8] - A[2] * A[6]) * b1[1] +
+            x[1]         = inv * ((A[5] * A[6] - A[3] * A[8]) * b1[0] + (A[0] * A[8] - A[2] * A[6]) * b1[1] +
                           (A[2] * A[3] - A[0] * A[5]) * b1[2]);
-            x[2] = inv * ((A[3] * A[7] - A[4] * A[6]) * b1[0] +
-                          (A[1] * A[6] - A[0] * A[7]) * b1[1] +
+            x[2]         = inv * ((A[3] * A[7] - A[4] * A[6]) * b1[0] + (A[1] * A[6] - A[0] * A[7]) * b1[1] +
                           (A[0] * A[4] - A[1] * A[3]) * b1[2]);
         } else {
             x[0] = 0.5 * (pos_[3 * a] + pos_[3 * b]);
             x[1] = 0.5 * (pos_[3 * a + 1] + pos_[3 * b + 1]);
             x[2] = 0.5 * (pos_[3 * a + 2] + pos_[3 * b + 2]);
         }
-        double cv = Q[0] * x[0] * x[0] + 2 * Q[1] * x[0] * x[1] + 2 * Q[2] * x[0] * x[2] +
-                    2 * Q[6] * x[0] + Q[3] * x[1] * x[1] + 2 * Q[4] * x[1] * x[2] +
-                    2 * Q[7] * x[1] + Q[5] * x[2] * x[2] + 2 * Q[8] * x[2] + Q[9];
+        double cv = Q[0] * x[0] * x[0] + 2 * Q[1] * x[0] * x[1] + 2 * Q[2] * x[0] * x[2] + 2 * Q[6] * x[0] +
+                    Q[3] * x[1] * x[1] + 2 * Q[4] * x[1] * x[2] + 2 * Q[7] * x[1] + Q[5] * x[2] * x[2] +
+                    2 * Q[8] * x[2] + Q[9];
         cost = static_cast<float>(std::max(0.0, cv));
         p[0] = static_cast<float>(x[0]);
         p[1] = static_cast<float>(x[1]);
@@ -302,13 +296,24 @@ private:
 
     bool collapse(std::uint32_t a, std::uint32_t b, const float p[3], double &maxError) {
         float ax = pos_[3 * a], ay = pos_[3 * a + 1], az = pos_[3 * a + 2];
-        pos_[3 * a] = p[0]; pos_[3 * a + 1] = p[1]; pos_[3 * a + 2] = p[2];
+        pos_[3 * a]     = p[0];
+        pos_[3 * a + 1] = p[1];
+        pos_[3 * a + 2] = p[2];
         bool ok = true;
-        for (std::size_t ti : triIncident_[a]) if (flips(ti, a, b)) { ok = false; break; }
+        for (std::size_t ti : triIncident_[a])
+            if (flips(ti, a, b)) {
+                ok = false;
+                break;
+            }
         if (ok)
-            for (std::size_t ti : triIncident_[b]) if (flips(ti, a, b)) { ok = false; break; }
+            for (std::size_t ti : triIncident_[b])
+                if (flips(ti, a, b)) {
+                    ok = false;
+                    break;
+                }
         if (ok) {
-            for (auto &idx : tris_) if (idx == b) idx = a;
+            for (auto &idx : tris_)
+                if (idx == b) idx = a;
             alive_[b] = 0;
             // Merge b's quadric into a, then measure cumulative geometric error
             // (max quadric error over a and b at their original positions).
@@ -318,7 +323,9 @@ private:
             maxError = std::max(maxError, std::max(evalQuadricAtInit(a), evalQuadricAtInit(b)));
         } else {
             // Restore original position on rejection.
-            pos_[3 * a] = ax; pos_[3 * a + 1] = ay; pos_[3 * a + 2] = az;
+            pos_[3 * a]     = ax;
+            pos_[3 * a + 1] = ay;
+            pos_[3 * a + 2] = az;
         }
         return ok;
     }
@@ -350,11 +357,10 @@ bool VirtualGeometryBuilder::build(const MeshInput &in, const Options &opt,
     out = VirtualGeometryAsset();
     out.vertexCount = in.vertexCount;
     out.positions.assign(in.positions, in.positions + 3 * static_cast<std::size_t>(in.vertexCount));
-    if (in.normals)
-        out.normals.assign(in.normals, in.normals + 3 * static_cast<std::size_t>(in.vertexCount));
+    if (in.normals) out.normals.assign(in.normals, in.normals + 3 * static_cast<std::size_t>(in.vertexCount));
+    if (in.uvs) out.uvs.assign(in.uvs, in.uvs + 2 * static_cast<std::size_t>(in.vertexCount));
 
-    std::vector<std::uint32_t> indices(in.indices,
-                                       in.indices + static_cast<std::size_t>(in.indexCount));
+    std::vector<std::uint32_t> indices(in.indices, in.indices + static_cast<std::size_t>(in.indexCount));
 
     // ---- Level 0: meshletize ----
     std::vector<Meshlet> lod0;
@@ -396,7 +402,10 @@ bool VirtualGeometryBuilder::build(const MeshInput &in, const Options &opt,
                 for (std::uint32_t i = 0; i < ch.triCount * 3; ++i) {
                     std::uint32_t v = out.triangles[static_cast<std::size_t>(ch.triStart) * 3 + i];
                     unionTris.push_back(v);
-                    if (!seenV[v]) { seenV[v] = 1; unionVerts.push_back(v); }
+                    if (!seenV[v]) {
+                        seenV[v] = 1;
+                        unionVerts.push_back(v);
+                    }
                 }
             }
 
@@ -407,29 +416,61 @@ bool VirtualGeometryBuilder::build(const MeshInput &in, const Options &opt,
 
             std::vector<std::uint32_t> simplified;
             float error = 0.f;
-            std::size_t target = std::max<std::size_t>(
-                1, static_cast<std::size_t>(unionTris.size() / 3 * opt.lodTargetRatio));
+            std::size_t                target =
+                std::max<std::size_t>(1, static_cast<std::size_t>(unionTris.size() / 3 * opt.lodTargetRatio));
             QuadricSimplifier qs(out.positions, unionTris, unionVerts, simplified, error);
             qs.run(target);
-            parent.triCount = static_cast<std::uint32_t>(simplified.size() / 3);
             parent.errorR = error;
 
-            std::vector<unsigned char> used(static_cast<std::size_t>(out.vertexCount), 0);
+            // LOD0 keeps the source vertices. Parent meshes append the QEM
+            // collapse positions so simplification actually changes geometry.
+            const std::vector<float>                        &simplifiedPos = qs.positions();
+            std::unordered_map<std::uint32_t, std::uint32_t> remap;
+            std::vector<std::uint32_t>                       remapped;
+            remapped.reserve(simplified.size());
             std::vector<std::uint32_t> pverts;
-            for (std::uint32_t v : simplified)
-                if (!used[v]) { used[v] = 1; pverts.push_back(v); }
+            for (std::uint32_t v : simplified) {
+                auto [it, inserted] = remap.try_emplace(v, static_cast<std::uint32_t>(out.vertexCount));
+                if (inserted) {
+                    const std::uint32_t nv = it->second;
+                    out.positions.push_back(simplifiedPos[3 * v]);
+                    out.positions.push_back(simplifiedPos[3 * v + 1]);
+                    out.positions.push_back(simplifiedPos[3 * v + 2]);
+                    if (!out.normals.empty()) {
+                        if (v * 3 + 2 < out.normals.size()) {
+                            out.normals.push_back(out.normals[3 * v]);
+                            out.normals.push_back(out.normals[3 * v + 1]);
+                            out.normals.push_back(out.normals[3 * v + 2]);
+                        } else {
+                            out.normals.insert(out.normals.end(), {0.f, 1.f, 0.f});
+                        }
+                    }
+                    if (!out.uvs.empty()) {
+                        if (v * 2 + 1 < out.uvs.size()) {
+                            out.uvs.push_back(out.uvs[2 * v]);
+                            out.uvs.push_back(out.uvs[2 * v + 1]);
+                        } else {
+                            out.uvs.insert(out.uvs.end(), {0.f, 0.f});
+                        }
+                    }
+                    out.vertexCount = static_cast<int>(nv + 1);
+                    pverts.push_back(nv);
+                }
+                remapped.push_back(it->second);
+            }
+            parent.triCount = static_cast<std::uint32_t>(remapped.size() / 3);
             computeSphere(out.positions, pverts, parent.cx, parent.cy, parent.cz, parent.r);
+            parent.vertStart = pverts.empty() ? 0u : pverts.front();
             parent.vertCount = static_cast<std::uint32_t>(pverts.size());
 
             parents.push_back(parent);
-            simplifiedList.push_back(std::move(simplified));
+            simplifiedList.push_back(std::move(remapped));
         }
 
         // Append simplified triangles; assign real triStart (triangle units).
         for (std::size_t i = 0; i < parents.size(); ++i) {
             parents[i].triStart = static_cast<std::uint32_t>(out.triangles.size() / 3);
-            out.triangles.insert(out.triangles.end(), simplifiedList[i].begin(),
-                                 simplifiedList[i].end());
+            out.triangles.insert(out.triangles.end(), simplifiedList[i].begin(), simplifiedList[i].end());
         }
         // Wire child <-> parent. `current` are the last current.size() clusters,
         // so global id of current[k] = baseId + k (parents not yet inserted).

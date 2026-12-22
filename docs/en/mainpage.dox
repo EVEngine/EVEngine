@@ -1,0 +1,24 @@
+/**
+ * @mainpage EVEngine Documentation
+ *
+ * EVEngine is a lightweight game engine for 2D and 3D games. Write gameplay
+ * in EveScript, reload scripts while the game runs, and package your project
+ * for Windows, Linux, macOS, Android or iOS.
+ *
+ * @par Run your first game
+ * Download the SDK for your platform from
+ * <a href="https://github.com/EVEngine/EVEngine/releases">GitHub Releases</a>.
+ * Extract it and run `eve run share/eve/examples/basic` from the SDK directory
+ * with the SDK executable on your PATH. See the @ref usr_guide_en "user guide"
+ * for setup and packaging instructions.
+ *
+ * @par Make a game
+ * - @ref usr_examples_en "Choose an example" to start from a working project.
+ * - Learn the language with the @ref usr_evescript_en "EveScript tutorial".
+ * - Find script APIs and examples in the @ref usr_modules_en "module handbook".
+ * - Check the @ref usr_faq_en "FAQ" if a project fails to start.
+ *
+ * @par Work on the engine
+ * The @ref dev_guide_en "developer guide" covers building, testing and debugging.
+ * The C++ reference describes native interfaces. Some source comments are in Chinese.
+ */

@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-21T11:17:53.972384+00:00",
+  "engine": "evengine",
+  "display": ":101",
+  "wall_limit_seconds": 3600,
+  "usage": {
+    "input_tokens": 6104977,
+    "cached_input_tokens": 5981574,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 43962,
+    "reasoning_output_tokens": 12577
+  },
+  "started_monotonic": 4656074.926386762,
+  "wall_seconds": 1447.853,
+  "child_pid": 2864268,
+  "status": "complete",
+  "exit_code": 0,
+  "stop_reason": "process_exit",
+  "total_tokens": 6148939,
+  "within_token_budget": true
+}

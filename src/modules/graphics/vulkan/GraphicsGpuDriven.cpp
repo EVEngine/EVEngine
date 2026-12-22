@@ -35,25 +35,24 @@
 
 #include <glm/gtc/matrix_transform.hpp>
 
-#include "graphics/shaders/gpu_emit_comp_spv.inc"
-#include "graphics/shaders/vg_main_cull_comp_spv.inc"
-#include "graphics/shaders/hzb_build_comp_spv.inc"
 #include "graphics/shaders/gpu_cull_comp_spv.inc"
-#include "graphics/shaders/mesh3d_gpudriven_vert_spv.inc"
-#include "graphics/shaders/mesh3d_gpudriven_frag_spv.inc"
-#include "graphics/shaders/mesh3d_gbuffer_vis_vert_spv.inc"
-#include "graphics/shaders/mesh3d_gbuffer_vis_frag_spv.inc"
-#include "graphics/shaders/mesh3d_gbuffer_vgvis_vert_spv.inc"
+#include "graphics/shaders/gpu_emit_comp_spv.inc"
+#include "graphics/shaders/hzb_build_comp_spv.inc"
 #include "graphics/shaders/mesh3d_gbuffer_vgvis_frag_spv.inc"
-#include "graphics/shaders/resolve_vis_vert_spv.inc"
+#include "graphics/shaders/mesh3d_gbuffer_vgvis_vert_spv.inc"
+#include "graphics/shaders/mesh3d_gbuffer_vis_frag_spv.inc"
+#include "graphics/shaders/mesh3d_gbuffer_vis_vert_spv.inc"
+#include "graphics/shaders/mesh3d_gpudriven_frag_spv.inc"
+#include "graphics/shaders/mesh3d_gpudriven_vert_spv.inc"
 #include "graphics/shaders/resolve_vis_frag_spv.inc"
+#include "graphics/shaders/resolve_vis_vert_spv.inc"
+#include "graphics/shaders/vg_main_cull_comp_spv.inc"
 
 namespace eve::graphics::vulkan {
 
 bool Graphics::gpuDrivenResolveWanted() const {
-    return gpuDrivenEnabled_ && gpuDrivenCaps_.gpuDrivenCullAvailable() &&
-           renderControl_ && renderControl_->isEnabled("visResolve") &&
-           sceneColorSamples == vk::SampleCountFlagBits::e1;
+    return gpuDrivenEnabled_ && gpuDrivenCaps_.gpuDrivenCullAvailable() && renderControl_ &&
+           renderControl_->isEnabled("visResolve") && sceneColorSamples == vk::SampleCountFlagBits::e1;
 }
 
 vk::DescriptorSet Graphics::bindlessSetForFrame() const {
@@ -86,7 +85,7 @@ void Graphics::createGpuDrivenVisResources(int width, int height) {
 
         // Visibility attachments are not part of the ordinary deferred G-buffer.
         // Allocate them only at a visibility consumer, retaining both in-flight slots.
-        auto sampleTexture = [&](GpuTexture& gpu, Texture& texture, vk::ImageView view) {
+        auto sampleTexture = [&](GpuTexture &gpu, Texture &texture, vk::ImageView view) {
             gpu.sampler       = vkb::SamplerBuilder().nearestClamp().build(device);
             auto sets         = vkb::DescriptorSetBuilder().layout(texSetLayout).build(device.instance, descriptorPool);
             gpu.descriptorSet = vkb::BoundSet{sets[0]};
@@ -98,7 +97,7 @@ void Graphics::createGpuDrivenVisResources(int width, int height) {
             texture.height = texture.pixelHeight = height;
             texture.gpuHandle                    = &gpu;
         };
-        for (auto& slot : gbufferSlots) {
+        for (auto &slot : gbufferSlots) {
             slot.visID   = device.createColorTarget(w, h, visIDFmt);
             slot.visBary = device.createColorTarget(w, h, visBaryFmt);
             sampleTexture(slot.visIDGpu, slot.visIDTex, slot.visID.imageView());
@@ -122,7 +121,7 @@ void Graphics::createGpuDrivenVisResources(int width, int height) {
                                 .setDepthStencilAttachment(5, vk::ImageLayout::eDepthStencilAttachmentOptimal))
                 .addExternalShaderReadDependencies()
                 .build();
-        for (auto& slot : gbufferSlots) {
+        for (auto &slot : gbufferSlots) {
             slot.visFramebuffer = gbufferVisRenderPass.createFramebuffer(
                 device, w, h,
                 {slot.normal.asAttachment(), slot.depthColor.asAttachment(), slot.albedo.asAttachment(),
@@ -192,14 +191,14 @@ FrameArena &Graphics::currentFrameArena() {
 }
 
 void Graphics::destroyGpuDrivenVisResources() {
-    if (!gbufferVisRenderPass && std::none_of(gbufferSlots.begin(), gbufferSlots.end(), [](const auto& slot) {
+    if (!gbufferVisRenderPass && std::none_of(gbufferSlots.begin(), gbufferSlots.end(), [](const auto &slot) {
             return bool(slot.visID.image()) || bool(slot.visBary.image());
         }))
         return;
     // Caller is either unpublished construction rollback or a drained frame boundary.
     // Restore bindless placeholders before retiring views referenced by previous frames.
     if (whiteTexture && whiteTexture->gpuHandle) {
-        auto*                   white = static_cast<GpuTexture*>(whiteTexture->gpuHandle);
+        auto                   *white = static_cast<GpuTexture *>(whiteTexture->gpuHandle);
         vk::DescriptorImageInfo info{white->sampler, white->imageView(), vk::ImageLayout::eShaderReadOnlyOptimal};
         for (const auto set : bindlessSets_) {
             std::array<vk::WriteDescriptorSet, 2> writes{};
@@ -215,10 +214,10 @@ void Graphics::destroyGpuDrivenVisResources() {
     }
     destroyPipeline(device, gbufferVisPipeline);
     destroyPipeline(device, gbufferVgVisPipeline);
-    for (auto& slot : gbufferSlots) {
+    for (auto &slot : gbufferSlots) {
         if (slot.visFramebuffer) device->destroyFramebuffer(slot.visFramebuffer);
         slot.visFramebuffer = vk::Framebuffer{};
-        for (auto* gpu : {&slot.visIDGpu, &slot.visBaryGpu}) {
+        for (auto *gpu : {&slot.visIDGpu, &slot.visBaryGpu}) {
             if (gpu->descriptorSet) device->freeDescriptorSets(descriptorPool, {gpu->descriptorSet.handle});
             gpu->descriptorSet = {};
             destroySampler(device, gpu->sampler);
@@ -269,12 +268,10 @@ void Graphics::createBindlessSet() {
         b.stageFlags = stages;
         return b;
     };
-    const vk::ShaderStageFlags allStages = vk::ShaderStageFlagBits::eVertex |
-                                           vk::ShaderStageFlagBits::eFragment |
-                                           vk::ShaderStageFlagBits::eCompute;
+    const vk::ShaderStageFlags allStages =
+        vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment | vk::ShaderStageFlagBits::eCompute;
     const vk::ShaderStageFlags computeOnly = vk::ShaderStageFlagBits::eCompute;
-    const vk::ShaderStageFlags vertFrag =
-        vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment;
+    const vk::ShaderStageFlags vertFrag    = vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment;
     std::vector<vk::DescriptorSetLayoutBinding> bindings{
         samplerBinding(0, kMaxBindlessTextures, allStages),
         samplerBinding(1, kMaxBindlessCubemaps, allStages),
@@ -294,21 +291,22 @@ void Graphics::createBindlessSet() {
         samplerBinding(15, 1, vk::ShaderStageFlagBits::eFragment),  // visID (resolve)
         samplerBinding(16, 1, vk::ShaderStageFlagBits::eFragment),  // visBary (resolve)
         storageBinding(17, computeOnly),
-        storageBinding(18, vertFrag),  // pooled vertex positions
-        storageBinding(19, vertFrag),  // pooled vertex normals
-        storageBinding(20, vertFrag),  // pooled vertex uvs
-        storageBinding(21, vertFrag),  // pooled indices
-        storageBinding(22, allStages),  // VG position stream (float xyz)
-        storageBinding(23, allStages),  // VG triangle stream (u32)
-        storageBinding(24, allStages),  // VG cluster table (uvec4 x 4)
-        storageBinding(25, allStages),  // VG cluster -> asset id
-        storageBinding(26, allStages),  // VG visible list (per slot)
-        storageBinding(27, allStages),  // VG indirect commands (per slot)
-        storageBinding(28, vk::ShaderStageFlagBits::eFragment),  // VG asset -> material
-        storageBinding(29, vk::ShaderStageFlagBits::eVertex |
-                               vk::ShaderStageFlagBits::eFragment |
-                               vk::ShaderStageFlagBits::eCompute),  // VG asset models
-        storageBinding(30, computeOnly),  // non-indexed indirect commands (vis pass)
+        storageBinding(18, vertFrag),                            // pooled vertex positions
+        storageBinding(19, vertFrag),                            // pooled vertex normals
+        storageBinding(20, vertFrag),                            // pooled vertex uvs
+        storageBinding(21, vertFrag),                            // pooled indices
+        storageBinding(22, allStages),                           // VG position stream (float xyz)
+        storageBinding(23, allStages),                           // VG triangle stream (u32)
+        storageBinding(24, allStages),                           // VG cluster table (uvec4 x 4)
+        storageBinding(25, allStages),                           // VG cluster -> asset id
+        storageBinding(26, allStages),                           // VG visible list (per slot)
+        storageBinding(27, allStages),                           // VG indirect commands (per slot)
+        storageBinding(28, vk::ShaderStageFlagBits::eFragment),  // reserved VG slot
+        storageBinding(29, vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment |
+                               vk::ShaderStageFlagBits::eCompute),  // VG frame instances
+        storageBinding(30, computeOnly),                            // non-indexed indirect commands (vis pass)
+        storageBinding(31, vertFrag),                               // VG normal stream
+        storageBinding(32, vertFrag),                               // VG uv stream
     };
 
     vk::DescriptorSetLayoutCreateInfo layoutInfo{};
@@ -324,7 +322,7 @@ void Graphics::createBindlessSet() {
     std::array<vk::DescriptorPoolSize, 3> poolSizes{
         vk::DescriptorPoolSize{vk::DescriptorType::eCombinedImageSampler,
                                (kMaxBindlessTextures + kMaxBindlessCubemaps + 3) * setCount},
-        vk::DescriptorPoolSize{vk::DescriptorType::eStorageBuffer, 25 * setCount},
+        vk::DescriptorPoolSize{vk::DescriptorType::eStorageBuffer, 28 * setCount},
         vk::DescriptorPoolSize{vk::DescriptorType::eUniformBuffer, 1 * setCount},
     };
     vk::DescriptorPoolCreateInfo poolInfo{};
@@ -351,15 +349,13 @@ void Graphics::createBindlessSet() {
     for (uint32_t i = 0; i < kMaxBindlessTextures; ++i) bindlessFree2D_.push_back(i);
     for (uint32_t i = 0; i < kMaxBindlessCubemaps; ++i) bindlessFreeCube_.push_back(i);
 
-    vk::DescriptorImageInfo white2D{white->sampler, white->imageView(),
-                                    vk::ImageLayout::eShaderReadOnlyOptimal};
+    vk::DescriptorImageInfo white2D{white->sampler, white->imageView(), vk::ImageLayout::eShaderReadOnlyOptimal};
     vk::DescriptorImageInfo whiteCubeInfo{whiteCube->sampler, whiteCube->cubeImage.imageView(),
                                           vk::ImageLayout::eShaderReadOnlyOptimal};
     // Placeholder fill: single-element writes keep the per-call update tiny;
     // ~1.1k single-element calls per set at init cost ~6 ms, which is fine.
     constexpr uint32_t kDescriptorChunk = 1;
-    auto chunkFill = [&](vk::DescriptorSet set, uint32_t binding, uint32_t total,
-                         const vk::DescriptorImageInfo &info) {
+    auto chunkFill = [&](vk::DescriptorSet set, uint32_t binding, uint32_t total, const vk::DescriptorImageInfo &info) {
         for (uint32_t base = 0; base < total; base += kDescriptorChunk) {
             vk::WriteDescriptorSet w{};
             w.dstSet = set;
@@ -379,14 +375,12 @@ void Graphics::createBindlessSet() {
     // GPU resource tables (fixed capacity at startup; entries registered lazily).
     constexpr uint32_t kMaxMeshRecords = 4096;
     constexpr uint32_t kMaxMaterialRecords = 1024;
-    meshTableBuffer_ = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
-                                          kMaxMeshRecords * sizeof(GpuMeshRecord),
-                                          kHostVisibleCoherent);
+    meshTableBuffer_                       = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
+                                                                kMaxMeshRecords * sizeof(GpuMeshRecord), kHostVisibleCoherent);
     meshTableCapacity_ = kMaxMeshRecords;
     meshTableRecords_.reserve(kMaxMeshRecords);
-    materialTableBuffer_ = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
-                                              kMaxMaterialRecords * sizeof(GpuMaterialRecord),
-                                              kHostVisibleCoherent);
+    materialTableBuffer_   = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
+                                                kMaxMaterialRecords * sizeof(GpuMaterialRecord), kHostVisibleCoherent);
     materialTableCapacity_ = kMaxMaterialRecords;
     materialTableRecords_.reserve(kMaxMaterialRecords);
 
@@ -411,8 +405,7 @@ void Graphics::createBindlessSet() {
     }
     // Stage 2 placeholders: every binding must be valid before the set binds.
     gpuDrivenCullParamsPlaceholder_ =
-        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eUniformBuffer, 256,
-                           kHostVisibleCoherent);
+        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eUniformBuffer, 256, kHostVisibleCoherent);
     {
         vk::DescriptorBufferInfo ubo{gpuDrivenCullParamsPlaceholder_.buffer, 0, 256};
         for (vk::DescriptorSet set : bindlessSets_) {
@@ -428,8 +421,7 @@ void Graphics::createBindlessSet() {
     for (uint32_t b : {7u, 8u, 9u, 10u, 12u, 13u, 14u, 17u})
         for (vk::DescriptorSet set : bindlessSets_) tableWrite(set, b, meshTableBuffer_.buffer);
     {
-        vk::DescriptorImageInfo depthInfo{white->sampler, white->imageView(),
-                                          vk::ImageLayout::eShaderReadOnlyOptimal};
+        vk::DescriptorImageInfo depthInfo{white->sampler, white->imageView(), vk::ImageLayout::eShaderReadOnlyOptimal};
         for (vk::DescriptorSet set : bindlessSets_) {
             vk::WriteDescriptorSet w{};
             w.dstSet = set;
@@ -443,8 +435,7 @@ void Graphics::createBindlessSet() {
     // Stage 3 placeholders: visID/visBary are rewritten per frame by the
     // resolve; keep them valid so the set is safe to bind anywhere.
     for (vk::DescriptorSet set : bindlessSets_) {
-        vk::DescriptorImageInfo visInfo{white->sampler, white->imageView(),
-                                        vk::ImageLayout::eShaderReadOnlyOptimal};
+        vk::DescriptorImageInfo visInfo{white->sampler, white->imageView(), vk::ImageLayout::eShaderReadOnlyOptimal};
         vk::WriteDescriptorSet w{};
         w.dstSet = set;
         w.dstBinding = 15;
@@ -471,8 +462,7 @@ uint32_t Graphics::registerBindlessTexture2D(GpuTexture *tex) {
     bindlessFree2D_.erase(bindlessFree2D_.begin());
     bindlessTextures2D_[slot] = tex;
     tex->bindlessIndex2D = slot;
-    vk::DescriptorImageInfo img{tex->sampler, tex->imageView(),
-                                vk::ImageLayout::eShaderReadOnlyOptimal};
+    vk::DescriptorImageInfo img{tex->sampler, tex->imageView(), vk::ImageLayout::eShaderReadOnlyOptimal};
     for (vk::DescriptorSet set : bindlessSets_) {
         vk::WriteDescriptorSet write{};
         write.dstSet = set;
@@ -494,8 +484,7 @@ uint32_t Graphics::registerBindlessTextureCube(GpuTexture *tex) {
     bindlessFreeCube_.erase(bindlessFreeCube_.begin());
     bindlessCubemaps_[slot] = tex;
     tex->bindlessIndexCube = slot;
-    vk::DescriptorImageInfo img{tex->sampler, tex->imageView(),
-                                vk::ImageLayout::eShaderReadOnlyOptimal};
+    vk::DescriptorImageInfo img{tex->sampler, tex->imageView(), vk::ImageLayout::eShaderReadOnlyOptimal};
     for (vk::DescriptorSet set : bindlessSets_) {
         vk::WriteDescriptorSet write{};
         write.dstSet = set;
@@ -523,12 +512,10 @@ void Graphics::unregisterBindlessTexture(GpuTexture *tex) {
     if (defaultBindlessCube && defaultBindlessCube->gpuHandle)
         whiteCube = static_cast<GpuTexture *>(defaultBindlessCube->gpuHandle);
 
-    auto restore = [&](uint32_t binding, uint32_t slot, GpuTexture *placeholder,
-                       bool cube) {
-        vk::DescriptorImageInfo img{
-            placeholder->sampler,
-            cube ? placeholder->cubeImage.imageView() : placeholder->imageView(),
-            vk::ImageLayout::eShaderReadOnlyOptimal};
+    auto restore = [&](uint32_t binding, uint32_t slot, GpuTexture *placeholder, bool cube) {
+        vk::DescriptorImageInfo img{placeholder->sampler,
+                                    cube ? placeholder->cubeImage.imageView() : placeholder->imageView(),
+                                    vk::ImageLayout::eShaderReadOnlyOptimal};
         for (vk::DescriptorSet set : bindlessSets_) {
             vk::WriteDescriptorSet write{};
             write.dstSet = set;
@@ -563,51 +550,43 @@ void Graphics::ensureVgBuffers() {
     constexpr uint32_t kInitClusters = 16384;
     constexpr uint32_t kInitVertFloats = 1u << 20;   // ~1M floats (~4MB)
     constexpr uint32_t kInitTriangles = 2u << 20;    // ~2M u32 indices
-    vgGpu_.positions = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
-                                          kInitVertFloats * sizeof(float), hostMem);
-    vgGpu_.triangles = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
-                                          kInitTriangles * sizeof(uint32_t), hostMem);
+    vgGpu_.positions =
+        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, kInitVertFloats * sizeof(float), hostMem);
+    vgGpu_.normals =
+        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, kInitVertFloats * sizeof(float), hostMem);
+    vgGpu_.uvs = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
+                                    (kInitVertFloats / 3u) * 2u * sizeof(float), hostMem);
+    vgGpu_.triangles =
+        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, kInitTriangles * sizeof(uint32_t), hostMem);
     vgGpu_.clusters = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
                                          kInitClusters * sizeof(GpuVgCluster), hostMem);
     vgGpu_.clusterAssets =
-        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
-                           kInitClusters * sizeof(uint32_t), hostMem);
+        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, kInitClusters * sizeof(uint32_t), hostMem);
     constexpr uint32_t kVisBytes = (kMaxVgClusters + 1) * sizeof(uint32_t);
     constexpr uint32_t kIndBytes = kMaxVgClusters * sizeof(glm::uvec4);
-    vgGpu_.visible = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer |
-                                                    vk::BufferUsageFlagBits::eIndirectBuffer,
-                                        kVisBytes * kAsyncResourceCopies, hostMem);
-    vgGpu_.indirect = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer |
-                                                     vk::BufferUsageFlagBits::eIndirectBuffer,
-                                         kIndBytes * kAsyncResourceCopies, hostMem);
-    vgGpu_.assetMaterials =
-        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
-                           kMaxVgAssets * sizeof(uint32_t) * kAsyncResourceCopies, hostMem);
-    vgGpu_.assetModels =
-        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
-                           kMaxVgAssets * sizeof(glm::mat4) * kAsyncResourceCopies, hostMem);
+    vgGpu_.visible =
+        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eIndirectBuffer,
+                           kVisBytes * kAsyncResourceCopies, hostMem);
+    vgGpu_.indirect =
+        vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eIndirectBuffer,
+                           kIndBytes * kAsyncResourceCopies, hostMem);
+    vgGpu_.instances = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
+                                          kMaxVgInstances * sizeof(VgGpuInstance) * kAsyncResourceCopies, hostMem);
     {
         void *m = vgGpu_.visible.map();
         std::memset(m, 0, kVisBytes * kAsyncResourceCopies);
         vgGpu_.visible.unmap();
-        m = vgGpu_.assetMaterials.map();
-        std::memset(m, 0, kMaxVgAssets * sizeof(uint32_t) * kAsyncResourceCopies);
-        vgGpu_.assetMaterials.unmap();
-        m = vgGpu_.assetModels.map();
-        for (size_t s = 0; s < kAsyncResourceCopies; ++s)
-            for (uint32_t a = 0; a < kMaxVgAssets; ++a)
-                static_cast<glm::mat4 *>(m)[s * kMaxVgAssets + a] = glm::mat4(1.f);
-        vgGpu_.assetModels.unmap();
+        m = vgGpu_.instances.map();
+        std::memset(m, 0, kMaxVgInstances * sizeof(VgGpuInstance) * kAsyncResourceCopies);
+        vgGpu_.instances.unmap();
     }
     bindVgPoolBindless();
 }
 
-void Graphics::growVgBuffers(uint32_t needClusters, uint32_t needVertices,
-                             uint32_t needTriangles) {
+void Graphics::growVgBuffers(uint32_t needClusters, uint32_t needVertices, uint32_t needTriangles) {
     device->waitIdle();
     const auto hostMem = kHostVisibleCoherent;
-    auto growBuffer = [&](vkb::GenericBuffer &dst, uint32_t elementSize, uint32_t oldElems,
-                          uint32_t newElems) {
+    auto       growBuffer = [&](vkb::GenericBuffer &dst, uint32_t elementSize, uint32_t oldElems, uint32_t newElems) {
         if (newElems <= oldElems) return;
         vkb::GenericBuffer grown(device, vk::BufferUsageFlagBits::eStorageBuffer,
                                  vk::DeviceSize(newElems) * elementSize, hostMem);
@@ -624,21 +603,22 @@ void Graphics::growVgBuffers(uint32_t needClusters, uint32_t needVertices,
     const uint32_t curClusters = uint32_t(vgGpu_.clusters.size / sizeof(GpuVgCluster));
     const uint32_t curVertFloats = uint32_t(vgGpu_.positions.size / sizeof(float));
     const uint32_t curTriangles = uint32_t(vgGpu_.triangles.size / sizeof(uint32_t));
-    growBuffer(vgGpu_.clusters, uint32_t(sizeof(GpuVgCluster)), curClusters,
-               std::max(needClusters, curClusters * 2u));
-    growBuffer(vgGpu_.clusterAssets, uint32_t(sizeof(uint32_t)), curClusters,
-               std::max(needClusters, curClusters * 2u));
-    growBuffer(vgGpu_.positions, uint32_t(sizeof(float)), curVertFloats,
-               std::max(needVertices, curVertFloats * 2u));
-    growBuffer(vgGpu_.triangles, uint32_t(sizeof(uint32_t)), curTriangles,
-               std::max(needTriangles, curTriangles * 2u));
+    growBuffer(vgGpu_.clusters, uint32_t(sizeof(GpuVgCluster)), curClusters, std::max(needClusters, curClusters * 2u));
+    growBuffer(vgGpu_.clusterAssets, uint32_t(sizeof(uint32_t)), curClusters, std::max(needClusters, curClusters * 2u));
+    growBuffer(vgGpu_.positions, uint32_t(sizeof(float)), curVertFloats, std::max(needVertices, curVertFloats * 2u));
+    const uint32_t curNrmFloats = uint32_t(vgGpu_.normals.size / sizeof(float));
+    const uint32_t curUvFloats  = uint32_t(vgGpu_.uvs.size / sizeof(float));
+    growBuffer(vgGpu_.normals, uint32_t(sizeof(float)), curNrmFloats, std::max(needVertices, curNrmFloats * 2u));
+    growBuffer(vgGpu_.uvs, uint32_t(sizeof(float)), curUvFloats, std::max((needVertices / 3u) * 2u, curUvFloats * 2u));
+    growBuffer(vgGpu_.triangles, uint32_t(sizeof(uint32_t)), curTriangles, std::max(needTriangles, curTriangles * 2u));
     bindVgPoolBindless();
 }
 
 void Graphics::bindVgPoolBindless() {
     if (bindlessSets_.empty() || !vgGpu_.positions.buffer) return;
-    auto bufWrite = [&](vk::DescriptorSet set, uint32_t binding, vk::Buffer buffer,
-                        vk::DeviceSize offset, vk::DeviceSize size) {
+    if (!vgGpu_.normals.buffer || !vgGpu_.uvs.buffer || !vgGpu_.instances.buffer) return;
+    auto bufWrite = [&](vk::DescriptorSet set, uint32_t binding, vk::Buffer buffer, vk::DeviceSize offset,
+                        vk::DeviceSize size) {
         vk::DescriptorBufferInfo info{buffer, offset, size};
         vk::WriteDescriptorSet w{};
         w.dstSet = set;
@@ -657,10 +637,12 @@ void Graphics::bindVgPoolBindless() {
         bufWrite(set, 23, vgGpu_.triangles.buffer, 0, triBytes);
         bufWrite(set, 24, vgGpu_.clusters.buffer, 0, clBytes);
         bufWrite(set, 25, vgGpu_.clusterAssets.buffer, 0, claBytes);
-        bufWrite(set, 28, vgGpu_.assetMaterials.buffer, 0, vgGpu_.assetMaterials.size);
-        bufWrite(set, 29, vgGpu_.assetModels.buffer, 0, vgGpu_.assetModels.size);
+        bufWrite(set, 28, vgGpu_.instances.buffer, 0, vgGpu_.instances.size);
+        bufWrite(set, 29, vgGpu_.instances.buffer, 0, vgGpu_.instances.size);
         bufWrite(set, 26, vgGpu_.visible.buffer, 0, vgGpu_.visible.size);
         bufWrite(set, 27, vgGpu_.indirect.buffer, 0, vgGpu_.indirect.size);
+        bufWrite(set, 31, vgGpu_.normals.buffer, 0, vgGpu_.normals.size);
+        bufWrite(set, 32, vgGpu_.uvs.buffer, 0, vgGpu_.uvs.size);
     }
 }
 
@@ -668,17 +650,15 @@ void Graphics::bindVgFrameBindless(vk::DescriptorSet bindless, size_t slot) {
     if (!bindless || !vgGpu_.visible.buffer) return;
     const vk::DeviceSize slotVis = (vk::DeviceSize(kMaxVgClusters) + 1) * sizeof(uint32_t);
     const vk::DeviceSize slotInd = vk::DeviceSize(kMaxVgClusters) * sizeof(glm::uvec4);
-    const vk::DeviceSize slotMat = vk::DeviceSize(kMaxVgAssets) * sizeof(uint32_t);
-    const vk::DeviceSize slotModel = vk::DeviceSize(kMaxVgAssets) * sizeof(glm::mat4);
+    const vk::DeviceSize     slotInst = vk::DeviceSize(kMaxVgInstances) * sizeof(VgGpuInstance);
     const vk::DeviceSize visOff = slotVis * slot;
     const vk::DeviceSize indOff = slotInd * slot;
-    const vk::DeviceSize matOff = slotMat * slot;
-    const vk::DeviceSize modelOff = slotModel * slot;
+    const vk::DeviceSize     instOff  = slotInst * slot;
     vk::DescriptorBufferInfo infos[4]{
         {vgGpu_.visible.buffer, visOff, slotVis},
         {vgGpu_.indirect.buffer, indOff, slotInd},
-        {vgGpu_.assetMaterials.buffer, matOff, slotMat},
-        {vgGpu_.assetModels.buffer, modelOff, slotModel},
+        {vgGpu_.instances.buffer, instOff, slotInst},
+        {vgGpu_.instances.buffer, instOff, slotInst},
     };
     vk::WriteDescriptorSet w[4]{};
     const uint32_t bindings[4] = {26, 27, 28, 29};
@@ -698,15 +678,16 @@ uint32_t Graphics::gpuDrivenVgUpload(const GpuVgAssetUpload &asset) {
     // Vulkan 1.2 feature, but reject VG explicitly instead of accepting an
     // asset that can never be rasterized.
     if (!gpuDrivenCaps_.drawIndirectCount) return kInvalidBindlessSlot;
-    if (!asset.positions || asset.vertexCount <= 0 || !asset.triangles ||
-        asset.triangleCount <= 0 || !asset.clusters || asset.clusterCount <= 0)
+    if (!asset.positions || asset.vertexCount <= 0 || !asset.triangles || asset.triangleCount <= 0 || !asset.clusters ||
+        asset.clusterCount <= 0)
         return kInvalidBindlessSlot;
     if (vgAssetCount_ >= kMaxVgAssets) return kInvalidBindlessSlot;
+    if (vgClusterCount_ + uint32_t(asset.clusterCount) > kMaxVgClusters) return kInvalidBindlessSlot;
     ensureVgBuffers();
 
     const uint32_t assetId = vgAssetCount_;
-    const uint32_t vertBase = vgVertexCount_;   // global vertex index base
-    const uint32_t triBase = vgTriangleCount_;  // global index-stream base
+    const uint32_t vertBase     = vgVertexCount_;
+    const uint32_t triBase      = vgTriangleCount_;
     const uint32_t clusterBase = vgClusterCount_;
     const uint32_t needClusters = clusterBase + uint32_t(asset.clusterCount);
     const uint32_t needVerts = uint32_t(vertBase + uint32_t(asset.vertexCount)) * 3;
@@ -718,11 +699,15 @@ uint32_t Graphics::gpuDrivenVgUpload(const GpuVgAssetUpload &asset) {
         growVgBuffers(needClusters, needVerts, needTris);
 
     void *posMap = vgGpu_.positions.map();
+    void *nrmMap = vgGpu_.normals.map();
+    void *uvMap  = vgGpu_.uvs.map();
     void *triMap = vgGpu_.triangles.map();
     void *clMap = vgGpu_.clusters.map();
     void *claMap = vgGpu_.clusterAssets.map();
-    if (!posMap || !triMap || !clMap || !claMap) {
+    if (!posMap || !nrmMap || !uvMap || !triMap || !clMap || !claMap) {
         if (posMap) vgGpu_.positions.unmap();
+        if (nrmMap) vgGpu_.normals.unmap();
+        if (uvMap) vgGpu_.uvs.unmap();
         if (triMap) vgGpu_.triangles.unmap();
         if (clMap) vgGpu_.clusters.unmap();
         if (claMap) vgGpu_.clusterAssets.unmap();
@@ -730,24 +715,35 @@ uint32_t Graphics::gpuDrivenVgUpload(const GpuVgAssetUpload &asset) {
     }
     std::memcpy(static_cast<char *>(posMap) + size_t(vertBase) * 3 * sizeof(float), asset.positions,
                 size_t(asset.vertexCount) * 3 * sizeof(float));
+    auto *nrmDst = reinterpret_cast<float *>(static_cast<char *>(nrmMap) + size_t(vertBase) * 3 * sizeof(float));
+    auto *uvDst  = reinterpret_cast<float *>(static_cast<char *>(uvMap) + size_t(vertBase) * 2 * sizeof(float));
+    for (int i = 0; i < asset.vertexCount; ++i) {
+        nrmDst[3 * i + 0] = asset.normals ? asset.normals[3 * i + 0] : 0.f;
+        nrmDst[3 * i + 1] = asset.normals ? asset.normals[3 * i + 1] : 1.f;
+        nrmDst[3 * i + 2] = asset.normals ? asset.normals[3 * i + 2] : 0.f;
+        uvDst[2 * i + 0]  = asset.uvs ? asset.uvs[2 * i + 0] : 0.f;
+        uvDst[2 * i + 1]  = asset.uvs ? asset.uvs[2 * i + 1] : 0.f;
+    }
     {
         auto *dst = static_cast<uint32_t *>(triMap) + triBase;
         for (int i = 0; i < asset.triangleCount; ++i) dst[i] = asset.triangles[i] + vertBase;
     }
-    std::memcpy(static_cast<char *>(clMap) + vgClusterCount_ * sizeof(GpuVgCluster),
-                asset.clusters, size_t(asset.clusterCount) * sizeof(GpuVgCluster));
+    std::memcpy(static_cast<char *>(clMap) + vgClusterCount_ * sizeof(GpuVgCluster), asset.clusters,
+                size_t(asset.clusterCount) * sizeof(GpuVgCluster));
     {
         auto *dst = static_cast<GpuVgCluster *>(clMap) + vgClusterCount_;
         for (int i = 0; i < asset.clusterCount; ++i) {
-            // Cluster triStart is a triangle ordinal; vgTriangleCount_ tracks
-            // uint32 indices. The vertex/resolve shaders multiply triStart by
-            // three, so convert the index offset before rebasing the cluster.
             dst[i].u1[0] += triBase / 3u;
+            if (dst[i].u1[3] != 0xffffffffu) dst[i].u1[3] += clusterBase;
+            for (uint32_t c = 0; c < 4; ++c)
+                if (dst[i].u3[c] != 0xffffffffu) dst[i].u3[c] += clusterBase;
         }
     }
     auto *cla = static_cast<uint32_t *>(claMap);
     for (int i = 0; i < asset.clusterCount; ++i) cla[vgClusterCount_ + uint32_t(i)] = assetId;
     vgGpu_.positions.unmap();
+    vgGpu_.normals.unmap();
+    vgGpu_.uvs.unmap();
     vgGpu_.triangles.unmap();
     vgGpu_.clusters.unmap();
     vgGpu_.clusterAssets.unmap();
@@ -756,14 +752,8 @@ uint32_t Graphics::gpuDrivenVgUpload(const GpuVgAssetUpload &asset) {
     vgVertexCount_ = vertBase + uint32_t(asset.vertexCount);
     vgTriangleCount_ = needTris;
     vgAssetCount_ = assetId + 1;
-    // Default identity model per slot; vgSetInstance overwrites the current slot.
-    {
-        void *m = vgGpu_.assetModels.map();
-        auto *models = static_cast<glm::mat4 *>(m);
-        for (size_t s = 0; s < kAsyncResourceCopies; ++s)
-            models[s * kMaxVgAssets + assetId] = glm::mat4(1.f);
-        vgGpu_.assetModels.unmap();
-    }
+    vgAssetRanges_.push_back(VgAssetRange{clusterBase, uint32_t(asset.clusterCount)});
+    bindVgPoolBindless();
     return assetId;
 }
 
@@ -778,26 +768,29 @@ bool Graphics::gpuDrivenVgAttachToMesh(Mesh *mesh, uint32_t vgAssetId) {
     if (vgAssetId >= vgAssetCount_ || vgAssetId >= kMaxVgAssets) return false;
     auto *gpu = static_cast<GpuMesh *>(mesh->gpuHandle);
     gpu->record.vgAssetId = vgAssetId;
-    if (gpu->gpuRecordIndex != kInvalidBindlessSlot &&
-        gpu->gpuRecordIndex < meshTableRecords_.size()) {
+    if (gpu->gpuRecordIndex != kInvalidBindlessSlot && gpu->gpuRecordIndex < meshTableRecords_.size()) {
         meshTableRecords_[gpu->gpuRecordIndex].vgAssetId = vgAssetId;
         syncMeshTable();
     }
     return true;
 }
 
-bool Graphics::gpuDrivenVgSetInstance(uint32_t vgAssetId, const glm::mat4 &model,
-                                      uint32_t materialId) {
-    if (vgAssetId >= vgAssetCount_ || vgAssetId >= kMaxVgAssets) return false;
-    if (vgGpu_.assetModels.buffer) {
-        const size_t slot = currentFrameSlot() % kAsyncResourceCopies;
-        void *m = vgGpu_.assetModels.map();
-        static_cast<glm::mat4 *>(m)[slot * kMaxVgAssets + vgAssetId] = model;
-        vgGpu_.assetModels.unmap();
-        void *am = vgGpu_.assetMaterials.map();
-        static_cast<uint32_t *>(am)[slot * kMaxVgAssets + vgAssetId] = materialId;
-        vgGpu_.assetMaterials.unmap();
-    }
+bool Graphics::gpuDrivenVgSetInstance(uint32_t vgAssetId, const glm::mat4 &model, uint32_t materialId) {
+    if (vgAssetId >= vgAssetCount_ || vgAssetId >= vgAssetRanges_.size()) return false;
+    if (vgFrameInstanceCount_ >= kMaxVgInstances || !vgGpu_.instances.buffer) return false;
+    const size_t slot = currentFrameSlot() % kAsyncResourceCopies;
+    void        *map  = vgGpu_.instances.map();
+    if (!map) return false;
+    auto          *instances = static_cast<VgGpuInstance *>(map) + slot * kMaxVgInstances;
+    VgGpuInstance &inst      = instances[vgFrameInstanceCount_];
+    inst.model               = model;
+    inst.materialId          = materialId;
+    inst.assetId             = vgAssetId;
+    inst.clusterBase         = vgAssetRanges_[vgAssetId].clusterBase;
+    inst.clusterCount        = vgAssetRanges_[vgAssetId].clusterCount;
+    vgGpu_.instances.unmap();
+    ++vgFrameInstanceCount_;
+    vgFrameWorkCount_ += inst.clusterCount;
     vgAnyThisFrame_ = true;
     return true;
 }
@@ -821,10 +814,8 @@ void Graphics::syncMeshTable() {
 GpuMaterialRecord Graphics::buildMaterialRecord(Material *material) {
     GpuMaterialRecord rec{};
     if (!material) return rec;
-    rec.tint = glm::vec4(material->getTintR(), material->getTintG(), material->getTintB(),
-                         material->getTintA());
-    rec.pbr = glm::vec4(material->getMetallic(), material->getRoughness(),
-                        material->getReceiveShadow() ? 1.f : 0.f,
+    rec.tint    = glm::vec4(material->getTintR(), material->getTintG(), material->getTintB(), material->getTintA());
+    rec.pbr     = glm::vec4(material->getMetallic(), material->getRoughness(), material->getReceiveShadow() ? 1.f : 0.f,
                         material->getReceiveLight() ? 1.f : 0.f);
     rec.texBomb = glm::vec4(material->getTexCellBombScale(), material->getTexCellBombStrength(),
                             material->getTexCellBombRotation(), 0.f);
@@ -841,9 +832,7 @@ GpuMaterialRecord Graphics::buildMaterialRecord(Material *material) {
     rec.textureSlots[2] = slotOf(material->getHeightTexture());
     rec.textureSlots[3] = kInvalidBindlessSlot;  // env is camera state, not material state
     const std::string model = material->getShadingModel();
-    rec.shadingModel = (model == "unlit") ? 1u : (model == "hair") ? 2u
-                        : (model == "custom")                     ? 3u
-                                                                  : 0u;
+    rec.shadingModel        = (model == "unlit") ? 1u : (model == "hair") ? 2u : (model == "custom") ? 3u : 0u;
     if (material->getCastShadow()) rec.flags |= 1u;
     if (material->getCastOcclusion()) rec.flags |= 2u;
     if (material->getCameraFacing()) rec.flags |= 4u;
@@ -855,7 +844,7 @@ uint32_t Graphics::materialTableGetOrCreate(Material *material) {
     auto it = materialTableIndex_.find(material);
     if (it != materialTableIndex_.end()) {
         const GpuMaterialRecord updated = buildMaterialRecord(material);
-        GpuMaterialRecord&      stored  = materialTableRecords_[it->second];
+        GpuMaterialRecord      &stored  = materialTableRecords_[it->second];
         if (std::memcmp(&stored, &updated, sizeof(updated)) != 0) {
             stored = updated;
             syncMaterialTable();
@@ -881,8 +870,7 @@ uint32_t Graphics::materialTableGetOrCreate(Material *material) {
 void Graphics::syncMaterialTable() {
     if (!materialTableBuffer_.buffer || materialTableRecords_.empty()) return;
     materialTableBuffer_.updateLocal(vkb::FrameSlot::gpuIdle(), materialTableRecords_.data(),
-                                     materialTableRecords_.size() *
-                                         sizeof(GpuMaterialRecord));
+                                     materialTableRecords_.size() * sizeof(GpuMaterialRecord));
 }
 
 uint32_t Graphics::gpuDrivenMeshRecord(Mesh *mesh) {
@@ -902,8 +890,8 @@ bool Graphics::gpuDrivenMaterialUsable(Material *material) {
 
 Result<void> Graphics::gpuDrivenReleaseMaterialRecord(Material *material) {
     if (!material)
-        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                       "cannot release a null GPU-driven material"));
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "cannot release a null GPU-driven material"));
     const auto found = materialTableIndex_.find(material);
     if (found == materialTableIndex_.end()) return Result<void>::success();
     const uint32_t slot = found->second;
@@ -963,10 +951,9 @@ bool Graphics::gpuDrivenSubmitOpaque(const GpuInstance *instances, uint32_t inst
 
     auto &cb = currentPresentCb();
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipeline);
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1,
-                          &s0.set, 2, dynOffsets);
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1,
-                          &bindless, 0, nullptr);
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1, &s0.set, 2,
+                          dynOffsets);
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1, &bindless, 0, nullptr);
     const vk::DeviceSize stride = sizeof(GpuIndirectCommand);
     // Stage 1 keeps one host buffer pair per mesh (no pool yet), so each draw
     // group must bind the owning mesh's vertex/index buffers. The builder sorts
@@ -1117,8 +1104,7 @@ Graphics::GpuDrivenCullSlot &Graphics::currentGpuDrivenCullSlot() {
 void Graphics::ensureGpuDrivenCullResources(int width, int height) {
     if (!gpuDrivenCaps_.gpuDrivenCullAvailable() || width <= 0 || height <= 0) return;
     if (!bindlessSetLayout_) return;
-    if (gpuDrivenCullReady_ && gpuDrivenCullWidth == width && gpuDrivenCullHeight == height)
-        return;
+    if (gpuDrivenCullReady_ && gpuDrivenCullWidth == width && gpuDrivenCullHeight == height) return;
     destroyGpuDrivenCullResources();
 
     gpuDrivenCullWidth = width;
@@ -1152,24 +1138,20 @@ void Graphics::ensureGpuDrivenCullResources(int width, int height) {
     gpuDrivenCullSlots_.resize(frameSlotCount());
     for (auto &slot : gpuDrivenCullSlots_) {
         slot.visibleFlags =
-            vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, flagBytes,
-                               kHostVisibleCoherent);
-        slot.compacted = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer,
-                                            compactBytes, kHostVisibleCoherent);
-        slot.indirect = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer |
-                                                       vk::BufferUsageFlagBits::eIndirectBuffer,
-                                           indirectBytes, kHostVisibleCoherent);
-        slot.indirectNI = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer |
-                                                         vk::BufferUsageFlagBits::eIndirectBuffer,
-                                             indirectNIBytes, kHostVisibleCoherent);
+            vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, flagBytes, kHostVisibleCoherent);
+        slot.compacted =
+            vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, compactBytes, kHostVisibleCoherent);
+        slot.indirect = vkb::GenericBuffer(
+            device, vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eIndirectBuffer, indirectBytes,
+            kHostVisibleCoherent);
+        slot.indirectNI = vkb::GenericBuffer(
+            device, vk::BufferUsageFlagBits::eStorageBuffer | vk::BufferUsageFlagBits::eIndirectBuffer, indirectNIBytes,
+            kHostVisibleCoherent);
         slot.bucketCounters =
-            vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, counterBytes,
-                               kHostVisibleCoherent);
-        slot.hzb = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, hzbBytes,
-                                      kHostVisibleCoherent);
-        slot.cullParams =
-            vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eUniformBuffer,
-                               sizeof(GpuCullParams), kHostVisibleCoherent);
+            vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, counterBytes, kHostVisibleCoherent);
+        slot.hzb = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eStorageBuffer, hzbBytes, kHostVisibleCoherent);
+        slot.cullParams = vkb::GenericBuffer(device, vk::BufferUsageFlagBits::eUniformBuffer, sizeof(GpuCullParams),
+                                             kHostVisibleCoherent);
         // Header offsets + zero depth (0 = near plane -> everything visible).
         void *hzbMap = slot.hzb.map();
         auto *u32 = static_cast<uint32_t *>(hzbMap);
@@ -1186,27 +1168,19 @@ void Graphics::ensureGpuDrivenCullResources(int width, int height) {
     gpuDrivenComputeEmptyLayout_ = device->createDescriptorSetLayout(emptyInfo);
     vk::PushConstantRange pcr{vk::ShaderStageFlagBits::eCompute, 0, 20};
     vk::PipelineLayoutCreateInfo pli{};
-    std::array<vk::DescriptorSetLayout, 2> computeLayouts{gpuDrivenComputeEmptyLayout_,
-                                                          bindlessSetLayout_};
+    std::array<vk::DescriptorSetLayout, 2> computeLayouts{gpuDrivenComputeEmptyLayout_, bindlessSetLayout_};
     pli.setLayoutCount = uint32_t(computeLayouts.size());
     pli.pSetLayouts = computeLayouts.data();
     pli.pushConstantRangeCount = 1;
     pli.pPushConstantRanges = &pcr;
     gpuDrivenComputeLayout = device->createPipelineLayout(pli);
 
-    const auto spvOf = [](const uint32_t *p, size_t n) {
-        return std::vector<uint32_t>(p, p + n);
-    };
-    hzbBuildPass_.create(device, gpuDrivenComputeLayout,
-                         spvOf(hzb_build_comp_spv, hzb_build_comp_spv_count));
-    cullPass_.create(device, gpuDrivenComputeLayout,
-                     spvOf(gpu_cull_comp_spv, gpu_cull_comp_spv_count));
-    emitPass_.create(device, gpuDrivenComputeLayout,
-                     spvOf(gpu_emit_comp_spv, gpu_emit_comp_spv_count));
-    vgCullPass_.create(device, gpuDrivenComputeLayout,
-                       spvOf(vg_main_cull_comp_spv, vg_main_cull_comp_spv_count));
-    gpuDrivenCullReady_ =
-        hzbBuildPass_.pipeline() && cullPass_.pipeline() && emitPass_.pipeline();
+    const auto spvOf = [](const uint32_t *p, size_t n) { return std::vector<uint32_t>(p, p + n); };
+    hzbBuildPass_.create(device, gpuDrivenComputeLayout, spvOf(hzb_build_comp_spv, hzb_build_comp_spv_count));
+    cullPass_.create(device, gpuDrivenComputeLayout, spvOf(gpu_cull_comp_spv, gpu_cull_comp_spv_count));
+    emitPass_.create(device, gpuDrivenComputeLayout, spvOf(gpu_emit_comp_spv, gpu_emit_comp_spv_count));
+    vgCullPass_.create(device, gpuDrivenComputeLayout, spvOf(vg_main_cull_comp_spv, vg_main_cull_comp_spv_count));
+    gpuDrivenCullReady_ = hzbBuildPass_.pipeline() && cullPass_.pipeline() && emitPass_.pipeline();
 }
 
 void Graphics::destroyGpuDrivenCullResources() {
@@ -1252,10 +1226,8 @@ void Graphics::recordGpuDrivenHzbBuild() {
     imb.srcAccessMask = vk::AccessFlagBits::eDepthStencilAttachmentWrite;
     imb.dstAccessMask = vk::AccessFlagBits::eShaderRead;
     imb.subresourceRange = {vk::ImageAspectFlagBits::eDepth, 0, 1, 0, 1};
-    cb.pipelineBarrier(vk::PipelineStageFlagBits::eEarlyFragmentTests |
-                           vk::PipelineStageFlagBits::eLateFragmentTests,
-                       vk::PipelineStageFlagBits::eComputeShader, {}, 0, nullptr, 0, nullptr, 1,
-                       &imb);
+    cb.pipelineBarrier(vk::PipelineStageFlagBits::eEarlyFragmentTests | vk::PipelineStageFlagBits::eLateFragmentTests,
+                       vk::PipelineStageFlagBits::eComputeShader, {}, 0, nullptr, 0, nullptr, 1, &imb);
 
     uint32_t mipOffsets[kMaxHzbMips] = {};
     uint32_t totalWords = kHZBHeaderWords;
@@ -1277,9 +1249,8 @@ void Graphics::recordGpuDrivenHzbBuild() {
             bmb.size = VK_WHOLE_SIZE;
             bmb.srcAccessMask = vk::AccessFlagBits::eShaderWrite;
             bmb.dstAccessMask = vk::AccessFlagBits::eShaderRead;
-            cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader,
-                               vk::PipelineStageFlagBits::eComputeShader, {}, 0, nullptr, 1, &bmb,
-                               0, nullptr);
+            cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader, vk::PipelineStageFlagBits::eComputeShader, {},
+                               0, nullptr, 1, &bmb, 0, nullptr);
         }
         const uint32_t mw = std::max(uint32_t(gpuDrivenCullWidth) >> m, 1u);
         const uint32_t mh = std::max(uint32_t(gpuDrivenCullHeight) >> m, 1u);
@@ -1290,8 +1261,7 @@ void Graphics::recordGpuDrivenHzbBuild() {
             uint32_t slotBase;
             uint32_t prevOffset;
         } push{m, mw, mh, 0u, mipOffsets[m > 0 ? m - 1 : 0]};
-        cb.pushConstants(gpuDrivenComputeLayout, vk::ShaderStageFlagBits::eCompute, 0,
-                         sizeof(push), &push);
+        cb.pushConstants(gpuDrivenComputeLayout, vk::ShaderStageFlagBits::eCompute, 0, sizeof(push), &push);
         hzbBuildPass_.record(cb, (mw + 7) / 8, (mh + 7) / 8, 1);
     }
 }
@@ -1334,17 +1304,13 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
     gpuDrivenInstAlloc_ = arena.alloc(instanceCount * sizeof(GpuInstance), 64);
     gpuDrivenBucketIdAlloc_ = arena.alloc(instanceCount * sizeof(uint32_t), 64);
     gpuDrivenBucketOffAlloc_ = arena.alloc(bucketCount * sizeof(uint32_t), 64);
-    if (!gpuDrivenInstAlloc_.mapped || !gpuDrivenBucketIdAlloc_.mapped ||
-        !gpuDrivenBucketOffAlloc_.mapped) {
+    if (!gpuDrivenInstAlloc_.mapped || !gpuDrivenBucketIdAlloc_.mapped || !gpuDrivenBucketOffAlloc_.mapped) {
         gpuDrivenCullInstanceCount_ = 0;
         return false;
     }
-    std::memcpy(gpuDrivenInstAlloc_.mapped, sorted.data(),
-                instanceCount * sizeof(GpuInstance));
-    std::memcpy(gpuDrivenBucketIdAlloc_.mapped, gpuDrivenBucketIds_.data(),
-                instanceCount * sizeof(uint32_t));
-    std::memcpy(gpuDrivenBucketOffAlloc_.mapped, gpuDrivenBucketOffsets_.data(),
-                bucketCount * sizeof(uint32_t));
+    std::memcpy(gpuDrivenInstAlloc_.mapped, sorted.data(), instanceCount * sizeof(GpuInstance));
+    std::memcpy(gpuDrivenBucketIdAlloc_.mapped, gpuDrivenBucketIds_.data(), instanceCount * sizeof(uint32_t));
+    std::memcpy(gpuDrivenBucketOffAlloc_.mapped, gpuDrivenBucketOffsets_.data(), bucketCount * sizeof(uint32_t));
 
     gpuDrivenBucketCount_ = bucketCount;
     gpuDrivenCullInstanceCount_ = instanceCount;
@@ -1356,8 +1322,7 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
         gpuDrivenCullInstanceCount_ = 0;
         return false;
     }
-    auto bufWrite = [&](uint32_t binding, vk::Buffer buffer, vk::DeviceSize offset,
-                        vk::DeviceSize size) {
+    auto bufWrite = [&](uint32_t binding, vk::Buffer buffer, vk::DeviceSize offset, vk::DeviceSize size) {
         vk::DescriptorBufferInfo info{buffer, offset, size};
         vk::WriteDescriptorSet w{};
         w.dstSet = bindless;
@@ -1373,8 +1338,8 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
     return true;
 }
 
-void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const glm::vec3 &eye,
-                                             float fovYDeg, float nearZ, float farZ) {
+void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const glm::vec3 &eye, float fovYDeg,
+                                             float nearZ, float farZ) {
     if (!gpuDrivenCullReady_) return;
     auto &slot = currentGpuDrivenCullSlot();
     auto &cb = currentPresentCb();
@@ -1397,8 +1362,7 @@ void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const gl
         if (gbSlot && gbSlot->visIDGpu.sampler && gbSlot->visBaryGpu.sampler) {
             vk::DescriptorImageInfo visIDInfo{gbSlot->visIDGpu.sampler, gbSlot->visIDGpu.imageView(),
                                               vk::ImageLayout::eShaderReadOnlyOptimal};
-            vk::DescriptorImageInfo visBaryInfo{gbSlot->visBaryGpu.sampler,
-                                                gbSlot->visBaryGpu.imageView(),
+            vk::DescriptorImageInfo visBaryInfo{gbSlot->visBaryGpu.sampler, gbSlot->visBaryGpu.imageView(),
                                                 vk::ImageLayout::eShaderReadOnlyOptimal};
             vk::WriteDescriptorSet w[2]{};
             w[0].dstSet = bindless;
@@ -1424,20 +1388,17 @@ void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const gl
     const int h = gpuDrivenCullHeight;
     params.screen = glm::vec4(float(w), float(h), 1.f / float(w), 1.f / float(h));
     const float fovRad = fovYDeg * 0.017453292519943295f;
-    params.clipNearFar =
-        glm::vec4(nearZ, farZ, float(h) * 0.5f / std::tan(fovRad * 0.5f), 1.f);
-    params.hzbInfo =
-        glm::vec4(float(gpuDrivenCullMaxMip), 0.f, float(w), float(h));
-    params.counts = glm::uvec4(gpuDrivenCullInstanceCount_, gpuDrivenBucketCount_,
-                               kMaxGpuDrivenBuckets, 0u);
+    params.clipNearFar = glm::vec4(nearZ, farZ, float(h) * 0.5f / std::tan(fovRad * 0.5f), 1.f);
+    params.hzbInfo     = glm::vec4(float(gpuDrivenCullMaxMip), 0.f, float(w), float(h));
+    params.counts      = glm::uvec4(gpuDrivenCullInstanceCount_, gpuDrivenBucketCount_, kMaxGpuDrivenBuckets, 0u);
     {
         void *pMap = slot.cullParams.map();
         std::memcpy(pMap, &params, sizeof(params));
         slot.cullParams.unmap();
     }
 
-    auto bufWrite = [&](uint32_t binding, vk::Buffer buffer, vk::DeviceSize offset,
-                        vk::DeviceSize size, vk::DescriptorType type) {
+    auto bufWrite = [&](uint32_t binding, vk::Buffer buffer, vk::DeviceSize offset, vk::DeviceSize size,
+                        vk::DescriptorType type) {
         vk::DescriptorBufferInfo info{buffer, offset, size};
         vk::WriteDescriptorSet w{};
         w.dstSet = bindless;
@@ -1447,15 +1408,12 @@ void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const gl
         w.pBufferInfo = &info;
         device->updateDescriptorSets(1, &w, 0, nullptr);
     };
-    bufWrite(6, slot.cullParams.buffer, 0, sizeof(GpuCullParams),
-             vk::DescriptorType::eUniformBuffer);
-    bufWrite(7, slot.visibleFlags.buffer, 0, VK_WHOLE_SIZE,
-             vk::DescriptorType::eStorageBuffer);
+    bufWrite(6, slot.cullParams.buffer, 0, sizeof(GpuCullParams), vk::DescriptorType::eUniformBuffer);
+    bufWrite(7, slot.visibleFlags.buffer, 0, VK_WHOLE_SIZE, vk::DescriptorType::eStorageBuffer);
     bufWrite(8, slot.compacted.buffer, 0, VK_WHOLE_SIZE, vk::DescriptorType::eStorageBuffer);
     bufWrite(9, slot.indirect.buffer, 0, VK_WHOLE_SIZE, vk::DescriptorType::eStorageBuffer);
     bufWrite(30, slot.indirectNI.buffer, 0, VK_WHOLE_SIZE, vk::DescriptorType::eStorageBuffer);
-    bufWrite(14, slot.bucketCounters.buffer, 0, VK_WHOLE_SIZE,
-             vk::DescriptorType::eStorageBuffer);
+    bufWrite(14, slot.bucketCounters.buffer, 0, VK_WHOLE_SIZE, vk::DescriptorType::eStorageBuffer);
     // The draw consumes the compacted buffer as its instance source (binding 4).
     bufWrite(4, slot.compacted.buffer, 0, VK_WHOLE_SIZE, vk::DescriptorType::eStorageBuffer);
     // HZB buffer + GBuffer depth sampler for the build pass.
@@ -1478,8 +1436,7 @@ void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const gl
     // All descriptor updates are done; bind the bindless set ONCE for the
     // whole compute section (the set is not UPDATE_AFTER_BIND, so updating it
     // while bound to a recording command buffer would invalidate the buffer).
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eCompute, gpuDrivenComputeLayout, 1, 1,
-                          &bindless, 0, nullptr);
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eCompute, gpuDrivenComputeLayout, 1, 1, &bindless, 0, nullptr);
 
     recordGpuDrivenHzbBuild();
 
@@ -1490,19 +1447,18 @@ void Graphics::gpuDrivenRecordComputeSection(const glm::mat4 &viewProj, const gl
         bmb.size = VK_WHOLE_SIZE;
         bmb.srcAccessMask = vk::AccessFlagBits::eShaderWrite;
         bmb.dstAccessMask = vk::AccessFlagBits::eShaderRead;
-        cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader,
-                           vk::PipelineStageFlagBits::eComputeShader, {}, 0, nullptr, 1, &bmb, 0,
-                           nullptr);
+        cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader, vk::PipelineStageFlagBits::eComputeShader, {}, 0,
+                           nullptr, 1, &bmb, 0, nullptr);
     }
 }
 
-void Graphics::gpuDrivenVgComputeSection(const glm::mat4 &viewProj, const glm::vec3 &eye,
-                                         float fovYDeg, float nearZ, float farZ) {
+void Graphics::gpuDrivenVgComputeSection(const glm::mat4 &viewProj, const glm::vec3 &eye, float fovYDeg, float nearZ,
+                                         float farZ) {
     gpuDrivenRecordComputeSection(viewProj, eye, fovYDeg, nearZ, farZ);
 }
 
-void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye, float fovYDeg,
-                                 float nearZ, float farZ) {
+void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye, float fovYDeg, float nearZ,
+                                 float farZ) {
     if (!gpuDrivenCullReady_ || gpuDrivenCullInstanceCount_ == 0) return;
     gpuDrivenLastCullSlot_ = uint32_t(currentFrameSlot());
     auto &slot = currentGpuDrivenCullSlot();
@@ -1538,10 +1494,8 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye
         bmb.size = VK_WHOLE_SIZE;
         bmb.srcAccessMask = vk::AccessFlagBits::eHostWrite | vk::AccessFlagBits::eShaderWrite;
         bmb.dstAccessMask = vk::AccessFlagBits::eShaderRead;
-        cb.pipelineBarrier(vk::PipelineStageFlagBits::eHost |
-                               vk::PipelineStageFlagBits::eComputeShader,
-                           vk::PipelineStageFlagBits::eComputeShader, {}, 0, nullptr, 1, &bmb, 0,
-                           nullptr);
+        cb.pipelineBarrier(vk::PipelineStageFlagBits::eHost | vk::PipelineStageFlagBits::eComputeShader,
+                           vk::PipelineStageFlagBits::eComputeShader, {}, 0, nullptr, 1, &bmb, 0, nullptr);
     }
     cullPass_.record(cb, groups, 1, 1);
 
@@ -1552,9 +1506,8 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye
         bmb.size = VK_WHOLE_SIZE;
         bmb.srcAccessMask = vk::AccessFlagBits::eShaderWrite;
         bmb.dstAccessMask = vk::AccessFlagBits::eShaderRead;
-        cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader,
-                           vk::PipelineStageFlagBits::eComputeShader, {}, 0, nullptr, 1, &bmb, 0,
-                           nullptr);
+        cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader, vk::PipelineStageFlagBits::eComputeShader, {}, 0,
+                           nullptr, 1, &bmb, 0, nullptr);
     }
     emitPass_.record(cb, groups, 1, 1);
 
@@ -1570,9 +1523,8 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye
         bmb[1].srcAccessMask = vk::AccessFlagBits::eShaderWrite;
         bmb[1].dstAccessMask = vk::AccessFlagBits::eIndirectCommandRead;
         cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader,
-                           vk::PipelineStageFlagBits::eVertexShader |
-                               vk::PipelineStageFlagBits::eDrawIndirect,
-                           {}, 0, nullptr, 2, bmb, 0, nullptr);
+                           vk::PipelineStageFlagBits::eVertexShader | vk::PipelineStageFlagBits::eDrawIndirect, {}, 0,
+                           nullptr, 2, bmb, 0, nullptr);
     }
 }
 
@@ -1622,8 +1574,7 @@ Graphics::GpuDrivenFrameSet0 Graphics::gpuDrivenFrameSet0() {
     ubo.cameraPos.w = mesh3dRoughness;
     ubo.lightColor.w = mesh3dEnvIntensity;
     const uint32_t envSlot = gpuEnv->bindlessIndexCube;
-    uint32_t probeSlots[ReflectionProbeUpload::kMaxProbes] = {kInvalidBindlessSlot,
-                                                              kInvalidBindlessSlot};
+    uint32_t       probeSlots[ReflectionProbeUpload::kMaxProbes] = {kInvalidBindlessSlot, kInvalidBindlessSlot};
     for (int i = 0; i < ReflectionProbeUpload::kMaxProbes; ++i) {
         if (i >= mesh3dReflectionProbes.count) continue;
         const auto &probe = mesh3dReflectionProbes.probes[i];
@@ -1634,8 +1585,7 @@ Graphics::GpuDrivenFrameSet0 Graphics::gpuDrivenFrameSet0() {
         ubo.reflectionProbeCenter[i] = glm::vec4(probe.center, probe.intensity);
         ubo.reflectionProbeExtent[i] = glm::vec4(probe.extent, probe.blendDistance);
     }
-    ubo.bindlessEnv = glm::vec4(float(envSlot), mesh3dEnvIntensity,
-                                float(probeSlots[0]), float(probeSlots[1]));
+    ubo.bindlessEnv = glm::vec4(float(envSlot), mesh3dEnvIntensity, float(probeSlots[0]), float(probeSlots[1]));
     ubo.ambient = glm::vec4(glm::vec3(mesh3dLighting.ambient), mesh3dMetallic);
     for (int i = 0; i < lightCount; ++i) ubo.lights[i] = mesh3dLighting.lights[i];
     int dirI = -1;
@@ -1647,11 +1597,12 @@ Graphics::GpuDrivenFrameSet0 Graphics::gpuDrivenFrameSet0() {
     }
     if (dirI >= 0) {
         glm::vec3 d(mesh3dLighting.lights[dirI].posRadius);
-        if (glm::length(d) < 1e-6f) d = glm::vec3(0.f, 1.f, 0.f);
-        else d = glm::normalize(d);
+        if (glm::length(d) < 1e-6f)
+            d = glm::vec3(0.f, 1.f, 0.f);
+        else
+            d = glm::normalize(d);
         ubo.lightDir = glm::vec4(d, float(lightCount));
-        ubo.lightColor =
-            glm::vec4(glm::vec3(mesh3dLighting.lights[dirI].color), mesh3dEnvIntensity);
+        ubo.lightColor = glm::vec4(glm::vec3(mesh3dLighting.lights[dirI].color), mesh3dEnvIntensity);
     } else {
         ubo.lightDir = glm::vec4(0.f, 1.f, 0.f, float(lightCount));
         ubo.lightColor = glm::vec4(0.f, 0.f, 0.f, mesh3dEnvIntensity);
@@ -1695,12 +1646,11 @@ void Graphics::gpuDrivenDrawOpaque() {
 
     auto &cb = currentPresentCb();
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipeline);
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1,
-                          &s0.set, 2, dynOffsets);
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1, &s0.set, 2,
+                          dynOffsets);
     const vk::DescriptorSet bindless = bindlessSetForFrame();
     if (!bindless) return;
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1,
-                          &bindless, 0, nullptr);
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1, &bindless, 0, nullptr);
 
     const vk::DeviceSize stride = sizeof(GpuIndirectCommand);
     GpuMesh *boundMesh = nullptr;
@@ -1762,10 +1712,10 @@ void Graphics::gpuDrivenRecordVisPass() {
     if (s0.set && bindless) {
         const uint32_t dynOffsets[2] = {s0.uboOffset, s0.shadowOffset};
         cb.bindPipeline(vk::PipelineBindPoint::eGraphics, gbufferVisPipeline);
-        cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0,
-                              1, &s0.set, 2, dynOffsets);
-        cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1,
-                              1, &bindless, 0, nullptr);
+        cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1, &s0.set, 2,
+                              dynOffsets);
+        cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1, &bindless, 0,
+                              nullptr);
         const vk::DeviceSize stride = sizeof(glm::uvec4);
         for (uint32_t b = 0; b < gpuDrivenBucketCount_; ++b) {
             cb.drawIndirect(cull.indirectNI.buffer, vk::DeviceSize(b) * stride, 1, stride);
@@ -1796,45 +1746,38 @@ void Graphics::gpuDrivenResolve() {
     if (!s0.set) return;
     const uint32_t dynOffsets[2] = {s0.uboOffset, s0.shadowOffset};
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, resolveVisPipeline);
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1,
-                          &s0.set, 2, dynOffsets);
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1,
-                          &bindless, 0, nullptr);
-    const uint32_t w =
-        uint32_t(sceneColorPassOpen ? sceneColorWidth : int(swapchain.extent.width));
-    const uint32_t h =
-        uint32_t(sceneColorPassOpen ? sceneColorHeight : int(swapchain.extent.height));
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1, &s0.set, 2,
+                          dynOffsets);
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1, &bindless, 0, nullptr);
+    const uint32_t w = uint32_t(sceneColorPassOpen ? sceneColorWidth : int(swapchain.extent.width));
+    const uint32_t h = uint32_t(sceneColorPassOpen ? sceneColorHeight : int(swapchain.extent.height));
     setViewportAndScissor(cb, w, h);
     cb.draw(3, 1, 0, 0);
 }
 
-void Graphics::createResolveVisPipeline(const vkb::BuiltRenderPass &rp,
-                                        vk::SampleCountFlagBits samples) {
+void Graphics::createResolveVisPipeline(const vkb::BuiltRenderPass &rp, vk::SampleCountFlagBits samples) {
     destroyPipeline(device, resolveVisPipeline);
     if (!mesh3dGpuDrivenPipelineLayout) return;
-    std::vector<uint32_t> vert(resolve_vis_vert_spv, resolve_vis_vert_spv +
-                                                         resolve_vis_vert_spv_count);
-    std::vector<uint32_t> frag(resolve_vis_frag_spv, resolve_vis_frag_spv +
-                                                         resolve_vis_frag_spv_count);
+    std::vector<uint32_t> vert(resolve_vis_vert_spv, resolve_vis_vert_spv + resolve_vis_vert_spv_count);
+    std::vector<uint32_t> frag(resolve_vis_frag_spv, resolve_vis_frag_spv + resolve_vis_frag_spv_count);
     vk::ShaderModule vertModule = vkb::PipelineBuilder::createShaderModule(device.instance, vert);
     vk::ShaderModule fragModule = vkb::PipelineBuilder::createShaderModule(device.instance, frag);
-    resolveVisPipeline =
-        device.createPipeline()
-            .useClassicPipeline(vertModule, fragModule)
-            .setPipelineLayout(mesh3dGpuDrivenPipelineLayout)
-            .setDynamicStatesViewportScissor()
-            .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f,
-                           vk::CullModeFlagBits::eNone, vk::FrontFace::eClockwise)
-            .setMultisampler(false, samples)
-            .setDepthStencil(true, true, vk::CompareOp::eLessOrEqual)
-            .setColorAttachmentCount(1)
-            .build(rp);
+    resolveVisPipeline               = device.createPipeline()
+                             .useClassicPipeline(vertModule, fragModule)
+                             .setPipelineLayout(mesh3dGpuDrivenPipelineLayout)
+                             .setDynamicStatesViewportScissor()
+                             .setRasterizer(vk::PolygonMode::eFill, false, false, 1.0f, vk::CullModeFlagBits::eNone,
+                                            vk::FrontFace::eClockwise)
+                             .setMultisampler(false, samples)
+                             .setDepthStencil(true, true, vk::CompareOp::eLessOrEqual)
+                             .setColorAttachmentCount(1)
+                             .build(rp);
     device->destroyShaderModule(vertModule);
     device->destroyShaderModule(fragModule);
 }
 
 void Graphics::recordVgCull() {
-    if (!gpuDrivenCullReady_ || vgAssetCount_ == 0 || vgClusterCount_ == 0) return;
+    if (!gpuDrivenCullReady_ || vgFrameInstanceCount_ == 0 || vgFrameWorkCount_ == 0) return;
     if (!vgCullPass_.pipeline() || !vgGpu_.visible.buffer) return;
     auto &cb = currentPresentCb();
     const vk::DescriptorSet bindless = bindlessSetForFrame();
@@ -1848,10 +1791,10 @@ void Graphics::recordVgCull() {
     // cull and the following vertex/fragment fetches; validation layers can
     // otherwise hide this race by perturbing submission timing.
     {
-        std::array<vk::BufferMemoryBarrier, 6> barriers{};
-        const vk::Buffer buffers[] = {
-            vgGpu_.positions.buffer, vgGpu_.triangles.buffer, vgGpu_.clusters.buffer,
-            vgGpu_.clusterAssets.buffer, vgGpu_.assetMaterials.buffer, vgGpu_.assetModels.buffer,
+        std::array<vk::BufferMemoryBarrier, 7> barriers{};
+        const vk::Buffer                       buffers[] = {
+            vgGpu_.positions.buffer, vgGpu_.normals.buffer,       vgGpu_.uvs.buffer,       vgGpu_.triangles.buffer,
+            vgGpu_.clusters.buffer,  vgGpu_.clusterAssets.buffer, vgGpu_.instances.buffer,
         };
         for (size_t i = 0; i < barriers.size(); ++i) {
             barriers[i].buffer = buffers[i];
@@ -1860,8 +1803,7 @@ void Graphics::recordVgCull() {
             barriers[i].dstAccessMask = vk::AccessFlagBits::eShaderRead;
         }
         cb.pipelineBarrier(vk::PipelineStageFlagBits::eHost,
-                           vk::PipelineStageFlagBits::eComputeShader |
-                               vk::PipelineStageFlagBits::eVertexShader |
+                           vk::PipelineStageFlagBits::eComputeShader | vk::PipelineStageFlagBits::eVertexShader |
                                vk::PipelineStageFlagBits::eFragmentShader,
                            {}, 0, nullptr, uint32_t(barriers.size()), barriers.data(), 0, nullptr);
     }
@@ -1876,12 +1818,10 @@ void Graphics::recordVgCull() {
         vgGpu_.visible.unmap();
     }
 
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eCompute, gpuDrivenComputeLayout, 1, 1,
-                          &bindless, 0, nullptr);
-    const uint32_t push[4]{vgClusterCount_, 0u, 0u, 0u};
-    cb.pushConstants(gpuDrivenComputeLayout, vk::ShaderStageFlagBits::eCompute, 0, sizeof(push),
-                     push);
-    vgCullPass_.record(cb, (vgClusterCount_ + 63u) / 64u);
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eCompute, gpuDrivenComputeLayout, 1, 1, &bindless, 0, nullptr);
+    const uint32_t push[4]{vgFrameWorkCount_, vgFrameInstanceCount_, 0u, 0u};
+    cb.pushConstants(gpuDrivenComputeLayout, vk::ShaderStageFlagBits::eCompute, 0, sizeof(push), push);
+    vgCullPass_.record(cb, (vgFrameWorkCount_ + 63u) / 64u);
 
     // VG cull writes (visible + indirect) -> vertex read + indirect read.
     {
@@ -1895,24 +1835,22 @@ void Graphics::recordVgCull() {
         bmb[1].srcAccessMask = vk::AccessFlagBits::eShaderWrite;
         bmb[1].dstAccessMask = vk::AccessFlagBits::eIndirectCommandRead;
         cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader,
-                           vk::PipelineStageFlagBits::eVertexShader |
-                               vk::PipelineStageFlagBits::eDrawIndirect,
-                           {}, 0, nullptr, 2, bmb, 0, nullptr);
+                           vk::PipelineStageFlagBits::eVertexShader | vk::PipelineStageFlagBits::eDrawIndirect, {}, 0,
+                           nullptr, 2, bmb, 0, nullptr);
     }
 }
 
 void Graphics::drawVgClusters(vk::CommandBuffer cb) {
-    if (!gbufferVgVisPipeline || vgAssetCount_ == 0 || vgClusterCount_ == 0) return;
+    if (!gbufferVgVisPipeline || vgFrameInstanceCount_ == 0) return;
     const vk::DescriptorSet bindless = bindlessSetForFrame();
     if (!bindless || !mesh3dGpuDrivenPipelineLayout) return;
     const size_t slot = currentFrameSlot() % kAsyncResourceCopies;
     const vk::DeviceSize slotInd = vk::DeviceSize(kMaxVgClusters) * sizeof(glm::uvec4);
     const vk::DeviceSize slotVis = (vk::DeviceSize(kMaxVgClusters) + 1) * sizeof(uint32_t);
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, gbufferVgVisPipeline);
-    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1,
-                          &bindless, 0, nullptr);
-    cb.drawIndirectCount(vgGpu_.indirect.buffer, slotInd * slot, vgGpu_.visible.buffer,
-                         slotVis * slot, kMaxVgClusters, sizeof(glm::uvec4));
+    cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1, &bindless, 0, nullptr);
+    cb.drawIndirectCount(vgGpu_.indirect.buffer, slotInd * slot, vgGpu_.visible.buffer, slotVis * slot, kMaxVgClusters,
+                         sizeof(glm::uvec4));
 }
 
 uint32_t Graphics::debugGpuDrivenVisibleCount() const {
@@ -1964,9 +1902,7 @@ void Graphics::createMesh3DGpuDrivenPipeline() {
     pli.pSetLayouts = setLayouts.data();
     mesh3dGpuDrivenPipelineLayout = device->createPipelineLayout(pli);
     mesh3dGpuDrivenPipeline =
-        createMesh3DStylePipeline(embeddedSpirv(mesh3d_gpudriven_vert_spv),
-                                  embeddedSpirv(mesh3d_gpudriven_frag_spv),
-                                  mesh3dGpuDrivenPipelineLayout, renderpass,
-                                  vk::SampleCountFlagBits::e1);
+        createMesh3DStylePipeline(embeddedSpirv(mesh3d_gpudriven_vert_spv), embeddedSpirv(mesh3d_gpudriven_frag_spv),
+                                  mesh3dGpuDrivenPipelineLayout, renderpass, vk::SampleCountFlagBits::e1);
 }
 }  // namespace eve::graphics::vulkan

@@ -42,6 +42,7 @@ struct VirtualGeometryAsset {
     int vertexCount = 0;
     std::vector<float> positions;    // xyz packed, size = 3 * vertexCount
     std::vector<float> normals;      // optional xyz packed
+    std::vector<float> uvs;          // optional st packed
 
     /** @brief Flat global triangle stream; each entry is an index into positions. */
     std::vector<std::uint32_t> triangles;

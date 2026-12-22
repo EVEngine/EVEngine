@@ -1,6 +1,8 @@
 # Doxygen documentation: `cmake --build <build-dir> --target docs`
 # Standalone (no engine configure): `cmake -S docs -B build/docs && cmake --build build/docs --target docs`
-# Output: docs/api/html/index.html
+# Output: docs/api/html/index.html. For the bilingual site, also build in a
+# second directory with -DEVENGINE_DOC_LANGUAGE=English, then run
+# python3 docs/link_languages.py to connect matching guides and old bookmarks.
 
 cmake_minimum_required(VERSION 3.21)
 
@@ -30,7 +32,14 @@ set_property(CACHE EVENGINE_DOC_LANGUAGE PROPERTY STRINGS Chinese English)
 
 set(DOC_LANGUAGE "${EVENGINE_DOC_LANGUAGE}")
 set(DOC_VISIBILITY "PUBLIC")
-set(DOC_OUTPUT_DIR "${DOC_TOP_DIR}/api")
+set(DOC_OUTPUT_DIR "${DOC_TOP_DIR}/api" CACHE PATH "Doxygen output directory")
+# Two copies of the source listings alone consume over 600 MB on Pages.
+option(EVENGINE_DOC_SOURCES "Include source listings in the API reference" ON)
+if(EVENGINE_DOC_SOURCES)
+    set(DOC_SOURCES YES)
+else()
+    set(DOC_SOURCES NO)
+endif()
 set(DOC_EXCLUDE_SYMBOLS "")
 
 # ---------------------------------------------------------------------------
@@ -44,7 +53,17 @@ set(DOC_EXCLUDE_SYMBOLS "")
 # relative links between the original .md files keep resolving.
 # ---------------------------------------------------------------------------
 set(_doc_pages_dir "${CMAKE_CURRENT_BINARY_DIR}/pages")
-set(DOC_MAINPAGE "${DOC_TOP_DIR}/dox/mainpage.dox")
+if(DOC_LANGUAGE STREQUAL "English")
+    set(DOC_LOCALE en)
+    set(DOC_MAINPAGE "${DOC_TOP_DIR}/en/mainpage.dox")
+    set(DOC_HTML_DIR html/en)
+elseif(DOC_LANGUAGE STREQUAL "Chinese")
+    set(DOC_LOCALE zh-CN)
+    set(DOC_MAINPAGE "${DOC_TOP_DIR}/dox/mainpage.dox")
+    set(DOC_HTML_DIR html)
+else()
+    message(FATAL_ERROR "EVENGINE_DOC_LANGUAGE must be Chinese or English")
+endif()
 
 # Wrappers are generated at configure time; refresh them when a guide is edited.
 file(GLOB_RECURSE _doc_guide_sources CONFIGURE_DEPENDS
@@ -69,11 +88,10 @@ function(_doc_link_repository_files variable)
     set(${variable} "${_doc_content}" PARENT_SCOPE)
 endfunction()
 
+if(DOC_LANGUAGE STREQUAL "Chinese")
 # User guide root: EVEngine 用户指南 -> language tutorial / module handbook /
 # trimming / conventions.
 file(READ "${DOC_TOP_DIR}/usr/README.md" _doc_usr_readme ENCODING UTF-8)
-string(REPLACE "](../en/usr/README.md)" "](@ref usr_guide_en)"
-    _doc_usr_readme "${_doc_usr_readme}")
 file(WRITE "${_doc_pages_dir}/docs/usr/README.md"
     "\\page usr_guide EVEngine 用户指南\n\n"
     "\\subpage usr_game_development\n\n"
@@ -209,7 +227,8 @@ foreach(_doc_spec IN LISTS _doc_module_pages)
         "\\page ${_doc_id} ${_doc_title}\n\n${_doc_content}")
 endforeach()
 
-# Hand-maintained English guides share this site and its generated C++ reference.
+else()
+# English guides have their own page tree and search index.
 # Only actual translations are included; untranslated guides link to the source
 # repository and are explicitly marked Chinese by the English handbook.
 set(_doc_english_pages
@@ -222,6 +241,8 @@ set(_doc_english_pages
     "usr/SAVE.md|usr_save_en|Saving Games"
     "usr/TRIMMING.md|usr_trimming_en|Module Trimming"
     "usr/API-CONVENTIONS.md|usr_conventions_en|API Conventions"
+    "usr/modules/asset-structured-models.md|mod_asset_structured_models_en|SCAD and LDraw"
+    "usr/modules/roster.md|mod_roster_en|Roster"
     "usr/modules/window.md|mod_window_en|Window"
     "usr/modules/keyboard.md|mod_keyboard_en|Keyboard"
     "usr/modules/mouse.md|mod_mouse_en|Mouse"
@@ -241,6 +262,7 @@ set(_doc_english_pages
     "dev/RESULT-CONTRACTS.md|dev_results_en|Result Contracts"
     "dev/RELEASING.md|dev_releasing_en|Release Process")
 set(_doc_english_subpages "")
+set(_doc_module_subpages "")
 set(_doc_developer_subpages "")
 foreach(_doc_spec IN LISTS _doc_english_pages)
     string(REPLACE "|" ";" _doc_parts "${_doc_spec}")
@@ -286,6 +308,8 @@ foreach(_doc_spec IN LISTS _doc_english_pages)
         "\\page ${_doc_id} ${_doc_title}\n\n${_doc_content}")
     if(_doc_name MATCHES "^dev/" AND NOT _doc_id STREQUAL "dev_guide_en")
         string(APPEND _doc_developer_subpages "\\subpage ${_doc_id}\n\n")
+    elseif(_doc_name MATCHES "^usr/modules/")
+        string(APPEND _doc_module_subpages "\\subpage ${_doc_id}\n\n")
     elseif(_doc_name MATCHES "^usr/" AND NOT _doc_id STREQUAL "usr_guide_en")
         string(APPEND _doc_english_subpages "\\subpage ${_doc_id}\n\n")
     endif()
@@ -297,6 +321,10 @@ file(APPEND "${_doc_pages_dir}/docs/en/dev/README.md"
     "\n\n${_doc_developer_subpages}")
 
 # ---------------------------------------------------------------------------
+file(APPEND "${_doc_pages_dir}/docs/en/usr/MODULES.md"
+    "\n\n${_doc_module_subpages}")
+endif()
+
 # Doxygen's implicit Markdown references can resolve to file-reference pages
 # instead of the explicit page ID. Use the wrapper ID for published guides.
 # Repository links preserve GitHub heading anchors and point to guides that
@@ -304,6 +332,16 @@ file(APPEND "${_doc_pages_dir}/docs/en/dev/README.md"
 file(GLOB_RECURSE _doc_wrappers "${_doc_pages_dir}/docs/*.md")
 foreach(_doc_wrapper IN LISTS _doc_wrappers)
     file(READ "${_doc_wrapper}" _doc_content ENCODING UTF-8)
+    # Avoid repeating the Doxygen page title in the Markdown body.
+    if(_doc_content MATCHES "^\\\\page [A-Za-z0-9_]+ ([^\n]+)\n")
+        string(REPLACE "\n# ${CMAKE_MATCH_1}\n" "\n" _doc_content "${_doc_content}")
+    endif()
+    # The site header provides the language switch. Keep repository-only
+    # translation links out of the generated guide introductions.
+    string(REGEX REPLACE "\n\\[(English|中文|中文完整手册)\\]\\([^)]*\\)( · )?" "\n"
+        _doc_content "${_doc_content}")
+    string(REGEX REPLACE " · \\[English\\]\\([^)]*\\)" ""
+        _doc_content "${_doc_content}")
     get_filename_component(_doc_wrapper_dir "${_doc_wrapper}" DIRECTORY)
     file(RELATIVE_PATH _doc_source_dir "${_doc_pages_dir}" "${_doc_wrapper_dir}")
     string(REGEX MATCHALL "\\([^ ()\n]+\\.md(#[^ ()\n]*)?\\)" _doc_links "${_doc_content}")
@@ -345,6 +383,7 @@ endforeach()
 # embedded browsers; the static sidebar below is baked into every page header
 # so "home / user guide / module handbook" is always visible and clickable.
 # ---------------------------------------------------------------------------
+if(DOC_LANGUAGE STREQUAL "Chinese")
 set(_doc_sidebar_groups
     "usr_env|运行环境与输入|mod_window,mod_event,mod_rx,mod_timer,mod_os,mod_keyboard,mod_mouse,mod_touch,mod_joystick"
     "usr_assets|资源与 I/O|mod_filesystem,mod_data,mod_image,mod_font,mod_i18n,mod_sound,mod_audio,mod_model3d,mod_network"
@@ -363,9 +402,8 @@ endforeach()
 set(_doc_sidebar_html
     "<a href=\"index.html\">首页</a>"
     "<a href=\"usr_guide.html\">用户指南</a>"
+    "<a href=\"usr_evescript.html\">EveScript 完整教程</a>"
     "<a href=\"usr_game_development.html\">完整游戏开发教程</a>"
-    "<a href=\"usr_guide_en.html\">English user guide</a>"
-    "<a href=\"dev_guide_en.html\">English developer guide</a>"
     "<details open><summary>模块使用手册</summary>")
 foreach(_doc_group IN LISTS _doc_sidebar_groups)
     string(REPLACE "|" ";" _doc_gparts "${_doc_group}")
@@ -397,22 +435,51 @@ list(APPEND _doc_sidebar_html
     "<a href=\"annotated.html\">类</a>"
     "<a href=\"files.html\">文件</a>"
     "<a href=\"pages.html\">全部页面</a>")
+set(DOC_SWITCH_URL "en/index.html")
+set(DOC_SWITCH_LANG en)
+set(DOC_SWITCH_LABEL English)
+set(DOC_SITE_URL "https://evengine.github.io/EVEngine/")
+set(DOC_FOOTER_TEXT "EVEngine 文档 · 由 Doxygen $doxygenversion 生成")
+set(_doc_inputs "${DOC_TOP_DIR}/dox")
+else()
+set(_doc_sidebar_html "<a href=\"index.html\">Home</a>")
+foreach(_doc_spec IN LISTS _doc_english_pages)
+    string(REPLACE "|" ";" _doc_parts "${_doc_spec}")
+    list(GET _doc_parts 1 _doc_id)
+    list(GET _doc_parts 2 _doc_title)
+    list(GET _doc_parts 0 _doc_name)
+    if(_doc_id STREQUAL "usr_guide_en")
+        list(APPEND _doc_sidebar_html "<div class=\"ev-nav-section\">Game development</div>")
+    elseif(_doc_name MATCHES "^usr/modules/" AND NOT _doc_modules_open)
+        set(_doc_modules_open TRUE)
+        list(APPEND _doc_sidebar_html "<details><summary>Module guides</summary>")
+    elseif(_doc_id STREQUAL "dev_guide_en")
+        list(APPEND _doc_sidebar_html "</details><div class=\"ev-nav-section\">Engine development</div>")
+    endif()
+    list(APPEND _doc_sidebar_html "<a href=\"${_doc_id}.html\">${_doc_title}</a>")
+endforeach()
+list(APPEND _doc_sidebar_html
+    "<div class=\"ev-nav-section\">C++ reference</div>"
+    "<a href=\"namespaces.html\">Namespaces</a>"
+    "<a href=\"concepts.html\">Concepts</a>"
+    "<a href=\"annotated.html\">Classes</a>"
+    "<a href=\"files.html\">Files</a>"
+    "<a href=\"pages.html\">All pages</a>")
+set(DOC_SWITCH_URL "../index.html")
+set(DOC_SWITCH_LANG zh-CN)
+set(DOC_SWITCH_LABEL 中文)
+set(DOC_SITE_URL "https://evengine.github.io/EVEngine/en/")
+set(DOC_FOOTER_TEXT "EVEngine Documentation · Generated by Doxygen $doxygenversion")
+set(_doc_inputs "${DOC_MAINPAGE}")
+endif()
 string(JOIN "\n" _doc_sidebar_nav ${_doc_sidebar_html})
 
-file(READ "${DOC_TOP_DIR}/theme/header.template.html" _doc_header_tpl ENCODING UTF-8)
-string(REPLACE "<!--EV_SIDEBAR-->" "${_doc_sidebar_nav}" _doc_header "${_doc_header_tpl}")
-file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/header.html" "${_doc_header}")
-
 set(DOC_HEADER "${CMAKE_CURRENT_BINARY_DIR}/header.html")
-set(DOC_FOOTER "${DOC_TOP_DIR}/theme/footer.html")
+set(DOC_FOOTER "${CMAKE_CURRENT_BINARY_DIR}/footer.html")
+configure_file(theme/header.template.html "${DOC_HEADER}" @ONLY)
+configure_file(theme/footer.html "${DOC_FOOTER}" @ONLY)
 
-# Doxygen inputs: C++ sources, the generated page wrappers, and the
-# doxygen-only category pages. REVIEW.md is deliberately not copied, so it is
-# not part of the published user documentation.
-set(_doc_inputs
-    "${DOC_SOURCE_ROOT}/src"
-    "${_doc_pages_dir}"
-    "${DOC_TOP_DIR}/dox")
+list(APPEND _doc_inputs "${DOC_SOURCE_ROOT}/src" "${_doc_pages_dir}")
 string(REPLACE ";" " " DOC_INPUT "${_doc_inputs}")
 
 set(DOC_PROJECT_LOGO "")
@@ -435,8 +502,8 @@ if(NOT DOXYGEN_FOUND)
 endif()
 
 add_custom_target(docs
-    COMMAND ${CMAKE_COMMAND} -E make_directory "${DOC_OUTPUT_DIR}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${DOC_OUTPUT_DIR}/${DOC_HTML_DIR}"
     COMMAND ${DOXYGEN_EXECUTABLE} "${CMAKE_CURRENT_BINARY_DIR}/Doxyfile"
     WORKING_DIRECTORY "${DOC_SOURCE_ROOT}"
-    COMMENT "Generating Doxygen documentation (docs/api/html)"
+    COMMENT "Generating ${DOC_LANGUAGE} Doxygen documentation (${DOC_HTML_DIR})"
     VERBATIM)

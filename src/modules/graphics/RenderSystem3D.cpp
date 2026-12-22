@@ -1712,8 +1712,10 @@ void RenderSystem3D::render(Graphics& gfx) {
                             recordsOk = false;
                             break;
                         }
-                        vgAny |= gfx.gpuDrivenVgSetInstance(vgAsset, it->model, matId);
-                        continue;
+                        if (gfx.gpuDrivenVgSetInstance(vgAsset, it->model, matId)) {
+                            vgAny = true;
+                            continue;
+                        }
                     }
                     eve::graphics::GpuInstance inst{};
                     inst.model                  = it->model;

@@ -895,7 +895,7 @@ WARN_LINE_FORMAT       = "at line $line of file $file"
 # specified the warning and error messages are written to standard output
 # (stdout).
 
-WARN_LOGFILE           = @DOC_OUTPUT_DIR@/errors.log
+WARN_LOGFILE           = @DOC_OUTPUT_DIR@/errors-@DOC_LOCALE@.log
 
 #---------------------------------------------------------------------------
 # Configuration options related to the input files
@@ -999,7 +999,9 @@ RECURSIVE              = YES
 EXCLUDE                = src/engine/Readme.md \
                          src/engine/cmdline/Readme.md \
                          src/engine/devtools/Readme.md \
-                         src/modules/Readme.md
+                         src/modules/Readme.md \
+                         src/modules/network/multiplayer/README.md \
+                         src/modules/rts/README.md
 
 # The EXCLUDE_SYMLINKS tag can be used to select whether or not files or
 # directories that are symbolic links (a Unix file system feature) are excluded
@@ -1127,7 +1129,7 @@ USE_MDFILE_AS_MAINPAGE = @DOC_MAINPAGE@
 # also VERBATIM_HEADERS is set to NO.
 # The default value is: NO.
 
-SOURCE_BROWSER         = YES
+SOURCE_BROWSER         = @DOC_SOURCES@
 
 # Setting the INLINE_SOURCES tag to YES will include the body of functions,
 # classes and enums directly into the documentation.
@@ -1200,7 +1202,7 @@ USE_HTAGS              = NO
 # See also: Section \class.
 # The default value is: YES.
 
-VERBATIM_HEADERS       = YES
+VERBATIM_HEADERS       = @DOC_SOURCES@
 
 #---------------------------------------------------------------------------
 # Configuration options related to the alphabetical class index
@@ -1236,7 +1238,7 @@ GENERATE_HTML          = YES
 # The default directory is: html.
 # This tag requires that the tag GENERATE_HTML is set to YES.
 
-HTML_OUTPUT            = html
+HTML_OUTPUT            = @DOC_HTML_DIR@
 
 # The HTML_FILE_EXTENSION tag can be used to specify the file extension for each
 # generated HTML page (for example: .htm, .php, .asp).

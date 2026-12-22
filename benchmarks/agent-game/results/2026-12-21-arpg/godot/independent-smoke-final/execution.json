@@ -1,0 +1,10 @@
+{
+  "engine": "godot",
+  "mode": "smoke",
+  "started_utc": "2026-12-21T16:01:55.544013+00:00",
+  "method": "Fresh delivered project, only normal XTest inputs and canonical read-only state; no game source edits",
+  "cache": "removed before smoke",
+  "observer_exit_code": 0,
+  "game_exit_code": -15,
+  "wall_seconds": 18.216444792225957
+}

@@ -1,0 +1,765 @@
+{
+  "schema": "evengine.agent-game.independent-checks",
+  "version": 1,
+  "engine": "evengine",
+  "observations": [
+    {
+      "name": "initial_hp",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": false,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 0,
+        "ex": 813.9404296875,
+        "ey": 499.47906494140625,
+        "hp": 3,
+        "px": 120.0,
+        "py": 320.0,
+        "state": "playing",
+        "time": 0.07602400332689285
+      }
+    },
+    {
+      "name": "movement",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": false,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 0,
+        "ex": 758.982421875,
+        "ey": 494.7541809082031,
+        "hp": 3,
+        "px": 218.3105926513672,
+        "py": 320.0,
+        "state": "playing",
+        "time": 0.7655309438705444
+      }
+    },
+    {
+      "name": "wall_collision",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": false,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 0,
+        "ex": 598.7420043945312,
+        "ey": 480.9778747558594,
+        "hp": 3,
+        "px": 387.55718994140625,
+        "py": 320.0,
+        "state": "playing",
+        "time": 2.775926113128662
+      }
+    },
+    {
+      "name": "restart_after_motion",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": false,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 0,
+        "ex": 813.2594604492188,
+        "ey": 499.4205017089844,
+        "hp": 3,
+        "px": 120.0,
+        "py": 320.0,
+        "state": "playing",
+        "time": 0.08456800132989883
+      }
+    },
+    {
+      "name": "coin_once",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": true,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 1,
+        "ex": 677.9015502929688,
+        "ey": 486.3287048339844,
+        "hp": 3,
+        "px": 179.1313934326172,
+        "py": 172.86270141601562,
+        "state": "playing",
+        "time": 1.7911299467086792
+      }
+    },
+    {
+      "name": "victory",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": true,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": true,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": true,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": true,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 10,
+        "ex": 554.918212890625,
+        "ey": 464.4051513671875,
+        "hp": 3,
+        "px": 279.0520935058594,
+        "py": 500.93853759765625,
+        "state": "victory",
+        "time": 9.967267990112305
+      }
+    },
+    {
+      "name": "victory_stops_gameplay",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": true,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": true,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": true,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": true,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": true,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 10,
+        "ex": 554.918212890625,
+        "ey": 464.4051513671875,
+        "hp": 3,
+        "px": 279.0520935058594,
+        "py": 500.93853759765625,
+        "state": "victory",
+        "time": 9.967267990112305
+      }
+    },
+    {
+      "name": "restart_after_victory",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": false,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 0,
+        "ex": 814.6113891601562,
+        "ey": 499.5367126464844,
+        "hp": 3,
+        "px": 120.0,
+        "py": 320.0,
+        "state": "playing",
+        "time": 0.06760600209236145
+      }
+    },
+    {
+      "name": "enemy_chase",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": false,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 0,
+        "ex": 654.107177734375,
+        "ey": 485.7376708984375,
+        "hp": 3,
+        "px": 120.0,
+        "py": 320.0,
+        "state": "playing",
+        "time": 2.081310272216797
+      }
+    },
+    {
+      "name": "contact_cooldown",
+      "passed": true,
+      "detail": [
+        8.889193534851074,
+        9.89310359954834,
+        10.899712562561035
+      ]
+    },
+    {
+      "name": "hp_sequence",
+      "passed": true,
+      "detail": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "defeat",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": false,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 1.0,
+        "count": 0,
+        "ex": 120.0,
+        "ey": 320.0,
+        "hp": 0,
+        "px": 120.0,
+        "py": 320.0,
+        "state": "defeat",
+        "time": 10.899712562561035
+      }
+    },
+    {
+      "name": "complete_restart",
+      "passed": true,
+      "detail": {
+        "coins": [
+          {
+            "taken": false,
+            "x": 180,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 280,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 360,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 480,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 600,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 780,
+            "y": 180
+          },
+          {
+            "taken": false,
+            "x": 820,
+            "y": 300
+          },
+          {
+            "taken": false,
+            "x": 720,
+            "y": 460
+          },
+          {
+            "taken": false,
+            "x": 560,
+            "y": 520
+          },
+          {
+            "taken": false,
+            "x": 260,
+            "y": 500
+          }
+        ],
+        "cooldown": 0.0,
+        "count": 0,
+        "ex": 814.4891967773438,
+        "ey": 499.5262145996094,
+        "hp": 3,
+        "px": 120.0,
+        "py": 320.0,
+        "state": "playing",
+        "time": 0.0691400021314621
+      }
+    }
+  ],
+  "failures": [],
+  "note": "Normal XTest key events and read-only native Play observations; no assignments to game state. Native engine screenshot backend. Not a blind visual score."
+}

@@ -2140,8 +2140,12 @@ TEST_CASE("GpuDriven.vgVisResolve") {
     gdSphere(0.9f, 24, 12, pos, nrm, idx);
     eve::virtualgeometry::VirtualGeometryBuilder            builder;
     eve::virtualgeometry::VirtualGeometryAsset              asset;
-    eve::virtualgeometry::VirtualGeometryBuilder::MeshInput in{int(pos.size() / 3), pos.data(), nrm.data(), idx.data(),
-                                                               int(idx.size())};
+    eve::virtualgeometry::VirtualGeometryBuilder::MeshInput in{};
+    in.vertexCount = int(pos.size() / 3);
+    in.positions   = pos.data();
+    in.normals     = nrm.data();
+    in.indices     = idx.data();
+    in.indexCount  = int(idx.size());
     REQUIRE(builder.build(in, eve::virtualgeometry::VirtualGeometryBuilder::Options{}, asset));
     REQUIRE(!asset.clusters.empty());
     REQUIRE(asset.totalTriangles() > 0);
@@ -2152,6 +2156,7 @@ TEST_CASE("GpuDriven.vgVisResolve") {
     up.positions             = asset.positions.data();
     up.vertexCount           = asset.vertexCount;
     up.normals               = asset.normals.empty() ? nullptr : asset.normals.data();
+    up.uvs                   = asset.uvs.empty() ? nullptr : asset.uvs.data();
     up.triangles             = asset.triangles.data();
     up.triangleCount         = int(asset.triangles.size());
     up.clusters              = packed.data();
@@ -2201,7 +2206,7 @@ TEST_CASE("GpuDriven.vgVisResolve") {
     const int   h      = gfx->getHeight();
     const Color center = gfx->getPixel(w / 2, h / 2);
     std::printf("vgVisResolve: center=(%.3f %.3f %.3f)\n", center.r, center.g, center.b);
-    // Flat tint shading: the lit sphere center must be clearly reddish.
+    // Lit sphere center must be clearly reddish after visibility resolve.
     REQUIRE(center.r > center.b + 0.05f);
 
     // NOTE: GPU-side HZB occlusion culling for VG clusters is a known
@@ -2209,6 +2214,96 @@ TEST_CASE("GpuDriven.vgVisResolve") {
     // submitted, and the stage-3 HZB path is not wired for clusters yet).
     // This test verifies the cluster cull + raster + resolve pipeline end to
     // end; cluster occlusion will be covered once the HZB path lands.
+
+    rc->disable("gpuDriven");
+    rc->disable("visResolve");
+    win->close();
+}
+
+TEST_CASE("GpuDriven.vgTwoInstancesAndHiddenAsset") {
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx, 320, 240);
+    if (!gfx->supportsGpuDriven3D()) {
+        win->close();
+        return;
+    }
+
+    std::vector<float>    pos, nrm;
+    std::vector<uint32_t> idx;
+    gdSphere(0.55f, 20, 10, pos, nrm, idx);
+    auto uploadSphere = [&]() {
+        eve::virtualgeometry::VirtualGeometryBuilder            builder;
+        eve::virtualgeometry::VirtualGeometryAsset              asset;
+        eve::virtualgeometry::VirtualGeometryBuilder::MeshInput in{};
+        in.vertexCount = int(pos.size() / 3);
+        in.positions   = pos.data();
+        in.normals     = nrm.data();
+        in.indices     = idx.data();
+        in.indexCount  = int(idx.size());
+        REQUIRE(builder.build(in, {}, asset));
+        std::vector<eve::graphics::GpuVgCluster> packed;
+        gdPackVgClusters(asset, packed);
+        eve::graphics::GpuVgAssetUpload up{};
+        up.positions      = asset.positions.data();
+        up.vertexCount    = asset.vertexCount;
+        up.normals        = asset.normals.empty() ? nullptr : asset.normals.data();
+        up.triangles      = asset.triangles.data();
+        up.triangleCount  = int(asset.triangles.size());
+        up.clusters       = packed.data();
+        up.clusterCount   = int(packed.size());
+        const uint32_t id = gfx->gpuDrivenVgUpload(up);
+        REQUIRE(id != eve::graphics::kInvalidGpuDrivenSlot);
+        return id;
+    };
+
+    Mesh *shared =
+        gfx->newMeshFromArrays(pos.data(), nrm.data(), nullptr, int(pos.size() / 3), idx.data(), int(idx.size()));
+    REQUIRE(gfx->gpuDrivenVgAttachToMesh(shared, uploadSphere()));
+    Material *tint = gfx->newMaterial();
+    tint->setTint(0.9f, 0.2f, 0.15f);
+    auto *left = Renderable3D::create();
+    left->setMesh(shared);
+    left->setMaterial(tint);
+    left->setPosition(-1.1f, 0.f, 0.f);
+    auto *right = Renderable3D::create();
+    right->setMesh(shared);
+    right->setMaterial(tint);
+    right->setPosition(1.1f, 0.f, 0.f);
+
+    auto *cam = Camera3D::createCamera();
+    cam->setEye(0.f, 0.2f, 3.6f);
+    cam->setTarget(0.f, 0.f, 0.f);
+    cam->setAmbient(0.18f, 0.18f, 0.2f);
+    auto *sun = Light3D::createLight("dir");
+    sun->setDirection(0.3f, 1.f, 0.2f);
+    sun->setColor(1.f, 1.f, 1.f, 2.2f);
+    sun->setCastShadow(false);
+
+    gfx->setScreenReadbackEnabled(true);
+    RenderControl *rc = gfx->getRenderControl();
+    rc->disable("msaa");
+    rc->enable("gpuDriven");
+    rc->enable("visResolve");
+    gdWarmPresent(gfx);
+    const Color leftPx  = gfx->getPixel(80, 120);
+    const Color rightPx = gfx->getPixel(240, 120);
+    REQUIRE(leftPx.r > leftPx.b + 0.05f);
+    REQUIRE(rightPx.r > rightPx.b + 0.05f);
+
+    Mesh *other =
+        gfx->newMeshFromArrays(pos.data(), nrm.data(), nullptr, int(pos.size() / 3), idx.data(), int(idx.size()));
+    REQUIRE(gfx->gpuDrivenVgAttachToMesh(other, uploadSphere()));
+    right->setMesh(other);
+    gdWarmPresent(gfx);
+    right->setPosition(1.1f, 0.f, 14.f);
+    gdWarmPresent(gfx);
+    const Color hidden = gfx->getPixel(240, 120);
+    const Color corner = gfx->getPixel(4, 4);
+    REQUIRE(std::fabs(hidden.r - corner.r) < 0.04f);
+    REQUIRE(std::fabs(hidden.g - corner.g) < 0.04f);
+    REQUIRE(std::fabs(hidden.b - corner.b) < 0.04f);
+    REQUIRE(gfx->getPixel(80, 120).r > gfx->getPixel(80, 120).b + 0.05f);
 
     rc->disable("gpuDriven");
     rc->disable("visResolve");

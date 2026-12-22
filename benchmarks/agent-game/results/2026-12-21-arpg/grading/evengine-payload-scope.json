@@ -1,0 +1,137 @@
+{
+  "engine": "evengine",
+  "payload_scope": "Newly generated ARPG game source, native captures and normalized independent facts only. Excludes engine SDK/source, task skills, credentials, unrelated repository files and creation conversations.",
+  "destination": "Existing authenticated Codex grading sessions requested by user",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 11761,
+      "sha256": "3e0b983789e4568f490e156dc3b83159add85b2c776c52620c0d3cc72ebb30cf"
+    },
+    {
+      "path": "config.nut",
+      "bytes": 234,
+      "sha256": "8bacb417f41ec6445da86f57199b0bc6340cd19103aed4b755a78a0a960e76cd"
+    },
+    {
+      "path": "launch.sh",
+      "bytes": 873,
+      "sha256": "732d1a85f2acc1b6ba109a9c75360810287eeca4f5ba8a18a5d98762ad67bb89"
+    },
+    {
+      "path": "main.nut",
+      "bytes": 5818,
+      "sha256": "6c7e4d5f0b9d1395b89025964e148dd2343781f29ea4baa097997b5d4914f00d"
+    },
+    {
+      "path": "scripts/archive_session.py",
+      "bytes": 806,
+      "sha256": "eec6c7591bb84f652333d50bff73c9e6be57f02edb31969161123ca43e7b8f78"
+    },
+    {
+      "path": "scripts/build_spec.py",
+      "bytes": 793,
+      "sha256": "a1d7ef831c67010d81d8896c4991a77e5e88886061cd71df81de010848bc6942"
+    },
+    {
+      "path": "scripts/check_source.py",
+      "bytes": 1337,
+      "sha256": "830b32aa8da65028412d3483577f3f4d818f5df1b40512c28df03cb8d1438d5e"
+    },
+    {
+      "path": "scripts/dependencies.sh",
+      "bytes": 443,
+      "sha256": "39e4ce12027ce92981b645a116ee4b5d23c7703fab47c102cb1ba3b2741dff22"
+    },
+    {
+      "path": "scripts/finalize_delivery.py",
+      "bytes": 5923,
+      "sha256": "ffc6028cecd18406645fd38e11ed7cdc87358bb850c22285b3b3b616807e5aaa"
+    },
+    {
+      "path": "scripts/generate_audio.py",
+      "bytes": 1612,
+      "sha256": "76e78a79e6f0a2366cd7b1ee8205d5ff3338ce41f334a23a04350e2efc81fd09"
+    },
+    {
+      "path": "scripts/json.nut",
+      "bytes": 643,
+      "sha256": "278430071932672168895cc70cec3910608c8cf10ebda8b254d42cd5fdd80ef2"
+    },
+    {
+      "path": "scripts/mcp.py",
+      "bytes": 1205,
+      "sha256": "d210ccd4b391e1a67bc6dc3bac9177c73fb3d9d8b8d03da671ddd4fe0aacec08"
+    },
+    {
+      "path": "scripts/native_input.py",
+      "bytes": 2419,
+      "sha256": "9e271f2e3018417791fea0c9f9a0d173206d9babf85cd378ef2d6dfb8035da1b"
+    },
+    {
+      "path": "scripts/observe_run.py",
+      "bytes": 10535,
+      "sha256": "ab48432cba5acba33f1cc029a1184371f7ed66922663c416b7184a6084a5f304"
+    },
+    {
+      "path": "scripts/package_evidence.py",
+      "bytes": 9998,
+      "sha256": "cb383fd93186ba0b392194ca88a90767f273947c3570a47e0b2dae8c9eb085dc"
+    },
+    {
+      "path": "scripts/rules.nut",
+      "bytes": 33011,
+      "sha256": "35421bd342fd8514211a30aab62e165a3f263bd32e3da40d0db59d530b7e6f70"
+    },
+    {
+      "path": "scripts/spec.nut",
+      "bytes": 20058,
+      "sha256": "9c68ba696c5c558341e0c8b9c3eb650df03e2a4abf997a85bef0ebcd3c8b8539"
+    },
+    {
+      "path": "scripts/tests.nut",
+      "bytes": 21756,
+      "sha256": "b71c3da30451fda4a69b57680209e3810e6778c44f36a46854efceff03ca0824"
+    },
+    {
+      "path": "scripts/utf8_stdio.py",
+      "bytes": 263,
+      "sha256": "66b16d2c59a967d4c119e9a5f5d0b1fba9eba387146aea2e18a3778082b63fbf"
+    },
+    {
+      "path": "scripts/verify_evidence.py",
+      "bytes": 1384,
+      "sha256": "517f157e1042b2a9881f400e56293ea4cf74b59af473da8cb197dfefa5f9747c"
+    },
+    {
+      "path": "scripts/verify_fresh_reset.py",
+      "bytes": 2938,
+      "sha256": "85de1f5feb3dc1cc8a480ad3a5f0b0149e5e46f4878357ec10ecbdb13404f397"
+    },
+    {
+      "path": "scripts/verify_lifecycle.py",
+      "bytes": 2731,
+      "sha256": "1d1c312e5736c0180ee86d52037f629e4a44a2e97751a6b8e951fa63f07bcc0b"
+    },
+    {
+      "path": "scripts/verify_pause.py",
+      "bytes": 2004,
+      "sha256": "d5cdd832fa5c3aceec62de205822ed06f54b17ebede071ef82010db0e2cb4487"
+    },
+    {
+      "path": "scripts/verify_resets.py",
+      "bytes": 3417,
+      "sha256": "db7f3a3e3cf451af0617837a8860d436ad906ea3d07c2be045ba35417edd338d"
+    },
+    {
+      "path": "scripts/view.nut",
+      "bytes": 24626,
+      "sha256": "950d1abe4575895d01ebc5ab942a65e69047892668c446d7421b4c36ec7ba575"
+    },
+    {
+      "path": "test.sh",
+      "bytes": 1315,
+      "sha256": "876a768cfa0de5da17de09c1807514639fc6b8dd9a5ae3c773bef88e25c1a930"
+    }
+  ]
+}
