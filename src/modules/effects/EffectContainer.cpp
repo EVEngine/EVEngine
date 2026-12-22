@@ -293,6 +293,9 @@ eve::Result<std::string> EffectContainer::apply(const EffectDefinition& definiti
                 eve::Diagnostic::error(eve::DiagnosticCode::Conflict, "canonical effect identity already exists"));
         effect->id = effect->identity.format();
     } else {
+        if (nextId_ == std::numeric_limits<std::uint64_t>::max())
+            return eve::Result<std::string>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvariantViolation, "effect identity counter exhausted"));
         std::ostringstream id;
         id << "effect-" << std::setw(16) << std::setfill('0') << nextId_++;
         effect->id = id.str();
