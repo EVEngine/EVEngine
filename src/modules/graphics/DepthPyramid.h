@@ -1,4 +1,5 @@
 #pragma once
+#include "common/Export.h"
 
 #include <array>
 
@@ -10,7 +11,7 @@ class Shader;
 class Texture;
 
 /** @brief Cross-backend min/max hardware-depth pyramid packed into one texture atlas. */
-class DepthPyramid {
+class EVENGINE_API_BACKENDS DepthPyramid {
 public:
     /** @brief Create the depth reduction shader. */
     explicit DepthPyramid(Graphics *gfx);
