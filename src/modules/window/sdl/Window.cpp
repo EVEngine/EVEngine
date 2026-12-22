@@ -222,6 +222,12 @@ bool Window::setWindowSettings(WindowSettings f) {
         }
         pixelWidth  = pw;
         pixelHeight = ph;
+#if !defined(EVENGINE_ANDROID) && !defined(EVENGINE_IOS)
+        // SDL may emit SHOWN inside SDL_CreateWindow, before the event watch
+        // can identify the new window. Initialize presentation from its flags.
+        const auto flags = SDL_GetWindowFlags(window);
+        surfaceHost->setActive((flags & (SDL_WINDOW_HIDDEN | SDL_WINDOW_MINIMIZED)) == 0);
+#endif
         {
             StartupStage stage("window: graphics initWithWindow");
             surfaceHost->initWithWindow(window);
