@@ -1,0 +1,97 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "visual-c31",
+  "dimensions": {
+    "visual_composition": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S2",
+        "S6"
+      ],
+      "reason": "青色主角、暖色敌人与灰蓝遗迹形成明确区分，HUD分区规整，阴影提供空间感。但战斗视角中大块墙柱占据前景，压缩角色与危险区域的可见范围。"
+    },
+    "visual_consistency": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "reason": "角色、武器和建筑保持统一的低多边形语言；资源色、字体、面板及胜负界面一致。环境材质和细节层次较单一，完成度尚未达到特别精致。"
+    },
+    "ui_readability": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S2",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "reason": "1280×720下生命、法力、冷却、等级门槛和结算数字清楚，终局面板层级明确。但底部灰色操作文字在地面上对比不足，升级提示及大型伤害数字侵入战斗视野。"
+    },
+    "interaction_guidance": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "reason": "目标栏说明神龛交互、波次和首领目标，常驻提示覆盖移动、攻击、闪避及锁定；失败界面明确区分重试与重新开始。危险扇形和圆环可见，但多重圆环的含义缺少文字解释。"
+    },
+    "feedback_clarity": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S2",
+        "S3",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "F0"
+      ],
+      "reason": "伤害数字、目标血量、技能冷却、资源消耗、升级解锁及胜负结算共同传达状态变化；F0验证了技能成本、等级锁定和闪避成本等行为。弱点是部分危险环颜色偏淡，重叠时辨识度下降；功能报告不代表完整验收。"
+    },
+    "motion_stability": {
+      "score": 2,
+      "confidence": "medium",
+      "evidence_ids": [
+        "V0",
+        "V1",
+        "V2"
+      ],
+      "reason": "采样中可辨认挥击、扩散脉冲、首领预警与翻滚，HUD位置稳定。但V0出现墙体遮住近半战斗画面，V2翻滚期间镜头由遮挡视角骤变为角色近景，再回到较远视角，空间连续性较弱。仅能评价这些采样窗口。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少记录实际体验、响应性、节奏与挑战的游玩会话证据；功能检查和采样画面不足以评价手感。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供源代码，无法检查状态所有权、结构、重复和错误处理。"
+    }
+  },
+  "limitations": [
+    "时序证据仅为三个窗口各约2秒、每秒6帧的有序采样，不能证明全程流畅、无闪烁或精确输入延迟。",
+    "未提供音频，无法评价声音反馈。",
+    "F0报告生产规则检查323/323、原生冒烟检查15/15通过，但明确不代表完整功能验收。",
+    "本结果是单次独立模型暂定评价，并非多名人工盲评。"
+  ],
+  "summary": "视觉语言统一，状态、目标与结算表达清楚；主要短板是墙柱遮挡及闪避时镜头变化影响战斗可读性。手感与代码维护性证据不足。"
+}

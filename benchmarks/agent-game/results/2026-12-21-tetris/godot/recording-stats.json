@@ -1,0 +1,12 @@
+{
+  "sample_rate": 44100,
+  "channels": 2,
+  "duration": 11.993106575963719,
+  "peak": 0.779266357421875,
+  "rms": 0.08385856211052378,
+  "clipped_samples": 0,
+  "native_frames": 320,
+  "first_frame_seconds": 32.003,
+  "last_frame_seconds": 44.0,
+  "audio_start_seconds": 32.003
+}

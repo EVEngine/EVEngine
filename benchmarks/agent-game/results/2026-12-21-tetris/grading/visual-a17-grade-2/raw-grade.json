@@ -1,0 +1,64 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "visual-a17",
+  "dimensions": {
+    "visual_composition": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S3", "S5"],
+      "reason": "中央棋盘、左侧操作与暂存、右侧数值与预览层次明确，留白和橙色强调协调。强消行效果会越出棋盘并形成较大的亮色覆盖区，局部削弱棋盘的视觉主次。"
+    },
+    "visual_consistency": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S4", "S5", "S6"],
+      "reason": "像素字体、细框面板、彩色方块与橙色强调贯穿正常、连击、暂停和失败状态，完成度统一。暂停与失败弹窗也保持相同设计语言；证据仅覆盖所提供的状态和分辨率。"
+    },
+    "ui_readability": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S3", "S4", "S5", "S6"],
+      "reason": "分数、等级、行数及暂停和重启提示清晰，幽灵轮廓与实体方块可区分。但实际960×720画面中的辅助标签、控制文字和奖励说明偏小且对比偏低；四行消除时的亮带和粒子明显遮盖底部格子。"
+    },
+    "interaction_guidance": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S5", "S6"],
+      "reason": "常驻控制表提供移动、旋转、暂存、暂停、静音和减震按键，暂停与失败弹窗明确说明恢复和重启。SPACE与DOWN合并在DROP项下，未解释硬降与软降区别；消行目标及堆顶失败条件主要依赖玩家已有知识。"
+    },
+    "feedback_clarity": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S2", "S3", "S4", "S6", "S7", "F0"],
+      "reason": "落地光柱与冲击环、TETRIS和COMBO文字、奖励数值及等级行数变化形成明确反馈；失败和重启状态清楚。F0验证了硬降匹配幽灵、计分、正常输入消行、自然堆顶和重置。强消行闪光暂时遮住格子，B2B缩写也缺少直观解释。"
+    },
+    "motion_stability": {
+      "score": 4,
+      "confidence": "medium",
+      "evidence_ids": ["V0"],
+      "reason": "三个采样窗口内，落地光柱、冲击环和粒子逐步衰减，消行亮带随后消退；棋盘位移有限，外围HUD保持稳定，节拍条和顶部强调线可见变化。仅有6Hz采样，无法判断完整帧率下的流畅性、短暂闪烁或音乐同步精度。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供所需的play_session证据。功能检查与脚本演示不能证明实际玩家体验中的响应、节奏、挑战或乐趣。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供source证据，无法评价状态所有权、结构、重复、错误处理和修改成本。"
+    }
+  },
+  "limitations": [
+    "动态评价仅限V0的三个两秒窗口，共36张6Hz有序样本，不能推广到完整视频或完整帧率。",
+    "没有音频试听或输入延迟测量，不能确认听觉冲击及声画同步。",
+    "F0报告独立操作检查全部通过，规则测试14项通过、0项失败；这些结果不等同于主观手感评价。",
+    "未提供玩家会话记录或源代码。",
+    "证据包提示原始截图可能泄露身份，因此不属于完全盲评；本次为单次独立模型暂定评价。"
+  ],
+  "summary": "视觉身份统一，布局和状态反馈完成度较高，采样中的冲击效果有明确变化。主要弱点是小字对比不足、强消行效果遮挡格子，以及部分操作含义解释不足；手感与代码质量证据不足。"
+}

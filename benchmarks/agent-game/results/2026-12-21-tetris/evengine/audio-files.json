@@ -1,0 +1,66 @@
+{
+  "over.wav": {
+    "seconds": 1.3,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.39178466796875,
+    "rms": 0.08613658741250672,
+    "sha256": "7295532f86c149a332958090d569949c61056caa49451028e92e42a46f613598"
+  },
+  "clear.wav": {
+    "seconds": 0.6499773242630386,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.575286865234375,
+    "rms": 0.12077582619688171,
+    "sha256": "06a5ae0702c805a7f338baf24a0e669ff5d30ab82ab6820114a5117cf53e1cbe"
+  },
+  "drop.wav": {
+    "seconds": 0.4,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.919952392578125,
+    "rms": 0.1430757222390655,
+    "sha256": "99c9777236b629ffbcaa5b6ba0a626cdfdc97810aebfb0acb57f03429c7cc190"
+  },
+  "lock.wav": {
+    "seconds": 0.24,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.825042724609375,
+    "rms": 0.13231910405583774,
+    "sha256": "80ce8f9d45783c89f0f2071ebae8075b38923e15d770f65c6326dc19c65ccfde"
+  },
+  "hold.wav": {
+    "seconds": 0.22,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.280242919921875,
+    "rms": 0.08635731713443792,
+    "sha256": "1144cb9ad86acb5184046d04469568ef978ace5e5cbb11bd4a27f9b563d97496"
+  },
+  "rotate.wav": {
+    "seconds": 0.12997732426303854,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.25299072265625,
+    "rms": 0.07787718274977294,
+    "sha256": "3cf9b8fbd5210342e3f9b154675b70a14abe8d82e5da656874ab657b8bd937f5"
+  },
+  "move.wav": {
+    "seconds": 0.06997732426303854,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.23638916015625,
+    "rms": 0.06690692715930613,
+    "sha256": "456d5b2d82086d9fc82f9e9aff20836e8157b8214fc00e2a0bb6d67e97045911"
+  },
+  "pulse_120.wav": {
+    "seconds": 16.0,
+    "sample_rate": 22050,
+    "channels": 1,
+    "peak": 0.919952392578125,
+    "rms": 0.12318666289627234,
+    "sha256": "a188ad266a46c8a1d998c0942e976c467a54f74fc1c2fec3628cfd17382c08e6"
+  }
+}

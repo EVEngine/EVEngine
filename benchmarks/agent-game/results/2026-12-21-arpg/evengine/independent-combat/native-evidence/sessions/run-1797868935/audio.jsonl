@@ -1,0 +1,4 @@
+{"tick":0,"volume":0.34,"loop":true,"cue":"ambient","run":"run-1797868935","time":0,"capture_time":1.45547}
+{"tick":316,"volume":0.45,"loop":false,"cue":"skill","run":"run-1797868935","time":5.26667,"capture_time":11.6278}
+{"tick":437,"volume":0.45,"loop":false,"cue":"sword","run":"run-1797868935","time":7.28333,"capture_time":13.6398}
+{"tick":524,"volume":0.45,"loop":false,"cue":"dodge","run":"run-1797868935","time":8.73333,"capture_time":15.0911}

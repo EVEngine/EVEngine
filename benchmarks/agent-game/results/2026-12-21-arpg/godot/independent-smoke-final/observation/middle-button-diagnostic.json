@@ -1,0 +1,37 @@
+{
+  "before": {
+    "lock_id": null,
+    "mute": false,
+    "pitch": 40,
+    "position": [
+      -3.98356676101685,
+      5.10672569274902,
+      -2.96138286590576
+    ],
+    "reduced_shake": false,
+    "target": [
+      -1.27279210090637,
+      1.25,
+      0.527209401130676
+    ],
+    "yaw": 45.0
+  },
+  "after": {
+    "lock_id": null,
+    "mute": false,
+    "pitch": 40,
+    "position": [
+      -4.13393402099609,
+      5.10672569274902,
+      -3.11175036430359
+    ],
+    "reduced_shake": false,
+    "target": [
+      -1.27279210090637,
+      1.25,
+      0.527209401130676
+    ],
+    "yaw": 45.0
+  },
+  "not_an_acceptance_substitute": true
+}

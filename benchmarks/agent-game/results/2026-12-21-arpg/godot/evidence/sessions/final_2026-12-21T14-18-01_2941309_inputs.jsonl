@@ -1,0 +1,582 @@
+{"event":"Enter","keycode":4194309,"monotonic_usec":3876125,"pressed":true,"tick":0,"time":0,"utc":"2026-12-21T14:18:04"}
+{"event":"Enter","keycode":4194309,"monotonic_usec":3954149,"pressed":false,"tick":2,"time":0.0333333333333333,"utc":"2026-12-21T14:18:04"}
+{"event":"W","keycode":87,"monotonic_usec":4016370,"pressed":true,"tick":9,"time":0.15,"utc":"2026-12-21T14:18:04"}
+{"event":"A","keycode":65,"monotonic_usec":4016436,"pressed":true,"tick":9,"time":0.15,"utc":"2026-12-21T14:18:04"}
+{"event":"F12","keycode":4194343,"monotonic_usec":4016455,"pressed":true,"tick":9,"time":0.15,"utc":"2026-12-21T14:18:04"}
+{"event":"F12","keycode":4194343,"monotonic_usec":4093108,"pressed":false,"tick":11,"time":0.183333333333333,"utc":"2026-12-21T14:18:04"}
+{"event":"W","keycode":87,"monotonic_usec":4703858,"pressed":false,"tick":50,"time":0.833333333333333,"utc":"2026-12-21T14:18:05"}
+{"event":"A","keycode":65,"monotonic_usec":4703888,"pressed":false,"tick":50,"time":0.833333333333333,"utc":"2026-12-21T14:18:05"}
+{"event":"G","keycode":71,"monotonic_usec":4703903,"pressed":true,"tick":50,"time":0.833333333333333,"utc":"2026-12-21T14:18:05"}
+{"event":"G","keycode":71,"monotonic_usec":4731911,"pressed":false,"tick":52,"time":0.866666666666667,"utc":"2026-12-21T14:18:05"}
+{"event":"W","keycode":87,"monotonic_usec":4795886,"pressed":true,"tick":56,"time":0.933333333333333,"utc":"2026-12-21T14:18:05"}
+{"event":"D","keycode":68,"monotonic_usec":5095175,"pressed":true,"tick":73,"time":1.21666666666667,"utc":"2026-12-21T14:18:05"}
+{"event":"D","keycode":68,"monotonic_usec":5196553,"pressed":false,"tick":80,"time":1.33333333333333,"utc":"2026-12-21T14:18:06"}
+{"event":"D","keycode":68,"monotonic_usec":5371492,"pressed":true,"tick":90,"time":1.5,"utc":"2026-12-21T14:18:06"}
+{"event":"D","keycode":68,"monotonic_usec":5468249,"pressed":false,"tick":96,"time":1.6,"utc":"2026-12-21T14:18:06"}
+{"event":"D","keycode":68,"monotonic_usec":5575337,"pressed":true,"tick":102,"time":1.7,"utc":"2026-12-21T14:18:06"}
+{"event":"D","keycode":68,"monotonic_usec":5671426,"pressed":false,"tick":108,"time":1.8,"utc":"2026-12-21T14:18:06"}
+{"event":"D","keycode":68,"monotonic_usec":5803045,"pressed":true,"tick":116,"time":1.93333333333333,"utc":"2026-12-21T14:18:06"}
+{"event":"D","keycode":68,"monotonic_usec":5973822,"pressed":false,"tick":126,"time":2.1,"utc":"2026-12-21T14:18:06"}
+{"event":"D","keycode":68,"monotonic_usec":6066867,"pressed":true,"tick":132,"time":2.2,"utc":"2026-12-21T14:18:06"}
+{"event":"D","keycode":68,"monotonic_usec":6237799,"pressed":false,"tick":142,"time":2.36666666666667,"utc":"2026-12-21T14:18:07"}
+{"event":"A","keycode":65,"monotonic_usec":6373098,"pressed":true,"tick":149,"time":2.48333333333333,"utc":"2026-12-21T14:18:07"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":6373144,"pressed":true,"tick":149,"time":2.48333333333333,"utc":"2026-12-21T14:18:07"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":6373172,"pressed":false,"tick":149,"time":2.48333333333333,"utc":"2026-12-21T14:18:07"}
+{"event":"W","keycode":87,"monotonic_usec":6441413,"pressed":false,"tick":153,"time":2.55,"utc":"2026-12-21T14:18:07"}
+{"event":"A","keycode":65,"monotonic_usec":6441445,"pressed":false,"tick":153,"time":2.55,"utc":"2026-12-21T14:18:07"}
+{"event":"Q","keycode":81,"monotonic_usec":6538509,"pressed":true,"tick":160,"time":2.66666666666667,"utc":"2026-12-21T14:18:07"}
+{"event":"Q","keycode":81,"monotonic_usec":6578050,"pressed":false,"tick":162,"time":2.7,"utc":"2026-12-21T14:18:07"}
+{"event":"W","keycode":87,"monotonic_usec":6642072,"pressed":true,"tick":166,"time":2.76666666666667,"utc":"2026-12-21T14:18:07"}
+{"event":"W","keycode":87,"monotonic_usec":7116552,"pressed":false,"tick":194,"time":3.23333333333333,"utc":"2026-12-21T14:18:07"}
+{"event":"D","keycode":68,"monotonic_usec":7116581,"pressed":true,"tick":194,"time":3.23333333333333,"utc":"2026-12-21T14:18:07"}
+{"event":"S","keycode":83,"monotonic_usec":7116600,"pressed":true,"tick":194,"time":3.23333333333333,"utc":"2026-12-21T14:18:07"}
+{"event":"D","keycode":68,"monotonic_usec":7567784,"pressed":false,"tick":222,"time":3.7,"utc":"2026-12-21T14:18:08"}
+{"event":"S","keycode":83,"monotonic_usec":7567862,"pressed":false,"tick":222,"time":3.7,"utc":"2026-12-21T14:18:08"}
+{"event":"E","keycode":69,"monotonic_usec":7567879,"pressed":true,"tick":222,"time":3.7,"utc":"2026-12-21T14:18:08"}
+{"event":"E","keycode":69,"monotonic_usec":7607012,"pressed":false,"tick":224,"time":3.73333333333333,"utc":"2026-12-21T14:18:08"}
+{"event":"S","keycode":83,"monotonic_usec":7671946,"pressed":true,"tick":228,"time":3.8,"utc":"2026-12-21T14:18:08"}
+{"event":"S","keycode":83,"monotonic_usec":8604339,"pressed":false,"tick":284,"time":4.73333333333333,"utc":"2026-12-21T14:18:09"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":8604379,"pressed":true,"tick":284,"time":4.73333333333333,"utc":"2026-12-21T14:18:09"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":8628378,"pressed":false,"tick":286,"time":4.76666666666667,"utc":"2026-12-21T14:18:09"}
+{"event":"S","keycode":83,"monotonic_usec":8686909,"pressed":true,"tick":290,"time":4.83333333333333,"utc":"2026-12-21T14:18:09"}
+{"event":"A","keycode":65,"monotonic_usec":8838127,"pressed":true,"tick":298,"time":4.96666666666667,"utc":"2026-12-21T14:18:09"}
+{"event":"A","keycode":65,"monotonic_usec":8955838,"pressed":false,"tick":305,"time":5.08333333333333,"utc":"2026-12-21T14:18:09"}
+{"event":"S","keycode":83,"monotonic_usec":9073464,"pressed":false,"tick":312,"time":5.2,"utc":"2026-12-21T14:18:09"}
+{"event":"D","keycode":68,"monotonic_usec":9192739,"pressed":true,"tick":319,"time":5.31666666666667,"utc":"2026-12-21T14:18:10"}
+{"event":"S","keycode":83,"monotonic_usec":9192771,"pressed":true,"tick":319,"time":5.31666666666667,"utc":"2026-12-21T14:18:10"}
+{"event":"Space","keycode":32,"monotonic_usec":9192790,"pressed":true,"tick":319,"time":5.31666666666667,"utc":"2026-12-21T14:18:10"}
+{"event":"Space","keycode":32,"monotonic_usec":9192807,"pressed":false,"tick":319,"time":5.31666666666667,"utc":"2026-12-21T14:18:10"}
+{"event":"D","keycode":68,"monotonic_usec":9309694,"pressed":false,"tick":326,"time":5.43333333333333,"utc":"2026-12-21T14:18:10"}
+{"event":"S","keycode":83,"monotonic_usec":9309726,"pressed":false,"tick":326,"time":5.43333333333333,"utc":"2026-12-21T14:18:10"}
+{"event":"A","keycode":65,"monotonic_usec":9428220,"pressed":true,"tick":333,"time":5.55,"utc":"2026-12-21T14:18:10"}
+{"event":"W","keycode":87,"monotonic_usec":9545608,"pressed":true,"tick":340,"time":5.66666666666667,"utc":"2026-12-21T14:18:10"}
+{"event":"W","keycode":87,"monotonic_usec":9859004,"pressed":false,"tick":360,"time":6.0,"utc":"2026-12-21T14:18:10"}
+{"event":"A","keycode":65,"monotonic_usec":9859062,"pressed":false,"tick":360,"time":6.0,"utc":"2026-12-21T14:18:10"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":9859086,"pressed":true,"tick":360,"time":6.0,"utc":"2026-12-21T14:18:10"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":9891895,"pressed":false,"tick":361,"time":6.01666666666667,"utc":"2026-12-21T14:18:10"}
+{"event":"W","keycode":87,"monotonic_usec":10004803,"pressed":true,"tick":368,"time":6.13333333333333,"utc":"2026-12-21T14:18:10"}
+{"event":"A","keycode":65,"monotonic_usec":10004836,"pressed":true,"tick":368,"time":6.13333333333333,"utc":"2026-12-21T14:18:10"}
+{"event":"A","keycode":65,"monotonic_usec":10351366,"pressed":false,"tick":389,"time":6.48333333333333,"utc":"2026-12-21T14:18:11"}
+{"event":"W","keycode":87,"monotonic_usec":10466546,"pressed":false,"tick":396,"time":6.6,"utc":"2026-12-21T14:18:11"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":10466579,"pressed":true,"tick":396,"time":6.6,"utc":"2026-12-21T14:18:11"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":10466597,"pressed":false,"tick":396,"time":6.6,"utc":"2026-12-21T14:18:11"}
+{"event":"A","keycode":65,"monotonic_usec":10816528,"pressed":true,"tick":416,"time":6.93333333333333,"utc":"2026-12-21T14:18:11"}
+{"event":"Space","keycode":32,"monotonic_usec":10816564,"pressed":true,"tick":416,"time":6.93333333333333,"utc":"2026-12-21T14:18:11"}
+{"event":"Space","keycode":32,"monotonic_usec":10840885,"pressed":false,"tick":418,"time":6.96666666666667,"utc":"2026-12-21T14:18:11"}
+{"event":"A","keycode":65,"monotonic_usec":10898780,"pressed":false,"tick":421,"time":7.01666666666667,"utc":"2026-12-21T14:18:11"}
+{"event":"W","keycode":87,"monotonic_usec":11119760,"pressed":true,"tick":436,"time":7.26666666666667,"utc":"2026-12-21T14:18:12"}
+{"event":"D","keycode":68,"monotonic_usec":11119820,"pressed":true,"tick":436,"time":7.26666666666667,"utc":"2026-12-21T14:18:12"}
+{"event":"D","keycode":68,"monotonic_usec":11233101,"pressed":false,"tick":442,"time":7.36666666666667,"utc":"2026-12-21T14:18:12"}
+{"event":"W","keycode":87,"monotonic_usec":11606545,"pressed":false,"tick":464,"time":7.73333333333333,"utc":"2026-12-21T14:18:12"}
+{"event":"A","keycode":65,"monotonic_usec":11606579,"pressed":true,"tick":464,"time":7.73333333333333,"utc":"2026-12-21T14:18:12"}
+{"event":"Space","keycode":32,"monotonic_usec":11606601,"pressed":true,"tick":464,"time":7.73333333333333,"utc":"2026-12-21T14:18:12"}
+{"event":"Space","keycode":32,"monotonic_usec":11630769,"pressed":false,"tick":465,"time":7.75,"utc":"2026-12-21T14:18:12"}
+{"event":"A","keycode":65,"monotonic_usec":11689444,"pressed":false,"tick":469,"time":7.81666666666667,"utc":"2026-12-21T14:18:12"}
+{"event":"W","keycode":87,"monotonic_usec":11689497,"pressed":true,"tick":469,"time":7.81666666666667,"utc":"2026-12-21T14:18:12"}
+{"event":"F12","keycode":4194343,"monotonic_usec":12033598,"pressed":true,"tick":489,"time":8.15,"utc":"2026-12-21T14:18:12"}
+{"event":"F12","keycode":4194343,"monotonic_usec":12103698,"pressed":false,"tick":491,"time":8.18333333333333,"utc":"2026-12-21T14:18:12"}
+{"event":"W","keycode":87,"monotonic_usec":12164805,"pressed":false,"tick":498,"time":8.3,"utc":"2026-12-21T14:18:13"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":12164869,"pressed":true,"tick":498,"time":8.3,"utc":"2026-12-21T14:18:13"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":12198820,"pressed":false,"tick":500,"time":8.33333333333333,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":12428703,"pressed":true,"tick":514,"time":8.56666666666667,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":12428740,"pressed":false,"tick":514,"time":8.56666666666667,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":12597974,"pressed":true,"tick":524,"time":8.73333333333333,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":12621408,"pressed":false,"tick":526,"time":8.76666666666667,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":12791668,"pressed":true,"tick":536,"time":8.93333333333333,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":12824609,"pressed":false,"tick":537,"time":8.95,"utc":"2026-12-21T14:18:13"}
+{"event":"Q","keycode":81,"monotonic_usec":12824640,"pressed":true,"tick":537,"time":8.95,"utc":"2026-12-21T14:18:13"}
+{"event":"Q","keycode":81,"monotonic_usec":12848007,"pressed":false,"tick":539,"time":8.98333333333333,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":12962971,"pressed":true,"tick":546,"time":9.1,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":12995938,"pressed":false,"tick":547,"time":9.11666666666667,"utc":"2026-12-21T14:18:13"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13167121,"pressed":true,"tick":557,"time":9.28333333333333,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13167168,"pressed":false,"tick":557,"time":9.28333333333333,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13335526,"pressed":true,"tick":567,"time":9.45,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13359250,"pressed":false,"tick":569,"time":9.48333333333333,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13528716,"pressed":true,"tick":579,"time":9.65,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13561727,"pressed":false,"tick":581,"time":9.68333333333333,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13729432,"pressed":true,"tick":591,"time":9.85,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13753209,"pressed":false,"tick":593,"time":9.88333333333333,"utc":"2026-12-21T14:18:14"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":13753272,"pressed":true,"tick":593,"time":9.88333333333333,"utc":"2026-12-21T14:18:14"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":13786109,"pressed":false,"tick":595,"time":9.91666666666667,"utc":"2026-12-21T14:18:14"}
+{"event":"W","keycode":87,"monotonic_usec":13842120,"pressed":true,"tick":598,"time":9.96666666666667,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13898394,"pressed":true,"tick":601,"time":10.0166666666667,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":13922036,"pressed":false,"tick":603,"time":10.05,"utc":"2026-12-21T14:18:14"}
+{"event":"Space","keycode":32,"monotonic_usec":13922098,"pressed":true,"tick":603,"time":10.05,"utc":"2026-12-21T14:18:14"}
+{"event":"Space","keycode":32,"monotonic_usec":13955953,"pressed":false,"tick":605,"time":10.0833333333333,"utc":"2026-12-21T14:18:14"}
+{"event":"W","keycode":87,"monotonic_usec":14012967,"pressed":false,"tick":608,"time":10.1333333333333,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14070199,"pressed":true,"tick":612,"time":10.2,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14070235,"pressed":false,"tick":612,"time":10.2,"utc":"2026-12-21T14:18:14"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14240016,"pressed":true,"tick":622,"time":10.3666666666667,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14263372,"pressed":false,"tick":624,"time":10.4,"utc":"2026-12-21T14:18:15"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":14263435,"pressed":true,"tick":624,"time":10.4,"utc":"2026-12-21T14:18:15"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":14296645,"pressed":false,"tick":625,"time":10.4166666666667,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14409248,"pressed":true,"tick":632,"time":10.5333333333333,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14434057,"pressed":false,"tick":634,"time":10.5666666666667,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14601364,"pressed":true,"tick":644,"time":10.7333333333333,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14634036,"pressed":false,"tick":646,"time":10.7666666666667,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14803217,"pressed":true,"tick":656,"time":10.9333333333333,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14826615,"pressed":false,"tick":658,"time":10.9666666666667,"utc":"2026-12-21T14:18:15"}
+{"event":"W","keycode":87,"monotonic_usec":14995744,"pressed":true,"tick":668,"time":11.1333333333333,"utc":"2026-12-21T14:18:15"}
+{"event":"A","keycode":65,"monotonic_usec":14995807,"pressed":true,"tick":668,"time":11.1333333333333,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":14995832,"pressed":true,"tick":668,"time":11.1333333333333,"utc":"2026-12-21T14:18:15"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15029321,"pressed":false,"tick":669,"time":11.15,"utc":"2026-12-21T14:18:15"}
+{"event":"A","keycode":65,"monotonic_usec":15141241,"pressed":false,"tick":676,"time":11.2666666666667,"utc":"2026-12-21T14:18:16"}
+{"event":"D","keycode":68,"monotonic_usec":15141275,"pressed":true,"tick":676,"time":11.2666666666667,"utc":"2026-12-21T14:18:16"}
+{"event":"D","keycode":68,"monotonic_usec":15367249,"pressed":false,"tick":690,"time":11.5,"utc":"2026-12-21T14:18:16"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15367281,"pressed":true,"tick":690,"time":11.5,"utc":"2026-12-21T14:18:16"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15367303,"pressed":false,"tick":690,"time":11.5,"utc":"2026-12-21T14:18:16"}
+{"event":"D","keycode":68,"monotonic_usec":15481861,"pressed":true,"tick":697,"time":11.6166666666667,"utc":"2026-12-21T14:18:16"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15596229,"pressed":true,"tick":703,"time":11.7166666666667,"utc":"2026-12-21T14:18:16"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15619622,"pressed":false,"tick":705,"time":11.75,"utc":"2026-12-21T14:18:16"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15791869,"pressed":true,"tick":715,"time":11.9166666666667,"utc":"2026-12-21T14:18:16"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15825646,"pressed":false,"tick":717,"time":11.95,"utc":"2026-12-21T14:18:16"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15997278,"pressed":true,"tick":727,"time":12.1166666666667,"utc":"2026-12-21T14:18:16"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":15997317,"pressed":false,"tick":727,"time":12.1166666666667,"utc":"2026-12-21T14:18:16"}
+{"event":"W","keycode":87,"monotonic_usec":16168624,"pressed":false,"tick":737,"time":12.2833333333333,"utc":"2026-12-21T14:18:17"}
+{"event":"D","keycode":68,"monotonic_usec":16168656,"pressed":false,"tick":737,"time":12.2833333333333,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16168674,"pressed":true,"tick":737,"time":12.2833333333333,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16192285,"pressed":false,"tick":739,"time":12.3166666666667,"utc":"2026-12-21T14:18:17"}
+{"event":"C","keycode":67,"monotonic_usec":16192344,"pressed":true,"tick":739,"time":12.3166666666667,"utc":"2026-12-21T14:18:17"}
+{"event":"C","keycode":67,"monotonic_usec":16226815,"pressed":false,"tick":741,"time":12.35,"utc":"2026-12-21T14:18:17"}
+{"event":"A","keycode":65,"monotonic_usec":16284256,"pressed":true,"tick":744,"time":12.4,"utc":"2026-12-21T14:18:17"}
+{"event":"S","keycode":83,"monotonic_usec":16284289,"pressed":true,"tick":744,"time":12.4,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16342099,"pressed":true,"tick":748,"time":12.4666666666667,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16365716,"pressed":false,"tick":750,"time":12.5,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16537580,"pressed":true,"tick":760,"time":12.6666666666667,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16570766,"pressed":false,"tick":762,"time":12.7,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16742357,"pressed":true,"tick":772,"time":12.8666666666667,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16742393,"pressed":false,"tick":772,"time":12.8666666666667,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16914655,"pressed":true,"tick":782,"time":13.0333333333333,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":16939438,"pressed":false,"tick":784,"time":13.0666666666667,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17113728,"pressed":true,"tick":794,"time":13.2333333333333,"utc":"2026-12-21T14:18:17"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17147551,"pressed":false,"tick":796,"time":13.2666666666667,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17323176,"pressed":true,"tick":807,"time":13.45,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17323217,"pressed":false,"tick":807,"time":13.45,"utc":"2026-12-21T14:18:18"}
+{"event":"A","keycode":65,"monotonic_usec":17437418,"pressed":false,"tick":813,"time":13.55,"utc":"2026-12-21T14:18:18"}
+{"event":"S","keycode":83,"monotonic_usec":17437452,"pressed":false,"tick":813,"time":13.55,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17494947,"pressed":true,"tick":817,"time":13.6166666666667,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17518487,"pressed":false,"tick":819,"time":13.65,"utc":"2026-12-21T14:18:18"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":17518552,"pressed":true,"tick":819,"time":13.65,"utc":"2026-12-21T14:18:18"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":17551759,"pressed":false,"tick":820,"time":13.6666666666667,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17665537,"pressed":true,"tick":827,"time":13.7833333333333,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17689000,"pressed":false,"tick":829,"time":13.8166666666667,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17860668,"pressed":true,"tick":839,"time":13.9833333333333,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":17894355,"pressed":false,"tick":841,"time":14.0166666666667,"utc":"2026-12-21T14:18:18"}
+{"event":"E","keycode":69,"monotonic_usec":17894384,"pressed":true,"tick":841,"time":14.0166666666667,"utc":"2026-12-21T14:18:18"}
+{"event":"E","keycode":69,"monotonic_usec":17894405,"pressed":false,"tick":841,"time":14.0166666666667,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18010146,"pressed":true,"tick":848,"time":14.1333333333333,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18033717,"pressed":false,"tick":850,"time":14.1666666666667,"utc":"2026-12-21T14:18:18"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18205899,"pressed":true,"tick":860,"time":14.3333333333333,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18239935,"pressed":false,"tick":862,"time":14.3666666666667,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18411998,"pressed":true,"tick":872,"time":14.5333333333333,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18436173,"pressed":false,"tick":874,"time":14.5666666666667,"utc":"2026-12-21T14:18:19"}
+{"event":"D","keycode":68,"monotonic_usec":18469374,"pressed":true,"tick":876,"time":14.6,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18585102,"pressed":true,"tick":883,"time":14.7166666666667,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18608524,"pressed":false,"tick":884,"time":14.7333333333333,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18781037,"pressed":true,"tick":895,"time":14.9166666666667,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18814822,"pressed":false,"tick":896,"time":14.9333333333333,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":18987584,"pressed":true,"tick":907,"time":15.1166666666667,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19011061,"pressed":false,"tick":908,"time":15.1333333333333,"utc":"2026-12-21T14:18:19"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19160683,"pressed":true,"tick":917,"time":15.2833333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19185183,"pressed":false,"tick":919,"time":15.3166666666667,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19358329,"pressed":true,"tick":929,"time":15.4833333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19391572,"pressed":false,"tick":931,"time":15.5166666666667,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19564342,"pressed":true,"tick":941,"time":15.6833333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19588854,"pressed":false,"tick":943,"time":15.7166666666667,"utc":"2026-12-21T14:18:20"}
+{"event":"D","keycode":68,"monotonic_usec":19646604,"pressed":false,"tick":946,"time":15.7666666666667,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19737361,"pressed":true,"tick":952,"time":15.8666666666667,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19761504,"pressed":false,"tick":953,"time":15.8833333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"Q","keycode":81,"monotonic_usec":19761560,"pressed":true,"tick":953,"time":15.8833333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"Q","keycode":81,"monotonic_usec":19795508,"pressed":false,"tick":955,"time":15.9166666666667,"utc":"2026-12-21T14:18:20"}
+{"event":"D","keycode":68,"monotonic_usec":19853577,"pressed":true,"tick":959,"time":15.9833333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19911556,"pressed":true,"tick":962,"time":16.0333333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":19935720,"pressed":false,"tick":964,"time":16.0666666666667,"utc":"2026-12-21T14:18:20"}
+{"event":"F12","keycode":4194343,"monotonic_usec":20053551,"pressed":true,"tick":971,"time":16.1833333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"F12","keycode":4194343,"monotonic_usec":20053612,"pressed":false,"tick":971,"time":16.1833333333333,"utc":"2026-12-21T14:18:20"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20127186,"pressed":true,"tick":972,"time":16.2,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20164515,"pressed":false,"tick":977,"time":16.2833333333333,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20305816,"pressed":true,"tick":986,"time":16.4333333333333,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20340224,"pressed":false,"tick":988,"time":16.4666666666667,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20515682,"pressed":true,"tick":998,"time":16.6333333333333,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20540063,"pressed":false,"tick":1000,"time":16.6666666666667,"utc":"2026-12-21T14:18:21"}
+{"event":"S","keycode":83,"monotonic_usec":20634576,"pressed":true,"tick":1006,"time":16.7666666666667,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20694731,"pressed":true,"tick":1010,"time":16.8333333333333,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20719358,"pressed":false,"tick":1012,"time":16.8666666666667,"utc":"2026-12-21T14:18:21"}
+{"event":"S","keycode":83,"monotonic_usec":20777468,"pressed":false,"tick":1015,"time":16.9166666666667,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20894355,"pressed":true,"tick":1022,"time":17.0333333333333,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":20929851,"pressed":false,"tick":1024,"time":17.0666666666667,"utc":"2026-12-21T14:18:21"}
+{"event":"S","keycode":83,"monotonic_usec":21101863,"pressed":true,"tick":1034,"time":17.2333333333333,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21101899,"pressed":true,"tick":1034,"time":17.2333333333333,"utc":"2026-12-21T14:18:21"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21101920,"pressed":false,"tick":1034,"time":17.2333333333333,"utc":"2026-12-21T14:18:21"}
+{"event":"S","keycode":83,"monotonic_usec":21218214,"pressed":false,"tick":1041,"time":17.35,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21276365,"pressed":true,"tick":1045,"time":17.4166666666667,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21299876,"pressed":false,"tick":1047,"time":17.45,"utc":"2026-12-21T14:18:22"}
+{"event":"S","keycode":83,"monotonic_usec":21356760,"pressed":true,"tick":1050,"time":17.5,"utc":"2026-12-21T14:18:22"}
+{"event":"D","keycode":68,"monotonic_usec":21414304,"pressed":false,"tick":1053,"time":17.55,"utc":"2026-12-21T14:18:22"}
+{"event":"S","keycode":83,"monotonic_usec":21414363,"pressed":false,"tick":1053,"time":17.55,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21471422,"pressed":true,"tick":1056,"time":17.6,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21505120,"pressed":false,"tick":1058,"time":17.6333333333333,"utc":"2026-12-21T14:18:22"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":21505161,"pressed":true,"tick":1058,"time":17.6333333333333,"utc":"2026-12-21T14:18:22"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":21529667,"pressed":false,"tick":1060,"time":17.6666666666667,"utc":"2026-12-21T14:18:22"}
+{"event":"D","keycode":68,"monotonic_usec":21563183,"pressed":true,"tick":1061,"time":17.6833333333333,"utc":"2026-12-21T14:18:22"}
+{"event":"S","keycode":83,"monotonic_usec":21563219,"pressed":true,"tick":1061,"time":17.6833333333333,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21620318,"pressed":true,"tick":1065,"time":17.75,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21644169,"pressed":false,"tick":1066,"time":17.7666666666667,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21820146,"pressed":true,"tick":1077,"time":17.95,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":21855521,"pressed":false,"tick":1078,"time":17.9666666666667,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":22028150,"pressed":true,"tick":1089,"time":18.15,"utc":"2026-12-21T14:18:22"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":22052303,"pressed":false,"tick":1091,"time":18.1833333333333,"utc":"2026-12-21T14:18:22"}
+{"event":"D","keycode":68,"monotonic_usec":22143833,"pressed":false,"tick":1096,"time":18.2666666666667,"utc":"2026-12-21T14:18:23"}
+{"event":"S","keycode":83,"monotonic_usec":22143864,"pressed":false,"tick":1096,"time":18.2666666666667,"utc":"2026-12-21T14:18:23"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":22202492,"pressed":true,"tick":1099,"time":18.3166666666667,"utc":"2026-12-21T14:18:23"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":22227591,"pressed":false,"tick":1101,"time":18.35,"utc":"2026-12-21T14:18:23"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":22227654,"pressed":true,"tick":1101,"time":18.35,"utc":"2026-12-21T14:18:23"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":22262459,"pressed":false,"tick":1103,"time":18.3833333333333,"utc":"2026-12-21T14:18:23"}
+{"event":"S","keycode":83,"monotonic_usec":22375897,"pressed":true,"tick":1110,"time":18.5,"utc":"2026-12-21T14:18:23"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":22375932,"pressed":true,"tick":1110,"time":18.5,"utc":"2026-12-21T14:18:23"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":22399530,"pressed":false,"tick":1112,"time":18.5333333333333,"utc":"2026-12-21T14:18:23"}
+{"event":"S","keycode":83,"monotonic_usec":22456452,"pressed":false,"tick":1115,"time":18.5833333333333,"utc":"2026-12-21T14:18:23"}
+{"event":"A","keycode":65,"monotonic_usec":22456517,"pressed":true,"tick":1115,"time":18.5833333333333,"utc":"2026-12-21T14:18:23"}
+{"event":"A","keycode":65,"monotonic_usec":22792955,"pressed":false,"tick":1136,"time":18.9333333333333,"utc":"2026-12-21T14:18:23"}
+{"event":"D","keycode":68,"monotonic_usec":24021575,"pressed":true,"tick":1209,"time":20.15,"utc":"2026-12-21T14:18:24"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":24021640,"pressed":true,"tick":1209,"time":20.15,"utc":"2026-12-21T14:18:24"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":24056014,"pressed":false,"tick":1211,"time":20.1833333333333,"utc":"2026-12-21T14:18:24"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":24195700,"pressed":true,"tick":1219,"time":20.3166666666667,"utc":"2026-12-21T14:18:25"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":24230119,"pressed":false,"tick":1221,"time":20.35,"utc":"2026-12-21T14:18:25"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":24405103,"pressed":true,"tick":1231,"time":20.5166666666667,"utc":"2026-12-21T14:18:25"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":24429056,"pressed":false,"tick":1233,"time":20.55,"utc":"2026-12-21T14:18:25"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":24578762,"pressed":true,"tick":1242,"time":20.7,"utc":"2026-12-21T14:18:25"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":24603646,"pressed":false,"tick":1244,"time":20.7333333333333,"utc":"2026-12-21T14:18:25"}
+{"event":"D","keycode":68,"monotonic_usec":25575226,"pressed":false,"tick":1301,"time":21.6833333333333,"utc":"2026-12-21T14:18:26"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":25575260,"pressed":true,"tick":1301,"time":21.6833333333333,"utc":"2026-12-21T14:18:26"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":25575280,"pressed":false,"tick":1301,"time":21.6833333333333,"utc":"2026-12-21T14:18:26"}
+{"event":"D","keycode":68,"monotonic_usec":25697335,"pressed":true,"tick":1310,"time":21.8333333333333,"utc":"2026-12-21T14:18:26"}
+{"event":"S","keycode":83,"monotonic_usec":25697367,"pressed":true,"tick":1310,"time":21.8333333333333,"utc":"2026-12-21T14:18:26"}
+{"event":"D","keycode":68,"monotonic_usec":25913315,"pressed":false,"tick":1323,"time":22.05,"utc":"2026-12-21T14:18:26"}
+{"event":"S","keycode":83,"monotonic_usec":26038937,"pressed":false,"tick":1331,"time":22.1833333333333,"utc":"2026-12-21T14:18:26"}
+{"event":"Q","keycode":81,"monotonic_usec":26038997,"pressed":true,"tick":1331,"time":22.1833333333333,"utc":"2026-12-21T14:18:26"}
+{"event":"Q","keycode":81,"monotonic_usec":26075801,"pressed":false,"tick":1332,"time":22.2,"utc":"2026-12-21T14:18:26"}
+{"event":"S","keycode":83,"monotonic_usec":26165707,"pressed":true,"tick":1338,"time":22.3,"utc":"2026-12-21T14:18:27"}
+{"event":"S","keycode":83,"monotonic_usec":26550828,"pressed":false,"tick":1361,"time":22.6833333333333,"utc":"2026-12-21T14:18:27"}
+{"event":"A","keycode":65,"monotonic_usec":26550889,"pressed":true,"tick":1361,"time":22.6833333333333,"utc":"2026-12-21T14:18:27"}
+{"event":"A","keycode":65,"monotonic_usec":26940928,"pressed":false,"tick":1384,"time":23.0666666666667,"utc":"2026-12-21T14:18:27"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":26940997,"pressed":true,"tick":1384,"time":23.0666666666667,"utc":"2026-12-21T14:18:27"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":26980101,"pressed":false,"tick":1386,"time":23.1,"utc":"2026-12-21T14:18:27"}
+{"event":"A","keycode":65,"monotonic_usec":27072650,"pressed":true,"tick":1392,"time":23.2,"utc":"2026-12-21T14:18:27"}
+{"event":"A","keycode":65,"monotonic_usec":27205124,"pressed":false,"tick":1400,"time":23.3333333333333,"utc":"2026-12-21T14:18:28"}
+{"event":"A","keycode":65,"monotonic_usec":27306872,"pressed":true,"tick":1406,"time":23.4333333333333,"utc":"2026-12-21T14:18:28"}
+{"event":"S","keycode":83,"monotonic_usec":27306906,"pressed":true,"tick":1406,"time":23.4333333333333,"utc":"2026-12-21T14:18:28"}
+{"event":"Space","keycode":32,"monotonic_usec":27306926,"pressed":true,"tick":1406,"time":23.4333333333333,"utc":"2026-12-21T14:18:28"}
+{"event":"Space","keycode":32,"monotonic_usec":27333718,"pressed":false,"tick":1408,"time":23.4666666666667,"utc":"2026-12-21T14:18:28"}
+{"event":"A","keycode":65,"monotonic_usec":27399779,"pressed":false,"tick":1412,"time":23.5333333333333,"utc":"2026-12-21T14:18:28"}
+{"event":"S","keycode":83,"monotonic_usec":27399841,"pressed":false,"tick":1412,"time":23.5333333333333,"utc":"2026-12-21T14:18:28"}
+{"event":"W","keycode":87,"monotonic_usec":27503336,"pressed":true,"tick":1418,"time":23.6333333333333,"utc":"2026-12-21T14:18:28"}
+{"event":"W","keycode":87,"monotonic_usec":27725905,"pressed":false,"tick":1432,"time":23.8666666666667,"utc":"2026-12-21T14:18:28"}
+{"event":"D","keycode":68,"monotonic_usec":27725968,"pressed":true,"tick":1432,"time":23.8666666666667,"utc":"2026-12-21T14:18:28"}
+{"event":"S","keycode":83,"monotonic_usec":27725993,"pressed":true,"tick":1432,"time":23.8666666666667,"utc":"2026-12-21T14:18:28"}
+{"event":"D","keycode":68,"monotonic_usec":27892558,"pressed":false,"tick":1441,"time":24.0166666666667,"utc":"2026-12-21T14:18:28"}
+{"event":"S","keycode":83,"monotonic_usec":27892590,"pressed":false,"tick":1441,"time":24.0166666666667,"utc":"2026-12-21T14:18:28"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":27892611,"pressed":true,"tick":1441,"time":24.0166666666667,"utc":"2026-12-21T14:18:28"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":27919773,"pressed":false,"tick":1443,"time":24.05,"utc":"2026-12-21T14:18:28"}
+{"event":"S","keycode":83,"monotonic_usec":28020984,"pressed":true,"tick":1449,"time":24.15,"utc":"2026-12-21T14:18:28"}
+{"event":"F12","keycode":4194343,"monotonic_usec":28085020,"pressed":true,"tick":1453,"time":24.2166666666667,"utc":"2026-12-21T14:18:28"}
+{"event":"F12","keycode":4194343,"monotonic_usec":28161066,"pressed":false,"tick":1455,"time":24.25,"utc":"2026-12-21T14:18:29"}
+{"event":"S","keycode":83,"monotonic_usec":28485092,"pressed":false,"tick":1477,"time":24.6166666666667,"utc":"2026-12-21T14:18:29"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":28485165,"pressed":true,"tick":1477,"time":24.6166666666667,"utc":"2026-12-21T14:18:29"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":28523131,"pressed":false,"tick":1479,"time":24.65,"utc":"2026-12-21T14:18:29"}
+{"event":"S","keycode":83,"monotonic_usec":28651940,"pressed":true,"tick":1487,"time":24.7833333333333,"utc":"2026-12-21T14:18:29"}
+{"event":"A","keycode":65,"monotonic_usec":28743658,"pressed":true,"tick":1493,"time":24.8833333333333,"utc":"2026-12-21T14:18:29"}
+{"event":"A","keycode":65,"monotonic_usec":29130897,"pressed":false,"tick":1516,"time":25.2666666666667,"utc":"2026-12-21T14:18:30"}
+{"event":"S","keycode":83,"monotonic_usec":29130960,"pressed":false,"tick":1516,"time":25.2666666666667,"utc":"2026-12-21T14:18:30"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":29130985,"pressed":true,"tick":1516,"time":25.2666666666667,"utc":"2026-12-21T14:18:30"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":29167629,"pressed":false,"tick":1517,"time":25.2833333333333,"utc":"2026-12-21T14:18:30"}
+{"event":"A","keycode":65,"monotonic_usec":29258590,"pressed":true,"tick":1523,"time":25.3833333333333,"utc":"2026-12-21T14:18:30"}
+{"event":"S","keycode":83,"monotonic_usec":29258655,"pressed":true,"tick":1523,"time":25.3833333333333,"utc":"2026-12-21T14:18:30"}
+{"event":"A","keycode":65,"monotonic_usec":30038788,"pressed":false,"tick":1570,"time":26.1666666666667,"utc":"2026-12-21T14:18:30"}
+{"event":"S","keycode":83,"monotonic_usec":30038851,"pressed":false,"tick":1570,"time":26.1666666666667,"utc":"2026-12-21T14:18:30"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":30038877,"pressed":true,"tick":1570,"time":26.1666666666667,"utc":"2026-12-21T14:18:30"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":30077337,"pressed":false,"tick":1572,"time":26.2,"utc":"2026-12-21T14:18:30"}
+{"event":"A","keycode":65,"monotonic_usec":30170128,"pressed":true,"tick":1578,"time":26.3,"utc":"2026-12-21T14:18:31"}
+{"event":"S","keycode":83,"monotonic_usec":30170220,"pressed":true,"tick":1578,"time":26.3,"utc":"2026-12-21T14:18:31"}
+{"event":"S","keycode":83,"monotonic_usec":30299993,"pressed":false,"tick":1586,"time":26.4333333333333,"utc":"2026-12-21T14:18:31"}
+{"event":"S","keycode":83,"monotonic_usec":30687175,"pressed":true,"tick":1609,"time":26.8166666666667,"utc":"2026-12-21T14:18:31"}
+{"event":"A","keycode":65,"monotonic_usec":30854131,"pressed":false,"tick":1619,"time":26.9833333333333,"utc":"2026-12-21T14:18:31"}
+{"event":"S","keycode":83,"monotonic_usec":30854169,"pressed":false,"tick":1619,"time":26.9833333333333,"utc":"2026-12-21T14:18:31"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":30854189,"pressed":true,"tick":1619,"time":26.9833333333333,"utc":"2026-12-21T14:18:31"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":30881591,"pressed":false,"tick":1621,"time":27.0166666666667,"utc":"2026-12-21T14:18:31"}
+{"event":"A","keycode":65,"monotonic_usec":30984951,"pressed":true,"tick":1626,"time":27.1,"utc":"2026-12-21T14:18:31"}
+{"event":"S","keycode":83,"monotonic_usec":30984985,"pressed":true,"tick":1626,"time":27.1,"utc":"2026-12-21T14:18:31"}
+{"event":"A","keycode":65,"monotonic_usec":31376236,"pressed":false,"tick":1650,"time":27.5,"utc":"2026-12-21T14:18:32"}
+{"event":"S","keycode":83,"monotonic_usec":31376266,"pressed":false,"tick":1650,"time":27.5,"utc":"2026-12-21T14:18:32"}
+{"event":"W","keycode":87,"monotonic_usec":31376283,"pressed":true,"tick":1650,"time":27.5,"utc":"2026-12-21T14:18:32"}
+{"event":"W","keycode":87,"monotonic_usec":31469050,"pressed":false,"tick":1656,"time":27.6,"utc":"2026-12-21T14:18:32"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":31469115,"pressed":true,"tick":1656,"time":27.6,"utc":"2026-12-21T14:18:32"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":31506411,"pressed":false,"tick":1658,"time":27.6333333333333,"utc":"2026-12-21T14:18:32"}
+{"event":"W","keycode":87,"monotonic_usec":31633342,"pressed":true,"tick":1665,"time":27.75,"utc":"2026-12-21T14:18:32"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":31904185,"pressed":true,"tick":1682,"time":28.0333333333333,"utc":"2026-12-21T14:18:32"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":31941419,"pressed":false,"tick":1684,"time":28.0666666666667,"utc":"2026-12-21T14:18:32"}
+{"event":"W","keycode":87,"monotonic_usec":32375851,"pressed":false,"tick":1709,"time":28.4833333333333,"utc":"2026-12-21T14:18:33"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":32375890,"pressed":true,"tick":1709,"time":28.4833333333333,"utc":"2026-12-21T14:18:33"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":32402383,"pressed":false,"tick":1712,"time":28.5333333333333,"utc":"2026-12-21T14:18:33"}
+{"event":"A","keycode":65,"monotonic_usec":32501971,"pressed":true,"tick":1718,"time":28.6333333333333,"utc":"2026-12-21T14:18:33"}
+{"event":"Space","keycode":32,"monotonic_usec":32565461,"pressed":true,"tick":1722,"time":28.7,"utc":"2026-12-21T14:18:33"}
+{"event":"Space","keycode":32,"monotonic_usec":32591546,"pressed":false,"tick":1724,"time":28.7333333333333,"utc":"2026-12-21T14:18:33"}
+{"event":"A","keycode":65,"monotonic_usec":32688770,"pressed":false,"tick":1729,"time":28.8166666666667,"utc":"2026-12-21T14:18:33"}
+{"event":"W","keycode":87,"monotonic_usec":32814452,"pressed":true,"tick":1737,"time":28.95,"utc":"2026-12-21T14:18:33"}
+{"event":"W","keycode":87,"monotonic_usec":33476170,"pressed":false,"tick":1776,"time":29.6,"utc":"2026-12-21T14:18:34"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":33476230,"pressed":true,"tick":1776,"time":29.6,"utc":"2026-12-21T14:18:34"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":33513091,"pressed":false,"tick":1778,"time":29.6333333333333,"utc":"2026-12-21T14:18:34"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":33987697,"pressed":true,"tick":1807,"time":30.1166666666667,"utc":"2026-12-21T14:18:34"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":34023763,"pressed":false,"tick":1809,"time":30.15,"utc":"2026-12-21T14:18:34"}
+{"event":"W","keycode":87,"monotonic_usec":34239728,"pressed":true,"tick":1823,"time":30.3833333333333,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":34239797,"pressed":true,"tick":1823,"time":30.3833333333333,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":34276232,"pressed":false,"tick":1824,"time":30.4,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":34428387,"pressed":true,"tick":1834,"time":30.5666666666667,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":34464909,"pressed":false,"tick":1836,"time":30.6,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":34654132,"pressed":true,"tick":1847,"time":30.7833333333333,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":34654175,"pressed":false,"tick":1847,"time":30.7833333333333,"utc":"2026-12-21T14:18:35"}
+{"event":"W","keycode":87,"monotonic_usec":34779738,"pressed":false,"tick":1855,"time":30.9166666666667,"utc":"2026-12-21T14:18:35"}
+{"event":"D","keycode":68,"monotonic_usec":34779775,"pressed":true,"tick":1855,"time":30.9166666666667,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":34841834,"pressed":true,"tick":1858,"time":30.9666666666667,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":34841871,"pressed":false,"tick":1858,"time":30.9666666666667,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35024344,"pressed":true,"tick":1869,"time":31.15,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35049647,"pressed":false,"tick":1871,"time":31.1833333333333,"utc":"2026-12-21T14:18:35"}
+{"event":"S","keycode":83,"monotonic_usec":35110354,"pressed":true,"tick":1875,"time":31.25,"utc":"2026-12-21T14:18:35"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35206205,"pressed":true,"tick":1880,"time":31.3333333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35232039,"pressed":false,"tick":1882,"time":31.3666666666667,"utc":"2026-12-21T14:18:36"}
+{"event":"S","keycode":83,"monotonic_usec":35292854,"pressed":false,"tick":1886,"time":31.4333333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35415434,"pressed":true,"tick":1893,"time":31.55,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35451366,"pressed":false,"tick":1895,"time":31.5833333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"S","keycode":83,"monotonic_usec":35477581,"pressed":true,"tick":1897,"time":31.6166666666667,"utc":"2026-12-21T14:18:36"}
+{"event":"D","keycode":68,"monotonic_usec":35602634,"pressed":false,"tick":1904,"time":31.7333333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"S","keycode":83,"monotonic_usec":35602696,"pressed":false,"tick":1904,"time":31.7333333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35602718,"pressed":true,"tick":1904,"time":31.7333333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35639386,"pressed":false,"tick":1906,"time":31.7666666666667,"utc":"2026-12-21T14:18:36"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":35639420,"pressed":true,"tick":1906,"time":31.7666666666667,"utc":"2026-12-21T14:18:36"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":35639440,"pressed":false,"tick":1906,"time":31.7666666666667,"utc":"2026-12-21T14:18:36"}
+{"event":"D","keycode":68,"monotonic_usec":35763081,"pressed":true,"tick":1913,"time":31.8833333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35763116,"pressed":true,"tick":1913,"time":31.8833333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35790004,"pressed":false,"tick":1915,"time":31.9166666666667,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35955449,"pressed":true,"tick":1925,"time":32.0833333333333,"utc":"2026-12-21T14:18:36"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":35981931,"pressed":false,"tick":1926,"time":32.1,"utc":"2026-12-21T14:18:36"}
+{"event":"F12","keycode":4194343,"monotonic_usec":36081771,"pressed":true,"tick":1932,"time":32.2,"utc":"2026-12-21T14:18:36"}
+{"event":"F12","keycode":4194343,"monotonic_usec":36161615,"pressed":false,"tick":1934,"time":32.2333333333333,"utc":"2026-12-21T14:18:37"}
+{"event":"D","keycode":68,"monotonic_usec":36161647,"pressed":false,"tick":1934,"time":32.2333333333333,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36161665,"pressed":true,"tick":1934,"time":32.2333333333333,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36199864,"pressed":false,"tick":1939,"time":32.3166666666667,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36351944,"pressed":true,"tick":1949,"time":32.4833333333333,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36388730,"pressed":false,"tick":1951,"time":32.5166666666667,"utc":"2026-12-21T14:18:37"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":36388762,"pressed":true,"tick":1951,"time":32.5166666666667,"utc":"2026-12-21T14:18:37"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":36414928,"pressed":false,"tick":1953,"time":32.55,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36514493,"pressed":true,"tick":1959,"time":32.65,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36541139,"pressed":false,"tick":1961,"time":32.6833333333333,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36705518,"pressed":true,"tick":1970,"time":32.8333333333333,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36732110,"pressed":false,"tick":1972,"time":32.8666666666667,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36895292,"pressed":true,"tick":1982,"time":33.0333333333333,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":36921795,"pressed":false,"tick":1984,"time":33.0666666666667,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":37084817,"pressed":true,"tick":1993,"time":33.2166666666667,"utc":"2026-12-21T14:18:37"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":37111228,"pressed":false,"tick":1995,"time":33.25,"utc":"2026-12-21T14:18:37"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":37111295,"pressed":true,"tick":1995,"time":33.25,"utc":"2026-12-21T14:18:37"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":37148705,"pressed":false,"tick":1997,"time":33.2833333333333,"utc":"2026-12-21T14:18:38"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":37274229,"pressed":true,"tick":2004,"time":33.4,"utc":"2026-12-21T14:18:38"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":37274269,"pressed":false,"tick":2004,"time":33.4,"utc":"2026-12-21T14:18:38"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":37462545,"pressed":true,"tick":2016,"time":33.6,"utc":"2026-12-21T14:18:38"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":37462580,"pressed":false,"tick":2016,"time":33.6,"utc":"2026-12-21T14:18:38"}
+{"event":"W","keycode":87,"monotonic_usec":37523054,"pressed":true,"tick":2019,"time":33.65,"utc":"2026-12-21T14:18:38"}
+{"event":"D","keycode":68,"monotonic_usec":39153639,"pressed":true,"tick":2117,"time":35.2833333333333,"utc":"2026-12-21T14:18:40"}
+{"event":"D","keycode":68,"monotonic_usec":39261372,"pressed":false,"tick":2124,"time":35.4,"utc":"2026-12-21T14:18:40"}
+{"event":"D","keycode":68,"monotonic_usec":39367490,"pressed":true,"tick":2130,"time":35.5,"utc":"2026-12-21T14:18:40"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":40995188,"pressed":true,"tick":2227,"time":37.1166666666667,"utc":"2026-12-21T14:18:41"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":40995223,"pressed":false,"tick":2227,"time":37.1166666666667,"utc":"2026-12-21T14:18:41"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41159486,"pressed":true,"tick":2237,"time":37.2833333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41215762,"pressed":false,"tick":2240,"time":37.3333333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41378108,"pressed":true,"tick":2250,"time":37.5,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41378150,"pressed":false,"tick":2250,"time":37.5,"utc":"2026-12-21T14:18:42"}
+{"event":"W","keycode":87,"monotonic_usec":41432749,"pressed":false,"tick":2254,"time":37.5666666666667,"utc":"2026-12-21T14:18:42"}
+{"event":"D","keycode":68,"monotonic_usec":41432786,"pressed":false,"tick":2254,"time":37.5666666666667,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41563834,"pressed":true,"tick":2262,"time":37.7,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41596775,"pressed":false,"tick":2264,"time":37.7333333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"F","keycode":70,"monotonic_usec":41596808,"pressed":true,"tick":2264,"time":37.7333333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"F","keycode":70,"monotonic_usec":41596832,"pressed":false,"tick":2264,"time":37.7333333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"W","keycode":87,"monotonic_usec":41652276,"pressed":true,"tick":2267,"time":37.7833333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"D","keycode":68,"monotonic_usec":41652311,"pressed":true,"tick":2267,"time":37.7833333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41708672,"pressed":true,"tick":2270,"time":37.8333333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41731286,"pressed":false,"tick":2272,"time":37.8666666666667,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41896573,"pressed":true,"tick":2282,"time":38.0333333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":41929506,"pressed":false,"tick":2284,"time":38.0666666666667,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42096211,"pressed":true,"tick":2294,"time":38.2333333333333,"utc":"2026-12-21T14:18:42"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42118945,"pressed":false,"tick":2295,"time":38.25,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42286825,"pressed":true,"tick":2305,"time":38.4166666666667,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42319722,"pressed":false,"tick":2307,"time":38.45,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42490536,"pressed":true,"tick":2317,"time":38.6166666666667,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42514328,"pressed":false,"tick":2319,"time":38.65,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42685559,"pressed":true,"tick":2329,"time":38.8166666666667,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42719447,"pressed":false,"tick":2331,"time":38.85,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42888243,"pressed":true,"tick":2341,"time":39.0166666666667,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":42888286,"pressed":false,"tick":2341,"time":39.0166666666667,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43055245,"pressed":true,"tick":2351,"time":39.1833333333333,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43077918,"pressed":false,"tick":2353,"time":39.2166666666667,"utc":"2026-12-21T14:18:43"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43272728,"pressed":true,"tick":2364,"time":39.4,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43272764,"pressed":false,"tick":2364,"time":39.4,"utc":"2026-12-21T14:18:44"}
+{"event":"W","keycode":87,"monotonic_usec":43326840,"pressed":false,"tick":2368,"time":39.4666666666667,"utc":"2026-12-21T14:18:44"}
+{"event":"W","keycode":87,"monotonic_usec":43435142,"pressed":true,"tick":2374,"time":39.5666666666667,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43435184,"pressed":true,"tick":2374,"time":39.5666666666667,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43488535,"pressed":false,"tick":2377,"time":39.6166666666667,"utc":"2026-12-21T14:18:44"}
+{"event":"W","keycode":87,"monotonic_usec":43542836,"pressed":false,"tick":2381,"time":39.6833333333333,"utc":"2026-12-21T14:18:44"}
+{"event":"D","keycode":68,"monotonic_usec":43542870,"pressed":false,"tick":2381,"time":39.6833333333333,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43649067,"pressed":true,"tick":2387,"time":39.7833333333333,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43671566,"pressed":false,"tick":2389,"time":39.8166666666667,"utc":"2026-12-21T14:18:44"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":43671632,"pressed":true,"tick":2389,"time":39.8166666666667,"utc":"2026-12-21T14:18:44"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":43703381,"pressed":false,"tick":2390,"time":39.8333333333333,"utc":"2026-12-21T14:18:44"}
+{"event":"D","keycode":68,"monotonic_usec":43756735,"pressed":true,"tick":2394,"time":39.9,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43813578,"pressed":true,"tick":2397,"time":39.95,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43836192,"pressed":false,"tick":2399,"time":39.9833333333333,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":43998671,"pressed":true,"tick":2408,"time":40.1333333333333,"utc":"2026-12-21T14:18:44"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44030770,"pressed":false,"tick":2410,"time":40.1666666666667,"utc":"2026-12-21T14:18:44"}
+{"event":"W","keycode":87,"monotonic_usec":44084916,"pressed":true,"tick":2413,"time":40.2166666666667,"utc":"2026-12-21T14:18:44"}
+{"event":"F12","keycode":4194343,"monotonic_usec":44139026,"pressed":true,"tick":2416,"time":40.2666666666667,"utc":"2026-12-21T14:18:45"}
+{"event":"F12","keycode":4194343,"monotonic_usec":44207757,"pressed":false,"tick":2418,"time":40.3,"utc":"2026-12-21T14:18:45"}
+{"event":"W","keycode":87,"monotonic_usec":44207788,"pressed":false,"tick":2418,"time":40.3,"utc":"2026-12-21T14:18:45"}
+{"event":"D","keycode":68,"monotonic_usec":44207806,"pressed":false,"tick":2418,"time":40.3,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44207821,"pressed":true,"tick":2418,"time":40.3,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44240267,"pressed":false,"tick":2421,"time":40.35,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44401332,"pressed":true,"tick":2432,"time":40.5333333333333,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44423553,"pressed":false,"tick":2434,"time":40.5666666666667,"utc":"2026-12-21T14:18:45"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":44423616,"pressed":true,"tick":2434,"time":40.5666666666667,"utc":"2026-12-21T14:18:45"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":44455460,"pressed":false,"tick":2435,"time":40.5833333333333,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44563543,"pressed":true,"tick":2442,"time":40.7,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44585187,"pressed":false,"tick":2444,"time":40.7333333333333,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44747242,"pressed":true,"tick":2453,"time":40.8833333333333,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44778902,"pressed":false,"tick":2455,"time":40.9166666666667,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44943918,"pressed":true,"tick":2465,"time":41.0833333333333,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":44966551,"pressed":false,"tick":2466,"time":41.1,"utc":"2026-12-21T14:18:45"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45130722,"pressed":true,"tick":2476,"time":41.2666666666667,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45163810,"pressed":false,"tick":2478,"time":41.3,"utc":"2026-12-21T14:18:46"}
+{"event":"Q","keycode":81,"monotonic_usec":45163840,"pressed":true,"tick":2478,"time":41.3,"utc":"2026-12-21T14:18:46"}
+{"event":"Q","keycode":81,"monotonic_usec":45185945,"pressed":false,"tick":2479,"time":41.3166666666667,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45295066,"pressed":true,"tick":2486,"time":41.4333333333333,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45327447,"pressed":false,"tick":2487,"time":41.45,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45491652,"pressed":true,"tick":2497,"time":41.6166666666667,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45514577,"pressed":false,"tick":2499,"time":41.65,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45677657,"pressed":true,"tick":2509,"time":41.8166666666667,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45711104,"pressed":false,"tick":2510,"time":41.8333333333333,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45876619,"pressed":true,"tick":2520,"time":42.0,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":45898779,"pressed":false,"tick":2522,"time":42.0333333333333,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46064319,"pressed":true,"tick":2532,"time":42.2,"utc":"2026-12-21T14:18:46"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46096606,"pressed":false,"tick":2533,"time":42.2166666666667,"utc":"2026-12-21T14:18:46"}
+{"event":"D","keycode":68,"monotonic_usec":46263124,"pressed":true,"tick":2543,"time":42.3833333333333,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46263166,"pressed":true,"tick":2543,"time":42.3833333333333,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46285687,"pressed":false,"tick":2545,"time":42.4166666666667,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46449072,"pressed":true,"tick":2555,"time":42.5833333333333,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46481607,"pressed":false,"tick":2556,"time":42.6,"utc":"2026-12-21T14:18:47"}
+{"event":"D","keycode":68,"monotonic_usec":46536299,"pressed":false,"tick":2560,"time":42.6666666666667,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46641819,"pressed":true,"tick":2566,"time":42.7666666666667,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46663015,"pressed":false,"tick":2568,"time":42.8,"utc":"2026-12-21T14:18:47"}
+{"event":"C","keycode":67,"monotonic_usec":46663079,"pressed":true,"tick":2568,"time":42.8,"utc":"2026-12-21T14:18:47"}
+{"event":"C","keycode":67,"monotonic_usec":46694755,"pressed":false,"tick":2569,"time":42.8166666666667,"utc":"2026-12-21T14:18:47"}
+{"event":"A","keycode":65,"monotonic_usec":46746721,"pressed":true,"tick":2573,"time":42.8833333333333,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46798952,"pressed":true,"tick":2576,"time":42.9333333333333,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":46851389,"pressed":false,"tick":2579,"time":42.9833333333333,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47008364,"pressed":true,"tick":2589,"time":43.15,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47030196,"pressed":false,"tick":2591,"time":43.1833333333333,"utc":"2026-12-21T14:18:47"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47187546,"pressed":true,"tick":2600,"time":43.3333333333333,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47218722,"pressed":false,"tick":2601,"time":43.35,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47377004,"pressed":true,"tick":2611,"time":43.5166666666667,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47430079,"pressed":false,"tick":2614,"time":43.5666666666667,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47588087,"pressed":true,"tick":2623,"time":43.7166666666667,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47609445,"pressed":false,"tick":2625,"time":43.75,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47768859,"pressed":true,"tick":2634,"time":43.9,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47800746,"pressed":false,"tick":2636,"time":43.9333333333333,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47961725,"pressed":true,"tick":2645,"time":44.0833333333333,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":47983797,"pressed":false,"tick":2647,"time":44.1166666666667,"utc":"2026-12-21T14:18:48"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48144345,"pressed":true,"tick":2656,"time":44.2666666666667,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48176383,"pressed":false,"tick":2658,"time":44.3,"utc":"2026-12-21T14:18:49"}
+{"event":"A","keycode":65,"monotonic_usec":48229068,"pressed":false,"tick":2661,"time":44.35,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48335246,"pressed":true,"tick":2668,"time":44.4666666666667,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48388893,"pressed":false,"tick":2671,"time":44.5166666666667,"utc":"2026-12-21T14:18:49"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":48388929,"pressed":true,"tick":2671,"time":44.5166666666667,"utc":"2026-12-21T14:18:49"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":48388948,"pressed":false,"tick":2671,"time":44.5166666666667,"utc":"2026-12-21T14:18:49"}
+{"event":"A","keycode":65,"monotonic_usec":48497846,"pressed":true,"tick":2677,"time":44.6166666666667,"utc":"2026-12-21T14:18:49"}
+{"event":"S","keycode":83,"monotonic_usec":48497891,"pressed":true,"tick":2677,"time":44.6166666666667,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48497924,"pressed":true,"tick":2677,"time":44.6166666666667,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48551368,"pressed":false,"tick":2681,"time":44.6833333333333,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48716469,"pressed":true,"tick":2690,"time":44.8333333333333,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48716506,"pressed":false,"tick":2690,"time":44.8333333333333,"utc":"2026-12-21T14:18:49"}
+{"event":"A","keycode":65,"monotonic_usec":48826422,"pressed":false,"tick":2697,"time":44.95,"utc":"2026-12-21T14:18:49"}
+{"event":"S","keycode":83,"monotonic_usec":48826453,"pressed":false,"tick":2697,"time":44.95,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48883145,"pressed":true,"tick":2700,"time":45.0,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":48906476,"pressed":false,"tick":2702,"time":45.0333333333333,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49076854,"pressed":true,"tick":2712,"time":45.2,"utc":"2026-12-21T14:18:49"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49110337,"pressed":false,"tick":2714,"time":45.2333333333333,"utc":"2026-12-21T14:18:49"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":49110373,"pressed":true,"tick":2714,"time":45.2333333333333,"utc":"2026-12-21T14:18:49"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":49134193,"pressed":false,"tick":2716,"time":45.2666666666667,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49250417,"pressed":true,"tick":2723,"time":45.3833333333333,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49285246,"pressed":false,"tick":2724,"time":45.4,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49459080,"pressed":true,"tick":2735,"time":45.5833333333333,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49459130,"pressed":false,"tick":2735,"time":45.5833333333333,"utc":"2026-12-21T14:18:50"}
+{"event":"S","keycode":83,"monotonic_usec":49516883,"pressed":true,"tick":2738,"time":45.6333333333333,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49630968,"pressed":true,"tick":2745,"time":45.75,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49654701,"pressed":false,"tick":2747,"time":45.7833333333333,"utc":"2026-12-21T14:18:50"}
+{"event":"Space","keycode":32,"monotonic_usec":49654765,"pressed":true,"tick":2747,"time":45.7833333333333,"utc":"2026-12-21T14:18:50"}
+{"event":"Space","keycode":32,"monotonic_usec":49689344,"pressed":false,"tick":2749,"time":45.8166666666667,"utc":"2026-12-21T14:18:50"}
+{"event":"S","keycode":83,"monotonic_usec":49747377,"pressed":false,"tick":2752,"time":45.8666666666667,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49805906,"pressed":true,"tick":2756,"time":45.9333333333333,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49830312,"pressed":false,"tick":2758,"time":45.9666666666667,"utc":"2026-12-21T14:18:50"}
+{"event":"W","keycode":87,"monotonic_usec":49889110,"pressed":true,"tick":2761,"time":46.0166666666667,"utc":"2026-12-21T14:18:50"}
+{"event":"A","keycode":65,"monotonic_usec":49889184,"pressed":true,"tick":2761,"time":46.0166666666667,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":49980290,"pressed":true,"tick":2766,"time":46.1,"utc":"2026-12-21T14:18:50"}
+{"event":"Tab","keycode":4194306,"monotonic_usec":50004723,"pressed":false,"tick":2768,"time":46.1333333333333,"utc":"2026-12-21T14:18:50"}
+{"event":"A","keycode":65,"monotonic_usec":50118615,"pressed":false,"tick":2775,"time":46.25,"utc":"2026-12-21T14:18:51"}
+{"event":"W","keycode":87,"monotonic_usec":50564701,"pressed":false,"tick":2803,"time":46.7166666666667,"utc":"2026-12-21T14:18:51"}
+{"event":"F12","keycode":4194343,"monotonic_usec":52193378,"pressed":true,"tick":2900,"time":48.3333333333333,"utc":"2026-12-21T14:18:53"}
+{"event":"F12","keycode":4194343,"monotonic_usec":52260790,"pressed":false,"tick":2901,"time":48.35,"utc":"2026-12-21T14:18:53"}
+{"event":"A","keycode":65,"monotonic_usec":53705169,"pressed":true,"tick":2990,"time":49.8333333333333,"utc":"2026-12-21T14:18:54"}
+{"event":"Space","keycode":32,"monotonic_usec":53705208,"pressed":true,"tick":2990,"time":49.8333333333333,"utc":"2026-12-21T14:18:54"}
+{"event":"Space","keycode":32,"monotonic_usec":53729485,"pressed":false,"tick":2992,"time":49.8666666666667,"utc":"2026-12-21T14:18:54"}
+{"event":"A","keycode":65,"monotonic_usec":53787725,"pressed":false,"tick":2996,"time":49.9333333333333,"utc":"2026-12-21T14:18:54"}
+{"event":"W","keycode":87,"monotonic_usec":53901326,"pressed":true,"tick":3003,"time":50.05,"utc":"2026-12-21T14:18:54"}
+{"event":"W","keycode":87,"monotonic_usec":54623866,"pressed":false,"tick":3045,"time":50.75,"utc":"2026-12-21T14:18:55"}
+{"event":"A","keycode":65,"monotonic_usec":56337182,"pressed":true,"tick":3148,"time":52.4666666666667,"utc":"2026-12-21T14:18:57"}
+{"event":"Space","keycode":32,"monotonic_usec":56337254,"pressed":true,"tick":3148,"time":52.4666666666667,"utc":"2026-12-21T14:18:57"}
+{"event":"Space","keycode":32,"monotonic_usec":56373013,"pressed":false,"tick":3150,"time":52.5,"utc":"2026-12-21T14:18:57"}
+{"event":"A","keycode":65,"monotonic_usec":56492426,"pressed":false,"tick":3157,"time":52.6166666666667,"utc":"2026-12-21T14:18:57"}
+{"event":"W","keycode":87,"monotonic_usec":56492456,"pressed":true,"tick":3157,"time":52.6166666666667,"utc":"2026-12-21T14:18:57"}
+{"event":"W","keycode":87,"monotonic_usec":57321129,"pressed":false,"tick":3207,"time":53.45,"utc":"2026-12-21T14:18:58"}
+{"event":"A","keycode":65,"monotonic_usec":59255429,"pressed":true,"tick":3323,"time":55.3833333333333,"utc":"2026-12-21T14:19:00"}
+{"event":"Space","keycode":32,"monotonic_usec":59255500,"pressed":true,"tick":3323,"time":55.3833333333333,"utc":"2026-12-21T14:19:00"}
+{"event":"Space","keycode":32,"monotonic_usec":59292732,"pressed":false,"tick":3325,"time":55.4166666666667,"utc":"2026-12-21T14:19:00"}
+{"event":"A","keycode":65,"monotonic_usec":59422948,"pressed":false,"tick":3333,"time":55.55,"utc":"2026-12-21T14:19:00"}
+{"event":"W","keycode":87,"monotonic_usec":59517359,"pressed":true,"tick":3339,"time":55.65,"utc":"2026-12-21T14:19:00"}
+{"event":"W","keycode":87,"monotonic_usec":60200223,"pressed":false,"tick":3379,"time":56.3166666666667,"utc":"2026-12-21T14:19:01"}
+{"event":"F12","keycode":4194343,"monotonic_usec":60227751,"pressed":true,"tick":3381,"time":56.35,"utc":"2026-12-21T14:19:01"}
+{"event":"F12","keycode":4194343,"monotonic_usec":60299367,"pressed":false,"tick":3383,"time":56.3833333333333,"utc":"2026-12-21T14:19:01"}
+{"event":"F","keycode":70,"monotonic_usec":61311010,"pressed":true,"tick":3447,"time":57.45,"utc":"2026-12-21T14:19:02"}
+{"event":"F","keycode":70,"monotonic_usec":61348536,"pressed":false,"tick":3449,"time":57.4833333333333,"utc":"2026-12-21T14:19:02"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":62848092,"pressed":true,"tick":3539,"time":58.9833333333333,"utc":"2026-12-21T14:19:03"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":62885241,"pressed":false,"tick":3541,"time":59.0166666666667,"utc":"2026-12-21T14:19:03"}
+{"event":"Q","keycode":81,"monotonic_usec":63428646,"pressed":true,"tick":3573,"time":59.55,"utc":"2026-12-21T14:19:04"}
+{"event":"Q","keycode":81,"monotonic_usec":63464776,"pressed":false,"tick":3575,"time":59.5833333333333,"utc":"2026-12-21T14:19:04"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":64349429,"pressed":true,"tick":3629,"time":60.4833333333333,"utc":"2026-12-21T14:19:05"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":64376121,"pressed":false,"tick":3631,"time":60.5166666666667,"utc":"2026-12-21T14:19:05"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":64989921,"pressed":true,"tick":3667,"time":61.1166666666667,"utc":"2026-12-21T14:19:05"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":65016504,"pressed":false,"tick":3669,"time":61.15,"utc":"2026-12-21T14:19:05"}
+{"event":"A","keycode":65,"monotonic_usec":65246027,"pressed":true,"tick":3682,"time":61.3666666666667,"utc":"2026-12-21T14:19:06"}
+{"event":"S","keycode":83,"monotonic_usec":65246064,"pressed":true,"tick":3682,"time":61.3666666666667,"utc":"2026-12-21T14:19:06"}
+{"event":"S","keycode":83,"monotonic_usec":65946082,"pressed":false,"tick":3725,"time":62.0833333333333,"utc":"2026-12-21T14:19:06"}
+{"event":"S","keycode":83,"monotonic_usec":66068476,"pressed":true,"tick":3732,"time":62.2,"utc":"2026-12-21T14:19:06"}
+{"event":"S","keycode":83,"monotonic_usec":66224695,"pressed":false,"tick":3741,"time":62.35,"utc":"2026-12-21T14:19:07"}
+{"event":"S","keycode":83,"monotonic_usec":66345568,"pressed":true,"tick":3748,"time":62.4666666666667,"utc":"2026-12-21T14:19:07"}
+{"event":"S","keycode":83,"monotonic_usec":66467832,"pressed":false,"tick":3755,"time":62.5833333333333,"utc":"2026-12-21T14:19:07"}
+{"event":"S","keycode":83,"monotonic_usec":66553447,"pressed":true,"tick":3761,"time":62.6833333333333,"utc":"2026-12-21T14:19:07"}
+{"event":"S","keycode":83,"monotonic_usec":66679536,"pressed":false,"tick":3768,"time":62.8,"utc":"2026-12-21T14:19:07"}
+{"event":"S","keycode":83,"monotonic_usec":66837878,"pressed":true,"tick":3777,"time":62.95,"utc":"2026-12-21T14:19:07"}
+{"event":"S","keycode":83,"monotonic_usec":66961919,"pressed":false,"tick":3785,"time":63.0833333333333,"utc":"2026-12-21T14:19:07"}
+{"event":"S","keycode":83,"monotonic_usec":67049040,"pressed":true,"tick":3790,"time":63.1666666666667,"utc":"2026-12-21T14:19:07"}
+{"event":"S","keycode":83,"monotonic_usec":67173284,"pressed":false,"tick":3798,"time":63.3,"utc":"2026-12-21T14:19:08"}
+{"event":"S","keycode":83,"monotonic_usec":67330552,"pressed":true,"tick":3807,"time":63.45,"utc":"2026-12-21T14:19:08"}
+{"event":"S","keycode":83,"monotonic_usec":67450091,"pressed":false,"tick":3814,"time":63.5666666666667,"utc":"2026-12-21T14:19:08"}
+{"event":"A","keycode":65,"monotonic_usec":67571370,"pressed":false,"tick":3822,"time":63.7,"utc":"2026-12-21T14:19:08"}
+{"event":"G","keycode":71,"monotonic_usec":67571403,"pressed":true,"tick":3822,"time":63.7,"utc":"2026-12-21T14:19:08"}
+{"event":"G","keycode":71,"monotonic_usec":67643671,"pressed":false,"tick":3823,"time":63.7166666666667,"utc":"2026-12-21T14:19:08"}
+{"event":"F12","keycode":4194343,"monotonic_usec":67706421,"pressed":true,"tick":3823,"time":63.7166666666667,"utc":"2026-12-21T14:19:08"}
+{"event":"F12","keycode":4194343,"monotonic_usec":67776536,"pressed":false,"tick":3823,"time":63.7166666666667,"utc":"2026-12-21T14:19:08"}

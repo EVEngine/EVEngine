@@ -1,0 +1,20 @@
+[
+  "codex",
+  "exec",
+  "--ephemeral",
+  "--ignore-user-config",
+  "--skip-git-repo-check",
+  "--approve-for-me",
+  "--model",
+  "gpt-6.1-sol",
+  "-c",
+  "model_reasoning_effort=\"low\"",
+  "-c",
+  "mcp_servers.godot={command = \"node\", args = [\"/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-pilot/tools/godot-mcp/build/index.js\"], env = {\"GODOT_PATH\" = \"/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-pilot/tools/godot/Godot_v4.8-stable_linux.x86_64\"}, required = true, startup_timeout_sec = 60, tool_timeout_sec = 60, env_vars = [\"DISPLAY\", \"XAUTHORITY\", \"SDL_VIDEODRIVER\", \"VK_ICD_FILENAMES\", \"ALSOFT_DRIVERS\", \"LIBGL_ALWAYS_SOFTWARE\", \"XDG_RUNTIME_DIR\"]}",
+  "-C",
+  "/tmp/evengine-tetris-20261221/godot",
+  "--json",
+  "-o",
+  "/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-tetris/runs/godot/final.md",
+  "-"
+]

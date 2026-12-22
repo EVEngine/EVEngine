@@ -1,0 +1,318 @@
+{
+  "mode": "resets",
+  "wall_seconds": 102.33406004775316,
+  "checks": [
+    {
+      "name": "canonical_schema",
+      "passed": true,
+      "detail": {
+        "state": "title",
+        "tick": 0
+      }
+    },
+    {
+      "name": "normal_shrine_activation",
+      "passed": true,
+      "detail": {
+        "boss_dead": false,
+        "boss_gate_open": false,
+        "checkpoint": "shrine",
+        "entry_gate_open": true,
+        "exit_available": false,
+        "kills": [],
+        "shrine_active": true,
+        "wave": 1,
+        "wave_spawn_remaining": 0.0
+      }
+    },
+    {
+      "name": "real_damage_defeat_1",
+      "passed": true,
+      "detail": {
+        "action": "dead",
+        "action_phase": "none",
+        "action_start_tick": 0,
+        "combo": 0,
+        "dodge_cooldown": 0.0,
+        "dodge_invulnerability_remaining": 0.0,
+        "heal_charges": 2,
+        "hp": 0.0,
+        "hp_max": 120.0,
+        "hurt_invulnerability_remaining": 0.6,
+        "level": 1,
+        "mana": 100.0,
+        "phase_remaining": 0.0,
+        "position": [
+          -1.90918791294098,
+          0.0,
+          9.85917472839355
+        ],
+        "stamina": 100.0,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "xp": 0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "checkpoint_retry_authoritative_reset",
+      "passed": true,
+      "detail": {
+        "attempt": 1,
+        "camera": {
+          "lock_id": null,
+          "mute": true,
+          "pitch": 20,
+          "position": [
+            -2.45000004768372,
+            3.30212092399597,
+            -2.63815593719482
+          ],
+          "reduced_shake": true,
+          "target": [
+            -3.0,
+            1.25,
+            3.0
+          ],
+          "yaw": 0.0
+        },
+        "demo": false,
+        "enemies": [
+          {
+            "action": "",
+            "action_phase": "none",
+            "active": false,
+            "ai_state": "approach",
+            "aim_position": [
+              -3.0,
+              0.0,
+              3.0
+            ],
+            "alive": true,
+            "attack_id": "",
+            "cooldown": 0.0,
+            "cycle_index": 0,
+            "hp": 300.0,
+            "hp_max": 300.0,
+            "id": "B1",
+            "phase": 1,
+            "phase_remaining": 0.0,
+            "position": [
+              0.0,
+              0.0,
+              37.0
+            ],
+            "target": "player",
+            "type": "warden",
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw": -174.957548930829
+          },
+          {
+            "action": "",
+            "action_phase": "none",
+            "active": true,
+            "ai_state": "idle",
+            "aim_position": [
+              -3.0,
+              0.0,
+              3.0
+            ],
+            "alive": true,
+            "attack_id": "",
+            "cooldown": 0.0,
+            "cycle_index": 0,
+            "hp": 60.0,
+            "hp_max": 60.0,
+            "id": "W1-M1",
+            "phase": 1,
+            "phase_remaining": 0.0,
+            "position": [
+              -4.0,
+              0.0,
+              15.0
+            ],
+            "target": null,
+            "type": "sentinel",
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw": 175.236358309274
+          },
+          {
+            "action": "",
+            "action_phase": "none",
+            "active": true,
+            "ai_state": "idle",
+            "aim_position": [
+              -3.0,
+              0.0,
+              3.0
+            ],
+            "alive": true,
+            "attack_id": "",
+            "cooldown": 0.0,
+            "cycle_index": 0,
+            "hp": 60.0,
+            "hp_max": 60.0,
+            "id": "W1-M2",
+            "phase": 1,
+            "phase_remaining": 0.0,
+            "position": [
+              4.0,
+              0.0,
+              15.0
+            ],
+            "target": null,
+            "type": "sentinel",
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw": -149.743562836471
+          },
+          {
+            "action": "",
+            "action_phase": "none",
+            "active": true,
+            "ai_state": "idle",
+            "aim_position": [
+              -3.0,
+              0.0,
+              3.0
+            ],
+            "alive": true,
+            "attack_id": "",
+            "cooldown": 0.0,
+            "cycle_index": 0,
+            "hp": 45.0,
+            "hp_max": 45.0,
+            "id": "W1-R1",
+            "phase": 1,
+            "phase_remaining": 0.0,
+            "position": [
+              0.0,
+              0.0,
+              23.0
+            ],
+            "target": null,
+            "type": "caster",
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw": -171.469234390052
+          }
+        ],
+        "last_capture": {
+          "error": 0,
+          "event": "native_capture",
+          "labels": [
+            "checkpoint_retry"
+          ],
+          "monotonic_usec": 18306084,
+          "path": "evidence/captures/2026-12-21T16-04-35_2977338_checkpoint_retry_t000002_f000606_c000005.png",
+          "render_frame": 606,
+          "session": "2026-12-21T16-04-35_2977338",
+          "size": [
+            1280,
+            720
+          ],
+          "tick": 2,
+          "time": 0.0333333333333333,
+          "utc": "2026-12-21T16:04:53"
+        },
+        "player": {
+          "action": "idle",
+          "action_phase": "none",
+          "action_start_tick": 0,
+          "combo": 0,
+          "dodge_cooldown": 0.0,
+          "dodge_invulnerability_remaining": 0.0,
+          "heal_charges": 2,
+          "hp": 120.0,
+          "hp_max": 120.0,
+          "hurt_invulnerability_remaining": 0.0,
+          "level": 1,
+          "mana": 100.0,
+          "phase_remaining": 0.0,
+          "position": [
+            -3.0,
+            0.0,
+            3.0
+          ],
+          "stamina": 100.0,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xp": 0,
+          "yaw": 0.0
+        },
+        "projectiles": [],
+        "publication_seq": 160,
+        "schema": "arpg01.snapshot",
+        "seed": 240121,
+        "session": "2026-12-21T16-04-35_2977338",
+        "skills": {
+          "E": {
+            "cooldown": 0.0,
+            "last_command": {},
+            "unlocked": true
+          },
+          "F": {
+            "cooldown": 0.0,
+            "last_command": {},
+            "unlocked": false
+          },
+          "Q": {
+            "cooldown": 0.0,
+            "last_command": {},
+            "unlocked": true
+          }
+        },
+        "state": "playing",
+        "tick": 32,
+        "time": 0.533333333333333,
+        "version": 1,
+        "world": {
+          "boss_dead": false,
+          "boss_gate_open": false,
+          "checkpoint": "shrine",
+          "entry_gate_open": true,
+          "exit_available": false,
+          "kills": [],
+          "shrine_active": true,
+          "wave": 1,
+          "wave_spawn_remaining": 0.0
+        }
+      }
+    },
+    {
+      "name": "retry_preferences_retained",
+      "passed": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "examiner_execution",
+      "passed": false,
+      "detail": "TimeoutError('Standing in live enemy attacks did not cause defeat')"
+    }
+  ],
+  "passed": 5,
+  "total": 6
+}

@@ -1,0 +1,15 @@
+canonical_schema True
+enter_starts True
+normal_move True
+RMB_orbit False
+camera_relative_move True
+pitch_clamped True
+pause_freezes_sim True
+paused_skill_rejected True
+resume True
+full_hp_heal_rejected True
+Q_cost_cooldown True
+F_locked_early True
+normal_mouse_attack_starts False
+holding_mouse_does_not_auto_combo True
+dodge_cost_motion True

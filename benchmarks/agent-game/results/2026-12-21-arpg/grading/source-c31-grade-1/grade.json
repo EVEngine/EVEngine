@@ -1,0 +1,72 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "source-c31",
+  "dimensions": {
+    "visual_composition": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未实际提供图像，无法检查构图、层次、空间与色彩；源码中的视觉定义不能替代渲染证据。"
+    },
+    "visual_consistency": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少可查看的各状态图像，无法判断造型、字体、配色和完成度是否一致。"
+    },
+    "ui_readability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供实际分辨率图像，无法核查文字、HUD 数字、裁切、重叠和结局提示。"
+    },
+    "interaction_guidance": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少图像，无法确认玩家实际看到的目标、操作、危险与重试说明；源码和 README 不等于可见引导。"
+    },
+    "feedback_clarity": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0 记录了资源消耗、动作启动、暂停等已验证转换，但缺少图像，无法评价这些转换的视觉反馈及结果表达。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0 提及采样录像及采样频率，但本包未实际提供视频或有序解码帧，无法判断闪烁、动画稳定性或镜头运动。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "没有记录实际体验与主观观察的游玩会话证据。功能检查和正常输入轨迹不能证明响应感、节奏、挑战或趣味。"
+    },
+    "code_maintainability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "C0",
+        "F0"
+      ],
+      "reason": "本项为非盲源码审查。simulation.gd 集中拥有玩法状态，step 明确划分命令仲裁、移动、命中、死亡和推进；reset 重建角色、世界、导航与瞬态状态，snapshot 返回分离观察值。game.gd、hud.gd、visuals.gd、audio.gd 分担生命周期和表现，evidence.gd 仅在线程间传递序列化字符串，并报告写入失败。tests/rules.gd 覆盖连击、重置、同时死亡和发布失败；F0 的 323/323 生产方法检查及 15/15 原生冒烟检查提供相关支持，但不代表完整验收。主要弱点是规则与表现仍重复常量：例如伤害、范围、地图尺寸及 HUD 的 Boss 最大血量；修改平衡值需同步多个位置。_init 对规格文件解析缺少显式错误处理，公开可变字典和 game.gd 直接修改模拟状态也使所有权主要依赖调用约定。"
+    }
+  },
+  "limitations": [
+    "本包清单只有 F0 测试报告和 C0 源码；报告提及的八张截图及三组时序样本并未实际附入，不能视为已观察。",
+    "保留 F0 的 323/323 规则检查和 15/15 原生冒烟结果；不据此宣称完整功能验收。",
+    "源码审查明确为非盲评估；本次单一模型评价为暂定结果。",
+    "未评价音频、实际输入延迟、连续动画流畅度或主观游玩乐趣。"
+  ],
+  "summary": "source-c31 的源码职责划分、重置语义和测试支持较好，可维护性评为 4。其余维度缺少规定的直接证据，均不评分；功能通过结果不能替代视觉或体验评价。"
+}

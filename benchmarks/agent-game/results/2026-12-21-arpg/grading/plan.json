@@ -1,0 +1,64 @@
+{
+  "schema": "evengine.agent-game.grading-plan",
+  "version": 1,
+  "recorded_utc": "2026-12-21T13:30:26.528119+00:00",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "max_parallel": 3,
+  "jobs": [
+    {
+      "case": "source-c31",
+      "replicate": 1
+    },
+    {
+      "case": "source-c31",
+      "replicate": 2
+    },
+    {
+      "case": "source-c31",
+      "replicate": 3
+    },
+    {
+      "case": "source-d08",
+      "replicate": 1
+    },
+    {
+      "case": "visual-c31",
+      "replicate": 3
+    },
+    {
+      "case": "source-d08",
+      "replicate": 2
+    },
+    {
+      "case": "visual-c31",
+      "replicate": 2
+    },
+    {
+      "case": "source-d08",
+      "replicate": 3
+    },
+    {
+      "case": "visual-d08",
+      "replicate": 2
+    },
+    {
+      "case": "visual-d08",
+      "replicate": 3
+    },
+    {
+      "case": "visual-c31",
+      "replicate": 1
+    },
+    {
+      "case": "visual-d08",
+      "replicate": 1
+    }
+  ],
+  "limitations": [
+    "Same model repeated, not human independent raters",
+    "Plan file recorded while first subject still implementing; acceptance and rubric unchanged",
+    "Visual footage may reveal identity; no engine name or cost in visual facts",
+    "No actual audio/play-feel evaluation"
+  ]
+}

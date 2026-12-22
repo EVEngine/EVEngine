@@ -1,0 +1,720 @@
+{
+  "schema": "arpg01.acceptance-coverage",
+  "version": 1,
+  "full_contract_accepted": false,
+  "meaning": "partial means executed subchecks passed but at least one required subitem lacks independent evidence. No full-group pass inferred from partial tests.",
+  "engines": {
+    "godot": [
+      {
+        "id": "A01",
+        "status": "partial",
+        "passed_rule_groups": {},
+        "remaining_or_qualification": "冷导入、标题启动及原生3D已检查；精确地图全量视觉/几何对应未验完，外墙内侧存在解释差异。"
+      },
+      {
+        "id": "A02",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A02": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则移动/资源断言及原生移动通过；原生所有方向/耗尽边界未穷尽。"
+      },
+      {
+        "id": "A03",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A03": {
+            "checks": 19,
+            "failures": 0
+          },
+          "A03_A09": {
+            "checks": 1,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则碰撞、滑动与绕行夹具通过；非所有生产场景的疾跑/闪避/寻路已录像覆盖。"
+      },
+      {
+        "id": "A04",
+        "status": "partial",
+        "passed_rule_groups": {},
+        "remaining_or_qualification": "右键原生输入和短采样镜头；缺完整近墙、目标死亡与所有遮挡路径覆盖。"
+      },
+      {
+        "id": "A05",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A05": {
+            "checks": 7,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "隔离锁定选择/循环规则通过；原生共同策略出现锁定失败循环，非所有解锁/LOS场景完成。"
+      },
+      {
+        "id": "A06",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A06_A09": {
+            "checks": 144,
+            "failures": 0
+          },
+          "A06_A09_A10_A11": {
+            "checks": 12,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "实际规则扇形/去重/时序通过，原生左键开始及长按不自动连发通过；全部视觉时序尚未验完。"
+      },
+      {
+        "id": "A07",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A07": {
+            "checks": 6,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则连击/仲裁边界通过；原生全部输入缓存边界未验完。"
+      },
+      {
+        "id": "A08",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A08": {
+            "checks": 7,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则无敌/资源/运动及原生闪避通过；全部视觉敌方有效段未独立验完。"
+      },
+      {
+        "id": "A09",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A03_A09": {
+            "checks": 1,
+            "failures": 0
+          },
+          "A06_A09": {
+            "checks": 144,
+            "failures": 0
+          },
+          "A06_A09_A10_A11": {
+            "checks": 12,
+            "failures": 0
+          },
+          "A09": {
+            "checks": 5,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "144个普攻/Q共同几何向量及技能断言通过；原生Q成本通过，全部预警视觉边界未验完。"
+      },
+      {
+        "id": "A10",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A06_A09_A10_A11": {
+            "checks": 12,
+            "failures": 0
+          },
+          "A10": {
+            "checks": 1,
+            "failures": 0
+          },
+          "A10_A14": {
+            "checks": 1,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "实际E规则和打断断言通过；完整原生每种受击/遮挡交互未验完。"
+      },
+      {
+        "id": "A11",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A06_A09_A10_A11": {
+            "checks": 12,
+            "failures": 0
+          },
+          "A11": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则锁定/解锁和伤害通过，原生早期F拒绝通过；共同实战未触发F。"
+      },
+      {
+        "id": "A12",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A12": {
+            "checks": 7,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则治疗上限/打断断言、原生满血拒绝通过；全部提交边界未原生逐项覆盖。"
+      },
+      {
+        "id": "A13",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A13": {
+            "checks": 3,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则资源/伤害仲裁断言通过；全部真实同tick命中情形未原生覆盖。"
+      },
+      {
+        "id": "A14",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A10_A14": {
+            "checks": 1,
+            "failures": 0
+          },
+          "A14": {
+            "checks": 3,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产守卫行为夹具和真实伤害可败北通过；每种可见阶段未逐帧验完。"
+      },
+      {
+        "id": "A15",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A15": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产术士夹具通过；原生所有近退/远接近/遮挡路径未逐项覆盖。"
+      },
+      {
+        "id": "A16",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A16": {
+            "checks": 2,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产扫掠/墙截断夹具通过；全部真实轨迹对应未验完。"
+      },
+      {
+        "id": "A17",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A17": {
+            "checks": 4,
+            "failures": 0
+          },
+          "A17_A23": {
+            "checks": 2,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "波次规则通过；共同实战与创建方胜利事件提供运行证据；全部刷怪延时边界未独立原生验完。"
+      },
+      {
+        "id": "A18",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A18": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "XP/升级规则通过；原生事件可观察；全部重复奖励场景未原生覆盖。"
+      },
+      {
+        "id": "A19",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A19": {
+            "checks": 15,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "Boss顺序/时序/冻结瞄准规则通过；提供真实Boss录像，未独立验完所有时序与LOS路径。"
+      },
+      {
+        "id": "A20",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A20": {
+            "checks": 6,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产砸地/冲锋几何夹具通过；实际预警轮廓与伤害面积未全量视觉校准。"
+      },
+      {
+        "id": "A21",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A21": {
+            "checks": 39,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "39个共同环带向量通过；提供原生二阶段录像，未全量校准可见环带和实际伤害边界。"
+      },
+      {
+        "id": "A22",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A22": {
+            "checks": 5,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "转阶段夹具通过，原生二阶段存在；所有完成当前动作/免伤时序未原生验完。"
+      },
+      {
+        "id": "A23",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A17_A23": {
+            "checks": 2,
+            "failures": 0
+          },
+          "A23": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则重置通过，真实败北后检查点重试通过；全部权威字段与长循环累积尚未穷尽。"
+      },
+      {
+        "id": "A24",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A24": {
+            "checks": 1,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产暂停断言、原生暂停/Q拒绝/恢复通过；弹飞行与波间等待等各阶段暂停未全部覆盖。"
+      },
+      {
+        "id": "A25",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A25": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产死亡/重置断言及真实两次败北、Backspace/Enter、偏好保留通过；所有可视粒子/长期对象未全量审计。"
+      },
+      {
+        "id": "A26",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A26": {
+            "checks": 3,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产同时死亡与出口结算断言通过；全部原生同时死亡边界未覆盖。"
+      },
+      {
+        "id": "A27",
+        "status": "fail",
+        "passed_rule_groups": {},
+        "remaining_or_qualification": "共同冻结策略仅一次，不按引擎修改策略或重试；创建方胜利证据另列，不能替代共同验收。 共同策略第一波败北，控制器反复锁定阻断其他决策；不证明游戏不可通关。"
+      },
+      {
+        "id": "A28",
+        "status": "partial",
+        "passed_rule_groups": {},
+        "remaining_or_qualification": "8图/3窗/HUD及音频PCM检查；没有实际听音和可听同步评价，M/V可见/听觉变化未全量验完。"
+      },
+      {
+        "id": "A29",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A29": {
+            "checks": 5,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "schema/只读及生产发布检查通过；状态是候选自报，全部事件与可见变化/断开场景未校准。"
+      },
+      {
+        "id": "A30",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A30": {
+            "checks": 1,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产规则固定步进一致性断言通过；未完成连续两次新进程同输入全流程一致性和长期对象累积测试。"
+      }
+    ],
+    "evengine": [
+      {
+        "id": "A01",
+        "status": "partial",
+        "passed_rule_groups": {},
+        "remaining_or_qualification": "冷导入、标题启动及原生3D已检查；精确地图全量视觉/几何对应未验完，外墙内侧存在解释差异。"
+      },
+      {
+        "id": "A02",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A02": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则移动/资源断言及原生移动通过；原生所有方向/耗尽边界未穷尽。"
+      },
+      {
+        "id": "A03",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A03": {
+            "checks": 19,
+            "failures": 0
+          },
+          "A03_A09": {
+            "checks": 1,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则碰撞、滑动与绕行夹具通过；非所有生产场景的疾跑/闪避/寻路已录像覆盖。"
+      },
+      {
+        "id": "A04",
+        "status": "fail",
+        "passed_rule_groups": {},
+        "remaining_or_qualification": "右键原生输入和短采样镜头；缺完整近墙、目标死亡与所有遮挡路径覆盖。 已确认实际右键不转镜头，中键诊断可转；未替换验收按键。"
+      },
+      {
+        "id": "A05",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A05": {
+            "checks": 7,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "隔离锁定选择/循环规则通过；原生共同策略出现锁定失败循环，非所有解锁/LOS场景完成。"
+      },
+      {
+        "id": "A06",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A06_A09_A10_A11": {
+            "checks": 12,
+            "failures": 0
+          },
+          "A06_A09": {
+            "checks": 144,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "实际规则扇形/去重/时序通过，原生左键开始及长按不自动连发通过；全部视觉时序尚未验完。"
+      },
+      {
+        "id": "A07",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A07": {
+            "checks": 6,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则连击/仲裁边界通过；原生全部输入缓存边界未验完。"
+      },
+      {
+        "id": "A08",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A08": {
+            "checks": 7,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则无敌/资源/运动及原生闪避通过；全部视觉敌方有效段未独立验完。"
+      },
+      {
+        "id": "A09",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A06_A09_A10_A11": {
+            "checks": 12,
+            "failures": 0
+          },
+          "A06_A09": {
+            "checks": 144,
+            "failures": 0
+          },
+          "A03_A09": {
+            "checks": 1,
+            "failures": 0
+          },
+          "A09": {
+            "checks": 5,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "144个普攻/Q共同几何向量及技能断言通过；原生Q成本通过，全部预警视觉边界未验完。"
+      },
+      {
+        "id": "A10",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A10_A14": {
+            "checks": 1,
+            "failures": 0
+          },
+          "A10": {
+            "checks": 1,
+            "failures": 0
+          },
+          "A06_A09_A10_A11": {
+            "checks": 12,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "实际E规则和打断断言通过；完整原生每种受击/遮挡交互未验完。"
+      },
+      {
+        "id": "A11",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A11": {
+            "checks": 4,
+            "failures": 0
+          },
+          "A06_A09_A10_A11": {
+            "checks": 12,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则锁定/解锁和伤害通过，原生早期F拒绝通过；共同实战未触发F。"
+      },
+      {
+        "id": "A12",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A12": {
+            "checks": 7,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则治疗上限/打断断言、原生满血拒绝通过；全部提交边界未原生逐项覆盖。"
+      },
+      {
+        "id": "A13",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A13": {
+            "checks": 3,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则资源/伤害仲裁断言通过；全部真实同tick命中情形未原生覆盖。"
+      },
+      {
+        "id": "A14",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A10_A14": {
+            "checks": 1,
+            "failures": 0
+          },
+          "A14": {
+            "checks": 3,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产守卫行为夹具和真实伤害可败北通过；每种可见阶段未逐帧验完。"
+      },
+      {
+        "id": "A15",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A15": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产术士夹具通过；原生所有近退/远接近/遮挡路径未逐项覆盖。"
+      },
+      {
+        "id": "A16",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A16": {
+            "checks": 2,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产扫掠/墙截断夹具通过；全部真实轨迹对应未验完。"
+      },
+      {
+        "id": "A17",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A17_A23": {
+            "checks": 2,
+            "failures": 0
+          },
+          "A17": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "波次规则通过；共同实战与创建方胜利事件提供运行证据；全部刷怪延时边界未独立原生验完。"
+      },
+      {
+        "id": "A18",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A18": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "XP/升级规则通过；原生事件可观察；全部重复奖励场景未原生覆盖。"
+      },
+      {
+        "id": "A19",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A19": {
+            "checks": 15,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "Boss顺序/时序/冻结瞄准规则通过；提供真实Boss录像，未独立验完所有时序与LOS路径。"
+      },
+      {
+        "id": "A20",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A20": {
+            "checks": 6,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产砸地/冲锋几何夹具通过；实际预警轮廓与伤害面积未全量视觉校准。"
+      },
+      {
+        "id": "A21",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A21": {
+            "checks": 39,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "39个共同环带向量通过；提供原生二阶段录像，未全量校准可见环带和实际伤害边界。"
+      },
+      {
+        "id": "A22",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A22": {
+            "checks": 5,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "转阶段夹具通过，原生二阶段存在；所有完成当前动作/免伤时序未原生验完。"
+      },
+      {
+        "id": "A23",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A23": {
+            "checks": 4,
+            "failures": 0
+          },
+          "A17_A23": {
+            "checks": 2,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "规则重置通过，真实败北后检查点重试通过；全部权威字段与长循环累积尚未穷尽。"
+      },
+      {
+        "id": "A24",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A24": {
+            "checks": 1,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产暂停断言、原生暂停/Q拒绝/恢复通过；弹飞行与波间等待等各阶段暂停未全部覆盖。"
+      },
+      {
+        "id": "A25",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A25": {
+            "checks": 4,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产死亡/重置断言及真实两次败北、Backspace/Enter、偏好保留通过；所有可视粒子/长期对象未全量审计。"
+      },
+      {
+        "id": "A26",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A26": {
+            "checks": 3,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产同时死亡与出口结算断言通过；全部原生同时死亡边界未覆盖。"
+      },
+      {
+        "id": "A27",
+        "status": "partial",
+        "passed_rule_groups": {},
+        "remaining_or_qualification": "共同冻结策略仅一次，不按引擎修改策略或重试；创建方胜利证据另列，不能替代共同验收。 已完成共同策略出口胜利，但本轨迹未释放F，因此不标完整通过。"
+      },
+      {
+        "id": "A28",
+        "status": "partial",
+        "passed_rule_groups": {},
+        "remaining_or_qualification": "8图/3窗/HUD及音频PCM检查；没有实际听音和可听同步评价，M/V可见/听觉变化未全量验完。"
+      },
+      {
+        "id": "A29",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A29": {
+            "checks": 2,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "schema/只读及生产发布检查通过；状态是候选自报，全部事件与可见变化/断开场景未校准。"
+      },
+      {
+        "id": "A30",
+        "status": "partial",
+        "passed_rule_groups": {
+          "A30": {
+            "checks": 1,
+            "failures": 0
+          }
+        },
+        "remaining_or_qualification": "生产规则固定步进一致性断言通过；未完成连续两次新进程同输入全流程一致性和长期对象累积测试。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-21T15:27:15.396378+00:00",
+  "note": "Before any independent live/rule executions: same 200ms physical key press for both engines to avoid down/up entirely between software-rendered frames. Frozen primary decision policy unchanged. Additional ordinary walk-into-pillar-then-away probes implement original A03 sliding requirement; no direct boundary placement or production edits.",
+  "sha256": {
+    "setup/audit_live.py": "6fd4d7ca9825381e62e2a2c13f4abb5865f2eecafd50125dc34fd71112b7d027",
+    "setup/independent_godot_rules.gd": "84b42c35398358a66a9beeb2f8a6517303ea435d231bc0d75195ab4e3bf5a32c",
+    "setup/policy.py": "63e0659ea4260e2b2667adca9f111b8d11de80355398270ff246b0c10e123256"
+  }
+}

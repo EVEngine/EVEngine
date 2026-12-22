@@ -1,0 +1,91 @@
+{
+  "schema": "evengine.agent-game.quality-packet",
+  "version": 3,
+  "case_id": "visual-a17",
+  "task": "Build a complete, polished, playable Tetris game from this empty project. This is paired benchmark TETRIS-01. Work autonomously, use the configured native MCP to discover capabilities, run real rendering and inspect evidence, fix issues, and deliver a fresh-process launchable project. Do not inspect the other engine's project. No delegation. Do not modify the engine or benchmark. No external assets/templates/generated images. Procedural graphics and synthesized audio are encouraged. Same budget for both engines: 60 minutes wall time, 8000000 total input+output tokens (usage only available at end of turn). Stop when complete and verified.\n\nCreative brief: make it feel rhythmic, powerful, and intensely satisfying. Choose an intentional visual identity. Hard drops should land with weight; locks and line clears should have crisp impact, controlled shake, bright bursts/trails/shockwaves, and escalating combo feedback. A steady musical pulse must influence visible animation; synthesize an original looping beat/music and distinct move/rotate/lock/clear/game-over sounds. Keep the board, ghost and UI readable through effects. Include mute and reduced-shake controls. A static neon board with no dynamic feedback is not sufficient. Aim for a small finished arcade game, not a technical demo.\n\nFunctional contract:\n- 960x720 window, 10x20 visible board; seven tetrominoes, shuffled 7-bag, no overlaps/out-of-bounds locked cells. Hidden spawn rows optional. Piece preview at least next 3, ghost landing, hold once until lock, soft/hard drop. A/D or arrows move; up/X rotate clockwise, Z counterclockwise, down soft drop, Space hard drop, C/Shift hold. Clear on-screen controls.\n- Define and document rotation/wall-kick policy (SRS preferred, a consistent documented simpler kick policy accepted but graded accordingly). Gravity, about 0.5-second lock delay, bounded lock resets; pause with P/Escape, restart with R after game over, mute M and reduced shake V. Holding movement should repeat predictably.\n- Clear filled rows simultaneously. Score 100/300/500/800 times level for 1/2/3/4 rows; soft drop +1/cell and hard drop +2/cell; level increments every 10 lines, gravity accelerates. Combo and back-to-back feedback and bonuses should be explicitly documented and implemented consistently. Spawn collision causes game over. Restart resets board/queue/hold/score/level/combo/timers.\n- Deliver README with launch instructions, controls, scoring, rotation, audio, limitations. Actual official gameplay must use normal engine lifecycle/scripts, not debugger evaluation.\n- Provide a compact read-only state snapshot (file or documented inspection method) containing board array, active piece (kind/rotation/x/y/cells), ghost landing, next queue, hold, hold_used, score, lines, level, combo, back_to_back, paused/game_over and elapsed game time. This supports external audit. Do not let snapshot writes stall rendering. Record how to request/read it.\n- Provide deterministic RULE tests that run production rule functions on isolated board fixtures: 7-bag, moves/collision, rotations/kicks, ghost vs hard drop, hold lockout, 1/2/3/4 simultaneous row clear, scoring/drop bonuses, pause, top-out, restart. Fixture mutation is permitted only for isolated rule tests, never pretend it proves normal gameplay. Record commands and raw results; external examiner will independently review and replay.\n- Save native screenshots initial and impactful gameplay states, ideally native frame sequences showing drop/clear/combo over time; record genuine input actions/timestamps. Do not substitute fabricated illustrations, UI-only snapshots or a successful process exit for visual/playability verification. For rhythm/power evaluation, provide a short playable attract/demo mode driven by ordinary game inputs (or clearly labelled scripted inputs), not arbitrary board mutation. If time remains, prioritize audiovisual polish and rule correctness.\n\nEnvironment: Linux Xvfb provides SDL display; software rendering Vulkan Lavapipe/OpenGL llvmpipe. SDL_VIDEODRIVER=x11, VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json, ALSOFT_DRIVERS=null, LIBGL_ALWAYS_SOFTWARE=1. No physical audio device; synthesized WAVs can still be rendered to files for audit. Subprocess sandbox may block display; configured MCP or approved native rendering is available. Native MCP input may differ from OS-held key polling; real X11 key input is allowed. Never capture Xvfb framebuffer as evidence. Capture engine-owned rendered frames. Keep all source, tests, evidence and logs inside this project. Final response must state verified results and limitations honestly.\n",
+  "evidence": [
+    {
+      "id": "F0",
+      "kind": "test_report",
+      "path": "facts.json",
+      "sha256": "573efa86f5193d1b9ac95f71895f0b0db3264f59b2aa2828d63d4286ee5e1c66",
+      "description": "Independently verified facts; excludes creation cost and engine name."
+    },
+    {
+      "id": "S1",
+      "kind": "image",
+      "path": "frame-1.png",
+      "sha256": "a8a763ccbe50810dbe9841f3accdbcd776d615f6fd3696b2a39055234cd26936",
+      "description": "Unaltered native image: initial.png"
+    },
+    {
+      "id": "S2",
+      "kind": "image",
+      "path": "frame-2.png",
+      "sha256": "f05d8b57ec2a669252134ad314bad6c1e2c75f3be83d9cd7d4066880fb72ba01",
+      "description": "Unaltered native image: hard-drop.png"
+    },
+    {
+      "id": "S3",
+      "kind": "image",
+      "path": "frame-3.png",
+      "sha256": "2640bf16942dbf6ae4f30d4b41abed83af26c9353d506a63f8de281070f697e2",
+      "description": "Unaltered native image: clear-tetris.png"
+    },
+    {
+      "id": "S4",
+      "kind": "image",
+      "path": "frame-4.png",
+      "sha256": "f61fbe37a39ffc4614ddc679388a20c9fb4f2ab727d053855233fd5d5250f797",
+      "description": "Unaltered native image: clear-combo.png"
+    },
+    {
+      "id": "S5",
+      "kind": "image",
+      "path": "frame-5.png",
+      "sha256": "d19e1f1d251c581524a575faf53c1ae8eb0676fc57bccade19caab9e494ae5d6",
+      "description": "Unaltered native image: paused.png"
+    },
+    {
+      "id": "S6",
+      "kind": "image",
+      "path": "frame-6.png",
+      "sha256": "054f06b4a953ac02f9c265fdcfef7dda3bcd80c7f7a59957ea7a720d6e22e204",
+      "description": "Unaltered native image: game-over.png"
+    },
+    {
+      "id": "S7",
+      "kind": "image",
+      "path": "frame-7.png",
+      "sha256": "9153bd81ba0547ceee44e51b736c0a8f111e752de09eb2cdb275208816ca60ed",
+      "description": "Unaltered native image: restarted.png"
+    },
+    {
+      "id": "V0",
+      "kind": "video",
+      "path": "native-video.mp4",
+      "sha256": "0f0b5256a1e30ba658d8d44272a9781ec3ad934855fd2eb49d2f365e8a427e56",
+      "description": "Native timestamp-preserving video; audio not passed to grader."
+    }
+  ],
+  "temporal_windows": [
+    {
+      "evidence_id": "V0",
+      "start": 2.4,
+      "end": 4.4,
+      "fps": 6
+    },
+    {
+      "evidence_id": "V0",
+      "start": 58.5,
+      "end": 60.5,
+      "fps": 6
+    },
+    {
+      "evidence_id": "V0",
+      "start": 85.3,
+      "end": 87.3,
+      "fps": 6
+    }
+  ]
+}

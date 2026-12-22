@@ -1,0 +1,74 @@
+[
+  {
+    "case": "source-c31",
+    "replicate": 1,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "source-c31",
+    "replicate": 2,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "source-c31",
+    "replicate": 3,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "source-d08",
+    "replicate": 1,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "visual-c31",
+    "replicate": 3,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "source-d08",
+    "replicate": 2,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "visual-c31",
+    "replicate": 2,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "source-d08",
+    "replicate": 3,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "visual-d08",
+    "replicate": 2,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "visual-d08",
+    "replicate": 3,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "visual-c31",
+    "replicate": 1,
+    "exit_code": 0,
+    "grade_exists": true
+  },
+  {
+    "case": "visual-d08",
+    "replicate": 1,
+    "exit_code": 0,
+    "grade_exists": true
+  }
+]

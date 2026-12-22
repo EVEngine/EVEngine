@@ -1,0 +1,74 @@
+{
+  "mode": "combat",
+  "wall_seconds": 69.58377335220575,
+  "checks": [
+    {
+      "name": "canonical_schema",
+      "passed": true,
+      "detail": {
+        "state": "title",
+        "tick": 0
+      }
+    },
+    {
+      "name": "common_policy_reached_victory",
+      "passed": true,
+      "detail": {
+        "final_state": "victory",
+        "world": {
+          "shrine_active": true,
+          "checkpoint": true,
+          "kills": [
+            "W1-M1",
+            "W1-M2",
+            "W1-R1",
+            "W2-M2",
+            "W2-R1",
+            "W2-M1",
+            "B1"
+          ],
+          "entry_gate_open": true,
+          "wave_spawn_remaining": 7.56234e-07,
+          "boss_gate_open": true,
+          "boss_dead": true,
+          "wave": 3,
+          "exit_available": true,
+          "wavePending": false,
+          "bossTriggered": true
+        },
+        "player": {
+          "heal_charges": 0,
+          "position": [
+            0.210669,
+            0,
+            39.9511
+          ],
+          "stamina": 100,
+          "hp_max": 140,
+          "level": 3,
+          "hp": 44,
+          "action_phase": "none",
+          "action": "idle",
+          "dodge_cooldown": 0,
+          "dodge_invulnerability_remaining": 0,
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "yaw": -8.16285,
+          "phase_remaining": 0,
+          "combo_buffered": false,
+          "combo": 1,
+          "chain_remaining": 0,
+          "hurt_invulnerability_remaining": 0,
+          "action_start_tick": 3945,
+          "xp": 190,
+          "mana": 19.8328
+        }
+      }
+    }
+  ],
+  "passed": 2,
+  "total": 2
+}

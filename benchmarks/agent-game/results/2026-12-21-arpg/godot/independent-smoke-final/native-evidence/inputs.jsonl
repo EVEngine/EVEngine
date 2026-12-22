@@ -1,0 +1,65 @@
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":3469369,"relative":[0.0,0.0],"tick":0,"time":0,"utc":"2026-12-21T16:02:01"}
+{"event":"Enter","keycode":4194309,"monotonic_usec":3878907,"pressed":true,"tick":0,"time":0,"utc":"2026-12-21T16:02:01"}
+{"event":"Enter","keycode":4194309,"monotonic_usec":4069442,"pressed":false,"tick":12,"time":0.2,"utc":"2026-12-21T16:02:01"}
+{"event":"W","keycode":87,"monotonic_usec":4369746,"pressed":true,"tick":29,"time":0.483333333333333,"utc":"2026-12-21T16:02:02"}
+{"event":"W","keycode":87,"monotonic_usec":4761276,"pressed":false,"tick":53,"time":0.883333333333333,"utc":"2026-12-21T16:02:02"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":4974791,"relative":[0.0,0.0],"tick":66,"time":1.1,"utc":"2026-12-21T16:02:02"}
+{"button":2,"event":"Right Mouse Button","monotonic_usec":5116921,"pressed":true,"tick":74,"time":1.23333333333333,"utc":"2026-12-21T16:02:02"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":5281282,"relative":[30.0,0.0],"tick":84,"time":1.4,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":5351854,"relative":[30.0,0.0],"tick":89,"time":1.48333333333333,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((427.2957, 0.0))","monotonic_usec":5421707,"relative":[30.0,0.0],"tick":93,"time":1.55,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((427.2957, 0.0))","monotonic_usec":5515523,"relative":[30.0,0.0],"tick":98,"time":1.63333333333333,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((363.4227, 0.0))","monotonic_usec":5586793,"relative":[30.0,0.0],"tick":103,"time":1.71666666666667,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((363.4227, 0.0))","monotonic_usec":5682584,"relative":[30.0,0.0],"tick":108,"time":1.8,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((359.585, 0.0))","monotonic_usec":5753664,"relative":[30.0,0.0],"tick":112,"time":1.86666666666667,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((359.585, 0.0))","monotonic_usec":5825039,"relative":[30.0,0.0],"tick":117,"time":1.95,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((358.333, 0.0))","monotonic_usec":5921096,"relative":[30.0,0.0],"tick":122,"time":2.03333333333333,"utc":"2026-12-21T16:02:03"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((358.333, 0.0))","monotonic_usec":5991923,"relative":[30.0,0.0],"tick":126,"time":2.1,"utc":"2026-12-21T16:02:03"}
+{"button":2,"event":"Right Mouse Button","monotonic_usec":6064552,"pressed":false,"tick":131,"time":2.18333333333333,"utc":"2026-12-21T16:02:03"}
+{"event":"W","keycode":87,"monotonic_usec":6380627,"pressed":true,"tick":149,"time":2.48333333333333,"utc":"2026-12-21T16:02:04"}
+{"event":"W","keycode":87,"monotonic_usec":6720947,"pressed":false,"tick":170,"time":2.83333333333333,"utc":"2026-12-21T16:02:04"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((59.83492, 0.0))","monotonic_usec":6923856,"relative":[0.0,0.0],"tick":182,"time":3.03333333333333,"utc":"2026-12-21T16:02:04"}
+{"button":2,"event":"Right Mouse Button","monotonic_usec":7070979,"pressed":true,"tick":191,"time":3.18333333333333,"utc":"2026-12-21T16:02:04"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":7216206,"relative":[0.0,100.0],"tick":200,"time":3.33333333333333,"utc":"2026-12-21T16:02:04"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 994.4806))","monotonic_usec":7316759,"relative":[0.0,100.0],"tick":206,"time":3.43333333333333,"utc":"2026-12-21T16:02:05"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 994.4806))","monotonic_usec":7393957,"relative":[0.0,100.0],"tick":210,"time":3.5,"utc":"2026-12-21T16:02:05"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1299.934))","monotonic_usec":7470611,"relative":[0.0,100.0],"tick":215,"time":3.58333333333333,"utc":"2026-12-21T16:02:05"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1299.934))","monotonic_usec":7546200,"relative":[0.0,100.0],"tick":219,"time":3.65,"utc":"2026-12-21T16:02:05"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1310.47))","monotonic_usec":7623233,"relative":[0.0,100.0],"tick":224,"time":3.73333333333333,"utc":"2026-12-21T16:02:05"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1310.47))","monotonic_usec":7698969,"relative":[0.0,100.0],"tick":228,"time":3.8,"utc":"2026-12-21T16:02:05"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1133.748))","monotonic_usec":7799639,"relative":[0.0,100.0],"tick":234,"time":3.9,"utc":"2026-12-21T16:02:05"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1133.748))","monotonic_usec":7874794,"relative":[0.0,100.0],"tick":239,"time":3.98333333333333,"utc":"2026-12-21T16:02:05"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1327.73))","monotonic_usec":7950269,"relative":[0.0,100.0],"tick":243,"time":4.05,"utc":"2026-12-21T16:02:05"}
+{"button":2,"event":"Right Mouse Button","monotonic_usec":8026176,"pressed":false,"tick":248,"time":4.13333333333333,"utc":"2026-12-21T16:02:05"}
+{"event":"Escape","keycode":4194305,"monotonic_usec":8228347,"pressed":true,"tick":260,"time":4.33333333333333,"utc":"2026-12-21T16:02:05"}
+{"event":"Escape","keycode":4194305,"monotonic_usec":8441708,"pressed":false,"tick":260,"time":4.33333333333333,"utc":"2026-12-21T16:02:06"}
+{"event":"Q","keycode":81,"monotonic_usec":9239925,"pressed":true,"tick":260,"time":4.33333333333333,"utc":"2026-12-21T16:02:06"}
+{"event":"Q","keycode":81,"monotonic_usec":9426318,"pressed":false,"tick":260,"time":4.33333333333333,"utc":"2026-12-21T16:02:07"}
+{"event":"Escape","keycode":4194305,"monotonic_usec":9639400,"pressed":true,"tick":260,"time":4.33333333333333,"utc":"2026-12-21T16:02:07"}
+{"event":"Escape","keycode":4194305,"monotonic_usec":9844052,"pressed":false,"tick":272,"time":4.53333333333333,"utc":"2026-12-21T16:02:07"}
+{"event":"C","keycode":67,"monotonic_usec":10130724,"pressed":true,"tick":290,"time":4.83333333333333,"utc":"2026-12-21T16:02:07"}
+{"event":"C","keycode":67,"monotonic_usec":10352398,"pressed":false,"tick":303,"time":5.05,"utc":"2026-12-21T16:02:08"}
+{"event":"Q","keycode":81,"monotonic_usec":10532162,"pressed":true,"tick":314,"time":5.23333333333333,"utc":"2026-12-21T16:02:08"}
+{"event":"Q","keycode":81,"monotonic_usec":10736795,"pressed":false,"tick":326,"time":5.43333333333333,"utc":"2026-12-21T16:02:08"}
+{"event":"F","keycode":70,"monotonic_usec":11994410,"pressed":true,"tick":401,"time":6.68333333333333,"utc":"2026-12-21T16:02:09"}
+{"event":"F","keycode":70,"monotonic_usec":12199684,"pressed":false,"tick":414,"time":6.9,"utc":"2026-12-21T16:02:09"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":12380117,"relative":[0.0,0.0],"tick":425,"time":7.08333333333333,"utc":"2026-12-21T16:02:10"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":12535780,"pressed":true,"tick":434,"time":7.23333333333333,"utc":"2026-12-21T16:02:10"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":13795853,"pressed":false,"tick":510,"time":8.5,"utc":"2026-12-21T16:02:11"}
+{"event":"Space","keycode":32,"monotonic_usec":14000541,"pressed":true,"tick":522,"time":8.7,"utc":"2026-12-21T16:02:11"}
+{"event":"Space","keycode":32,"monotonic_usec":14203860,"pressed":false,"tick":534,"time":8.9,"utc":"2026-12-21T16:02:11"}
+{"event":"F12","keycode":4194343,"monotonic_usec":14407388,"pressed":true,"tick":546,"time":9.1,"utc":"2026-12-21T16:02:12"}
+{"event":"F12","keycode":4194343,"monotonic_usec":14605111,"pressed":false,"tick":559,"time":9.31666666666667,"utc":"2026-12-21T16:02:12"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":14605174,"relative":[0.0,0.0],"tick":559,"time":9.31666666666667,"utc":"2026-12-21T16:02:12"}
+{"button":3,"event":"Middle Mouse Button","monotonic_usec":14754418,"pressed":true,"tick":568,"time":9.46666666666667,"utc":"2026-12-21T16:02:12"}
+{"event":"Mouse motion at position ((670.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":14954961,"relative":[30.0,0.0],"tick":580,"time":9.66666666666667,"utc":"2026-12-21T16:02:12"}
+{"event":"Mouse motion at position ((700.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":15030134,"relative":[30.0,0.0],"tick":584,"time":9.73333333333333,"utc":"2026-12-21T16:02:12"}
+{"event":"Mouse motion at position ((730.0, 360.0)) with velocity ((396.7703, 0.0))","monotonic_usec":15106181,"relative":[30.0,0.0],"tick":589,"time":9.81666666666667,"utc":"2026-12-21T16:02:12"}
+{"event":"Mouse motion at position ((760.0, 360.0)) with velocity ((396.7703, 0.0))","monotonic_usec":15182008,"relative":[30.0,0.0],"tick":593,"time":9.88333333333333,"utc":"2026-12-21T16:02:12"}
+{"event":"Mouse motion at position ((790.0, 360.0)) with velocity ((396.7519, 0.0))","monotonic_usec":15257411,"relative":[30.0,0.0],"tick":598,"time":9.96666666666667,"utc":"2026-12-21T16:02:13"}
+{"event":"Mouse motion at position ((820.0, 360.0)) with velocity ((396.7519, 0.0))","monotonic_usec":15337264,"relative":[30.0,0.0],"tick":602,"time":10.0333333333333,"utc":"2026-12-21T16:02:13"}
+{"event":"Mouse motion at position ((850.0, 360.0)) with velocity ((369.9662, 0.0))","monotonic_usec":15419588,"relative":[30.0,0.0],"tick":607,"time":10.1166666666667,"utc":"2026-12-21T16:02:13"}
+{"event":"Mouse motion at position ((880.0, 360.0)) with velocity ((369.9662, 0.0))","monotonic_usec":15502211,"relative":[30.0,0.0],"tick":612,"time":10.2,"utc":"2026-12-21T16:02:13"}
+{"event":"Mouse motion at position ((910.0, 360.0)) with velocity ((377.3395, 0.0))","monotonic_usec":15578591,"relative":[30.0,0.0],"tick":616,"time":10.2666666666667,"utc":"2026-12-21T16:02:13"}
+{"event":"Mouse motion at position ((940.0, 360.0)) with velocity ((297.5216, 0.0))","monotonic_usec":15679434,"relative":[30.0,0.0],"tick":622,"time":10.3666666666667,"utc":"2026-12-21T16:02:13"}
+{"button":3,"event":"Middle Mouse Button","monotonic_usec":15755278,"pressed":false,"tick":627,"time":10.45,"utc":"2026-12-21T16:02:13"}
