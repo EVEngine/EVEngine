@@ -115,6 +115,7 @@ struct GpuVgAssetUpload {
     const float*         positions     = nullptr;  // xyz packed, 3 * vertexCount
     int                  vertexCount   = 0;
     const float*         normals       = nullptr;  // optional xyz packed
+    const float*         uvs           = nullptr;  // optional st packed
     const std::uint32_t* triangles     = nullptr;  // global triangle stream (indices)
     int                  triangleCount = 0;        // index count (multiple of 3)
     const GpuVgCluster*  clusters      = nullptr;

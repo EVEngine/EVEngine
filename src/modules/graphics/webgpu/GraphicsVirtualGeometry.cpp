@@ -24,8 +24,7 @@ wgpu::ShaderModule vgShader(wgpu::Device device, const char *source) {
     wgsl.code = vgLabel(source);
     WGPUShaderModuleDescriptor desc{};
     desc.nextInChain = &wgsl.chain;
-    return device.CreateShaderModule(
-        reinterpret_cast<const wgpu::ShaderModuleDescriptor *>(&desc));
+    return device.CreateShaderModule(reinterpret_cast<const wgpu::ShaderModuleDescriptor *>(&desc));
 }
 
 struct VgCullParams {
@@ -117,6 +116,21 @@ fn cs_main(@builtin(global_invocation_id) gid: vec3u) {
         if (dot(plane.xyz, worldCenter) + plane.w < -radius) { visible = false; }
     }
     if (visible) { visible = remainsVisibleAgainstHzb(worldCenter, radius); }
+    if (visible) {
+        let dist = max(length(worldCenter - params.cameraPos.xyz), 1e-4);
+        let screenC = bitcast<f32>(cluster.u2.x) * params.clipNearFar.z / dist;
+        var screenP = 1e30;
+        let parent = cluster.u1.w;
+        if (parent != 0xffffffffu) {
+            let pc = clusters[parent];
+            let pw = (params.model * vec4f(bitcast<f32>(pc.u0.x), bitcast<f32>(pc.u0.y),
+                                           bitcast<f32>(pc.u0.z), 1.0)).xyz;
+            let pd = max(length(pw - params.cameraPos.xyz), 1e-4);
+            screenP = bitcast<f32>(pc.u2.x) * params.clipNearFar.z / pd;
+        }
+        let isLeaf = cluster.u2.z == 0u;
+        visible = (screenC <= 1.0 || isLeaf) && screenP > 1.0;
+    }
     commands[cid].vertexCount = cluster.u1.y * 3u;
     commands[cid].instanceCount = select(0u, 1u, visible);
     commands[cid].firstVertex = 0u;
@@ -234,14 +248,13 @@ fn fs_main(@builtin(position) fragPos: vec4f) -> Out {
 }
 )wgsl";
 
-wgpu::Buffer uploadBuffer(wgpu::Device device, wgpu::Queue queue, const char *name,
-                          const void *data, uint64_t bytes, WGPUBufferUsage usage) {
+wgpu::Buffer uploadBuffer(wgpu::Device device, wgpu::Queue queue, const char *name, const void *data, uint64_t bytes,
+                          WGPUBufferUsage usage) {
     WGPUBufferDescriptor desc{};
     desc.label = vgLabel(name);
     desc.size = (bytes + 3u) & ~uint64_t(3u);
     desc.usage = usage | WGPUBufferUsage_CopyDst;
-    wgpu::Buffer buffer =
-        device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&desc));
+    wgpu::Buffer buffer = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&desc));
     queue.WriteBuffer(buffer, 0, data, bytes);
     return buffer;
 }
@@ -249,29 +262,42 @@ wgpu::Buffer uploadBuffer(wgpu::Device device, wgpu::Queue queue, const char *na
 }  // namespace
 
 uint32_t Graphics::gpuDrivenVgUpload(const GpuVgAssetUpload &asset) {
-    if (!asset.positions || asset.vertexCount <= 0 || !asset.triangles ||
-        asset.triangleCount <= 0 || !asset.clusters || asset.clusterCount <= 0)
+    if (!asset.positions || asset.vertexCount <= 0 || !asset.triangles || asset.triangleCount <= 0 || !asset.clusters ||
+        asset.clusterCount <= 0)
         return kInvalidGpuDrivenSlot;
     GpuDrivenVgAsset out{};
     out.vertexCount = uint32_t(asset.vertexCount);
     out.triangleCount = uint32_t(asset.triangleCount);
     out.clusterCount = uint32_t(asset.clusterCount);
-    out.positions = uploadBuffer(device, queue, "eve_vg_positions", asset.positions,
-                                 uint64_t(asset.vertexCount) * 3u * sizeof(float),
-                                 WGPUBufferUsage_Storage);
+    out.positions     = uploadBuffer(device, queue, "eve_vg_positions", asset.positions,
+                                     uint64_t(asset.vertexCount) * 3u * sizeof(float), WGPUBufferUsage_Storage);
+    std::vector<float> normals(size_t(asset.vertexCount) * 3u, 0.f);
+    std::vector<float> uvs(size_t(asset.vertexCount) * 2u, 0.f);
+    for (int i = 0; i < asset.vertexCount; ++i) {
+        normals[size_t(i) * 3u + 1u] = 1.f;
+        if (asset.normals) {
+            normals[size_t(i) * 3u + 0u] = asset.normals[3 * i + 0];
+            normals[size_t(i) * 3u + 1u] = asset.normals[3 * i + 1];
+            normals[size_t(i) * 3u + 2u] = asset.normals[3 * i + 2];
+        }
+        if (asset.uvs) {
+            uvs[size_t(i) * 2u + 0u] = asset.uvs[2 * i + 0];
+            uvs[size_t(i) * 2u + 1u] = asset.uvs[2 * i + 1];
+        }
+    }
+    out.normals = uploadBuffer(device, queue, "eve_vg_normals", normals.data(), normals.size() * sizeof(float),
+                               WGPUBufferUsage_Storage);
+    out.uvs =
+        uploadBuffer(device, queue, "eve_vg_uvs", uvs.data(), uvs.size() * sizeof(float), WGPUBufferUsage_Storage);
     out.triangles = uploadBuffer(device, queue, "eve_vg_triangles", asset.triangles,
-                                 uint64_t(asset.triangleCount) * sizeof(uint32_t),
-                                 WGPUBufferUsage_Storage);
-    out.clusters = uploadBuffer(device, queue, "eve_vg_clusters", asset.clusters,
-                                uint64_t(asset.clusterCount) * sizeof(GpuVgCluster),
-                                WGPUBufferUsage_Storage);
+                                 uint64_t(asset.triangleCount) * sizeof(uint32_t), WGPUBufferUsage_Storage);
+    out.clusters  = uploadBuffer(device, queue, "eve_vg_clusters", asset.clusters,
+                                 uint64_t(asset.clusterCount) * sizeof(GpuVgCluster), WGPUBufferUsage_Storage);
     WGPUBufferDescriptor indirect{};
     indirect.label = vgLabel("eve_vg_indirect");
     indirect.size = uint64_t(asset.clusterCount) * 16u;
-    indirect.usage =
-        WGPUBufferUsage_CopySrc | WGPUBufferUsage_Storage | WGPUBufferUsage_Indirect;
-    out.indirect =
-        device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&indirect));
+    indirect.usage = WGPUBufferUsage_CopySrc | WGPUBufferUsage_Storage | WGPUBufferUsage_Indirect;
+    out.indirect   = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&indirect));
     WGPUBufferDescriptor params{};
     params.label = vgLabel("eve_vg_cull_params");
     params.size = sizeof(VgCullParams);
@@ -293,20 +319,48 @@ bool Graphics::gpuDrivenVgAttachToMesh(Mesh *mesh, uint32_t vgAssetId) {
     return true;
 }
 
-bool Graphics::gpuDrivenVgSetInstance(uint32_t vgAssetId, const glm::mat4 &model,
-                                      uint32_t materialId) {
-    if (vgAssetId >= gpuDrivenVgAssets_.size() || materialId >= gpuDrivenMaterials_.size())
-        return false;
+bool Graphics::gpuDrivenVgSetInstance(uint32_t vgAssetId, const glm::mat4 &model, uint32_t materialId) {
+    if (vgAssetId >= gpuDrivenVgAssets_.size() || materialId >= gpuDrivenMaterials_.size()) return false;
     auto &asset = gpuDrivenVgAssets_[vgAssetId];
     asset.model = model;
     asset.materialId = materialId;
     asset.active = true;
+    GpuDrivenVgInstance  inst{vgAssetId, model, materialId, {}};
+    WGPUBufferDescriptor indirect{};
+    indirect.label = vgLabel("eve_vg_instance_indirect");
+    indirect.size  = uint64_t(asset.clusterCount) * 16u;
+    indirect.usage = WGPUBufferUsage_CopySrc | WGPUBufferUsage_Storage | WGPUBufferUsage_Indirect;
+    inst.indirect  = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&indirect));
+    WGPUBufferDescriptor paramsDesc{};
+    paramsDesc.label = vgLabel("eve_vg_instance_params");
+    paramsDesc.size  = sizeof(VgCullParams);
+    paramsDesc.usage = WGPUBufferUsage_Uniform | WGPUBufferUsage_CopyDst;
+    inst.params      = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&paramsDesc));
+    gpuDrivenVgInstances_.push_back(std::move(inst));
+    if (gpuDrivenVgViewProj_ == glm::mat4(1.f)) {
+        gpuDrivenVgViewProj_  = mesh3dViewProj;
+        gpuDrivenVgCameraPos_ = mesh3dCameraPos;
+        gpuDrivenVgNear_      = mesh3dNear;
+        gpuDrivenVgFar_       = mesh3dFar;
+        gpuDrivenVgPlanes_[0] = glm::row(gpuDrivenVgViewProj_, 3) + glm::row(gpuDrivenVgViewProj_, 0);
+        gpuDrivenVgPlanes_[1] = glm::row(gpuDrivenVgViewProj_, 3) - glm::row(gpuDrivenVgViewProj_, 0);
+        gpuDrivenVgPlanes_[2] = glm::row(gpuDrivenVgViewProj_, 3) + glm::row(gpuDrivenVgViewProj_, 1);
+        gpuDrivenVgPlanes_[3] = glm::row(gpuDrivenVgViewProj_, 3) - glm::row(gpuDrivenVgViewProj_, 1);
+        gpuDrivenVgPlanes_[4] = glm::row(gpuDrivenVgViewProj_, 2);
+        gpuDrivenVgPlanes_[5] = glm::row(gpuDrivenVgViewProj_, 3) - glm::row(gpuDrivenVgViewProj_, 2);
+        for (glm::vec4 &plane : gpuDrivenVgPlanes_) {
+            const float length = glm::length(glm::vec3(plane));
+            if (length > 1e-6f) plane /= length;
+        }
+    }
     gpuDrivenVgComputePending_ = true;
+    gpuDrivenVgVisPending_     = true;
+    gpuDrivenVgResolvePending_ = true;
     return true;
 }
 
-void Graphics::gpuDrivenVgComputeSection(const glm::mat4 &viewProj, const glm::vec3 &eye,
-                                         float fovYDeg, float nearZ, float farZ) {
+void Graphics::gpuDrivenVgComputeSection(const glm::mat4 &viewProj, const glm::vec3 &eye, float fovYDeg, float nearZ,
+                                         float farZ) {
     if (gbufferSlots.empty() && sceneColorWidth > 0 && sceneColorHeight > 0)
         createGbufferResources(sceneColorWidth, sceneColorHeight);
     if (!gbufferSlots.empty()) ensureGpuDrivenResources(1, 1);
@@ -342,8 +396,7 @@ void Graphics::ensureGpuDrivenVgResources() {
     for (uint32_t i = 1; i < 3; ++i) {
         compute[i].binding = i;
         compute[i].visibility = WGPUShaderStage_Compute;
-        compute[i].buffer.type = i == 1 ? WGPUBufferBindingType_ReadOnlyStorage
-                                         : WGPUBufferBindingType_Storage;
+        compute[i].buffer.type = i == 1 ? WGPUBufferBindingType_ReadOnlyStorage : WGPUBufferBindingType_Storage;
         compute[i].buffer.minBindingSize = i == 1 ? sizeof(GpuVgCluster) : 16u;
     }
     compute[3].binding = 3;
@@ -352,42 +405,40 @@ void Graphics::ensureGpuDrivenVgResources() {
     WGPUBindGroupLayoutDescriptor cbgl{};
     cbgl.entryCount = 4;
     cbgl.entries = compute;
-    gpuDrivenVgComputeSetLayout_ = device.CreateBindGroupLayout(
-        reinterpret_cast<const wgpu::BindGroupLayoutDescriptor *>(&cbgl));
+    gpuDrivenVgComputeSetLayout_ =
+        device.CreateBindGroupLayout(reinterpret_cast<const wgpu::BindGroupLayoutDescriptor *>(&cbgl));
     WGPUBindGroupLayout rawCompute = gpuDrivenVgComputeSetLayout_.Get();
     WGPUPipelineLayoutDescriptor cpl{};
     cpl.bindGroupLayoutCount = 1;
     cpl.bindGroupLayouts = &rawCompute;
-    gpuDrivenVgComputePipelineLayout_ = device.CreatePipelineLayout(
-        reinterpret_cast<const wgpu::PipelineLayoutDescriptor *>(&cpl));
+    gpuDrivenVgComputePipelineLayout_ =
+        device.CreatePipelineLayout(reinterpret_cast<const wgpu::PipelineLayoutDescriptor *>(&cpl));
     wgpu::ShaderModule cull = vgShader(device, kVgCullWgsl);
     WGPUComputePipelineDescriptor cpd{};
     cpd.layout = gpuDrivenVgComputePipelineLayout_.Get();
     cpd.compute.module = cull.Get();
     cpd.compute.entryPoint = vgLabel("cs_main");
-    gpuDrivenVgCullPipeline_ = device.CreateComputePipeline(
-        reinterpret_cast<const wgpu::ComputePipelineDescriptor *>(&cpd));
+    gpuDrivenVgCullPipeline_ =
+        device.CreateComputePipeline(reinterpret_cast<const wgpu::ComputePipelineDescriptor *>(&cpd));
 
     WGPUBindGroupLayoutEntry vis[4]{};
     for (uint32_t i = 0; i < 4; ++i) {
         vis[i].binding = i;
         vis[i].visibility = WGPUShaderStage_Vertex | WGPUShaderStage_Fragment;
-        vis[i].buffer.type = i == 0 ? WGPUBufferBindingType_Uniform
-                                    : WGPUBufferBindingType_ReadOnlyStorage;
-        vis[i].buffer.minBindingSize =
-            i == 0 ? sizeof(VgDrawParams) : (i == 3 ? sizeof(GpuVgCluster) : 4u);
+        vis[i].buffer.type           = i == 0 ? WGPUBufferBindingType_Uniform : WGPUBufferBindingType_ReadOnlyStorage;
+        vis[i].buffer.minBindingSize = i == 0 ? sizeof(VgDrawParams) : (i == 3 ? sizeof(GpuVgCluster) : 4u);
     }
     WGPUBindGroupLayoutDescriptor vbgl{};
     vbgl.entryCount = 4;
     vbgl.entries = vis;
-    gpuDrivenVgVisSetLayout_ = device.CreateBindGroupLayout(
-        reinterpret_cast<const wgpu::BindGroupLayoutDescriptor *>(&vbgl));
+    gpuDrivenVgVisSetLayout_ =
+        device.CreateBindGroupLayout(reinterpret_cast<const wgpu::BindGroupLayoutDescriptor *>(&vbgl));
     WGPUBindGroupLayout rawVis = gpuDrivenVgVisSetLayout_.Get();
     WGPUPipelineLayoutDescriptor vpl{};
     vpl.bindGroupLayoutCount = 1;
     vpl.bindGroupLayouts = &rawVis;
-    gpuDrivenVgVisPipelineLayout_ = device.CreatePipelineLayout(
-        reinterpret_cast<const wgpu::PipelineLayoutDescriptor *>(&vpl));
+    gpuDrivenVgVisPipelineLayout_ =
+        device.CreatePipelineLayout(reinterpret_cast<const wgpu::PipelineLayoutDescriptor *>(&vpl));
 
     wgpu::ShaderModule visModule = vgShader(device, kVgVisWgsl);
     WGPUColorTargetState targets[2]{};
@@ -413,8 +464,8 @@ void Graphics::ensureGpuDrivenVgResources() {
     vpd.depthStencil = &depth;
     vpd.multisample.count = 1;
     vpd.multisample.mask = 0xffffffffu;
-    gpuDrivenVgVisPipeline_ = device.CreateRenderPipeline(
-        reinterpret_cast<const wgpu::RenderPipelineDescriptor *>(&vpd));
+    gpuDrivenVgVisPipeline_ =
+        device.CreateRenderPipeline(reinterpret_cast<const wgpu::RenderPipelineDescriptor *>(&vpd));
 
     WGPUBindGroupLayoutEntry resolve[5]{};
     resolve[0].binding = 0;
@@ -427,21 +478,20 @@ void Graphics::ensureGpuDrivenVgResources() {
     for (uint32_t i = 2; i < 5; ++i) {
         resolve[i].binding = i;
         resolve[i].visibility = WGPUShaderStage_Fragment;
-        resolve[i].buffer.type = i == 4 ? WGPUBufferBindingType_Uniform
-                                        : WGPUBufferBindingType_ReadOnlyStorage;
+        resolve[i].buffer.type = i == 4 ? WGPUBufferBindingType_Uniform : WGPUBufferBindingType_ReadOnlyStorage;
         resolve[i].buffer.minBindingSize = i == 4 ? sizeof(VgDrawParams) : 4u;
     }
     WGPUBindGroupLayoutDescriptor rbgl{};
     rbgl.entryCount = 5;
     rbgl.entries = resolve;
-    gpuDrivenVgResolveSetLayout_ = device.CreateBindGroupLayout(
-        reinterpret_cast<const wgpu::BindGroupLayoutDescriptor *>(&rbgl));
+    gpuDrivenVgResolveSetLayout_ =
+        device.CreateBindGroupLayout(reinterpret_cast<const wgpu::BindGroupLayoutDescriptor *>(&rbgl));
     WGPUBindGroupLayout rawResolve = gpuDrivenVgResolveSetLayout_.Get();
     WGPUPipelineLayoutDescriptor rpl{};
     rpl.bindGroupLayoutCount = 1;
     rpl.bindGroupLayouts = &rawResolve;
-    gpuDrivenVgResolvePipelineLayout_ = device.CreatePipelineLayout(
-        reinterpret_cast<const wgpu::PipelineLayoutDescriptor *>(&rpl));
+    gpuDrivenVgResolvePipelineLayout_ =
+        device.CreatePipelineLayout(reinterpret_cast<const wgpu::PipelineLayoutDescriptor *>(&rpl));
     wgpu::ShaderModule resolveModule = vgShader(device, kVgResolveWgsl);
     WGPUColorTargetState color{};
     color.format = sceneColorFormat;
@@ -462,38 +512,38 @@ void Graphics::ensureGpuDrivenVgResources() {
     rpd.depthStencil = &resolveDepth;
     rpd.multisample.count = 1;
     rpd.multisample.mask = 0xffffffffu;
-    gpuDrivenVgResolvePipeline_ = device.CreateRenderPipeline(
-        reinterpret_cast<const wgpu::RenderPipelineDescriptor *>(&rpd));
+    gpuDrivenVgResolvePipeline_ =
+        device.CreateRenderPipeline(reinterpret_cast<const wgpu::RenderPipelineDescriptor *>(&rpd));
 }
 
 void Graphics::recordGpuDrivenVgCompute(wgpu::CommandEncoder encoder) {
     if (!gpuDrivenVgComputePending_) return;
     ensureGpuDrivenVgResources();
     gpuDrivenVgVisibleDiagnostic_ = 0;
-    for (auto &asset : gpuDrivenVgAssets_) {
-        if (!asset.active) continue;
+    for (auto &inst : gpuDrivenVgInstances_) {
+        if (inst.assetId >= gpuDrivenVgAssets_.size()) continue;
+        auto        &asset = gpuDrivenVgAssets_[inst.assetId];
         VgCullParams params{};
         params.viewProj = gpuDrivenVgViewProj_;
         std::copy(std::begin(gpuDrivenVgPlanes_), std::end(gpuDrivenVgPlanes_), params.planes);
-        params.model = asset.model;
+        params.model     = inst.model;
         params.cameraPos = glm::vec4(gpuDrivenVgCameraPos_, 1.f);
-        const float projScaleY = float(gpuDrivenHzbHeight_) /
-                                 (2.f * std::tan(glm::radians(gpuDrivenVgFovYDeg_) * 0.5f));
-        params.clipNearFar = glm::vec4(gpuDrivenVgNear_, gpuDrivenVgFar_, projScaleY,
-                                       gbufferDepthValid_ ? 1.f : 0.f);
-        params.hzbInfo = glm::vec4(float(gpuDrivenHzbOffsets_.size() - 1u), 0.f,
-                                   float(gpuDrivenHzbWidth_), float(gpuDrivenHzbHeight_));
+        const float projScaleY =
+            float(gpuDrivenHzbHeight_) / (2.f * std::tan(glm::radians(gpuDrivenVgFovYDeg_) * 0.5f));
+        params.clipNearFar = glm::vec4(gpuDrivenVgNear_, gpuDrivenVgFar_, projScaleY, gbufferDepthValid_ ? 1.f : 0.f);
+        params.hzbInfo     = glm::vec4(float(gpuDrivenHzbOffsets_.size() - 1u), 0.f, float(gpuDrivenHzbWidth_),
+                                       float(gpuDrivenHzbHeight_));
         params.counts.x = asset.clusterCount;
-        queue.WriteBuffer(asset.params, 0, &params, sizeof(params));
+        queue.WriteBuffer(inst.params, 0, &params, sizeof(params));
         WGPUBindGroupEntry entries[4]{};
         entries[0].binding = 0;
-        entries[0].buffer = asset.params.Get();
+        entries[0].buffer  = inst.params.Get();
         entries[0].size = sizeof(params);
         entries[1].binding = 1;
         entries[1].buffer = asset.clusters.Get();
         entries[1].size = uint64_t(asset.clusterCount) * sizeof(GpuVgCluster);
         entries[2].binding = 2;
-        entries[2].buffer = asset.indirect.Get();
+        entries[2].buffer  = inst.indirect.Get();
         entries[2].size = uint64_t(asset.clusterCount) * 16u;
         entries[3].binding = 3;
         entries[3].buffer = gpuDrivenHzbBuffer_.Get();
@@ -502,8 +552,7 @@ void Graphics::recordGpuDrivenVgCompute(wgpu::CommandEncoder encoder) {
         bgd.layout = gpuDrivenVgComputeSetLayout_.Get();
         bgd.entryCount = 4;
         bgd.entries = entries;
-        wgpu::BindGroup group = device.CreateBindGroup(
-            reinterpret_cast<const wgpu::BindGroupDescriptor *>(&bgd));
+        wgpu::BindGroup group = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor *>(&bgd));
         wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
         pass.SetPipeline(gpuDrivenVgCullPipeline_);
         pass.SetBindGroup(0, group, 0, nullptr);
@@ -519,15 +568,13 @@ uint32_t Graphics::debugGpuDrivenVgGpuVisibleCount() {
     return gpuDrivenVgVisibleDiagnostic_;
 #else
     uint64_t totalBytes = 0;
-    for (const auto &asset : gpuDrivenVgAssets_)
-        totalBytes += uint64_t(asset.clusterCount) * 16u;
+    for (const auto &asset : gpuDrivenVgAssets_) totalBytes += uint64_t(asset.clusterCount) * 16u;
     if (totalBytes == 0) return 0;
     WGPUBufferDescriptor bd{};
     bd.label = vgLabel("eve_vg_debug_readback");
     bd.size = totalBytes;
     bd.usage = WGPUBufferUsage_CopyDst | WGPUBufferUsage_MapRead;
-    wgpu::Buffer dst =
-        device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&bd));
+    wgpu::Buffer         dst     = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&bd));
     wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
     uint64_t offset = 0;
     for (const auto &asset : gpuDrivenVgAssets_) {
@@ -554,8 +601,7 @@ uint32_t Graphics::debugGpuDrivenVgGpuVisibleCount() {
     const auto *words = static_cast<const uint32_t *>(dst.GetConstMappedRange(0, totalBytes));
     uint32_t visible = 0;
     if (words) {
-        for (uint64_t commandOffset = 0; commandOffset < totalBytes / sizeof(uint32_t);
-             commandOffset += 4u)
+        for (uint64_t commandOffset = 0; commandOffset < totalBytes / sizeof(uint32_t); commandOffset += 4u)
             visible += words[commandOffset + 1u];
     }
     dst.Unmap();
@@ -577,8 +623,7 @@ void Graphics::recordGpuDrivenVgVisibility(wgpu::CommandEncoder encoder) {
         colors[i].depthSlice = WGPU_DEPTH_SLICE_UNDEFINED;
         colors[i].loadOp = loadExisting ? WGPULoadOp_Load : WGPULoadOp_Clear;
         colors[i].storeOp = WGPUStoreOp_Store;
-        colors[i].clearValue = i == 0 ? WGPUColor{4294967295.0, 0.0, 0.0, 0.0}
-                                      : WGPUColor{0.0, 0.0, 0.0, 0.0};
+        colors[i].clearValue = i == 0 ? WGPUColor{4294967295.0, 0.0, 0.0, 0.0} : WGPUColor{0.0, 0.0, 0.0, 0.0};
     }
     WGPURenderPassDepthStencilAttachment depth{};
     depth.view = slot.depthView.Get();
@@ -591,27 +636,27 @@ void Graphics::recordGpuDrivenVgVisibility(wgpu::CommandEncoder encoder) {
     rp.colorAttachmentCount = 2;
     rp.colorAttachments = colors;
     rp.depthStencilAttachment = &depth;
-    wgpu::RenderPassEncoder pass =
-        encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor *>(&rp));
+    wgpu::RenderPassEncoder pass = encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor *>(&rp));
     pass.SetPipeline(gpuDrivenVgVisPipeline_);
     gpuDrivenVgLastIndirectDrawCount_ = 0;
     auto &arena = currentUboArena();
     uint64_t drawCount = 0;
-    for (const auto &asset : gpuDrivenVgAssets_)
-        if (asset.active) drawCount += asset.clusterCount;
+    for (const auto &inst : gpuDrivenVgInstances_)
+        if (inst.assetId < gpuDrivenVgAssets_.size()) drawCount += gpuDrivenVgAssets_[inst.assetId].clusterCount;
     ensureUboArena(arena, arena.used + drawCount * 256u);
-    for (uint32_t assetId = 0; assetId < gpuDrivenVgAssets_.size(); ++assetId) {
-        auto &asset = gpuDrivenVgAssets_[assetId];
-        if (!asset.active || asset.materialId >= gpuDrivenMaterials_.size()) continue;
-        Material *material = gpuDrivenMaterials_[asset.materialId];
+    for (uint32_t instId = 0; instId < gpuDrivenVgInstances_.size(); ++instId) {
+        auto &inst = gpuDrivenVgInstances_[instId];
+        if (inst.assetId >= gpuDrivenVgAssets_.size() || inst.materialId >= gpuDrivenMaterials_.size()) continue;
+        auto     &asset    = gpuDrivenVgAssets_[inst.assetId];
+        Material *material = gpuDrivenMaterials_[inst.materialId];
         for (uint32_t cluster = 0; cluster < asset.clusterCount; ++cluster) {
             VgDrawParams params{};
             params.mvp = gpuDrivenVgViewProj_;
-            params.model = asset.model;
+            params.model = inst.model;
             params.clip = glm::vec4(mesh3dNear, mesh3dFar, 0.f, 0.f);
-            params.tint = glm::vec4(material->getTintR(), material->getTintG(),
-                                    material->getTintB(), material->getTintA());
-            params.ids = glm::uvec4(assetId, cluster, 0u, 0u);
+            params.tint =
+                glm::vec4(material->getTintR(), material->getTintG(), material->getTintB(), material->getTintA());
+            params.ids            = glm::uvec4(instId, cluster, 0u, 0u);
             const uint32_t offset = arena.alloc(sizeof(params), 256);
             queue.WriteBuffer(arena.buffer, offset, &params, sizeof(params));
             WGPUBindGroupEntry entries[4]{};
@@ -632,10 +677,9 @@ void Graphics::recordGpuDrivenVgVisibility(wgpu::CommandEncoder encoder) {
             bgd.layout = gpuDrivenVgVisSetLayout_.Get();
             bgd.entryCount = 4;
             bgd.entries = entries;
-            wgpu::BindGroup group = device.CreateBindGroup(
-                reinterpret_cast<const wgpu::BindGroupDescriptor *>(&bgd));
+            wgpu::BindGroup group = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor *>(&bgd));
             pass.SetBindGroup(0, group, 0, nullptr);
-            pass.DrawIndirect(asset.indirect, uint64_t(cluster) * 16u);
+            pass.DrawIndirect(inst.indirect, uint64_t(cluster) * 16u);
             ++gpuDrivenVgLastIndirectDrawCount_;
         }
     }
@@ -649,20 +693,20 @@ void Graphics::flushGpuDrivenVgResolve(wgpu::RenderPassEncoder pass) {
     GbufferSlot &slot = gbufferSlots[lastGbufferSlot];
     pass.SetPipeline(gpuDrivenVgResolvePipeline_);
     auto &arena = currentUboArena();
-    ensureUboArena(arena, arena.used + gpuDrivenVgAssets_.size() * 256u);
-    for (uint32_t assetId = 0; assetId < gpuDrivenVgAssets_.size(); ++assetId) {
-        auto &asset = gpuDrivenVgAssets_[assetId];
-        if (!asset.active || asset.materialId >= gpuDrivenMaterials_.size()) continue;
-        Material *material = gpuDrivenMaterials_[asset.materialId];
+    ensureUboArena(arena, arena.used + gpuDrivenVgInstances_.size() * 256u);
+    for (uint32_t instId = 0; instId < gpuDrivenVgInstances_.size(); ++instId) {
+        auto &inst = gpuDrivenVgInstances_[instId];
+        if (inst.assetId >= gpuDrivenVgAssets_.size() || inst.materialId >= gpuDrivenMaterials_.size()) continue;
+        auto        &asset    = gpuDrivenVgAssets_[inst.assetId];
+        Material    *material = gpuDrivenMaterials_[inst.materialId];
         VgDrawParams params{};
         params.mvp = gpuDrivenVgViewProj_;
-        params.model = asset.model;
-        params.tint = glm::vec4(material->getTintR(), material->getTintG(),
-                                material->getTintB(), material->getTintA());
+        params.model = inst.model;
+        params.tint = glm::vec4(material->getTintR(), material->getTintG(), material->getTintB(), material->getTintA());
         params.lightDir = glm::vec4(glm::vec3(mesh3dLighting.lights[0].posRadius), 0.f);
         params.lightColor = mesh3dLighting.lights[0].color;
         params.ambient = mesh3dLighting.ambient;
-        params.ids.x = assetId;
+        params.ids.x          = instId;
         const uint32_t offset = arena.alloc(sizeof(params), 256);
         queue.WriteBuffer(arena.buffer, offset, &params, sizeof(params));
         WGPUBindGroupEntry entries[5]{};
@@ -684,11 +728,9 @@ void Graphics::flushGpuDrivenVgResolve(wgpu::RenderPassEncoder pass) {
         bgd.layout = gpuDrivenVgResolveSetLayout_.Get();
         bgd.entryCount = 5;
         bgd.entries = entries;
-        wgpu::BindGroup group = device.CreateBindGroup(
-            reinterpret_cast<const wgpu::BindGroupDescriptor *>(&bgd));
+        wgpu::BindGroup group = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor *>(&bgd));
         pass.SetBindGroup(0, group, 0, nullptr);
         pass.Draw(3, 1, 0, 0);
-        asset.active = false;
     }
     gpuDrivenVgResolvePending_ = false;
 }

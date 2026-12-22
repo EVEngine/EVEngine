@@ -141,6 +141,21 @@ TEST_CASE("VirtualGeometryBuilder validates input and publishes a bounded LOD hi
         }
         CHECK_EQ(leafTriangles, 1280u);
         for (const auto index : asset.triangles) CHECK(index < static_cast<std::uint32_t>(asset.vertexCount));
+        std::uint32_t sourceVertices = 0;
+        for (const auto& cluster : asset.clusters) {
+            if (cluster.lodLevel != 0) continue;
+            for (std::uint32_t i = 0; i < cluster.triCount * 3; ++i)
+                sourceVertices = std::max(sourceVertices, asset.triangles[cluster.triStart * 3 + i] + 1);
+        }
+        CHECK(asset.vertexCount > static_cast<int>(sourceVertices));
+        bool parentUsesAppendedVertex = false;
+        for (const auto& cluster : asset.clusters) {
+            if (cluster.lodLevel == 0) continue;
+            for (std::uint32_t i = 0; i < cluster.triCount * 3; ++i) {
+                if (asset.triangles[cluster.triStart * 3 + i] >= sourceVertices) parentUsesAppendedVertex = true;
+            }
+        }
+        CHECK(parentUsesAppendedVertex);
     };
 
     SUB_CASE("parent links name their children and terminate at a root") {

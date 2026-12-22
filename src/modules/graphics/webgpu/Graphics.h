@@ -1554,12 +1554,22 @@ private:
         uint32_t vertexCount = 0;
         uint32_t triangleCount = 0;
         uint32_t clusterCount = 0;
+        wgpu::Buffer normals;
+        wgpu::Buffer uvs;
         Mesh *mesh = nullptr;
         glm::mat4 model{1.f};
         uint32_t materialId = kInvalidGpuDrivenSlot;
         bool active = false;
     };
+    struct GpuDrivenVgInstance {
+        uint32_t     assetId = 0;
+        glm::mat4    model{1.f};
+        uint32_t     materialId = kInvalidGpuDrivenSlot;
+        wgpu::Buffer indirect;
+        wgpu::Buffer params;
+    };
     std::vector<GpuDrivenVgAsset> gpuDrivenVgAssets_;
+    std::vector<GpuDrivenVgInstance>     gpuDrivenVgInstances_;
     std::unordered_map<Mesh *, uint32_t> gpuDrivenVgMeshIds_;
     wgpu::BindGroupLayout gpuDrivenVgComputeSetLayout_;
     wgpu::BindGroupLayout gpuDrivenVgVisSetLayout_;

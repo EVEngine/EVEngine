@@ -570,6 +570,9 @@ void Graphics::begin3DFrame() {
     frameHad3D         = true;
     sceneColorPassOpen = false;
     mesh3dDraws.clear();
+    gpuDrivenVgInstances_.clear();
+    gpuDrivenVgViewProj_ = glm::mat4(1.f);
+    for (auto& asset : gpuDrivenVgAssets_) asset.active = false;
     primitive3DDraws.clear();
     shadowPassDraws.clear();
     voxelDraws.clear();
