@@ -47,6 +47,8 @@
 #include <string_view>
 #include <vector>
 
+int captureCornell(eve::graphics::Graphics &gfx, const char *input, const char *output, bool quality);
+
 namespace {
 
 using eve::graphics::Camera2D;
@@ -348,6 +350,7 @@ void printJson(std::string_view workload, std::size_t items, int frames, int wid
 }
 
 void usage() {
+    std::cerr << "       render_benchmark cornell|quality scene.json new-output-directory\n";
     std::cerr << "Usage: render_benchmark [workload] [frames] [items] [width] [height]\n"
                  "  workload: "
                  "all|clear|2d-rects|2d-textured|2d-sprites|3d-cubes|3d-lit|3d-shadows|3d-highpoly|3d-highpoly-shadows"
@@ -505,22 +508,28 @@ int main(int argc, char **argv) {
         usage();
         return 0;
     }
+    const bool cornell = workload == "cornell" || workload == "quality";
+    if (cornell && argc != 4) {
+        usage();
+        return 2;
+    }
     try {
         if (argc > 6) {
             usage();
             return 2;
         }
-        constexpr auto maxInt          = std::size_t(std::numeric_limits<int>::max());
-        constexpr auto maxDimension    = std::size_t(std::numeric_limits<std::uint16_t>::max());
-        const auto     requestedFrames = parsePositive(argc > 2 ? argv[2] : nullptr, 60, maxInt, "frames");
-        const char    *frameOverride   = std::getenv("EVENGINE_PERF_FRAMES");
-        const int frames = int(parsePositive(frameOverride && *frameOverride ? frameOverride : nullptr, requestedFrames,
-                                             maxInt, "EVENGINE_PERF_FRAMES"));
-        const std::size_t items  = parsePositive(argc > 3 ? argv[3] : nullptr, 0, maxInt, "items");
-        const auto        width  = parsePositive(argc > 4 ? argv[4] : nullptr, 1280, maxDimension, "width");
-        const auto        height = parsePositive(argc > 5 ? argv[5] : nullptr, 720, maxDimension, "height");
-        auto *win = eve::window::Window::create();
-        auto *gfx = Graphics::create();
+        constexpr auto maxInt       = std::size_t(std::numeric_limits<int>::max());
+        constexpr auto maxDimension = std::size_t(std::numeric_limits<std::uint16_t>::max());
+        const auto  requestedFrames = cornell ? 0 : parsePositive(argc > 2 ? argv[2] : nullptr, 60, maxInt, "frames");
+        const char *frameOverride   = std::getenv("EVENGINE_PERF_FRAMES");
+        const int   frames          = cornell ? 0
+                                              : int(parsePositive(frameOverride && *frameOverride ? frameOverride : nullptr,
+                                                       requestedFrames, maxInt, "EVENGINE_PERF_FRAMES"));
+        const std::size_t items     = cornell ? 0 : parsePositive(argc > 3 ? argv[3] : nullptr, 0, maxInt, "items");
+        const auto width  = cornell ? 384 : parsePositive(argc > 4 ? argv[4] : nullptr, 1280, maxDimension, "width");
+        const auto height = cornell ? 384 : parsePositive(argc > 5 ? argv[5] : nullptr, 720, maxDimension, "height");
+        auto      *win    = eve::window::Window::create();
+        auto      *gfx    = Graphics::create();
         if (!win || !gfx) {
             std::cerr << "failed to create Window/Graphics modules\n";
             return 1;
@@ -544,7 +553,9 @@ int main(int argc, char **argv) {
         gfx->setVSync(false);
 
         int status = 0;
-        if (workload == "all") {
+        if (cornell) {
+            status = captureCornell(*gfx, argv[2], argv[3], workload == "quality");
+        } else if (workload == "all") {
             const char *names[] = {"clear",       "2d-rects", "2d-textured", "2d-sprites",
                                    "3d-cubes",    "3d-lit",   "3d-shadows",
 #if defined(EVENGINE_BENCH_PARTICLES)
