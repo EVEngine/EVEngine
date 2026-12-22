@@ -1149,7 +1149,17 @@ bool dumpPhaseFrames() {
     return env && env[0] && env[0] != '0';
 }
 
-std::string classicOutDir() { return std::string(EVENGINE_TEST_BINARY_DIR) + "/out/classic_scenes"; }
+// The benchmark runner creates a fresh directory per scene. Keep regular
+// test dumps and diagnostic sweeps independent of benchmark captures.
+const char *classicBenchmarkDir() {
+    const char *dir = std::getenv("EVENGINE_CLASSIC_BENCH_DIR");
+    return dir && *dir ? dir : nullptr;
+}
+
+std::string classicOutDir() {
+    if (const char *dir = classicBenchmarkDir()) return dir;
+    return std::string(EVENGINE_TEST_BINARY_DIR) + "/out/classic_scenes";
+}
 
 void saveFramePng(zeroerr::TestContext *_ZEROERR_TEST_CONTEXT, Graphics * /*gfx*/, const std::string &name,
                   eve::image::ImageData *frame) {
@@ -1616,6 +1626,8 @@ std::vector<float> flyThroughConfigs(zeroerr::TestContext *_ZEROERR_TEST_CONTEXT
     REQUIRE(path.size() >= 2);
     REQUIRE(actors.env != nullptr);
 
+    if (classicBenchmarkDir()) std::printf("ClassicBenchmark backend=%s\n", gfx->getBackendName().c_str());
+
     const RenderCfg phases[] = {
         RenderCfg::AmbientOnly,   RenderCfg::DirectionalLit, RenderCfg::DirectionalShadows,
         RenderCfg::MultiPointLit, RenderCfg::IblReflections,
@@ -1714,7 +1726,7 @@ std::vector<float> flyThroughConfigs(zeroerr::TestContext *_ZEROERR_TEST_CONTEXT
         phaseLuma.push_back(L);
         eve::image::ImageData *snap = gfx->newImageData();
         REQUIRE(snap != nullptr);
-        if (dumpPhaseFrames())
+        if (classicBenchmarkDir() || dumpPhaseFrames())
             saveFramePng(_ZEROERR_TEST_CONTEXT, gfx, std::string(sceneTag) + "_" + cfgName(phases[pi]) + ".png", snap);
         auditCapturedFrame(_ZEROERR_TEST_CONTEXT, snap, gfx, sceneTag, cfgName(phases[pi]));
         delete snap;

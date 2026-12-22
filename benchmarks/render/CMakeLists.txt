@@ -1,4 +1,4 @@
-add_executable(render_benchmark main.cpp)
+add_executable(render_benchmark main.cpp CornellCapture.cpp)
 
 if(TARGET EVAnimation AND TARGET EVScene)
     target_sources(render_benchmark PRIVATE GameplayBenchmark.cpp)
