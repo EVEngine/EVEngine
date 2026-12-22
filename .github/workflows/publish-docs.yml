@@ -55,9 +55,12 @@ jobs:
       - name: Build docs
         timeout-minutes: 15
         run: |
-          cmake -S docs -B build/docs
+          cmake -S docs -B build/docs -DEVENGINE_DOC_SOURCES=OFF -DEVENGINE_DOC_LANGUAGE=Chinese
           cmake --build build/docs --target docs
-          for page in index usr_game_development mod_os mod_graphics_api_reference mod_physics_en mod_animation_en; do
+          cmake -S docs -B build/docs-en -DEVENGINE_DOC_SOURCES=OFF -DEVENGINE_DOC_LANGUAGE=English
+          cmake --build build/docs-en --target docs
+          python3 docs/link_languages.py
+          for page in index usr_game_development mod_os mod_graphics_api_reference en/mod_physics_en en/mod_animation_en; do
             test -f "docs/api/html/${page}.html" || {
               echo "Missing generated documentation page: ${page}.html"
               exit 1

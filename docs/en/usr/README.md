@@ -6,7 +6,7 @@ EVEngine is a lightweight, Squirrel-driven engine for 2D, third-person 3D and mi
 
 This English guide is maintained by hand. The Chinese documentation is authoritative; changes to behavior should be documented there first and then reflected here. APIs are still evolving. Run the SDK's `share/eve/examples/basic/` after an upgrade before adapting your game.
 
-The [online documentation](https://evengine.github.io/EVEngine/) includes user guides and the generated C++ API reference. For callable EveScript methods, use the SDK's `share/eve/ai/eve-api.json`, editor completion or MCP API lookup; C++ public methods are not necessarily script bindings. See [API conventions](API-CONVENTIONS.md).
+The [online documentation](https://evengine.github.io/EVEngine/en/) includes user guides and the generated C++ API reference. For callable EveScript methods, use the SDK's `share/eve/ai/eve-api.json`, editor completion or MCP API lookup; C++ public methods are not necessarily script bindings. See [API conventions](API-CONVENTIONS.md).
 
 For finding real objects such as "the door left of the chest", see the
 [scene semantic-search tutorial (Chinese)](../../usr/modules/scene/semantic-search.md).

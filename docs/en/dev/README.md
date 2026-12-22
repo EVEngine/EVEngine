@@ -17,7 +17,7 @@ English documentation is maintained by hand. Chinese is authoritative: update th
 7. [Result contracts](RESULT-CONTRACTS.md): checked results and ownership tokens.
 8. [Release process](RELEASING.md): branches, SDK gates, promotion and recovery.
 
-Public signatures belong in the generated [C++ reference](https://evengine.github.io/EVEngine/) and the SDK's `share/eve/ai/eve-api.json`. Guides explain workflows and behavioral constraints rather than repeating method-name lists.
+Public signatures belong in the generated [C++ reference](https://evengine.github.io/EVEngine/en/) and the SDK's `share/eve/ai/eve-api.json`. Guides explain workflows and behavioral constraints rather than repeating method-name lists.
 
 ## Repository map
 
