@@ -87,11 +87,21 @@ layout(set = 1, binding = 24, std430) readonly buffer VgClusters {
 layout(set = 1, binding = 25, std430) readonly buffer VgClusterAssets {
     uint vgClusterAssets[];
 };
-layout(set = 1, binding = 28, std430) readonly buffer VgAssetMaterials {
-    uint vgAssetMaterials[];
+struct VgInstance {
+    mat4 model;
+    uint materialId;
+    uint assetId;
+    uint clusterBase;
+    uint clusterCount;
 };
-layout(set = 1, binding = 29, std430) readonly buffer VgAssetModels {
-    mat4 vgAssetModels[];
+layout(set = 1, binding = 29, std430) readonly buffer VgInstances {
+    VgInstance vgInstances[];
+};
+layout(set = 1, binding = 31, std430) readonly buffer VgNormals {
+    float vgNrm[];
+};
+layout(set = 1, binding = 32, std430) readonly buffer VgUvs {
+    float vgUv[];
 };
 
 #include "pbr_shade.glsl"
@@ -125,10 +135,10 @@ void main() {
     vec3 viewPos;
     if ((vis.x & 0x80000000u) != 0u) {
         // Virtual-geometry cluster: flat shading from the cluster stream.
-        uint clusterId = vis.x & 0x7FFFFFFFu;
-        uint asset = vgClusterAssets[clusterId];
-        m = materials[vgAssetMaterials[asset]];
-        mat4 model = vgAssetModels[asset];
+        uint packed = vis.x & 0x7FFFFFFFu;
+        uint instId = packed >> 16;
+        m = materials[vgInstances[instId].materialId];
+        mat4 model = vgInstances[instId].model;
         uint triBase = vis.y;
         uint i0 = vgTri[triBase + 0u];
         uint i1 = vgTri[triBase + 1u];
@@ -140,9 +150,17 @@ void main() {
         vec4 w1 = model * vec4(p1, 1.0);
         vec4 w2 = model * vec4(p2, 1.0);
         world = w0 * bary.x + w1 * bary.y + w2 * bary.z;
-        // Same face normal the vis pass computed (world-space edges).
-        worldN = normalize(cross(w1.xyz - w0.xyz, w2.xyz - w0.xyz));
-        uv = vec2(0.0);
+        vec3 n0 = vec3(vgNrm[3u * i0], vgNrm[3u * i0 + 1u], vgNrm[3u * i0 + 2u]);
+        vec3 n1 = vec3(vgNrm[3u * i1], vgNrm[3u * i1 + 1u], vgNrm[3u * i1 + 2u]);
+        vec3 n2 = vec3(vgNrm[3u * i2], vgNrm[3u * i2 + 1u], vgNrm[3u * i2 + 2u]);
+        vec3 objN = n0 * bary.x + n1 * bary.y + n2 * bary.z;
+        mat3 normalMat = transpose(inverse(mat3(model)));
+        vec3 faceN = normalize(cross(w1.xyz - w0.xyz, w2.xyz - w0.xyz));
+        worldN = length(objN) > 1e-5 ? normalize(normalMat * objN) : faceN;
+        vec2 uv0 = vec2(vgUv[2u * i0], vgUv[2u * i0 + 1u]);
+        vec2 uv1 = vec2(vgUv[2u * i1], vgUv[2u * i1 + 1u]);
+        vec2 uv2 = vec2(vgUv[2u * i2], vgUv[2u * i2 + 1u]);
+        uv = uv0 * bary.x + uv1 * bary.y + uv2 * bary.z;
         viewPos = (ubo.view * world).xyz;
     } else {
         uint inst = vis.x;
@@ -185,9 +203,7 @@ void main() {
     if (dot(N, V) < 0.0)
         N = -N;
 
-    vec3 color = (vis.x & 0x80000000u) != 0u
-                     ? shadeGpuDrivenPixelFlat(m, shadingInstance, N, V, worldPos, viewPos)
-                     : shadeGpuDrivenPixel(m, shadingInstance, N, V, worldPos, viewPos, uv);
+    vec3 color = shadeGpuDrivenPixel(m, shadingInstance, N, V, worldPos, viewPos, uv);
 
     // Write the same depth the forward pass would have: hair/transparent
     // geometry later in the scene pass depth-tests against the opaque depth.

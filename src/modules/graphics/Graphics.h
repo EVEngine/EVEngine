@@ -451,7 +451,8 @@ public:
 
     /**
      * @brief Register one instance of a VG asset this frame (model + material).
-     * The first instance per asset wins; returns false for unknown assets.
+     * Appends one instance for this frame. Returns false when the asset is
+     * unknown or the per-frame instance budget is exhausted.
      */
     /** @compatibility Legacy boolean facade over backend submission status. */
     /** @brief Gpu driven vg set instance. */

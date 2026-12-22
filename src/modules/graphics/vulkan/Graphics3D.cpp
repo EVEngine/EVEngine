@@ -84,6 +84,8 @@ void Graphics::begin3DFrame() {
     recordDeferredFrameGraph();
     recordDecalPass();
     vgAnyThisFrame_ = false;
+    vgFrameInstanceCount_ = 0;
+    vgFrameWorkCount_     = 0;
     currentFrameArena().reset();
     ensureGpuDrivenCullResources(gbufferWidth > 0 ? gbufferWidth : int(swapchain.extent.width),
                                  gbufferHeight > 0 ? gbufferHeight : int(swapchain.extent.height));

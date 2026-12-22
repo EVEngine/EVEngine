@@ -1737,21 +1737,37 @@ private:
     // ---- GPU-driven (stage 3): virtual geometry ----
     static constexpr uint32_t kMaxVgAssets = 64;
     static constexpr uint32_t kMaxVgClusters = 65536;
+    static constexpr uint32_t kMaxVgInstances = 256;
+    struct VgGpuInstance {
+        glm::mat4 model{1.f};
+        uint32_t  materialId   = 0;
+        uint32_t  assetId      = 0;
+        uint32_t  clusterBase  = 0;
+        uint32_t  clusterCount = 0;
+    };
+    struct VgAssetRange {
+        uint32_t clusterBase  = 0;
+        uint32_t clusterCount = 0;
+    };
     struct VgGpuBuffers {
         vkb::GenericBuffer positions;      // float xyz stream (growable)
+        vkb::GenericBuffer normals;        // float xyz stream
+        vkb::GenericBuffer uvs;            // float st stream
         vkb::GenericBuffer triangles;      // u32 global triangle stream
         vkb::GenericBuffer clusters;       // GpuVgCluster (4 x uvec4)
         vkb::GenericBuffer clusterAssets;  // u32 per cluster -> asset id
         vkb::GenericBuffer visible;        // kAsyncResourceCopies x (counter + ids)
         vkb::GenericBuffer indirect;       // kAsyncResourceCopies x VkDrawIndirectCommand
-        vkb::GenericBuffer assetMaterials; // kAsyncResourceCopies x u32 per asset
-        vkb::GenericBuffer assetModels;    // kAsyncResourceCopies x mat4 per asset
+        vkb::GenericBuffer instances;      // kAsyncResourceCopies x VgGpuInstance
     };
     VgGpuBuffers vgGpu_;
+    std::vector<VgAssetRange> vgAssetRanges_;
     uint32_t vgClusterCount_ = 0;   // total clusters across uploaded assets
     uint32_t vgAssetCount_ = 0;
     uint32_t vgVertexCount_ = 0;    // global position-stream vertices
     uint32_t vgTriangleCount_ = 0;  // global triangle-stream indices
+    uint32_t                  vgFrameInstanceCount_ = 0;
+    uint32_t                  vgFrameWorkCount_     = 0;
     uint32_t vgLastVisible_ = 0;
     bool vgAnyThisFrame_ = false;
     ComputePass vgCullPass_;

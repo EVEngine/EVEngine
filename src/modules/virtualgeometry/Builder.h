@@ -27,6 +27,7 @@ public:
         int vertexCount = 0;
         const float *positions = nullptr;  // xyz packed
         const float *normals = nullptr;    // optional xyz packed
+        const float         *uvs         = nullptr;    // optional st packed
         const std::uint32_t *indices = nullptr;  // triangle list (count % 3 == 0)
         int indexCount = 0;
     };
