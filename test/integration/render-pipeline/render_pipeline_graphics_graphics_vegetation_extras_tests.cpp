@@ -2528,8 +2528,10 @@ TEST_CASE("virtualgeometry.gpu.rasterizesTrianglesPastFirstWorkgroupStride") {
     for (int i = 0; i < 130; ++i) indices.insert(indices.end(), {0, 1, 2});
     for (int i = 0; i < 128; ++i) indices.insert(indices.end(), {3, 4, 5});
     indices.insert(indices.end(), {3, 5, 6});
-    const VirtualGeometryBuilder::MeshInput input{7, positions, nullptr, indices.data(),
-                                                  static_cast<int>(indices.size())};
+    const VirtualGeometryBuilder::MeshInput input{.vertexCount = 7,
+                                                  .positions   = positions,
+                                                  .indices     = indices.data(),
+                                                  .indexCount  = static_cast<int>(indices.size())};
     VirtualGeometryAsset                    asset;
     REQUIRE(VirtualGeometryBuilder().build(input, {}, asset));
     REQUIRE_EQ(asset.clusters.size(), 5U);
