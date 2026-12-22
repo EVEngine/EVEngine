@@ -7,113 +7,113 @@
 
 ## 接收者见绑定源码
 
-- `addBuildingAmmoSupply(subjectText: string, rounds: float)` → `Table<string, dynamic>`；[绑定实现 L4991](../../../../src/modules/rts/RTS.cpp#L4991)。
-- `addMatchParticipant(matchText: string, factionText: string, team: int)` → `Table<string, dynamic>`；[绑定实现 L3697](../../../../src/modules/rts/RTS.cpp#L3697)。
-- `addUnitAmmoSupply(subjectText: string, rounds: float)` → `Table<string, dynamic>`；[绑定实现 L4980](../../../../src/modules/rts/RTS.cpp#L4980)。
-- `addUnitReserveAmmo(subjectText: string, rounds: int)` → `Table<string, dynamic>`；[绑定实现 L4969](../../../../src/modules/rts/RTS.cpp#L4969)。
-- `applyStatusEffect(sourceText: string, targetText: string, effect: string, durationOverride: float)` → `Table<string, dynamic>`；[绑定实现 L5022](../../../../src/modules/rts/RTS.cpp#L5022)。
-- `assignBuilder(workerText: string, buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4954](../../../../src/modules/rts/RTS.cpp#L4954)。
-- `assignWorker(workerText: string, nodeText: string, dropoffText: string)` → `Table<string, dynamic>`；[绑定实现 L4896](../../../../src/modules/rts/RTS.cpp#L4896)。
-- `attackGroundUnits(subjectTexts: string, x: float, y: float, append: bool)` → `Table<string, dynamic>`；[绑定实现 L4857](../../../../src/modules/rts/RTS.cpp#L4857)。
+- `addBuildingAmmoSupply(subjectText: string, rounds: float)` → `Table<string, dynamic>`；[绑定实现 L5099](../../../../src/modules/rts/RTS.cpp#L5099)。
+- `addMatchParticipant(matchText: string, factionText: string, team: int)` → `Table<string, dynamic>`；[绑定实现 L3805](../../../../src/modules/rts/RTS.cpp#L3805)。
+- `addUnitAmmoSupply(subjectText: string, rounds: float)` → `Table<string, dynamic>`；[绑定实现 L5088](../../../../src/modules/rts/RTS.cpp#L5088)。
+- `addUnitReserveAmmo(subjectText: string, rounds: int)` → `Table<string, dynamic>`；[绑定实现 L5077](../../../../src/modules/rts/RTS.cpp#L5077)。
+- `applyStatusEffect(sourceText: string, targetText: string, effect: string, durationOverride: float)` → `Table<string, dynamic>`；[绑定实现 L5130](../../../../src/modules/rts/RTS.cpp#L5130)。
+- `assignBuilder(workerText: string, buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L5062](../../../../src/modules/rts/RTS.cpp#L5062)。
+- `assignWorker(workerText: string, nodeText: string, dropoffText: string)` → `Table<string, dynamic>`；[绑定实现 L5004](../../../../src/modules/rts/RTS.cpp#L5004)。
+- `attackGroundUnits(subjectTexts: string, x: float, y: float, append: bool)` → `Table<string, dynamic>`；[绑定实现 L4965](../../../../src/modules/rts/RTS.cpp#L4965)。
 - `attackMoveUnits(subjectTexts: Array<dynamic>, x: float, y: float, append: bool, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L128](../../../../src/modules/rts/RTSFormationBindings.cpp#L128)。
-- `attackUnits(subjectTexts: string, targetText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L4837](../../../../src/modules/rts/RTS.cpp#L4837)。
-- `boardTransportUnits(subjectTexts: string, transportText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L5144](../../../../src/modules/rts/RTS.cpp#L5144)。
-- `buildingCount()` → `dynamic`；[绑定实现 L3622](../../../../src/modules/rts/RTS.cpp#L3622)。
-- `cancelFireSupport(requesterText: string)` → `Table<string, dynamic>`；[绑定实现 L5059](../../../../src/modules/rts/RTS.cpp#L5059)。
-- `cancelScriptAbility(casterText: string)` → `Table<string, dynamic>`；[绑定实现 L4290](../../../../src/modules/rts/RTS.cpp#L4290)。
-- `cancelScriptConstruction(buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4234](../../../../src/modules/rts/RTS.cpp#L4234)。
-- `cancelScriptProduction(producerText: string, queueIndex: int)` → `Table<string, dynamic>`；[绑定实现 L4257](../../../../src/modules/rts/RTS.cpp#L4257)。
-- `captureScriptCheckpoint(name: string)` → `Table<string, dynamic>`；[绑定实现 L4045](../../../../src/modules/rts/RTS.cpp#L4045)。
-- `captureUnits(subjectTexts: string, buildingText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L5104](../../../../src/modules/rts/RTS.cpp#L5104)。
-- `castScriptAbility(casterText: string, ability: string, targetText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4272](../../../../src/modules/rts/RTS.cpp#L4272)。
-- `clearBuildingRally(producerText: string)` → `Table<string, dynamic>`；[绑定实现 L4330](../../../../src/modules/rts/RTS.cpp#L4330)。
-- `configureAutoConstruction(factionText: string, enabled: bool, maxBuildersPerSite: int, reserveWorkers: int)` → `Table<string, dynamic>`；[绑定实现 L4922](../../../../src/modules/rts/RTS.cpp#L4922)。
-- `configureAutoRepair(factionText: string, enabled: bool, maxRepairersPerBuilding: int, reserveWorkers: int)` → `Table<string, dynamic>`；[绑定实现 L4938](../../../../src/modules/rts/RTS.cpp#L4938)。
-- `configureScriptAI(factionText: string, workerText: string, armyText: string, targetBuildingText: string, desiredWorkers: int, attackThreshold: int, thinkInterval: float, formationSpacing: float, enabled: bool)` → `Table<string, dynamic>`；[绑定实现 L4133](../../../../src/modules/rts/RTS.cpp#L4133)。
-- `configureSettlementRulesJson(json: string)` → `Table<string, dynamic>`；[绑定实现 L3629](../../../../src/modules/rts/RTS.cpp#L3629)。
-- `escortUnits(subjectTexts: string, targetText: string, guardRadius: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L4878](../../../../src/modules/rts/RTS.cpp#L4878)。
-- `evacuateBuilding(buildingText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L5175](../../../../src/modules/rts/RTS.cpp#L5175)。
-- `exportScriptCommandLog()` → `Table<string, dynamic>`；[绑定实现 L4437](../../../../src/modules/rts/RTS.cpp#L4437)。
-- `factionCount()` → `dynamic`；[绑定实现 L3625](../../../../src/modules/rts/RTS.cpp#L3625)。
-- `garrisonUnits(subjectTexts: string, buildingText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L5124](../../../../src/modules/rts/RTS.cpp#L5124)。
-- `getName()` → `string`；[绑定实现 L3617](../../../../src/modules/rts/RTS.cpp#L3617)。
-- `heal(sourceText: string, targetText: string, amount: float)` → `Table<string, dynamic>`；[绑定实现 L5012](../../../../src/modules/rts/RTS.cpp#L5012)。
-- `holdUnits(subjectTexts: string)` → `Table<string, dynamic>`；[绑定实现 L5203](../../../../src/modules/rts/RTS.cpp#L5203)。
-- `importScriptCommandLog(text: string, clearExisting: bool)` → `Table<string, dynamic>`；[绑定实现 L4441](../../../../src/modules/rts/RTS.cpp#L4441)。
-- `inspectFrameEvents()` → `Table<string, dynamic>`；[绑定实现 L4033](../../../../src/modules/rts/RTS.cpp#L4033)。
+- `attackUnits(subjectTexts: string, targetText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L4945](../../../../src/modules/rts/RTS.cpp#L4945)。
+- `boardTransportUnits(subjectTexts: string, transportText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L5252](../../../../src/modules/rts/RTS.cpp#L5252)。
+- `buildingCount()` → `dynamic`；[绑定实现 L3730](../../../../src/modules/rts/RTS.cpp#L3730)。
+- `cancelFireSupport(requesterText: string)` → `Table<string, dynamic>`；[绑定实现 L5167](../../../../src/modules/rts/RTS.cpp#L5167)。
+- `cancelScriptAbility(casterText: string)` → `Table<string, dynamic>`；[绑定实现 L4398](../../../../src/modules/rts/RTS.cpp#L4398)。
+- `cancelScriptConstruction(buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4342](../../../../src/modules/rts/RTS.cpp#L4342)。
+- `cancelScriptProduction(producerText: string, queueIndex: int)` → `Table<string, dynamic>`；[绑定实现 L4365](../../../../src/modules/rts/RTS.cpp#L4365)。
+- `captureScriptCheckpoint(name: string)` → `Table<string, dynamic>`；[绑定实现 L4153](../../../../src/modules/rts/RTS.cpp#L4153)。
+- `captureUnits(subjectTexts: string, buildingText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L5212](../../../../src/modules/rts/RTS.cpp#L5212)。
+- `castScriptAbility(casterText: string, ability: string, targetText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4380](../../../../src/modules/rts/RTS.cpp#L4380)。
+- `clearBuildingRally(producerText: string)` → `Table<string, dynamic>`；[绑定实现 L4438](../../../../src/modules/rts/RTS.cpp#L4438)。
+- `configureAutoConstruction(factionText: string, enabled: bool, maxBuildersPerSite: int, reserveWorkers: int)` → `Table<string, dynamic>`；[绑定实现 L5030](../../../../src/modules/rts/RTS.cpp#L5030)。
+- `configureAutoRepair(factionText: string, enabled: bool, maxRepairersPerBuilding: int, reserveWorkers: int)` → `Table<string, dynamic>`；[绑定实现 L5046](../../../../src/modules/rts/RTS.cpp#L5046)。
+- `configureScriptAI(factionText: string, workerText: string, armyText: string, targetBuildingText: string, desiredWorkers: int, attackThreshold: int, thinkInterval: float, formationSpacing: float, enabled: bool)` → `Table<string, dynamic>`；[绑定实现 L4241](../../../../src/modules/rts/RTS.cpp#L4241)。
+- `configureSettlementRulesJson(json: string)` → `Table<string, dynamic>`；[绑定实现 L3737](../../../../src/modules/rts/RTS.cpp#L3737)。
+- `escortUnits(subjectTexts: string, targetText: string, guardRadius: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L4986](../../../../src/modules/rts/RTS.cpp#L4986)。
+- `evacuateBuilding(buildingText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L5283](../../../../src/modules/rts/RTS.cpp#L5283)。
+- `exportScriptCommandLog()` → `Table<string, dynamic>`；[绑定实现 L4545](../../../../src/modules/rts/RTS.cpp#L4545)。
+- `factionCount()` → `dynamic`；[绑定实现 L3733](../../../../src/modules/rts/RTS.cpp#L3733)。
+- `garrisonUnits(subjectTexts: string, buildingText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L5232](../../../../src/modules/rts/RTS.cpp#L5232)。
+- `getName()` → `string`；[绑定实现 L3725](../../../../src/modules/rts/RTS.cpp#L3725)。
+- `heal(sourceText: string, targetText: string, amount: float)` → `Table<string, dynamic>`；[绑定实现 L5120](../../../../src/modules/rts/RTS.cpp#L5120)。
+- `holdUnits(subjectTexts: string)` → `Table<string, dynamic>`；[绑定实现 L5311](../../../../src/modules/rts/RTS.cpp#L5311)。
+- `importScriptCommandLog(text: string, clearExisting: bool)` → `Table<string, dynamic>`；[绑定实现 L4549](../../../../src/modules/rts/RTS.cpp#L4549)。
+- `inspectFrameEvents()` → `Table<string, dynamic>`；[绑定实现 L4141](../../../../src/modules/rts/RTS.cpp#L4141)。
 - `inspectScriptEconomy(factionText: string)` → `Table<string, dynamic>`；[绑定实现 L28](../../../../src/modules/rts/RTSScriptEconomy.cpp#L28)。
-- `linkBuildingRally(producerText: string, sourceText: string)` → `Table<string, dynamic>`；[绑定实现 L4315](../../../../src/modules/rts/RTS.cpp#L4315)。
-- `matchCount()` → `dynamic`；[绑定实现 L3626](../../../../src/modules/rts/RTS.cpp#L3626)。
+- `linkBuildingRally(producerText: string, sourceText: string)` → `Table<string, dynamic>`；[绑定实现 L4423](../../../../src/modules/rts/RTS.cpp#L4423)。
+- `matchCount()` → `dynamic`；[绑定实现 L3734](../../../../src/modules/rts/RTS.cpp#L3734)。
 - `moveFormationUnits(texts: Array<dynamic>, x: float, y: float, append: bool, kind: string, spacing: float, columns: int, rotation: float)` → `Table<string, dynamic>`；[绑定实现 L143](../../../../src/modules/rts/RTSFormationBindings.cpp#L143)。
 - `moveUnits(subjectTexts: Array<dynamic>, x: float, y: float, append: bool, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L114](../../../../src/modules/rts/RTSFormationBindings.cpp#L114)。
-- `patrolUnits(subjectTexts: string, x: float, y: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L5070](../../../../src/modules/rts/RTS.cpp#L5070)。
-- `playerCount()` → `dynamic`；[绑定实现 L3624](../../../../src/modules/rts/RTS.cpp#L3624)。
-- `queueScriptAbilityCommand(tick: int, casterText: string, ability: string, targetText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4531](../../../../src/modules/rts/RTS.cpp#L4531)。
-- `queueScriptAppendAttackMoveCommand(tick: int, subjects: string, x: float, y: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L4796](../../../../src/modules/rts/RTS.cpp#L4796)。
-- `queueScriptAppendMoveCommand(tick: int, subjects: string, x: float, y: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L4786](../../../../src/modules/rts/RTS.cpp#L4786)。
-- `queueScriptAttack(tick: int, subjectTexts: string, targetText: string)` → `Table<string, dynamic>`；[绑定实现 L4676](../../../../src/modules/rts/RTS.cpp#L4676)。
-- `queueScriptAttackGroundCommand(tick: int, subjects: string, x: float, y: float, append: bool)` → `Table<string, dynamic>`；[绑定实现 L4781](../../../../src/modules/rts/RTS.cpp#L4781)。
-- `queueScriptAttackMove(tick: int, subjectTexts: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4658](../../../../src/modules/rts/RTS.cpp#L4658)。
-- `queueScriptBoardTransportCommand(tick: int, subjects: string, target: string)` → `Table<string, dynamic>`；[绑定实现 L4828](../../../../src/modules/rts/RTS.cpp#L4828)。
-- `queueScriptCancelAbilityCommand(tick: int, subjectTexts: string)` → `Table<string, dynamic>`；[绑定实现 L4570](../../../../src/modules/rts/RTS.cpp#L4570)。
-- `queueScriptCancelConstructionCommand(tick: int, buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4632](../../../../src/modules/rts/RTS.cpp#L4632)。
-- `queueScriptCancelFireSupportCommand(tick: int, requesterText: string)` → `Table<string, dynamic>`；[绑定实现 L4604](../../../../src/modules/rts/RTS.cpp#L4604)。
-- `queueScriptCancelProductionCommand(tick: int, producerText: string, queueIndex: int)` → `Table<string, dynamic>`；[绑定实现 L4555](../../../../src/modules/rts/RTS.cpp#L4555)。
-- `queueScriptCaptureCommand(tick: int, subjects: string, target: string)` → `Table<string, dynamic>`；[绑定实现 L4818](../../../../src/modules/rts/RTS.cpp#L4818)。
-- `queueScriptConstructionCommand(tick: int, factionText: string, builderText: string, buildingSubjectText: string, definitionText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4444](../../../../src/modules/rts/RTS.cpp#L4444)。
-- `queueScriptEscortCommand(tick: int, subjectTexts: string, targetText: string, guardRadius: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L4721](../../../../src/modules/rts/RTS.cpp#L4721)。
-- `queueScriptFireSupportCommand(tick: int, requesterText: string, x: float, y: float, radius: float, shotsPerResponder: int, maxResponders: int)` → `Table<string, dynamic>`；[绑定实现 L4584](../../../../src/modules/rts/RTS.cpp#L4584)。
+- `patrolUnits(subjectTexts: string, x: float, y: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L5178](../../../../src/modules/rts/RTS.cpp#L5178)。
+- `playerCount()` → `dynamic`；[绑定实现 L3732](../../../../src/modules/rts/RTS.cpp#L3732)。
+- `queueScriptAbilityCommand(tick: int, casterText: string, ability: string, targetText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4639](../../../../src/modules/rts/RTS.cpp#L4639)。
+- `queueScriptAppendAttackMoveCommand(tick: int, subjects: string, x: float, y: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L4904](../../../../src/modules/rts/RTS.cpp#L4904)。
+- `queueScriptAppendMoveCommand(tick: int, subjects: string, x: float, y: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L4894](../../../../src/modules/rts/RTS.cpp#L4894)。
+- `queueScriptAttack(tick: int, subjectTexts: string, targetText: string)` → `Table<string, dynamic>`；[绑定实现 L4784](../../../../src/modules/rts/RTS.cpp#L4784)。
+- `queueScriptAttackGroundCommand(tick: int, subjects: string, x: float, y: float, append: bool)` → `Table<string, dynamic>`；[绑定实现 L4889](../../../../src/modules/rts/RTS.cpp#L4889)。
+- `queueScriptAttackMove(tick: int, subjectTexts: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4766](../../../../src/modules/rts/RTS.cpp#L4766)。
+- `queueScriptBoardTransportCommand(tick: int, subjects: string, target: string)` → `Table<string, dynamic>`；[绑定实现 L4936](../../../../src/modules/rts/RTS.cpp#L4936)。
+- `queueScriptCancelAbilityCommand(tick: int, subjectTexts: string)` → `Table<string, dynamic>`；[绑定实现 L4678](../../../../src/modules/rts/RTS.cpp#L4678)。
+- `queueScriptCancelConstructionCommand(tick: int, buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4740](../../../../src/modules/rts/RTS.cpp#L4740)。
+- `queueScriptCancelFireSupportCommand(tick: int, requesterText: string)` → `Table<string, dynamic>`；[绑定实现 L4712](../../../../src/modules/rts/RTS.cpp#L4712)。
+- `queueScriptCancelProductionCommand(tick: int, producerText: string, queueIndex: int)` → `Table<string, dynamic>`；[绑定实现 L4663](../../../../src/modules/rts/RTS.cpp#L4663)。
+- `queueScriptCaptureCommand(tick: int, subjects: string, target: string)` → `Table<string, dynamic>`；[绑定实现 L4926](../../../../src/modules/rts/RTS.cpp#L4926)。
+- `queueScriptConstructionCommand(tick: int, factionText: string, builderText: string, buildingSubjectText: string, definitionText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4552](../../../../src/modules/rts/RTS.cpp#L4552)。
+- `queueScriptEscortCommand(tick: int, subjectTexts: string, targetText: string, guardRadius: float, spacing: float)` → `Table<string, dynamic>`；[绑定实现 L4829](../../../../src/modules/rts/RTS.cpp#L4829)。
+- `queueScriptFireSupportCommand(tick: int, requesterText: string, x: float, y: float, radius: float, shotsPerResponder: int, maxResponders: int)` → `Table<string, dynamic>`；[绑定实现 L4692](../../../../src/modules/rts/RTS.cpp#L4692)。
 - `queueScriptFormationMove(tick: int, texts: Array<dynamic>, x: float, y: float, append: bool, kind: string, spacing: float, columns: int, rotation: float)` → `Table<string, dynamic>`；[绑定实现 L158](../../../../src/modules/rts/RTSFormationBindings.cpp#L158)。
-- `queueScriptGarrisonCommand(tick: int, subjects: string, target: string)` → `Table<string, dynamic>`；[绑定实现 L4823](../../../../src/modules/rts/RTS.cpp#L4823)。
+- `queueScriptGarrisonCommand(tick: int, subjects: string, target: string)` → `Table<string, dynamic>`；[绑定实现 L4931](../../../../src/modules/rts/RTS.cpp#L4931)。
 - `queueScriptGroupMove(tick: int, texts: Array<dynamic>, x: float, y: float, kind: string, spacing: float, columns: int, rotation: float, leadDistance: float)` → `Table<string, dynamic>`；[绑定实现 L94](../../../../src/modules/rts/RTSFormationBindings.cpp#L94)。
-- `queueScriptHoldCommand(tick: int, subjects: string)` → `Table<string, dynamic>`；[绑定实现 L4772](../../../../src/modules/rts/RTS.cpp#L4772)。
-- `queueScriptMove(tick: int, subjectTexts: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4640](../../../../src/modules/rts/RTS.cpp#L4640)。
-- `queueScriptPatrolCommand(tick: int, subjects: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4776](../../../../src/modules/rts/RTS.cpp#L4776)。
-- `queueScriptProductionCommand(tick: int, producerText: string, unitSubjectText: string, definitionText: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4470](../../../../src/modules/rts/RTS.cpp#L4470)。
-- `queueScriptReinforcement(producerText: string, unitSubjectText: string, definitionText: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4176](../../../../src/modules/rts/RTS.cpp#L4176)。
-- `queueScriptReinforcementCommand(tick: int, producerText: string, unitSubjectText: string, definitionText: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4492](../../../../src/modules/rts/RTS.cpp#L4492)。
-- `queueScriptRepairCommand(tick: int, subjects: string, target: string)` → `Table<string, dynamic>`；[绑定实现 L4813](../../../../src/modules/rts/RTS.cpp#L4813)。
-- `queueScriptResearch(producerText: string, upgrade: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4241](../../../../src/modules/rts/RTS.cpp#L4241)。
-- `queueScriptResearchCommand(tick: int, producerText: string, upgrade: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4514](../../../../src/modules/rts/RTS.cpp#L4514)。
-- `queueScriptSellBuildingCommand(tick: int, buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4636](../../../../src/modules/rts/RTS.cpp#L4636)。
-- `queueScriptStopCommand(tick: int, subjects: string)` → `Table<string, dynamic>`；[绑定实现 L4768](../../../../src/modules/rts/RTS.cpp#L4768)。
-- `queueScriptSuppressAreaCommand(tick: int, subjectTexts: string, startX: float, startY: float, endX: float, endY: float, width: float, shotsPerUnit: int)` → `Table<string, dynamic>`；[绑定实现 L4701](../../../../src/modules/rts/RTS.cpp#L4701)。
-- `queueScriptUnit(producerText: string, unitSubjectText: string, definitionText: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4155](../../../../src/modules/rts/RTS.cpp#L4155)。
-- `removeScriptCheckpoint(name: string)` → `Table<string, dynamic>`；[绑定实现 L4051](../../../../src/modules/rts/RTS.cpp#L4051)。
-- `removeSubject(subjectText: string)` → `Table<string, dynamic>`；[绑定实现 L3638](../../../../src/modules/rts/RTS.cpp#L3638)。
-- `repairUnits(subjectTexts: string, buildingText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L5084](../../../../src/modules/rts/RTS.cpp#L5084)。
-- `requestFireSupport(requesterText: string, x: float, y: float, radius: float, shotsPerResponder: int, maxResponders: int)` → `Table<string, dynamic>`；[绑定实现 L5038](../../../../src/modules/rts/RTS.cpp#L5038)。
-- `resourceNodeCount()` → `dynamic`；[绑定实现 L3623](../../../../src/modules/rts/RTS.cpp#L3623)。
-- `restoreScriptCheckpoint(name: string)` → `Table<string, dynamic>`；[绑定实现 L4048](../../../../src/modules/rts/RTS.cpp#L4048)。
-- `scriptContact(factionText: string, targetText: string)` → `Table<string, dynamic>`；[绑定实现 L4095](../../../../src/modules/rts/RTS.cpp#L4095)。
-- `scriptResource(factionText: string, resource: string)` → `Table<string, dynamic>`；[绑定实现 L4121](../../../../src/modules/rts/RTS.cpp#L4121)。
-- `scriptTerrainElevation(x: int, y: int)` → `Table<string, dynamic>`；[绑定实现 L4069](../../../../src/modules/rts/RTS.cpp#L4069)。
-- `scriptTick()` → `dynamic`；[绑定实现 L3627](../../../../src/modules/rts/RTS.cpp#L3627)。
-- `sellScriptBuilding(buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4238](../../../../src/modules/rts/RTS.cpp#L4238)。
-- `setBuildingRally(producerText: string, x: float, y: float, attackMove: bool, groupedReinforcements: bool)` → `Table<string, dynamic>`；[绑定实现 L4300](../../../../src/modules/rts/RTS.cpp#L4300)。
-- `setReinforcementAutoCancel(producerText: string, seconds: float)` → `Table<string, dynamic>`；[绑定实现 L4397](../../../../src/modules/rts/RTS.cpp#L4397)。
-- `setReinforcementFallback(producerText: string, preferred: string, fallback: string)` → `Table<string, dynamic>`；[绑定实现 L4385](../../../../src/modules/rts/RTS.cpp#L4385)。
-- `setReinforcementLimit(producerText: string, maximum: int)` → `Table<string, dynamic>`；[绑定实现 L4340](../../../../src/modules/rts/RTS.cpp#L4340)。
-- `setReinforcementTransport(producerText: string, transportText: string, minimumLoad: int)` → `Table<string, dynamic>`；[绑定实现 L4408](../../../../src/modules/rts/RTS.cpp#L4408)。
-- `setReinforcementTypeLimit(producerText: string, unitType: string, maximum: int)` → `Table<string, dynamic>`；[绑定实现 L4355](../../../../src/modules/rts/RTS.cpp#L4355)。
-- `setReinforcementTypePriority(producerText: string, unitType: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4373](../../../../src/modules/rts/RTS.cpp#L4373)。
-- `setScriptNavigationBlocked(x: int, y: int, blocked: bool)` → `Table<string, dynamic>`；[绑定实现 L4060](../../../../src/modules/rts/RTS.cpp#L4060)。
-- `setScriptNavigationCost(x: int, y: int, cost: float)` → `Table<string, dynamic>`；[绑定实现 L4063](../../../../src/modules/rts/RTS.cpp#L4063)。
-- `setScriptTerrainElevation(x: int, y: int, elevation: float)` → `Table<string, dynamic>`；[绑定实现 L4066](../../../../src/modules/rts/RTS.cpp#L4066)。
-- `setUnitAutoResupply(subjectText: string, enabled: bool)` → `Table<string, dynamic>`；[绑定实现 L5002](../../../../src/modules/rts/RTS.cpp#L5002)。
-- `setUnitCloaked(unitText: string, cloaked: bool)` → `Table<string, dynamic>`；[绑定实现 L5186](../../../../src/modules/rts/RTS.cpp#L5186)。
-- `setUnitMovementPriority(subjectTexts: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4889](../../../../src/modules/rts/RTS.cpp#L4889)。
+- `queueScriptHoldCommand(tick: int, subjects: string)` → `Table<string, dynamic>`；[绑定实现 L4880](../../../../src/modules/rts/RTS.cpp#L4880)。
+- `queueScriptMove(tick: int, subjectTexts: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4748](../../../../src/modules/rts/RTS.cpp#L4748)。
+- `queueScriptPatrolCommand(tick: int, subjects: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L4884](../../../../src/modules/rts/RTS.cpp#L4884)。
+- `queueScriptProductionCommand(tick: int, producerText: string, unitSubjectText: string, definitionText: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4578](../../../../src/modules/rts/RTS.cpp#L4578)。
+- `queueScriptReinforcement(producerText: string, unitSubjectText: string, definitionText: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4284](../../../../src/modules/rts/RTS.cpp#L4284)。
+- `queueScriptReinforcementCommand(tick: int, producerText: string, unitSubjectText: string, definitionText: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4600](../../../../src/modules/rts/RTS.cpp#L4600)。
+- `queueScriptRepairCommand(tick: int, subjects: string, target: string)` → `Table<string, dynamic>`；[绑定实现 L4921](../../../../src/modules/rts/RTS.cpp#L4921)。
+- `queueScriptResearch(producerText: string, upgrade: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4349](../../../../src/modules/rts/RTS.cpp#L4349)。
+- `queueScriptResearchCommand(tick: int, producerText: string, upgrade: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4622](../../../../src/modules/rts/RTS.cpp#L4622)。
+- `queueScriptSellBuildingCommand(tick: int, buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4744](../../../../src/modules/rts/RTS.cpp#L4744)。
+- `queueScriptStopCommand(tick: int, subjects: string)` → `Table<string, dynamic>`；[绑定实现 L4876](../../../../src/modules/rts/RTS.cpp#L4876)。
+- `queueScriptSuppressAreaCommand(tick: int, subjectTexts: string, startX: float, startY: float, endX: float, endY: float, width: float, shotsPerUnit: int)` → `Table<string, dynamic>`；[绑定实现 L4809](../../../../src/modules/rts/RTS.cpp#L4809)。
+- `queueScriptUnit(producerText: string, unitSubjectText: string, definitionText: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4263](../../../../src/modules/rts/RTS.cpp#L4263)。
+- `removeScriptCheckpoint(name: string)` → `Table<string, dynamic>`；[绑定实现 L4159](../../../../src/modules/rts/RTS.cpp#L4159)。
+- `removeSubject(subjectText: string)` → `Table<string, dynamic>`；[绑定实现 L3746](../../../../src/modules/rts/RTS.cpp#L3746)。
+- `repairUnits(subjectTexts: string, buildingText: string, append: bool)` → `Table<string, dynamic>`；[绑定实现 L5192](../../../../src/modules/rts/RTS.cpp#L5192)。
+- `requestFireSupport(requesterText: string, x: float, y: float, radius: float, shotsPerResponder: int, maxResponders: int)` → `Table<string, dynamic>`；[绑定实现 L5146](../../../../src/modules/rts/RTS.cpp#L5146)。
+- `resourceNodeCount()` → `dynamic`；[绑定实现 L3731](../../../../src/modules/rts/RTS.cpp#L3731)。
+- `restoreScriptCheckpoint(name: string)` → `Table<string, dynamic>`；[绑定实现 L4156](../../../../src/modules/rts/RTS.cpp#L4156)。
+- `scriptContact(factionText: string, targetText: string)` → `Table<string, dynamic>`；[绑定实现 L4203](../../../../src/modules/rts/RTS.cpp#L4203)。
+- `scriptResource(factionText: string, resource: string)` → `Table<string, dynamic>`；[绑定实现 L4229](../../../../src/modules/rts/RTS.cpp#L4229)。
+- `scriptTerrainElevation(x: int, y: int)` → `Table<string, dynamic>`；[绑定实现 L4177](../../../../src/modules/rts/RTS.cpp#L4177)。
+- `scriptTick()` → `dynamic`；[绑定实现 L3735](../../../../src/modules/rts/RTS.cpp#L3735)。
+- `sellScriptBuilding(buildingText: string)` → `Table<string, dynamic>`；[绑定实现 L4346](../../../../src/modules/rts/RTS.cpp#L4346)。
+- `setBuildingRally(producerText: string, x: float, y: float, attackMove: bool, groupedReinforcements: bool)` → `Table<string, dynamic>`；[绑定实现 L4408](../../../../src/modules/rts/RTS.cpp#L4408)。
+- `setReinforcementAutoCancel(producerText: string, seconds: float)` → `Table<string, dynamic>`；[绑定实现 L4505](../../../../src/modules/rts/RTS.cpp#L4505)。
+- `setReinforcementFallback(producerText: string, preferred: string, fallback: string)` → `Table<string, dynamic>`；[绑定实现 L4493](../../../../src/modules/rts/RTS.cpp#L4493)。
+- `setReinforcementLimit(producerText: string, maximum: int)` → `Table<string, dynamic>`；[绑定实现 L4448](../../../../src/modules/rts/RTS.cpp#L4448)。
+- `setReinforcementTransport(producerText: string, transportText: string, minimumLoad: int)` → `Table<string, dynamic>`；[绑定实现 L4516](../../../../src/modules/rts/RTS.cpp#L4516)。
+- `setReinforcementTypeLimit(producerText: string, unitType: string, maximum: int)` → `Table<string, dynamic>`；[绑定实现 L4463](../../../../src/modules/rts/RTS.cpp#L4463)。
+- `setReinforcementTypePriority(producerText: string, unitType: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4481](../../../../src/modules/rts/RTS.cpp#L4481)。
+- `setScriptNavigationBlocked(x: int, y: int, blocked: bool)` → `Table<string, dynamic>`；[绑定实现 L4168](../../../../src/modules/rts/RTS.cpp#L4168)。
+- `setScriptNavigationCost(x: int, y: int, cost: float)` → `Table<string, dynamic>`；[绑定实现 L4171](../../../../src/modules/rts/RTS.cpp#L4171)。
+- `setScriptTerrainElevation(x: int, y: int, elevation: float)` → `Table<string, dynamic>`；[绑定实现 L4174](../../../../src/modules/rts/RTS.cpp#L4174)。
+- `setUnitAutoResupply(subjectText: string, enabled: bool)` → `Table<string, dynamic>`；[绑定实现 L5110](../../../../src/modules/rts/RTS.cpp#L5110)。
+- `setUnitCloaked(unitText: string, cloaked: bool)` → `Table<string, dynamic>`；[绑定实现 L5294](../../../../src/modules/rts/RTS.cpp#L5294)。
+- `setUnitMovementPriority(subjectTexts: string, priority: int)` → `Table<string, dynamic>`；[绑定实现 L4997](../../../../src/modules/rts/RTS.cpp#L4997)。
 - `setUnitStance(subjectTexts: Array<dynamic>, stanceText: string, leashRange: float)` → `Table<string, dynamic>`；[绑定实现 L54](../../../../src/modules/rts/RTSFormationBindings.cpp#L54)。
-- `setWorkerAutoAssignment(subjectTexts: string, enabled: bool)` → `Table<string, dynamic>`；[绑定实现 L4915](../../../../src/modules/rts/RTS.cpp#L4915)。
+- `setWorkerAutoAssignment(subjectTexts: string, enabled: bool)` → `Table<string, dynamic>`；[绑定实现 L5023](../../../../src/modules/rts/RTS.cpp#L5023)。
 - `stageAbility(batch: AtomicBatch, casterText: string, ability: string, targetText: string, x: float, y: float)` → `dynamic`；[绑定实现 L43](../../../../src/modules/rts/RTSStageBindings.cpp#L43)。
 - `stagePayment(batch: AtomicBatch, factionText: string, json: string)` → `dynamic`；[绑定实现 L112](../../../../src/modules/rts/RTSStageBindings.cpp#L112)。
 - `stageProduction(batch: AtomicBatch, producerText: string, unitText: string, definitionText: string)` → `dynamic`；[绑定实现 L75](../../../../src/modules/rts/RTSStageBindings.cpp#L75)。
-- `startScriptConstruction(factionText: string, buildingSubjectText: string, definitionText: string, x: float, y: float, builderText: string)` → `Table<string, dynamic>`；[绑定实现 L4199](../../../../src/modules/rts/RTS.cpp#L4199)。
-- `stopUnits(subjectTexts: string)` → `Table<string, dynamic>`；[绑定实现 L5196](../../../../src/modules/rts/RTS.cpp#L5196)。
-- `suppressAreaUnits(subjectTexts: string, startX: float, startY: float, endX: float, endY: float, width: float, shotsPerUnit: int)` → `Table<string, dynamic>`；[绑定实现 L4868](../../../../src/modules/rts/RTS.cpp#L4868)。
-- `surrenderMatch(matchText: string, factionText: string)` → `Table<string, dynamic>`；[绑定实现 L3933](../../../../src/modules/rts/RTS.cpp#L3933)。
-- `unitCount()` → `dynamic`；[绑定实现 L3621](../../../../src/modules/rts/RTS.cpp#L3621)。
-- `unloadTransport(transportText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L5164](../../../../src/modules/rts/RTS.cpp#L5164)。
+- `startScriptConstruction(factionText: string, buildingSubjectText: string, definitionText: string, x: float, y: float, builderText: string)` → `Table<string, dynamic>`；[绑定实现 L4307](../../../../src/modules/rts/RTS.cpp#L4307)。
+- `stopUnits(subjectTexts: string)` → `Table<string, dynamic>`；[绑定实现 L5304](../../../../src/modules/rts/RTS.cpp#L5304)。
+- `suppressAreaUnits(subjectTexts: string, startX: float, startY: float, endX: float, endY: float, width: float, shotsPerUnit: int)` → `Table<string, dynamic>`；[绑定实现 L4976](../../../../src/modules/rts/RTS.cpp#L4976)。
+- `surrenderMatch(matchText: string, factionText: string)` → `Table<string, dynamic>`；[绑定实现 L4041](../../../../src/modules/rts/RTS.cpp#L4041)。
+- `unitCount()` → `dynamic`；[绑定实现 L3729](../../../../src/modules/rts/RTS.cpp#L3729)。
+- `unloadTransport(transportText: string, x: float, y: float)` → `Table<string, dynamic>`；[绑定实现 L5272](../../../../src/modules/rts/RTS.cpp#L5272)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，
