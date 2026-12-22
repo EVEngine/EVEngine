@@ -1,3 +1,4 @@
+// eve-hot-path
 #include "effects/EffectContainer.h"
 
 #include <algorithm>
@@ -29,6 +30,13 @@ eve::Result<void> notFound(std::string message) {
 }
 
 double normalisedRemaining(double duration) { return duration > 0.0 ? duration : -1.0; }
+
+eve::Result<void> eventBudget(std::uint64_t next, std::uint64_t count) {
+    if (!next || count > std::numeric_limits<std::uint64_t>::max() - next)
+        return eve::Result<void>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvariantViolation, "effect event sequence exhausted"));
+    return eve::Result<void>::success();
+}
 
 eve::Result<double> mergeDuration(const EffectInstance& current, const EffectDefinition& definition) {
     switch (definition.policy.duration) {
@@ -125,7 +133,7 @@ EffectContainer::EffectContainer(const EffectContainer& other)
       generation_(other.generation_),
       lastTick_(other.lastTick_),
       hasLastTick_(other.hasLastTick_),
-      events_(other.events_) {
+      events_(other.events_ ? std::make_unique<std::deque<EffectEvent>>(*other.events_) : nullptr) {
     for (const auto& effect : other.effects_)
         effects_.push_back(effect ? std::make_unique<EffectInstance>(*effect) : nullptr);
 }
@@ -151,6 +159,8 @@ EffectContainer EffectContainer::clone() const { return EffectContainer(*this); 
 EffectContainer EffectContainer::snapshot() const { return clone(); }
 
 eve::Result<void> EffectContainer::restore(const EffectContainer& snapshotValue) {
+    auto valid = snapshotValue.validateState();
+    if (!valid) return valid;
     if (this == &snapshotValue) {
         if (generation_ == std::numeric_limits<std::uint64_t>::max())
             return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvariantViolation,
@@ -175,20 +185,23 @@ std::string EffectContainer::effectiveKey(const EffectDefinition& definition) co
 void EffectContainer::emit(EffectEventKind kind, const EffectInstance& effect, const std::string& reason) {
     auto event     = makeEvent(kind, effect, reason, lastTick_);
     event.sequence = nextSequence_;
-    events_.push_back(std::move(event));
+    if (!events_) events_ = std::make_unique<std::deque<EffectEvent>>();
+    events_->push_back(std::move(event));
     ++nextSequence_;
 }
 
 void EffectContainer::appendEvents(std::vector<EffectEvent> pending) {
-    const auto first    = events_.size();
+    if (pending.empty()) return;
+    if (!events_) events_ = std::make_unique<std::deque<EffectEvent>>();
+    const auto first    = events_->size();
     auto       sequence = nextSequence_;
     try {
         for (auto& event : pending) {
             event.sequence = sequence++;
-            events_.push_back(std::move(event));
+            events_->push_back(std::move(event));
         }
     } catch (...) {
-        while (events_.size() > first) events_.pop_back();
+        while (events_->size() > first) events_->pop_back();
         throw;
     }
     nextSequence_ = sequence;
@@ -245,6 +258,8 @@ eve::Result<std::string> EffectContainer::apply(const EffectDefinition& definiti
         if (stackWouldOverflow(current, definition) && definition.policy.overflow == OverflowPolicy::ReplaceOldest) {
             overflowed = &current;
         } else {
+            auto budget = eventBudget(nextSequence_, 1);
+            if (!budget) return eve::Result<std::string>::failure(budget.status());
             auto stacks = mergeStackCount(current, definition);
             if (!stacks) return eve::Result<std::string>::failure(stacks.status());
             current.priority      = definition.priority;
@@ -294,9 +309,14 @@ eve::Result<std::string> EffectContainer::apply(const EffectDefinition& definiti
     effect->tags.erase(std::unique(effect->tags.begin(), effect->tags.end()), effect->tags.end());
 
     const std::string result = effect->id;
-    if (definition.policy.stackMode == StackMode::Replace || overflowed) {
+    const bool        replacing = definition.policy.stackMode == StackMode::Replace;
+    const auto        removals  = replacing
+                                      ? static_cast<std::uint64_t>(std::count_if(effects_.begin(), effects_.end(), matches))
+                                      : static_cast<std::uint64_t>(overflowed != nullptr);
+    auto              budget    = eventBudget(nextSequence_, 1 + removals);
+    if (!budget) return eve::Result<std::string>::failure(budget.status());
+    if (replacing || overflowed) {
         for (auto it = effects_.begin(); it != effects_.end();) {
-            const bool replacing = definition.policy.stackMode == StackMode::Replace;
             if ((replacing && matches(*it)) || it->get() == overflowed) {
                 emit(EffectEventKind::Removed, **it, replacing ? "replaced" : "overflow");
                 it = effects_.erase(it);
@@ -369,6 +389,8 @@ eve::Result<std::string> EffectContainer::apply(const std::string& subject, cons
 eve::Result<void> EffectContainer::remove(const std::string& id, const std::string& reason) {
     const auto it = findIterator(id);
     if (it == effects_.end()) return notFound("effect instance is not active");
+    auto budget = eventBudget(nextSequence_, 1);
+    if (!budget) return budget;
     emit(EffectEventKind::Removed, **it, reason);
     effects_.erase(it);
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
@@ -377,6 +399,8 @@ eve::Result<void> EffectContainer::remove(const std::string& id, const std::stri
 eve::Result<void> EffectContainer::remove(eve::EffectId id, const std::string& reason) {
     const auto it = findIterator(id);
     if (it == effects_.end()) return notFound("effect instance is not active");
+    auto budget = eventBudget(nextSequence_, 1);
+    if (!budget) return budget;
     emit(EffectEventKind::Removed, **it, reason);
     effects_.erase(it);
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
@@ -428,6 +452,8 @@ eve::Result<std::vector<std::string>> EffectContainer::dispel(const std::string&
         pending.push_back(makeEvent(EffectEventKind::Removed, *match, reason, lastTick_));
         removed.push_back(match->id);
     }
+    auto budget = eventBudget(nextSequence_, pending.size());
+    if (!budget) return eve::Result<std::vector<std::string>>::failure(budget.status());
     appendEvents(std::move(pending));
     std::erase_if(effects_, [&](const auto& instance) { return selected.contains(instance.get()); });
     ++generation_;
@@ -491,6 +517,8 @@ eve::Result<EffectUpdateSummary> EffectContainer::advanceInstances(double dtSeco
             timing.push_back({entry.get(), remaining, periodElapsed});
     }
 
+    auto budget = eventBudget(nextSequence_, pending.size());
+    if (!budget) return eve::Result<EffectUpdateSummary>::failure(budget.status());
     appendEvents(std::move(pending));
     for (const auto& change : timing) {
         change.effect->remaining     = change.remaining;
@@ -530,7 +558,7 @@ eve::Result<EffectUpdateSummary> EffectContainer::advance(const eve::SimulationS
 
 void EffectContainer::clear() {
     effects_.clear();
-    events_.clear();
+    if (events_) events_->clear();
     nextId_ = nextSequence_ = 1;
     lastTick_               = eve::SimulationTick::zero();
     hasLastTick_            = false;
@@ -610,19 +638,23 @@ const EffectInstance* EffectContainer::taggedAt(const std::string& subject, cons
     return nullptr;
 }
 
-int EffectContainer::eventCount() const { return static_cast<int>(events_.size()); }
+int EffectContainer::eventCount() const { return events_ ? static_cast<int>(events_->size()) : 0; }
 
 EffectEvent* EffectContainer::eventAt(int index) {
-    return index < 0 || static_cast<std::size_t>(index) >= events_.size() ? nullptr
-                                                                          : &events_[static_cast<std::size_t>(index)];
+    return !events_ || index < 0 || static_cast<std::size_t>(index) >= events_->size()
+               ? nullptr
+               : &(*events_)[static_cast<std::size_t>(index)];
 }
 
 const EffectEvent* EffectContainer::eventAt(int index) const {
-    return index < 0 || static_cast<std::size_t>(index) >= events_.size() ? nullptr
-                                                                          : &events_[static_cast<std::size_t>(index)];
+    return !events_ || index < 0 || static_cast<std::size_t>(index) >= events_->size()
+               ? nullptr
+               : &(*events_)[static_cast<std::size_t>(index)];
 }
 
-void EffectContainer::clearEvents() { events_.clear(); }
+void EffectContainer::clearEvents() {
+    if (events_) events_->clear();
+}
 
 eve::Result<EffectUpdateSummary> EffectExecutor::advance(EffectContainer& container, double dtSeconds) const {
     return container.update(dtSeconds);

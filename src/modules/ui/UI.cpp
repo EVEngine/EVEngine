@@ -198,8 +198,9 @@ void UI::dispatchEvents() {
 }
 
 void UI::fireScriptHandlers(const UIEvent &ev) {
-    const auto host = UIHost::resolve(ev.target.host);
     const auto node = UIHost::resolveNode(ev.target);
+    if (!node) return;
+    const auto host = UIHost::resolve(ev.target.host);
     if (!host || !node || !host->get().meta()->visible || !node->get().visible || !node->get().enabled) return;
 
     if (ev.kind != "click" && ev.kind != "toggle" && ev.kind != "value" && ev.kind != "text") return;

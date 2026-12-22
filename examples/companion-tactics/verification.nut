@@ -17,7 +17,7 @@ function ctVerify() {
     local mana=u.mana;
     s.start(u,ctCandidate("guard",0,1,"fixture",1));ctSteps(s,12);
     ctAssert(s.units[0].shield>0 && u.mana<mana,"guard commits cost and shield");
-    local hp=s.units[0].hp;s.damage(3,0,28);
+    local hp=s.units[0].hp;s.applyRosterDamage(3,0,28);
     ctAssert(s.units[0].hp==hp && s.stats.absorbed==28,"shield absorbs damage");s.close();
 
     s=CompanionSimulation();ctQuiet(s);s.units[0].hp=45;
@@ -32,7 +32,7 @@ function ctVerify() {
     ctAssert(s.stats.hits==0 && s.units[1].state=="follow" && s.units[2].state=="follow","retreat suppresses offense");s.close();
 
     s=CompanionSimulation();ctQuiet(s);u=s.units[2];s.units[0].hp=45;
-    s.start(u,ctCandidate("heal",0,1,"fixture",0));s.damage(3,0,999);
+    s.start(u,ctCandidate("heal",0,1,"fixture",0));s.applyRosterDamage(3,0,999);
     ctAssert(u.pending==null && s.claims[0]==-1,"dead target releases cast and claim");s.close();
 
     local a=CompanionSimulation(),b=CompanionSimulation();ctSteps(a,3600);ctSteps(b,3600);

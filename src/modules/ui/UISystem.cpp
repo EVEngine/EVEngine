@@ -2125,8 +2125,8 @@ void UISystem::dispatchEvents(const std::function<void(const UIEvent &)> &afterN
     std::vector<UIEvent> events;
     events.swap(g_pending);
     for (auto &event : events) {
-        const auto host = UIHost::resolve(event.target.host);
         const auto node = UIHost::resolveNode(event.target);
+        const auto host = node ? UIHost::resolve(event.target.host) : eve::OptionalRef<UIHost>{};
         if (!host || !node || !host->get().meta()->visible || !node->get().visible || !node->get().enabled ||
             node->get().mouseFilter == MouseFilter::Ignore) {
             event.target = {};
@@ -2137,8 +2137,8 @@ void UISystem::dispatchEvents(const std::function<void(const UIEvent &)> &afterN
             if (!node->get().id.empty()) g_clicks.push_back({host->get().getName(), node->get().id});
             auto target = event.target;
             for (;;) {
-                auto owner = UIHost::resolve(target.host);
                 auto hit   = UIHost::resolveNode(target);
+                auto owner = hit ? UIHost::resolve(target.host) : eve::OptionalRef<UIHost>{};
                 if (!owner || !hit || !owner->get().meta()->visible || !hit->get().visible || !hit->get().enabled)
                     break;
                 const auto filter  = hit->get().mouseFilter;

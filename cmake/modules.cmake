@@ -235,6 +235,15 @@ function(eve_resolve_modules)
     # compile and smoke-test domain code without constructing a window or
     # linking a renderer. Keep the seed list explicit so adding a new module
     # cannot silently turn a server build into a client build.
+    set(_spawn_map_runtime FALSE)
+    set(_spawn_map_root "")
+    if(EVENGINE_PROFILE STREQUAL "spawn-map-rpg-runtime")
+        set(_spawn_map_runtime TRUE)
+        set(_spawn_map_root map_rpg_spawn)
+    elseif(EVENGINE_PROFILE STREQUAL "spawn-map-rts-runtime")
+        set(_spawn_map_runtime TRUE)
+        set(_spawn_map_root map_rts_spawn)
+    endif()
     set(_hostless_profile FALSE)
     set(_profile_seed "${EVE_PROFILE_${EVENGINE_PROFILE}_SEEDS}")
     if(DEFINED EVE_PROFILE_${EVENGINE_PROFILE}_SEEDS)
@@ -272,7 +281,7 @@ function(eve_resolve_modules)
         if(EVENGINE_PROFILE STREQUAL "runtime-3d")
             set(_selection_profile "3d")
         endif()
-        if(EVENGINE_PROFILE STREQUAL "physics-bake-render")
+        if(EVENGINE_PROFILE STREQUAL "physics-bake-render" OR _spawn_map_runtime)
             set(_selection_profile "minimal")
         endif()
         if(_hostless_profile)
@@ -288,12 +297,16 @@ function(eve_resolve_modules)
         endif()
 
         eve_module_is_authoring_facet("${m}" _authoring)
-        if(EVENGINE_PROFILE STREQUAL "runtime-3d" AND _authoring)
+        if((EVENGINE_PROFILE STREQUAL "runtime-3d" OR _spawn_map_runtime) AND _authoring)
             set(_on FALSE)
         endif()
 
         if(EVENGINE_PROFILE STREQUAL "physics-bake-render" AND
            "${m}" MATCHES "^(physics_backend|physics_bake_graphics|font|devtools)$")
+            set(_on TRUE)
+        endif()
+
+        if(_spawn_map_runtime AND m STREQUAL _spawn_map_root)
             set(_on TRUE)
         endif()
 
@@ -339,7 +352,7 @@ function(eve_resolve_modules)
         endforeach()
     endwhile()
 
-    if(EVENGINE_PROFILE STREQUAL "runtime-3d")
+    if(EVENGINE_PROFILE STREQUAL "runtime-3d" OR _spawn_map_runtime)
         foreach(m IN LISTS _wanted)
             eve_module_is_authoring_facet("${m}" _authoring)
             if(_authoring)
@@ -347,6 +360,10 @@ function(eve_resolve_modules)
                     "Runtime-only profile '${EVENGINE_PROFILE}' acquired authoring dir '${EVE_MODULE_${m}_DIR}' (module '${m}')")
             endif()
         endforeach()
+    endif()
+
+    if(_spawn_map_runtime AND NOT _spawn_map_root IN_LIST _wanted)
+        message(FATAL_ERROR "Runtime spawn profile '${EVENGINE_PROFILE}' requires '${_spawn_map_root}'")
     endif()
 
     # --- 4. emit in declaration order ----------------------------------------

@@ -51,11 +51,9 @@ public:
     /** @brief Depth image. */
     vkb::DepthTarget &depthImage() { return depth; }
     /** @brief Pending clear color. */
-    Color pendingClearColor(Color fallback = Color(0.f, 0.f, 0.f, 1.f)) const {
-        return clearColor.value_or(fallback);
-    }
-    /** @brief True when the color clear has not been recorded yet. */
-    bool isClearPending() const { return hasPendingClear; }
+    Color pendingClearColor(Color fallback = Color(0.f, 0.f, 0.f, 1.f)) const { return clearColor.value_or(fallback); }
+    /** @brief Observe a queued color clear without consuming it; render-thread only, no callbacks or mutation. */
+    [[nodiscard]] bool hasPendingColorClear() const noexcept { return hasPendingClear; }
     /** @brief Take pending clear. */
     EVENGINE_API_BACKENDS bool takePendingClear();
     /** @brief True when hdr. */

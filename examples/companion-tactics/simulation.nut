@@ -55,7 +55,7 @@ class CompanionSimulation {
         if(n>0.01) {local s=ctMin(n,speed*dt);u.x+=dx/n*s;u.y+=dy/n*s;}
         u.x=ctClamp(u.x,70,940);u.y=ctClamp(u.y,190,680);
     }
-    function damage(source,target,power) {
+    function applyRosterDamage(source,target,power) {
         local u=units[target];if(u.hp<=0) return;
         local blocked=ctMin(u.shield,power);u.shield-=blocked;
         if(blocked>0) {stats.absorbed+=blocked.tointeger();note(u.name+" / AEGIS absorbed "+blocked.tointeger());}
@@ -90,7 +90,7 @@ class CompanionSimulation {
         } else if(s.kind=="guard") {
             t.shield=s.power;t.shieldTime=3.0;stats.guards++;
             note(u.name+" / AEGIS protects "+t.name);
-        } else {damage(u.id,t.id,s.power);stats.hits++;}
+        } else {applyRosterDamage(u.id,t.id,s.power);stats.hits++;}
         u.pending=null;
         foreach(i,owner in claims) if(owner==u.id) claims[i]=-1;
     }
@@ -183,7 +183,7 @@ class CompanionSimulation {
             if(units[h.source].hp<=0 && !h.resolved) {hazards.remove(i);continue;}
             if(h.remaining<=0 && !h.resolved) {
                 h.resolved=true;
-                foreach(u in units) if(u.team==0 && ctDistance(u,h)<h.radius+12) damage(h.source,u.id,28.0);
+                foreach(u in units) if(u.team==0 && ctDistance(u,h)<h.radius+12) applyRosterDamage(h.source,u.id,28.0);
             }
             if(h.remaining < -0.35) hazards.remove(i);
         }
