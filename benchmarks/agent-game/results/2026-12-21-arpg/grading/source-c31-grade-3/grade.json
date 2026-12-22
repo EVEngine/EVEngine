@@ -1,0 +1,72 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "source-c31",
+  "dimensions": {
+    "visual_composition": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未实际提供图像，无法评价构图、空间层次与配色；源码中的视觉定义不能替代渲染证据。"
+    },
+    "visual_consistency": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少实际图像，无法比较开始、战斗、升级及胜败状态的视觉一致性。"
+    },
+    "ui_readability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少原生分辨率图像，无法检查实际字形、HUD 数值、裁切与重叠。"
+    },
+    "interaction_guidance": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "源码包含目标、操作和重启提示，但没有图像证明这些提示在实际画面中的可发现性与清晰度。"
+    },
+    "feedback_clarity": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0 提供规则检查和原生输入冒烟结果，但缺少必需图像，不能判断伤害、进度及结果是否清楚传达给玩家。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0 提及采样频率和解码帧数量，但本包未实际提供视频或有序时序图像，无法观察闪烁、动画及镜头稳定性。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "没有记录实际体验的游玩会话证据；功能检查与候选普通输入通关描述不足以评价响应、节奏、挑战和趣味。"
+    },
+    "code_maintainability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "C0",
+        "F0"
+      ],
+      "reason": "此项为非盲源码审查。simulation.gd 集中持有战斗与世界状态，step 明确组织意图收集、同时伤害、死亡及进度处理；reset 重建角色并清除锁定、投射物与导航缓存。geometry.gd、navigation.gd 和表现模块责任分离，evidence.gd 仅在线程间传递字符串并报告写入失败。tests/rules.gd 直接覆盖生产方法的重置、边界、快照隔离及失败路径；F0 独立规则检查为323/323，原生冒烟为15/15，但不代表完整验收。主要弱点是部分规则常量在模拟、HUD 和视觉代码重复：调整技能范围、首领生命或升级阈值时需同步多处；配置加载也缺少解析及字段验证。整体便于修改评分、效果和重启行为，尚未达到异常完善的程度。"
+    }
+  },
+  "limitations": [
+    "本包清单仅列出 F0 与 C0；报告提及的8张截图和36张时序采样未实际附上，不能作为已观察证据。",
+    "保留 F0 的323/323规则检查与15/15原生冒烟结果；不推断完整功能验收通过率。",
+    "未评价音频、实际输入延迟、显示帧率或主观趣味。",
+    "这是单次独立模型暂定评价；源码审查明确为非盲。"
+  ],
+  "summary": "source-c31 的源码表现出清楚的状态归属、重置边界和生产规则测试结构，可维护性良好。实际视觉、时序及游玩体验证据缺失，其余维度均无法评分。"
+}

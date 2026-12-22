@@ -1,0 +1,83 @@
+{
+  "note": "Observational invariants on candidate self-reported state, cross-check with native evidence/source; not the 30-group acceptance result",
+  "snapshots": 110,
+  "observed_states": [
+    "defeat",
+    "playing",
+    "title"
+  ],
+  "checks": [
+    {
+      "name": "resource_bounds",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "progression",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "F_unlock",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "heal_charge_bounds",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "finite_player_position",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "floor_boundary",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "kill_ids_unique",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "boss_gate_requires_six",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "terminal_consistency",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "enemy_ids",
+      "observations": 110,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "enemy_hp_bounds",
+      "observations": 410,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "name": "cooldown_bounds",
+      "observations": 330,
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "evengine.agent-game.case-plan",
+  "version": 1,
+  "case_id": "ARPG-01",
+  "order": [
+    "godot",
+    "evengine"
+  ],
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "wall_seconds": 7200,
+  "token_budget": 16000000,
+  "token_enforcement": "post-turn only",
+  "frozen_before_runs": true,
+  "frozen_utc": "2026-12-21T13:22:06.581654+00:00",
+  "prompt_sha256": "950b676dbe0d92583b492aa30fa5a8265b496497b36d0b78e860346783521b5b",
+  "inputs_sha256": {
+    "ARPG-01.md": "b543983381ae4290a86195395d4ab04c25612f24809057e155903af49795f290",
+    "ARPG-01.txt": "54e9c515fe591f309a1bcf9e01fef9303e925b4976a7066939dfebe02097f516",
+    "ARPG-01.spec.json": "797e13ceeb17d75fac1f09e162cbb2237ba448ef7aec4d5d60b3411242be89a4",
+    "ARPG-01-evaluation.md": "c6e202f478abc4a4e15352928cd12d523116ba61c9f5cd7d650981bf22ba8af9",
+    "setup/policy.py": "63e0659ea4260e2b2667adca9f111b8d11de80355398270ff246b0c10e123256",
+    "setup/reference.py": "267c44425e9d69aff6fd7058ef14c39d853c20acb08450db68a968555b1c41d9",
+    "setup/test_preflight.py": "44a00bcff8df2a65dd8ff3250d1f462b9888bc6479cc474b34f3d4f817780e23",
+    "execution-annex.md": "c7e44cc52a660dac1430aaea582aa35159e25f2586586cc1fa2aaa8d6837628c",
+    "shared-font.ttf": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c"
+  },
+  "graphics": "software, different APIs; not a GPU performance comparison",
+  "examiner": "common policy/reference expectations frozen now; production API bindings after delivery; only executed independent checks may be reported as pass",
+  "coordinator_tokens": null,
+  "price_usd": null
+}

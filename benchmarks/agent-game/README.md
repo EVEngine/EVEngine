@@ -1,10 +1,12 @@
 # Codex 游戏创建对照基准 v2
 
-状态：**已完成两个 case 的探索性配对实跑，尚未完成多次重复的正式对照**。
+状态：**已完成三个 case 的探索性配对实跑，尚未完成多次重复的正式对照**。
 
 - [2D 收集游戏：首轮结果](results/2026-12-21-pilot/README.md)及[补充匿名评分](results/2026-12-21-agent-grader/README.md)：两侧基础玩法通过，均超出当时预算，存在环境配置和计时监督问题。
 - [俄罗斯方块 TETRIS-01：结果与证据](results/2026-12-21-tetris/report.md)：两侧在新预算内通过共同独立规则及输入检查，附原生画面、录像、项目归档和多维 grader 结果。
 - [TETRIS-01 时间与 token 差距分析](analysis/TETRIS-01-cost-analysis.md)：区分日志支持的原因、推测和实验限制。
+- [ARPG-01：第三人称动作 RPG 结果](results/2026-12-21-arpg/report.md)：独立规则、真实输入、共同实战及12次grader；双方超token预算，EVEngine右键镜头有缺陷，未宣称完整验收通过。
+- [ARPG-01 原始详细设计](cases/ARPG-01.md)：固定地图、角色技能、敌人 AI、双阶段 Boss 与验收矩阵。四份任务文件保留冻结时的草案字样；本轮实际执行口径见结果目录的冻结协议与执行附表。
 
 本工作区检索未发现更早的专用 Godot/Codex benchmark；现有 `benchmarks/render`、`benchmarks/pixelworld` 衡量运行时性能，不能替代开发效率。
 

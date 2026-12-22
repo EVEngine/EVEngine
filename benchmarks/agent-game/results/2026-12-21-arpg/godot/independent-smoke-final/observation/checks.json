@@ -1,0 +1,183 @@
+{
+  "mode": "smoke",
+  "wall_seconds": 12.485285573638976,
+  "checks": [
+    {
+      "name": "canonical_schema",
+      "passed": true,
+      "detail": {
+        "state": "title",
+        "tick": 0
+      }
+    },
+    {
+      "name": "enter_starts",
+      "passed": true,
+      "detail": "playing"
+    },
+    {
+      "name": "normal_move",
+      "passed": true,
+      "detail": {
+        "before": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "after": [
+          0.0,
+          0.0,
+          1.80000042915344
+        ]
+      }
+    },
+    {
+      "name": "RMB_orbit",
+      "passed": true,
+      "detail": {
+        "before": 0.0,
+        "after": 45.0
+      }
+    },
+    {
+      "name": "camera_relative_move",
+      "passed": true,
+      "detail": {
+        "length": 1.5750010920444288,
+        "alignment": 0.9999999999996333,
+        "yaw": 45.0
+      }
+    },
+    {
+      "name": "pitch_clamped",
+      "passed": true,
+      "detail": 40
+    },
+    {
+      "name": "pause_freezes_sim",
+      "passed": true,
+      "detail": {
+        "before": 260,
+        "after": 260
+      }
+    },
+    {
+      "name": "paused_skill_rejected",
+      "passed": true,
+      "detail": 100.0
+    },
+    {
+      "name": "resume",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "full_hp_heal_rejected",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "name": "Q_cost_cooldown",
+      "passed": true,
+      "detail": {
+        "mana": 75.0,
+        "Q": {
+          "cooldown": 5.63333333333333,
+          "last_command": {
+            "accepted": true,
+            "reason": "",
+            "tick": 315
+          },
+          "unlocked": true
+        }
+      }
+    },
+    {
+      "name": "F_locked_early",
+      "passed": true,
+      "detail": {
+        "cooldown": 0.0,
+        "last_command": {
+          "accepted": false,
+          "reason": "locked",
+          "tick": 402
+        },
+        "unlocked": false
+      }
+    },
+    {
+      "name": "normal_mouse_attack_starts",
+      "passed": true,
+      "detail": "light1"
+    },
+    {
+      "name": "holding_mouse_does_not_auto_combo",
+      "passed": true,
+      "detail": "idle"
+    },
+    {
+      "name": "dodge_cost_motion",
+      "passed": true,
+      "detail": {
+        "before": {
+          "action": "idle",
+          "action_phase": "none",
+          "action_start_tick": 435,
+          "combo": 1,
+          "dodge_cooldown": 0.0,
+          "dodge_invulnerability_remaining": 0.0,
+          "heal_charges": 2,
+          "hp": 120.0,
+          "hp_max": 120.0,
+          "hurt_invulnerability_remaining": 0.0,
+          "level": 1,
+          "mana": 87.3333333333326,
+          "phase_remaining": 0.0,
+          "position": [
+            1.11369299888611,
+            0.0,
+            2.91369533538818
+          ],
+          "stamina": 100.0,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "xp": 0,
+          "yaw": 45.0
+        },
+        "after": {
+          "action": "dodge",
+          "action_phase": "active",
+          "action_start_tick": 523,
+          "combo": 0,
+          "dodge_cooldown": 0.366666666666666,
+          "dodge_invulnerability_remaining": 0.02,
+          "heal_charges": 2,
+          "hp": 120.0,
+          "hp_max": 120.0,
+          "hurt_invulnerability_remaining": 0.0,
+          "level": 1,
+          "mana": 88.8333333333325,
+          "phase_remaining": 0.15,
+          "position": [
+            -0.477297186851501,
+            0.0,
+            1.32270431518555
+          ],
+          "stamina": 80.0,
+          "velocity": [
+            -5.30330085754395,
+            0.0,
+            -5.30329895019531
+          ],
+          "xp": 0,
+          "yaw": 45.0
+        }
+      }
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}

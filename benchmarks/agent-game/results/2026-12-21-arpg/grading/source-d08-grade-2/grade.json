@@ -1,0 +1,72 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "source-d08",
+  "dimensions": {
+    "visual_composition": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "本包未提供可查看且具有证据编号的图像，无法判断实际构图、空间层次与配色效果。"
+    },
+    "visual_consistency": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少实际图像，无法比较初始、战斗、升级及胜败状态的视觉一致性。"
+    },
+    "ui_readability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少实际分辨率图像；源码中的字号及布局声明不能证明文字、数值没有重叠或裁切。"
+    },
+    "interaction_guidance": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少图像，无法核实玩家实际可见的目标、操作、危险与重启提示。"
+    },
+    "feedback_clarity": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0 提供规则及原生操作检查，但缺少对应图像，无法判断伤害、进度及结局反馈是否清楚可见。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0 提到录像及有序采样，但本包未实际提供视频或解码时序图像，无法判断闪烁、动画及镜头稳定性。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "没有记录实际体验的游玩会话证据。功能检查不能证明响应感、节奏或挑战质量；F0 明确不提供手感评价。"
+    },
+    "code_maintainability": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "C0",
+        "F0"
+      ],
+      "reason": "本项为非盲源码审查。rules.nut 的 Sim 集中拥有战斗与世界状态，accept、damage、transitions 分离接受、伤害及进度处理；reset 集中重建角色、波次、技能与投射物，view.onEvent 清理展示效果。tests.nut 直接测试生产实例，覆盖中断、同时致死、暂停与重置，F0 报告规则检查 320/320。主要弱点是 spec 与规则实现重复保存数值：治疗、闪避、技能范围及升级阈值等仍硬编码，修改配置可能无法完整生效；view.updateCamera 直接写入 sim.camera，展示与观测状态的所有权边界不完全清晰。main.nut 的鼠标编号错误已由 F0 的右键测试证实，说明生产规则测试未覆盖真实输入绑定；投射物展示对象按唯一 ID 累积而未回收，也增加长期维护负担。整体结构足够支持该小型游戏，但配置变更及输入集成仍需加强。"
+    }
+  },
+  "limitations": [
+    "实际提供的证据编号仅有 F0 与 C0；报告提及的八张静态图和三十六张时序样本未随本包提供，不能视为已观察。",
+    "F0 的独立规则检查为 320/320，原生冒烟检查为 14/15；这些结果不等于完整功能验收。",
+    "未评价音频、帧率、精确输入延迟或未提供的正常输入胜利过程。",
+    "本次为单个独立模型的暂定评价；源码维护性审查明确为非盲。"
+  ],
+  "summary": "source-d08 的源码组织与重置测试达到充分可用水平，但存在配置数值重复和已证实的右键绑定缺陷。缺少实际图像、时序样本及体验会话，其余质量维度无法评分。"
+}

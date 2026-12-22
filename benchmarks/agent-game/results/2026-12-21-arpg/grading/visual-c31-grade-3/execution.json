@@ -1,0 +1,21 @@
+{
+  "schema": "evengine.agent-game.grader-execution",
+  "version": 1,
+  "case_id": "visual-c31",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "started_utc": "2026-12-21T16:03:54.823361+00:00",
+  "prompt_sha256": "f839ad7add722eb614c4fbbfb23775ff8e3d0d15a651559636bd0c487a0f9dfc",
+  "rubric_sha256": "cf3c611bd37692908551433fb666c50dfece848b78fd29121d74b96d055c0d21",
+  "packet_sha256": "020d9951faaeb7b7f6b39305e90ba4216fd0be5f8ebbeeb4f98b419dbb0a0b5d",
+  "usage": {
+    "input_tokens": 79596,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1102,
+    "reasoning_output_tokens": 41
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "wall_seconds": 48.889
+}

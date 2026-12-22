@@ -1,0 +1,9 @@
+{
+  "initial_started_utc": "2026-12-21T14:27:58.230672+00:00",
+  "main_started_utc": "2026-12-21T14:29:44.519230+00:00",
+  "startup_and_recovery_seconds": 106.28855784796178,
+  "inclusive_wall_deadline_monotonic": 4674679.18467425,
+  "primary_policy": "Original 7200 second deadline includes initial failed startup and restoration; also report main-model-session duration separately",
+  "game_source_edits": 0,
+  "initial_model_session_established": false
+}

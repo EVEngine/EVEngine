@@ -1,0 +1,33 @@
+{
+  "before": {
+    "lock_id": null,
+    "position": [
+      0.340801,
+      2.52157,
+      -3.49362
+    ],
+    "target": [
+      0,
+      1.25,
+      1.43051e-06
+    ],
+    "pitch": 20,
+    "yaw": 0
+  },
+  "after": {
+    "lock_id": null,
+    "position": [
+      -2.88298,
+      2.89437,
+      -3.50624
+    ],
+    "target": [
+      0,
+      1.25,
+      1.43051e-06
+    ],
+    "pitch": 20,
+    "yaw": 45
+  },
+  "not_an_acceptance_substitute": true
+}
